@@ -25,6 +25,10 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run prepare:app
       - run: npm run build
+      - name: Verify DSL and conversation contracts
+        run: |
+          npm run check:talk
+          npm run check:dsl
       - name: Verify the checked-in SB3 and generated sources
         run: |
           git diff --exit-code -- story docs

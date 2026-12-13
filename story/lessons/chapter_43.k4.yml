@@ -1,0 +1,99 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ▼が点滅したらステージをクリック／Space。実操作の待機は操作そのもので完了します。
+
+kamishibai: "4.0"
+variables:
+  title: 作品をフォルダで管理
+  summary: SB3の作品をフォルダで管理し、ファイルごとの編集やGitを利用できます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: motivationBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Moko.say:
+        stableId: want
+        text: SB3の中を、ファイルごとに見られると便利そう。
+        waitFor: advance
+    - Pura.say:
+        stableId: clarify
+        text: ブラウザーだけで作業する？ 手元の別のツールも使いたい？
+        waitFor: advance
+    - Moko.say:
+        stableId: answer
+        text: 別のツールも使いたい。どの保存先なら一緒に編集できるか確かめたい。
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: featureBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: capability
+        text: SB3の作品をフォルダで管理し、ファイルごとの編集やGitを利用できます。
+        waitFor: advance
+    - Pura.say:
+        stableId: example
+        text: 既存のSB3を移す場合は、元のSB3を残して作品フォルダへコピーする。ブラウザー内の保存先と、手元のツールから扱うデバイスのフォルダを区別しよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: how
+        text: 「作品をフォルダで管理」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: practiceBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: prepare
+        text: この教材には、練習用の「関数れんしゅう」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        waitFor: advance
+    - Pura.say:
+        stableId: entry
+        text: 「ファイル」から新規作成してブラウザー内かデバイス内の作品フォルダを選ぶ。既存なら「別の場所から開く」。
+        waitFor: advance
+    - Moko.say:
+        stableId: try
+        text: 一人で試す保存先と、別ツールでも編集する保存先を考えてみよう。
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: moreBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: check
+        text: 同じブラウザー内で試すならブラウザー保存。手元のツールと使う場合は対応するフォルダを選ぶ。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: review
+        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        waitFor: advance
+assets:
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  motivationBoard: { kind: backdrop, name: motivation }
+  featureBoard: { kind: backdrop, name: feature }
+  practiceBoard: { kind: backdrop, name: practice }
+  moreBoard: { kind: backdrop, name: more }
+actors: { Pura: PuraExplain, Moko: MokoThink }
+cover: { backdrop: motivationBoard }
+controls:
+  keymaps:
+    production:
+      Space: null
+      ArrowLeft: null
+      ArrowRight: null
+      ArrowUp: null
+      ArrowDown: null

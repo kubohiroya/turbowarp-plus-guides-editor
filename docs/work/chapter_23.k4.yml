@@ -1,0 +1,99 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ▼が点滅したらステージをクリック／Space。実操作の待機は操作そのもので完了します。
+
+kamishibai: "4.0"
+variables:
+  title: 変数を共有する範囲を変える
+  summary: 変数やリストを、作品全体またはスプライト専用として使い分けられます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: motivationBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Moko.say:
+        stableId: want
+        text: 星ごとの残り時間を、うっかり全員で共有していたよ。
+        waitFor: advance
+    - Pura.say:
+        stableId: clarify
+        text: 残り時間は作品全体で一つ？ それとも星ごとに異なる値かな？
+        waitFor: advance
+    - Moko.say:
+        stableId: answer
+        text: 星ごとに異なる値にしたい。全員で共有する得点とは分けたいよ。
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: featureBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: capability
+        text: 変数やリストを、作品全体またはスプライト専用として使い分けられます。
+        waitFor: advance
+    - Pura.say:
+        stableId: example
+        text: 他の対象から使われている項目を専用にはできない。クローンの値の持ち方も変わる。
+        waitFor: advance
+    - Moko.say:
+        stableId: how
+        text: 「変数を共有する範囲を変える」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: practiceBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: prepare
+        text: この教材には、練習用の「関数れんしゅう」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        waitFor: advance
+    - Pura.say:
+        stableId: entry
+        text: 変数・リストのパレットメニューでグローバルかスプライト専用への変更を選ぶ。
+        waitFor: advance
+    - Moko.say:
+        stableId: try
+        text: 得点と星ごとの残り時間、どちらが作品全体、どちらが星専用に向くか考えよう。
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: moreBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: check
+        text: 得点は全体、個体差のある残り時間は星専用が自然。変更前に参照とクローンの挙動を確認しよう。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: review
+        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        waitFor: advance
+assets:
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  motivationBoard: { kind: backdrop, name: motivation }
+  featureBoard: { kind: backdrop, name: feature }
+  practiceBoard: { kind: backdrop, name: practice }
+  moreBoard: { kind: backdrop, name: more }
+actors: { Pura: PuraExplain, Moko: MokoThink }
+cover: { backdrop: motivationBoard }
+controls:
+  keymaps:
+    production:
+      Space: null
+      ArrowLeft: null
+      ArrowRight: null
+      ArrowUp: null
+      ArrowDown: null

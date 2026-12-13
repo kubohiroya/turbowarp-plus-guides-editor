@@ -1,0 +1,99 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ▼が点滅したらステージをクリック／Space。実操作の待機は操作そのもので完了します。
+
+kamishibai: "4.0"
+variables:
+  title: 拡張の確認と診断を読む
+  summary: 作品を開く際に、拡張の出所・読み込み状況・実行条件を確認できます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: motivationBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Moko.say:
+        stableId: want
+        text: もらった作品で、拡張の確認やエラーが出た。全部押していけばいい？
+        waitFor: advance
+    - Pura.say:
+        stableId: clarify
+        text: 今表示されたのは、取得の失敗かな。拡張を実行する前の確認かな？
+        waitFor: advance
+    - Moko.say:
+        stableId: answer
+        text: その違いを見分けたい。画面の内容を確認してから次の操作を選びたい。
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: featureBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: capability
+        text: 作品を開く際に、拡張の出所・読み込み状況・実行条件を確認できます。
+        waitFor: advance
+    - Pura.say:
+        stableId: example
+        text: 取得に失敗したときは、再試行やプロジェクト診断でどこまで読み込めたかを確認する。
+        waitFor: advance
+    - Moko.say:
+        stableId: how
+        text: 「拡張の確認と診断を読む」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: practiceBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: prepare
+        text: この教材には、練習用の「関数れんしゅう」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        waitFor: advance
+    - Pura.say:
+        stableId: entry
+        text: 作品を開くときの確認画面で、拡張の出所と実行条件を読む。
+        waitFor: advance
+    - Moko.say:
+        stableId: try
+        text: 「取得に失敗」と「実行条件の確認」が出たとき、先に何を調べるか考えよう。
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: moreBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: check
+        text: 取得失敗はURLや取得状況、実行確認は提供元と条件を見る。内容が分かる条件で進める。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: review
+        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        waitFor: advance
+assets:
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  motivationBoard: { kind: backdrop, name: motivation }
+  featureBoard: { kind: backdrop, name: feature }
+  practiceBoard: { kind: backdrop, name: practice }
+  moreBoard: { kind: backdrop, name: more }
+actors: { Pura: PuraExplain, Moko: MokoThink }
+cover: { backdrop: motivationBoard }
+controls:
+  keymaps:
+    production:
+      Space: null
+      ArrowLeft: null
+      ArrowRight: null
+      ArrowUp: null
+      ArrowDown: null

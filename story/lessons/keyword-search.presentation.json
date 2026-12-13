@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "keyword-search",
+  "sprite": "assets/keyword-search.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.png",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.png",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "placement": {
+    "pura": {
+      "target": "project.search",
+      "side": "bottom"
+    },
+    "moko": {
+      "target": "project.search",
+      "side": "bottom"
+    }
+  },
+  "annotations": {
+    "want": {
+      "stamp": {
+        "src": "assets/moko-think.png",
+        "alt": "ブロックの場所を思い出そうとしているモコ"
+      }
+    },
+    "clarify": {},
+    "scope": {},
+    "keyword": {},
+    "capability": {},
+    "how": {
+      "stamp": {
+        "src": "assets/moko-celebrate.png",
+        "alt": "作品全体をまとめて検索できると分かり、笑顔になるモコ"
+      }
+    },
+    "open-search": {
+      "links": [
+        {
+          "label": "機能ガイド：作品全体からのキーワード検索",
+          "url": "../features/search/#project-search"
+        }
+      ]
+    },
+    "enter-keyword": {},
+    "read-results": {},
+    "verify-code": {},
+    "caution": {
+      "links": [
+        {
+          "label": "機能ガイド：検索する対象の選び方",
+          "url": "../features/search/#search-scope"
+        }
+      ]
+    },
+    "apply": {
+      "stamp": {
+        "src": "assets/moko-celebrate.png",
+        "alt": "検索結果の使い方が分かり、笑顔になるモコ"
+      }
+    },
+    "related": {},
+    "recap": {}
+  },
+  "operationWaits": {
+    "検索欄のクリックを待つ": {
+      "target": "project.search",
+      "action": "click",
+      "message": "エディタ上部の検索欄をクリックしてください。"
+    }
+  }
+}

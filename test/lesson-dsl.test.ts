@@ -1,0 +1,111 @@
+// SPDX-License-Identifier: MPL-2.0
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {readFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {unzipSync, strFromU8} from 'fflate';
+import {readCourse, lessonManifest, sectionIds, combineCourse} from '../scripts/lesson-dsl.ts';
+import {isolatePractice, lessonWorkspace} from '../scripts/build-dsl-lessons.ts';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const {course, lessons} = await readCourse(root);
+const sha = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
+const readJSON = async (file: string) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
+
+test('all unit conversations are generated from the editable DSL', async () => {
+    assert.equal(lessons.length, course.id === 'intro' ? 56 : 6);
+    for (const {entry, document, manifest} of lessons) {
+        assert.deepEqual(await readJSON('docs/talk-lessons/' + entry.file), manifest);
+        assert.deepEqual(document.controls.keymaps.production, {Space: null, ArrowLeft: null, ArrowRight: null, ArrowUp: null, ArrowDown: null});
+        assert.deepEqual(Object.keys(document.actors), ['Pura', 'Moko']);
+        for (const id of sectionIds) {
+            const actions = document.scenes[id];
+            assert.deepEqual(actions[1]['Pura.show'], {skin: 'PuraExplain', x: -85, y: -95, scale: 22});
+            assert.deepEqual(actions[2]['Moko.show'], {skin: 'MokoThink', x: 85, y: -95, scale: 22});
+            assert.ok(actions.filter((a: any) => a['Pura.show'] || a['Moko.show']).length === 2);
+        }
+    }
+});
+
+test('authors can insert and edit a speech without a duplicate conversation source', () => {
+    const lesson = lessons[0], document = structuredClone(lesson.document);
+    document.scenes.motivation.splice(4, 0, {'Moko.say': {stableId: 'new-question', text: '別の方法も試せる？', waitFor: 'advance'}});
+    const manifest = lessonManifest(document, lesson.presentation);
+    assert.equal(manifest.sections[0].steps[1].text, '別の方法も試せる？');
+    assert.deepEqual(manifest.sections[0].steps[1].placement, lesson.presentation.placement);
+    document.scenes.motivation[4]['Moko.say'].text = '自分で編集した質問だよ。';
+    assert.equal(lessonManifest(document, lesson.presentation).sections[0].steps[1].text, '自分で編集した質問だよ。');
+});
+
+test('broken transitions, duplicate speech IDs and removed operation waits are rejected', () => {
+    const lesson = lessons[0], transition = structuredClone(lesson.document), duplicate = structuredClone(lesson.document);
+    transition.scenes.motivation.pop();
+    assert.throws(() => lessonManifest(transition, lesson.presentation), /missing section transition/);
+    duplicate.scenes.motivation.splice(4, 0, duplicate.scenes.motivation[3]);
+    assert.throws(() => lessonManifest(duplicate, lesson.presentation), /Duplicate utterance/);
+    for (const lesson of lessons.filter(l => Object.keys(l.presentation.operationWaits).length)) {
+        const document = structuredClone(lesson.document);
+        for (const id of sectionIds) document.scenes[id] = document.scenes[id].filter((a: any) => !a.broadcastMessageAndWait);
+        assert.throws(() => lessonManifest(document, lesson.presentation), /Lost real operation wait/);
+    }
+});
+
+test('the whole course preserves every scene and connects units in order', () => {
+    const {document, waits} = combineCourse(course, lessons);
+    assert.equal(Object.keys(document.scenes).length, lessons.length * 4);
+    for (const [i, lesson] of lessons.entries()) {
+        const last = document.scenes[lesson.entry.id + '__more'].at(-1);
+        if (i < lessons.length - 1) assert.equal(last.goto, lessons[i + 1].entry.id + '__motivation');
+        else assert.ok(!last.goto);
+    }
+    assert.equal(Object.keys(waits).length, lessons.reduce((sum, l) => sum + Object.keys(l.presentation.operationWaits).length, 0));
+});
+
+test('shared practice blocks and broadcast receivers retain matching references after isolation', () => {
+    const fixture = {blocks: {hat: {next: 'send', fields: {BROADCAST_OPTION: ['go', 'msg']}},
+        send: {parent: 'hat', inputs: {BROADCAST_INPUT: [1, [11, 'go', 'msg']]}}},
+        broadcasts: {msg: 'go'}, variables: {score: ['得点', 0]}, lists: {}, comments: {}};
+    const first = isolatePractice(fixture, 'first:'), second = isolatePractice(fixture, 'second:');
+    assert.equal(first.blocks['first:hat'].next, 'first:send');
+    assert.deepEqual(first.blocks['first:hat'].fields.BROADCAST_OPTION, ['first:go', 'first:msg']);
+    assert.deepEqual(first.blocks['first:send'].inputs.BROADCAST_INPUT[1], [11, 'first:go', 'first:msg']);
+    assert.equal(first.broadcasts['first:msg'], 'first:go');
+    assert.notEqual(first.broadcasts['first:msg'], second.broadcasts['second:msg']);
+    assert.equal(fixture.blocks.hat.next, 'send');
+});
+
+test('every SB3 embeds its exact source, source-first workspace, direct start and only real actors/practice', async () => {
+    const build = await readJSON('docs/work/dsl-build-manifest.json');
+    assert.equal(build.artifacts.length, lessons.length + 1);
+    for (const artifact of build.artifacts) {
+        const source = await readFile(path.join(root, artifact.source), 'utf8');
+        const bytes = await readFile(path.join(root, 'docs/work', artifact.filename));
+        assert.equal(sha(bytes), artifact.sha256); assert.equal(bytes.length, artifact.bytes);
+        assert.equal(sha(source), artifact.sourceSha256);
+        const files = unzipSync(bytes), project = JSON.parse(strFromU8(files['project.json']));
+        const component = project.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4;
+        const sourceName = path.basename(artifact.source);
+        assert.equal(component.application.startup, 'story');
+        assert.deepEqual(component.artifact.resolvedKeymap, {});
+        assert.equal(component.sourceDocuments.entryPath, sourceName);
+        assert.equal(component.sourceDocuments.files[sourceName].source, source);
+        assert.deepEqual(project.targets.map((t: any) => t.name), artifact.targets);
+        assert.ok(!project.targets.some((t: any) => /LibrarySlot|AdvanceCue|Answer[AB]|^Unit\d+$/.test(t.name)));
+        for (const actor of ['Pura', 'Moko']) {
+            const target = project.targets.find((t: any) => t.name === actor);
+            assert.ok(target); assert.deepEqual(target.blocks, {});
+        }
+        const workspace = JSON.parse(strFromU8(files['tw-plus/workspace.json']));
+        assert.deepEqual(workspace, lessonWorkspace(project, 'kamishibai-dsl4', 'file:' + sourceName, project.targets[1].name));
+        const stage = project.targets[0];
+        assert.equal(stage.blocks.titleFlagShow.opcode, 'kubohiroyakamishibai4_kubohiroyakamishibairuntime4__startStory');
+        const waits = Object.values(stage.blocks).filter((b: any) => b.opcode === 'kubohiroyaeditorguide_showAndWait');
+        assert.equal(waits.length, artifact.operationWaits);
+        for (const wait of waits as any[]) assert.ok(['click', 'event:workspace.changed'].includes(wait.inputs.ACTION[1][1]));
+        const runtime = Buffer.from(project.extensionURLs.kubohiroyakamishibai4.split(',')[1], 'base64');
+        assert.equal(sha(runtime), build.app.runtimeSha256);
+        assert.match(runtime.toString(), /Kamishibai capabilities: direct-story-start-v1/);
+        for (const target of project.targets) for (const asset of [...target.costumes, ...target.sounds]) assert.ok(files[asset.md5ext]);
+    }
+});
