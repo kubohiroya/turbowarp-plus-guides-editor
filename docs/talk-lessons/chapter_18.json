@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "id": "chapter_18",
+  "title": "一つのスクリプトに集中",
+  "summary": "一つのスクリプトを個別の画面で開き、処理に集中できます。",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.png",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.png",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "ほかの処理が多くて、いま見ているスクリプトが埋もれる。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.png",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "ほかのコードを削除したいのではなく、注目する部分を別に見たいんだね？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "うん。ほかの処理は残して、今読むスクリプトだけに集中したい。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "一つのスクリプトを個別の画面で開き、処理に集中できます。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "注目するかたまりと周囲のコードを分けて読める。編集可能かは開いた画面の状態で確かめよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "「一つのスクリプトに集中」の操作方法を教えて。自分でもエディタを操作して確かめたいな。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "とびだすガイドをオンにすると、実際の作品に「関数れんしゅう」と案内役のスプライトを追加するよ。既に編集中の作品を保存してから練習しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "自由配置でスクリプトを右クリックし「このスクリプトを個別の画面で編集する」を選ぶ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "詳しい操作手順 1",
+              "url": "../features/sprites/#functions"
+            },
+            {
+              "label": "詳しい操作手順 2",
+              "url": "../features/blocks/#context-menu"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "「gキーが押されたとき」のかたまりの右クリックから個別表示を探そう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "編集できる画面の切り替えと、作品中のスクリプトが実行される条件は別。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.png",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "詳しい操作手順 1",
+              "url": "../features/sprites/#functions"
+            },
+            {
+              "label": "詳しい操作手順 2",
+              "url": "../features/blocks/#context-menu"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

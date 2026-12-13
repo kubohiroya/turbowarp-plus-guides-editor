@@ -7,10 +7,10 @@ import type {DialogueLine} from './dialogue.ts';
 const guideRoot = '../features/';
 const recommended = [1, 6, 7, 19, 24, 36, 45, 53];
 const clickGuides: Record<number, {target: string; message: string}> = {
-  1: {target: 'project.search', message: '上の作品検索をクリック。作品の中を探す入口だよ。'},
+  1: {target: 'project.search', message: 'エディタ上部の作品全体からのキーワード検索欄をクリックしよう。キーワードを入力する入口だよ。'},
   3: {target: 'code.workspace', message: 'ここが選んだスプライトのコード領域。空いている場所をクリックしてみよう。'},
   4: {target: 'sprite.list', message: 'この一覧から編集するスプライトを選ぶよ。関数れんしゅうを探してみよう。'},
-  24: {target: 'project.search', message: '作品検索は上の欄。ここをクリックして、得点などの名前を入力できるよ。'},
+  24: {target: 'project.search', message: 'エディタ上部の作品全体からのキーワード検索欄をクリックし、キーワードとして「点数」と入力してみよう。今はクリックの操作を待つよ。'},
   53: {target: 'project.search', message: 'いまプラが指しているのは作品検索。ここをクリックすれば案内が終わるよ。'}
 };
 const editGuide = new Set([10, 54]);
@@ -159,7 +159,7 @@ export async function createPlusLibrary(storyRoot: string, surface: Surface) {
       ? ['おすすめの次へ', chapter(recommended[shortcut + 1])] : ['おすすめ8章へ戻る', 'recommended']);
 
     const resultOptions = options(c.id + '_result', optionsForResult, -31);
-    await svg(recap, backdrop('できるようになったこと', tag, '別の章からでも、いつでも練習できます。') +
+    await svg(recap, backdrop('操作と結果を確認する', tag, c.guide ? '案内の終了と課題の達成は別です。操作と結果を確認しましょう。' : '別の章からでも、いつでも練習できます。') +
       '<rect x="16" y="89" width="448" height="95" rx="12" fill="white"/>' +
       resultText(c.result, text) + resultOptions.artwork);
     const example = examples[c.number];
@@ -189,7 +189,7 @@ export async function createPlusLibrary(storyRoot: string, surface: Surface) {
     scenes[c.id] = [...clearSlots, {stage: learn}, ...readBoard(), ...cast(),
       ...say(exchange, 'library_' + c.id), {goto: exampleScene}];
     const practiceOptions = options(c.id + '_try', [['結果を見る', c.id + '_result'], ['この分野の章を選ぶ', 'topic_' + c.topic]], -40);
-    const practiceNote = c.guide ? 'Guideを飛ばすには、ステージに戻ってSpace。' : '操作例や練習が終わったら「結果を見る」。';
+    const practiceNote = c.guide ? '案内を省略するには、ステージの余白を押してX。' : '操作例や練習が終わったら「結果を見る」。';
     await svg(tryIt, backdrop(c.mode, tag, practiceNote) +
       '<rect x="16" y="89" width="448" height="95" rx="12" fill="white"/>' + resultText(c.practice, text) +
       (c.guide ? '' : practiceOptions.artwork));
@@ -233,7 +233,7 @@ export async function writeLibraryIndex(storyRoot: string, output: string) {
     topic.chapters.map(number => {
       const c = chapters[number - 1];
       return '<article id="chapter-' + chapterNumber(number) + '"><h3>' + chapterNumber(number) + ' ' + escape(c.title) + '</h3><p>' +
-        escape(c.practice) + '</p><p class="refs">' + c.references.map((link, i) =>
+        escape(c.practice) + '</p><p><a href="../talk-lessons/index.html#chapter-' + chapterNumber(number) + '">会話形式の講座を開く</a></p><p class="refs">' + c.references.map((link, i) =>
           '<a href="' + (link.startsWith('https://') ? escape(link) : guideRoot + escape(link)) + '">機能ガイド ' + (i + 1) + '</a>').join(' · ') + '</p></article>';
     }).join('\n') + '</section>').join('\n');
   await writeFile(path.join(output, 'plus-library-index.html'), `<!doctype html>

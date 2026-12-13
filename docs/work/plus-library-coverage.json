@@ -11,11 +11,11 @@
     45,
     53
   ],
-  "totalDialogueSeconds": 1250,
+  "totalDialogueSeconds": 1347,
   "coverage": [
     {
       "chapter": 1,
-      "title": "こんな場面で助かる",
+      "title": "エディターで修正箇所を探して確かめる",
       "references": [
         "search/#project-search",
         "workspace/#split-panes",
@@ -131,7 +131,8 @@
       "title": "別のスプライトにコピー",
       "references": [
         "blocks/#script-selection",
-        "blocks/#arrange"
+        "blocks/#arrange",
+        "blocks/#copy-palette-groups"
       ],
       "mode": "画面で試す"
     },
@@ -195,7 +196,8 @@
       "title": "関数のつながりを見る",
       "references": [
         "sprites/#functions",
-        "blocks/#context-menu"
+        "blocks/#context-menu",
+        "sprites/#call-graph"
       ],
       "mode": "画面で試す"
     },
@@ -234,7 +236,7 @@
     },
     {
       "chapter": 24,
-      "title": "作品全体から探す",
+      "title": "作品全体からのキーワード検索",
       "references": [
         "search/#project-search",
         "search/#search-scope"
@@ -281,7 +283,8 @@
       "title": "カタログから拡張を追加",
       "references": [
         "open/#extensions",
-        "feature-map/#catalog"
+        "feature-map/#catalog",
+        "blocks/#palette-add-extension"
       ],
       "mode": "操作例で確認"
     },
@@ -308,7 +311,8 @@
       "title": "文書とコードを並べて直す",
       "references": [
         "documents/#documents",
-        "documents/#yaml-tabs"
+        "documents/#yaml-tabs",
+        "documents/#vscode"
       ],
       "mode": "操作例で確認"
     },
@@ -325,7 +329,8 @@
       "chapter": 34,
       "title": "動かない理由を調べる",
       "references": [
-        "screen/#extension-controls"
+        "screen/#extension-controls",
+        "screen/#debugger"
       ],
       "mode": "操作例で確認"
     },
@@ -353,7 +358,8 @@
       "title": "保存とコピーを使い分ける",
       "references": [
         "save/#save",
-        "screen/#file-menu"
+        "screen/#file-menu",
+        "save/#rename"
       ],
       "mode": "操作例で確認"
     },
@@ -407,7 +413,8 @@
       "references": [
         "git/#sb3-toolchain",
         "git/#project-folder",
-        "github/#migrate"
+        "github/#migrate",
+        "github/#starter"
       ],
       "mode": "操作例で確認"
     },
@@ -415,7 +422,9 @@
       "chapter": 44,
       "title": "フォルダと外部編集を見る",
       "references": [
-        "git/#project-folder"
+        "git/#project-folder",
+        "git/#external-changes",
+        "git/#folder-files"
       ],
       "mode": "操作例で確認"
     },
@@ -434,7 +443,8 @@
       "references": [
         "git/#local-git",
         "github/#edit",
-        "github/#commit"
+        "github/#commit",
+        "github/#commit-author"
       ],
       "mode": "操作例で確認"
     },
@@ -455,7 +465,8 @@
       "references": [
         "github/#migrate",
         "git/#github-sync",
-        "git/#open-remote"
+        "git/#open-remote",
+        "git/#connection-methods"
       ],
       "mode": "操作例で確認"
     },
@@ -464,7 +475,8 @@
       "title": "手元とGitHubを同期する",
       "references": [
         "git/#github-sync",
-        "github/#push"
+        "github/#push",
+        "github/#push-without-connection"
       ],
       "mode": "操作例で確認"
     },
@@ -473,7 +485,9 @@
       "title": "変更を見てもらう",
       "references": [
         "github/#pull-request",
-        "git/#pull-request-review"
+        "git/#pull-request-review",
+        "git/#send-review",
+        "github/#check-project"
       ],
       "mode": "操作例で確認"
     },
@@ -482,7 +496,8 @@
       "title": "確認して変更を取り込む",
       "references": [
         "github/#merge",
-        "github/#trouble"
+        "github/#trouble",
+        "github/#after-merge"
       ],
       "mode": "操作例で確認"
     },
@@ -512,16 +527,21 @@
         "editor-guide/#targets",
         "editor-guide/#blocks",
         "editor-guide/#results",
-        "editor-guide/#editing"
+        "editor-guide/#editing",
+        "editor-guide/#next-lesson"
       ],
       "mode": "Guideで体験"
     },
     {
       "chapter": 55,
-      "title": "AIに相談する入口を作る",
+      "title": "AIに作品の修正を相談する",
       "references": [
         "screen/#ai-agents",
-        "feature-map/#availability"
+        "feature-map/#availability",
+        "screen/#ai-project-edit",
+        "git/#external-changes",
+        "github/#agent",
+        "testing/#workflow"
       ],
       "mode": "画面で試す"
     },

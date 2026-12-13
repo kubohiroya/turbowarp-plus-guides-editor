@@ -11,9 +11,9 @@
 <header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../index.en.html">Feature guide</a> › 2. Screen layout and menus · <a href="index.html" hreflang="ja" lang="ja">日本語</a></p>
-<p class="eyebrow">Feature guide 2/14 · Updated November 27, 2026</p>
+<p class="eyebrow">Feature guide 2/14 · Updated December 13, 2026</p>
 <h1>Screen layout and menus</h1>
-<p class="lead">In the menu bar at the very top, project operations are grouped in the "File" and "Edit" menus, and the Run view, Git, recording, debugging and extension controls are gathered on the right.</p>
+<p class="lead">In the menu bar at the very top, project operations are grouped in the "File" and "Edit" menus, and the Run view, Git, recording, debugging and extension controls are gathered on the right.</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">Choose a Pura and Moko lesson (Japanese)</a></p>
 <nav class="topic-nav" aria-label="Feature guide topics">
 <ul>
 <li><a href="../open/index.en.html">Open projects</a></li>
@@ -45,7 +45,7 @@
 <li><a href="#sprite-restore">Restore deleted sprites</a></li>
 <li><a href="#ai-agents">AI agent services and apps</a></li>
 <li><a href="#debugger">Pause and inspect a running script</a></li>
-</ol>
+<li><a href="#pair-programming">2.7 Work in a pair and choose an account</a></li><li><a href="#ai-project-edit">2.8 Ask AI to edit a project and check the changes</a></li></ol>
 </nav>
 
 <section id="menu-bar">
@@ -169,10 +169,12 @@
 <p>To work in the classic Scratch layout, reopen the editor with <code>twPlusStandardLayout=0</code> added to its URL. The Run view and sprite list sit to the right of the code area, and the button for adding extensions appears at the bottom left.</p>
 
 </section>
+<section id="pair-programming"><h2>2.7 Work in a pair and choose an account</h2><ol><li>Open a Git project folder and select the pair-programming button in the top bar.</li><li>Add each person's GitHub account and verify the name and email used for commits. Joining a pair and authorizing push are separate.</li><li>Choose a driver and navigator and agree on one goal. The driver operates the editor and explains the intent; the navigator checks the target and expected result.</li><li>When swapping roles, choose whether to continue, record the work first, or record it and switch to an existing branch. Explain what changed, what was checked and what comes next.</li><li>Before committing, inspect the selected changes, participants, work interval, representative and actual commit text. Check the destination and account separately before pushing.</li></ol><p>The avatar menu also manages accounts for individual work. The pair representative is separate from the current driver. Hiding the screen pauses the session; choose Resume after returning. Review names and email addresses before exporting the timeline. Signing out does not delete the project or existing commits. Editor sign-out, revoking GitHub authorization and signing out of GitHub in the browser are separate operations.</p><p>This feature supports two people working on the same computer. It does not synchronize independent workspaces or provide remote simultaneous editing. Authentication options depend on the host.</p></section>
+<section id="ai-project-edit"><h2>2.8 Ask AI to edit a project and check the changes</h2><ol><li>Stop the project and save pending edits. Keep a recoverable version before starting the change.</li><li>Check which project folder the AI can access and which files it may edit. Opening an AI service alone does not grant access to local files or browser storage.</li><li>Specify the change and acceptance check, such as “Change the star count from five to six when G is pressed; keep spacing and disappearance behavior unchanged.” Define separately whether saving, committing, pushing or publishing is requested.</li><li>Read the external-change notice and inspect the diff. If Editor also has unsaved changes, preserve both versions and reconcile them before reloading.</li><li>Reload the updated project and perform the specified operation. Re-run relevant tests. If a check fails, provide the failure when asking for a correction.</li><li>Commit the intended changes only. Review the destination and content before pushing or publishing.</li></ol><p>AI-produced changes still require your diff and behavior checks. See <a href="../git/index.en.html#external-changes">external changes</a>, <a href="../github/index.en.html#agent">asking for Git operations</a> and <a href="../testing/index.en.html#workflow">tests</a>.</p></section>
 <nav class="pager" aria-label="Previous and next pages">
 <a class="prev" href="../open/index.en.html"><small>Previous</small>1. Open projects and prepare extensions</a>
 <a class="next" href="../sprites/index.en.html"><small>Next</small>3. Edit sprites and the Stage</a>
 </nav>
 </main>
 <footer><a href="../../">Home</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en">Open the editor</a><p>An independent TurboWarp fork. Screens and behavior are as of the time of capture. The current build is listed in <a href="https://kubohiroya.github.io/turbowarp-plus-editor/build-info.json">build-info.json</a>.</p></footer>
-</body></html>
+<script src="../guide-navigation.js" defer></script></body></html>

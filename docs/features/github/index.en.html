@@ -11,9 +11,9 @@
 <header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../index.en.html">Feature guide</a> › 12. Develop projects on GitHub · <a href="index.html" hreflang="ja" lang="ja">日本語</a></p>
-<p class="eyebrow">Feature guide 12/14 · Updated November 27, 2026</p>
+<p class="eyebrow">Feature guide 12/14 · Updated December 13, 2026</p>
 <h1>Develop projects on GitHub</h1>
-<p class="lead">Manage a project folder on GitHub, and move edits, commits, and reviews forward with issues and working branches. Check project diffs and commit in the editor, and create pull requests on GitHub or in an editor with a GitHub connection (a web build with a connection target set up, or a supported Desktop app).</p>
+<p class="lead">Manage a project folder on GitHub, and move edits, commits, and reviews forward with issues and working branches. Check project diffs and commit in the editor, and create pull requests on GitHub or in an editor with a GitHub connection (a web build with a connection target set up, or a supported Desktop app).</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">Choose a Pura and Moko lesson (Japanese)</a></p>
 <nav class="topic-nav" aria-label="Feature guide topics">
 <ul>
 <li><a href="../open/index.en.html">Open projects</a></li>
@@ -167,9 +167,7 @@
 <a href="../images/en/current-git-commit.png"><img src="../images/en/current-git-commit.png" width="1440" height="960" alt="Commit saved changes in Local Git. The diff of the Cat's code is open, only project.source.json is selected, and a commit message is entered." loading="lazy"></a>
 <figcaption>The project data is selected with "Include in commit" from the diff of the Cat's code, and a commit message is entered in the fixed box at the lower left. Changes such as README.md stay in your working folder.</figcaption>
 </figure>
-<h3 id="commit-author">Set the commit author</h3>
-<p>For the commit author, the project repository's <code>user.name</code> and <code>user.email</code> take priority. In builds where Desktop passes Git's global author settings to the editor, those settings are used when the repository has no author information.</p>
-<p>If the author is shown as not set, open the project repository in a terminal and set your name and email address for that repository. For a public repository, you can also use the <code>noreply</code> address shown in your GitHub account settings. After setting them, click "Refresh local status" and commit again.</p>
+<h3 id="commit-author">Set the commit author</h3><p>Before committing, check the name and email that will actually be recorded. When an account is selected, its identity is used; during a pair session, also check the representative account. Changing the driver does not by itself change the representative. Existing commits keep their original authors.</p><p>When using conventional Git author configuration, check the repository's <code>user.name</code> and <code>user.email</code>. A supported Desktop host can supply global settings when repository settings are absent. For a public repository you may use the noreply address shown by GitHub. Refresh local status after changing the settings.</p>
 <pre><code>git config --local user.name "Your Name"
 git config --local user.email "you@example.com"</code></pre>
 <p><a href="../git/index.en.html#local-git">Check changes and history with local Git</a> · <a href="../git/index.en.html#block-diff">Compare project changes as blocks</a></p>
@@ -238,6 +236,7 @@ git config --local user.email "you@example.com"</code></pre>
 <p>Locally, switch to <code>main</code> from the branch name in the menu bar, bring in the latest with <a href="#push">pull</a>, and reopen the project with "Reload Project".</p>
 <p><a href="../git/index.en.html#pull-request-review">Review pull requests script by script</a></p>
 
+<h3 id="after-merge">Reopen the merged version in Editor</h3><ol><li>Open the merged PR and check its target branch and merge commit. Reload the PR information if needed.</li><li>Stop the project and save and record your current work. Switch to the target branch, fetch and pull. If the histories diverge, resolve that condition before proceeding.</li><li>Reload the project and check the branch and commit of the version opened in Editor. A branch may have advanced beyond the merge; distinguish the merge commit, the local branch and the opened version. Check the project's behavior too.</li></ol><p>Merging on GitHub does not automatically replace the project already displayed in Editor.</p>
 </section>
 
 <section id="release">
@@ -284,4 +283,4 @@ git config --local user.email "you@example.com"</code></pre>
 </nav>
 </main>
 <footer><a href="../../">Home</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en">Open the editor</a><p>An independent TurboWarp fork. Screens and behavior are as of the time of capture. The current build is listed in <a href="https://kubohiroya.github.io/turbowarp-plus-editor/build-info.json">build-info.json</a>.</p></footer>
-</body></html>
+<script src="../guide-navigation.js" defer></script></body></html>

@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "id": "chapter_54",
+  "title": "案内付きの作品を作る",
+  "summary": "Guideブロックで操作場所と待つ操作を指定し、結果に応じて案内を続けられます。",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.png",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.png",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "自分の作品でも「ここを変えてね」と言えるようにしたい！",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.png",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "待ちたいのはコードの変更かな。それとも課題の正解まで確認したい？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "まずコードが変わるまで待ちたい。正解の確認は別に必要なんだね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Guideブロックで操作場所と待つ操作を指定し、結果に応じて案内を続けられます。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "変化の通知と正しい答えかどうかは別。結果に応じて次へ、再試行、スキップを用意する。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "「案内付きの作品を作る」の操作方法を教えて。自分でもエディタを操作して確かめたいな。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "とびだすガイドをオンにすると、実際の作品に「関数れんしゅう」と案内役のスプライトを追加するよ。既に編集中の作品を保存してから練習しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "「エディター案内」ブロックで、登録済みの対象名と待つ操作を指定する。コードの変更は対象 code.workspace、操作 event:workspace.changed を指定する。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "詳しい操作手順 1",
+              "url": "../features/editor-guide/#targets"
+            },
+            {
+              "label": "詳しい操作手順 2",
+              "url": "../features/editor-guide/#blocks"
+            },
+            {
+              "label": "詳しい操作手順 3",
+              "url": "../features/editor-guide/#results"
+            },
+            {
+              "label": "詳しい操作手順 4",
+              "url": "../features/editor-guide/#editing"
+            },
+            {
+              "label": "詳しい操作手順 5",
+              "url": "../features/editor-guide/#next-lesson"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "「エディター案内」カテゴリのブロックを講座用スプライトへ置き、対象を code.workspace、待つ操作を event:workspace.changed にしよう。案内ブロックを実行してから練習用ブロックの値を変え、案内が閉じるか確かめるね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "案内の結果を completed・cancelled・unavailable で分けよう。次の教材のボタンも表示できるが、押しただけでは課題の達成にはならない。作品の停止や切り替えでは案内を解除する。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.png",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "詳しい操作手順 1",
+              "url": "../features/editor-guide/#targets"
+            },
+            {
+              "label": "詳しい操作手順 2",
+              "url": "../features/editor-guide/#blocks"
+            },
+            {
+              "label": "詳しい操作手順 3",
+              "url": "../features/editor-guide/#results"
+            },
+            {
+              "label": "詳しい操作手順 4",
+              "url": "../features/editor-guide/#editing"
+            },
+            {
+              "label": "詳しい操作手順 5",
+              "url": "../features/editor-guide/#next-lesson"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

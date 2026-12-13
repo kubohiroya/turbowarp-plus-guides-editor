@@ -1,0 +1,59 @@
+// SPDX-License-Identifier: MPL-2.0
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {unzipSync} from 'fflate';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const output = path.join(root, 'docs/talk-lessons');
+const read = async (file: string) => JSON.parse(await readFile(file, 'utf8'));
+const index = await read(path.join(output, 'index.json'));
+assert.equal(index.lessons.length, 56);
+const referenceFiles = new Map<string, string>();
+const sprites = new Set<string>();
+let references = 0, steps = 0;
+for (const item of index.lessons) {
+    const lesson = await read(path.join(output, item.file));
+    assert.equal(item.id, lesson.id); assert.equal(item.title, lesson.title); assert.equal(item.summary, lesson.summary);
+    assert.deepEqual(lesson.sections.map((section: any) => section.id), ['motivation', 'feature', 'practice', 'more']);
+    assert.deepEqual(lesson.sections[0].steps.slice(0, 3).map((step: any) => step.actor), ['moko', 'pura', 'moko']);
+    assert.ok(lesson.sections[1].steps.some((step: any) => step.actor === 'moko' && /[？?]|教えて/.test(step.text)));
+    const seen = new Set(); sprites.add(lesson.sprite);
+    for (const actor of Object.values(lesson.actors) as any[]) {
+        sprites.add(actor.sprite); await readFile(path.join(output, actor.icon));
+    }
+    for (const section of lesson.sections) {
+        assert.ok(section.steps.length, item.file);
+        for (const step of section.steps) {
+            assert.ok(!seen.has(step.id), item.file + ':' + step.id); seen.add(step.id); steps++;
+            assert.ok(step.text && lesson.actors[step.actor]);
+            for (const actor of ['pura', 'moko']) assert.ok(step.placement[actor]?.target);
+            assert.deepEqual(step.placement.pura, step.placement.moko, item.file + ': companions must share an anchor');
+            if (step.stamp) {assert.ok(step.stamp.alt); await readFile(path.join(output, step.stamp.src));}
+            for (const link of step.links || []) {
+                references++;
+                if (link.url.startsWith('https://')) continue;
+                const [name, id] = link.url.split('#');
+                const file = path.resolve(output, name, name.endsWith('/') ? 'index.html' : '');
+                if (!referenceFiles.has(file)) referenceFiles.set(file, await readFile(file, 'utf8'));
+                assert.ok(!id || referenceFiles.get(file)!.includes('id="' + id + '"'), `${item.file}: ${link.url}`);
+            }
+        }
+    }
+}
+for (const sprite of sprites) {
+    const files = unzipSync(await readFile(path.join(output, sprite)));
+    const target = JSON.parse(new TextDecoder().decode(files['sprite.json']));
+    assert.equal(target.isStage, false); assert.ok(target.name);
+    for (const asset of [...target.costumes, ...target.sounds]) assert.ok(files[asset.md5ext]?.length, sprite);
+}
+const manifest = await read(path.join(output, 'build-manifest.json'));
+for (const [base, records] of [[root, manifest.sources], [output, manifest.files]] as const) {
+    for (const [file, hash] of Object.entries(records)) {
+        assert.equal(createHash('sha256').update(await readFile(path.join(base, file))).digest('hex'), hash, file);
+    }
+}
+console.log(JSON.stringify({lessons: index.lessons.length, sections: index.lessons.length * 4, steps, references, sprites: sprites.size,
+    scope: '教材データ・画像・sprite3・内部参照・生成物の照合。全章の実操作を検証した記録ではない。'}, null, 2));

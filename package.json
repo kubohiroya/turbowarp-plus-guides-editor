@@ -7,7 +7,9 @@
   },
   "scripts": {
     "prepare:app": "node scripts/prepare.ts",
-    "build": "node scripts/build.ts",
+    "build": "node scripts/build.ts && node scripts/build-talk-lessons.ts",
+    "build:talk": "node scripts/build-talk-lessons.ts",
+    "check:talk": "node scripts/check-talk-lessons.ts",
     "preview": "node scripts/preview.mjs"
   },
   "dependencies": {

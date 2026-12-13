@@ -14,7 +14,8 @@ const mime = {
   '.txt': 'text/plain; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
-  '.sb3': 'application/octet-stream'
+  '.sb3': 'application/octet-stream',
+  '.sprite3': 'application/octet-stream'
 };
 
 createServer(async (request, response) => {
@@ -25,6 +26,7 @@ createServer(async (request, response) => {
   try {
     const url = new URL(request.url, 'http://localhost');
     const pathname = decodeURIComponent(url.pathname);
+    if (pathname.startsWith('/talk-lessons/')) response.setHeader('Access-Control-Allow-Origin', '*');
     const local = path.resolve(root, '.' + pathname);
     const relative = path.relative(root, local);
     if (relative.startsWith('..') || path.isAbsolute(relative)) {
