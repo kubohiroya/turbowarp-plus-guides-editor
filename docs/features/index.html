@@ -29,7 +29,7 @@
 <h2>プラとモコの講座で試す</h2>
 <p>7分野・56章を、動機・機能・使い方・補足の順で学べます。会話を読み返しながら、実際のEditorで操作を試せます。</p>
 <p><a href="../talk-lessons/index.html">会話形式の講座を選ぶ</a></p><p><a href="../work/plus-library-index.html">紙芝居の全56章とガイドの対応</a> · <a href="../work/plus-library-4.0.sb3" download>紙芝居のSB3をダウンロード</a></p>
-<p>SB3をTurboWarp Plus Editorで開き、実行画面を表示して緑の旗を押すと目次が出ます。</p>
+<p><a data-tutorial-project="../work/plus-library-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fplus-library-4.0.sb3">エディタで教材を開いて再生</a>。読み込みが終わると自動的に再生を開始します。実行画面を表示すると目次を選べます。</p>
 </section>
 <h2 id="tutorial">ボールのデモで試す</h2>
 <p>Scratchを少し触ったことがある方向けに、画面の切り替えやリストの編集、コードのコピーを実際の画面とサンプルSB3で紹介します。<a href="ball-demo/">日本語</a> · <a href="ball-demo/index.en.html" hreflang="en" lang="en">English</a></p>
@@ -231,4 +231,5 @@
 </script>
 </main>
 <footer><a href="../">トップへ</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja">エディターを開く</a><p>独立したTurboWarpフォーク。画面・仕様は撮影時点のものです。現在の配信元は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/build-info.json">配信バージョン</a>で確認できます。</p></footer>
+<script data-tutorial-local-links>if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)){for(const link of document.querySelectorAll('[data-tutorial-project]')){const url=new URL(new URL(location.href).searchParams.get('editor')||'/editor.html',location.href);if(!['http:','https:'].includes(url.protocol)||!['localhost','127.0.0.1','[::1]'].includes(url.hostname))continue;for(const [key,value] of new URL(link.href).searchParams)if(!url.searchParams.has(key))url.searchParams.set(key,value);url.searchParams.set('project_url',new URL(link.dataset.tutorialProject,location.href).href);link.href=url.href;}}</script>
 </body></html>
