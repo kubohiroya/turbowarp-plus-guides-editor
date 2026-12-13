@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "id": "chapter_01",
+  "title": "エディターで修正箇所を探して確かめる",
+  "summary": "作品の修正箇所を検索し、コードと動作と差分を確認できます。",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.png",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.png",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "星あつめゲーム。直したいけど、得点のブロックがどこか忘れちゃった。",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.png",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "まず調べたいのは、得点の値かな。それとも得点を変えるブロックの場所かな？",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "得点を変えるブロックの場所を探して、修正した動きも確認したい。",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "作品の修正箇所を検索し、コードと動作と差分を確認できます。",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "コードと実行画面を並べれば、直した結果がすぐ見える。あとでブロックの差分も読める。",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "「エディターで修正箇所を探して確かめる」の操作方法を教えて。自分でもエディタを操作して確かめたいな。",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "とびだすガイドをオンにすると、実際の作品に「関数れんしゅう」と案内役のスプライトを追加するよ。既に編集中の作品を保存してから練習しよう。",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "エディタ上部の検索欄に、探したいブロックで使うキーワードを入力する。検索結果から、そのスプライトのコードを開けるよ。",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "詳しい操作手順 1",
+              "url": "../features/search/#project-search"
+            },
+            {
+              "label": "詳しい操作手順 2",
+              "url": "../features/workspace/#split-panes"
+            },
+            {
+              "label": "詳しい操作手順 3",
+              "url": "../features/git/#block-diff"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "まずエディタ上部の検索欄をクリックして、探したいブロックで使う語句を入力しよう。会話の横にある実際のコード画面で、検索結果から修正先を開けるよ。",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "作品が大きくなっても、探す・試す・確かめるを同じエディターで続けられる。",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.png",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "詳しい操作手順 1",
+              "url": "../features/search/#project-search"
+            },
+            {
+              "label": "詳しい操作手順 2",
+              "url": "../features/workspace/#split-panes"
+            },
+            {
+              "label": "詳しい操作手順 3",
+              "url": "../features/git/#block-diff"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

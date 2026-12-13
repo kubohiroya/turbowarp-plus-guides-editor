@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "id": "chapter_32",
+  "title": "文書とコードを並べて直す",
+  "summary": "作品内の文書とコードを並べて編集し、保存先を確認できます。",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.png",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.png",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "紙芝居の台本と、呼び出すコードを見比べたい。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.png",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "変更したい台本は作品の中？ 手元の外部ファイル？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "まず作品の中の台本を編集したい。外部ファイルとの違いも知りたい。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "作品内の文書とコードを並べて編集し、保存先を確認できます。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "作品内の文書・ブロック・外部原文には異なる保存先がある。対応するDesktop環境では外部編集の入口もある。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "「文書とコードを並べて直す」の操作方法を教えて。自分でもエディタを操作して確かめたいな。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "とびだすガイドをオンにすると、実際の作品に「関数れんしゅう」と案内役のスプライトを追加するよ。既に編集中の作品を保存してから練習しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "対応する作品内文書のYAMLタブを開く。必要ならコードとペインを分けて並べる。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "詳しい操作手順 1",
+              "url": "../features/documents/#documents"
+            },
+            {
+              "label": "詳しい操作手順 2",
+              "url": "../features/documents/#yaml-tabs"
+            },
+            {
+              "label": "詳しい操作手順 3",
+              "url": "../features/documents/#vscode"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "変更したいのがSB3内の台本か、手元の外部ファイルかを先に決めよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "保存先を確認してから編集する。外部のVS Code連携はホストの対応条件を確認しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.png",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "詳しい操作手順 1",
+              "url": "../features/documents/#documents"
+            },
+            {
+              "label": "詳しい操作手順 2",
+              "url": "../features/documents/#yaml-tabs"
+            },
+            {
+              "label": "詳しい操作手順 3",
+              "url": "../features/documents/#vscode"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

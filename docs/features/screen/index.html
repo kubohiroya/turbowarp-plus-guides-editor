@@ -11,9 +11,9 @@
 <header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../">機能ガイド</a> › 2. 画面の構成とメニュー · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
-<p class="eyebrow">機能ガイド 2/14 · 2026年11月27日更新</p>
+<p class="eyebrow">機能ガイド 2/14 · 2026年12月13日更新</p>
 <h1>画面の構成とメニュー</h1>
-<p class="lead">最上段のメニューバーでは、作品の操作を「ファイル」「編集」メニューに、実行画面・Git・録画・デバッグと拡張の操作を右側にまとめています。</p>
+<p class="lead">最上段のメニューバーでは、作品の操作を「ファイル」「編集」メニューに、実行画面・Git・録画・デバッグと拡張の操作を右側にまとめています。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
 <nav class="topic-nav" aria-label="機能ガイドの分野">
 <ul>
 <li><a href="../open/">作品を開く</a></li>
@@ -45,7 +45,7 @@
 <li><a href="#sprite-restore">複数スプライトの復元</a></li>
 <li><a href="#ai-agents">AIエージェントのサービスとアプリ</a></li>
 <li><a href="#debugger">処理を止めて調べる（デバッガー）</a></li>
-</ol>
+<li><a href="#pair-programming">2.7 二人で作業し、アカウントを選ぶ</a></li><li><a href="#ai-project-edit">2.8 AIに作品の修正を依頼し、変更を確認する</a></li></ol>
 </nav>
 
 <section id="menu-bar">
@@ -123,7 +123,7 @@
 <tr><th scope="row">検索と置換</th><td>Ctrl+Shift+F</td><td>⇧⌘F</td></tr>
 <tr><th scope="row">保存（左ドロワーの表示に応じて）</th><td>Ctrl+S</td><td>⌘S</td></tr>
 </tbody></table></div>
-<ul><li>「元に戻す」「繰り返し」は、操作中のコード画面の履歴に対して働きます。</li><li>「切り取り」「コピー」は、コード画面で選んだブロックに対して働きます。「貼り付け」は、コピーしたブロックがあるときに選べます。</li><li>「検索と置換」は、<a href="../search/#project-search">作品全体の検索</a>のパネルを開きます。最上段の検索欄と同じパネルで、検索欄に語句が入っていれば「置換後の文字列」の欄に、空なら検索欄にカーソルが移ります。</li><li>「コードブロックの再配置」は、コード画面のスクリプトを並べ直すダイアログを開きます（<a href="../blocks/#arrange">コードを並べ替える・別のスプライトへコピーする</a>）。</li></ul>
+<ul><li>「元に戻す」「繰り返し」は、操作中のコード画面の履歴に対して働きます。</li><li>「切り取り」「コピー」は、コード画面で選んだブロックに対して働きます。「貼り付け」は、コピーしたブロックがあるときに選べます。</li><li>「検索と置換」は、<a href="../search/#project-search">作品全体からのキーワード検索</a>のパネルを開きます。最上段の検索欄と同じパネルで、検索欄に語句が入っていれば「置換後の文字列」の欄に、空なら検索欄にカーソルが移ります。</li><li>「コードブロックの再配置」は、コード画面のスクリプトを並べ直すダイアログを開きます（<a href="../blocks/#arrange">コードを並べ替える・別のスプライトへコピーする</a>）。</li></ul>
 <p>左ドロワーがスプライト一覧のときは、⌘S（WindowsはCtrl+S）でプロジェクト全体を保存します。「プロジェクトフォルダ」を表示しているときは、アクティブなタブのファイルを保存します。どちらに割り当てられているかは、「ファイル」メニューでショートカットが表示されている項目で確かめられます（<a href="../save/#save">プロジェクトの保存とコピーの保存を使い分ける</a>）。</p>
 <figure>
 <a href="../images/current-save-active-tab.png"><img src="../images/current-save-active-tab.png" width="1440" height="960" alt="左ドロワーに「プロジェクトフォルダ」、中央にproject.source.jsonのタブ。ファイルメニューの「アクティブなタブを保存」に ⌘S が表示されている。" loading="lazy"></a>
@@ -169,10 +169,12 @@
 <p>従来のScratch配置で作業するには、エディターのURLに <code>twPlusStandardLayout=0</code> を付けて開き直します。コード領域の右に実行画面とスプライト一覧が並び、左下に拡張を追加するボタンが表示されます。</p>
 
 </section>
+<section id="pair-programming"><h2>2.7 二人で作業し、アカウントを選ぶ</h2><ol><li>Git管理された作品フォルダを開き、上部のペアプログラミングボタンを押します。</li><li>二人がそれぞれGitHubアカウントを追加し、コミットに記録する名前とメールを確認します。参加するための接続と、pushを許可する接続は分けて確認します。</li><li>ドライバーとナビゲーターを選び、今回の目標を一つ決めます。ドライバーはEditorを操作して意図を話し、ナビゲーターは対象と期待する結果を確認します。</li><li>役割を交代するときは、変更を続ける、記録してから交代する、記録して既存ブランチへ移る、から状況に合う方法を選びます。何を変え、何を確かめ、次に何をするかを伝えます。</li><li>コミット前に、対象の変更・参加者・作業区間・代表者と、実際に記録する本文を確認します。pushするときは送信先と使用するアカウントも確認します。</li></ol><p>右上のアバターからは単独利用時のアカウントも選べます。ペアの代表者と、現在のドライバーは別です。画面を非表示にすると休憩になり、戻った後は「再開」を選びます。タイムラインを書き出す前に、含まれる名前やメールを確認してください。サインアウトしても作品や既存コミットは消えません。Editorの利用停止、GitHub側の認可取り消し、ブラウザー上のGitHubからのログアウトは別の操作です。</p><p>この機能は同じPCで一つの作業を進めるためのものです。遠隔同時編集や、各自の独立した作業フォルダを同期する機能ではありません。認証の方法は利用するホストの対応に従います。</p></section>
+<section id="ai-project-edit"><h2>2.8 AIに作品の修正を依頼し、変更を確認する</h2><ol><li>作品を停止し、未保存の変更を保存します。Gitなどで変更前に戻れる区切りを用意します。</li><li>AIがアクセスできる作品フォルダと、変更してよいファイルを確認します。AIサービスを開いただけで、手元のファイルやブラウザー内の保存先を読めるわけではありません。</li><li>「Gで出る星を5個から6個にする。間隔と消える動きは変えない」のように、変更範囲と確認条件を伝えます。保存・コミット・push・公開をどこまで依頼するかも分けて伝えます。</li><li>外部変更の通知と差分を確認します。Editorにも未保存の変更がある場合は、両方の内容を退避してから合わせ、再読み込みします。</li><li>指定した操作で期待どおりに動くか確認し、関係するテストを再実行します。失敗した場合は、その結果を修正依頼に添えます。</li><li>意図した変更だけをコミットします。GitHubへの送信や公開は、対象と内容を確認して実行します。</li></ol><p>AIが作成した変更も、差分と動作を自分で確認します。関連する手順は、<a href="../git/#external-changes">外部変更の反映</a>、<a href="../github/#agent">Git操作の依頼</a>、<a href="../testing/#workflow">自動テスト</a>を参照してください。</p></section>
 <nav class="pager" aria-label="前後のページ">
 <a class="prev" href="../open/"><small>前のページ</small>1. 作品を開き、拡張を準備する</a>
 <a class="next" href="../sprites/"><small>次のページ</small>3. スプライトとステージを編集する</a>
 </nav>
 </main>
 <footer><a href="../../">トップへ</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja">エディターを開く</a><p>独立したTurboWarpフォーク。画面・仕様は撮影時点のものです。現在の配信元は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/build-info.json">配信バージョン</a>で確認できます。</p></footer>
-</body></html>
+<script src="../guide-navigation.js" defer></script></body></html>

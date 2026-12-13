@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "id": "chapter_53",
+  "title": "案内役がエディターに現れる",
+  "summary": "案内役スプライトを実エディタ上に表示し、操作する場所を示せます。",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.png",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.png",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "プラとモコが会話画面の外でしゃべってる！ エディタのどこを操作するか、その場所で教えてもらえるの？",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.png",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "ステージの中の図ではなく、実際の検索欄を案内してほしいのかな？",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "うん。会話を読みながら、その検索欄を自分で操作したい。",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "案内役スプライトを実エディタ上に表示し、操作する場所を示せます。",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "会話は「前」「次」やセクション見出しで移動できる。プラとモコも会話に合わせて移動するよ。エディタの検索欄やブロックは、利用者が実際に操作できる。",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "「案内役がエディターに現れる」の操作方法を教えて。自分でもエディタを操作して確かめたいな。",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "とびだすガイドをオンにすると、実際の作品に「関数れんしゅう」と案内役のスプライトを追加するよ。既に編集中の作品を保存してから練習しよう。",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "講座右上の「とびだすガイド」にチェックを入れると、実際の作品に講座用スプライトを追加して選択するよ。その後、プラとモコがエディタ上の操作場所のそばへ現れる。",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "詳しい操作手順 1",
+              "url": "../features/editor-guide/#try"
+            },
+            {
+              "label": "詳しい操作手順 2",
+              "url": "../features/editor-guide/#targets"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "「とびだすガイド」にチェックを入れて、「次」を押そう。エディタ上のプラとモコの位置と、会話の吹き出しを見比べてみるね。",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "チェックを外すとエディタ上の案内が閉じ、会話と練習コードは残るよ。「次」を押しても、実際の操作を完了したことにはならない。操作対象が見つからない場合は、必要なパネルを開いてからチェックを入れ直そう。",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.png",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "詳しい操作手順 1",
+              "url": "../features/editor-guide/#try"
+            },
+            {
+              "label": "詳しい操作手順 2",
+              "url": "../features/editor-guide/#targets"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

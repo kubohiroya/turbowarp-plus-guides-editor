@@ -11,9 +11,9 @@
 <header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../">機能ガイド</a> › 12. GitHubで作品を開発する · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
-<p class="eyebrow">機能ガイド 12/14 · 2026年11月27日更新</p>
+<p class="eyebrow">機能ガイド 12/14 · 2026年12月13日更新</p>
 <h1>GitHubで作品を開発する</h1>
-<p class="lead">作品フォルダをGitHubで管理し、issueと作業ブランチを使って編集・コミット・レビューを進めます。エディターで作品の差分を確かめてコミットし、プルリクエストはGitHubの画面か、GitHub接続付きのエディター（接続先を設定したWeb版や対応するDesktop版）で作ります。</p>
+<p class="lead">作品フォルダをGitHubで管理し、issueと作業ブランチを使って編集・コミット・レビューを進めます。エディターで作品の差分を確かめてコミットし、プルリクエストはGitHubの画面か、GitHub接続付きのエディター（接続先を設定したWeb版や対応するDesktop版）で作ります。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
 <nav class="topic-nav" aria-label="機能ガイドの分野">
 <ul>
 <li><a href="../open/">作品を開く</a></li>
@@ -167,9 +167,7 @@
 <a href="../images/current-git-commit.png"><img src="../images/current-git-commit.png" width="1440" height="960" alt="ローカルGitの「保存のコミット」。ネコのコードの差分を開き、project.source.jsonだけを選んで、コミットメッセージを入力した状態。" loading="lazy"></a>
 <figcaption>ネコのコードの差分から「コミットに含める」で作品データを選び、左下の固定欄にコミットメッセージを入力した例。README.mdなどの変更は手元に残ります。</figcaption>
 </figure>
-<h3 id="commit-author">コミットの作者を設定する</h3>
-<p>コミットの作者には、作品リポジトリの<code>user.name</code>と<code>user.email</code>が優先して使われます。DesktopがGitのグローバル作者設定をエディターに渡すビルドでは、リポジトリに作者情報がないときにその設定を使います。</p>
-<p>作者が未設定と表示されたら、作品のリポジトリをターミナルで開き、そのリポジトリに名前とメールアドレスを設定します。公開リポジトリには、GitHubのアカウント設定で確認した<code>noreply</code>アドレスも使えます。設定後に「ローカル状態を更新」を押して、もう一度コミットします。</p>
+<h3 id="commit-author">コミットの作者を設定する</h3><p>コミット前に、実際に記録される名前とメールアドレスを確認します。アカウントを選択している場合はその情報を使い、ペア作業中は代表者のアカウントも確認します。ドライバーの交代と代表者の変更は別の操作です。アカウントを変えても、過去のコミットの作者は変わりません。</p><p>従来のGit作者設定を使う場合は、作品リポジトリの <code>user.name</code> と <code>user.email</code> を確認します。対応するDesktopホストでは、リポジトリの設定がない場合にグローバル設定を使えます。公開するメールにはGitHubで確認したnoreplyアドレスも使えます。設定後はローカル状態を更新して、記録内容を確認してください。</p>
 <pre><code>git config --local user.name "あなたの名前"
 git config --local user.email "you@example.com"</code></pre>
 <p><a href="../git/#local-git">ローカルGitで変更と履歴を確かめる</a> · <a href="../git/#block-diff">作品の変更をブロックで比べる</a></p>
@@ -238,6 +236,7 @@ git config --local user.email "you@example.com"</code></pre>
 <p>手元では、メニューバーのブランチ名から<code>main</code>に切り替え、<a href="#push">pull</a>で最新を取り込み、「作品を再読込」で開き直します。</p>
 <p><a href="../git/#pull-request-review">プルリクエストをスクリプト単位でレビューする</a></p>
 
+<h3 id="after-merge">マージ後の版をEditorで開き直す</h3><ol><li>マージ済みのPRを開き、取り込み先のブランチとマージコミットを確認します。必要に応じてPR情報を読み直します。</li><li>作品を停止し、作業中の変更を保存・記録します。取り込み先のブランチへ切り替え、fetch・pullで更新します。履歴が分岐している場合は、理由を確認してから解決します。</li><li>作品を再読み込みし、Editorで開いた版のブランチとコミットを確かめます。マージ後にブランチが進んでいる場合は、マージコミット・手元のブランチ・開いた版を区別します。作品の動作も確認してください。</li></ol><p>GitHubでマージ済みでも、Editorに表示中の作品が自動でその版へ置き換わるわけではありません。</p>
 </section>
 
 <section id="release">
@@ -284,4 +283,4 @@ git config --local user.email "you@example.com"</code></pre>
 </nav>
 </main>
 <footer><a href="../../">トップへ</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja">エディターを開く</a><p>独立したTurboWarpフォーク。画面・仕様は撮影時点のものです。現在の配信元は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/build-info.json">配信バージョン</a>で確認できます。</p></footer>
-</body></html>
+<script src="../guide-navigation.js" defer></script></body></html>

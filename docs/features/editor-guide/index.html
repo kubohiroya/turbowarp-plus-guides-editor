@@ -10,8 +10,8 @@
 <header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../">機能ガイド</a> › 14. スプライトでエディターの操作を案内する · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
-<p class="eyebrow">機能ガイド 14/14 · 2026年11月27日更新</p>
-<h1>スプライトでエディターの操作を案内する</h1><p class="lead">マスコットをステージの外へ出し、エディターの操作場所を示して、実操作を待つ教材を作れます。</p>
+<p class="eyebrow">機能ガイド 14/14 · 2026年12月13日更新</p>
+<h1>スプライトでエディターの操作を案内する</h1><p class="lead">マスコットをステージの外へ出し、エディターの操作場所を示して、実操作を待つ教材を作れます。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
 <nav class="topic-nav" aria-label="機能ガイドの分野">
 <ul>
 <li><a href="../open/">作品を開く</a></li>
@@ -35,11 +35,11 @@
 <li><a href="#targets">14.2 座標の代わりに場所の名前を選ぶ</a></li>
 <li><a href="#blocks">14.3 案内を表示し、操作を待つ</a></li>
 <li><a href="#results">14.4 完了・中断・利用不可を分けて場面を進める</a></li>
-<li><a href="#editing">14.5 編集・デバッガー・保存・Gitと併用する</a></li></ol></nav>
+<li><a href="#editing">14.5 編集・デバッガー・保存・Gitと併用する</a></li><li><a href="#next-lesson">14.6 次の教材へのボタンを表示する</a></li><li><a href="#talk-lesson">14.7 会話を読み、とびだすガイドを使う</a></li></ol></nav>
 <section id="try"><h2>14.1 ガイド付き作品を開いて試す</h2>
 
 <p>組み込み拡張「エディター案内」は、作品からエディターの操作場所を示す機能です。ガイド付き作品を開くと、その作品が案内を呼び出したときに表示します。エディターを開いただけで、ツアーが自動的に始まる機能ではありません。</p>
-<ol><li><a href="../samples/editor-guide.sb3" download>最小サンプルSB3</a>を保存し、Plus Editorの「ファイル」→「SB3ファイルを開く…」から開きます。</li><li>実行画面が見えない場合は「実行画面の開き方」から「引出しで表示」を選びます。緑の旗を押すと、案内役がステージの外の「作品全体の検索」のそばに現れます。案内に従って検索欄をクリックすると、案内が終わります。</li><li>ステージの余白をクリックして文字入力欄からフォーカスを外し、コード画面を表示したままGキーを押すと、コードの変更を待つ別の案内を試せます。練習用の「1秒待つ」の値を変えると終了します。</li></ol>
+<ol><li><a href="../samples/editor-guide.sb3" download>最小サンプルSB3</a>を保存し、Plus Editorの「ファイル」→「SB3ファイルを開く…」から開きます。</li><li>実行画面が見えない場合は「実行画面の開き方」から「引出しで表示」を選びます。緑の旗を押すと、案内役がステージの外の「作品全体からのキーワード検索」のそばに現れます。案内に従って検索欄をクリックすると、案内が終わります。</li><li>ステージの余白をクリックして文字入力欄からフォーカスを外し、コード画面を表示したままGキーを押すと、コードの変更を待つ別の案内を試せます。練習用の「1秒待つ」の値を変えると終了します。</li></ol>
 <p>このサンプルには、案内待ちの結果を受け取る処理と、独立して進む「時計」があります。「エディター案内」のブロックを変更して、自分の教材の入口にできます。<a href="../samples/editor-guide/project.json">作品データ</a>・<a href="../samples/editor-guide/mascot.svg">オリジナルの案内役SVG</a>も参照できます（<a href="../samples/NOTICE.txt">サンプルの注記</a>）。この組み込み拡張に対応するPlus Editorで使用してください。</p>
 <figure><a href="../images/editor-guide-search.png"><img src="../images/editor-guide-search.png" width="1700" height="1100" alt="ステージ外の検索欄を案内するサンプル。公開版と同じ固定Editor（1558b6c）の日本語UIで確認。" loading="lazy"></a><figcaption>ステージ外の検索欄を案内するサンプル。公開版と同じ固定Editor（1558b6c）の日本語UIで確認。</figcaption></figure>
 </section>
@@ -47,10 +47,14 @@
 
 <p>対象には論理名を使います。ピクセル座標やCSSセレクターを作品に埋め込む必要はありません。任意の場所の名前を作品側で新しく宣言できるわけではなく、EditorのGuideホストが登録した場所から選びます。</p>
 <div class="table-scroll" role="region" aria-label="案内対象の論理名" tabindex="0"><table><thead><tr><th scope="col">名前</th><th scope="col">指す場所・条件</th></tr></thead><tbody>
-<tr><th scope="row"><code>project.search</code></th><td>作品全体の検索欄。別のタブを開いても残るため、検索・保存・Gitを併用する教材の入口に向きます。</td></tr>
+<tr><th scope="row"><code>project.search</code></th><td>作品全体からのキーワード検索の欄。別のタブを開いても残るため、検索・保存・Gitを併用する教材の入口に向きます。</td></tr>
+<tr><th scope="row"><code>code.find</code></th><td>現在のコード領域にある検索欄。コードのパネルを表示して使います。作品全体からのキーワード検索とは検索範囲が異なります。</td></tr>
 <tr><th scope="row"><code>code.workspace</code></th><td>現在のコード領域。コードを表示して使います。変更待ちに <code>event:workspace.changed</code> を使えます。</td></tr>
 <tr><th scope="row"><code>editor.greenFlag</code></th><td>緑の旗。実行画面などで旗が表示されている必要があります。旗を押すと作品を再開始するため、継続中の教材の確認ボタンには向きません。</td></tr>
 <tr><th scope="row"><code>sprite.list</code></th><td>登録されたスプライト一覧。配置によって対象を取得できない場合があります。「案内できる」で確認してから使います。</td></tr>
+<tr><th scope="row"><code>editor.fileMenu</code></th><td>ファイルメニュー。保存や作品フォルダを開く手順の入口です。別の作品を開く前に、編集中の内容を保存します。</td></tr>
+<tr><th scope="row"><code>editor.pair</code></th><td>上部のペア作業ボタン。役割や交代方法を確認する入口です。ペア機能を提供するホストで使います。</td></tr>
+<tr><th scope="row"><code>editor.account</code></th><td>上部のアカウントボタン。接続先と本人情報を確認する入口です。アカウント選択とペアの役割交代は別の操作です。</td></tr>
 </tbody></table></div>
 <p>対象が非表示・未提供・複数候補の場合は案内できません。「[対象] を案内できる」で分岐し、案内できないときはステージ内の説明やスキップを用意します。パネルを別OSウィンドウに移した場合も、同じ文書内にある対象だけが案内の範囲です。</p>
 </section>
@@ -80,6 +84,8 @@
 <p>デバッガーのログ・変数確認を併用できます。VM全体の一時停止やステップ実行は案内役にも及びます。一時停止中に案内対象を操作しても、教材側の続きはVM再開後に進みます。停止前に説明を出しておくと迷いにくくなります。</p>
 <p>タブの切り替えでコード領域などの案内対象が消えると、利用不可で終わる場合があります。併用する教材は検索欄など表示が続く場所を選ぶか、戻ってから再試行します。ブランチ切り替え、pull後の再読み込み、別作品の読み込みなど、作品を置き換える操作をまたいで同じ実行が続く保証はありません。</p>
 </section>
+<section id="next-lesson"><h2>14.6 次の教材へのボタンを表示する</h2><p>「次の教材」ブロックでは、同じEditorで次のSB3を開くボタンを表示できます。移動するのは学習者がボタンを押したときだけで、現在の言語と起動設定を引き継ぎます。</p><p>教材作者は、次のSB3のURLと追加で必要な起動設定を指定し、配布前に移動先を確認します。作品を停止・切り替えするとボタンは消えます。ボタンを表示したことや次の教材へ移ったことを、課題の達成とは判定しません。</p></section>
+<section id="talk-lesson"><h2>14.7 会話を読み、とびだすガイドを使う</h2><p>プラとモコの講座画面は、タイトルと「とびだすガイド」のチェックボックス、概要、四つのセクション、スクロールできる会話、前・次ボタンで構成します。セクションは「動機→機能→使い方→補足」です。講座の移動ボタンにフォーカスがあるとき、左右キーでアクション、上下キーでセクションを移動できます。入力欄と会話のスクロールは通常どおり操作します。</p><p>とびだすガイドをオンにすると、現在のEditorに実際の練習用スプライトを追加・選択し、その後にプラとモコが実際の操作場所の近くへ現れます。オフにするとエディタ上の案内を消し、会話・練習用コード・編集内容は残します。作品全体を置き換える操作ではありません。同じ講座を開いている間は、オン・オフでスプライトを重複追加しません。</p><p>必要なパネルがない場合や追加に失敗した場合は、会話欄に理由を表示します。説明を読んだだけで実操作が成功したとは判定しません。過去の会話を読んでいる間は、新しい発話が増えても閲覧位置を保ちます。「会話の末尾へ」で最後に戻れます。会話履歴は講座画面を開いている間の記録で、SB3には保存しません。</p><p><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p><p>専門11講座・66単元も同じ会話画面で開きます。各単元の初期コードは独立しています。練習用の変数とリストはスプライト専用とし、メッセージを使う教材には講座ごとの識別子を付けて、既存作品の同名の送受信と混ざらないようにします。実際のGit操作やアカウント接続、JavaScript拡張の読み込みには、それぞれの準備と確認が必要です。</p><p><a href="../../talk-lessons/specialists.html">専門11講座を選ぶ</a></p></section>
 <nav class="pager" aria-label="前後のページ"><a class="prev" href="../testing/"><small>前のページ</small>13. テストを書いて作品の動作を確かめる</a>
 </nav>
-</main><footer><a href="../../">トップへ</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja">エディターを開く</a><p>独立したTurboWarpフォーク。画面・仕様は撮影時点のものです。現在の配信元は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/build-info.json">配信バージョン</a>で確認できます。</p></footer></body></html>
+</main><footer><a href="../../">トップへ</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja">エディターを開く</a><p>独立したTurboWarpフォーク。画面・仕様は撮影時点のものです。現在の配信元は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/build-info.json">配信バージョン</a>で確認できます。</p></footer><script src="../guide-navigation.js" defer></script></body></html>
