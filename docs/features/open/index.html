@@ -36,6 +36,7 @@
 <nav class="page-toc" aria-label="このページの目次">
 <ol>
 <li><a href="#start">1.1 作品を新しく作る・SB3を開く</a></li>
+<li><a href="#startup-playback">指定した画面で開いて再生する</a></li>
 <li><a href="#loading">1.2 読み込みの経過を確かめる</a></li>
 <li><a href="#extensions">1.3 カタログから拡張を追加する</a></li>
 <li><a href="#review">1.4 作品を開く前に拡張の実行条件を確認する</a></li>
@@ -66,6 +67,12 @@
 
 </section>
 
+<section id="startup-playback"><h2>指定した画面で開いて再生する</h2>
+<p>EditorのURLに <code>project_url</code> で作品のURL、<code>autoplay=1</code> で自動再生を指定できます。指定作品の読み込みと表示準備が完了してから、一度だけ緑の旗と同じ再生を開始します。機能拡張の実行確認が表示される場合は、確認して実行を選んだ後に始まります。</p>
+<table><thead><tr><th>URLの指定</th><th>開く画面</th></tr></thead><tbody><tr><td><code>screen=editor</code></td><td>通常のエディタ。ステージが隠れている場合は実行画面を表示します。</td></tr><tr><td><code>screen=player</code></td><td>プレイヤー</td></tr><tr><td><code>screen=fullscreen</code></td><td>ブラウザ内のステージ全画面</td></tr></tbody></table>
+<p>例：<code>editor.html?project_url=https%3A%2F%2Fexample.com%2Flesson.sb3&amp;autoplay=1&amp;screen=editor</code>。作品のURLはURLエンコードして指定します。画面指定だけでも使えます。</p>
+<p>プラとモコの「エディタで教材を開いて再生」リンクでは、自動再生を指定済みです。<code>autoplay=0</code> に変えると自動再生を無効にできます。読み込み失敗やキャンセルでは再生しません。停止後や同じタブで別の作品を開いた後に勝手に再開しません。ブラウザが音声を制限する場合は、画面をクリックするなどの操作後に音声を利用できます。</p>
+<p>会話形式の講座は最初の会話を自動で表示します。実操作を待つ手順や「次」ボタンを自動で進める機能ではありません。</p></section>
 <section id="loading">
 
 <h2>1.2 読み込みの経過を確かめる</h2>

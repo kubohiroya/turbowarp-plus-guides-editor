@@ -242,11 +242,13 @@ export async function writeLibraryIndex(storyRoot: string, output: string) {
 <style>body{margin:0;background:#edf3fb;color:#263454;font:17px/1.7 system-ui,sans-serif}main{max-width:960px;padding:26px;margin:auto}a{color:#403caa}a:focus-visible{outline:3px solid}article{margin:12px 0;background:white;border-radius:12px;padding:12px 18px}article h3,article p{margin:5px 0}section{margin:36px 0}.refs{font-size:.9em}nav ul{display:flex;gap:8px 20px;flex-wrap:wrap;padding:0;list-style:none}nav li{margin:0}</style>
 <main><p><a href="../features/">機能ガイドの目次へ</a></p><h1>Plusエディター案内の全56章</h1>
 <p>紙芝居内の目次から章を選べます。1章1〜3分が目安です。章の練習と、詳しい機能ガイドをここから確認できます。</p>
+<p><a data-tutorial-project="plus-library-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fplus-library-4.0.sb3">エディタで教材を開いて再生</a>。読み込み後に自動的に始まります。実行画面を表示して章を選びます。</p>
 <p><a href="plus-library-4.0.sb3" download>紙芝居SB3をダウンロード</a> · <a href="${guideRoot}feature-map/">アドオン・拡張の機能索引</a></p>
 <nav aria-label="分野"><ul>${topics.map((topic,i)=>'<li><a href="#topic-'+(i+1)+'">'+escape(topic.title)+'</a></li>').join('')}</ul></nav>
 <p>はじめての8章　${recommended.map(n=>'<a href="#chapter-'+chapterNumber(n)+'">'+chapterNumber(n)+'</a>').join(' → ')}</p>
 ${body}
-</main></html>
+</main><script data-tutorial-local-links>if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)){for(const link of document.querySelectorAll('[data-tutorial-project]')){const url=new URL(new URL(location.href).searchParams.get('editor')||'/editor.html',location.href);if(!['http:','https:'].includes(url.protocol)||!['localhost','127.0.0.1','[::1]'].includes(url.hostname))continue;for(const [key,value] of new URL(link.href).searchParams)if(!url.searchParams.has(key))url.searchParams.set(key,value);url.searchParams.set('project_url',new URL(link.dataset.tutorialProject,location.href).href);link.href=url.href;}}</script>
+</html>
 `);
   return {chapters: chapters.length, topics: topics.length, recommended,
     totalDialogueSeconds: Math.round(chapters.reduce((total, c) => total + c.dialogueSeconds, 0)),
