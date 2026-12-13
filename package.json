@@ -7,13 +7,15 @@
   },
   "scripts": {
     "prepare:app": "node scripts/prepare.ts",
-    "build": "node scripts/build.ts && node scripts/build-talk-lessons.ts",
+    "build": "node scripts/build.ts",
     "build:talk": "node scripts/build-talk-lessons.ts",
     "check:talk": "node scripts/check-talk-lessons.ts",
-    "preview": "node scripts/preview.mjs"
+    "preview": "node scripts/preview.mjs",
+    "build:dsl": "node scripts/build-dsl-lessons.ts",
+    "check:dsl": "node --test test/lesson-dsl.test.ts"
   },
   "dependencies": {
-    "@kubohiroya/turbowarp-kamishibai-app": "4.0.39",
+    "@kubohiroya/turbowarp-kamishibai-app": "4.0.91",
     "fflate": "0.8.3",
     "yaml": "2.9.1"
   }

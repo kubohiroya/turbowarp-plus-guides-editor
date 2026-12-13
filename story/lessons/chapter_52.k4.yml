@@ -1,0 +1,99 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ▼が点滅したらステージをクリック／Space。実操作の待機は操作そのもので完了します。
+
+kamishibai: "4.0"
+variables:
+  title: 作品の版を公開する
+  summary: 配布するコミットを決め、版名・変更説明と作品ファイルを公開できます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: motivationBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Moko.say:
+        stableId: want
+        text: チームには最新版が見えるけど、遊ぶ人に配る版はどれ？
+        waitFor: advance
+    - Pura.say:
+        stableId: clarify
+        text: 遊ぶ人に配りたいのは、どの変更までを含む版かな？
+        waitFor: advance
+    - Moko.say:
+        stableId: answer
+        text: 星が六つ出ることを確認した版。版名と変更の説明も添えたい。
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: featureBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: capability
+        text: 配布するコミットを決め、版名・変更説明と作品ファイルを公開できます。
+        waitFor: advance
+    - Pura.say:
+        stableId: example
+        text: 版名と遊び方があると、受け取った人は以前の版と区別できる。
+        waitFor: advance
+    - Moko.say:
+        stableId: how
+        text: 「作品の版を公開する」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: practiceBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: prepare
+        text: この教材には、練習用の「関数れんしゅう」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        waitFor: advance
+    - Pura.say:
+        stableId: entry
+        text: 渡す版を決め、対応するコミットのSB3やHTMLを確認する。GitHub Releasesも配布先に使える。
+        waitFor: advance
+    - Moko.say:
+        stableId: try
+        text: 「星が6個に増えた版」につける短い変更説明と配布形式を考えよう。
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: moreBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: check
+        text: 例は「星の数を5→6に変更」。利用者向けHTMLや編集用SB3を用途に合わせて添える。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: review
+        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        waitFor: advance
+assets:
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  motivationBoard: { kind: backdrop, name: motivation }
+  featureBoard: { kind: backdrop, name: feature }
+  practiceBoard: { kind: backdrop, name: practice }
+  moreBoard: { kind: backdrop, name: more }
+actors: { Pura: PuraExplain, Moko: MokoThink }
+cover: { backdrop: motivationBoard }
+controls:
+  keymaps:
+    production:
+      Space: null
+      ArrowLeft: null
+      ArrowRight: null
+      ArrowUp: null
+      ArrowDown: null

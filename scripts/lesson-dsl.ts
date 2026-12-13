@@ -1,0 +1,105 @@
+// SPDX-License-Identifier: MPL-2.0
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import path from 'node:path';
+import YAML from 'yaml';
+
+export const sectionIds = ['motivation', 'feature', 'practice', 'more'] as const;
+export const readJSON = async (filename: string) => JSON.parse(await readFile(filename, 'utf8'));
+
+/** The DSL owns speech and order; the sidecar only annotates the conversation view. */
+export function lessonManifest(document: any, presentation: any) {
+    assert.equal(document.kamishibai, '4.0');
+    assert.deepEqual(Object.keys(document.scenes), [...sectionIds]);
+    assert.equal(typeof document.variables.title, 'string');
+    assert.equal(typeof document.variables.summary, 'string');
+    const seen = new Set<string>(), waits = new Set<string>();
+    const sections = sectionIds.map((id, index) => {
+        const actions = document.scenes[id];
+        assert.ok(Array.isArray(actions), `${id}: expected scene actions`);
+        let transitions = 0;
+        const steps = actions.flatMap((action: any, actionIndex: number) => {
+            assert.equal(Object.keys(action).length, 1);
+            const [command, value] = Object.entries(action)[0] as [string, any];
+            if (command === 'goto') {
+                transitions++;
+                assert.equal(value, sectionIds[index + 1], `${id}: unexpected section transition`);
+                assert.equal(actionIndex, actions.length - 1, `${id}: transition must follow conversation`);
+                return [];
+            }
+            if (command === 'broadcastMessageAndWait') {
+                assert.ok(presentation.operationWaits[value], `Unknown operation wait: ${value}`);
+                waits.add(value);
+                return [];
+            }
+            if (!command.endsWith('.say')) {
+                assert.ok(['stage', 'Pura.show', 'Moko.show', 'Pura.setSkin', 'Moko.setSkin'].includes(command),
+                    `Unsupported conversation action: ${command}`);
+                return [];
+            }
+            assert.ok(['Pura.say', 'Moko.say'].includes(command));
+            assert.equal(typeof value.stableId, 'string');
+            assert.equal(typeof value.text, 'string');
+            assert.ok(value.text.trim());
+            assert.equal(value.waitFor, 'advance');
+            assert.ok(!seen.has(value.stableId), `Duplicate utterance: ${value.stableId}`);
+            seen.add(value.stableId);
+            const detail = presentation.annotations[value.stableId] ?? {};
+            assert.ok(!('text' in detail || 'actor' in detail || 'id' in detail), 'Speech belongs in the DSL');
+            return [{id: value.stableId, actor: command.startsWith('Pura.') ? 'pura' : 'moko', text: value.text,
+                placement: presentation.placement, ...detail}];
+        });
+        assert.equal(transitions, index < sectionIds.length - 1 ? 1 : 0, `${id}: missing section transition`);
+        assert.ok(steps.length > 0);
+        assert.equal(typeof document.variables[id + '_title'], 'string');
+        return {id, title: document.variables[id + '_title'], steps};
+    });
+    assert.deepEqual([...waits].sort(), Object.keys(presentation.operationWaits).sort(), 'Lost real operation wait');
+    const {placement: _placement, annotations: _annotations, operationWaits: _waits, ...metadata} = presentation;
+    return {...metadata, title: document.variables.title, summary: document.variables.summary, sections};
+}
+
+export async function readCourse(root: string) {
+    const course = await readJSON(path.join(root, 'story/course.json'));
+    const ids = new Set();
+    const lessons = await Promise.all(course.lessons.map(async (entry: any) => {
+        assert.ok(!ids.has(entry.id), 'Duplicate lesson'); ids.add(entry.id);
+        for (const key of ['source', 'presentation']) {
+            assert.ok(!path.isAbsolute(entry[key]) && !entry[key].split(/[\\/]/).includes('..'));
+        }
+        const source = await readFile(path.join(root, 'story', entry.source), 'utf8');
+        const document = YAML.parse(source, {uniqueKeys: true});
+        const presentation = await readJSON(path.join(root, 'story', entry.presentation));
+        const manifest = lessonManifest(document, presentation);
+        assert.equal(entry.id, manifest.id);
+        return {entry, source, document, presentation, manifest};
+    }));
+    return {course, lessons};
+}
+
+/** Combine units for existing course URLs without creating menu/helper sprites. */
+export function combineCourse(course: any, lessons: any[]) {
+    const first = lessons[0].document;
+    const assets = Object.fromEntries(Object.entries(first.assets).filter(([, asset]: any) => asset.kind === 'costume'));
+    const scenes: Record<string, any[]> = {}, waits: Record<string, any> = {};
+    for (const [index, lesson] of lessons.entries()) {
+        const prefix = lesson.entry.id + '__';
+        for (const [id, asset] of Object.entries(lesson.document.assets) as any) {
+            if (asset.kind === 'backdrop') assets[prefix + id] = {...asset, name: prefix + asset.name};
+        }
+        for (const [id, actions] of Object.entries(lesson.document.scenes) as any) {
+            scenes[prefix + id] = actions.map((action: any) => {
+                const copy = structuredClone(action);
+                if (copy.stage) copy.stage = prefix + copy.stage;
+                if (copy.goto) copy.goto = prefix + copy.goto;
+                if (copy.broadcastMessageAndWait) copy.broadcastMessageAndWait = prefix + copy.broadcastMessageAndWait;
+                for (const command of ['Pura.say', 'Moko.say']) if (copy[command]) copy[command].stableId = prefix + copy[command].stableId;
+                return copy;
+            });
+        }
+        if (index < lessons.length - 1) scenes[prefix + 'more'].push({goto: lessons[index + 1].entry.id + '__motivation'});
+        for (const [message, spec] of Object.entries(lesson.presentation.operationWaits)) waits[prefix + message] = spec;
+    }
+    return {document: {kamishibai: '4.0', variables: {title: course.title, summary: course.summary}, scenes, assets,
+        actors: first.actors, cover: {backdrop: lessons[0].entry.id + '__motivationBoard'}, controls: structuredClone(first.controls)}, waits};
+}

@@ -1,0 +1,99 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ▼が点滅したらステージをクリック／Space。実操作の待機は操作そのもので完了します。
+
+kamishibai: "4.0"
+variables:
+  title: スクリプトをまとめて選ぶ
+  summary: 複数のスクリプトを選び、位置関係を保って移動できます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: motivationBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Moko.say:
+        stableId: want
+        text: 三つのスクリプトを動かすのに、三往復するの？
+        waitFor: advance
+    - Pura.say:
+        stableId: clarify
+        text: 三つのスクリプトは、並び方を保ったまま一緒に動かしたい？
+        waitFor: advance
+    - Moko.say:
+        stableId: answer
+        text: うん。スクリプト同士の距離を変えずに、まとめて移動したい。
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: featureBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: capability
+        text: 複数のスクリプトを選び、位置関係を保って移動できます。
+        waitFor: advance
+    - Pura.say:
+        stableId: example
+        text: Shift+Altの矩形で選択から外す。選んだものをドラッグすると関係を保って一緒に動く。
+        waitFor: advance
+    - Moko.say:
+        stableId: how
+        text: 「スクリプトをまとめて選ぶ」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: practiceBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: prepare
+        text: この教材には、練習用の「関数れんしゅう」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        waitFor: advance
+    - Pura.say:
+        stableId: entry
+        text: 自由配置でCtrl、Macなら⌘を押しながらクリック。Shiftで背景をドラッグすると範囲を選べる。
+        waitFor: advance
+    - Moko.say:
+        stableId: try
+        text: 自由配置で二つのスクリプトを選び、少し動かしてから元に戻そう。
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: moreBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: check
+        text: パレットへ落とすと選択分が削除対象になる。使われている関数を消す場合は警告される。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: review
+        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        waitFor: advance
+assets:
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  motivationBoard: { kind: backdrop, name: motivation }
+  featureBoard: { kind: backdrop, name: feature }
+  practiceBoard: { kind: backdrop, name: practice }
+  moreBoard: { kind: backdrop, name: more }
+actors: { Pura: PuraExplain, Moko: MokoThink }
+cover: { backdrop: motivationBoard }
+controls:
+  keymaps:
+    production:
+      Space: null
+      ArrowLeft: null
+      ArrowRight: null
+      ArrowUp: null
+      ArrowDown: null

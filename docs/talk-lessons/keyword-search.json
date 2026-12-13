@@ -1,8 +1,6 @@
 {
   "version": 1,
   "id": "keyword-search",
-  "title": "作品全体からのキーワード検索",
-  "summary": "作品全体の中で、ユーザが指定したキーワードが使われている場所を探せます。",
   "sprite": "assets/keyword-search.sprite3",
   "actors": {
     "pura": {
@@ -16,6 +14,8 @@
       "sprite": "assets/moko.sprite3"
     }
   },
+  "title": "作品全体からのキーワード検索",
+  "summary": "作品全体の中で、ユーザが指定したキーワードが使われている場所を探せます。",
   "sections": [
     {
       "id": "motivation",
@@ -25,10 +25,6 @@
           "id": "want",
           "actor": "moko",
           "text": "この作品で「点数」を増やしているブロックを直したいんだけど、そのブロックを書いた場所を忘れちゃった。",
-          "stamp": {
-            "src": "assets/moko-think.png",
-            "alt": "ブロックの場所を思い出そうとしているモコ"
-          },
           "placement": {
             "pura": {
               "target": "project.search",
@@ -38,6 +34,10 @@
               "target": "project.search",
               "side": "bottom"
             }
+          },
+          "stamp": {
+            "src": "assets/moko-think.png",
+            "alt": "ブロックの場所を思い出そうとしているモコ"
           }
         },
         {
@@ -110,10 +110,6 @@
           "id": "how",
           "actor": "moko",
           "text": "スプライトを一つずつ開かなくても、「点数」が使われている場所が分かるんだね。この検索機能は、どう操作するの？",
-          "stamp": {
-            "src": "assets/moko-celebrate.png",
-            "alt": "作品全体をまとめて検索できると分かり、笑顔になるモコ"
-          },
           "placement": {
             "pura": {
               "target": "project.search",
@@ -123,6 +119,10 @@
               "target": "project.search",
               "side": "bottom"
             }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.png",
+            "alt": "作品全体をまとめて検索できると分かり、笑顔になるモコ"
           }
         }
       ]
@@ -134,7 +134,7 @@
         {
           "id": "open-search",
           "actor": "pura",
-          "text": "エディタ上部の作品全体からのキーワード検索欄をクリックしよう。とびだすガイドをオンにすると追加される講座用スプライトには、変数「点数」を変える練習用のブロックが入っているよ。",
+          "text": "エディタ上部の作品全体からのキーワード検索欄をクリックしよう。この講座で使うスプライトには、変数「点数」を変える練習用のブロックが入っているよ。",
           "placement": {
             "pura": {
               "target": "project.search",
@@ -228,10 +228,6 @@
           "id": "apply",
           "actor": "moko",
           "text": "一つのブロックが見つかった後も、同じキーワードで検索すれば、ほかの場所でも使われているかを調べられるんだね。",
-          "stamp": {
-            "src": "assets/moko-celebrate.png",
-            "alt": "検索結果の使い方が分かり、笑顔になるモコ"
-          },
           "placement": {
             "pura": {
               "target": "project.search",
@@ -241,6 +237,10 @@
               "target": "project.search",
               "side": "bottom"
             }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.png",
+            "alt": "検索結果の使い方が分かり、笑顔になるモコ"
           }
         },
         {
