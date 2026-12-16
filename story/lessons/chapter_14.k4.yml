@@ -12,83 +12,107 @@ variables:
 scenes:
   motivation:
     # 1 動機
-    - stage: motivationBoard
+    - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
+        styles: [moko]
         stableId: want
         text: 星のコードを直した後、別のスプライトを開いた。もう戻せない？
         waitFor: advance
     - Pura.say:
+        styles: [pura]
         stableId: clarify
         text: 取り消したいのはコードの編集かな。スプライトの削除かな？
         waitFor: advance
     - Moko.say:
+        styles: [moko]
         stableId: answer
         text: 星のコードの編集を戻したい。スプライトを消した場合の戻し方も知りたい。
         waitFor: advance
     - goto: feature
   feature:
     # 2 機能
-    - stage: featureBoard
+    - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
+        styles: [pura]
         stableId: capability
         text: 編集対象ごとの操作を取り消し、削除したスプライトを復元できます。
         waitFor: advance
     - Pura.say:
+        styles: [pura]
         stableId: example
         text: 削除したスプライトは「編集」→「削除の取り消し」で直近から順に復元できる。
         waitFor: advance
     - Moko.say:
+        styles: [moko]
         stableId: how
         text: 「間違えた編集を取り消す」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
     # 3 使い方
-    - stage: practiceBoard
+    - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
+        styles: [pura]
         stableId: prepare
         text: この教材には、練習用の「関数れんしゅう」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
         waitFor: advance
     - Pura.say:
+        styles: [pura]
         stableId: entry
         text: 元の対象へ戻り、コード画面で「元に戻す」。取り消し履歴は対象ごとに保たれる。
         waitFor: advance
     - Moko.say:
+        styles: [moko]
         stableId: try
         text: コード修正を戻す操作と、消したスプライトを戻す操作を、編集メニューで探そう。
         waitFor: advance
     - goto: more
   more:
     # 4 補足
-    - stage: moreBoard
+    - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
+        styles: [pura]
         stableId: check
         text: 履歴はSB3に残らない。別画面などでコードが変わった場合は古い履歴が破棄されることがある。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
+        styles: [moko]
         stableId: review
         text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
         waitFor: advance
+bubbleStyles:
+  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+  pura: { fillColor: '#cfe2ff' }
+  moko: { fillColor: '#d3f1c8' }
+textStyles:
+  # 上部の見出し。単元名と場面名は variables から表示します。
+  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }
   MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-  motivationBoard: { kind: backdrop, name: motivation }
-  featureBoard: { kind: backdrop, name: feature }
-  practiceBoard: { kind: backdrop, name: practice }
-  moreBoard: { kind: backdrop, name: more }
-actors: { Pura: PuraExplain, Moko: MokoThink }
-cover: { backdrop: motivationBoard }
+  board: { kind: backdrop, name: board }
+  Heading: { kind: costume, target: Heading, name: Heading }
+actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+cover: { backdrop: board }
 controls:
   keymaps:
     production:

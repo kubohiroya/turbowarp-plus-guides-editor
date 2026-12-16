@@ -33,7 +33,7 @@ export function lessonManifest(document: any, presentation: any) {
                 return [];
             }
             if (!command.endsWith('.say')) {
-                assert.ok(['stage', 'Pura.show', 'Moko.show', 'Pura.setSkin', 'Moko.setSkin'].includes(command),
+                assert.ok(['stage', 'Pura.show', 'Moko.show', 'Pura.setSkin', 'Moko.setSkin', 'Heading.show', 'Heading.setText'].includes(command),
                     `Unsupported conversation action: ${command}`);
                 return [];
             }
@@ -42,6 +42,9 @@ export function lessonManifest(document: any, presentation: any) {
             assert.equal(typeof value.text, 'string');
             assert.ok(value.text.trim());
             assert.equal(value.waitFor, 'advance');
+            // Each speaker keeps its own bubble colour (bubbleStyles.pura / bubbleStyles.moko).
+            assert.deepEqual(value.styles, [command.startsWith('Pura.') ? 'pura' : 'moko'],
+                `${value.stableId}: ${command} needs styles: [${command.startsWith('Pura.') ? 'pura' : 'moko'}]`);
             assert.ok(!seen.has(value.stableId), `Duplicate utterance: ${value.stableId}`);
             seen.add(value.stableId);
             const detail = presentation.annotations[value.stableId] ?? {};
@@ -77,20 +80,34 @@ export async function readCourse(root: string) {
     return {course, lessons};
 }
 
+/** Resolve a heading's text interpolation against the unit's own variables. */
+function resolveText(node: any, variables: Record<string, any>): string {
+    if (typeof node === 'string' || typeof node === 'number') return String(node);
+    if (node && typeof node.variable === 'string') {
+        assert.ok(node.variable in variables, `Unknown heading variable: ${node.variable}`);
+        return String(variables[node.variable]);
+    }
+    if (node && Array.isArray(node.join)) return node.join.map((part: any) => resolveText(part, variables)).join('');
+    throw new Error(`Unsupported heading interpolation: ${JSON.stringify(node)}`);
+}
+
 /** Combine units for existing course URLs without creating menu/helper sprites. */
 export function combineCourse(course: any, lessons: any[]) {
     const first = lessons[0].document;
-    const assets = Object.fromEntries(Object.entries(first.assets).filter(([, asset]: any) => asset.kind === 'costume'));
+    const assets = structuredClone(first.assets);
+    const variables: Record<string, any> = {title: course.title, summary: course.summary};
     const scenes: Record<string, any[]> = {}, waits: Record<string, any> = {};
     for (const [index, lesson] of lessons.entries()) {
         const prefix = lesson.entry.id + '__';
-        for (const [id, asset] of Object.entries(lesson.document.assets) as any) {
-            if (asset.kind === 'backdrop') assets[prefix + id] = {...asset, name: prefix + asset.name};
-        }
+        // All units share the cast, the heading style and the single board backdrop.
+        assert.deepEqual(lesson.document.assets, first.assets, `${lesson.entry.id}: assets differ from the first unit`);
+        assert.deepEqual(lesson.document.textStyles, first.textStyles, `${lesson.entry.id}: text styles differ from the first unit`);
         for (const [id, actions] of Object.entries(lesson.document.scenes) as any) {
             scenes[prefix + id] = actions.map((action: any) => {
                 const copy = structuredClone(action);
-                if (copy.stage) copy.stage = prefix + copy.stage;
+                // The whole course stays under the YAML node limit by fixing each heading to its text.
+                const heading = copy['Heading.setText'];
+                if (heading?.text?.interpolate) heading.text = resolveText(heading.text.interpolate, lesson.document.variables);
                 if (copy.goto) copy.goto = prefix + copy.goto;
                 if (copy.broadcastMessageAndWait) copy.broadcastMessageAndWait = prefix + copy.broadcastMessageAndWait;
                 for (const command of ['Pura.say', 'Moko.say']) if (copy[command]) copy[command].stableId = prefix + copy[command].stableId;
@@ -100,6 +117,7 @@ export function combineCourse(course: any, lessons: any[]) {
         if (index < lessons.length - 1) scenes[prefix + 'more'].push({goto: lessons[index + 1].entry.id + '__motivation'});
         for (const [message, spec] of Object.entries(lesson.presentation.operationWaits)) waits[prefix + message] = spec;
     }
-    return {document: {kamishibai: '4.0', variables: {title: course.title, summary: course.summary}, scenes, assets,
-        actors: first.actors, cover: {backdrop: lessons[0].entry.id + '__motivationBoard'}, controls: structuredClone(first.controls)}, waits};
+    for (const lesson of lessons) assert.deepEqual(lesson.document.bubbleStyles, first.bubbleStyles, `${lesson.entry.id}: bubble styles differ from the first unit`);
+    return {document: {kamishibai: '4.0', variables, scenes, bubbleStyles: structuredClone(first.bubbleStyles), textStyles: structuredClone(first.textStyles), assets,
+        actors: first.actors, cover: structuredClone(first.cover), controls: structuredClone(first.controls)}, waits};
 }
