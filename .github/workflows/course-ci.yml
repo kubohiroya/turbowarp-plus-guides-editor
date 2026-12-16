@@ -31,8 +31,8 @@ jobs:
           npm run check:dsl
       - name: Verify the checked-in SB3 and generated sources
         run: |
-          git diff --exit-code -- story docs
-          if [[ -n "$(git status --porcelain --untracked-files=all -- story docs)" ]]; then
-            git status --short -- story docs
+          git diff --exit-code -- story docs NOTICE.md
+          if [[ -n "$(git status --porcelain --untracked-files=all -- story docs NOTICE.md)" ]]; then
+            git status --short -- story docs NOTICE.md
             exit 1
           fi

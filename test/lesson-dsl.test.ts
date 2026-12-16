@@ -8,6 +8,7 @@ import {createHash} from 'node:crypto';
 import {unzipSync, strFromU8} from 'fflate';
 import {readCourse, lessonManifest, sectionIds, combineCourse} from '../scripts/lesson-dsl.ts';
 import {isolatePractice, lessonWorkspace} from '../scripts/build-dsl-lessons.ts';
+import {staleAppVersionLabels, withAppVersion} from '../scripts/app-version-labels.ts';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const {course, lessons} = await readCourse(root);
 const sha = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
@@ -123,4 +124,13 @@ test('every SB3 embeds its exact source, source-first workspace, direct start an
         assert.match(runtime.toString(), /Kamishibai capabilities: direct-story-start-v1/);
         for (const target of project.targets) for (const asset of [...target.costumes, ...target.sounds]) assert.ok(files[asset.md5ext]);
     }
+});
+
+test('pages name the App release the SB3 is built from', async () => {
+    assert.deepEqual(await staleAppVersionLabels(root), [], 'run npm run build to update the App version labels');
+    const {version} = await readJSON('app-release.json');
+    assert.equal(
+        withAppVersion('[Kamishibai App 4.0.39](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.39) · Kamishibai App 4.0.0-rc.12', version),
+        `[Kamishibai App ${version}](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v${version}) · Kamishibai App ${version}`,
+    );
 });
