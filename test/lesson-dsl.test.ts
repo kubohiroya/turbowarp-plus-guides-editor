@@ -18,31 +18,43 @@ test('all unit conversations are generated from the editable DSL', async () => {
     for (const {entry, document, manifest} of lessons) {
         assert.deepEqual(await readJSON('docs/talk-lessons/' + entry.file), manifest);
         assert.deepEqual(document.controls.keymaps.production, {Space: null, ArrowLeft: null, ArrowRight: null, ArrowUp: null, ArrowDown: null});
-        assert.deepEqual(Object.keys(document.actors), ['Pura', 'Moko']);
+        assert.deepEqual(Object.keys(document.actors), ['Pura', 'Moko', 'Heading']);
         for (const id of sectionIds) {
             const actions = document.scenes[id];
             assert.deepEqual(actions[1]['Pura.show'], {skin: 'PuraExplain', x: -85, y: -95, scale: 22});
             assert.deepEqual(actions[2]['Moko.show'], {skin: 'MokoThink', x: 85, y: -95, scale: 22});
             assert.ok(actions.filter((a: any) => a['Pura.show'] || a['Moko.show']).length === 2);
+            assert.equal(actions[0].stage, 'board');
+            const heading = actions.find((a: any) => a['Heading.setText'])['Heading.setText'];
+            assert.deepEqual(heading.text.interpolate.join[1].join[1], {variable: id + '_title'});
         }
     }
 });
 
 test('authors can insert and edit a speech without a duplicate conversation source', () => {
     const lesson = lessons[0], document = structuredClone(lesson.document);
-    document.scenes.motivation.splice(4, 0, {'Moko.say': {stableId: 'new-question', text: '別の方法も試せる？', waitFor: 'advance'}});
+    document.scenes.motivation.splice(6, 0, {'Moko.say': {stableId: 'new-question', text: '別の方法も試せる？', styles: ['moko'], waitFor: 'advance'}});
     const manifest = lessonManifest(document, lesson.presentation);
     assert.equal(manifest.sections[0].steps[1].text, '別の方法も試せる？');
     assert.deepEqual(manifest.sections[0].steps[1].placement, lesson.presentation.placement);
-    document.scenes.motivation[4]['Moko.say'].text = '自分で編集した質問だよ。';
+    document.scenes.motivation[6]['Moko.say'].text = '自分で編集した質問だよ。';
     assert.equal(lessonManifest(document, lesson.presentation).sections[0].steps[1].text, '自分で編集した質問だよ。');
+});
+
+test('each speaker keeps its own bubble colour', () => {
+    for (const {document} of lessons) {
+        assert.deepEqual(document.bubbleStyles, {pura: {fillColor: '#cfe2ff'}, moko: {fillColor: '#d3f1c8'}});
+    }
+    const lesson = lessons[0], document = structuredClone(lesson.document);
+    document.scenes.motivation.splice(6, 0, {'Pura.say': {stableId: 'uncoloured', text: '色がないよ。', waitFor: 'advance'}});
+    assert.throws(() => lessonManifest(document, lesson.presentation), /needs styles: \[pura\]/);
 });
 
 test('broken transitions, duplicate speech IDs and removed operation waits are rejected', () => {
     const lesson = lessons[0], transition = structuredClone(lesson.document), duplicate = structuredClone(lesson.document);
     transition.scenes.motivation.pop();
     assert.throws(() => lessonManifest(transition, lesson.presentation), /missing section transition/);
-    duplicate.scenes.motivation.splice(4, 0, duplicate.scenes.motivation[3]);
+    duplicate.scenes.motivation.splice(6, 0, duplicate.scenes.motivation[5]);
     assert.throws(() => lessonManifest(duplicate, lesson.presentation), /Duplicate utterance/);
     for (const lesson of lessons.filter(l => Object.keys(l.presentation.operationWaits).length)) {
         const document = structuredClone(lesson.document);
@@ -59,6 +71,8 @@ test('the whole course preserves every scene and connects units in order', () =>
         if (i < lessons.length - 1) assert.equal(last.goto, lessons[i + 1].entry.id + '__motivation');
         else assert.ok(!last.goto);
     }
+    const heading = document.scenes[lessons[0].entry.id + '__feature'].find((a: any) => a['Heading.setText'])['Heading.setText'];
+    assert.equal(heading.text, `${lessons[0].document.variables.title}\n2 ${lessons[0].document.variables.feature_title}`);
     assert.equal(Object.keys(waits).length, lessons.reduce((sum, l) => sum + Object.keys(l.presentation.operationWaits).length, 0));
 });
 
@@ -92,7 +106,8 @@ test('every SB3 embeds its exact source, source-first workspace, direct start an
         assert.equal(component.sourceDocuments.files[sourceName].source, source);
         assert.deepEqual(project.targets.map((t: any) => t.name), artifact.targets);
         assert.ok(!project.targets.some((t: any) => /LibrarySlot|AdvanceCue|Answer[AB]|^Unit\d+$/.test(t.name)));
-        for (const actor of ['Pura', 'Moko']) {
+        assert.deepEqual(project.targets[0].costumes.map((c: any) => c.name).filter((n: string) => n !== 'Backdrop'), ['board']);
+        for (const actor of ['Pura', 'Moko', 'Heading']) {
             const target = project.targets.find((t: any) => t.name === actor);
             assert.ok(target); assert.deepEqual(target.blocks, {});
         }

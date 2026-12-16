@@ -10,7 +10,7 @@
 
 ## 台本を編集する
 
-正本は [story/lessons/](story/lessons/) の各 `.k4.yml` です。例は [lessons/chapter_01.k4.yml](story/lessons/chapter_01.k4.yml) です。`variables.title`、`variables.summary`、4場面の `Pura.say` / `Moko.say` を編集します。会話は「動機 → 機能 → 使い方 → 補足」の順です。セリフの追加は台本だけで行えます。各セリフに重複しない `stableId` を付け、`waitFor: advance` を指定します。
+正本は [story/lessons/](story/lessons/) の各 `.k4.yml` です。例は [lessons/chapter_01.k4.yml](story/lessons/chapter_01.k4.yml) です。`variables.title`、`variables.summary`、4場面の `Pura.say` / `Moko.say` を編集します。会話は「動機 → 機能 → 使い方 → 補足」の順です。セリフの追加は台本だけで行えます。各セリフに重複しない `stableId` と、話者に合わせた `styles: [pura]`（薄い青の吹き出し）または `styles: [moko]`（薄い緑の吹き出し）を付け、`waitFor: advance` を指定します。ステージ上部の見出しは、各場面の `Heading.setText` が `variables.title` と `<場面>_title` から表示します。背景画像は全場面で共通の1枚です。
 
 同名の `.presentation.json` は、会話画面用の配置・スタンプ・参照先と実操作待ちの接続情報です。セリフや会話の順序は持ちません。[story/course.json](story/course.json) は単元の一覧と順序を持ちます。以前の `story/lesson.ts`、`story/talk-lessons.json`、章一覧テキスト等は移行前の比較資料で、現在のビルドは読みません。
 

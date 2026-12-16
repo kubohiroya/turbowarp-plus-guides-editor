@@ -7,7 +7,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {strToU8, strFromU8, unzipSync, zipSync} from 'fflate';
 import YAML from 'yaml';
 import {appBasePath, readAppRelease} from './app-dependency.ts';
-import {sectionIds, readCourse, combineCourse} from './lesson-dsl.ts';
+import {readCourse, combineCourse} from './lesson-dsl.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sha = (data: string | Uint8Array, algorithm = 'sha256') => createHash(algorithm).update(data).digest('hex');
@@ -55,19 +55,13 @@ function installWait(stage: any, message: string, spec: any, index: number) {
     });
 }
 
-function board(title: string, section: string) {
-    const chars = Array.from(title), lines: string[] = [];
-    let line = '', width = 0;
-    for (const char of chars) {
-        const size = char.codePointAt(0)! > 0x2ff ? 1 : 0.55;
-        if (width + size > 28) {lines.push(line); line = ''; width = 0;}
-        line += char; width += size;
-    }
-    if (line) lines.push(line);
-    const heading = lines.map((text, i) => `<text x="18" y="${25 + i * 21}" font-size="16" fill="white">${escape(text)}</text>`).join('');
-    const y = 28 + lines.length * 21;
-    return strToU8(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="#eef2fb"/><rect width="480" height="${y + 15}" fill="#343c78"/><g font-family="sans-serif">${heading}<text x="18" y="${y}" font-size="18" fill="white">${escape(section)}</text><text x="18" y="340" font-size="12" fill="#343c78">▼ 点滅中：ステージをクリック／Space</text></g></svg>`);
+/** One backdrop for every section: the heading text is drawn by Heading.setText from the script. */
+function board() {
+    return strToU8('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="#eef2fb"/><rect width="480" height="68" fill="#343c78"/><text x="18" y="340" font-family="sans-serif" font-size="12" fill="#343c78">▼ 点滅中：ステージをクリック／Space</text></svg>');
 }
+
+/** The Heading actor starts blank; setText replaces its skin with the rendered heading. */
+const blankCostume = strToU8('<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"/>');
 
 /** Keep broadcast identities separate when several practice sprites share a course. */
 export function isolatePractice(target: any, prefix: string) {
@@ -119,11 +113,8 @@ export async function buildDslLessons() {
             const assetId = sha(data, 'md5'), md5ext = `${assetId}.${format}`; files[md5ext] = data;
             return {name, assetId, md5ext, dataFormat: format, bitmapResolution: 1, rotationCenterX: center[0], rotationCenterY: center[1]};
         };
-        for (const lesson of job.lessons) for (const [i, section] of sectionIds.entries()) {
-            const name = (job.combined ? lesson.entry.id + '__' : '') + section;
-            stage.costumes.push(addAsset(name, board(lesson.manifest.title, `${i + 1} ${lesson.document.variables[section + '_title']}`), 'svg', [240, 180]));
-        }
-        stage.currentCostume = stage.costumes.findIndex((c: any) => c.name === (job.combined ? job.lessons[0].entry.id + '__' : '') + 'motivation');
+        stage.costumes.push(addAsset('board', board(), 'svg', [240, 180]));
+        stage.currentCostume = stage.costumes.length - 1;
         Object.entries(job.waits).forEach(([message, spec], i) => installWait(stage, message, spec, i));
         const spriteFiles = new Set<string>();
         for (const lesson of job.lessons) {
@@ -150,6 +141,11 @@ export async function buildDslLessons() {
             }
             project.targets.push(sprite);
         }
+        const heading = structuredClone(project.targets.at(-1));
+        Object.assign(heading, {name: 'Heading', visible: false, blocks: {}, variables: {}, lists: {}, broadcasts: {}, comments: {},
+            costumes: [addAsset('Heading', blankCostume, 'svg', [1, 1])], currentCostume: 0, sounds: [],
+            layerOrder: project.targets.length, x: 0, y: 146, size: 100, direction: 90, draggable: false});
+        project.targets.push(heading);
         if (Object.values(project.targets).some((target: any) => Object.values(target.blocks).some((b: any) => b.opcode.startsWith('kubohiroyaeditorguide_'))))
             project.extensions = [...new Set([...project.extensions, 'kubohiroyaeditorguide'])];
         project.meta.agent = 'Pura and Moko / editable tutorial DSL';
