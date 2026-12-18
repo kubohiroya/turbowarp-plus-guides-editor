@@ -128,7 +128,7 @@ export async function createPlusLibrary(storyRoot: string, surface: Surface) {
     scenes[id] = [...clearSlots, {stage: skin}, hide('Pura'), hide('Moko'), ...actions];
   }
   await menu('menu', 'プラとモコのPlusエディター案内', '短い章を一つ選ぼう。途中の章から始められます。',
-    '▼が点滅したらステージをクリック。Spaceでも進めます。', [
+    'ステージをクリックして進む　Space で一時停止・再生', [
       ['第01章から順に見る', chapter(1)], ['はじめての8章', 'recommended'],
       ...topics.map((topic, i): [string, string] => [labels[i] + '（' + topic.chapters.length + '章）', 'topic_' + (i + 1)])
     ]);

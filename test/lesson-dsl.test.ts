@@ -4,6 +4,7 @@ import {test} from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import YAML from 'yaml';
 import {createHash} from 'node:crypto';
 import {unzipSync, strFromU8} from 'fflate';
 import {readCourse, lessonManifest, sectionIds, combineCourse} from '../scripts/lesson-dsl.ts';
@@ -11,6 +12,7 @@ import {isolatePractice, lessonWorkspace} from '../scripts/build-dsl-lessons.ts'
 import {staleAppVersionLabels, withAppVersion} from '../scripts/app-version-labels.ts';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const {course, lessons} = await readCourse(root);
+// Omit Space to inherit play/pause from the App. A null binding disables the shortcut.
 const navigation = {ArrowLeft: 'history.previousAction', ArrowRight: 'navigation.nextAction',
             ArrowUp: 'history.previousScene', ArrowDown: 'navigation.nextScene'};
 const sha = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
@@ -23,7 +25,7 @@ test('all unit conversations are generated from the editable DSL', async () => {
     assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length);
     for (const {entry, document, manifest} of lessons) {
         assert.deepEqual(await readJSON('docs/talk-lessons/' + entry.file), manifest);
-        assert.deepEqual(document.controls.keymaps.tutorial, {Space: null, ...navigation});
+        assert.deepEqual(document.controls.keymaps.tutorial, navigation);
         assert.deepEqual(Object.keys(document.actors), ['Pura', 'Moko', 'Heading']);
         for (const id of sectionIds) {
             const actions = document.scenes[id];
@@ -110,6 +112,9 @@ test('every SB3 embeds its exact source, source-first workspace, direct start an
         assert.equal(component.artifact.controlProfile, 'tutorial');
         assert.equal(component.artifact.historyNavigationEnabled, true);
         assert.deepEqual(component.artifact.resolvedKeymap, navigation);
+        assert.deepEqual(YAML.parse(component.source.text).controls.keymaps.tutorial, navigation);
+        const board = project.targets[0].costumes.find((costume: any) => costume.name === 'board');
+        assert.match(strFromU8(files[board.md5ext]), /ステージをクリックして進む　Space で一時停止・再生/);
         assert.equal(component.sourceDocuments.entryPath, sourceName);
         assert.equal(component.sourceDocuments.files[sourceName].source, source);
         assert.deepEqual(project.targets.map((t: any) => t.name), artifact.targets);

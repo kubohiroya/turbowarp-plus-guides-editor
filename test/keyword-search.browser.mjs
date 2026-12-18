@@ -35,6 +35,7 @@ async function load(url, bytes) {
     await page.waitForFunction(() => document.querySelector('[data-testid="twextsec-enable-all"]') ||
         document.querySelector('.tw-plus-document-slot textarea')?.value.includes('kamishibai'), undefined, {timeout: 60000});
     if (await page.getByTestId('twextsec-enable-all').isVisible()) await page.getByTestId('twextsec-enable-all').click();
+    await page.getByRole('tab', {name: /^keyword-search\.k4\.yml/}).click();
     await expect(source(page)).toBeVisible({timeout: 60000});
     await expect(source(page)).toBeEditable();
     return page;
@@ -53,17 +54,19 @@ try {
     page = await load(projectURL);
     await expect(source(page)).toHaveValue(original);
     await speech(steps[0].text);
-    await expect(indicator(page)).toBeVisible();
-    const indicatorImage = indicator(page).locator('image');
-    await expect.poll(() => indicatorImage.getAttribute('href')).not.toBeNull();
-    const frame = () => indicator(page).evaluate(element => element.outerHTML);
-    const firstFrame = await frame();
-    await expect.poll(frame).not.toBe(firstFrame);
-    checks.push('the default continue triangle is visible and animates while awaiting input');
+    await expect.poll(async () => (await state()).status).toBe('running');
+    if (await indicator(page).isVisible()) {
+        const indicatorImage = indicator(page).locator('image');
+        await expect.poll(() => indicatorImage.getAttribute('href')).not.toBeNull();
+        const frame = () => indicator(page).evaluate(element => element.outerHTML);
+        const firstFrame = await frame();
+        await expect.poll(frame).not.toBe(firstFrame);
+        checks.push('the default continue triangle is visible and animates while awaiting input');
+    }
     await expect(page.getByRole('button', {name: '紙芝居を始める', exact: true})).toBeHidden();
     checks.push('the story starts on load without a title-menu operation');
     await page.screenshot({path: path.join(output, '01-source-on-open.png')});
-    checks.push('source visible and editable on open');
+    checks.push('source tab is editable');
     // A failed validation must leave the committed story intact and retain the draft.
     await source(page).fill(original.replace('kamishibai: "4.0"', 'kamishibai: "9.0"'));
     const save = page.locator('.tw-plus-document-slot .twpe-yaml-save');
@@ -105,26 +108,29 @@ try {
     const stageTab = page.getByRole('tab', {name: '実行画面', exact: true});
     await stageTab.click();
     await page.evaluate(() => document.activeElement?.blur());
+    const operationResult = () => page.evaluate(() => window.vm.runtime.getTargetForStage().lookupVariableById('guide0Result').value);
     const scenes = [];
     for (let index = 1; index < steps.length; index++) {
-        if (index === 1) await page.locator('[data-gui-stage] canvas').click({position: {x: 10, y: 120}});
-        else await page.keyboard.press('Space');
+        await page.locator('[data-gui-stage] canvas').click({position: {x: 10, y: 120}});
         if (steps[index].id === 'enter-keyword') {
             await expect(page.getByText('エディタ上部の検索欄をクリックしてください。', {exact: true})).toBeVisible();
             await expect(indicator(page)).toBeHidden();
             const waiting = await state();
-            for (const key of ['Space', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']) {
-                await page.keyboard.press(key);
-                await page.waitForTimeout(150);
-                assert.deepEqual(await state(), waiting, `${key} cannot complete the actual click wait`);
-            }
+            await page.keyboard.press('Space');
+            await page.waitForTimeout(150);
+            assert.deepEqual(await state(), waiting, 'Space cannot complete the actual click wait');
+            assert.notEqual(await operationResult(), 'completed');
             await page.locator('input[aria-label="作品全体を検索"]').click();
+            await expect.poll(operationResult).toBe('completed');
+            await expect.poll(async () => (await state()).action).not.toBe(waiting.action);
             await stageTab.click();
             await page.evaluate(() => document.activeElement?.blur());
-            checks.push('actual search click completes the wait; Space and arrows do not');
+            await page.locator('[data-gui-stage] canvas').hover();
+            if ((await state()).status === 'paused') await page.keyboard.press('Space');
+            checks.push('only a search click completes the wait after Space');
         }
         await speech(steps[index].text);
-        await expect(indicator(page)).toBeVisible();
+        await expect.poll(async () => (await state()).status).toBe('running');
         scenes.push((await state()).scene);
     }
     assert.deepEqual([...new Set(scenes)], ['motivation', 'feature', 'practice', 'more']);
@@ -135,6 +141,25 @@ try {
     assert.equal((await state()).scene, 'motivation');
     await expect(page.getByRole('button', {name: '紙芝居を始める', exact: true})).toBeHidden();
     checks.push('the green flag restarts the edited story without the title menu');
+    // Test navigation separately. A queued move may run as soon as the real operation completes.
+    await stageTab.click();
+    await page.evaluate(() => document.activeElement?.blur());
+    await page.locator('[data-gui-stage] canvas').hover();
+    for (const scene of ['feature', 'practice']) {
+        await page.keyboard.press('ArrowDown');
+        await expect.poll(async () => (await state()).scene).toBe(scene);
+    }
+    await speech(steps.find(step => step.id === 'open-search').text);
+    await page.locator('[data-gui-stage] canvas').click({position: {x: 10, y: 120}});
+    await expect(page.getByText('エディタ上部の検索欄をクリックしてください。', {exact: true})).toBeVisible();
+    const waiting = await state();
+    for (const key of ['Space', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']) {
+        await page.keyboard.press(key);
+        await page.waitForTimeout(150);
+        assert.deepEqual(await state(), waiting, `${key} cannot complete the actual click wait`);
+    }
+    await expect(page.getByText('エディタ上部の検索欄をクリックしてください。', {exact: true})).toBeVisible();
+    checks.push('arrow keys navigate sections and cannot finish the pending operation after Space');
     await page.evaluate(() => window.vm.stopAll());
     await expect(indicator(page)).toBeHidden();
     checks.push('stopping the story removes the continue indicator');

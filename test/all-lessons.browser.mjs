@@ -55,6 +55,8 @@ try {
         await page.waitForFunction(() => document.querySelector('[data-testid="twextsec-enable-all"]') ||
             document.querySelector('.tw-plus-document-slot textarea')?.value.includes('kamishibai'), undefined, {timeout: 60000});
         if (await page.getByTestId('twextsec-enable-all').isVisible()) await page.getByTestId('twextsec-enable-all').click();
+        const sourceTab = page.getByRole('tab', {name: new RegExp('^' + path.basename(job.artifact.source).replaceAll('.', '\\.'))});
+        await sourceTab.click();
         await expect(source()).toBeVisible({timeout: 60000});
         await expect(source()).toBeEditable();
         const expected = await readFile(path.join(job.root, job.artifact.source), 'utf8');
@@ -62,7 +64,7 @@ try {
         const lesson = job.lesson || job.lessons[0];
         const steps = lesson.manifest.sections.flatMap(s => s.steps);
         await speech(steps[0].text);
-        await expect(indicator()).toBeVisible();
+        await expect.poll(async () => (await state()).status).toBe('running');
         await expect(page.getByRole('button', {name: '紙芝居を始める', exact: true})).toBeHidden();
         const targets = await page.evaluate(() => window.vm.runtime.targets.filter(t => t.isOriginal).map(t => ({name: t.getName(), visible: t.visible, x: t.x, y: t.y})));
         for (const [name, x] of [['Pura', -85], ['Moko', 85]]) {
@@ -72,17 +74,31 @@ try {
         if (full) {
             await page.getByRole('tab', {name: '実行画面', exact: true}).click();
             await page.evaluate(() => document.activeElement?.blur());
+            await page.locator('[data-gui-stage] canvas').hover();
+            const playing = await state();
+            assert.equal(playing.status, 'running');
+            await page.keyboard.press('Space');
+            await expect.poll(state).toEqual({...playing, status: 'paused'});
+            await page.keyboard.press('Space');
+            await expect.poll(state).toEqual(playing);
+            const finishSearch = async waiting => {
+                await page.locator('input[aria-label="作品全体を検索"]').click();
+                await expect.poll(async () => (await state()).action).not.toBe(waiting.action);
+                await page.getByRole('tab', {name: '実行画面', exact: true}).click();
+                await page.evaluate(() => document.activeElement?.blur());
+                await page.locator('[data-gui-stage] canvas').hover();
+                // A pause requested during an operation may take effect at the next action.
+                if ((await state()).status === 'paused') await page.keyboard.press('Space');
+                await expect.poll(async () => (await state()).status).toBe('running');
+            };
             for (let i = 1; i < steps.length; i++) {
-                if (i === 1) await page.locator('[data-gui-stage] canvas').click({position: {x: 10, y: 120}});
-                else await page.keyboard.press('Space');
+                await page.locator('[data-gui-stage] canvas').click({position: {x: 10, y: 120}});
                 if (steps[i].id === 'enter-keyword') {
                     await expect(page.getByText('エディタ上部の検索欄をクリックしてください。', {exact: true})).toBeVisible();
                     await expect(indicator()).toBeHidden();
                     const waiting = await state(); await page.keyboard.press('Space'); await page.waitForTimeout(150);
                     assert.deepEqual(await state(), waiting);
-                    await page.locator('input[aria-label="作品全体を検索"]').click();
-                    await page.getByRole('tab', {name: '実行画面', exact: true}).click();
-                    await page.evaluate(() => document.activeElement?.blur());
+                    await finishSearch(waiting);
                 } else if (steps[i].id === 'question' && Object.keys(lesson.presentation.operationWaits).length) {
                     const specs = Object.values(lesson.presentation.operationWaits);
                     for (const spec of specs) {
@@ -90,18 +106,16 @@ try {
                         await expect(page.getByText(spec.message, {exact: true})).toBeVisible();
                         const waiting = await state(); await page.keyboard.press('Space'); await page.waitForTimeout(150);
                         assert.deepEqual(await state(), waiting);
-                        await page.locator('input[aria-label="作品全体を検索"]').click();
-                        await page.getByRole('tab', {name: '実行画面', exact: true}).click();
-                        await page.evaluate(() => document.activeElement?.blur());
+                        await finishSearch(waiting);
                     }
                 }
-                await speech(steps[i].text); await expect(indicator()).toBeVisible();
+                await speech(steps[i].text); await expect.poll(async () => (await state()).status).toBe('running');
             }
             assert.equal((await state()).scene, 'more');
         }
         if (job.lesson === job.lessons[0] || !job.lesson) await page.screenshot({path: path.join(output, job.artifact.filename + '.png')});
         results.push({course: job.course.id, artifact: job.artifact.filename, source: job.artifact.source, sha256: job.artifact.sha256, fullFlow: full,
-            checks: ['editable source on open', 'direct story start', 'default continue indicator', 'stable actor pair']});
+            checks: ['editable source tab', 'direct story start', 'stable actor pair', ...(full ? ['Space pauses and resumes without advancing'] : [])]});
         await writeFile(path.join(output, 'result.json'), JSON.stringify({results, errors}, null, 2) + '\n');
         console.log(`${index + 1}/${selected.length} ${job.artifact.filename}${full ? ' full flow' : ''}`);
     }
