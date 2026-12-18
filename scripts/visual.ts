@@ -41,5 +41,5 @@ export function stageFigure(id: string, lesson: string, text: Text) {
   return '<rect width="480" height="360" fill="#edf3fb"/><rect width="480" height="79" fill="#28365d"/>' +
     text(lesson, 19, 29, fit(lesson, 442, 12), '#dbe4ff', 600) +
     text(title, 19, 59, fit(title, 442, 23), 'white', 700) + layout +
-    text('▼点滅中はステージをクリック／Space', 19, 348, 12, '#53617e', 500);
+    text('ステージをクリックして進む　Space で一時停止・再生', 19, 348, 12, '#53617e', 500);
 }

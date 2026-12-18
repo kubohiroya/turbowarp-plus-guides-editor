@@ -29,14 +29,14 @@ try {
     url.searchParams.set('locale', 'ja'); url.searchParams.set('twPlusStandardLayout', '1');
     url.searchParams.set('project_url', origin + '/tutorial/specialists/functions/work/functions-cohesion-4.0.sb3');
     await page.goto(url.href, {waitUntil: 'domcontentloaded'});
-    await page.getByTestId('twextsec-enable-all').waitFor({timeout: 60000});
-    await page.getByTestId('twextsec-enable-all').click();
+    await page.waitForFunction(() => document.querySelector('[data-testid="twextsec-enable-all"], [data-bubble-layer="continue-indicator"]'), undefined, {timeout: 60000});
+    if (await page.getByTestId('twextsec-enable-all').isVisible()) await page.getByTestId('twextsec-enable-all').click();
     await speech(steps[0].text);
     await page.getByRole('tab', {name: '講座：どう分ける？', exact: true}).click();
     await page.getByRole('tab', {name: '実行画面', exact: true}).click();
     await page.evaluate(() => document.activeElement?.blur());
     for (let i = 1; i < steps.length; i++) {
-        await expect(page.locator('[data-bubble-layer="continue-indicator"]')).toBeVisible();
+        await expect.poll(async () => (await state()).status).toBe('running');
         await page.locator('[data-gui-stage] canvas').click({position: {x: 10, y: 120}});
         await speech(steps[i].text);
         console.log('speech', steps[i].id);
@@ -53,11 +53,15 @@ try {
     const field = page.locator('input.blocklyHtmlInput');
     await expect(field).toBeVisible();
     await field.fill('7'); await field.press('Enter');
+    await expect.poll(() => page.evaluate(() => window.vm.runtime.getTargetForStage().lookupVariableById('guide0Result').value)).toBe('completed');
+    await expect.poll(async () => (await state()).action).not.toBe(waiting.action);
+    await page.evaluate(() => document.activeElement?.blur());
+    await page.locator('[data-gui-stage] canvas').hover();
+    if ((await state()).status === 'paused') await page.keyboard.press('Space');
     await speech(lesson.sections[3].steps[0].text);
     assert.equal((await state()).scene, 'more');
-    assert.equal(await page.evaluate(() => window.vm.runtime.getTargetForStage().lookupVariableById('guide0Result').value), 'completed');
     checks.push('editing a real numeric block field completes the wait and continues the DSL');
-    await expect(page.locator('[data-bubble-layer="continue-indicator"]')).toBeVisible();
+    await expect.poll(async () => (await state()).status).toBe('running');
     await page.screenshot({path: path.join(output, '02-change-completed.png')});
     assert.deepEqual(errors, []);
 } catch (error) {

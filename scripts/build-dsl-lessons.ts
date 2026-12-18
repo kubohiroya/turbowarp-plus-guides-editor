@@ -57,7 +57,7 @@ function installWait(stage: any, message: string, spec: any, index: number) {
 
 /** One backdrop for every section: the heading text is drawn by Heading.setText from the script. */
 function board() {
-    return strToU8('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="#eef2fb"/><rect width="480" height="68" fill="#343c78"/><text x="18" y="340" font-family="sans-serif" font-size="12" fill="#343c78">▼ 点滅中：ステージをクリック／Space</text></svg>');
+    return strToU8('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="#eef2fb"/><rect width="480" height="68" fill="#343c78"/><text x="18" y="340" font-family="sans-serif" font-size="12" fill="#343c78">ステージをクリックして進む　Space で一時停止・再生</text></svg>');
 }
 
 /** The Heading actor starts blank; setText replaces its skin with the rendered heading. */
