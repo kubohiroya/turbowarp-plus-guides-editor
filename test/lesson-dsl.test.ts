@@ -11,14 +11,19 @@ import {isolatePractice, lessonWorkspace} from '../scripts/build-dsl-lessons.ts'
 import {staleAppVersionLabels, withAppVersion} from '../scripts/app-version-labels.ts';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const {course, lessons} = await readCourse(root);
+const navigation = {ArrowLeft: 'history.previousAction', ArrowRight: 'navigation.nextAction',
+            ArrowUp: 'history.previousScene', ArrowDown: 'navigation.nextScene'};
 const sha = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
 const readJSON = async (file: string) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
 
 test('all unit conversations are generated from the editable DSL', async () => {
     assert.equal(lessons.length, course.id === 'intro' ? 56 : 6);
+    const page = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
+    assert.doesNotMatch(page, /twPlusStandardLayout/);
+    assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length);
     for (const {entry, document, manifest} of lessons) {
         assert.deepEqual(await readJSON('docs/talk-lessons/' + entry.file), manifest);
-        assert.deepEqual(document.controls.keymaps.production, {Space: null, ArrowLeft: null, ArrowRight: null, ArrowUp: null, ArrowDown: null});
+        assert.deepEqual(document.controls.keymaps.tutorial, {Space: null, ...navigation});
         assert.deepEqual(Object.keys(document.actors), ['Pura', 'Moko', 'Heading']);
         for (const id of sectionIds) {
             const actions = document.scenes[id];
@@ -102,7 +107,9 @@ test('every SB3 embeds its exact source, source-first workspace, direct start an
         const component = project.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4;
         const sourceName = path.basename(artifact.source);
         assert.equal(component.application.startup, 'story');
-        assert.deepEqual(component.artifact.resolvedKeymap, {});
+        assert.equal(component.artifact.controlProfile, 'tutorial');
+        assert.equal(component.artifact.historyNavigationEnabled, true);
+        assert.deepEqual(component.artifact.resolvedKeymap, navigation);
         assert.equal(component.sourceDocuments.entryPath, sourceName);
         assert.equal(component.sourceDocuments.files[sourceName].source, source);
         assert.deepEqual(project.targets.map((t: any) => t.name), artifact.targets);

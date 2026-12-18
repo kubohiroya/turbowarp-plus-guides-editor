@@ -132,9 +132,9 @@ actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
 cover: { backdrop: board }
 controls:
   keymaps:
-    production:
+    tutorial:
       Space: null
-      ArrowLeft: null
-      ArrowRight: null
-      ArrowUp: null
-      ArrowDown: null
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

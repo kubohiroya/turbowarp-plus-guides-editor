@@ -154,7 +154,7 @@ export async function buildDslLessons() {
         const result = await buildDsl4RuntimeComponent({baseSb3Bytes: zip(files), projectRoot: path.dirname(path.join(storyRoot, job.sourcePath)),
             sourceManifest: {formatVersion: 1, mode: 'external', sourceId: sourceName, path: sourceName},
             sourceFrontend: createDsl4ProductionSourceFrontend(schema, {narrativeControlEnabled: true}),
-            controlProfile: 'production', channel: 'bundled', ...dsl4CliDefaultLimits,
+            controlProfile: 'tutorial', historyNavigationAvailable: true, channel: 'bundled', ...dsl4CliDefaultLimits,
             featureFlags: {dsl4Runtime: true, dsl4AppShell: true, dsl4BroadcastMessageAndWait: true,
                 dsl4NarrativeControl: true, dsl4TurboWarpActionSurface: true, dsl4SpeechAdvanceTypewriter: true},
             replaceExisting: true, distributionProfile: 'source', embeddedSourceDocuments: true});
