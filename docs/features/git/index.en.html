@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Manage projects with project folders and Git — Feature guide — TurboWarp-Plus-Editor</title>
+<title>Manage projects with project folders and Git — Feature guide — TurboWarp Plus Editor</title>
 <meta name="description" content="How to open and save sb3-toolchain project folders in TurboWarp Plus Editor, check changes with local Git, sync with GitHub, and review pull requests script by script.">
 <link rel="stylesheet" href="../guide.css">
 <link rel="alternate" hreflang="ja" href="index.html">
 </head>
 <body>
-<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
+<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../index.en.html">Feature guide</a> › 11. Manage projects with project folders and Git · <a href="index.html" hreflang="ja" lang="ja">日本語</a></p>
-<p class="eyebrow">Feature guide 11/14 · Updated November 27, 2026</p>
+<p class="eyebrow">Feature guide 11/15 · Updated November 27, 2026</p>
 <h1>Manage projects with project folders and Git</h1>
 <p class="lead">Open and save a project folder unpacked with sb3-toolchain directly, without repacking it into an SB3, and check Git changes, diffs, and history inside the editor. You can compare public PRs without a connection. In an editor with a GitHub connection (a web build with a connection target set up, or a supported Desktop app), you can also sync and review private PRs.</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">Choose a Pura and Moko lesson (Japanese)</a></p>
 <nav class="topic-nav" aria-label="Feature guide topics">
@@ -30,6 +30,7 @@
 <li><a href="../github/index.en.html">Develop on GitHub</a></li>
 <li><a href="../testing/index.en.html">Test projects</a></li>
 <li><a href="../editor-guide/index.en.html">Editor Guide</a></li>
+<li><a href="../pair/index.en.html">Pair work and accounts</a></li>
 </ul>
 <p><a href="../feature-map/index.en.html">Feature directory and availability</a></p>
 </nav>
@@ -94,13 +95,15 @@
 <p>Adding, deleting, and renaming sprites, and adding and deleting costumes and sounds, are saved as well. In that case the editor also updates <code>assets/</code> and <code>sb3-source.json</code> in the folder and deletes image and sound files that are no longer used. References to system fonts and web fonts are saved in the project data; font files are saved in <code>assets/</code>.</p>
 <p>You can also open and save projects that contain embedded extensions or custom extensions loaded from a URL. Extension code is written back to <code>extensions/</code> and <code>embedded-extensions.json</code>. If you replace an extension and its origin record (<code>source</code>) is dropped, the editor tells you when you save.</p>
 <h3 id="external-changes">When the folder changes outside the editor</h3>
+<p>When automatic reload is off, inspect changes and reload manually. Even with it enabled, wait for writes and referenced assets to settle. Supported hosts can replace existing costumes or sounds in place after validating their references and data. Make a separate copy before resolving conflicts with unsaved edits.</p>
+
 <p>While a project folder is open, the editor keeps checking whether it has changed outside the editor. When a coding agent or a text editor rewrites files, or Git switches branches or pulls, "External changes detected." appears at the bottom right of the screen.</p>
 <div class="table-scroll" role="region" aria-label="How external changes are loaded" tabindex="0">
 <table><caption>How external changes are loaded</caption><thead><tr><th scope="col">State of the editor</th><th scope="col">What happens</th></tr></thead><tbody>
 <tr><th scope="row">No unsaved edits and the project is stopped</th><td>Once the writes settle, script changes load automatically. Only the changed scripts are replaced, whether block values and positions changed or blocks were added, removed or reconnected.</td></tr>
 <tr><th scope="row">The project is running</th><td>The changes wait and load when you stop the project.</td></tr>
 <tr><th scope="row">There are unsaved edits</th><td>Your edits stay. "Compare and Choose…" shows your unsaved edits next to the changes in the folder, and you choose "Keep My Edits" or "Discard Edits and Load from Folder".</td></tr>
-<tr><th scope="row">Sprites, variables, assets or extensions changed</th><td>These cannot be replaced in place, so they are not loaded automatically. "Reload Whole Project" reads the folder again with the same checks as opening it.</td></tr>
+<tr><th scope="row">Sprite or variable structure changed, assets were added, deleted or reordered, or extensions changed</th><td>These cannot be replaced in place, so they are not loaded automatically. "Reload Whole Project" reads the folder again with the same checks as opening it.</td></tr>
 <tr><th scope="row">A write is still in progress</th><td>"Waiting for the external write to finish." is shown, and the folder is checked again shortly.</td></tr>
 </tbody></table></div>
 <p>If the folder changes while you have unsaved edits, one of the two has to be discarded. Before switching branches or pulling with another tool, save in the editor and stop the project. If you try to save to a folder that changed outside the editor, the save stops and your edits stay in the editor.</p>
@@ -142,6 +145,8 @@
 <section id="local-git">
 
 <h2>11.3 Check changes and history with local Git</h2>
+<p>A <a href="../save/index.en.html#restore-points">save restore point</a> is a working copy. Restoring a Git version records earlier contents as a new commit on the current branch. Stop the project and safeguard both unsaved and uncommitted changes first. The current web build enables local Git and version restoration by default. Both must be enabled at startup and the host must allow writes.</p>
+
 
 <p>Choose "File" → "Open Folder…" and select the root of a repository that has <code>.git</code>. Opening the folder binds Git automatically. In an editor with a GitHub connection, you can also open a GitHub repository with "File" → "Open Remote Git Repository…" (see <a href="#open-remote">Open a remote Git repository</a>). When you open a folder without <code>.git</code>, the Git panel says "The open folder is not a Git repository."</p>
 <p>Set up Git in "Git history" in the left drawer. Before a repository is bound, it shows "Set up Git" with these steps:</p>
@@ -158,7 +163,7 @@
 <p>In "Create PR", you can check "Records (commits)" and "Local branches", and select a commit to see its changes. You also switch and create branches here. If your GitHub connection allows creating PRs, you can choose a base branch and create a PR. In "Merge", select a PR from "Pull requests" and check its diff and merge status.</p>
 <p>The "Git history" button at the top left lists the commits in the selected repository. Selecting a commit opens "Create PR" in "Local Git" and lists that commit's changes. Select the stage, a sprite, or a file to see the diff.</p>
 <p>From a commit's "⋯" menu, you can choose "Open This Version", "Create branch here…", or "Copy commit ID". If a project folder is open, "Open This Version" runs the selected version in a separate player. The project you are editing stays as it is, and closing the player takes you back.</p>
-<p>Restoring a past Git version is enabled by default. Choose "Restore This Version…" from the "⋯" menu. Stop the project, resolve unsaved and uncommitted changes, and check the affected files and additions, changes and deletions. "Restore and Record" creates a new local commit on the current branch without rewriting past history, changing other branches or pushing to a remote. Follow the on-screen instructions if the project needs reloading. If an older Editor does not offer this menu, use the current Plus Editor. To explicitly disable the feature, set <code>twPlusGitRestoreVersion=0</code> in the launch URL.</p>
+<p>Choose "Restore This Version…" from the "⋯" menu. Stop the project, resolve unsaved and uncommitted changes, and check the affected files and additions, changes and deletions. "Restore and Record" creates a new local commit on the current branch without rewriting past history, changing other branches or pushing to a remote. Follow the on-screen instructions if the project needs reloading. If an older Editor does not offer this menu, use the current Plus Editor. To explicitly disable the feature, set <code>twPlusGitRestoreVersion=0</code> in the launch URL.</p>
 <figure>
 <a href="../images/en/current-git-unsaved.png"><img src="../images/en/current-git-unsaved.png" width="1440" height="960" alt="In the project folder on the left, README.md is followed by an asterisk. README.md is selected in Save files in Local Git, and the diff between HEAD and the unsaved edits is shown on the right." loading="lazy"></a>
 <figcaption>The unsaved README.md is selected to check its diff against HEAD. Clicking "Save unsaved files" removes the <code>*</code> and moves README.md to the "Commit saved changes" list.</figcaption>

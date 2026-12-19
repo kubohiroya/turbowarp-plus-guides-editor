@@ -2,16 +2,16 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>作品フォルダとGitで管理する — 機能ガイド — TurboWarp-Plus-Editor</title>
+<title>作品フォルダとGitで管理する — 機能ガイド — TurboWarp Plus Editor</title>
 <meta name="description" content="TurboWarp Plus Editorでsb3-toolchainの作品フォルダを開いて保存し、ローカルGitで変更を確かめ、GitHubと同期し、プルリクエストをスクリプト単位でレビューする方法。">
 <link rel="stylesheet" href="../guide.css">
 <link rel="alternate" hreflang="en" href="index.en.html">
 </head>
 <body>
-<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
+<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../">機能ガイド</a> › 11. 作品フォルダとGitで管理する · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
-<p class="eyebrow">機能ガイド 11/14 · 2026年11月27日更新</p>
+<p class="eyebrow">機能ガイド 11/15 · 2026年11月27日更新</p>
 <h1>作品フォルダとGitで管理する</h1>
 <p class="lead">sb3-toolchainで展開した作品フォルダを直接開いて保存し、Gitの変更・差分・履歴をエディターの中で確かめます。公開PRは接続なしで比較できます。GitHub接続付きのエディター（接続先を設定したWeb版や対応するDesktop版）では、同期や非公開PRの確認もできます。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
 <nav class="topic-nav" aria-label="機能ガイドの分野">
@@ -30,6 +30,7 @@
 <li><a href="../github/">GitHubで開発</a></li>
 <li><a href="../testing/">テスト</a></li>
 <li><a href="../editor-guide/">エディター案内</a></li>
+<li><a href="../pair/">ペア作業とアカウント</a></li>
 </ul>
 <p><a href="../feature-map/">機能索引と利用条件</a></p>
 </nav>
@@ -94,13 +95,15 @@
 <p>スプライトの追加・削除・名前の変更と、コスチューム・音の追加・削除も保存します。このとき、フォルダ内の<code>assets/</code>と<code>sb3-source.json</code>も更新し、使われなくなった画像・音声のファイルを消します。システムフォントとWebフォントの参照は作品データに、ファイルのフォントは<code>assets/</code>に保存します。</p>
 <p>埋め込み拡張や、URLで読み込むカスタム拡張を含む作品も開いて保存できます。拡張のコードは<code>extensions/</code>と<code>embedded-extensions.json</code>に書き戻します。拡張を差し替えて出どころの記録（<code>source</code>）が外れたときは、保存時に知らせます。</p>
 <h3 id="external-changes">フォルダが外で変わったとき</h3>
+<p>自動反映を切っている場合は、変更を確認して手動で読み込みます。自動反映時も、書き込み中のファイルや参照先の素材がそろうまで待ちます。既存のコスチュームや音の差し替えは、対応する環境で参照とデータを検証できた場合に限り、その場で反映できます。未保存の編集と競合したら、先に別のコピーを確保します。</p>
+
 <p>作品フォルダを開いている間、エディターはフォルダが外で変わっていないかを確かめ続けます。コーディングエージェントやテキストエディターがファイルを書き換えたり、Gitでブランチを切り替えたりpullしたりしてファイルが変わると、画面の右下に「外部変更あり」が出ます。</p>
 <div class="table-scroll" role="region" aria-label="外部の変更を読み込むときの動き" tabindex="0">
 <table><caption>外部の変更を読み込むときの動き</caption><thead><tr><th scope="col">エディターの状態</th><th scope="col">動き</th></tr></thead><tbody>
-<tr><th scope="row">未保存の編集がなく、作品が止まっている</th><td>書き込みが落ち着いてから、スクリプトの変更を自動で反映します。ブロックの値や位置の変更も、ブロックの追加・削除・つなぎ替えも、変わったスクリプトだけを置き換えます。</td></tr>
+<tr><th scope="row">未保存の編集がなく、作品が止まっている</th><td>自動反映が有効なら、書き込みが落ち着いてから、対応するスクリプトの変更を反映します。ブロックの値や位置の変更も、ブロックの追加・削除・つなぎ替えも、変わったスクリプトだけを置き換えます。</td></tr>
 <tr><th scope="row">作品の実行中</th><td>反映を待ち、作品を止めると反映します。</td></tr>
 <tr><th scope="row">未保存の編集がある</th><td>編集はそのまま残ります。「比較して選ぶ…」で未保存の編集とフォルダでの変更を並べて見比べ、「編集を残す」か「編集を破棄してフォルダから読み込む」を選びます。</td></tr>
-<tr><th scope="row">スプライト・変数・素材・拡張などが変わった</th><td>その場では置き換えられないため、自動では読み込みません。「作品全体を再読み込み」を押すと、開くときと同じ確認をしてフォルダを読み直します。</td></tr>
+<tr><th scope="row">スプライトや変数の構成、素材の追加・削除・並べ替え、拡張が変わった</th><td>その場では置き換えられないため、自動では読み込みません。「作品全体を再読み込み」を押すと、開くときと同じ確認をしてフォルダを読み直します。</td></tr>
 <tr><th scope="row">書き込みの途中</th><td>「外部の書き込みが終わるのを待っています。」と出し、少し置いて確かめ直します。</td></tr>
 </tbody></table></div>
 <p>未保存の編集があるときにフォルダが変わると、どちらかを捨てることになります。ほかの道具でブランチを切り替えたりpullしたりする前に、エディターで保存して作品を止めておきます。外で変わったフォルダに保存しようとすると、上書きは止まり、編集はエディターに残ります。</p>
@@ -142,6 +145,8 @@
 <section id="local-git">
 
 <h2>11.3 ローカルGitで変更と履歴を確かめる</h2>
+<p><a href="../save/#restore-points">保存時の復元ポイント</a>は作業の控えです。Gitの「この版に戻す…」は過去の内容を今のブランチに新しいコミットとして残します。復元前に作品を止め、未保存の編集と未コミットの変更を退避してください。現在のWeb版ではローカルGitと過去版の復元がともに既定で有効です。起動設定でどちらかを無効にした場合や、書き込めない環境では利用できません。</p>
+
 
 <p>「ファイル」→「フォルダを開く…」で、<code>.git</code>を持つリポジトリのルートを選びます。フォルダを開くと、Gitは自動で結び付きます。GitHub接続付きのエディターでは、「ファイル」→「Git のリモートリポジトリを開く…」でGitHubのリポジトリを開くこともできます（<a href="#open-remote">Gitのリモートリポジトリを開く</a>）。<code>.git</code>のないフォルダを開いたときは、Gitのパネルに「開いているフォルダは Git リポジトリではありません。」と表示されます。</p>
 <p>Gitの設定は、左ドロワーの「Git 履歴」で行います。リポジトリが結び付く前は「Git の設定」が表示され、次の順に進めます。</p>
@@ -158,7 +163,7 @@
 <p>「PRを作成」では、「コミットの履歴」と「ローカルブランチ」を確認し、コミットを選んで変更を見られます。ブランチの切り替えと作成もここで行います。「GitHub に送ることを許可する（push）」を付けてGitHubに接続していれば、反映先を選んでPRを作れます。「マージ」では「PR一覧」から対象を選び、差分やマージの状態を確かめます。</p>
 <p>画面左上の「Git 履歴」ボタンでは、選択中のリポジトリのコミットを一覧できます。コミットを選ぶと「ローカル Git」の「PRを作成」が開き、そのコミットの変更が一覧に出ます。ステージ・スプライトやファイルを選ぶと差分を確認できます。</p>
 <p>コミットの「⋯」からは、「この版を開く」「ここからブランチを作る…」「コミットの ID をコピー」を選べます。作品フォルダを開いていれば、「この版を開く」で選んだ版を別のプレイヤーで実行できます。編集中の作品はそのまま残り、プレイヤーを閉じると戻れます。</p>
-<p>Gitによる過去版の復元は既定で有効です。「⋯」から「この版に戻す…」を選べます。実行中の作品を停止し、未保存・未コミットの変更を整理してから、対象の作品ファイルと追加・変更・削除を確認します。「復元してコミット」を押すと、現在のブランチに新しいローカルコミットが作られます。過去の履歴や他のブランチ、共有先は変更されません。作品の再読込が必要な場合は画面の案内に従ってください。古い版でメニューがない場合は最新のPlus Editorを利用してください。明示的に無効にするには起動URLに<code>twPlusGitRestoreVersion=0</code>を指定します。</p>
+<p>「⋯」から「この版に戻す…」を選べます。実行中の作品を停止し、未保存・未コミットの変更を整理してから、対象の作品ファイルと追加・変更・削除を確認します。「復元してコミット」を押すと、現在のブランチに新しいローカルコミットが作られます。過去の履歴や他のブランチ、共有先は変更されません。作品の再読込が必要な場合は画面の案内に従ってください。古い版でメニューがない場合は最新のPlus Editorを利用してください。明示的に無効にするには起動URLに<code>twPlusGitRestoreVersion=0</code>を指定します。</p>
 <figure>
 <a href="../images/current-git-unsaved.png"><img src="../images/current-git-unsaved.png" width="1440" height="960" alt="左の作品フォルダではREADME.mdの後ろにアスタリスクがある。ローカルGitの「ファイルの保存」でREADME.mdを選び、右にHEADと未保存の編集の差分が表示されている。" loading="lazy"></a>
 <figcaption>未保存のREADME.mdを選んで、HEADとの差分を確認しているところです。「未保存のファイルを保存」を押すと<code>*</code>が消え、README.mdが「保存のコミット」の一覧に移ります。</figcaption>

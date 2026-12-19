@@ -42,7 +42,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: まず星の数の変更だけ記録したい。READMEの誤字は別に残したい。
+        text: 星を出すブロックの個数を5から6に変えたから、まずその変更だけ記録したい。
         waitFor: advance
     - goto: feature
   feature:
@@ -60,7 +60,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 「星を1つ増やす」のように目的を書いて、ローカルに記録するんだ。別件の変更は別に残せるよ。
+        text: 「Gで出す星の個数を5から6に変更」のように、コードの何を変えたか書こう。実行中に今いくつ見えるかは、別に動かして確かめよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -107,7 +107,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 二人で変更したときは、コミット前に作業区間と参加者、代表者を確かめるね。送信する人の権限も別に確認するよ。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

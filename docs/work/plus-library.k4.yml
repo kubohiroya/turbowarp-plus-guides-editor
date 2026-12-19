@@ -169,7 +169,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_01__check
-        text: 各章の作品には、練習用のスプライトとプラ・モコが入っているよ。自分の作品で試すときは、先に自分の作品を保存してね。分からなくなったら、講座の一覧から同じ章をもう一度開けばいいよ。
+        text: 講座のリンクを開くと、読み込みが終わってから会話が始まるよ。Spaceで一時停止と再生、ステージのクリックで次のせりふへ進めるよ。自分の作品を開く前に今の作業を保存してね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -494,7 +494,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_03__review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: コードを直す場所と、上のペアボタンを見つけたよ。二人で作業するときは、右上のアカウントと今のドライバーも確かめるね。
         waitFor: advance
     - goto: chapter_04__motivation
   chapter_04__motivation:
@@ -2561,7 +2561,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_16__review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 並べ直しても似た処理がいくつもあるよ。「コード」から重複コードを検索して、どのスプライトにあるか比べてみるね。
         waitFor: advance
     - goto: chapter_17__motivation
   chapter_17__motivation:
@@ -5125,7 +5125,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_32__review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 台本とは別に、スプライトの位置や見た目も文書に残せるんだね。「アクターの状態」の使い方を読んで、場面の始めに同じ位置へ戻す方法を試すよ。
         waitFor: advance
     - goto: chapter_33__motivation
   chapter_33__motivation:
@@ -7233,7 +7233,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_46__answer
-        text: まず星の数の変更だけ記録したい。READMEの誤字は別に残したい。
+        text: 星を出すブロックの個数を5から6に変えたから、まずその変更だけ記録したい。
         waitFor: advance
     - goto: chapter_46__feature
   chapter_46__feature:
@@ -7268,7 +7268,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_46__example
-        text: 「星を1つ増やす」のように目的を書いて、ローカルに記録するんだ。別件の変更は別に残せるよ。
+        text: 「Gで出す星の個数を5から6に変更」のように、コードの何を変えたか書こう。実行中に今いくつ見えるかは、別に動かして確かめよう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -7351,7 +7351,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_46__review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 二人で変更したときは、コミット前に作業区間と参加者、代表者を確かめるね。送信する人の権限も別に確認するよ。
         waitFor: advance
     - goto: chapter_47__motivation
   chapter_47__motivation:
@@ -8652,19 +8652,19 @@ scenes:
         styles:
           - moko
         stableId: chapter_55__want
-        text: 星の数を変える相談だけでなく、AIに作品ファイルも直してもらいたい。何を伝えればいい？
+        text: 「星を並べる」のブロックで星が5個並ぶよ。6個にしたいから、AIに作品ファイルの修正を頼めるかな？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_55__clarify
-        text: 説明の相談だけかな。それとも作品のファイルも修正してもらいたい？
+        text: 直したいのは星を出す処理の個数だけかな？　間隔や消えるタイミングも変えたい？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_55__answer
-        text: ファイルの修正も頼みたい。AIが触れる範囲と、戻って確認する方法を知りたい。
+        text: コードに書いた個数だけを変えたい。ほかの動きまで変わっていないか、自分で確認したいんだ。
         waitFor: advance
     - goto: chapter_55__feature
   chapter_55__feature:
@@ -8693,13 +8693,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_55__capability
-        text: AIサービスの入口を設定して、直す範囲と確かめ方を伝えて相談できるよ。
+        text: 左上の「TurboWarp Plus」メニューにある「AI エージェント設定…」でサービスを選ぶと、左端の「AI エージェント」から相談できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_55__example
-        text: 「Gで出る星を5個から6個にする。間隔と消える動きは変えない」のように範囲と確認条件を伝えよう。AIがファイルを変えると「外部変更あり」が出るよ。未保存の編集があれば「比較して選ぶ…」で見比べてね。
+        text: 学校や家のルールを確認し、AIに渡してよいファイルだけを選ぼう。「Gで出す星を5個から6個にして。間隔と消える動きは変えないで」と頼めば、確認する場所もはっきりするよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -8734,19 +8734,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_55__prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: 「関数練習」を開いて、会話の右上で「ステージ」を選ぼう。黄色い「g キーが押されたとき」のブロックをクリックして、星が5個出るか見てね。「会話に戻る」で続きを読めるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_55__entry
-        text: AIサービスを使う前に、学校や家のルールを確かめよう。作品を止めて保存して、AIに触らせてよいファイルを決めておくんだ。左上のロゴから開く「TurboWarp Plus」メニューの「AI エージェント設定…」でサービスを選んで、左端の「AI エージェント」から開くよ。
+        text: AIに頼むときは作品を止め、練習用のコピーをAIが読める場所に保存しよう。ここでは自分で「星を並べる」の最初の5だけを6に直してもいいよ。隣の60は星の間隔だよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_55__try
-        text: 修正後にGキーを1回押して、星が6個出て、間隔と消える動きが変わらないか確かめてみるね。テストがある作品なら、テストも再実行してみる。
+        text: 差分で個数だけが変わったか見て、ステージを表示して同じ黄色いブロックをクリックするね。星は6個かな？　間隔と消える動きも比べて、テストがあればもう一度動かすよ。
         waitFor: advance
     - goto: chapter_55__more
   chapter_55__more:
@@ -8775,14 +8775,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_55__check
-        text: AIサービスを開いただけで手元のファイルを編集できるわけではないよ。差分と動作を自分で確かめ、保存・コミット・プッシュ・公開をどこまで依頼するかも分けて伝えよう。
+        text: 「外部変更あり」で未保存の編集とぶつかったら、破棄する前に比較しよう。検査が失敗したら記録を止め、直して同じ条件で試そう。コミットや公開には別に許可が必要だよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_55__review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: AIを開くだけではフォルダは読めないんだね。まず練習用のコピーで試して、頼んでいない変更があったら、そこを戻してから確かめ直すよ。
         waitFor: advance
     - goto: chapter_56__motivation
   chapter_56__motivation:

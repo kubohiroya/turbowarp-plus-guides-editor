@@ -2,16 +2,16 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>作品を開き、拡張を準備する — 機能ガイド — TurboWarp-Plus-Editor</title>
+<title>作品を開き、拡張を準備する — 機能ガイド — TurboWarp Plus Editor</title>
 <meta name="description" content="TurboWarp Plusで作品を新しく作る・SB3を開く・拡張を追加して実行条件を確認する・読み込みを診断する方法。">
 <link rel="stylesheet" href="../guide.css">
 <link rel="alternate" hreflang="en" href="index.en.html">
 </head>
 <body>
-<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
+<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../">機能ガイド</a> › 1. 作品を開き、拡張を準備する · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
-<p class="eyebrow">機能ガイド 1/14 · 2026年11月27日更新</p>
+<p class="eyebrow">機能ガイド 1/15 · 2026年11月27日更新</p>
 <h1>作品を開き、拡張を準備する</h1>
 <p class="lead">新しい作品を始め、手元のSB3を開き、公式カタログから拡張を追加します。拡張を含む作品は、取得元と実行条件を確かめてから開きます。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
 <nav class="topic-nav" aria-label="機能ガイドの分野">
@@ -30,6 +30,7 @@
 <li><a href="../github/">GitHubで開発</a></li>
 <li><a href="../testing/">テスト</a></li>
 <li><a href="../editor-guide/">エディター案内</a></li>
+<li><a href="../pair/">ペア作業とアカウント</a></li>
 </ul>
 <p><a href="../feature-map/">機能索引と利用条件</a></p>
 </nav>
@@ -96,6 +97,8 @@
 <section id="extensions">
 
 <h2>1.3 カタログから拡張を追加する</h2>
+<p>カタログに掲載された拡張の信頼設定と、作品が外部から読み込む拡張の承認は別です。提供元と実行条件を確かめてから許可します。<code>remote-cacheable</code> では検証済みのデータを端末に再利用できる場合があります。読み出すたびにSHA-256を照合し、実行の許可も確認します。オフラインで一致するデータがなければ取得できません。通信に頼らず渡す場合は<a href="../save/#payload-formats">拡張を埋め込める保存形式</a>と配布条件を確認します。</p>
+
 
 <p>「ファイル」→「機能拡張…」を開くと、「機能拡張」ダイアログに作品で使用中の拡張が並びます。「機能拡張の追加」を押すと「機能拡張を作品に追加する」画面が開くので、上部の「TurboWarp Plus」を選びます。<a href="../screen/#layout">Scratch配置</a>では、左下の拡張ボタンからも同じ画面を開けます。</p>
 <p>Plus標準配置では、横型パレット末尾の▼から「機能拡張を追加」を選んでも、同じライブラリを直接開けます。開いたら「TurboWarp Plus」タブを選びます。</p>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work in pairs and manage accounts — TurboWarp Plus Editor</title>
+<meta name="description" content="Share one screen, swap roles, and check whose name goes on a commit and who sends it to GitHub.">
+<link rel="stylesheet" href="../guide.css">
+<link rel="alternate" hreflang="ja" href="index.html">
+</head><body>
+<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
+<main>
+<p class="breadcrumb"><a href="../index.en.html">Feature guide</a> › 15. Work in pairs and manage accounts · <a href="index.html" hreflang="ja" lang="ja">日本語</a></p>
+<p class="eyebrow">Feature guide 15/15</p>
+<h1>Work in pairs and manage accounts</h1>
+<p class="lead">Share one screen, swap roles, and check whose name goes on a commit and who sends it to GitHub.</p>
+<p class="guide-lesson-link"><a href="https://kubohiroya.github.io/turbowarp-plus-guides-pair-programming/">Practice in the pair programming course (Japanese)</a></p>
+<nav class="topic-nav" aria-label="Feature guide topics">
+<ul>
+<li><a href="../open/index.en.html">Open projects</a></li>
+<li><a href="../screen/index.en.html">Menus and screen</a></li>
+<li><a href="../sprites/index.en.html">Sprites and the Stage</a></li>
+<li><a href="../stage/index.en.html">Run view</a></li>
+<li><a href="../workspace/index.en.html">Workspace</a></li>
+<li><a href="../blocks/index.en.html">Blocks</a></li>
+<li><a href="../search/index.en.html">Search and replace</a></li>
+<li><a href="../documents/index.en.html">Documents and extension data</a></li>
+<li><a href="../reuse/index.en.html">Reuse</a></li>
+<li><a href="../save/index.en.html">Save and distribute</a></li>
+<li><a href="../git/index.en.html">Git and project folders</a></li>
+<li><a href="../github/index.en.html">Develop on GitHub</a></li>
+<li><a href="../testing/index.en.html">Test projects</a></li>
+<li><a href="../editor-guide/index.en.html">Editor Guide</a></li>
+<li><a href="../pair/index.en.html" aria-current="page">Pair work and accounts</a></li>
+</ul>
+<p><a href="../feature-map/index.en.html">Feature directory and availability</a></p>
+</nav>
+<nav class="page-toc" aria-label="On this page"><ol>
+<li><a href="#start">15.1 Open one project together</a></li>
+<li><a href="#accounts">15.2 Choose your account, even when working alone</a></li>
+<li><a href="#identity">15.3 Verify identity when reconnecting</a></li>
+<li><a href="#roles">15.4 Assign roles and take a break</a></li>
+<li><a href="#switch">15.5 Choose how to hand over the keyboard</a></li>
+<li><a href="#representative">15.6 Confirm the representative</a></li>
+<li><a href="#commit">15.7 Read the joint commit before saving it</a></li>
+<li><a href="#push">15.8 Check the destination and push permission</a></li>
+<li><a href="#timeline">15.9 Review the timeline and notes</a></li>
+<li><a href="#privacy">15.10 Check personal details before exporting</a></li>
+<li><a href="#signout">15.11 Sign out on a shared computer</a></li>
+<li><a href="#limits">15.12 Check host support</a></li>
+</ol></nav>
+<section id="start">
+<h2>15.1 Open one project together</h2>
+<p>Share a computer. One person makes an edit while the other checks the result. Open a <a href="../git/index.en.html#project-folder">project folder under Git</a> and choose <strong>Pair programming</strong> in the top bar. If prompted for a project folder, open one and try again.</p>
+<figure><img src="../images/en/pair-start.png" alt="Before a session, Start pair session is disabled until both accounts are confirmed."><figcaption>Select roles in Pair programming. If you have not connected yet, open Accounts first.</figcaption></figure>
+<p>For practice, agree on roles aloud and change the count in the star script from 5 to 6. Choose Stage in the lesson and click the yellow “when g key pressed” block to count the stars. You can do this without signing in or pushing. To record roles and time, connect both participants as described below.</p>
+</section>
+<section id="accounts">
+<h2>15.2 Choose your account, even when working alone</h2>
+<p>Open account management from the avatar at the top right or the Git connection settings. Check the repository URL and connection method. Each participant connects their own GitHub account and confirms the name and email that will appear in commits. Check your GitHub noreply address if you prefer to keep your email private.</p>
+<p>When working alone, select the account for commits. During a session, selecting an account also sets the representative. Adding an account alone leaves the selection unchanged. Read access lets you participate. Whoever pushes must check write access separately.</p>
+</section>
+<section id="identity">
+<h2>15.3 Verify identity when reconnecting</h2>
+<p>Reconnection checks the GitHub user ID returned by the authentication host. A renamed account keeps its ID. A matching login with another ID belongs to someone else. For old records without an ID, verify the original participant before linking them manually. Never assign their history to another person.</p>
+</section>
+<section id="roles">
+<h2>15.4 Assign roles and take a break</h2>
+<p>In <strong>Pair programming</strong>, choose the first driver and navigator, then select <strong>Start pair session</strong>. The driver describes the edit and makes it. The navigator states the check, for example “Run the yellow G block once and count six stars.” The top bar shows the driver. Hover to read both names in full.</p>
+<p>A pause mark appears next to the name during breaks. Hiding the page also pauses the session. Select Resume when both people are ready. Recovery after an interruption starts paused and leaves unobserved time out of the totals. Record the result and end the session when finished.</p>
+</section>
+<section id="switch">
+<h2>15.5 Choose how to hand over the keyboard</h2>
+<p>Before swapping roles, describe the edit and the next check.</p>
+<ul><li>Keep uncommitted changes to continue the same task.</li><li>Review the diff and commit before swapping when a check is complete.</li><li>To try another idea, commit, switch to an existing branch and swap. Create the branch in advance.</li></ul>
+<p>If a step fails, the old roles stay in place. Check the current branch and latest commit. If only the branch switch failed, keep the successful commit and avoid recording it twice.</p>
+</section>
+<section id="representative">
+<h2>15.6 Confirm the representative</h2>
+<p>Choose whether to prefer driver or navigator time. The person with the most time in that role, excluding breaks, is suggested. If tied, the previous representative has priority among those tied. Choose manually if needed. The confirmed person stays selected even if the time ranking changes.</p>
+</section>
+<section id="commit">
+<h2>15.7 Read the joint commit before saving it</h2>
+<p>Review the diff and time range. The representative is both Git author and committer. <code>Drivers</code> and <code>Navigators</code> list everyone who held each role in that range. Other participants receive a <code>Co-authored-by</code> trailer. These records do not identify who edited each block.</p>
+<p>If you changed the count and the interval but committed only the count, the interval remains pending. For the next commit, move the start back to the interval work and recheck the participants and message.</p>
+</section>
+<section id="push">
+<h2>15.8 Check the destination and push permission</h2>
+<p>Read the repository and branch aloud. The representative needs a write-enabled connection for that repository. You can change the representative before pushing. Existing commits retain their names. A push in progress keeps the account selected when it started.</p>
+<p>After a session, check the representative if the outgoing commits include pair work. A solo-only push uses the selected account. The destination repository controls who can see it.</p>
+</section>
+<section id="timeline">
+<h2>15.9 Review the timeline and notes</h2>
+<p>Use Timeline to review starts, swaps, breaks, resumes, notes and commits. You can also open it from the related work intervals in commit history. A shared interval counts once in totals across commits and sessions.</p>
+<p>History is stored in IndexedDB for each workspace on this device. If two tabs conflict, continue in one tab and reload its latest record. Unreadable records and records from newer versions stay in storage but are omitted from the list.</p>
+</section>
+<section id="privacy">
+<h2>15.10 Check personal details before exporting</h2>
+<p>Choose where to export the timeline JSON. The timeline excludes credentials, but JSON and commits may include names and email addresses. The screen can show logins and profile images. Ask participants before sharing the screen or records.</p>
+</section>
+<section id="signout">
+<h2>15.11 Sign out on a shared computer</h2>
+<p>Use the avatar to sign out one person or everyone. Signing out the representative clears that selection. Individual sign-out preserves other connections, the project, commits and role history. If you sign out during a push, check whether GitHub accepted it before retrying.</p>
+<p>Check local sign-out, proxy session revocation and GitHub authorization separately. If the result is unconfirmed, check the account and application on GitHub. Revoking authorization can affect other devices. Also sign out of GitHub in the browser on a shared computer.</p>
+</section>
+<section id="limits">
+<h2>15.12 Check host support</h2>
+<p>Pair connections on the web need a configured authentication server (BFF) and Git proxy. Desktop needs a host that supports pair authentication. Check authorization for PR creation and publishing separately from push permission. Remote simultaneous editing and individual worktrees are outside the scope of this tool.</p>
+</section>
+<nav class="pager" aria-label="Previous and next pages"><a class="prev" href="../editor-guide/index.en.html"><small>Previous</small>14. Guide editor actions with a sprite</a></nav>
+</main><footer><a href="../../">Home</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en">Open the editor</a><p>An independent TurboWarp fork. Screens and behavior are as of the time of capture. The current build is listed in <a href="https://kubohiroya.github.io/turbowarp-plus-editor/build-info.json">build-info.json</a>.</p></footer><script src="../guide-navigation.js" defer></script></body></html>

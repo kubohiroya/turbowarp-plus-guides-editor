@@ -2,16 +2,16 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>作品全体を検索・置換する — 機能ガイド — TurboWarp-Plus-Editor</title>
+<title>作品全体を検索・置換する — 機能ガイド — TurboWarp Plus Editor</title>
 <meta name="description" content="TurboWarp Plusで、すべてのスプライト・ステージ・作品内YAMLを横断して検索し、選んだ箇所を置換する方法。">
 <link rel="stylesheet" href="../guide.css">
 <link rel="alternate" hreflang="en" href="index.en.html">
 </head>
 <body>
-<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
+<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../">機能ガイド</a> › 7. 作品全体を検索・置換する · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
-<p class="eyebrow">機能ガイド 7/14 · 2026年12月13日更新</p>
+<p class="eyebrow">機能ガイド 7/15 · 2026年12月13日更新</p>
 <h1>作品全体を検索・置換する</h1>
 <p class="lead">メニューバーの検索欄から、すべてのスプライトとステージ、作品に埋め込んだYAML文書までをまとめて検索し、見つけた箇所を1か所ずつ置換できます。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
 <nav class="topic-nav" aria-label="機能ガイドの分野">
@@ -30,6 +30,7 @@
 <li><a href="../github/">GitHubで開発</a></li>
 <li><a href="../testing/">テスト</a></li>
 <li><a href="../editor-guide/">エディター案内</a></li>
+<li><a href="../pair/">ペア作業とアカウント</a></li>
 </ul>
 <p><a href="../feature-map/">機能索引と利用条件</a></p>
 </nav>
@@ -47,7 +48,8 @@
 
 <p>作品全体の中で、ユーザが指定したキーワードが使われている場所を探せます。メニューバーの「検索」欄にキーワードを入力すると、エディタがすべてのスプライトとステージを横断して検索し、使用箇所を種類ごとに表示します。</p><p>検索欄が見当たらない場合は、Plusメニューで新しいレイアウトを有効にしてください。「コード内の検索」は現在開いているコードの検索なので、検索範囲を区別して使います。</p>
 <p>検索と置換は1つのパネルにまとまっています。⌘F（WindowsはCtrl+F）で検索欄にカーソルが移ります。Escキーでパネルを閉じます。置換のショートカットは<a href="#replace">7.3</a>で説明します。</p>
-<figure><a href="../images/project-search.png"><img src="../images/project-search.png" width="1100" height="560" alt="検索欄に「開始」と入力した結果。「置換後の文字列」の欄と「検索対象」のチェックボックスの下に、「メッセージの送受信」3件が、ネコの送るブロック、ネコとボールの受け取るブロックとして表示されている。" loading="lazy"></a><figcaption>「開始」で検索した例。各結果の右に、スプライト名とブロックが表示されます。</figcaption></figure>
+<figure><a href="../images/project-search-blocks.png"><img src="../images/project-search-blocks.png" width="436" height="450" alt="「星を並べる」の検索結果。呼び出しと定義が1件ずつ、台本のYAMLに2件。" loading="lazy"></a><figcaption>入門第55単元で「星を並べる」を検索した例。個数を変えるときは「呼び出し」、星の並べ方を調べるときは「定義」を選びます。</figcaption></figure>
+<p>検索結果の色と形のアイコンは、該当するブロックの種類を示します。右側の画像はそのスプライトの現在のコスチュームか、ステージの背景です。選んだブロックの位置は縦横の帯で、ほかの一致は薄い黄色で示します。結果は60件ずつ表示され、一覧の末尾で下矢印を押しても続きを表示できます。</p>
 <p>結果を選ぶと、該当するスプライトのコードや素材、YAML文書が開き、該当箇所が表示されます。パネルは開いたままなので、続けて置換できます。Enterキーで選んだ場合は、移動と同時にパネルを閉じます。結果が多いときは、一覧を下までスクロールすると続きを読み込みます。</p>
 <h3>変数を読み取る・変更するブロックを探す</h3>
 <p>「変数」の一覧（<a href="../sprites/#variable-pane">プロパティ・変数・リストを編集する</a>）で「読み取り」「変更」の件数を押すと、このパネルがその変数名で開き、上部に「変数へのアクセス」の切り替えが表示されます。「読み取り」「変更」で、その変数を読み取るブロックと変更するブロックを切り替えます。同じ名前のスプライト変数とグローバル変数は区別して数えます。「すべての検索に戻る」を押すと、通常の検索に戻ります。この絞り込みの間は、置換の欄は表示されません。</p>

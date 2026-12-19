@@ -2,15 +2,15 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>テストを書いて作品の動作を確かめる — 機能ガイド — TurboWarp-Plus-Editor</title>
+<title>テストを書いて作品の動作を確かめる — 機能ガイド — TurboWarp Plus Editor</title>
 <meta name="description" content="ブロックで期待する結果を書き、専用の実行画面で繰り返し確認します。失敗した値から元のブロックへ戻り、修正を進められます。">
 <link rel="stylesheet" href="../guide.css">
 <link rel="alternate" hreflang="en" href="index.en.html">
 </head><body>
-<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
+<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../">機能ガイド</a> › 13. テストを書いて作品の動作を確かめる · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
-<p class="eyebrow">機能ガイド 13/14 · 2026年11月27日更新</p>
+<p class="eyebrow">機能ガイド 13/15 · 2026年11月27日更新</p>
 <h1>テストを書いて作品の動作を確かめる</h1><p class="lead">ブロックで期待する結果を書き、専用の実行画面で繰り返し確認します。失敗した値から元のブロックへ戻り、修正を進められます。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
 <nav class="topic-nav" aria-label="機能ガイドの分野">
 <ul>
@@ -28,6 +28,7 @@
 <li><a href="../github/">GitHubで開発</a></li>
 <li><a href="../testing/" aria-current="page">テスト</a></li>
 <li><a href="../editor-guide/">エディター案内</a></li>
+<li><a href="../pair/">ペア作業とアカウント</a></li>
 </ul>
 <p><a href="../feature-map/">機能索引と利用条件</a></p>
 </nav>
@@ -67,6 +68,8 @@
 <p>既定の上限は3000フレームです。ここでのフレームは実行器の処理回数で、3000秒や一定の実時間を意味しません。</p>
 </section>
 <section id="workflow"><h2>13.5 編集・Git・拡張づくりに組み込む</h2>
+<p>テストは別のVMで実行しますが、拡張による外部通信まで遮断する保証はありません。実際の送信先に影響しない練習用データで試します。失敗したら<a href="#results">失敗したブロックと値</a>を調べ、修正後に同じテストを実行します。JUnit形式の出力は連携用APIの機能です。テスト画面に出力ボタンがあるとは限りません。</p>
+
 
 <p>小さく修正し、関連するテストを動かし、失敗箇所を直してから保存・差分確認・コミットへ進むと、変更の理由と確認内容を結び付けられます。テストのブロックも作品の一部なので、SB3や作品フォルダに保存して一緒に管理します。</p>
 <p>テストパッケージにはCI向けのJUnit XML出力APIもありますが、この章で説明するEditorの実行画面にJUnitファイルのダウンロード操作はありません。CIへの接続は開発者向けの組み込み作業です。Gitの保存世代に対する検査と、ここでの編集中の作品に対する手動実行も区別してください。</p>

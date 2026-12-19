@@ -2,16 +2,16 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>拡張のデータと文書を編集する — 機能ガイド — TurboWarp-Plus-Editor</title>
+<title>拡張のデータと文書を編集する — 機能ガイド — TurboWarp Plus Editor</title>
 <meta name="description" content="TurboWarp Plusで、対応する拡張のブロックをフォームで編集し、作品内YAMLをタブで開き、素材や場面をプレビューする方法。">
 <link rel="stylesheet" href="../guide.css">
 <link rel="alternate" hreflang="en" href="index.en.html">
 </head>
 <body>
-<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
+<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../">機能ガイド</a> › 8. 拡張のデータと文書を編集する · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
-<p class="eyebrow">機能ガイド 8/14 · 2026年11月27日更新</p>
+<p class="eyebrow">機能ガイド 8/15 · 2026年11月27日更新</p>
 <h1>拡張のデータと文書を編集する</h1>
 <p class="lead">対応する拡張を使うと、ブロックの値をフォームで編集したり、台本などのYAML文書をタブで開いてコードと並べたりできます。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
 <nav class="topic-nav" aria-label="機能ガイドの分野">
@@ -30,6 +30,7 @@
 <li><a href="../github/">GitHubで開発</a></li>
 <li><a href="../testing/">テスト</a></li>
 <li><a href="../editor-guide/">エディター案内</a></li>
+<li><a href="../pair/">ペア作業とアカウント</a></li>
 </ul>
 <p><a href="../feature-map/">機能索引と利用条件</a></p>
 </nav>
@@ -40,6 +41,7 @@
 <li><a href="#yaml-tabs">8.3 作品内YAMLをタブに開いてコードと並べる</a></li>
 <li><a href="#asset-preview">8.4 素材を見たり再生したりして選ぶ</a></li>
 <li><a href="#runtime">8.5 場面や動作をプレビューしてから反映する</a></li>
+<li><a href="#actor-state">8.6 スプライトの状態を保存し、場面の初めに戻す</a></li>
 </ol>
 </nav>
 
@@ -117,6 +119,10 @@
 <p>気に入った設定は、フォームの「すべて保存」でブロックに反映します。拡張が追加する操作ボタンは、メニューバー右端の<a href="../screen/#extension-controls">機能拡張のボタン領域</a>に表示されます。表示される条件と動作は拡張ごとに異なります。たとえば紙芝居の制作中に出るリロードのボタンは、紙芝居拡張が提供しています。</p>
 <p><a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/v4.0.13/docs/design/dsl-4-block-icon-preview.md">紙芝居拡張の場面・動作プレビュー</a> · <a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/docs/gui-integration/extension-stage-controls.md">拡張が追加する操作ボタン</a></p>
 
+</section>
+<section id="actor-state">
+<h2>8.6 スプライトの状態を保存し、場面の初めに戻す</h2>
+<p>「アクターの状態」で、スプライトの位置やコスチュームを場面の初期状態として記録します。作品の中の <code>actor-states/&lt;名前&gt;.yml</code> に保存するときはファイルを、ブロックとして確認するときは同じ名前のハットを使います。位置を変えてから、保存した名前の状態を適用して戻るか試します。別のスプライトに適用するときはコスチュームなどの対応を確認してください。操作に失敗したら最後の結果を調べます。</p>
 </section>
 <nav class="pager" aria-label="前後のページ">
 <a class="prev" href="../search/"><small>前のページ</small>7. 作品全体を検索・置換する</a>
