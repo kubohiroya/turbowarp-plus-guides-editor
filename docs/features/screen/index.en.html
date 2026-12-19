@@ -38,15 +38,17 @@
 <ol>
 <li><a href="#menu-bar">2.1 The menu bar</a></li>
 <li><a href="#plus-menu">2.2 The TurboWarp Plus menu</a></li>
+<li class="subsection"><a href="#ai-agents">AI agent services and apps</a></li>
 <li><a href="#file-menu">2.3 The File menu</a></li>
 <li><a href="#edit-menu">2.4 The Edit menu and shortcuts</a></li>
+<li class="subsection"><a href="#target-undo">Target undo history</a></li>
+<li class="subsection"><a href="#sprite-restore">Restore deleted sprites</a></li>
 <li><a href="#extension-controls">2.5 Extension buttons and the debugger at the top right</a></li>
+<li class="subsection"><a href="#debugger">Pause and inspect a running script</a></li>
 <li><a href="#layout">2.6 Choose between the Plus layout and the Scratch layout</a></li>
-<li><a href="#target-undo">Target undo history</a></li>
-<li><a href="#sprite-restore">Restore deleted sprites</a></li>
-<li><a href="#ai-agents">AI agent services and apps</a></li>
-<li><a href="#debugger">Pause and inspect a running script</a></li>
-<li><a href="#pair-programming">2.7 Work in a pair and choose an account</a></li><li><a href="#ai-project-edit">2.8 Ask AI to edit a project and check the changes</a></li><li><a href="#code-menu">2.9 Use the Code menu</a></li>
+<li><a href="#pair-programming">2.7 Work in a pair and choose an account</a></li>
+<li><a href="#ai-project-edit">2.8 Ask AI to edit a project and check the changes</a></li>
+<li><a href="#code-menu">2.9 Use the Code menu</a></li>
 </ol>
 </nav>
 
@@ -176,7 +178,16 @@
 <ol><li>Open a Git project folder and select the pair-programming button in the top bar.</li><li>Add each person's GitHub account and verify the name and email used for commits. Joining a pair and authorizing push are separate.</li><li>Choose a driver and navigator and agree on one goal. The driver operates the editor and explains the intent; the navigator checks the target and expected result.</li><li>When swapping roles, choose whether to continue, record the work first, or record it and switch to an existing branch. Explain what changed, what was checked and what comes next.</li><li>Before committing, inspect the selected changes, participants, work interval, representative and actual commit text. Check the destination and account separately before pushing.</li></ol><p>The avatar menu also manages accounts for individual work. The pair representative is separate from the current driver. Hiding the screen pauses the session; choose Resume after returning. Review names and email addresses before exporting the timeline. Signing out does not delete the project or existing commits. Editor sign-out, revoking GitHub authorization and signing out of GitHub in the browser are separate operations.</p><p>This feature supports two people working on the same computer. It does not synchronize independent workspaces or provide remote simultaneous editing. Authentication options depend on the host.</p></section>
 <section id="ai-project-edit"><h2>2.8 Ask AI to edit a project and check the changes</h2>
 <p>Start with a practice copy. An external agent may have no access to browser storage (OPFS). For a local folder selected on the web or a Desktop project folder, check that the agent can open the same location. Read any <code>AGENTS.md</code> or <code>CLAUDE.md</code> for scope and required checks.</p>
-<ol><li>Stop the project and save pending edits. Keep a recoverable version before starting the change.</li><li>Check which project folder the AI can access and which files it may edit. Opening an AI service alone does not grant access to local files or browser storage.</li><li>Specify the change and acceptance check, such as “Change the star count from five to six when G is pressed; keep spacing and disappearance behavior unchanged.” Define separately whether saving, committing, pushing or publishing is requested.</li><li>Read the external-change notice and inspect the diff. With automatic reload enabled, supported script edits can load when the project is stopped and clean. Compare unsaved work before discarding anything. Use Reload Whole Project if required after adding or reordering assets.</li><li>Reload the updated project and perform the specified operation. Re-run relevant tests. If a check fails, provide the failure when asking for a correction.</li><li>Commit the intended changes only. Review the destination and content before pushing or publishing.</li></ol><p>AI-produced changes still require your diff and behavior checks. See <a href="../git/index.en.html#external-changes">external changes</a>, <a href="../github/index.en.html#agent">asking for Git operations</a> and <a href="../testing/index.en.html#workflow">tests</a>.</p><p>After changing <code>project.source.json</code>, run <code>sb3-toolchain check</code>. Correct failures and repeat the check. Review the <a href="../git/index.en.html#block-diff">diff</a> for unrelated edits and <a href="../testing/index.en.html#run">run the tests</a>. Obtain explicit approval for the scope of each merge and publication.</p></section>
+<ol>
+<li>Stop the project and save pending edits. Make a Git commit or a copy of the project so you can restore the original.</li>
+<li>Check which project folder the agent can open and which files it may change. Opening an AI service alone gives it no access to local files.</li>
+<li>In introductory lesson 55, try this request. “In the sprite 関数練習, change only the count from 5 to 6 in the call to 星を並べる (arrange stars). Keep the spacing at 60 and leave the timing unchanged.” The count is an input in the code. Count the stars on the Stage to check the result.</li>
+<li>When the agent changes <code>project.source.json</code>, review the <a href="../git/index.en.html#block-diff">diff</a> for unrelated edits. For a project folder named <code>project</code>, run <code>sb3-toolchain check project</code> from its parent folder with sb3-toolchain installed. Correct any errors and repeat the check.</li>
+<li>If “External changes detected.” appears at the bottom right of Plus Editor, check <a href="../git/index.en.html#external-changes">how to load external changes</a>. With automatic reload enabled, supported script edits load when the project is stopped and has no unsaved edits. If you have unsaved edits, select “Compare and Choose…” before choosing “Keep My Edits” or “Discard Edits and Load from Folder”. Choose “Reload Whole Project” when necessary, for example after adding an asset.</li>
+<li>In lesson 55, select “Stage” in the chat and click the yellow “when g key pressed” block in 関数練習. Pressing G during the conversation can advance it. Check that six stars appear with the same spacing and disappear at the same time as before. If the project has <a href="../testing/index.en.html#workflow">automated tests</a>, <a href="../testing/index.en.html#run">run them again</a>. Include any failures in your request for a correction.</li>
+<li>Commit only the intended changes. When <a href="../github/index.en.html#agent">asking the agent to run Git operations</a>, specify whether it may save, commit or push. State the scope and obtain explicit approval for each merge and publication.</li>
+</ol>
+</section>
 <section id="code-menu">
 <h2>2.9 Use the Code menu</h2>
 <p>Use Code in the top bar to try normal, Z or N views or fold long scripts. To move blocks, check the result of <a href="../blocks/index.en.html#arrange">rearranging them</a>. Use <a href="../blocks/index.en.html#duplicate-code">duplicate code search</a> to find repeated logic. Check the counts before removing loose blocks or unused variables. You may still need them.</p>

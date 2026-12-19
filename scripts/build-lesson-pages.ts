@@ -2,6 +2,7 @@
 import {readFile, writeFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {prepareDiagrams} from './diagram-index.mjs';
+import {guideOutline} from './guide-structure.ts';
 import {createHash} from 'node:crypto';
 const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const style = 'body{font:16px/1.8 system-ui,sans-serif;background:#f3f5fa;color:#263044;margin:0}main{max-width:960px;margin:auto;padding:24px}article{background:white;border:1px solid #d8dce7;border-radius:12px;padding:20px;margin:18px 0}h1{font-size:26px}h2{font-size:20px}a{color:#584087}a:focus-visible{outline:3px solid #7051b5}nav,a[data-project]{display:block;margin:12px 0}a[data-project]{padding:8px 12px;background:#eee8ff;border-radius:6px}details{margin-top:12px}li{margin:6px 0}#contents{background:white;border:1px solid #d8dce7;border-radius:12px;padding:8px 20px 16px}#contents h3{font-size:17px;margin:18px 0 4px}';
@@ -67,7 +68,7 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
     const sources = ['story/diagrams.tsv', 'story/diagram-frames.json', 'scripts/diagram-index.mjs', 'scripts/diagram-index-view.mjs',
         ...['inputs.mjs', 'render.mjs', 'frames.js', 'illustrations.js', 'sync.mjs', 'check.mjs'].map(s => 'scripts/diagrams/' + s),
         'story/course.json', ...lessons.flatMap(({entry}: any) => ['story/' + entry.source, 'story/' + entry.presentation]),
-        ...['build-talk-lessons.ts', 'build-talk-assets.ts', 'build-lesson-pages.ts', 'lesson-dsl.ts'].map(s => 'scripts/' + s),
+        ...['build-talk-lessons.ts', 'build-talk-assets.ts', 'build-lesson-pages.ts', 'guide-structure.ts', 'lesson-dsl.ts'].map(s => 'scripts/' + s),
         ...['pura-explain.png', 'moko-think.png', 'moko-celebrate.png'].map(s => 'story/assets/' + s),
         ...(course.id === 'intro' ? ['story/specialist-courses.json', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
             ['scripts/talk-sprite-builder.ts', 'scripts/talk-star-practice.ts', 'exercises/talk/practice.ts', ...course.extraSources])];
@@ -92,6 +93,7 @@ async function linkFeatureGuide(root: string, lessons: any[], index: any[], publ
     }
     const up = (href: string) => path.posix.normalize('../../talk-lessons/' + href);
     const inserts = new Map<string, {at: number, html: string}[]>();
+    const outlines = new Map<string, ReturnType<typeof guideOutline>>();
     for (const [i, {entry}] of lessons.entries()) {
         const presentation = JSON.parse(await readFile(path.join(root, 'story', entry.presentation), 'utf8'));
         const first = [presentation.annotations?.entry, ...Object.values(presentation.annotations ?? {})]
@@ -100,12 +102,9 @@ async function linkFeatureGuide(root: string, lessons: any[], index: any[], publ
         if (!match) throw new Error(`${entry.id}: the first entry link must point into the feature guide`);
         const [, name, anchor] = match;
         const html = pages.get(name);
-        const pos = html?.search(new RegExp(`id="${anchor}"`)) ?? -1;
-        if (!html || pos < 0) throw new Error(`${entry.id}: missing feature anchor ${first}`);
-        // End of the enclosing section, or else just before the next top-level heading.
-        const open = html.lastIndexOf('<section', pos), close = html.lastIndexOf('</section>', pos);
-        const at = open > close ? html.indexOf('</section>', pos)
-            : Math.min(...['<h2', '<section', '<nav class="pager"'].map(tag => html.indexOf(tag, pos)).filter(n => n >= 0));
+        if (html && !outlines.has(name)) outlines.set(name, guideOutline(html));
+        const at = outlines.get(name)?.entries.find(section => section.id === anchor)?.end;
+        if (at === undefined) throw new Error(`${entry.id}: missing feature anchor ${first}`);
         const item = index[i];
         const chapter = '../../talk-lessons/index.html#chapter-' + String(i + 1).padStart(2, '0');
         const block = '<!-- lesson-block:start --><div class="guide-lesson">' +

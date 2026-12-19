@@ -39,6 +39,7 @@
 <li><a href="#save">10.1 プロジェクトの保存とコピーの保存を使い分ける</a></li>
 <li><a href="#restore-points">10.2 復元ポイントから作品を戻す</a></li>
 <li><a href="#project-properties">10.3 作品情報を記入してSB3に保存する</a></li>
+<li class="subsection"><a href="#rename">作品タイトルと保存先の名前を変更する</a></li>
 <li><a href="#project-uri">10.4 作品のURIを指定してキャッシュを分ける</a></li>
 <li><a href="#storage">10.5 拡張コードの格納方式を選ぶ</a></li>
 <li><a href="#payload-formats">10.6 ソースデータと素材の格納方式を選ぶ</a></li>
@@ -87,7 +88,7 @@
 <h3>保存用の名前</h3>
 <p>「保存用の名前」は、作品フォルダやGitHubのリポジトリの名前に使う名前です。使える文字は英数字と「-」「_」「.」で、100文字までです。「.」「..」と、末尾が「.git」の名前は使えません。作品タイトルがこの規則に収まれば、空のままでも作品タイトルを使います。</p>
 <p>作品フォルダやリポジトリに保存してある作品で、メニューバーの作品タイトルをこの規則に収まらない名前に変えると、保存用の名前を尋ねるダイアログが開きます（保存用の名前がまだないときだけ）。入力欄には作品タイトルから作った候補が入ります。キャンセルすると、保存用の名前は空のままです。「プロジェクトのコピーを保存…」と「プロジェクトを保存」は、保存用の名前を新しいリポジトリの名前の初期値に使います。「新しいプロジェクトを作成…」で入力した保存用の名前は、新しい作品に記録されます。</p>
-<h3 id="rename">作品タイトルと保存先の名前を変更する</h3>
+<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_39-4.0.sb3">プラとモコの講座「作品に情報を添える」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-39">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_39.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_39-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_39.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --><h3 id="rename">作品タイトルと保存先の名前を変更する</h3>
 <p>上部で作品タイトルを入力し、Enterキーを押すか入力欄から離れて確定します。保存先の名前には、その場所で使える文字や長さに合わせた名前が使われます。改名後は一覧と実際の保存先を見比べます。</p>
 <p>作品タイトルの変更と保存先の改名には、異なる条件があります。ブラウザー内の作品フォルダは改名できますが、ブラウザーから選択した手元のフォルダ自身は改名できません。Desktopでは未保存の変更を保存し、案内に従って作品フォルダを選び、改名後に開き直します。</p><p>GitHubのリポジトリは、Editorの案内からGitHubの設定画面を開き、自分で改名します。Editorへ戻って変更を確認すると、手元の接続先URLも追従します。リポジトリの管理権限と書き込み可能な接続が必要です。案内を閉じた場合はリポジトリ名を変えません。</p>
 <h3>作者名と連絡先を履歴から選ぶ</h3>
@@ -98,7 +99,7 @@
 <div class="flow" role="img" aria-label="作品情報を入力して適用すると現在の作品へ反映。続けてSB3を保存すると情報と更新日時を作品ファイルに記録し、TurboWarp Plus Editorで開き直すと復元する。"><div>作品情報を入力<br><small>履歴選択・新規入力</small></div><span>→</span><div>適用<br><small>現在の作品へ反映</small></div><span>→</span><div>SB3を保存<br><small>情報・更新日時を記録</small></div><span>→</span><div>Plusで開き直す<br><small>タイトル・情報を復元</small></div></div>
 <p>これらはPlus独自の作品情報としてSB3に保存されます。作者名と連絡先は、SB3を受け取った人にも見えます。標準のScratchやTurboWarp、作品情報を無効にしたエディターで保存し直すと、独自の情報が消えることがあるので、元のSB3を残しておいてください。保存仕様は<a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/docs/project-tools.md">作品情報と診断の仕様</a>を参照してください。</p>
 
-<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_39-4.0.sb3">プラとモコの講座「作品に情報を添える」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-39">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_39.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_39-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_39.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
+</section>
 
 <section id="project-uri">
 

@@ -6,6 +6,16 @@ import {json, matrixDir} from '../scripts/audit/lib.ts';
 for (const key of ['E2E_NATIVE', 'E2E_HEADED', 'TW_PLUS_NATIVE_INPUT']) assert.notEqual(process.env[key], '1');
 const sources = json(matrixDir + 'matrix.json');
 const topics = new Set(sources.sections.map(s => s.key.split('/')[0]));
+const published = 'https://kubohiroya.github.io/turbowarp-plus-guides-intro/';
+const course = json('story/course.json');
+const expectedLinks = course.lessons.map(unit => {
+    const {annotations} = json('story/' + unit.presentation);
+    const first = [annotations.entry, ...Object.values(annotations)]
+        .flatMap(note => note?.links ?? []).find(link => link.url.startsWith('../features/'));
+    return [first.url.slice('../features/'.length), published + 'work/' + unit.id + '-4.0.sb3',
+        published + 'talk-lessons/' + unit.file];
+});
+const actualLinks = [];
 const browser = await chromium.launch({headless:true});
 let count = 0;
 try {
@@ -35,6 +45,35 @@ try {
         assert.equal(new URL(page.url()).hash, '#start');
         for (const topic of topics) {
             await page.goto(home + topic + '/' + suffix);
+            const order = sources.sections.filter(s => s.key.startsWith(topic + '/')).map(s => s.key.split('/')[1]);
+            const links = page.locator('.page-toc a');
+            assert.deepEqual(await links.evaluateAll(as => as.map(a => a.hash)), order, topic);
+            await links.first().press('Enter');
+            for (let i = 0; i < order.length; i++) {
+                if (i) await page.keyboard.press(i % 2 ? 'ArrowRight' : 'ArrowDown');
+                assert.equal(new URL(page.url()).hash, order[i], topic);
+            }
+            for (let i = order.length - 2; i >= 0; i--) {
+                await page.keyboard.press(i % 2 ? 'ArrowUp' : 'ArrowLeft');
+                assert.equal(new URL(page.url()).hash, order[i], topic);
+            }
+            if (lang === 'ja') {
+                // Inspect the rendered order independently of the generator's HTML offsets.
+                const items = await page.evaluate(() => {
+                    const found = [];
+                    let heading;
+                    for (const node of document.querySelectorAll('section[id], h2[id], h3[id], h4[id], .guide-lesson')) {
+                        if (node.id) heading = node.id;
+                        else {
+                            const url = new URL(node.querySelector('.guide-lesson-open').href);
+                            const chat = new URL(node.querySelector('a[href*="twPlusLesson="]').href);
+                            found.push([heading, url.searchParams.get('project_url'), chat.searchParams.get('twPlusLesson')]);
+                        }
+                    }
+                    return found;
+                });
+                for (const [id, sb3, chat] of items) actualLinks.push([topic + '/#' + id, sb3, chat]);
+            }
             if (topic === 'pair') {
                 await page.locator('#commit summary').press('Enter');
                 const message = page.locator('#commit pre');
@@ -47,7 +86,9 @@ try {
                 for (const image of document.images) {
                     try { await image.decode(); }
                     catch { issues.push(image.src); }
-                    if (!image.hasAttribute('alt')) issues.push('alt: ' + image.src);
+                    if (!image.alt.trim()) issues.push('alt: ' + image.src);
+                    if (Number(image.getAttribute('width')) !== image.naturalWidth ||
+                        Number(image.getAttribute('height')) !== image.naturalHeight) issues.push('size: ' + image.src);
                 }
                 if (document.documentElement.scrollWidth > innerWidth + 1) issues.push('horizontal overflow');
                 return issues;
@@ -59,7 +100,8 @@ try {
         }
     }
     assert.deepEqual(errors, []);
-    console.log('Checked', count, 'chapter pages, image decoding, navigation and narrow layout.');
+    assert.deepEqual(actualLinks.sort(), expectedLinks.sort());
+    console.log('Checked', count, 'chapter pages,', actualLinks.length, 'lesson pairs, images, navigation and narrow layout.');
 } finally {
     await browser.close();
 }
