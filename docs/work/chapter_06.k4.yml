@@ -2,6 +2,18 @@
 # ステージをクリックして進みます。Space で一時停止・再生します。操作の指示が出たら、その操作を行ってください。
 
 kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
 variables:
   title: 見比べながら作る
   summary: 編集パネルを分割し、複数のコードや素材を並べて確認できます。
