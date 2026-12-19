@@ -43,7 +43,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 選んだスクリプトを別のスプライトやステージへコピーできます。
+        text: 選んだスクリプトを、別のスプライトやステージへコピーできるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -53,7 +53,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「別のスプライトにコピー」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「別のスプライトにコピー」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -71,12 +71,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 自由配置でスクリプトを選び、コピー先のスプライトかステージのタイルへドラッグ。
+        text: 自由配置でスクリプトを選んで、コピー先のスプライトかステージのタイルへドラッグしよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: コピー後に開くべきなのは元と先のどっち？ 先を開いて、置かれたスクリプトと参照先を確認する。
+        text: コピー後に開くべきなのは元と先のどっち？ 先を開いて、置かれたスクリプトと参照先を確認してみるね。
         waitFor: advance
     - goto: more
   more:
@@ -95,7 +95,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

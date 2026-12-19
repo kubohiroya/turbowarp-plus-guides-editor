@@ -43,17 +43,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 編集対象ごとの操作を取り消し、削除したスプライトを復元できます。
+        text: 編集対象ごとの操作を取り消したり、削除したスプライトを復元したりできるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 削除したスプライトは「編集」→「削除の取り消し」で直近から順に復元できる。
+        text: 削除したスプライトは「編集」→「削除の取り消し」で、直近から順に復元できるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「間違えた編集を取り消す」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「間違えた編集を取り消す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -71,12 +71,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 元の対象へ戻り、コード画面で「元に戻す」。取り消し履歴は対象ごとに保たれる。
+        text: 元の対象へ戻って、コード画面で「元に戻す」を使おう。取り消し履歴は対象ごとに保たれるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: コード修正を戻す操作と、消したスプライトを戻す操作を、編集メニューで探そう。
+        text: コード修正を戻す操作と、消したスプライトを戻す操作を、編集メニューで探してみるね。
         waitFor: advance
     - goto: more
   more:
@@ -89,13 +89,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 履歴はSB3に残らない。別画面などでコードが変わった場合は古い履歴が破棄されることがある。
+        text: 履歴はSB3には残らないよ。別画面などでコードが変わった場合は、古い履歴が破棄されることがあるんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

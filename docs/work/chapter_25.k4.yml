@@ -43,17 +43,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 検索結果を確認し、選択した一か所の文字列を置換できます。
+        text: 検索結果を確かめて、選んだ1か所の文字列を置換できるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 変更前の結果を読み、必要な箇所だけ置換する。未知の範囲は一度選択から外そう。
+        text: 変更前の結果を読んで、必要な箇所だけ置換しよう。よく分からない範囲は、いったん選択から外してね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「直す場所だけ置換する」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「直す場所だけ置換する」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -71,12 +71,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 「編集」→「検索と置換」で語句を探し、対象の種類と変える結果を選ぶ。
+        text: 「編集」→「検索と置換」で語句を探して、対象の種類と変える結果を選ぶんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 「星を集めよう」というセリフと「星の数」という変数名。今回選ぶのはどちら？
+        text: 「星を集めよう」というセリフと「星の数」という変数名があるけど、今回選ぶのはどっちかな？
         waitFor: advance
     - goto: more
   more:
@@ -89,13 +89,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 今回はセリフ。検索と置換は対象を確認して使い、変数の統合や名前変更と使い分ける。
+        text: 今回はセリフだよ。検索と置換は対象を確かめてから使って、変数の統合や名前の変更と使い分けよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

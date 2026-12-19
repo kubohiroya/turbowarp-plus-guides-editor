@@ -30,7 +30,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: まず動作の確認を助ける機能を一つ選んで、自分の作品で試したい。
+        text: まず動作の確認を助ける機能を1つ選んで、自分の作品で試したい。
         waitFor: advance
     - goto: feature
   feature:
@@ -43,17 +43,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 機能索引とアドオン設定から、目的に合う機能と利用条件を調べられます。
+        text: 機能索引とアドオンの設定から、目的に合う機能と使える条件を調べられるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 組み込み操作、TurboWarp由来のアドオン、作品が追加する拡張では入口と使える条件が違う。
+        text: 組み込み操作、TurboWarp由来のアドオン、作品が追加する拡張では、入口も使える条件も違うんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「便利なアドオンを見つける」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「便利なアドオンを見つける」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -76,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 機能ガイドの「機能索引と利用条件」のページから、次の作品で一つだけ試したい機能を選んでみよう。
+        text: 機能ガイドの「機能索引と利用条件」のページから、次の作品で1つだけ試したい機能を選んでみるね。
         waitFor: advance
     - goto: more
   more:
@@ -89,13 +89,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 星集めで試したやり方を、自分の作品にも一つ持ち帰ろう。目次からいつでも戻ってこられる。
+        text: 星集めで試したやり方を、自分の作品にも1つ持ち帰ろう。目次からいつでも戻ってこられるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

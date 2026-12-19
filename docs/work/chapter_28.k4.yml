@@ -43,17 +43,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 作品に同梱された画像や音を、背景・コスチューム・音として取り込めます。
+        text: 作品に同梱された画像や音を、背景・コスチューム・音として取り込めるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 取り込んだ素材は、対象の一覧で確認し、作品の見せ方に合わせて選び直せる。
+        text: 取り込んだ素材は対象の一覧で確かめて、作品の見せ方に合わせて選び直せるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「用意された素材を取り込む」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「用意された素材を取り込む」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -71,12 +71,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 「ファイル」→「組み込みデータ…」→「バンドル素材を作品に追加…」。素材と追加する種類、追加先を選ぶよ。
+        text: 「ファイル」→「組み込みデータ…」→「バンドル素材を作品に追加…」と進んで、素材と追加する種類、追加先を選ぶよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 星が当たった効果ならコスチューム、背景、音のどこへ追加すべきか選ぼう。
+        text: 星が当たった効果なら、コスチューム、背景、音のどこへ追加すればいいか選んでみるね。
         waitFor: advance
     - goto: more
   more:
@@ -89,13 +89,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 効果音なら音。追加した素材を別の対象へ使うときも、保存先と利用条件を確認する。
+        text: 効果音なら音だよ。追加した素材を別の対象で使うときも、保存先と利用条件を確かめてね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

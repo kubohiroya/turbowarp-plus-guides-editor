@@ -43,17 +43,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: Gitの変更をブロックの差分で読み、変更した値や処理を確認できます。
+        text: Gitの変更をブロックの差分で読んで、変えた値や処理を確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: テキスト上の識別子の違いから読み解かなくても、個数が5から6に変わった場所を探せる。
+        text: テキスト上の識別子の違いから読み解かなくても、個数が5から6に変わった場所を探せるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「変更をブロックの差分で読む」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「変更をブロックの差分で読む」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -76,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 星の個数が5→6、間隔が60のまま。この変更を一言で説明してみよう。
+        text: 星の個数が5→6になって、間隔は60のまま変わっていない。この変更を一言で説明してみるね。
         waitFor: advance
     - goto: more
   more:
@@ -89,13 +89,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 「一度に出す星を一つ増やした」。差分を読めると変更の目的まで説明しやすい。
+        text: 「一度に出す星を1つ増やした」と言えるね。差分を読めると、変更の目的まで説明しやすいんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

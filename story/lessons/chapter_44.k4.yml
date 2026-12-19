@@ -25,7 +25,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: Editorにも未保存の変更がある状態で、外部のファイルを変更したのかな？
+        text: エディターにも未保存の変更がある状態で、外部のファイルを変更したのかな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -43,7 +43,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 作品フォルダのファイルと外部変更を確認し、編集内容の衝突を扱えます。
+        text: 作品フォルダのファイルと外部の変更を確かめて、編集内容の衝突にも対処できるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -53,7 +53,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「フォルダと外部編集を見る」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「フォルダと外部編集を見る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -76,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: READMEを外で変えた後、開いている古いタブをそのまま保存してよいか考えよう。
+        text: READMEを外で変えた後、開いている古いタブをそのまま保存してよいのかな？ 考えてみるね。
         waitFor: advance
     - goto: more
   more:
@@ -95,7 +95,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

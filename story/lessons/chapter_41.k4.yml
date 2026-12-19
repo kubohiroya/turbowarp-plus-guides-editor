@@ -43,17 +43,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 編集用のSB3と、遊ぶためのHTMLを用途に合わせて書き出せます。
+        text: 編集用のSB3と、遊ぶためのHTMLを、使い道に合わせて書き出せるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: Packagerの設定と、フォント・拡張の互換性で見え方や動作が変わることがある。
+        text: パッケージ化の設定や、フォント・拡張の互換性によって、見え方や動作が変わることがあるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「作品をSB3やHTMLで配る」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「作品をSB3やHTMLで配る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -76,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 友だちと改造する場合と、遊ぶだけの場合に渡す形式を選ぼう。
+        text: 友だちと改造する場合と、遊ぶだけの場合で、渡す形式を選んでみるね。
         waitFor: advance
     - goto: more
   more:
@@ -89,13 +89,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 改造ならSB3、遊ぶだけならHTML。外部のサービスを使う拡張は、HTMLにしてもネットが必要だよ。配る前に実際に開いて確かめよう。
+        text: 改造するならSB3、遊ぶだけならHTMLで渡そう。外部のサービスを使う拡張は、HTMLにしてもネットが必要だよ。配る前に、実際に開いて確かめてね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

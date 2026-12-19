@@ -20,7 +20,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: さっきはうまく動いた。Undoを何十回も押すしかない？
+        text: さっきはうまく動いた。元に戻す（Undo）を何十回も押すしかない？
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -43,17 +43,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: エディターが自動で記録した復元ポイントから、少し前の作品に戻せます。
+        text: エディターが自動で記録した復元ポイントから、少し前の作品に戻せるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 復元ポイントは、エディターがブラウザーに自動で残す記録。消えることもあるから、作品は自分でも保存しよう。Gitで履歴を残す方法は後の単元で学ぶよ。
+        text: 復元ポイントは、エディターがブラウザーに自動で残す記録なんだ。消えることもあるから、作品は自分でも保存しよう。Gitで履歴を残す方法は後の単元で学ぶよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「少し前の状態へ戻る」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「少し前の状態へ戻る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -89,13 +89,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 今の試作を別のコピーに保存する。復元先や上書きの対象を確認してから操作する。
+        text: 今の試作を、別のコピーとして保存しておこう。復元先や上書きされるものを確かめてから操作してね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

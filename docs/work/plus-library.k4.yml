@@ -71,7 +71,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_01__capability
-        text: 作品の修正箇所を検索し、コードと動作と差分を確認できます。
+        text: 作品の修正箇所を検索して、コードと動作と差分を確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -83,7 +83,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_01__how
-        text: 「エディターで修正箇所を探して確かめる」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「エディターで修正箇所を探して確かめる」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_01__practice
   chapter_01__practice:
@@ -118,13 +118,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_01__entry
-        text: エディタ上部の検索欄に、探したいブロックで使うキーワードを入力する。検索結果から、そのスプライトのコードを開けるよ。
+        text: エディター上部の検索欄に、探したいブロックで使うキーワードを入力しよう。検索結果から、そのスプライトのコードを開けるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_01__try
-        text: まずエディタ上部の検索欄をクリックして、探したいブロックで使う語句を入力しよう。会話の横にある実際のコード画面で、検索結果から修正先を開けるよ。
+        text: まずエディター上部の検索欄をクリックして、探したいブロックで使う語句を入力してみるね。会話の横にある実際のコード画面で、検索結果から修正先を開けるんだね。
         waitFor: advance
     - goto: chapter_01__more
   chapter_01__more:
@@ -153,14 +153,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_01__check
-        text: 作品が大きくなっても、探す・試す・確かめるを同じエディターで続けられる。
+        text: 作品が大きくなっても、探す・試す・確かめるを同じエディターで続けられるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_01__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_02__motivation
   chapter_02__motivation:
@@ -230,19 +230,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_02__capability
-        text: Scratchで保存したSB3ファイルをPlus Editorで開けます。
+        text: Scratchで保存したSB3ファイルを、TurboWarp Plusのエディターで開けるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_02__example
-        text: 新規作成、手元のSB3、SB3のURL、作品フォルダは、ファイルメニューから入口を選べる。
+        text: 新規作成、手元のSB3、SB3のURL、作品フォルダ、どの入口もファイルメニューから選べるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_02__how
-        text: 「Scratchの作品を開く」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「Scratchの作品を開く」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_02__practice
   chapter_02__practice:
@@ -283,7 +283,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_02__try
-        text: ファイルメニューで「SB3ファイルを開く…」を探そう。実際に別の作品を開く前に、現在の作品を保存してね。作品を切り替えると、とびだすガイドはいったんオフになるよ。
+        text: ファイルメニューで「SB3ファイルを開く…」を探してみるね。実際に別の作品を開く前に、現在の作品を保存しておく。作品を切り替えると、とびだすガイドはいったんオフになるんだね。
         waitFor: advance
     - goto: chapter_02__more
   chapter_02__more:
@@ -312,14 +312,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_02__check
-        text: 別の作品が新しいタブで開く操作では、元のタブへ戻って作業を続けられる。
+        text: 別の作品が新しいタブで開く操作なら、元のタブへ戻って作業を続けられるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_02__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_03__motivation
   chapter_03__motivation:
@@ -389,19 +389,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_03__capability
-        text: メニューと編集パネルから、目的の操作を選べます。
+        text: メニューと編集パネルから、目的の操作を選べるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_03__example
-        text: Plusのロゴから言語・テーマ・動作設定へ。表示を変えても、作品のコードはそのまま。
+        text: 左上のロゴから、言語・テーマ・動作設定を開けるよ。表示を変えても、作品のコードはそのままなんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_03__how
-        text: 「画面の地図を覚える」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「画面の地図を覚える」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_03__practice
   chapter_03__practice:
@@ -442,7 +442,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_03__try
-        text: タブの名前を見て、どのスプライトのコードを開いているか確かめてみよう。
+        text: タブの名前を見て、どのスプライトのコードを開いているか確かめてみるね。
         waitFor: advance
     - goto: chapter_03__more
   chapter_03__more:
@@ -478,7 +478,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_03__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_04__motivation
   chapter_04__motivation:
@@ -548,7 +548,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_04__capability
-        text: スプライト一覧で編集対象を探し、その対象のコードや素材を開けます。
+        text: スプライト一覧で編集する対象を探して、その対象のコードや素材を開けるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -560,7 +560,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_04__how
-        text: 「スプライトをすぐ見つける」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「スプライトをすぐ見つける」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_04__practice
   chapter_04__practice:
@@ -595,13 +595,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_04__entry
-        text: 左の一覧で名前を検索し、対象をクリック。タブと左のアイコンでコード・絵・音などを切り替える。
+        text: 左の一覧で名前を検索して、対象をクリックしよう。タブと左のアイコンで、コード・絵・音などを切り替えられるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_04__try
-        text: 一覧で「関数練習」を探し、タブの名前が切り替わることを確認しよう。
+        text: 一覧で「関数練習」を探して、タブの名前が切り替わるか確かめてみるね。
         waitFor: advance
     - goto: chapter_04__more
   chapter_04__more:
@@ -630,14 +630,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_04__check
-        text: ステージとスプライトを見分けて選べば、修正先を間違えにくい。
+        text: ステージとスプライトを見分けて選べば、修正先を間違えにくいよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_04__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_05__motivation
   chapter_05__motivation:
@@ -707,19 +707,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_05__capability
-        text: 作品の実行画面を開き、コードと見比べられます。
+        text: 作品の実行画面を開いて、コードと見比べられるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_05__example
-        text: 会話を読みながら作品の動きを確かめるときは、同じ画面に開く引出しが便利。作品のキー操作ではIME補正も働く。
+        text: 会話を読みながら作品の動きを確かめるときは、同じ画面に開く引出しが便利だよ。作品のキー操作では、IME補正も働くんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_05__how
-        text: 「実行画面を好きな場所へ」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「実行画面を好きな場所へ」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_05__practice
   chapter_05__practice:
@@ -760,7 +760,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_05__try
-        text: 引出しの左側の境界を少し動かして、コードとステージの見える広さを比べよう。
+        text: 引出しの左側の境界を少し動かして、コードとステージの見える広さを比べてみるね。
         waitFor: advance
     - goto: chapter_05__more
   chapter_05__more:
@@ -796,7 +796,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_05__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_06__motivation
   chapter_06__motivation:
@@ -866,19 +866,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_06__capability
-        text: 編集パネルを分割し、複数のコードや素材を並べて確認できます。
+        text: 編集パネルを分割して、複数のコードや素材を並べて確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_06__example
-        text: 片方でコード、片方で素材も見られる。作品に記録した配置は、次に開くとき戻せる。
+        text: 片方でコード、もう片方で素材を見ることもできるよ。作品に記録した配置は、次に開くときに戻せる。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_06__how
-        text: 「見比べながら作る」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「見比べながら作る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_06__practice
   chapter_06__practice:
@@ -913,13 +913,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_06__entry
-        text: 編集パネルのレイアウトから横または縦に分割。同じスプライトも並べて見られる。
+        text: 編集パネルのレイアウトから、横または縦に分割しよう。同じスプライトも並べて見られるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_06__try
-        text: 練習スプライトのパネルを横に分け、左右のタブを見比べよう。
+        text: 練習スプライトのパネルを横に分けて、左右のタブを見比べてみるね。
         waitFor: advance
     - goto: chapter_06__more
   chapter_06__more:
@@ -948,14 +948,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_06__check
-        text: 大きな作業では編集パネルや一覧の別ウィンドウも選べる。利用できる配置はホストによって異なる。
+        text: 大きな作業では、編集パネルや一覧の別ウィンドウも選べるよ。利用できる配置は、ホストによって異なるんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_06__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_07__motivation
   chapter_07__motivation:
@@ -1025,19 +1025,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_07__capability
-        text: パレットから、名前にキーワードを含むブロックを探せます。
+        text: パレットから、名前にキーワードを含むブロックを探せるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_07__example
-        text: 今開いているカテゴリ以外でも、表示対象のカテゴリなら候補に出る。そのままコードへドラッグできる。
+        text: 今開いているカテゴリ以外でも、表示対象のカテゴリなら候補に出るよ。そのままコードへドラッグできる。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_07__how
-        text: 「欲しいブロックを検索」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「欲しいブロックを検索」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_07__practice
   chapter_07__practice:
@@ -1072,13 +1072,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_07__entry
-        text: コード上のカテゴリを開き、小窓の「ブロックを検索」に語句を入れる。
+        text: コード上のカテゴリを開いて、小窓の「ブロックを検索」に語句を入れよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_07__try
-        text: 「もし」で検索し、別々のカテゴリの候補が並ぶか確かめよう。
+        text: 「もし」で検索して、別々のカテゴリの候補が並ぶか確かめてみるね。
         waitFor: advance
     - goto: chapter_07__more
   chapter_07__more:
@@ -1107,14 +1107,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_07__check
-        text: パレット検索は、これから作品へ置くブロックを探す機能。作品全体からのキーワード検索は、作品内ですでに使われている場所を探す機能だよ。
+        text: パレット検索は、これから作品へ置くブロックを探す機能なんだ。作品全体からのキーワード検索は、作品内ですでに使われている場所を探す機能だよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_07__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_08__motivation
   chapter_08__motivation:
@@ -1184,19 +1184,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_08__capability
-        text: ブロックパレットの大きさとカテゴリの順序を調整できます。
+        text: ブロックパレットの大きさと、カテゴリの順序を調整できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_08__example
-        text: 拡張の子グループはピンで広げられる。パレットを別ウィンドウに出せる配置もある。
+        text: 拡張の子グループは、ピンで広げられるよ。パレットを別ウィンドウに出せる配置もあるんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_08__how
-        text: 「パレットを使いやすくする」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「パレットを使いやすくする」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_08__practice
   chapter_08__practice:
@@ -1231,13 +1231,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_08__entry
-        text: カテゴリを長押しして並べ替え、小窓の右下をドラッグして広げる。
+        text: カテゴリを長押しして並べ替えよう。小窓は右下をドラッグすると広がるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_08__try
-        text: よく使うカテゴリを一つ開き、小窓を横に広げてブロックの見え方を比べよう。
+        text: よく使うカテゴリを1つ開いて、小窓を横に広げてブロックの見え方を比べてみるね。
         waitFor: advance
     - goto: chapter_08__more
   chapter_08__more:
@@ -1273,7 +1273,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_08__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_09__motivation
   chapter_09__motivation:
@@ -1343,19 +1343,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_09__capability
-        text: 編集する対象ごとに、パレットに表示するブロックグループを選べます。
+        text: 編集する対象ごとに、パレットに表示するブロックグループを選べるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_09__example
-        text: 編集中の対象に出すグループを選んで「確定」。新規スプライトでは別の対象の設定もコピーできる。
+        text: 編集中の対象に出すグループを選んで、「確定」を押そう。新規スプライトでは、別の対象の設定もコピーできるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_09__how
-        text: 「必要なグループだけ表示」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「必要なグループだけ表示」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_09__practice
   chapter_09__practice:
@@ -1390,13 +1390,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_09__entry
-        text: カテゴリの末尾の▼から「ブロックグループの表示・非表示の設定」を開く。
+        text: カテゴリの末尾の▼から「ブロックグループの表示・非表示の設定」を開こう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_09__try
-        text: 対象を一つ選び、表示設定でどのグループが有効か確かめよう。
+        text: 対象を1つ選んで、表示設定でどのグループが有効か確かめてみるね。
         waitFor: advance
     - goto: chapter_09__more
   chapter_09__more:
@@ -1425,14 +1425,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_09__check
-        text: 非表示にしても、作品に置いたブロックや追加済みの拡張は残る。
+        text: 非表示にしても、作品に置いたブロックや追加済みの拡張は残るよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_09__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_10__motivation
   chapter_10__motivation:
@@ -1502,19 +1502,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_10__capability
-        text: ブロックの引数に、長い文章や数値を入力できます。
+        text: ブロックの引数に、長い文章や数値を入力できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_10__example
-        text: ブロックの表示は省略されても値は残る。数値専用の欄に入れた全角数字は半角に整う。
+        text: ブロックの表示が省略されても、値は残るよ。数値専用の欄に入れた全角数字は、半角に整うんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_10__how
-        text: 「長いセリフと数値を入力」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「長いセリフと数値を入力」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_10__practice
   chapter_10__practice:
@@ -1549,13 +1549,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_10__entry
-        text: 長文の引数をクリックすると「テキストを編集」が開く。短い文字欄からShift+Enterでも改行して続けられる。
+        text: 長文の引数をクリックすると「テキストを編集」が開くよ。短い文字欄からでも、Shift+Enterで改行して続けられる。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_10__try
-        text: 練習用の「星を並べる」の個数を変えて、コードの表示を見よう。
+        text: 練習用の「星を並べる」の個数を変えて、コードの表示を見てみるね。
         waitFor: advance
     - goto: chapter_10__more
   chapter_10__more:
@@ -1591,7 +1591,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_10__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_11__motivation
   chapter_11__motivation:
@@ -1620,13 +1620,13 @@ scenes:
         styles:
           - moko
         stableId: chapter_11__want
-        text: 三つのスクリプトを動かすのに、三往復するの？
+        text: 3つのスクリプトを動かすのに、3往復するの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_11__clarify
-        text: 三つのスクリプトは、並び方を保ったまま一緒に動かしたい？
+        text: 3つのスクリプトは、並び方を保ったまま一緒に動かしたい？
         waitFor: advance
     - Moko.say:
         styles:
@@ -1661,7 +1661,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_11__capability
-        text: 複数のスクリプトを選び、位置関係を保って移動できます。
+        text: 複数のスクリプトを選んで、位置関係を保ったまま移動できるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1673,7 +1673,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_11__how
-        text: 「スクリプトをまとめて選ぶ」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「スクリプトをまとめて選ぶ」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_11__practice
   chapter_11__practice:
@@ -1708,13 +1708,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_11__entry
-        text: 自由配置でCtrl、Macなら⌘を押しながらクリック。Shiftで背景をドラッグすると範囲を選べる。
+        text: 自由配置で、Ctrl、Macなら⌘を押しながらクリックしよう。Shiftで背景をドラッグすると、範囲を選べるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_11__try
-        text: 自由配置で二つのスクリプトを選び、少し動かしてから元に戻そう。
+        text: 自由配置で2つのスクリプトを選んで、少し動かしてから元に戻してみるね。
         waitFor: advance
     - goto: chapter_11__more
   chapter_11__more:
@@ -1750,7 +1750,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_11__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_12__motivation
   chapter_12__motivation:
@@ -1820,7 +1820,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_12__capability
-        text: 選んだスクリプトを別のスプライトやステージへコピーできます。
+        text: 選んだスクリプトを、別のスプライトやステージへコピーできるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1832,7 +1832,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_12__how
-        text: 「別のスプライトにコピー」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「別のスプライトにコピー」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_12__practice
   chapter_12__practice:
@@ -1867,13 +1867,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_12__entry
-        text: 自由配置でスクリプトを選び、コピー先のスプライトかステージのタイルへドラッグ。
+        text: 自由配置でスクリプトを選んで、コピー先のスプライトかステージのタイルへドラッグしよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_12__try
-        text: コピー後に開くべきなのは元と先のどっち？ 先を開いて、置かれたスクリプトと参照先を確認する。
+        text: コピー後に開くべきなのは元と先のどっち？ 先を開いて、置かれたスクリプトと参照先を確認してみるね。
         waitFor: advance
     - goto: chapter_12__more
   chapter_12__more:
@@ -1909,7 +1909,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_12__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_13__motivation
   chapter_13__motivation:
@@ -1979,7 +1979,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_13__capability
-        text: スクリプトやステージの素材をファイルに書き出し、別作品へ渡せます。
+        text: スクリプトやステージの素材をファイルに書き出して、別作品へ渡せるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1991,7 +1991,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_13__how
-        text: 「別作品へコードや背景を渡す」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「別作品へコードや背景を渡す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_13__practice
   chapter_13__practice:
@@ -2032,7 +2032,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_13__try
-        text: 処理だけ渡したいときと背景・音ごと渡したいとき、どの書き出しを使うか考えよう。
+        text: 処理だけ渡したいときと背景・音ごと渡したいとき、どの書き出しを使うか考えてみるね。
         waitFor: advance
     - goto: chapter_13__more
   chapter_13__more:
@@ -2061,14 +2061,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_13__check
-        text: 小さな処理はスクリプト、ステージのまとまりはステージ書き出し。ステージの読み込みはScratch配置でしかできないよ。必要な変数や拡張も確認しよう。
+        text: 小さな処理はスクリプトで、ステージのまとまりはステージ書き出しで渡そう。ステージの読み込みはScratch配置でしかできないよ。必要な変数や拡張も確認してね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_13__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_14__motivation
   chapter_14__motivation:
@@ -2138,19 +2138,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_14__capability
-        text: 編集対象ごとの操作を取り消し、削除したスプライトを復元できます。
+        text: 編集対象ごとの操作を取り消したり、削除したスプライトを復元したりできるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_14__example
-        text: 削除したスプライトは「編集」→「削除の取り消し」で直近から順に復元できる。
+        text: 削除したスプライトは「編集」→「削除の取り消し」で、直近から順に復元できるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_14__how
-        text: 「間違えた編集を取り消す」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「間違えた編集を取り消す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_14__practice
   chapter_14__practice:
@@ -2185,13 +2185,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_14__entry
-        text: 元の対象へ戻り、コード画面で「元に戻す」。取り消し履歴は対象ごとに保たれる。
+        text: 元の対象へ戻って、コード画面で「元に戻す」を使おう。取り消し履歴は対象ごとに保たれるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_14__try
-        text: コード修正を戻す操作と、消したスプライトを戻す操作を、編集メニューで探そう。
+        text: コード修正を戻す操作と、消したスプライトを戻す操作を、編集メニューで探してみるね。
         waitFor: advance
     - goto: chapter_14__more
   chapter_14__more:
@@ -2220,14 +2220,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_14__check
-        text: 履歴はSB3に残らない。別画面などでコードが変わった場合は古い履歴が破棄されることがある。
+        text: 履歴はSB3には残らないよ。別画面などでコードが変わった場合は、古い履歴が破棄されることがあるんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_14__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_15__motivation
   chapter_15__motivation:
@@ -2297,7 +2297,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_15__capability
-        text: ミニマップと表示倍率で、長いコードの全体と細部を確認できます。
+        text: ミニマップと表示倍率を使うと、長いコードの全体も細部も確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -2309,7 +2309,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_15__how
-        text: 「長いコードを見渡す」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「長いコードを見渡す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_15__practice
   chapter_15__practice:
@@ -2344,13 +2344,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_15__entry
-        text: ミニマップの表示範囲を動かし、ズームで全体と細部を切り替える。
+        text: ミニマップの表示範囲を動かして、ズームで全体と細部を切り替えるんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_15__try
-        text: 大きく引いて全体を見てから、ミニマップでスクリプトの集まる場所へ移動してみよう。
+        text: 大きく引いて全体を見てから、ミニマップでスクリプトの集まる場所へ移動してみるね。
         waitFor: advance
     - goto: chapter_15__more
   chapter_15__more:
@@ -2386,7 +2386,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_15__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_16__motivation
   chapter_16__motivation:
@@ -2456,19 +2456,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_16__capability
-        text: コードとコメントを整列できます。関係に沿った再配置は、確定前にプレビューできます。
+        text: コードとコメントを整列できるよ。関係に沿った再配置は、確定する前にプレビューできるんだ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_16__example
-        text: 関数やメッセージでつながる順に並べる機能には、確定前のプレビューがある。
+        text: 関数やメッセージでつながる順に並べる機能には、確定前のプレビューがあるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_16__how
-        text: 「コードとコメントを整える」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「コードとコメントを整える」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_16__practice
   chapter_16__practice:
@@ -2503,13 +2503,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_16__entry
-        text: コード領域の空白を右クリックして「きれいにする」。ブロックに付いたコメントも一緒に整うよ。
+        text: コード領域の空白を右クリックして「きれいにする」を選ぼう。ブロックに付いたコメントも一緒に整うよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_16__try
-        text: 関係に応じた再配置をプレビューし、読みたい順番になっているか見てから確定か取消を選ぼう。
+        text: 関係に応じた再配置をプレビューして、読みたい順番になっているか見てから確定か取消を選んでみるね。
         waitFor: advance
     - goto: chapter_16__more
   chapter_16__more:
@@ -2538,14 +2538,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_16__check
-        text: 確定した再配置は一度のUndoで戻せる。図の配置は実行順そのものを表さない。
+        text: 確定した再配置は、元に戻す（Undo）を1回すれば戻せるよ。図の配置は、実行順そのものを表しているわけじゃないんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_16__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_17__motivation
   chapter_17__motivation:
@@ -2615,19 +2615,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_17__capability
-        text: ハットと関数の一覧から、処理の入口と定義へ移動できます。
+        text: ハットと関数の一覧から、処理の入口と定義へ移動できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_17__example
-        text: 処理を追加するときも関数の入口が同じ画面にある。
+        text: 処理を追加するときも、関数の入口が同じ画面にあるんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_17__how
-        text: 「処理の入口を一覧する」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「処理の入口を一覧する」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_17__practice
   chapter_17__practice:
@@ -2668,7 +2668,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_17__try
-        text: 練習スプライトで「gキーが押されたとき」と「星を並べる」の定義を探そう。
+        text: 練習スプライトで「gキーが押されたとき」と「星を並べる」の定義を探してみるね。
         waitFor: advance
     - goto: chapter_17__more
   chapter_17__more:
@@ -2697,14 +2697,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_17__check
-        text: ハットは出来事の入口。定義は呼び出されて働く処理だよ。
+        text: ハットは出来事の入口で、定義は呼び出されて働く処理だよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_17__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_18__motivation
   chapter_18__motivation:
@@ -2774,7 +2774,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_18__capability
-        text: 一つのスクリプトを個別の画面で開き、処理に集中できます。
+        text: 1つのスクリプトを個別の画面で開いて、その処理に集中できるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -2786,7 +2786,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_18__how
-        text: 「一つのスクリプトに集中」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「一つのスクリプトに集中」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_18__practice
   chapter_18__practice:
@@ -2821,13 +2821,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_18__entry
-        text: 自由配置でスクリプトを右クリックし「このスクリプトを個別の画面で編集する」を選ぶ。
+        text: 自由配置でスクリプトを右クリックして、「このスクリプトを個別の画面で編集する」を選んでね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_18__try
-        text: 「gキーが押されたとき」のかたまりの右クリックから個別表示を探そう。
+        text: 「gキーが押されたとき」のかたまりを右クリックして、個別表示を探してみるね。
         waitFor: advance
     - goto: chapter_18__more
   chapter_18__more:
@@ -2856,14 +2856,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_18__check
-        text: 編集できる画面の切り替えと、作品中のスクリプトが実行される条件は別。
+        text: 編集できる画面の切り替えと、作品中のスクリプトが実行される条件は別なんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_18__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_19__motivation
   chapter_19__motivation:
@@ -2933,19 +2933,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_19__capability
-        text: 関数の関係図から、呼び出し元と定義のコードをたどれます。
+        text: 関数の関係図から、呼び出し元と定義のコードをたどれるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_19__example
-        text: どこから何を呼ぶかが見える。呼ばれている場所を先に読めば、修正の影響を想像しやすい。
+        text: どこから何を呼ぶかが見えるんだ。呼ばれている場所を先に読めば、修正の影響を想像しやすいよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_19__how
-        text: 「関数のつながりを見る」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「関数のつながりを見る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_19__practice
   chapter_19__practice:
@@ -2980,13 +2980,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_19__entry
-        text: 編集パネル左端の「呼び出し関係」で関係図を開く。図の定義や呼び出し元を選ぶと、そのコードを表示できるよ。
+        text: 編集パネル左端の「呼び出し関係」で関係図を開こう。図の定義や呼び出し元を選ぶと、そのコードを表示できるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_19__try
-        text: Gキーの入口から「星を並べる」までの矢印をたどってみよう。
+        text: Gキーの入口から「星を並べる」までの矢印をたどってみるね。
         waitFor: advance
     - goto: chapter_19__more
   chapter_19__more:
@@ -3015,14 +3015,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_19__check
-        text: 処理の設計そのものは、同じプラとモコの「関数教室」で深掘りできる。
+        text: 処理の設計そのものは、同じプラとモコの「関数教室」で深掘りできるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_19__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_20__motivation
   chapter_20__motivation:
@@ -3092,19 +3092,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_20__capability
-        text: メッセージの関係図から、送信元と受信先のコードを確認できます。
+        text: メッセージの関係図から、送信元と受信先のコードを確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_20__example
-        text: 相手のコードへ飛べる。送る側だけ、受け取る側だけのメッセージも警告で見つけられる。
+        text: 相手のコードへ飛べるんだ。送る側だけ、受け取る側だけのメッセージも、警告で見つけられるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_20__how
-        text: 「メッセージの行き先を探す」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「メッセージの行き先を探す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_20__practice
   chapter_20__practice:
@@ -3139,13 +3139,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_20__entry
-        text: 対象のメッセージパネルで送信・受信を切り替え、関係図の名前やブロックを押す。
+        text: 対象のメッセージパネルで送信・受信を切り替えて、関係図の名前やブロックを押してね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_20__try
-        text: 講座用スプライトに「ゲームオーバーを送る」と「ゲームオーバーを受け取ったとき」のブロックを置いてから、メッセージパネルで送信元と受信先を確かめよう。まだブロックを置いていない場合は、そのメッセージは一覧に出ないよ。
+        text: 講座用スプライトに「ゲームオーバーを送る」と「ゲームオーバーを受け取ったとき」のブロックを置いてから、メッセージパネルで送信元と受信先を確かめてみるね。ブロックをまだ置いていないと、そのメッセージは一覧に出ないんだよね？
         waitFor: advance
     - goto: chapter_20__more
   chapter_20__more:
@@ -3174,14 +3174,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_20__check
-        text: 名前を変えると、そのメッセージを使う送信・受信ブロックの表示が一緒に変わる。
+        text: 名前を変えると、そのメッセージを使う送信・受信ブロックの表示が一緒に変わるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_20__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_21__motivation
   chapter_21__motivation:
@@ -3251,7 +3251,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_21__capability
-        text: 選択した対象の変数とリストについて、所属と現在の値を確認できます。
+        text: 選んだ対象の変数とリストについて、どこに属しているかと今の値を確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -3263,7 +3263,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_21__how
-        text: 「変数とリストの値を見る」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「変数とリストの値を見る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_21__practice
   chapter_21__practice:
@@ -3298,13 +3298,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_21__entry
-        text: 対象の「変数」で位置・向きなどのプロパティと、その対象の変数・リストを確認する。
+        text: 対象の「変数」で、位置・向きなどのプロパティと、その対象の変数・リストを確かめられるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_21__try
-        text: 「関数練習」の変数一覧とステージのグローバル変数一覧を開き、変数の所属と値を見比べよう。項目がない場合は空の一覧になる。
+        text: 「関数練習」の変数一覧とステージのグローバル変数一覧を開いて、変数の所属と値を見比べてみるね。項目がないときは、空の一覧になるんだね。
         waitFor: advance
     - goto: chapter_21__more
   chapter_21__more:
@@ -3340,7 +3340,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_21__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_22__motivation
   chapter_22__motivation:
@@ -3369,13 +3369,13 @@ scenes:
         styles:
           - moko
         stableId: chapter_22__want
-        text: 「点数」と「得点」が同じ役なのに、二つできてしまった！
+        text: 「点数」と「得点」が同じ役なのに、2つできてしまった！
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_22__clarify
-        text: 二つの項目を一つにするとき、どちらの値を残したいのかな？
+        text: 2つの項目を1つにするとき、どちらの値を残したいのかな？
         waitFor: advance
     - Moko.say:
         styles:
@@ -3410,19 +3410,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_22__capability
-        text: 同じ役割の変数やリストを、既存の項目へ統合できます。
+        text: 同じ役割の変数やリストを、すでにある項目へ統合できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_22__example
-        text: 使っているブロックが統合先へ付け替わり、統合先の値が残る。リストも統合先の中身が残る。
+        text: 使っているブロックが統合先へ付け替わって、統合先の値が残るよ。リストも統合先の中身が残るんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_22__how
-        text: 「変数やリストを統合する」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「変数やリストを統合する」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_22__practice
   chapter_22__practice:
@@ -3463,7 +3463,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_22__try
-        text: 「点数」が3、「得点」が10。点数を得点に統合した後の値を考えよう。
+        text: 「点数」が3、「得点」が10のとき、点数を得点に統合した後の値を考えてみるね。
         waitFor: advance
     - goto: chapter_22__more
   chapter_22__more:
@@ -3492,14 +3492,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_22__check
-        text: 残るのは10。削除される側の値やリスト項目が必要なら、統合前に別途保管する。
+        text: 残るのは10だよ。削除される側の値やリスト項目が必要なら、統合する前に別に取っておいてね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_22__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_23__motivation
   chapter_23__motivation:
@@ -3534,7 +3534,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_23__clarify
-        text: 残り時間は作品全体で一つ？ それとも星ごとに異なる値かな？
+        text: 残り時間は作品全体で1つ？ それとも星ごとに異なる値かな？
         waitFor: advance
     - Moko.say:
         styles:
@@ -3569,19 +3569,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_23__capability
-        text: 変数やリストを、作品全体またはスプライト専用として使い分けられます。
+        text: 変数やリストを、作品全体で使うか、スプライト専用にするか使い分けられるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_23__example
-        text: 他の対象から使われている項目を専用にはできない。クローンの値の持ち方も変わる。
+        text: 他の対象から使われている項目は、専用にはできないんだ。クローンの値の持ち方も変わるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_23__how
-        text: 「変数を共有する範囲を変える」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「変数を共有する範囲を変える」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_23__practice
   chapter_23__practice:
@@ -3616,13 +3616,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_23__entry
-        text: 変数・リストのパレットメニューでグローバルかスプライト専用への変更を選ぶ。
+        text: 変数・リストのパレットメニューで、グローバルかスプライト専用への変更を選ぼう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_23__try
-        text: 得点と星ごとの残り時間、どちらが作品全体、どちらが星専用に向くか考えよう。
+        text: 得点と星ごとの残り時間、どちらが作品全体で、どちらが星専用に向くか考えてみるね。
         waitFor: advance
     - goto: chapter_23__more
   chapter_23__more:
@@ -3651,14 +3651,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_23__check
-        text: 得点は全体、個体差のある残り時間は星専用が自然。変更前に参照とクローンの挙動を確認しよう。
+        text: 得点は全体、個体差のある残り時間は星専用にするのが自然だよ。変更する前に、参照とクローンの挙動を確認しよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_23__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: keyword-search__motivation
   keyword-search__motivation:
@@ -3770,7 +3770,7 @@ scenes:
         styles:
           - pura
         stableId: keyword-search__open-search
-        text: エディタ上部の作品全体からのキーワード検索欄をクリックしよう。この講座で使うスプライトには、変数「点数」を変える練習用のブロックが入っているよ。
+        text: エディター上部の作品全体からのキーワード検索欄をクリックしよう。この講座で使うスプライトには、変数「点数」を変える練習用のブロックが入っているよ。
         waitFor: advance
     - broadcastMessageAndWait: keyword-search__検索欄のクリックを待つ
     - Moko.say:
@@ -3907,19 +3907,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_25__capability
-        text: 検索結果を確認し、選択した一か所の文字列を置換できます。
+        text: 検索結果を確かめて、選んだ1か所の文字列を置換できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_25__example
-        text: 変更前の結果を読み、必要な箇所だけ置換する。未知の範囲は一度選択から外そう。
+        text: 変更前の結果を読んで、必要な箇所だけ置換しよう。よく分からない範囲は、いったん選択から外してね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_25__how
-        text: 「直す場所だけ置換する」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「直す場所だけ置換する」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_25__practice
   chapter_25__practice:
@@ -3954,13 +3954,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_25__entry
-        text: 「編集」→「検索と置換」で語句を探し、対象の種類と変える結果を選ぶ。
+        text: 「編集」→「検索と置換」で語句を探して、対象の種類と変える結果を選ぶんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_25__try
-        text: 「星を集めよう」というセリフと「星の数」という変数名。今回選ぶのはどちら？
+        text: 「星を集めよう」というセリフと「星の数」という変数名があるけど、今回選ぶのはどっちかな？
         waitFor: advance
     - goto: chapter_25__more
   chapter_25__more:
@@ -3989,14 +3989,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_25__check
-        text: 今回はセリフ。検索と置換は対象を確認して使い、変数の統合や名前変更と使い分ける。
+        text: 今回はセリフだよ。検索と置換は対象を確かめてから使って、変数の統合や名前の変更と使い分けよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_25__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_26__motivation
   chapter_26__motivation:
@@ -4066,19 +4066,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_26__capability
-        text: コスチュームと音の編集パネルを、分割して並べられます。
+        text: コスチュームと音の編集パネルを、分割して並べられるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_26__example
-        text: 操作中のペインが編集画面になり、もう片方にはプレビューが残る。
+        text: 操作しているペインが編集画面になって、もう片方にはプレビューが残るんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_26__how
-        text: 「絵と音を並べて編集」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「絵と音を並べて編集」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_26__practice
   chapter_26__practice:
@@ -4113,13 +4113,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_26__entry
-        text: 分割した片方で「コスチューム」、もう片方で「音」を開く。
+        text: 分割した片方で「コスチューム」、もう片方で「音」を開こう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_26__try
-        text: 練習スプライトのコスチュームと音を左右で開いて、ペインを押し比べよう。
+        text: 練習スプライトのコスチュームと音を左右で開いて、ペインを押し比べてみるね。
         waitFor: advance
     - goto: chapter_26__more
   chapter_26__more:
@@ -4148,14 +4148,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_26__check
-        text: 録音を始めた後で対象を切り替えても、録音した音は録音を始めたスプライトに入る。
+        text: 録音を始めた後で対象を切り替えても、録音した音は録音を始めたスプライトに入るよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_26__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_27__motivation
   chapter_27__motivation:
@@ -4225,7 +4225,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_27__capability
-        text: ペイントでWebフォントと代替フォントを設定できます。
+        text: ペイントで、Webフォントと代替フォントを設定できるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -4237,7 +4237,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_27__how
-        text: 「文字にWebフォントを使う」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「文字にWebフォントを使う」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_27__practice
   chapter_27__practice:
@@ -4272,13 +4272,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_27__entry
-        text: ペイントの「フォント…」から「Web フォントを追加」。フォントと代替フォントを選ぶ。
+        text: ペイントの「フォント…」から「Web フォントを追加」を開いて、フォントと代替フォントを選ぼう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_27__try
-        text: タイトルが一行ぎりぎりなら、代替フォントになったとき何を確かめる？
+        text: タイトルが1行ぎりぎりなら、代替フォントになったとき何を確かめればいいのかな？
         waitFor: advance
     - goto: chapter_27__more
   chapter_27__more:
@@ -4307,14 +4307,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_27__check
-        text: 字幅・改行・見た目。作品を配る前に代替フォントで読めるか確認しよう。
+        text: 字幅と改行、それに見た目だよ。作品を配る前に、代替フォントでも読めるか確かめよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_27__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_28__motivation
   chapter_28__motivation:
@@ -4384,19 +4384,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_28__capability
-        text: 作品に同梱された画像や音を、背景・コスチューム・音として取り込めます。
+        text: 作品に同梱された画像や音を、背景・コスチューム・音として取り込めるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_28__example
-        text: 取り込んだ素材は、対象の一覧で確認し、作品の見せ方に合わせて選び直せる。
+        text: 取り込んだ素材は対象の一覧で確かめて、作品の見せ方に合わせて選び直せるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_28__how
-        text: 「用意された素材を取り込む」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「用意された素材を取り込む」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_28__practice
   chapter_28__practice:
@@ -4431,13 +4431,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_28__entry
-        text: 「ファイル」→「組み込みデータ…」→「バンドル素材を作品に追加…」。素材と追加する種類、追加先を選ぶよ。
+        text: 「ファイル」→「組み込みデータ…」→「バンドル素材を作品に追加…」と進んで、素材と追加する種類、追加先を選ぶよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_28__try
-        text: 星が当たった効果ならコスチューム、背景、音のどこへ追加すべきか選ぼう。
+        text: 星が当たった効果なら、コスチューム、背景、音のどこへ追加すればいいか選んでみるね。
         waitFor: advance
     - goto: chapter_28__more
   chapter_28__more:
@@ -4466,14 +4466,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_28__check
-        text: 効果音なら音。追加した素材を別の対象へ使うときも、保存先と利用条件を確認する。
+        text: 効果音なら音だよ。追加した素材を別の対象で使うときも、保存先と利用条件を確かめてね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_28__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_29__motivation
   chapter_29__motivation:
@@ -4543,19 +4543,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_29__capability
-        text: 拡張ライブラリで機能を探し、そのブロックを作品へ追加できます。
+        text: 拡張ライブラリで機能を探して、そのブロックを作品に追加できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_29__example
-        text: 追加すると対応ブロックのカテゴリが使える。使う用途から探すと依存用の項目と見分けやすい。
+        text: 追加すると、対応するブロックのカテゴリが使えるようになるよ。使う用途から探すと、依存用の項目と見分けやすいんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_29__how
-        text: 「カタログから拡張を追加」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「カタログから拡張を追加」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_29__practice
   chapter_29__practice:
@@ -4590,13 +4590,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_29__entry
-        text: 拡張の追加ボタン、またはパレットの追加操作から拡張ライブラリを開く。カタログで拡張の名前・説明・利用条件を確認する。
+        text: 拡張の追加ボタンか、パレットの追加操作から拡張ライブラリを開こう。カタログでは、拡張の名前・説明・利用条件を確かめてね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_29__try
-        text: 「テスト」を書くための拡張を、索引またはカタログで探そう。
+        text: 「テスト」を書くための拡張を、索引かカタログで探してみるね。
         waitFor: advance
     - goto: chapter_29__more
   chapter_29__more:
@@ -4625,14 +4625,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_29__check
-        text: TurboWarp-Test。必要条件と対応版を読んでから練習用の作品へ追加する。
+        text: 探していたのはTurboWarp-Testだよ。必要条件と対応版を読んでから、練習用の作品に追加しよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_29__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_30__motivation
   chapter_30__motivation:
@@ -4702,7 +4702,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_30__capability
-        text: 作品を開く際に、拡張の出所・読み込み状況・実行条件を確認できます。
+        text: 作品を開くときに、拡張の出所・読み込み状況・実行条件を確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -4714,7 +4714,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_30__how
-        text: 「拡張の確認と診断を読む」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「拡張の確認と診断を読む」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_30__practice
   chapter_30__practice:
@@ -4755,7 +4755,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_30__try
-        text: 「取得に失敗」と「実行条件の確認」が出たとき、先に何を調べるか考えよう。
+        text: 「取得に失敗」と「実行条件の確認」が出たとき、先に何を調べればいいか考えてみるね。
         waitFor: advance
     - goto: chapter_30__more
   chapter_30__more:
@@ -4784,14 +4784,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_30__check
-        text: 取得失敗はURLや取得状況、実行確認は提供元と条件を見る。内容が分かる条件で進める。
+        text: 取得の失敗なら、URLや取得状況を見よう。実行前の確認なら、提供元と条件を見るんだ。中身が分かるときだけ先に進めてね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_30__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_31__motivation
   chapter_31__motivation:
@@ -4820,13 +4820,13 @@ scenes:
         styles:
           - moko
         stableId: chapter_31__want
-        text: 長い設定が一つの引数に詰まっていて、どこを書けばいいか分からない。
+        text: 長い設定が1つの引数に詰まっていて、どこを書けばいいか分からない。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_31__clarify
-        text: 一つの文字列ではなく、設定項目ごとに入力内容を確かめたいのかな？
+        text: 1つの文字列ではなく、設定項目ごとに入力内容を確かめたいのかな？
         waitFor: advance
     - Moko.say:
         styles:
@@ -4861,19 +4861,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_31__capability
-        text: 対応する拡張のフォームで、項目名と型を確認しながら値を編集できます。
+        text: 対応する拡張のフォームで、項目名と型を確かめながら値を編集できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_31__example
-        text: 必須項目や型に誤りがあれば、その場で分かる。入れ子の編集を用意している拡張もある。
+        text: 必須項目や型に誤りがあれば、その場で分かるよ。入れ子の編集を用意している拡張もあるんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_31__how
-        text: 「フォームで複雑な値を編集」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「フォームで複雑な値を編集」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_31__practice
   chapter_31__practice:
@@ -4908,13 +4908,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_31__entry
-        text: 対応拡張のブロックからフォームを開き、項目名を見ながら入力する。
+        text: 対応する拡張のブロックからフォームを開いて、項目名を見ながら入力しよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_31__try
-        text: 場面の登場回数に「たくさん」と入れた。数値が必要ならどう直すか考えよう。
+        text: 場面の登場回数に「たくさん」と入れちゃった。数値が必要なら、どう直せばいいのかな？
         waitFor: advance
     - goto: chapter_31__more
   chapter_31__more:
@@ -4943,14 +4943,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_31__check
-        text: 項目が指定する型に合わせて回数を数字で入れる。フォームは対応する拡張で使える。
+        text: 項目が指定する型に合わせて、回数を数字で入れよう。フォームは、対応している拡張で使えるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_31__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_32__motivation
   chapter_32__motivation:
@@ -5020,19 +5020,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_32__capability
-        text: 作品内の文書とコードを並べて編集し、保存先を確認できます。
+        text: 作品の中の文書とコードを並べて編集して、保存先も確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_32__example
-        text: 作品内の文書・ブロック・外部の原文は、保存先が違うよ。VS Codeで原文を直したいときは「ローカル連携」を使う。
+        text: 作品内の文書・ブロック・外部の原文は、保存先が違うよ。VS Codeで原文を直したいときは「ローカル連携」を使うんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_32__how
-        text: 「文書とコードを並べて直す」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「文書とコードを並べて直す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_32__practice
   chapter_32__practice:
@@ -5067,13 +5067,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_32__entry
-        text: 対応する作品内文書のYAMLタブを開く。必要ならコードとペインを分けて並べる。
+        text: 対応する作品内文書のYAMLタブを開こう。必要なら、コードとペインを分けて並べられるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_32__try
-        text: 変更したいのがSB3内の台本か、手元の外部ファイルかを先に決めよう。
+        text: 変更したいのがSB3の中の台本か、手元の外部ファイルか、先に決めてみるね。
         waitFor: advance
     - goto: chapter_32__more
   chapter_32__more:
@@ -5109,7 +5109,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_32__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_33__motivation
   chapter_33__motivation:
@@ -5179,19 +5179,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_33__capability
-        text: 対応する編集画面で、画像・音・場面のプレビューを確認できます。
+        text: 対応する編集画面で、画像・音・場面のプレビューを確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_33__example
-        text: 対応する作品は、場面や動作を試してから編集結果を反映できる。
+        text: 対応する作品なら、場面や動作を試してから編集結果を反映できるんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_33__how
-        text: 「素材と場面をプレビュー」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「素材と場面をプレビュー」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_33__practice
   chapter_33__practice:
@@ -5232,7 +5232,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_33__try
-        text: 名前が似た二つの素材があったら、選ぶ前にどこを見て判断する？
+        text: 名前が似た2つの素材があったら、選ぶ前にどこを見て判断する？
         waitFor: advance
     - goto: chapter_33__more
   chapter_33__more:
@@ -5261,14 +5261,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_33__check
-        text: 画像や音のプレビューを使う。プレビューできる対象と、作品に反映される時点は拡張による。
+        text: 画像や音のプレビューを見て選ぼう。プレビューできる対象や、作品に反映されるタイミングは拡張によって違うよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_33__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_34__motivation
   chapter_34__motivation:
@@ -5338,19 +5338,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_34__capability
-        text: デバッガーで実行を一時停止し、処理と変数の値を確認できます。
+        text: デバッガーで実行を一時停止して、処理と変数の値を確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_34__example
-        text: 一時停止したブロックと実行中のスレッドを確認する。ステップ実行に対応する条件では一段ずつ進め、最後に「再開」で作品の実行を続ける。
+        text: 止まったら、一時停止したブロックと実行中のスレッドを確かめよう。ステップ実行に対応しているときは一段ずつ進められて、最後に「再開」で作品の実行を続けるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_34__how
-        text: 「動かない理由を調べる」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「動かない理由を調べる」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_34__practice
   chapter_34__practice:
@@ -5385,13 +5385,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_34__entry
-        text: 「TurboWarp Plus」→「アドオン」で「デバッガー」を有効にしよう。調べたいブロックを右クリックして「ブレークポイントを設定」。止まったら変数パネルで値を見るよ。
+        text: 「TurboWarp Plus」→「アドオン」で「デバッガー」を有効にしよう。調べたいブロックを右クリックして「ブレークポイントを設定」を選ぶんだ。止まったら変数パネルで値を見るよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_34__try
-        text: 「星を並べる」の「繰り返す」ブロックで止まったよ。一つ目の星から値を見るには、次に何を押せばいい？
+        text: 「星を並べる」の「繰り返す」ブロックで止まったよ。1つ目の星から値を見るには、次に何を押せばいい？
         waitFor: advance
     - goto: chapter_34__more
   chapter_34__more:
@@ -5420,14 +5420,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_34__check
-        text: 「次に進む」で一段ずつ進めて、変数パネルで値の変化を見る。見終わったら「再開」だよ。一時停止すると、この講座も含めて作品全体が止まる。
+        text: 「次に進む」で一段ずつ進めて、変数パネルで値の変化を見よう。見終わったら「再開」だよ。一時停止すると、この講座も含めて作品全体が止まるから気をつけてね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_34__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_35__motivation
   chapter_35__motivation:
@@ -5468,7 +5468,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_35__answer
-        text: うん。加点を二回呼んだときに、得点が20になるか確かめたい。
+        text: うん。加点を2回呼んだときに、得点が20になるか確かめたい。
         waitFor: advance
     - goto: chapter_35__feature
   chapter_35__feature:
@@ -5497,19 +5497,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_35__capability
-        text: 期待する操作と結果をテストに書き、作品の動作を検査できます。
+        text: 期待する操作と結果をテストに書いて、作品の動きを検査できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_35__example
-        text: 例えば得点0から加点を一度呼び、結果が10と期待する。一つのテストの期待を短く名前にする。
+        text: 例えば、得点0から加点を一度呼んだら、結果は10になると期待するんだ。1つのテストで確かめる期待を、短く名前にしよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_35__how
-        text: 「期待する動きをテストにする」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「期待する動きをテストにする」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_35__practice
   chapter_35__practice:
@@ -5544,13 +5544,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_35__entry
-        text: TurboWarp-Testのテストハットに名前を付けて、準備、操作、確かめるブロックを書く。
+        text: TurboWarp-Testのテストハットに名前を付けて、準備、操作、確かめるブロックを書こう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_35__try
-        text: 「二回加点したら20」を確かめるには、準備・操作・期待値をどう書く？
+        text: 「2回加点したら20」を確かめるには、準備・操作・期待値をどう書く？
         waitFor: advance
     - goto: chapter_35__more
   chapter_35__more:
@@ -5579,14 +5579,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_35__check
-        text: 得点0から二回呼び、20と比較する。緑の旗の初期化は専用実行で自動実行されない。
+        text: 得点0から2回呼んで、20と比べよう。テスト用の実行では、緑の旗の初期化は自動では動かないから気をつけてね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_35__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_36__motivation
   chapter_36__motivation:
@@ -5656,19 +5656,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_36__capability
-        text: テスト結果から失敗した検査のブロックへ移動し、修正後に再実行できます。
+        text: テスト結果から失敗した検査のブロックへ移動して、直したあとにもう一度実行できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_36__example
-        text: 期待10・実際8なら、失敗の「ブロックを表示」から該当の確かめるブロックへ戻れる。
+        text: 期待が10で実際が8なら、失敗の「ブロックを表示」から、その確かめるブロックへ戻れるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_36__how
-        text: 「テスト失敗からコードへ戻る」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「テスト失敗からコードへ戻る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_36__practice
   chapter_36__practice:
@@ -5703,13 +5703,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_36__entry
-        text: 実行画面の表示メニューからテスト実行画面を開き、全件か一件を実行する。
+        text: 実行画面の表示メニューからテスト実行画面を開いて、全件か1件を実行しよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_36__try
-        text: 実際8になった原因を直した後は、古い結果を見るか、もう一度実行するか選ぼう。
+        text: 実際が8になった原因を直したら、古い結果を見るのと、もう一度実行するのと、どっちがいいのかな？
         waitFor: advance
     - goto: chapter_36__more
   chapter_36__more:
@@ -5738,14 +5738,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_36__check
-        text: 再実行。各テストは作品の写しを使う。普段の実行、拡張の外部通信などはそれぞれ条件を確認する。
+        text: もう一度実行しよう。各テストは作品の写しを使うんだ。普段の実行や拡張の外部通信などは、それぞれ条件を確かめてね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_36__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_37__motivation
   chapter_37__motivation:
@@ -5815,19 +5815,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_37__capability
-        text: 現在の保存先への保存と、別の場所へのコピー保存を選べます。
+        text: 今の保存先への保存と、別の場所へのコピー保存を選べるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_37__example
-        text: 未保存の印と、ショートカットが作品全体・アクティブなファイルのどちらに付くかをメニューで確認。
+        text: 未保存の印と、ショートカットが作品全体とアクティブなファイルのどちらに付くかを、メニューで確かめよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_37__how
-        text: 「保存とコピーを使い分ける」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「保存とコピーを使い分ける」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_37__practice
   chapter_37__practice:
@@ -5868,7 +5868,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_37__try
-        text: 試作版を別のファイルに残す操作を探そう。メニューを見終わったら閉じて講座へ。
+        text: 試作版を別のファイルに残す操作を探してみるね。メニューを見終わったら、閉じて講座に戻る。
         waitFor: advance
     - goto: chapter_37__more
   chapter_37__more:
@@ -5897,14 +5897,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_37__check
-        text: コピー保存では保存先と名前を確認して、元の作品と区別しよう。作品タイトルの変更と保存先の改名は別の操作で、ブラウザー・Desktop・GitHubで改名できる範囲が異なる。
+        text: コピー保存では保存先と名前を確かめて、元の作品と区別しよう。作品タイトルの変更と保存先の改名は別の操作で、ブラウザー・Desktop・GitHubで改名できる範囲が違うんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_37__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_38__motivation
   chapter_38__motivation:
@@ -5933,7 +5933,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_38__want
-        text: さっきはうまく動いた。Undoを何十回も押すしかない？
+        text: さっきはうまく動いた。元に戻す（Undo）を何十回も押すしかない？
         waitFor: advance
     - Pura.say:
         styles:
@@ -5974,19 +5974,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_38__capability
-        text: エディターが自動で記録した復元ポイントから、少し前の作品に戻せます。
+        text: エディターが自動で記録した復元ポイントから、少し前の作品に戻せるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_38__example
-        text: 復元ポイントは、エディターがブラウザーに自動で残す記録。消えることもあるから、作品は自分でも保存しよう。Gitで履歴を残す方法は後の単元で学ぶよ。
+        text: 復元ポイントは、エディターがブラウザーに自動で残す記録なんだ。消えることもあるから、作品は自分でも保存しよう。Gitで履歴を残す方法は後の単元で学ぶよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_38__how
-        text: 「少し前の状態へ戻る」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「少し前の状態へ戻る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_38__practice
   chapter_38__practice:
@@ -6056,14 +6056,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_38__check
-        text: 今の試作を別のコピーに保存する。復元先や上書きの対象を確認してから操作する。
+        text: 今の試作を、別のコピーとして保存しておこう。復元先や上書きされるものを確かめてから操作してね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_38__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_39__motivation
   chapter_39__motivation:
@@ -6133,7 +6133,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_39__capability
-        text: 作品情報にタイトル・作者・説明を記入し、保存用の名前を確認できます。
+        text: 作品情報にタイトル・作者・説明を書いて、保存用の名前も確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -6145,7 +6145,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_39__how
-        text: 「作品に情報を添える」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「作品に情報を添える」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_39__practice
   chapter_39__practice:
@@ -6186,7 +6186,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_39__try
-        text: 表示名「星集め 第2版」と、保存用の名前を一組考えよう。
+        text: 表示名「星集め 第2版」と、保存用の名前を1組考えてみるね。
         waitFor: advance
     - goto: chapter_39__more
   chapter_39__more:
@@ -6215,14 +6215,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_39__check
-        text: 例は「星集め 第2版」と「star-catch-v2」。配る相手が作品や作者を見分けやすくなる。
+        text: 例えば「星集め 第2版」と「star-catch-v2」だよ。こうしておくと、配る相手が作品や作者を見分けやすくなるんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_39__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_40__motivation
   chapter_40__motivation:
@@ -6292,7 +6292,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_40__capability
-        text: 拡張や素材を作品に含めるか参照するかを選び、必要な環境を確認できます。
+        text: 拡張や素材を作品に含めるか参照するかを選んで、必要な環境を確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -6304,7 +6304,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_40__how
-        text: 「作品に入れるデータを選ぶ」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「作品に入れるデータを選ぶ」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_40__practice
   chapter_40__practice:
@@ -6339,7 +6339,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_40__entry
-        text: 拡張コードや素材、ソースデータの格納方式を確認する。作品に含めるか、参照するかで条件が変わる。
+        text: 拡張コードや素材、ソースデータの格納方式を確かめよう。作品に含めるか参照するかで、条件が変わるんだ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -6381,7 +6381,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_40__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_41__motivation
   chapter_41__motivation:
@@ -6451,19 +6451,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_41__capability
-        text: 編集用のSB3と、遊ぶためのHTMLを用途に合わせて書き出せます。
+        text: 編集用のSB3と、遊ぶためのHTMLを、使い道に合わせて書き出せるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_41__example
-        text: Packagerの設定と、フォント・拡張の互換性で見え方や動作が変わることがある。
+        text: パッケージ化の設定や、フォント・拡張の互換性によって、見え方や動作が変わることがあるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_41__how
-        text: 「作品をSB3やHTMLで配る」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「作品をSB3やHTMLで配る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_41__practice
   chapter_41__practice:
@@ -6504,7 +6504,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_41__try
-        text: 友だちと改造する場合と、遊ぶだけの場合に渡す形式を選ぼう。
+        text: 友だちと改造する場合と、遊ぶだけの場合で、渡す形式を選んでみるね。
         waitFor: advance
     - goto: chapter_41__more
   chapter_41__more:
@@ -6533,14 +6533,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_41__check
-        text: 改造ならSB3、遊ぶだけならHTML。外部のサービスを使う拡張は、HTMLにしてもネットが必要だよ。配る前に実際に開いて確かめよう。
+        text: 改造するならSB3、遊ぶだけならHTMLで渡そう。外部のサービスを使う拡張は、HTMLにしてもネットが必要だよ。配る前に、実際に開いて確かめてね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_41__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_42__motivation
   chapter_42__motivation:
@@ -6610,19 +6610,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_42__capability
-        text: プロジェクト一覧で、作品の並び順・表示名・保存先を確認できます。
+        text: プロジェクト一覧で、作品の並び順・表示名・保存先を確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_42__example
-        text: 表示する作品名と保存先のファイル・フォルダ名は別に変えられる。
+        text: 表示する作品名と、保存先のファイル名・フォルダ名は、別々に変えられるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_42__how
-        text: 「作品一覧を整理する」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「作品一覧を整理する」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_42__practice
   chapter_42__practice:
@@ -6699,7 +6699,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_42__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_43__motivation
   chapter_43__motivation:
@@ -6769,19 +6769,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_43__capability
-        text: SB3の作品をフォルダで管理し、ファイルごとの編集やGitを利用できます。
+        text: SB3の作品をフォルダで管理して、ファイルごとに編集したり、Gitを使ったりできるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_43__example
-        text: ここからのGit・GitHubの章では、作品フォルダとGitHub接続を使うよ。手元のフォルダを選ぶにはChromeかEdgeが必要。用意できないときは、手順を読んで流れをつかもうね。
+        text: ここからのGit・GitHubの章では、作品フォルダとGitHub接続を使うよ。手元のフォルダを選ぶにはChromeかEdgeが必要なんだ。用意できないときは、手順を読んで流れをつかもうね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_43__how
-        text: 「作品をフォルダで管理」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「作品をフォルダで管理」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_43__practice
   chapter_43__practice:
@@ -6816,13 +6816,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_43__entry
-        text: 新しく作るなら「ファイル」→「新しいプロジェクトを作成…」で、ブラウザー内か手元のプロジェクトフォルダを選ぶ。開いているSB3なら、左上の「プロジェクトフォルダ」ボタンから「フォルダを選んで保存…」を押そう。
+        text: 新しく作るなら「ファイル」→「新しいプロジェクトを作成…」で、ブラウザー内か手元のプロジェクトフォルダを選ぶんだ。開いているSB3なら、左上の「プロジェクトフォルダ」ボタンから「フォルダを選んで保存…」を押そう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_43__try
-        text: 一人で試す保存先と、別ツールでも編集する保存先を考えてみよう。
+        text: 一人で試す保存先と、別ツールでも編集する保存先を考えてみるね。
         waitFor: advance
     - goto: chapter_43__more
   chapter_43__more:
@@ -6851,14 +6851,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_43__check
-        text: 同じブラウザー内で試すならブラウザー保存。手元のツールと使う場合は対応するフォルダを選ぶ。
+        text: 同じブラウザー内で試すなら、ブラウザー保存を選ぼう。手元のツールと使うなら、対応するフォルダを選んでね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_43__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_44__motivation
   chapter_44__motivation:
@@ -6893,7 +6893,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_44__clarify
-        text: Editorにも未保存の変更がある状態で、外部のファイルを変更したのかな？
+        text: エディターにも未保存の変更がある状態で、外部のファイルを変更したのかな？
         waitFor: advance
     - Moko.say:
         styles:
@@ -6928,7 +6928,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_44__capability
-        text: 作品フォルダのファイルと外部変更を確認し、編集内容の衝突を扱えます。
+        text: 作品フォルダのファイルと外部の変更を確かめて、編集内容の衝突にも対処できるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -6940,7 +6940,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_44__how
-        text: 「フォルダと外部編集を見る」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「フォルダと外部編集を見る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_44__practice
   chapter_44__practice:
@@ -6981,7 +6981,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_44__try
-        text: READMEを外で変えた後、開いている古いタブをそのまま保存してよいか考えよう。
+        text: READMEを外で変えた後、開いている古いタブをそのまま保存してよいのかな？ 考えてみるね。
         waitFor: advance
     - goto: chapter_44__more
   chapter_44__more:
@@ -7017,7 +7017,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_44__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_45__motivation
   chapter_45__motivation:
@@ -7087,19 +7087,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_45__capability
-        text: Gitの変更をブロックの差分で読み、変更した値や処理を確認できます。
+        text: Gitの変更をブロックの差分で読んで、変えた値や処理を確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_45__example
-        text: テキスト上の識別子の違いから読み解かなくても、個数が5から6に変わった場所を探せる。
+        text: テキスト上の識別子の違いから読み解かなくても、個数が5から6に変わった場所を探せるんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_45__how
-        text: 「変更をブロックの差分で読む」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「変更をブロックの差分で読む」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_45__practice
   chapter_45__practice:
@@ -7140,7 +7140,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_45__try
-        text: 星の個数が5→6、間隔が60のまま。この変更を一言で説明してみよう。
+        text: 星の個数が5→6になって、間隔は60のまま変わっていない。この変更を一言で説明してみるね。
         waitFor: advance
     - goto: chapter_45__more
   chapter_45__more:
@@ -7169,14 +7169,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_45__check
-        text: 「一度に出す星を一つ増やした」。差分を読めると変更の目的まで説明しやすい。
+        text: 「一度に出す星を1つ増やした」と言えるね。差分を読めると、変更の目的まで説明しやすいんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_45__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_46__motivation
   chapter_46__motivation:
@@ -7246,19 +7246,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_46__capability
-        text: 変更内容と作者を確認し、目的ごとにローカルのGit履歴へ記録できます。
+        text: 変更内容と作者を確かめて、目的ごとにローカルのGit履歴へ記録できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_46__example
-        text: 「星を一つ増やす」のように目的を書いてローカルに記録する。別件の変更は別に残せる。
+        text: 「星を1つ増やす」のように目的を書いて、ローカルに記録するんだ。別件の変更は別に残せるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_46__how
-        text: 「意味のある変更を残す」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「意味のある変更を残す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_46__practice
   chapter_46__practice:
@@ -7293,13 +7293,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_46__entry
-        text: ブランチのボタン「main ▾」から「ローカル Git を開く」→「保存のコミット」へ。記録する変更にチェックを付けて、「コミットメッセージ」を書いたら「コミット」を押そう。
+        text: ブランチのボタン「main ▾」から「ローカル Git を開く」→「保存のコミット」を開くよ。記録する変更にチェックを付けて、「コミットメッセージ」を書いたら「コミット」を押そう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_46__try
-        text: 星の数の修正とREADMEの誤字修正がある。星の変更だけの履歴に含めるのは？
+        text: 星の数の修正とREADMEの誤字修正があるね。星の変更だけの履歴に含めるのはどっちかな？
         waitFor: advance
     - goto: chapter_46__more
   chapter_46__more:
@@ -7328,14 +7328,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_46__check
-        text: 星の変更だけを選んで記録しよう。コミットに残る名前とメールは、pushすると公開されることがあるよ。メールはGitHubのnoreplyアドレスにすると安心だね。コミットとpushは別の操作だよ。
+        text: 星の変更だけを選んで記録しよう。コミットに残る名前とメールは、プッシュ（push）すると公開されることがあるんだ。メールはGitHubのnoreplyアドレスにすると安心だね。コミットとプッシュは別の操作だよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_46__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_47__motivation
   chapter_47__motivation:
@@ -7405,19 +7405,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_47__capability
-        text: Gitのブランチで別の変更を試し、取り込む条件を決められます。
+        text: Gitのブランチで別の変更を試して、取り込む条件を決められるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_47__example
-        text: 別の変更を独立して試し、確認できたら取り込む計画にできる。
+        text: 別の変更を独立して試して、確認できたら取り込む、という計画にできるんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_47__how
-        text: 「別のアイデアを試す」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「別のアイデアを試す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_47__practice
   chapter_47__practice:
@@ -7458,7 +7458,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_47__try
-        text: 「月を追加」にはどんな完了条件を一つ書けば、あとで確認できる？
+        text: 「月を追加」にはどんな完了条件を1つ書けば、あとで確認できる？
         waitFor: advance
     - goto: chapter_47__more
   chapter_47__more:
@@ -7487,14 +7487,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_47__check
-        text: 例は「星の出現を維持し、月を取ると得点が2増える」。未保存の編集や未コミットの変更があるとブランチを切り替えられないから、先に保存してコミットしておこう。
+        text: たとえば「星の出現を維持し、月を取ると得点が2増える」と書けるよ。未保存の編集や未コミットの変更があるとブランチを切り替えられないから、先に保存してコミットしておこう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_47__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_48__motivation
   chapter_48__motivation:
@@ -7535,7 +7535,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_48__answer
-        text: その二つを確かめてから、作品を共有できる場所へ移したい。
+        text: その2つを確かめてから、作品を共有できる場所へ移したい。
         waitFor: advance
     - goto: chapter_48__feature
   chapter_48__feature:
@@ -7564,19 +7564,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_48__capability
-        text: 接続方法と権限を確認し、作品をGitHubのリポジトリで管理できます。
+        text: 接続方法と権限を確かめて、作品をGitHubのリポジトリで管理できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_48__example
-        text: GitHubから開く場合はリポジトリを選び、編集するコピーの保存先を決める。
+        text: GitHubから開くときは、リポジトリを選んで、編集するコピーの保存先を決めるんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_48__how
-        text: 「GitHubへ作品を持っていく」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「GitHubへ作品を持っていく」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_48__practice
   chapter_48__practice:
@@ -7617,7 +7617,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_48__try
-        text: 共有する前に、リポジトリの公開範囲と自分の権限をどこで確かめるか考えよう。
+        text: 共有する前に、リポジトリの公開範囲と自分の権限をどこで確かめればいいのかな？
         waitFor: advance
     - goto: chapter_48__more
   chapter_48__more:
@@ -7646,14 +7646,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_48__check
-        text: GitHub側の設定と、エディターの接続情報を見る。この章では認証なしでも手順を読める。
+        text: GitHub側の設定と、エディターの接続情報を見るといいよ。この章は、認証しなくても手順を読めるからね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_48__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_49__motivation
   chapter_49__motivation:
@@ -7723,19 +7723,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_49__capability
-        text: fetch・pull・pushを使い分け、手元とGitHubの履歴を同期できます。
+        text: フェッチ（fetch）・プル（pull）・プッシュ（push）を使い分けて、手元とGitHubの履歴を同期できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_49__example
-        text: 接続すると「GitHub と同期」の欄に、fetch・pull・pushのボタンが並ぶよ。今のブランチと、手元とGitHubの変更を確かめてから押そう。
+        text: 接続すると「GitHub と同期」の欄に、フェッチ・プル・プッシュのボタンが並ぶよ。今のブランチと、手元とGitHubの変更を確かめてから押そう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_49__how
-        text: 「手元とGitHubを同期する」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「手元とGitHubを同期する」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_49__practice
   chapter_49__practice:
@@ -7770,13 +7770,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_49__entry
-        text: 「リモートの情報を更新（fetch）」でGitHubにある履歴を確かめる。「手元のブランチとファイルを更新（pull）」で取り込んだら「作品を再読込」。「現在のブランチを送る（push）」で手元の履歴を送るよ。
+        text: 「リモートの情報を更新（fetch）」で、GitHubにある履歴を確かめられる。「手元のブランチとファイルを更新（pull）」で取り込んだら、「作品を再読込」を押そう。「現在のブランチを送る（push）」を押すと、手元の履歴を送れるんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_49__try
-        text: GitHubに新しい変更があるかだけ知りたい。最初の操作を選ぼう。
+        text: GitHubに新しい変更があるかだけ知りたい。最初にどの操作を選べばいいかな？
         waitFor: advance
     - goto: chapter_49__more
   chapter_49__more:
@@ -7805,14 +7805,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_49__check
-        text: まずfetchでGitHubにある履歴を調べよう。手元とGitHubの両方に新しいコミットがあると、エディターではpullできないよ。そのときはGitHub Desktopで取り込むか、最新のmainからブランチを作り直そう。
+        text: まずフェッチして、GitHubにある履歴を調べよう。手元とGitHubの両方に新しいコミットがあると、エディターではプルできないんだ。そのときはGitHub Desktopで取り込むか、最新のmainからブランチを作り直してね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_49__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_50__motivation
   chapter_50__motivation:
@@ -7853,7 +7853,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_50__answer
-        text: 星が六つ出る変更と、その後クローンが消える動きを確認してほしい。
+        text: 星が6個出る変更と、その後クローンが消える動きを確認してほしい。
         waitFor: advance
     - goto: chapter_50__feature
   chapter_50__feature:
@@ -7882,19 +7882,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_50__capability
-        text: PRで変更内容と確認結果を示し、差分についてレビューを受けられます。
+        text: PRで変更内容と確認結果を示して、差分についてレビューしてもらえるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_50__example
-        text: レビューする人は差分とチェック結果を読み、必要に応じてSB3を開いて動作を確認する。レビュー内容を送信する操作と、変更をマージする操作は別だよ。
+        text: レビューする人は、差分とチェック結果を読んで、必要ならSB3を開いて動作を確かめるんだ。レビュー内容を送信する操作と、変更をマージする操作は別だよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_50__how
-        text: 「変更を見てもらう」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「変更を見てもらう」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_50__practice
   chapter_50__practice:
@@ -7929,13 +7929,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_50__entry
-        text: PRに、変更した処理・確認した操作・期待する結果を記載する。送信前に対象リポジトリと取り込み先ブランチ、権限を確認する。
+        text: PRには、変更した処理・確認した操作・期待する結果を書こう。送る前に、対象のリポジトリと取り込み先のブランチ、権限も確かめてね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_50__try
-        text: 星の数の変更なら、レビューする人に確認してほしいことを一つ添えよう。
+        text: 星の数の変更なら、レビューする人に確認してほしいことを1つ添えてみるね。
         waitFor: advance
     - goto: chapter_50__more
   chapter_50__more:
@@ -7964,14 +7964,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_50__check
-        text: 例は「一回に6個出て、最後にクローンが消えること」。確認しやすい依頼にする。
+        text: たとえば「1回に6個出て、最後にクローンが消えること」と書くと、確認しやすい依頼になるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_50__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_51__motivation
   chapter_51__motivation:
@@ -8006,7 +8006,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_51__clarify
-        text: GitHubでマージした版が、今のEditorにも読み込まれたか確かめたい？
+        text: GitHubでマージした版が、今のエディターにも読み込まれたか確かめたい？
         waitFor: advance
     - Moko.say:
         styles:
@@ -8041,19 +8041,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_51__capability
-        text: PRの取り込み先と差分を確認し、マージ後の版をEditorで開き直せます。
+        text: PRの取り込み先と差分を確かめて、マージした後の版をエディターで開き直せるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_51__example
-        text: マージしたPRの取り込み先とコミットを確認する。作品を停止して作業を保存・記録し、そのブランチをfetch・pullしてから作品を再読み込みする。
+        text: まず、マージしたPRの取り込み先とコミットを確かめよう。それから作品を止めて作業を保存・記録して、そのブランチをフェッチ（fetch）・プル（pull）してから作品を再読み込みするんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_51__how
-        text: 「確認して変更を取り込む」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「確認して変更を取り込む」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_51__practice
   chapter_51__practice:
@@ -8094,7 +8094,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_51__try
-        text: GitHubではマージ済み、手元では星が5個のまま。どこから調べる？
+        text: GitHubではマージ済みなのに、手元では星が5個のままだ。どこから調べればいいかな？
         waitFor: advance
     - goto: chapter_51__more
   chapter_51__more:
@@ -8123,14 +8123,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_51__check
-        text: Editorで開いたブランチとコミット、同期と再読み込みの状況を確認する。マージ済みコミットを含む版を開いているか、作品の動作も確かめよう。
+        text: エディターで開いているブランチとコミット、同期と再読み込みの状況を見てみよう。マージ済みコミットを含む版を開いているか、作品の動作も確かめてね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_51__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_52__motivation
   chapter_52__motivation:
@@ -8171,7 +8171,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_52__answer
-        text: 星が六つ出ることを確認した版。版名と変更の説明も添えたい。
+        text: 星が6個出ることを確認した版だよ。版名と変更の説明も添えたい。
         waitFor: advance
     - goto: chapter_52__feature
   chapter_52__feature:
@@ -8200,19 +8200,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_52__capability
-        text: 配布するコミットを決め、版名・変更説明と作品ファイルを公開できます。
+        text: 配布するコミットを決めて、版名や変更の説明と一緒に作品ファイルを公開できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_52__example
-        text: 版名と遊び方があると、受け取った人は以前の版と区別できる。
+        text: 版名と遊び方があると、受け取った人は以前の版と区別できるんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_52__how
-        text: 「作品の版を公開する」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「作品の版を公開する」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_52__practice
   chapter_52__practice:
@@ -8247,13 +8247,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_52__entry
-        text: 渡す版を決め、対応するコミットのSB3やHTMLを確認する。GitHub Releasesも配布先に使える。
+        text: 渡す版を決めたら、対応するコミットのSB3やHTMLを確かめよう。GitHub Releasesも配布先に使えるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_52__try
-        text: 「星が6個に増えた版」につける短い変更説明と配布形式を考えよう。
+        text: 「星が6個に増えた版」につける短い変更説明と配布形式を考えてみるね。
         waitFor: advance
     - goto: chapter_52__more
   chapter_52__more:
@@ -8282,14 +8282,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_52__check
-        text: 例は版名「v1.1.0」と説明「星の数を5→6に変更」。「ファイル」→「リリース…」からGitHub Releasesを開いて、遊ぶ人向けのHTMLや編集用のSB3を添えよう。
+        text: たとえば版名は「v1.1.0」、説明は「星の数を5→6に変更」にできるね。「ファイル」→「リリース…」からGitHub Releasesを開いて、遊ぶ人向けのHTMLや編集用のSB3を添えよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_52__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_53__motivation
   chapter_53__motivation:
@@ -8318,7 +8318,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_53__want
-        text: プラとモコが会話画面の外でしゃべってる！ エディタのどこを操作するか、その場所で教えてもらえるの？
+        text: プラとモコが会話画面の外でしゃべってる！ エディターのどこを操作するか、その場所で教えてもらえるの？
         waitFor: advance
     - Pura.say:
         styles:
@@ -8359,19 +8359,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_53__capability
-        text: 案内役スプライトを実エディタ上に表示し、操作する場所を示せます。
+        text: 案内役のスプライトを実際のエディター上に出して、操作する場所を示せるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_53__example
-        text: 会話は「前」「次」やセクション見出しで移動できる。プラとモコも会話に合わせて移動するよ。エディタの検索欄やブロックは、利用者が実際に操作できる。
+        text: 会話は「前」「次」やセクション見出しで移動できる。プラとモコも会話に合わせて移動するよ。エディターの検索欄やブロックは、自分で実際に操作できるんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_53__how
-        text: 「案内役がエディターに現れる」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「案内役がエディターに現れる」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_53__practice
   chapter_53__practice:
@@ -8412,7 +8412,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_53__try
-        text: 「とびだすガイド」にチェックを入れて、「次」を押そう。エディタ上のプラとモコの位置と、会話の吹き出しを見比べてみるね。
+        text: 「とびだすガイド」にチェックを入れて、「次」を押してみる。エディター上のプラとモコの位置と、会話の吹き出しを見比べてみるね。
         waitFor: advance
     - goto: chapter_53__more
   chapter_53__more:
@@ -8441,14 +8441,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_53__check
-        text: チェックを外すとエディタ上の案内が閉じ、会話と練習コードは残るよ。「次」を押しても、実際の操作を完了したことにはならない。操作対象が見つからない場合は、必要なパネルを開いてからチェックを入れ直そう。
+        text: チェックを外すとエディター上の案内が閉じ、会話と練習コードは残るよ。「次」を押しても、実際の操作を完了したことにはならない。操作対象が見つからない場合は、必要なパネルを開いてからチェックを入れ直そう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_53__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_54__motivation
   chapter_54__motivation:
@@ -8518,19 +8518,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_54__capability
-        text: Guideブロックで操作場所と待つ操作を指定し、結果に応じて案内を続けられます。
+        text: 「エディター案内」ブロックで操作する場所と待つ操作を指定して、結果に合わせて案内を続けられるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_54__example
-        text: 変化の通知と正しい答えかどうかは別。結果に応じて次へ、再試行、スキップを用意する。
+        text: 変化の通知と、正しい答えかどうかは別なんだ。結果に応じて、次へ・再試行・スキップを用意しよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_54__how
-        text: 「案内付きの作品を作る」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「案内付きの作品を作る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_54__practice
   chapter_54__practice:
@@ -8565,13 +8565,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_54__entry
-        text: 「エディター案内」ブロックで、登録済みの対象名と待つ操作を指定する。コードの変更は対象 code.workspace、操作 event:workspace.changed を指定する。
+        text: 「エディター案内」ブロックで、登録済みの対象名と待つ操作を指定するよ。コードの変更なら、対象は code.workspace、操作は event:workspace.changed にしてね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_54__try
-        text: 「エディター案内」カテゴリのブロックを講座用スプライトへ置き、対象を code.workspace、待つ操作を event:workspace.changed にしよう。案内ブロックを実行してから練習用ブロックの値を変え、案内が閉じるか確かめるね。
+        text: 「エディター案内」カテゴリのブロックを講座用スプライトへ置いて、対象を code.workspace、待つ操作を event:workspace.changed にしてみる。案内ブロックを実行してから練習用ブロックの値を変え、案内が閉じるか確かめるね。
         waitFor: advance
     - goto: chapter_54__more
   chapter_54__more:
@@ -8600,14 +8600,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_54__check
-        text: 案内の結果を completed・cancelled・unavailable で分けよう。次の教材のボタンも表示できるが、押しただけでは課題の達成にはならない。作品の停止や切り替えでは案内を解除する。
+        text: 案内の結果を completed・cancelled・unavailable で分けよう。次の教材のボタンも表示できるけど、押しただけでは課題の達成にはならないよ。作品の停止や切り替えのときは、案内を解除するんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_54__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_55__motivation
   chapter_55__motivation:
@@ -8677,7 +8677,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_55__capability
-        text: AIサービスの入口を設定し、修正範囲と確認方法を伝えて相談できます。
+        text: AIサービスの入口を設定して、直す範囲と確かめ方を伝えて相談できるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -8689,7 +8689,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_55__how
-        text: 「AIに作品の修正を相談する」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「AIに作品の修正を相談する」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_55__practice
   chapter_55__practice:
@@ -8724,13 +8724,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_55__entry
-        text: AIサービスを使う前に、学校や家のルールを確かめよう。作品を止めて保存し、AIに触らせてよいファイルを決める。左上のロゴから開く「TurboWarp Plus」メニューの「AI エージェント設定…」でサービスを選んで、左端の「AI エージェント」から開くよ。
+        text: AIサービスを使う前に、学校や家のルールを確かめよう。作品を止めて保存して、AIに触らせてよいファイルを決めておくんだ。左上のロゴから開く「TurboWarp Plus」メニューの「AI エージェント設定…」でサービスを選んで、左端の「AI エージェント」から開くよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_55__try
-        text: 修正後にGキーを一回押し、星が6個出て、間隔と消える動きが変わらないか確認しよう。テストがある作品では再実行する。
+        text: 修正後にGキーを1回押して、星が6個出て、間隔と消える動きが変わらないか確かめてみるね。テストがある作品なら、テストも再実行してみる。
         waitFor: advance
     - goto: chapter_55__more
   chapter_55__more:
@@ -8759,14 +8759,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_55__check
-        text: AIサービスを開いただけで手元のファイルを編集できるわけではないよ。差分と動作を自分で確かめ、保存・コミット・push・公開をどこまで依頼するかも分けて伝えよう。
+        text: AIサービスを開いただけで手元のファイルを編集できるわけではないよ。差分と動作を自分で確かめ、保存・コミット・プッシュ・公開をどこまで依頼するかも分けて伝えよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_55__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
     - goto: chapter_56__motivation
   chapter_56__motivation:
@@ -8807,7 +8807,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_56__answer
-        text: まず動作の確認を助ける機能を一つ選んで、自分の作品で試したい。
+        text: まず動作の確認を助ける機能を1つ選んで、自分の作品で試したい。
         waitFor: advance
     - goto: chapter_56__feature
   chapter_56__feature:
@@ -8836,19 +8836,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_56__capability
-        text: 機能索引とアドオン設定から、目的に合う機能と利用条件を調べられます。
+        text: 機能索引とアドオンの設定から、目的に合う機能と使える条件を調べられるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_56__example
-        text: 組み込み操作、TurboWarp由来のアドオン、作品が追加する拡張では入口と使える条件が違う。
+        text: 組み込み操作、TurboWarp由来のアドオン、作品が追加する拡張では、入口も使える条件も違うんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_56__how
-        text: 「便利なアドオンを見つける」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「便利なアドオンを見つける」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_56__practice
   chapter_56__practice:
@@ -8889,7 +8889,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_56__try
-        text: 機能ガイドの「機能索引と利用条件」のページから、次の作品で一つだけ試したい機能を選んでみよう。
+        text: 機能ガイドの「機能索引と利用条件」のページから、次の作品で1つだけ試したい機能を選んでみるね。
         waitFor: advance
     - goto: chapter_56__more
   chapter_56__more:
@@ -8918,14 +8918,14 @@ scenes:
         styles:
           - pura
         stableId: chapter_56__check
-        text: 星集めで試したやり方を、自分の作品にも一つ持ち帰ろう。目次からいつでも戻ってこられる。
+        text: 星集めで試したやり方を、自分の作品にも1つ持ち帰ろう。目次からいつでも戻ってこられるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: chapter_56__review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   pura:

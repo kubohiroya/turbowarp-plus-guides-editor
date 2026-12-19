@@ -43,7 +43,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 拡張や素材を作品に含めるか参照するかを選び、必要な環境を確認できます。
+        text: 拡張や素材を作品に含めるか参照するかを選んで、必要な環境を確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -53,7 +53,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「作品に入れるデータを選ぶ」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「作品に入れるデータを選ぶ」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -71,7 +71,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 拡張コードや素材、ソースデータの格納方式を確認する。作品に含めるか、参照するかで条件が変わる。
+        text: 拡張コードや素材、ソースデータの格納方式を確かめよう。作品に含めるか参照するかで、条件が変わるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -95,7 +95,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

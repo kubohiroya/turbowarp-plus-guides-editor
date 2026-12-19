@@ -20,12 +20,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: 「点数」と「得点」が同じ役なのに、二つできてしまった！
+        text: 「点数」と「得点」が同じ役なのに、2つできてしまった！
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: 二つの項目を一つにするとき、どちらの値を残したいのかな？
+        text: 2つの項目を1つにするとき、どちらの値を残したいのかな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -43,17 +43,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 同じ役割の変数やリストを、既存の項目へ統合できます。
+        text: 同じ役割の変数やリストを、すでにある項目へ統合できるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 使っているブロックが統合先へ付け替わり、統合先の値が残る。リストも統合先の中身が残る。
+        text: 使っているブロックが統合先へ付け替わって、統合先の値が残るよ。リストも統合先の中身が残るんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「変数やリストを統合する」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「変数やリストを統合する」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -76,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 「点数」が3、「得点」が10。点数を得点に統合した後の値を考えよう。
+        text: 「点数」が3、「得点」が10のとき、点数を得点に統合した後の値を考えてみるね。
         waitFor: advance
     - goto: more
   more:
@@ -89,13 +89,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 残るのは10。削除される側の値やリスト項目が必要なら、統合前に別途保管する。
+        text: 残るのは10だよ。削除される側の値やリスト項目が必要なら、統合する前に別に取っておいてね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

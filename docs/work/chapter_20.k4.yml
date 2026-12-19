@@ -43,17 +43,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: メッセージの関係図から、送信元と受信先のコードを確認できます。
+        text: メッセージの関係図から、送信元と受信先のコードを確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 相手のコードへ飛べる。送る側だけ、受け取る側だけのメッセージも警告で見つけられる。
+        text: 相手のコードへ飛べるんだ。送る側だけ、受け取る側だけのメッセージも、警告で見つけられるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「メッセージの行き先を探す」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「メッセージの行き先を探す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -71,12 +71,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 対象のメッセージパネルで送信・受信を切り替え、関係図の名前やブロックを押す。
+        text: 対象のメッセージパネルで送信・受信を切り替えて、関係図の名前やブロックを押してね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 講座用スプライトに「ゲームオーバーを送る」と「ゲームオーバーを受け取ったとき」のブロックを置いてから、メッセージパネルで送信元と受信先を確かめよう。まだブロックを置いていない場合は、そのメッセージは一覧に出ないよ。
+        text: 講座用スプライトに「ゲームオーバーを送る」と「ゲームオーバーを受け取ったとき」のブロックを置いてから、メッセージパネルで送信元と受信先を確かめてみるね。ブロックをまだ置いていないと、そのメッセージは一覧に出ないんだよね？
         waitFor: advance
     - goto: more
   more:
@@ -89,13 +89,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 名前を変えると、そのメッセージを使う送信・受信ブロックの表示が一緒に変わる。
+        text: 名前を変えると、そのメッセージを使う送信・受信ブロックの表示が一緒に変わるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

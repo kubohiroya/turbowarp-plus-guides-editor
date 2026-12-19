@@ -43,17 +43,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 現在の保存先への保存と、別の場所へのコピー保存を選べます。
+        text: 今の保存先への保存と、別の場所へのコピー保存を選べるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 未保存の印と、ショートカットが作品全体・アクティブなファイルのどちらに付くかをメニューで確認。
+        text: 未保存の印と、ショートカットが作品全体とアクティブなファイルのどちらに付くかを、メニューで確かめよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「保存とコピーを使い分ける」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「保存とコピーを使い分ける」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -76,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 試作版を別のファイルに残す操作を探そう。メニューを見終わったら閉じて講座へ。
+        text: 試作版を別のファイルに残す操作を探してみるね。メニューを見終わったら、閉じて講座に戻る。
         waitFor: advance
     - goto: more
   more:
@@ -89,13 +89,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: コピー保存では保存先と名前を確認して、元の作品と区別しよう。作品タイトルの変更と保存先の改名は別の操作で、ブラウザー・Desktop・GitHubで改名できる範囲が異なる。
+        text: コピー保存では保存先と名前を確かめて、元の作品と区別しよう。作品タイトルの変更と保存先の改名は別の操作で、ブラウザー・Desktop・GitHubで改名できる範囲が違うんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

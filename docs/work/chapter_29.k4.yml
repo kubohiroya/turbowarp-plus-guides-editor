@@ -43,17 +43,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 拡張ライブラリで機能を探し、そのブロックを作品へ追加できます。
+        text: 拡張ライブラリで機能を探して、そのブロックを作品に追加できるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 追加すると対応ブロックのカテゴリが使える。使う用途から探すと依存用の項目と見分けやすい。
+        text: 追加すると、対応するブロックのカテゴリが使えるようになるよ。使う用途から探すと、依存用の項目と見分けやすいんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「カタログから拡張を追加」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「カタログから拡張を追加」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -71,12 +71,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 拡張の追加ボタン、またはパレットの追加操作から拡張ライブラリを開く。カタログで拡張の名前・説明・利用条件を確認する。
+        text: 拡張の追加ボタンか、パレットの追加操作から拡張ライブラリを開こう。カタログでは、拡張の名前・説明・利用条件を確かめてね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 「テスト」を書くための拡張を、索引またはカタログで探そう。
+        text: 「テスト」を書くための拡張を、索引かカタログで探してみるね。
         waitFor: advance
     - goto: more
   more:
@@ -89,13 +89,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: TurboWarp-Test。必要条件と対応版を読んでから練習用の作品へ追加する。
+        text: 探していたのはTurboWarp-Testだよ。必要条件と対応版を読んでから、練習用の作品に追加しよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
