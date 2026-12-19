@@ -25,7 +25,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: 今表示されたのは、取得の失敗かな。拡張を実行する前の確認かな？
+        text: 全部押すのはだめだよ。知らない拡張に「すべて有効にして実行」は選ばないで。今出ているのは取得の失敗かな、実行前の確認かな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -48,7 +48,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 取得に失敗したときは、再試行やプロジェクト診断でどこまで読み込めたかを確認する。
+        text: 取得に失敗したら「もう一度試す」を押すか、「作品のプロパティ」の「作品の診断…」で、どこまで読み込めたか確かめよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -71,7 +71,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 作品を開くときの確認画面で、拡張の出所と実行条件を読む。
+        text: 確認画面で、拡張の取得元や製作者を読もう。分からない拡張は「機能拡張を個別に確認」で「動かさない」を選べるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]

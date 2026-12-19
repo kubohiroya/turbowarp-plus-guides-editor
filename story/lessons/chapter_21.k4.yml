@@ -25,7 +25,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: 同じ名前の変数でも、ステージとクローンで値を分けて調べたい？
+        text: ステージの変数と、クローンが持つ値を分けて調べたいのかな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -48,7 +48,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: ステージならグローバル変数。スプライト側ではローカル値や、対応する一時変数・クローンの値も調べられる。
+        text: ステージではグローバル変数、スプライトではスプライト変数が見られるよ。クローンの値は、実行中だけ選んで見られる。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -89,7 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 変数名だけで決めず、所属と値を確認すると、同じ名前でも区別できる。
+        text: スプライト変数とグローバル変数に同じ名前は付けられないよ。名前だけで決めず、どこの変数かと値を確かめよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

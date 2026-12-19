@@ -4,7 +4,7 @@
 kamishibai: "4.0"
 variables:
   title: 少し前の状態へ戻る
-  summary: 復元ポイントやGitの履歴から、保存済みの作品の状態を選べます。
+  summary: エディターが自動で記録した復元ポイントから、少し前の作品に戻せます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -20,17 +20,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: 昨日はうまく動いた。Undoを何十回も押すしかない？
+        text: さっきはうまく動いた。Undoを何十回も押すしかない？
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: 昨日の状態に戻る前に、今の試作も保管しておきたいのかな？
+        text: さっきの状態に戻る前に、今の試作も保管しておきたいのかな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: うん。今の試作を失わずに、昨日の動きと比べたい。
+        text: うん。今の試作を失わずに、さっきの動きと比べたい。
         waitFor: advance
     - goto: feature
   feature:
@@ -43,12 +43,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 復元ポイントやGitの履歴から、保存済みの作品の状態を選べます。
+        text: エディターが自動で記録した復元ポイントから、少し前の作品に戻せます。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: Undoは編集の履歴。復元ポイントやGitでは、過去に保存した作品の状態を選べる。
+        text: 復元ポイントは、エディターがブラウザーに自動で残す記録。消えることもあるから、作品は自分でも保存しよう。Gitで履歴を残す方法は後の単元で学ぶよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -71,7 +71,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 作品の復元ポイントを開き、残っている世代を名前や時刻で確認する。
+        text: 「ファイル」→「復元ポイント」を開いて、残っている記録を確かめよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]

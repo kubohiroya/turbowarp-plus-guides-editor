@@ -48,7 +48,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 「Gで出る星を5個から6個にする。間隔と消える動きは変えない」のように範囲と確認条件を伝える。外部変更の通知では差分を読み、Editorの未保存編集との衝突を確認してから再読み込みする。
+        text: 「Gで出る星を5個から6個にする。間隔と消える動きは変えない」のように範囲と確認条件を伝えよう。AIがファイルを変えると「外部変更あり」が出るよ。未保存の編集があれば「比較して選ぶ…」で見比べてね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -71,7 +71,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 作品を停止して保存し、AIがアクセスできる作品フォルダと変更してよいファイルを確認する。Plusメニューの「AI エージェント設定…」で入口を設定し、AIサービスの画面で依頼を入力する。
+        text: AIサービスを使う前に、学校や家のルールを確かめよう。作品を止めて保存し、AIに触らせてよいファイルを決める。左上のロゴから開く「TurboWarp Plus」メニューの「AI エージェント設定…」でサービスを選んで、左端の「AI エージェント」から開くよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
