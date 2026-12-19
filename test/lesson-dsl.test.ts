@@ -117,6 +117,17 @@ test('every SB3 embeds its exact source, source-first workspace, direct start an
         assert.match(strFromU8(files[board.md5ext]), /ステージをクリックして進む　Space で一時停止・再生/);
         assert.equal(component.sourceDocuments.entryPath, sourceName);
         assert.equal(component.sourceDocuments.files[sourceName].source, source);
+        const author = YAML.parse(source);
+        assert.equal(author.stage.mode, 'short');
+        assert.equal(author.presentation.layout, 'chat');
+        const marker = ' // _twconfig_';
+        const config = Object.values(project.targets[0].comments).flatMap((comment: any) =>
+            comment.text.split('\n')).find(line => line.endsWith(marker));
+        assert.ok(config, artifact.filename);
+        const options = JSON.parse(config.slice(0, -marker.length));
+        assert.deepEqual(options.plusStage, {backdrop: 'original', ...author.stage});
+        assert.deepEqual(options.plusPresentation, {layout: 'chat', history: true, chatTitle: 'プラとモコ',
+            speakers: [{target: 'Pura', name: 'プラ', side: 'left'}, {target: 'Moko', name: 'モコ', side: 'right'}]});
         assert.deepEqual(project.targets.map((t: any) => t.name), artifact.targets);
         assert.ok(!project.targets.some((t: any) => /LibrarySlot|AdvanceCue|Answer[AB]|^Unit\d+$/.test(t.name)));
         assert.deepEqual(project.targets[0].costumes.map((c: any) => c.name).filter((n: string) => n !== 'Backdrop'), ['board']);

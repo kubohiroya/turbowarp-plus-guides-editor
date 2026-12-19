@@ -98,6 +98,8 @@ export function combineCourse(course: any, lessons: any[]) {
     const variables: Record<string, any> = {title: course.title, summary: course.summary};
     const scenes: Record<string, any[]> = {}, waits: Record<string, any> = {};
     for (const [index, lesson] of lessons.entries()) {
+        assert.deepEqual(lesson.document.stage, first.stage, `${lesson.entry.id}: stage differs from the first unit`);
+        assert.deepEqual(lesson.document.presentation, first.presentation, `${lesson.entry.id}: presentation differs from the first unit`);
         const prefix = lesson.entry.id + '__';
         // All units share the cast, the heading style and the single board backdrop.
         assert.deepEqual(lesson.document.assets, first.assets, `${lesson.entry.id}: assets differ from the first unit`);
@@ -118,6 +120,7 @@ export function combineCourse(course: any, lessons: any[]) {
         for (const [message, spec] of Object.entries(lesson.presentation.operationWaits)) waits[prefix + message] = spec;
     }
     for (const lesson of lessons) assert.deepEqual(lesson.document.bubbleStyles, first.bubbleStyles, `${lesson.entry.id}: bubble styles differ from the first unit`);
-    return {document: {kamishibai: '4.0', variables, scenes, bubbleStyles: structuredClone(first.bubbleStyles), textStyles: structuredClone(first.textStyles), assets,
+    return {document: {kamishibai: '4.0', stage: structuredClone(first.stage),
+        presentation: structuredClone(first.presentation), variables, scenes, bubbleStyles: structuredClone(first.bubbleStyles), textStyles: structuredClone(first.textStyles), assets,
         actors: first.actors, cover: structuredClone(first.cover), controls: structuredClone(first.controls)}, waits};
 }
