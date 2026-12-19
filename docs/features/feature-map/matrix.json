@@ -17,20 +17,11 @@
       "app": "4.0.108",
       "artifacts": 57
     },
-    "warnings": [
-      "節への直接参照なし pair/#identity",
-      "節への直接参照なし pair/#roles",
-      "節への直接参照なし pair/#switch",
-      "節への直接参照なし pair/#representative",
-      "節への直接参照なし pair/#timeline",
-      "節への直接参照なし pair/#privacy",
-      "節への直接参照なし pair/#signout",
-      "節への直接参照なし pair/#limits"
-    ]
+    "warnings": []
   },
-  "sourcesDigest": "4e33edb4ec206f082c598d37c305b78204ca76dd3e43a192d8dec13d53821518",
-  "editorRevision": "e67b00e95906015632aa7459779cce4209c817d4",
-  "publishedRevision": "e67b00e95906015632aa7459779cce4209c817d4",
+  "sourcesDigest": "109d3a6241a94f83544a2081cbbcd382300e319748063f04d1893a4418f4a56b",
+  "editorRevision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
+  "publishedRevision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
   "specialistRevisions": [
     {
       "id": "functions",
@@ -50,7 +41,7 @@
     },
     {
       "id": "pair-programming",
-      "revision": "2feb0b4d9c98e05796d2b773b47b814fdc864f6d"
+      "revision": "5a329c2856561e1f4f29f12ce473fd19f99b3b08"
     },
     {
       "id": "debugging",
@@ -4754,7 +4745,8 @@
         "pair-start.png"
       ],
       "lessons": [
-        "intro/chapter_03"
+        "intro/chapter_03",
+        "pair-programming/pair-programming-roles"
       ],
       "evidence": [
         {
@@ -4775,7 +4767,8 @@
       "en": "15.2 Choose your account, even when working alone",
       "images": [],
       "lessons": [
-        "intro/chapter_03"
+        "intro/chapter_03",
+        "pair-programming/pair-programming-roles"
       ],
       "evidence": [
         {
@@ -4802,7 +4795,9 @@
       "ja": "15.3 再接続するときに本人を確かめる",
       "en": "15.3 Verify identity when reconnecting",
       "images": [],
-      "lessons": [],
+      "lessons": [
+        "pair-programming/pair-programming-roles"
+      ],
       "evidence": [
         {
           "package": "turbowarp-plus-editor-pair-programming",
@@ -4826,7 +4821,10 @@
       "ja": "15.4 操作する人と確認する人を決める",
       "en": "15.4 Assign roles and take a break",
       "images": [],
-      "lessons": [],
+      "lessons": [
+        "pair-programming/pair-programming-talk-edit",
+        "pair-programming/pair-programming-switch"
+      ],
       "evidence": [
         {
           "package": "turbowarp-plus-editor-pair-programming",
@@ -4843,7 +4841,10 @@
       "ja": "15.5 変更の扱いを決めて交代する",
       "en": "15.5 Choose how to hand over the keyboard",
       "images": [],
-      "lessons": [],
+      "lessons": [
+        "pair-programming/pair-programming-switch",
+        "pair-programming/pair-programming-disagree"
+      ],
       "evidence": [
         {
           "package": "turbowarp-plus-editor-pair-programming",
@@ -4861,7 +4862,9 @@
       "ja": "15.6 代表者の候補を確かめる",
       "en": "15.6 Confirm the representative",
       "images": [],
-      "lessons": [],
+      "lessons": [
+        "pair-programming/pair-programming-handoff"
+      ],
       "evidence": [
         {
           "package": "turbowarp-plus-editor-pair-programming",
@@ -4880,7 +4883,8 @@
       "en": "15.7 Read the joint commit before saving it",
       "images": [],
       "lessons": [
-        "intro/chapter_46"
+        "intro/chapter_46",
+        "pair-programming/pair-programming-handoff"
       ],
       "evidence": [
         {
@@ -4906,7 +4910,8 @@
       "en": "15.8 Check the destination and push permission",
       "images": [],
       "lessons": [
-        "intro/chapter_46"
+        "intro/chapter_46",
+        "pair-programming/pair-programming-handoff"
       ],
       "evidence": [
         {
@@ -4931,7 +4936,9 @@
       "ja": "15.9 作業区間とメモを振り返る",
       "en": "15.9 Review the timeline and notes",
       "images": [],
-      "lessons": [],
+      "lessons": [
+        "pair-programming/pair-programming-goal"
+      ],
       "evidence": [
         {
           "package": "turbowarp-plus-editor-pair-programming",
@@ -4949,7 +4956,9 @@
       "ja": "15.10 書き出す前に個人情報を確認する",
       "en": "15.10 Check personal details before exporting",
       "images": [],
-      "lessons": [],
+      "lessons": [
+        "pair-programming/pair-programming-handoff"
+      ],
       "evidence": [
         {
           "package": "turbowarp-plus-editor-pair-programming",
@@ -4967,7 +4976,9 @@
       "ja": "15.11 共有端末で接続を終了する",
       "en": "15.11 Sign out on a shared computer",
       "images": [],
-      "lessons": [],
+      "lessons": [
+        "pair-programming/pair-programming-handoff"
+      ],
       "evidence": [
         {
           "package": "turbowarp-plus-editor-pair-programming",
@@ -4985,7 +4996,9 @@
       "ja": "15.12 利用環境を確認する",
       "en": "15.12 Check host support",
       "images": [],
-      "lessons": [],
+      "lessons": [
+        "pair-programming/pair-programming-handoff"
+      ],
       "evidence": [
         {
           "package": "turbowarp-plus-editor-auth",
@@ -5886,6 +5899,9 @@
       "references": [
         "git/#project-folder",
         "github/#commit-author",
+        "pair/#accounts",
+        "pair/#identity",
+        "pair/#start",
         "screen/#pair-programming"
       ]
     },
@@ -5895,6 +5911,7 @@
       "references": [
         "git/#project-folder",
         "github/#commit-author",
+        "pair/#timeline",
         "screen/#pair-programming"
       ]
     },
@@ -5904,6 +5921,7 @@
       "references": [
         "git/#project-folder",
         "github/#commit-author",
+        "pair/#roles",
         "screen/#pair-programming"
       ]
     },
@@ -5913,6 +5931,8 @@
       "references": [
         "git/#project-folder",
         "github/#commit-author",
+        "pair/#roles",
+        "pair/#switch",
         "screen/#pair-programming"
       ]
     },
@@ -5922,6 +5942,7 @@
       "references": [
         "git/#project-folder",
         "github/#commit-author",
+        "pair/#switch",
         "screen/#pair-programming"
       ]
     },
@@ -5931,6 +5952,12 @@
       "references": [
         "git/#project-folder",
         "github/#commit-author",
+        "pair/#commit",
+        "pair/#limits",
+        "pair/#privacy",
+        "pair/#push",
+        "pair/#representative",
+        "pair/#signout",
         "screen/#pair-programming"
       ]
     },
@@ -6671,7 +6698,7 @@
     {
       "file": "en/pair-start.png",
       "sha256": "aa3431363f8cb1d6b27fbafc523f58e91a8ecef2b8dfcfa0bab19146f4cc15ca",
-      "revision": "e67b00e95906015632aa7459779cce4209c817d4",
+      "revision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
       "status": "matched"
     },
     {
@@ -6737,7 +6764,7 @@
     {
       "file": "en/project-search-blocks.png",
       "sha256": "dcd080beb765f8a54e9ec706c42da78fc824d9c8d609a933dae52c3a3a2ecae5",
-      "revision": "e67b00e95906015632aa7459779cce4209c817d4",
+      "revision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
       "status": "matched"
     },
     {
@@ -6917,7 +6944,7 @@
     {
       "file": "pair-start.png",
       "sha256": "f1331ade30b60c892c4d993afcc80291b49dddb4ce939b1b03ffc38f21c49bad",
-      "revision": "e67b00e95906015632aa7459779cce4209c817d4",
+      "revision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
       "status": "matched"
     },
     {
@@ -6989,7 +7016,7 @@
     {
       "file": "project-search-blocks.png",
       "sha256": "3f5fd3503146d69138787b6c033d8ded97f88c89a63d7da924361c620a6baf40",
-      "revision": "e67b00e95906015632aa7459779cce4209c817d4",
+      "revision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
       "status": "matched"
     },
     {
