@@ -14,8 +14,8 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "エディターで修正箇所を探して確かめる",
-  "summary": "作品の修正箇所を検索し、コードと動作と差分を確認できます。",
+  "title": "プラとモコと講座の進め方",
+  "summary": "案内役のプラとモコを紹介し、この講座の進め方と会話の操作方法を説明します。",
   "sections": [
     {
       "id": "motivation",
@@ -24,14 +24,14 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "星集めゲーム。直したいけど、得点のブロックがどこか忘れちゃった。",
+          "text": "はじめまして、モコだよ。TurboWarp Plusのエディターを使ってみたいけど、何から始めればいいのかな？",
           "placement": {
             "pura": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             },
             "moko": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             }
           },
@@ -43,14 +43,14 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "まず調べたいのは、得点の値かな。それとも得点を変えるブロックの場所かな？",
+          "text": "プラだよ。この講座で、エディターの使い方を案内するね。モコが先に知りたいのは、講座の進め方かな？ それともエディターの機能かな？",
           "placement": {
             "pura": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             },
             "moko": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             }
           }
@@ -58,14 +58,14 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "得点を変えるブロックの場所を探して、修正した動きも確認したい。",
+          "text": "まずは講座の進め方を知りたい。プラとモコの会話を読みながら、自分でもエディターを操作してみたいな。",
           "placement": {
             "pura": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             },
             "moko": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             }
           }
@@ -79,14 +79,14 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "作品の修正箇所を検索して、コードと動作と差分を確かめられるよ。",
+          "text": "この講座は全56章あって、エディターの機能を1章に1つずつ学ぶよ。どの章も「動機」「機能」「使い方」「補足」の4つの場面で進むんだ。",
           "placement": {
             "pura": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             },
             "moko": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             }
           }
@@ -94,14 +94,14 @@
         {
           "id": "example",
           "actor": "pura",
-          "text": "コードと実行画面を並べれば、直した結果がすぐ見えるよ。Gitで管理する作品フォルダならブロックの差分も読めるけど、それは後の単元で学ぼう。",
+          "text": "「動機」ではモコがやりたいことを話して、「機能」でプラが使う機能を紹介するよ。「使い方」で実際にエディターを操作して、「補足」で注意点と確かめ方をまとめるよ。",
           "placement": {
             "pura": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             },
             "moko": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             }
           }
@@ -109,14 +109,14 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「エディターで修正箇所を探して確かめる」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "会話はどうやって進めるの？ 操作のしかたを教えて。",
           "placement": {
             "pura": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             },
             "moko": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             }
           }
@@ -130,14 +130,14 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。",
+          "text": "この会話は、ステージで再生される紙芝居だよ。ステージをクリックすると次の会話へ進むよ。Spaceキーで一時停止と再生、←キーと→キーで前後の会話に移れるよ。",
           "placement": {
             "pura": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             },
             "moko": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             }
           }
@@ -145,43 +145,39 @@
         {
           "id": "entry",
           "actor": "pura",
-          "text": "エディター上部の検索欄に、探したいブロックで使うキーワードを入力しよう。検索結果から、そのスプライトのコードを開けるよ。",
+          "text": "「使い方」の場面では、エディターのどこを操作するかを説明するよ。読んだら、ステージの横にあるエディターを実際に操作してみよう。講座の一覧ページでは、各章の会話と機能ガイドの詳しい操作手順も読めるよ。",
           "placement": {
             "pura": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             },
             "moko": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             }
           },
           "links": [
             {
               "label": "詳しい操作手順 1",
-              "url": "../features/search/#project-search"
+              "url": "../features/editor-guide/#talk-lesson"
             },
             {
               "label": "詳しい操作手順 2",
-              "url": "../features/workspace/#split-panes"
-            },
-            {
-              "label": "詳しい操作手順 3",
-              "url": "../features/git/#block-diff"
+              "url": "../features/screen/#layout"
             }
           ]
         },
         {
           "id": "try",
           "actor": "moko",
-          "text": "まずエディター上部の検索欄をクリックして、探したいブロックで使う語句を入力してみるね。会話の横にある実際のコード画面で、検索結果から修正先を開けるんだね。",
+          "text": "ステージをクリックして、次の会話へ進んでみるね。Spaceキーで止めたり、←キーで一つ前の会話に戻ったりもしてみよう。",
           "placement": {
             "pura": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             },
             "moko": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             }
           }
@@ -195,14 +191,14 @@
         {
           "id": "check",
           "actor": "pura",
-          "text": "作品が大きくなっても、探す・試す・確かめるを同じエディターで続けられるよ。",
+          "text": "各章の作品には、練習用のスプライトとプラ・モコが入っているよ。自分の作品で試すときは、先に自分の作品を保存してね。分からなくなったら、講座の一覧から同じ章をもう一度開けばいいよ。",
           "placement": {
             "pura": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             },
             "moko": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             }
           }
@@ -210,33 +206,29 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "会話を読んで、自分で操作して、結果を確かめる。この順番で、次の章「Scratchの作品を開く」から始めてみるね。",
           "placement": {
             "pura": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             },
             "moko": {
-              "target": "project.search",
+              "target": "code.workspace",
               "side": "bottom"
             }
           },
           "stamp": {
             "src": "assets/moko-celebrate.png",
-            "alt": "確認するポイントを整理したモコ"
+            "alt": "講座の進め方を確かめたモコ"
           },
           "links": [
             {
               "label": "詳しい操作手順 1",
-              "url": "../features/search/#project-search"
+              "url": "../features/editor-guide/#talk-lesson"
             },
             {
               "label": "詳しい操作手順 2",
-              "url": "../features/workspace/#split-panes"
-            },
-            {
-              "label": "詳しい操作手順 3",
-              "url": "../features/git/#block-diff"
+              "url": "../features/screen/#layout"
             }
           ]
         }
