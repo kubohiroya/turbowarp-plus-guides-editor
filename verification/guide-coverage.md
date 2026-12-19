@@ -1,17 +1,17 @@
 # 機能ガイドと講座の検証記録
 
-[親 Issue #5](https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/5) と [子 Issue #6](https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/6) のローカル検証です。手順は[監査ガイド](../docs/guide-audit.md)、各節の根拠は[対応表](../docs/features/feature-map/matrix-audit.md)にあります。
+[親 Issue #5](https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/5) と [子 Issue #6](https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/6) に関する検証結果です。手順は[監査ガイド](../docs/guide-audit.md)、各節の根拠は[対応表](../docs/features/feature-map/matrix-audit.md)にあります。
 
 ## 何を照合したか
 
 | 対象 | 検証した範囲 |
 |---|---|
-| [Plus Editor 固定版](https://github.com/kubohiroya/turbowarp-plus-editor/tree/e67b00e95906015632aa7459779cce4209c817d4) | 公開先の build-info.json と固定コミットが一致。Workbench 0.69.0、Guide 0.8.0、ペア 0.1.6、Git 0.38.1。固定版の web 起動設定ではローカル Git と版の復元がともに既定で有効 |
+| [Plus Editor 固定版](https://github.com/kubohiroya/turbowarp-plus-editor/tree/83029e5735c53a6d55008cc2daed8663aa1338cb) | 公開先の build-info.json と固定コミットが一致。Workbench 0.69.0、Guide 0.8.0、ペア 0.1.6、Git 0.38.1。固定版の web 起動設定ではローカル Git と版の復元がともに既定で有効 |
 | 依存と接続 | 直接依存29件と間接依存4件、公開サブパス315件、site の読み込み候補202件、テストファイル候補574件。旧 PR #4 の27件の接続候補を公開口・ファイル・シンボルと照合 |
 | 固定した GUI とカタログ | GUI の81件のマニフェストで初期値の記載11件を修正。公開カタログ46件の版とリポジトリを照合。環境判定や個人設定後の状態は変わり得る |
 | 日英のページ | 15章130節のIDと順序、ガイド内参照、画像構成が一致。HTML 37ページのローカル参照2,509件に欠落なし |
 | 画面 | 幅375ピクセル、日英30章分で横のはみ出し、画像の読み込みと代替テキストを検査。第15章のリンク、右矢印、Home、Endを確認。旧版の日英26ページで Enter による移動と言語・節の維持を確認 |
-| 画像の来歴 | 本編135ファイルのうち、今回の公開版からペアの開始画面と作品検索を日英各1枚取得。過去版など130件は再確認の対象。開発版の比較画像 local-media-panes.png は撮影版のSHAが不明 |
+| 画像の来歴 | 本編135ファイルのうち、ペアの開始画面と作品検索を公開版で日英各1枚再撮影し、4枚とも掲載画像とSHA-256が一致。残る131枚は過去版や開発版での撮影。開発版の比較画像 local-media-panes.png は、[当時の撮影記録](https://github.com/kubohiroya/turbowarp-plus-editor/blob/aa8dd82767819607d2917f30952f979236459669/docs/features/images/capture.json#L115-L132)と同時に追加された画像とハッシュが一致。撮影版は f27a349 |
 | 公開済み教材の基準 | 入門56単元と専門12講座90単元の公開一覧、単元別146作品と通し版13作品の生成記録を照合。全159作品を実行したという意味ではない |
 | バイブコーディング | 生成元、単元一覧、SB3生成記録が一致。ローカルで再生成した画像のハッシュは異なったため、公開先のGIF60本とPNG180枚を取得し、公開先の記録と全件一致を確認。旧版を参照する15単元は旧版経由として別集計 |
 
@@ -19,7 +19,7 @@
 
 ## どの教材を修正したか
 
-入門の第1、3、16、32、46、55単元とペア講座の全6単元、両方の通し版を更新しました。変更前のペア講座は [2feb0b4](https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/tree/2feb0b4d9c98e05796d2b773b47b814fdc864f6d) です。入門の直接参照は122節です。固定中のペア講座から参照されない新章の8節は、ローカル改訂版を指定するとすべて参照できます。通常の表は公開するコミットを確認してから更新します。
+[入門の改訂](https://github.com/kubohiroya/turbowarp-plus-guides-intro/pull/32)で第1、3、16、32、46、55単元を、[ペア講座の改訂](https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/pull/15)で全6単元を更新し、それぞれの通し版も作り直しました。入門からは122節に直接リンクしています。残る8節は[ペア講座の公開版](https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/tree/5a329c2856561e1f4f29f12ce473fd19f99b3b08)から参照できます。
 
 旧調査の未参照14節は、現行台本に以下の直接参照がありました。対応済みの箇所に重複リンクを足していません。
 
@@ -55,8 +55,15 @@
 - 会話の再生中はGキーが会話送りに使われる場合があった。会話の「ステージ」を押し、黄色いブロックをクリックする手順に直し、変更前後で確認した。
 - 検証中に公開版が d594d54 から e67b00e に変わった。差分検出で Workbench 0.68.0 から 0.69.0 への変更を特定。検索結果の呼び出し・定義、アイコンとサムネイルを確認し、日英の図版を更新した。
 
-## 公開前・実機で残る確認
+## 公開版の検証
 
-- GitHub Actionsの結果、公開済み教材とガイドの差分、旧版からの公開リンクを確認し、専門講座と Plus Editor の固定先を再取得する。
+- [入門のCI](https://github.com/kubohiroya/turbowarp-plus-guides-intro/actions/runs/50544341568)と[ペア講座のCI](https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/actions/runs/50544677604)に合格。Pagesから取得した入門64件とペア講座25件の配布ファイルがマージ済みの内容と一致した。
+- [日英の機能ガイド](https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/)の15章、計30ページで、幅375ピクセルの表示、画像の読み込み、キーボードによる移動を確認した。[ペア講座](https://kubohiroya.github.io/turbowarp-plus-guides-pair-programming/)の6単元から第15章の12節すべてに参照があり、日英の該当する節を確認できた。
+- [Plus EditorのCI](https://github.com/kubohiroya/turbowarp-plus-editor/actions/runs/50544815224)と[Pagesの配信](https://github.com/kubohiroya/turbowarp-plus-editor/actions/runs/50545036897)が成功。[旧ガイド](https://kubohiroya.github.io/turbowarp-plus-editor/features/)の変更ファイル27件が一致し、日英26ページからEnterで同じ言語と節の現行ガイドへ移動できた。
+- 公開された入門7作品とペア講座7作品のSB3を取得し、生成記録とハッシュが一致することを確認してから、公開版のPlus Editorで開いた。全14作品で会話の自動開始と右矢印による進行を確認した。入門第55単元とペア講座6単元では練習用ブロックを実行し、星の個数・位置・消える動作も確認した。
+- 公開結果に合わせて対応表の固定先を更新した。上流との差分、取得失敗、対応表の構造上の警告はいずれも0件。全130節に教材の直接参照とテストの参照先がある。個々のテストが節の全操作を保証するかは別途確認が必要。
+
+## 残る確認
+
 - 実際のGitHubアカウント2件を使った認証、再接続、書き込み権限、テスト用リポジトリへの送信と失効は、模擬接続の検査と区別する。Desktopのネイティブ画面や外部AIサービスにも今回は接続していない。
 - 過去の図版の内容、残る公開口の利用者向け説明の要否、既存英訳の意味は、対応表の候補ごとに確認する。
