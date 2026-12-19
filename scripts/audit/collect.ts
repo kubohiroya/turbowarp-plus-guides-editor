@@ -2,7 +2,7 @@
 import {execFileSync, spawnSync} from 'node:child_process';
 import {resolve} from 'node:path';
 import {parse} from 'yaml';
-import {courseUnits, digest, familyPins, format, json, prefix, requireIds, save, snapshot, unique} from './lib.ts';
+import {courseUnits, digest, familyPins, format, json, prefix, requireIds, save, siteBuildReferences, snapshot, unique} from './lib.ts';
 
 const [base, buildFile, catalogFile, output = snapshot] = process.argv.slice(2);
 if (!base || !buildFile || !catalogFile) throw new Error('Expected CHECKOUTS BUILD_INFO EXTENSIONS [OUTPUT]');
@@ -93,7 +93,7 @@ const courses = json('story/specialist-courses.json').map(({id, units}) => {
 requireIds(courses.map(c => c.id), 'specialists');
 const results = {
     editor: {repo: editor, revision: siteRevision, version: manifest.version, guiRepository, guiRevision, vmRepository, vmRevision,
-        tests: tests(editorFiles), symbols},
+        tests: tests(editorFiles), symbols, buildReferences: siteBuildReferences(editorFiles, site)},
     published: {url: 'https://kubohiroya.github.io/turbowarp-plus-editor/build-info.json',
         sha256: digest(buildFile), siteRevision: build.siteRevision, guiRevision: build.revision},
     packages, addons, defaultAddons,

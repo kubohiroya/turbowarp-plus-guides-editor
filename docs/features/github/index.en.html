@@ -37,14 +37,20 @@
 <nav class="page-toc" aria-label="On this page">
 <ol>
 <li><a href="#migrate">12.1 Put your project on GitHub</a></li>
+<li class="subsection"><a href="#starter">Move a Scratch project with Project Folder Starter</a></li>
 <li><a href="#flow">12.2 The development flow and where each step happens</a></li>
+<li class="subsection"><a href="#agent">Ask a coding agent to run Git and GitHub operations</a></li>
 <li><a href="#issue">12.3 Write tasks as issues</a></li>
 <li><a href="#branch">12.4 Create a working branch</a></li>
 <li><a href="#edit">12.5 Edit and save the project</a></li>
 <li><a href="#commit">12.6 Review changes and commit locally</a></li>
+<li class="subsection"><a href="#commit-author">Set the commit author</a></li>
 <li><a href="#push">12.7 Send to GitHub (push)</a></li>
+<li class="subsection"><a href="#push-without-connection">Push and pull when Plus Editor cannot connect to GitHub</a></li>
 <li><a href="#pull-request">12.8 Create a pull request</a></li>
+<li class="subsection"><a href="#check-project">Check the GitHub Actions results and the SB3</a></li>
 <li><a href="#merge">12.9 Check and merge</a></li>
+<li class="subsection"><a href="#after-merge">Reopen the merged project in Plus Editor</a></li>
 <li><a href="#release">12.10 Release and distribute</a></li>
 <li><a href="#trouble">12.11 When you hit a conflict or get stuck</a></li>
 </ol>
@@ -115,7 +121,7 @@
 <li>When the agent switches branches or pulls and the project folder changes, "External changes detected." appears at the bottom right of the editor and the changes are loaded (<a href="../git/index.en.html#external-changes">When the folder changes outside the editor</a>).</li>
 <li>When the pull request is ready, compare it block by block in the editor's "Merge" as in <a href="#merge">12.9</a>, or check it on GitHub, and a person merges it.</li>
 </ol>
-<p>Tell the agent in the repository's <code>AGENTS.md</code> not to rewrite the working tree before you save, to run <code>sb3-toolchain check</code> after changing <code>project.source.json</code>, and to merge or release only when asked. Project Starter 0.2.0 and later create <code>AGENTS.md</code> and a <code>CLAUDE.md</code> that has Claude Code read it. For a repository made earlier, copy the <a href="https://github.com/kubohiroya/turbowarp-plus-project-folder-starter/blob/main/templates/en/AGENTS.md">AGENTS.md template</a> and replace <code>__TOOLCHAIN_VERSION__</code> and the other placeholders with your sb3-toolchain version.</p>
+<p>In the repository’s <code>AGENTS.md</code>, tell the agent to wait until you save the project and to merge or release only when asked. Specify how to check edits to <code>project.source.json</code>. For example, if the folder is named <code>project</code>, run <code>sb3-toolchain check project</code> from its parent folder. Project Starter 0.2.0 and later create <code>AGENTS.md</code> and a <code>CLAUDE.md</code> that has Claude Code read it. For a repository made earlier, copy the <a href="https://github.com/kubohiroya/turbowarp-plus-project-folder-starter/blob/main/templates/en/AGENTS.md">AGENTS.md template</a> and replace <code>__TOOLCHAIN_VERSION__</code> and the other placeholders with your sb3-toolchain version.</p>
 
 </section>
 

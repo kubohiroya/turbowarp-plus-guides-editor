@@ -154,7 +154,229 @@
       "createProjectPackager",
       "mountPairProgrammingControls",
       "mountPairAccountControls"
-    ]
+    ],
+    "buildReferences": {
+      "sb3-toolchain/package.json": [
+        "scripts/site/webpack.config.cts#L34"
+      ],
+      "sb3-toolchain/project-extensions": [
+        "scripts/site/webpack.config.cts#L520"
+      ],
+      "sb3-toolchain/web-distribution": [
+        "scripts/site/webpack.config.cts#L517"
+      ],
+      "turbowarp-app-shell": [
+        "scripts/site/webpack.config.cts#L509",
+        "scripts/site/webpack.config.cts#L511"
+      ],
+      "turbowarp-document-data": [
+        "scripts/site/build-yaml-editor.ts#L27",
+        "scripts/site/family-notices.ts#L17"
+      ],
+      "turbowarp-document-data/composition": [
+        "scripts/site/build-yaml-editor.ts#L27"
+      ],
+      "turbowarp-document-data/package.json": [
+        "scripts/site/webpack.config.cts#L433"
+      ],
+      "turbowarp-document-editor": [
+        "scripts/site/build-yaml-editor.ts#L25",
+        "scripts/site/family-notices.ts#L16",
+        "scripts/site/locked-pins.cts#L24"
+      ],
+      "turbowarp-document-editor/webpack4": [
+        "scripts/site/webpack.config.cts#L480",
+        "scripts/site/webpack.config.cts#L482"
+      ],
+      "turbowarp-document-source": [
+        "scripts/site/build-yaml-editor.ts#L26"
+      ],
+      "turbowarp-document-source/package.json": [
+        "scripts/site/webpack.config.cts#L434"
+      ],
+      "turbowarp-extension-data-editor": [
+        "scripts/site/family-notices.ts#L15",
+        "scripts/site/family-notices.ts#L25",
+        "scripts/site/locked-pins.cts#L21",
+        "scripts/site/source.ts#L11"
+      ],
+      "turbowarp-extension-data-editor/plus.css": [
+        "scripts/site/webpack.config.cts#L378"
+      ],
+      "turbowarp-extension-data-editor/webpack4": [
+        "scripts/site/webpack.config.cts#L497"
+      ],
+      "turbowarp-extension-loader": [
+        "scripts/site/build-extension-preview.ts#L19",
+        "scripts/site/build-extension-runtime.cts#L21",
+        "scripts/site/build-extension-runtime.cts#L39",
+        "scripts/site/build-extension-runtime.cts#L53",
+        "scripts/site/build-plus-packager.cts#L36",
+        "scripts/site/build-plus-packager.cts#L70",
+        "scripts/site/build-plus-packager.cts#L93",
+        "scripts/site/family-notices.ts#L14",
+        "scripts/site/locked-pins.cts#L23",
+        "scripts/site/webpack.config.cts#L501"
+      ],
+      "turbowarp-extension-loader/shared-project-archive": [
+        "scripts/site/connect-shared-project-archive.cts#L2"
+      ],
+      "turbowarp-extension-loader/webpack4": [
+        "scripts/site/build-extension-runtime.cts#L19",
+        "scripts/site/build-plus-packager.cts#L34",
+        "scripts/site/webpack.config.cts#L489"
+      ],
+      "turbowarp-extension-manifest": [
+        "scripts/site/webpack.config.cts#L502"
+      ],
+      "turbowarp-extension-manifest/distribution": [
+        "scripts/site/webpack.config.cts#L524"
+      ],
+      "turbowarp-extension-security-dialog": [
+        "scripts/site/build-extension-preview.ts#L20",
+        "scripts/site/build-extension-runtime.cts#L53",
+        "scripts/site/build-plus-packager.cts#L93",
+        "scripts/site/family-notices.ts#L13",
+        "scripts/site/generate-pages.ts#L81",
+        "scripts/site/local-catalog-preview.ts#L21",
+        "scripts/site/locked-pins.cts#L22",
+        "scripts/site/webpack.config.cts#L501"
+      ],
+      "turbowarp-extension-security-dialog/react": [
+        "scripts/site/webpack.config.cts#L491"
+      ],
+      "turbowarp-plus-editor-actor-state": [
+        "scripts/site/build-extension-runtime.cts#L26",
+        "scripts/site/build-plus-packager.cts#L59",
+        "scripts/site/webpack.config.cts#L247"
+      ],
+      "turbowarp-plus-editor-auth": [
+        "scripts/site/webpack.config.cts#L44"
+      ],
+      "turbowarp-plus-editor-code-views/asset-edit-session": [
+        "scripts/site/connect-asset-edits.cts#L3"
+      ],
+      "turbowarp-plus-editor-code-views/dockview-unsaved": [
+        "scripts/site/connect-document-edit-state.cts#L9",
+        "scripts/site/connect-sprite-tabs.cts#L35"
+      ],
+      "turbowarp-plus-editor-code-views/package.json": [
+        "scripts/site/webpack.config.cts#L292"
+      ],
+      "turbowarp-plus-editor-fonts/package.json": [
+        "scripts/site/webpack.config.cts#L300"
+      ],
+      "turbowarp-plus-editor-fonts/paint-fonts-button": [
+        "scripts/site/connect-paint-fonts-button.cts#L6"
+      ],
+      "turbowarp-plus-editor-git": [
+        "scripts/site/webpack.config.cts#L332"
+      ],
+      "turbowarp-plus-editor-git/initial-commit": [
+        "scripts/site/webpack.config.cts#L42"
+      ],
+      "turbowarp-plus-editor-git/project-version-preview": [
+        "scripts/site/connect-addon-menu-buttons.cts#L42"
+      ],
+      "turbowarp-plus-editor-git/style.css": [
+        "scripts/site/webpack.config.cts#L332"
+      ],
+      "turbowarp-plus-editor-git/task-queue": [
+        "scripts/site/webpack.config.cts#L41"
+      ],
+      "turbowarp-plus-editor-guide/extension": [
+        "scripts/site/build-extension-runtime.cts#L27",
+        "scripts/site/build-plus-packager.cts#L60",
+        "scripts/site/webpack.config.cts#L243"
+      ],
+      "turbowarp-plus-editor-guide/host": [
+        "scripts/site/webpack.config.cts#L241"
+      ],
+      "turbowarp-plus-editor-pair-programming": [
+        "scripts/site/webpack.config.cts#L500"
+      ],
+      "turbowarp-plus-editor-pair-programming/styles.css": [
+        "scripts/site/webpack.config.cts#L376"
+      ],
+      "turbowarp-plus-editor-project-folder": [
+        "scripts/site/webpack.config.cts#L330"
+      ],
+      "turbowarp-plus-editor-project-folder/explorer": [
+        "scripts/site/webpack.config.cts#L330"
+      ],
+      "turbowarp-plus-editor-project-folder/snapshot-workflows": [
+        "scripts/site/webpack.config.cts#L331"
+      ],
+      "turbowarp-plus-editor-project-model/project-search": [
+        "scripts/site/webpack.config.cts#L266"
+      ],
+      "turbowarp-plus-editor-test": [
+        "scripts/site/webpack.config.cts#L308"
+      ],
+      "turbowarp-plus-editor-windows": [
+        "scripts/site/webpack.config.cts#L274"
+      ],
+      "turbowarp-plus-editor-workbench": [
+        "scripts/site/build-extension-runtime.cts#L54",
+        "scripts/site/build-plus-packager.cts#L94",
+        "scripts/site/check-artifact.ts#L34",
+        "scripts/site/webpack.config.cts#L240",
+        "scripts/site/webpack.config.cts#L362",
+        "scripts/site/webpack.config.cts#L506"
+      ],
+      "turbowarp-plus-editor-workbench/browser-tab-title": [
+        "scripts/site/brand-editor.ts#L4",
+        "scripts/site/connect-editor-tab-title.cts#L4"
+      ],
+      "turbowarp-plus-editor-workbench/busy-cursor": [
+        "scripts/site/build-plus-packager.cts#L71",
+        "scripts/site/build-plus-packager.cts#L80",
+        "scripts/site/connect-project-fetch.cts#L9",
+        "scripts/site/connect-project-save.cts#L26"
+      ],
+      "turbowarp-plus-editor-workbench/project-load-progress-view": [
+        "scripts/site/connect-project-load-progress.cts#L8"
+      ],
+      "turbowarp-plus-editor-workbench/project-url": [
+        "scripts/site/connect-project-fetch.cts#L8"
+      ],
+      "turbowarp-plus-editor-workbench/sprite-tabs": [
+        "scripts/site/webpack.config.cts#L326"
+      ],
+      "turbowarp-plus-editor-workbench/stage-controls": [
+        "scripts/site/build-extension-runtime.cts#L25"
+      ],
+      "turbowarp-plus-editor-workspace-hub": [
+        "scripts/site/webpack.config.cts#L254"
+      ],
+      "turbowarp-plus-editor-workspace-hub/hub-worker.js": [
+        "scripts/site/webpack.config.cts#L258"
+      ],
+      "turbowarp-plus-editor-workspace-hub/package.json": [
+        "scripts/site/webpack.config.cts#L259"
+      ],
+      "turbowarp-plus-project-folder-starter/seed": [
+        "scripts/site/webpack.config.cts#L43"
+      ],
+      "turbowarp-sb3-save-format": [
+        "scripts/site/build-extension-runtime.cts#L54",
+        "scripts/site/build-plus-packager.cts#L94",
+        "scripts/site/webpack.config.cts#L502"
+      ],
+      "turbowarp-sb3-save-format/package.json": [
+        "scripts/site/build-extension-runtime.cts#L46",
+        "scripts/site/build-plus-packager.cts#L79",
+        "scripts/site/webpack.config.cts#L440"
+      ],
+      "turbowarp-script-transfer": [
+        "scripts/site/locked-pins.cts#L25",
+        "scripts/site/webpack.config.cts#L238"
+      ],
+      "turbowarp-title-menu": [
+        "scripts/site/webpack.config.cts#L507",
+        "scripts/site/webpack.config.cts#L510"
+      ]
+    }
   },
   "published": {
     "url": "https://kubohiroya.github.io/turbowarp-plus-editor/build-info.json",
