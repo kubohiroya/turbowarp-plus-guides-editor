@@ -66,7 +66,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数れんしゅう」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -76,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 表示名「星あつめ 第2版」と、保存用の名前を一組考えよう。
+        text: 表示名「星集め 第2版」と、保存用の名前を一組考えよう。
         waitFor: advance
     - goto: more
   more:
@@ -89,7 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 例は「星あつめ 第2版」と「star-catch-v2」。配る相手が作品や作者を見分けやすくなる。
+        text: 例は「星集め 第2版」と「star-catch-v2」。配る相手が作品や作者を見分けやすくなる。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
