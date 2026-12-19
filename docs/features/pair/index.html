@@ -82,6 +82,18 @@
 <h2>15.7 共同コミットの本文を確認する</h2>
 <p>差分と対象の作業区間を選び、代表者がGitの作者とコミッターの両方に入ることを確認します。本文の<code>Drivers</code>と<code>Navigators</code>には、その区間で各役割を担当した全員が載ります。作者以外の参加者には<code>Co-authored-by</code>が付きます。各ブロックを誰が変えたかまでは示しません。</p>
 <p>たとえば個数と間隔を変えて個数だけをコミットした場合、間隔の変更が残ります。次に間隔を記録するときは、その作業を始めた区間まで開始点を戻し、参加者と本文を読み直します。</p>
+<details><summary>交代後にモコを代表者にしたコミットの例</summary>
+<p>モコとプラが途中で交代したので、両方の役割に二人の名前があります。作者とコミッターはモコ、共同作者はプラです。練習用の名前とメールを使っています。</p>
+<pre><code>Show six stars
+
+Pair programming:
+Drivers: Pura (@pura), Moko (@moko)
+Navigators: Pura (@pura), Moko (@moko)
+
+Pair-Session: lesson
+Pair-Range: 0..2
+Co-authored-by: Pura &lt;pura@example.invalid&gt;</code></pre>
+</details>
 </section>
 <section id="push">
 <h2>15.8 送信前に相手先と権限を確認する</h2>

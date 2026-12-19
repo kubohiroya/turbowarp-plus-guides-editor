@@ -82,6 +82,18 @@
 <h2>15.7 Read the joint commit before saving it</h2>
 <p>Review the diff and time range. The representative is both Git author and committer. <code>Drivers</code> and <code>Navigators</code> list everyone who held each role in that range. Other participants receive a <code>Co-authored-by</code> trailer. These records do not identify who edited each block.</p>
 <p>If you changed the count and the interval but committed only the count, the interval remains pending. For the next commit, move the start back to the interval work and recheck the participants and message.</p>
+<details><summary>Example commit with Moko as representative after a swap</summary>
+<p>Both names appear in both roles because Moko and Pura swapped roles. Moko is the author and committer. Pura is the co-author. The example uses fictional identities.</p>
+<pre><code>Show six stars
+
+Pair programming:
+Drivers: Pura (@pura), Moko (@moko)
+Navigators: Pura (@pura), Moko (@moko)
+
+Pair-Session: lesson
+Pair-Range: 0..2
+Co-authored-by: Pura &lt;pura@example.invalid&gt;</code></pre>
+</details>
 </section>
 <section id="push">
 <h2>15.8 Check the destination and push permission</h2>

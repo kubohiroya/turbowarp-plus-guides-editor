@@ -35,6 +35,12 @@ try {
         assert.equal(new URL(page.url()).hash, '#start');
         for (const topic of topics) {
             await page.goto(home + topic + '/' + suffix);
+            if (topic === 'pair') {
+                await page.locator('#commit summary').press('Enter');
+                const message = page.locator('#commit pre');
+                assert.ok(await message.isVisible());
+                assert.match(await message.innerText(), /Co-authored-by: Pura <pura@example.invalid>/);
+            }
             const problems = await page.evaluate(async () => {
                 const issues = [];
                 for (const image of document.images) image.loading = 'eager';
