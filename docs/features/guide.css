@@ -59,3 +59,11 @@
 .page-toc ol { list-style:none; padding-inline-start:0; }
 .topic-cards .topic-card { margin-top:0; scroll-margin-top:20px; }
 pre { overflow-x:auto; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:24px 0; } pre code { border:0; padding:0; background:none; overflow-wrap:normal; }
+
+/* プラとモコの講座への入口。補助のリンクは「この教材を別の形で利用する」に畳む。 */
+.guide-lesson { margin:18px 0; padding:10px 14px; border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:8px; background:var(--panel); }
+.guide-lesson p { margin:4px 0; }
+.guide-lesson-open { font-weight:700; }
+.guide-lesson .alt-use { margin:6px 0 2px; }
+.guide-lesson .alt-use summary { cursor:pointer; font-size:.95em; color:var(--muted); }
+.guide-lesson .alt-use ul { margin:4px 0 4px 1.2em; padding:0; }

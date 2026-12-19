@@ -42,7 +42,7 @@
 <ol><li><a href="../samples/editor-guide.sb3" download>最小サンプルSB3</a>を保存し、Plus Editorの「ファイル」→「SB3ファイルを開く…」から開きます。</li><li>実行画面が見えない場合は「実行画面の開き方」から「引出しで表示」を選びます。緑の旗を押すと、案内役がステージの外の「作品全体からのキーワード検索」のそばに現れます。案内に従って検索欄をクリックすると、案内が終わります。</li><li>ステージの余白をクリックして文字入力欄からフォーカスを外し、コード画面を表示したままGキーを押すと、コードの変更を待つ別の案内を試せます。練習用の「1秒待つ」の値を変えると終了します。</li></ol>
 <p>このサンプルには、案内待ちの結果を受け取る処理と、独立して進む「時計」があります。「エディター案内」のブロックを変更して、自分の教材の入口にできます。<a href="../samples/editor-guide/project.json">作品データ</a>・<a href="../samples/editor-guide/mascot.svg">オリジナルの案内役SVG</a>も参照できます（<a href="../samples/NOTICE.txt">サンプルの注記</a>）。この組み込み拡張に対応するPlus Editorで使用してください。</p>
 <figure><a href="../images/editor-guide-search.png"><img src="../images/editor-guide-search.png" width="1700" height="1100" alt="ステージ外の検索欄を案内するサンプル。公開版と同じ固定Editor（1558b6c）の日本語UIで確認。" loading="lazy"></a><figcaption>ステージ外の検索欄を案内するサンプル。公開版と同じ固定Editor（1558b6c）の日本語UIで確認。</figcaption></figure>
-</section>
+<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_53-4.0.sb3">プラとモコの講座「案内役がエディターに現れる」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-53">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_53.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_53-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_53.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 <section id="targets"><h2>14.2 座標の代わりに場所の名前を選ぶ</h2>
 
 <p>対象には論理名を使います。ピクセル座標やCSSセレクターを作品に埋め込む必要はありません。任意の場所の名前を作品側で新しく宣言できるわけではなく、EditorのGuideホストが登録した場所から選びます。</p>
@@ -57,7 +57,7 @@
 <tr><th scope="row"><code>editor.account</code></th><td>上部のアカウントボタン。接続先と本人情報を確認する入口です。アカウント選択とペアの役割交代は別の操作です。</td></tr>
 </tbody></table></div>
 <p>対象が非表示・未提供・複数候補の場合は案内できません。「[対象] を案内できる」で分岐し、案内できないときはステージ内の説明やスキップを用意します。パネルを別OSウィンドウに移した場合も、同じ文書内にある対象だけが案内の範囲です。</p>
-</section>
+<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_54-4.0.sb3">プラとモコの講座「案内付きの作品を作る」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-54">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_54.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_54-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_54.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 <section id="blocks"><h2>14.3 案内を表示し、操作を待つ</h2>
 
 <ul><li><strong>「[対象] を案内する [メッセージ]」</strong>：場所を示す説明を表示します。</li><li><strong>「[対象] を [メッセージ] と案内して [操作] を待つ」</strong>：説明を表示し、実操作の結果を値として返します。</li><li><strong>「このスプライトを [対象] の [側] に出し [メッセージ] と話して [操作] を待つ」</strong>：呼び出したスプライト自身を、対象の左・右・上・下・中央に表示します。ステージでは使えません。</li><li><strong>「エディター案内を閉じる」「案内の結果」「案内の結果の理由」</strong>：表示の終了と、終了状態の確認に使います。</li></ul>

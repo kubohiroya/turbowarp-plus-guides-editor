@@ -36,6 +36,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     const back = '<a href="#contents">目次に戻る</a>';
     await writeFile(path.join(output, 'index.html'), page(course.title, `<h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p>${nav}${toc}<h2>使い方</h2>${instructions}<p>「動機 → 機能 → 使い方 → 補足」の4場面で学びます。会話ガイドではスクロールして会話を読み返せます。</p>${cards.replaceAll('</details></article>', '</details>' + back + '</article>')}`));
     const workLinks = index.map(item => `<li>${native({...item, project: item.id + '-4.0.sb3'})}</li>`).join('');
+    if (course.id === 'intro') await linkFeatureGuide(root, lessons, index, publicRoot);
     await writeFile(path.join(root, 'docs/work', course.legacyName + '-index.html'), page(course.title,
         `<h1>${escape(course.title)}</h1>${instructions}<a data-catalog href="../talk-lessons/">単元ごとの会話と操作手順</a><ol>${workLinks}</ol><a data-project="${course.legacyName}-4.0.sb3" href="${editorHref(publicRoot + '/work/' + course.legacyName + '-4.0.sb3')}">全単元を続けて開く</a>`));
     if (course.id === 'intro') {
@@ -65,4 +66,51 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
         course: course.id, lessons: lessons.length,
         sources: Object.fromEntries(await Promise.all(sources.map(async file => [file, sha(await readFile(path.join(root, file)))]))),
         files: Object.fromEntries(await Promise.all(files.map(async file => [file, sha(await readFile(path.join(output, file)))])))}, null, 2) + '\n');
+}
+
+// Each feature guide section that a unit teaches ends with the same block: open the unit, read its
+// conversation, and, folded away, the other ways to use it. The block is regenerated on every build.
+async function linkFeatureGuide(root: string, lessons: any[], index: any[], publicRoot: string) {
+    const features = path.join(root, 'docs/features');
+    const pages = new Map<string, string>();
+    const marker = /<!-- lesson-block:start -->[\s\S]*?<!-- lesson-block:end -->/g;
+    for (const name of await readdir(features)) {
+        const file = path.join(features, name, 'index.html');
+        const html = await readFile(file, 'utf8').catch(() => null);
+        if (html !== null) pages.set(name, html.replace(marker, ''));
+    }
+    const up = (href: string) => path.posix.normalize('../../talk-lessons/' + href);
+    const inserts = new Map<string, {at: number, html: string}[]>();
+    for (const [i, {entry}] of lessons.entries()) {
+        const presentation = JSON.parse(await readFile(path.join(root, 'story', entry.presentation), 'utf8'));
+        const first = [presentation.annotations?.entry, ...Object.values(presentation.annotations ?? {})]
+            .flatMap((note: any) => note?.links ?? []).map((link: any) => link.url).find((url: string) => url.startsWith('../features/'));
+        const match = /^\.\.\/features\/([^/]+)\/#(.+)$/.exec(first ?? '');
+        if (!match) throw new Error(`${entry.id}: the first entry link must point into the feature guide`);
+        const [, name, anchor] = match;
+        const html = pages.get(name);
+        const pos = html?.search(new RegExp(`id="${anchor}"`)) ?? -1;
+        if (!html || pos < 0) throw new Error(`${entry.id}: missing feature anchor ${first}`);
+        // End of the enclosing section, or else just before the next top-level heading.
+        const open = html.lastIndexOf('<section', pos), close = html.lastIndexOf('</section>', pos);
+        const at = open > close ? html.indexOf('</section>', pos)
+            : Math.min(...['<h2', '<section', '<nav class="pager"'].map(tag => html.indexOf(tag, pos)).filter(n => n >= 0));
+        const item = index[i];
+        const chapter = '../../talk-lessons/index.html#chapter-' + String(i + 1).padStart(2, '0');
+        const block = '<!-- lesson-block:start --><div class="guide-lesson">' +
+            `<p><a class="guide-lesson-open" href="${editorHref(publicRoot + '/work/' + item.id + '-4.0.sb3')}">プラとモコの講座「${escape(item.title)}」を開いて始める</a>` +
+            ` · <a href="${chapter}">会話と解説</a></p>` +
+            '<details class="alt-use"><summary>この教材を別の形で利用する</summary><ul>' +
+            `<li><a href="${up(item.script)}">DSL台本</a></li><li><a href="${up(item.project)}" download>作品を保存</a></li>` +
+            `<li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a></li>` +
+            '</ul></details></div><!-- lesson-block:end -->';
+        inserts.set(name, [...(inserts.get(name) ?? []), {at, html: block}]);
+    }
+    for (const [name, html] of pages) {
+        // Insert from the end so earlier positions stay valid; units at the same place keep their order.
+        const list = (inserts.get(name) ?? []).map((v, order) => ({...v, order})).sort((a, b) => b.at - a.at || b.order - a.order);
+        let out = html;
+        for (const {at, html: block} of list) out = out.slice(0, at) + block + out.slice(at);
+        await writeFile(path.join(features, name, 'index.html'), out);
+    }
 }
