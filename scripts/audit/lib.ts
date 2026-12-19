@@ -48,6 +48,23 @@ export const features = 'docs/features/';
 export const matrixDir = features + 'feature-map/';
 export const snapshot = 'data/guide-sources.json';
 
+// Webpack aliases, loader templates and optional entry points can name modules
+// absent from site imports. Keep these literals separate from runtime use.
+export function siteBuildReferences(files: string[], readSource: (file: string) => string) {
+    const found = new Map<string, Set<string>>();
+    for (const file of files) {
+        if (!/^scripts\/site\/.*\.[mc]?[jt]sx?$/.test(file)) continue;
+        readSource(file).split(/\r?\n/).forEach((line, index) => {
+            if (/^\s*(?:\/\/|\/\*|\*)/.test(line)) return;
+            for (const [, , specifier] of line.matchAll(/(['"`])@kubohiroya\/([\w.-]+(?:\/[\w.-]+)*)\1/g)) {
+                if (!found.has(specifier)) found.set(specifier, new Set());
+                found.get(specifier)!.add(file + '#L' + (index + 1));
+            }
+        });
+    }
+    return Object.fromEntries([...found.keys()].sort().map(key => [key, [...found.get(key)!].sort()]));
+}
+
 export function familyPins(lock: {packages: Record<string, {version: string}>}) {
     return Object.fromEntries(Object.entries(lock.packages)
         .filter(([key]) => /^node_modules\/@kubohiroya\/[^/]+$/.test(key))

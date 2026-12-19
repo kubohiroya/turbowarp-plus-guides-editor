@@ -35,7 +35,7 @@ const pages = new Map();
 const imageSet = new Set<string>();
 for (const chapter of ['', ...chapters, 'feature-map']) {
     const path = features + (chapter ? chapter + '/' : '');
-    const [ja, en] = indexFiles.map(file => parsePage(read(path + file), path + file));
+    const [ja, en] = indexFiles.map(file => parsePage(read(path + file), path + file, chapters.includes(chapter)));
     pages.set(chapter, [ja, en]);
     if (!chapters.includes(chapter)) continue;
     warnings.push(...comparePages(ja, en, chapter));
@@ -125,7 +125,8 @@ const inventories = packages.map(pkg => {
     const review = unlinked.filter(api => !excluded.includes(api)).map(entry => {
         const destination = destinations.get(shortName(pkg.repo) + ':' + entry);
         if (!destination) warnings.push('要分類 ' + pkg.repo + ' ' + entry);
-        return {entry, destination:destination ?? null};
+        const buildReferences = sources.editor.buildReferences[pkg.repo + entry.slice(1)];
+        return {entry, destination:destination ?? null, buildReferences};
     });
     return {repo: pkg.repo, revision: pkg.revision, version: pkg.version, listedInBuild: pkg.listedInBuild,
         sections: rows.map(s => s.key), imports, noDirectImport: missing, indirect, excluded, review, tests: pkg.tests.length};
@@ -179,11 +180,13 @@ const report = [
     ...inventories.map(p => '| [' + shortName(p.repo) + ' ' + p.version + '](https://github.com/kubohiroya/' + p.repo + '/tree/' + p.revision + ') | ' +
         [p.sections.length, p.imports.length, p.indirect.length, p.excluded.length, p.review.length, p.tests].join(' | ') + ' |'),
     '', '## 接続の要確認リスト', '',
-    '直接の参照が確認できない公開口の調査先です。対応する節の記載とホストでの利用条件を確認してください。',
-    '', ...inventories.filter(p => p.review.length).map(p => '- ' + shortName(p.repo) + ' — ' + p.review.map(({entry,destination}) => {
+    'site の直接参照と別パッケージからの参照が見つからなかった候補です。「ビルド」は scripts/site で同じ名前を記載した行を開きます。別名の登録や条件付きの読み込みも含むため、対応する節の説明と利用条件を確認してください。',
+    '', ...inventories.filter(p => p.review.length).map(p => '- ' + shortName(p.repo) + ' — ' + p.review.map(({entry,destination,buildReferences = []}) => {
         const section = byKey.get(destination);
         const label = section ? '[' + section.ja + '](../' + destination + ')' : categories[destination] ?? '未分類';
-        return '`' + entry + '`（' + label + '）';
+        const links = buildReferences.map((path, i) => '[ビルド' + (i + 1) + '](https://github.com/kubohiroya/' +
+            editor.repo + '/blob/' + editor.revision + '/' + path + ')');
+        return '`' + entry + '`（' + [label, ...links].join('、') + '）';
     }).join('、')),
     '', '## 各節からの逆引き', '', '| 日英の節 | 関連パッケージとテスト候補 | 直接参照の単元数 |', '|---|---|---:|',
     ...sections.map(s => '| [' + s.ja.replaceAll('|','\\|') + '](../' + s.key + ') ・ [EN](../' + s.key.replace('/#','/index.en.html#') + ') | ' +

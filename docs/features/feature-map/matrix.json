@@ -19,7 +19,7 @@
     },
     "warnings": []
   },
-  "sourcesDigest": "109d3a6241a94f83544a2081cbbcd382300e319748063f04d1893a4418f4a56b",
+  "sourcesDigest": "67e809163304d0ae955c822a930af9816dd4cd973b41df5fa589e50470927883",
   "editorRevision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
   "publishedRevision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
   "specialistRevisions": [
@@ -307,7 +307,11 @@
         },
         {
           "entry": "./webpack4",
-          "destination": "build"
+          "destination": "build",
+          "buildReferences": [
+            "scripts/site/webpack.config.cts#L480",
+            "scripts/site/webpack.config.cts#L482"
+          ]
         },
         {
           "entry": "./workspace-patch",
@@ -413,7 +417,10 @@
         },
         {
           "entry": "./webpack4",
-          "destination": "build"
+          "destination": "build",
+          "buildReferences": [
+            "scripts/site/webpack.config.cts#L497"
+          ]
         }
       ],
       "tests": 61
@@ -488,7 +495,12 @@
         },
         {
           "entry": "./webpack4",
-          "destination": "build"
+          "destination": "build",
+          "buildReferences": [
+            "scripts/site/build-extension-runtime.cts#L19",
+            "scripts/site/build-plus-packager.cts#L34",
+            "scripts/site/webpack.config.cts#L489"
+          ]
         }
       ],
       "tests": 34
@@ -585,7 +597,10 @@
         },
         {
           "entry": "./react",
-          "destination": "integration"
+          "destination": "integration",
+          "buildReferences": [
+            "scripts/site/webpack.config.cts#L491"
+          ]
         },
         {
           "entry": "./turbowarp",
@@ -809,7 +824,10 @@
       "review": [
         {
           "entry": "./asset-edit-session",
-          "destination": "sprites/#media-panes"
+          "destination": "sprites/#media-panes",
+          "buildReferences": [
+            "scripts/site/connect-asset-edits.cts#L3"
+          ]
         },
         {
           "entry": "./block-palette-editor",
@@ -825,7 +843,11 @@
         },
         {
           "entry": "./dockview-unsaved",
-          "destination": "workspace/#workspace-restore"
+          "destination": "workspace/#workspace-restore",
+          "buildReferences": [
+            "scripts/site/connect-document-edit-state.cts#L9",
+            "scripts/site/connect-sprite-tabs.cts#L35"
+          ]
         },
         {
           "entry": "./palette-category-groups",
@@ -903,7 +925,10 @@
         },
         {
           "entry": "./paint-fonts-button",
-          "destination": "sprites/#web-fonts"
+          "destination": "sprites/#web-fonts",
+          "buildReferences": [
+            "scripts/site/connect-paint-fonts-button.cts#L6"
+          ]
         }
       ],
       "tests": 3
@@ -1029,7 +1054,10 @@
         },
         {
           "entry": "./initial-commit",
-          "destination": "github/#commit"
+          "destination": "github/#commit",
+          "buildReferences": [
+            "scripts/site/webpack.config.cts#L42"
+          ]
         },
         {
           "entry": "./project-merge",
@@ -1057,7 +1085,10 @@
         },
         {
           "entry": "./task-queue",
-          "destination": "integration"
+          "destination": "integration",
+          "buildReferences": [
+            "scripts/site/webpack.config.cts#L41"
+          ]
         }
       ],
       "tests": 53
@@ -1380,7 +1411,10 @@
       "review": [
         {
           "entry": ".",
-          "destination": "library"
+          "destination": "library",
+          "buildReferences": [
+            "scripts/site/webpack.config.cts#L308"
+          ]
         },
         {
           "entry": "./test-frame",
@@ -1555,7 +1589,11 @@
         },
         {
           "entry": "./browser-tab-title",
-          "destination": "save/#rename"
+          "destination": "save/#rename",
+          "buildReferences": [
+            "scripts/site/brand-editor.ts#L4",
+            "scripts/site/connect-editor-tab-title.cts#L4"
+          ]
         },
         {
           "entry": "./duplicate-code",
@@ -1583,7 +1621,10 @@
         },
         {
           "entry": "./project-load-progress-view",
-          "destination": "open/#loading"
+          "destination": "open/#loading",
+          "buildReferences": [
+            "scripts/site/connect-project-load-progress.cts#L8"
+          ]
         },
         {
           "entry": "./project-messages",
@@ -1635,7 +1676,10 @@
       "review": [
         {
           "entry": "./hub-worker.js",
-          "destination": "integration"
+          "destination": "integration",
+          "buildReferences": [
+            "scripts/site/webpack.config.cts#L258"
+          ]
         }
       ],
       "tests": 29
@@ -1666,7 +1710,10 @@
         },
         {
           "entry": "./seed",
-          "destination": "github/#starter"
+          "destination": "github/#starter",
+          "buildReferences": [
+            "scripts/site/webpack.config.cts#L43"
+          ]
         }
       ],
       "tests": 4
@@ -1824,7 +1871,11 @@
       "review": [
         {
           "entry": ".",
-          "destination": "library"
+          "destination": "library",
+          "buildReferences": [
+            "scripts/site/webpack.config.cts#L507",
+            "scripts/site/webpack.config.cts#L510"
+          ]
         },
         {
           "entry": "./extension",

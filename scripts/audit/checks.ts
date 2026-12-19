@@ -1,25 +1,26 @@
 import {isDeepStrictEqual} from 'node:util';
 import {statSync} from 'node:fs';
-import {join} from 'node:path';
+import {basename, join} from 'node:path';
+import {guideOutline} from '../guide-structure.ts';
 import {digest, json, requireIds, unique} from './lib.ts';
 
 export function same(actual: unknown, expected: unknown, label: string) {
     if (!isDeepStrictEqual(actual, expected)) throw new Error('Mismatch: ' + label);
 }
 
-export function parsePage(html: string, path: string) {
-    const anchors = Array.from(html.matchAll(/\sid=["']([^"']+)["']/g), m => m[1]);
+export function parsePage(html: string, path: string, chapter = false) {
+    const {anchors, entries, toc} = guideOutline(html);
     requireIds(anchors, path);
-    const matches = [...html.matchAll(/<(?:section|h[234])\b[^>]*\bid="([^"]+)"[^>]*>/g)];
-    const sections = matches.map((m, i) => {
-        const body = html.slice(m.index, matches[i + 1]?.index).split(/<nav class="pager"|<\/main>/)[0];
+    if (chapter) same(toc, entries.map(entry => entry.id), path + ' section navigation');
+    const sections = entries.map(({id, start, end}) => {
+        const body = html.slice(start, end);
         const title = body.match(/<h[234]\b[^>]*>([\s\S]*?)<\/h[234]>/)?.[1]?.replace(/<[^>]+>/g, '').trim();
-        if (!title) throw new Error('Missing heading: ' + path + '#' + m[1]);
+        if (!title) throw new Error('Missing heading: ' + path + '#' + id);
         const images = Array.from(body.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g), x => x[1].replace(/^\.\.\/images\//, ''));
         const links = Array.from(body.matchAll(/\shref="([^"]+)"/g), x => x[1])
             .filter(x => !x.includes('://') && !x.startsWith('../../') && !x.startsWith('../images/'))
             .map(x => x.replace(/index\.en\.html/g, 'index.html').replace(/(^|\/)index\.html/g, '$1'));
-        return {id: m[1], title, images, links: unique(links)};
+        return {id, title, images, links: unique(links)};
     });
     return {anchors, sections};
 }
@@ -36,6 +37,11 @@ export function comparePages(ja: ReturnType<typeof parsePage>, en: ReturnType<ty
 }
 
 export function checkIndexes(html: string, sources: any, file: string) {
+    const sourceSection = html.match(/<section id="sources">([\s\S]*?)<\/section>/)?.[1] ?? '';
+    for (const [repo, rev] of [[sources.editor.repo, sources.editor.revision], ['scratch-gui', sources.editor.guiRevision]]) {
+        if (!sourceSection.includes('href="https://github.com/kubohiroya/' + repo + '/tree/' + rev + '"><code>' + rev.slice(0, 8) + '</code>'))
+            throw new Error('Stale source revision: ' + file + ' ' + repo);
+    }
     const addons = Array.from(html.matchAll(/\bid="addon-([^"]+)"/g), m => m[1]);
     requireIds(addons, file + ' addon');
     same(addons.sort(), sources.addons, file + ' GUI inventory');
@@ -69,6 +75,7 @@ export function checkBuild(root = '.') {
         for (const [path, expected] of Object.entries(entries)) same(digest(join(base, path)), expected, path);
     }
     same(dsl.artifacts, manifest.artifacts, 'SB3 manifests');
+    same(manifest.runtime, dsl.app, 'runtime manifest');
     const expected = course.lessons.map(item => 'story/' + item.source).concat('story/' + course.legacyName + '.k4.yml');
     same(dsl.artifacts.map(a => a.source).sort(), expected.sort(), 'lesson scripts');
     requireIds(dsl.artifacts.map(a => a.filename), 'SB3');
@@ -81,6 +88,8 @@ export function checkBuild(root = '.') {
         same(statSync(file).size, item.bytes, item.filename + ' size');
         same(digest(file), item.sha256, item.filename);
         same(digest(join(root, item.source)), item.sourceSha256, item.source);
+        const download = join(work, basename(item.source));
+        same(digest(download), item.sourceSha256, download);
     }
     return {app, artifacts: dsl.artifacts.length};
 }

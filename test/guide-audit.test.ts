@@ -5,7 +5,21 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {checkLinks} from '../scripts/check-guide-links.ts';
 import {checkBuild, checkIndexes, comparePages, impact, parsePage} from '../scripts/audit/checks.ts';
-import {courseUnits, guideRefs, json, matrixDir, read, sha, snapshot} from '../scripts/audit/lib.ts';
+import {courseUnits, guideRefs, json, matrixDir, read, sha, siteBuildReferences, snapshot} from '../scripts/audit/lib.ts';
+
+test('build evidence includes generated imports and optional entries, separately from site imports', () => {
+    const files = ['site/client.ts', 'scripts/site/options.cts', 'scripts/site/notes.md'];
+    const code = [
+        'const code = "import Button from \'@kubohiroya/fonts/button\';";',
+        "const entry = optional('@kubohiroya/git/queue');",
+        "// import '@kubohiroya/unused';",
+        "const other = require.resolve('@kubohiroya/git/queue');"
+    ].join('\n');
+    assert.deepEqual(siteBuildReferences(files, () => code), {
+        'fonts/button': ['scripts/site/options.cts#L1'],
+        'git/queue': ['scripts/site/options.cts#L2', 'scripts/site/options.cts#L4']
+    });
+});
 
 test('only actual local links count and a legacy reference stays separate', () => {
     const links = [
@@ -32,6 +46,16 @@ test('reject duplicate headings, mismatched IDs and missing image structure', ()
     assert.deepEqual(comparePages(ja, parsePage(a.replace('/photo','/en/photo'),'en'), 'test'), []);
     assert.deepEqual(comparePages(ja, parsePage(a.replace('/photo','/other'),'en'), 'test'), ['test/#one images']);
 });
+test('the chapter pager visits all headings in reading order, including nested topics', () => {
+    const toc = '<nav class="page-toc"><a href="#one">One</a><a href="#two">Two</a></nav>';
+    const main = '<section id="one"><h2>One</h2><!-- <h3 id="ignored"> --><h3 id="two">Two</h3></section>';
+    const result = parsePage(toc + main, 'fixture', true);
+    assert.deepEqual(result.anchors, ['one','two']);
+    assert.deepEqual(result.sections.map(s => s.title), ['One','Two']);
+    const reversed = '<nav class="page-toc"><a href="#two">Two</a><a href="#one">One</a></nav>';
+    for (const invalid of ['', toc.replace('#two', '#one'), reversed])
+        assert.throws(() => parsePage(invalid + main, 'fixture', true), /section navigation/);
+});
 test('check anchors, escaped fragments and missing assets without loading external sites', t => {
     const root = mkdtempSync(join(tmpdir(), 'guide-link-test-'));
     t.after(() => rmSync(root, {recursive:true, force:true}));
@@ -47,6 +71,8 @@ test('compare the catalog, add-on defaults and pinned GUI using fixed input', ()
     const s = json(snapshot);
     const html = read(matrixDir + 'index.html');
     checkIndexes(html, s, 'ja');
+    assert.throws(() => checkIndexes(html.replaceAll(s.editor.revision, '0'.repeat(40)), s, 'ja'), /source revision/);
+    assert.throws(() => checkIndexes(html.replaceAll('github.com/kubohiroya/scratch-gui/tree/', 'example.invalid/scratch-gui/tree/'), s, 'ja'), /source revision/);
     assert.throws(() => checkIndexes(html, {...s, defaultAddons: []}, 'ja'), /defaults/);
     const bad = structuredClone(s);
     bad.catalog.extensions[0].version = '0-bad';
@@ -65,16 +91,23 @@ test('stale source, missing conversation and same-size SB3 replacement are rejec
     put('docs/talk-lessons/a.json', 'talk');
     const artifacts = ['a','all'].map(id => {
         put('story/' + id + (id === 'a' ? '.yml' : '.k4.yml'), 'source');
+        put('docs/work/' + id + (id === 'a' ? '.yml' : '.k4.yml'), 'source');
         put('docs/work/' + id + '.sb3', 'data');
         return {filename:id + '.sb3', bytes:4, sha256:sha('data'), sourceSha256:sha('source'),
             source:id === 'a' ? 'story/a.yml' : 'story/all.k4.yml'};
     });
-    const manifest = {app:{version}, course:'demo', sources:{}, artifacts};
+    const manifest = {app:{version}, runtime:{version}, course:'demo', sources:{}, artifacts};
     put('docs/work/build-manifest.json', manifest);
     put('docs/work/dsl-build-manifest.json', manifest);
     put('docs/talk-lessons/build-manifest.json', {course:'demo', lessons:1,
         sources:{'story/a.meta':sha('metadata')}, files:{'a.json':sha('talk')}});
     assert.equal(checkBuild(root).artifacts, 2);
+    put('docs/work/all.k4.yml', 'stale');
+    assert.throws(() => checkBuild(root), /all.k4.yml/);
+    put('docs/work/all.k4.yml', 'source');
+    put('docs/work/build-manifest.json', {...manifest, runtime: {version:'old'}});
+    assert.throws(() => checkBuild(root), /runtime manifest/);
+    put('docs/work/build-manifest.json', manifest);
     put('story/a.yml','edited');
     assert.throws(() => checkBuild(root), /story\/a.yml/);
     put('story/a.yml','source');
