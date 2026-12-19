@@ -4,7 +4,7 @@
 kamishibai: "4.0"
 variables:
   title: コードとコメントを整える
-  summary: コードとコメントを整列し、確定前に配置を確認できます。
+  summary: コードとコメントを整列できます。関係に沿った再配置は、確定前にプレビューできます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -43,7 +43,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: コードとコメントを整列し、確定前に配置を確認できます。
+        text: コードとコメントを整列できます。関係に沿った再配置は、確定前にプレビューできます。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -71,7 +71,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 上段の「コード」→「きれいにする」。付いたコメントも一緒に整えられる。
+        text: コード領域の空白を右クリックして「きれいにする」。ブロックに付いたコメントも一緒に整うよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]

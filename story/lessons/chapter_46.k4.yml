@@ -71,7 +71,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: Gitの作品フォルダで「ファイル」→「保存してコミット…」を開く。対象の変更と、実際にコミットへ記録する名前・メールを確認する。
+        text: ブランチのボタン「main ▾」から「ローカル Git を開く」→「保存のコミット」へ。記録する変更にチェックを付けて、「コミットメッセージ」を書いたら「コミット」を押そう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -89,7 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 星の変更だけを選んで記録する。選択したアカウントやペアの代表者と、従来のGit作者設定を使う場合の違いも確認しよう。コミットとGitHubへのpushは別の操作だよ。
+        text: 星の変更だけを選んで記録しよう。コミットに残る名前とメールは、pushすると公開されることがあるよ。メールはGitHubのnoreplyアドレスにすると安心だね。コミットとpushは別の操作だよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

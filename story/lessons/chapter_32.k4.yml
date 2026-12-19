@@ -48,7 +48,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 作品内の文書・ブロック・外部原文には異なる保存先がある。対応するDesktop環境では外部編集の入口もある。
+        text: 作品内の文書・ブロック・外部の原文は、保存先が違うよ。VS Codeで原文を直したいときは「ローカル連携」を使う。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -89,7 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 保存先を確認してから編集する。外部のVS Code連携はホストの対応条件を確認しよう。
+        text: 保存先を確かめてから編集しよう。VS Codeで直すには、Node.jsとVS Codeを用意して「ローカル連携」を起動するよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

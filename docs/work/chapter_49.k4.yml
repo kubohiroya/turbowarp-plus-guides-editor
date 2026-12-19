@@ -25,12 +25,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: 今は変更を取り込みたい？ 相手の履歴だけを先に調べたい？
+        text: 今は変更を取り込みたい？ GitHubにある履歴だけを先に調べたい？
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: まず相手の新しい履歴だけを確認したい。取り込みは差分を見てからにする。
+        text: まずGitHubにある新しい履歴だけを確認したい。取り込みは差分を見てからにする。
         waitFor: advance
     - goto: feature
   feature:
@@ -48,7 +48,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 作業ブランチと送信先、手元・相手側の変更を確かめてから操作する。
+        text: 接続すると「GitHub と同期」の欄に、fetch・pull・pushのボタンが並ぶよ。今のブランチと、手元とGitHubの変更を確かめてから押そう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -71,12 +71,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 取り込む前にfetchで向こうの履歴を確認。pullで手元へ取り込み、pushでこちらの履歴を送る。
+        text: 「リモートの情報を更新（fetch）」でGitHubにある履歴を確かめる。「手元のブランチとファイルを更新（pull）」で取り込んだら「作品を再読込」。「現在のブランチを送る（push）」で手元の履歴を送るよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 相手に新しい変更があるかだけ知りたい。最初の操作を選ぼう。
+        text: GitHubに新しい変更があるかだけ知りたい。最初の操作を選ぼう。
         waitFor: advance
     - goto: more
   more:
@@ -89,7 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: まずfetchで相手の履歴を調べる。履歴が分かれた場合は差分を確認してから取り込もう。接続方式が利用できない環境では、ガイドにある別のクライアントで送信する方法を確認する。
+        text: まずfetchでGitHubにある履歴を調べよう。手元とGitHubの両方に新しいコミットがあると、エディターではpullできないよ。そのときはGitHub Desktopで取り込むか、最新のmainからブランチを作り直そう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

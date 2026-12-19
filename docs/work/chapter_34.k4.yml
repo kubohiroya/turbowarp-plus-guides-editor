@@ -71,12 +71,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: Plusメニューの「アドオン」で「デバッガー」を有効にする。デバッガーのログや変数を見て、調べたい処理へブレークポイントを置く。
+        text: 「TurboWarp Plus」→「アドオン」で「デバッガー」を有効にしよう。調べたいブロックを右クリックして「ブレークポイントを設定」。止まったら変数パネルで値を見るよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 「星を並べる」で一つ目から見たいなら、繰り返しの前と後のどちらで止める？
+        text: 「星を並べる」の「繰り返す」ブロックで止まったよ。一つ目の星から値を見るには、次に何を押せばいい？
         waitFor: advance
     - goto: more
   more:
@@ -89,7 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 前で止めて、条件や数がどう変わるかを見る。VM全体の停止はGuideを含むほかの実行にも及ぶ。
+        text: 「次に進む」で一段ずつ進めて、変数パネルで値の変化を見る。見終わったら「再開」だよ。一時停止すると、この講座も含めて作品全体が止まる。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

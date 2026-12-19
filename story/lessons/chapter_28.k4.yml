@@ -4,7 +4,7 @@
 kamishibai: "4.0"
 variables:
   title: 用意された素材を取り込む
-  summary: 用意された背景・コスチューム・音を、作品へ取り込めます。
+  summary: 作品に同梱された画像や音を、背景・コスチューム・音として取り込めます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -43,7 +43,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 用意された背景・コスチューム・音を、作品へ取り込めます。
+        text: 作品に同梱された画像や音を、背景・コスチューム・音として取り込めます。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -71,7 +71,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 背景・コスチューム・音を追加するとき、使いたいバンドル素材を選ぶ。
+        text: 「ファイル」→「組み込みデータ…」→「バンドル素材を作品に追加…」。素材と追加する種類、追加先を選ぶよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
