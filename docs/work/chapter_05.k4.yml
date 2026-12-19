@@ -43,17 +43,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 作品の実行画面を開き、コードと見比べられます。
+        text: 作品の実行画面を開いて、コードと見比べられるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 会話を読みながら作品の動きを確かめるときは、同じ画面に開く引出しが便利。作品のキー操作ではIME補正も働く。
+        text: 会話を読みながら作品の動きを確かめるときは、同じ画面に開く引出しが便利だよ。作品のキー操作では、IME補正も働くんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「実行画面を好きな場所へ」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「実行画面を好きな場所へ」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -76,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 引出しの左側の境界を少し動かして、コードとステージの見える広さを比べよう。
+        text: 引出しの左側の境界を少し動かして、コードとステージの見える広さを比べてみるね。
         waitFor: advance
     - goto: more
   more:
@@ -95,7 +95,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

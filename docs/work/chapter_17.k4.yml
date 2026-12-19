@@ -43,17 +43,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: ハットと関数の一覧から、処理の入口と定義へ移動できます。
+        text: ハットと関数の一覧から、処理の入口と定義へ移動できるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 処理を追加するときも関数の入口が同じ画面にある。
+        text: 処理を追加するときも、関数の入口が同じ画面にあるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「処理の入口を一覧する」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「処理の入口を一覧する」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -76,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 練習スプライトで「gキーが押されたとき」と「星を並べる」の定義を探そう。
+        text: 練習スプライトで「gキーが押されたとき」と「星を並べる」の定義を探してみるね。
         waitFor: advance
     - goto: more
   more:
@@ -89,13 +89,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: ハットは出来事の入口。定義は呼び出されて働く処理だよ。
+        text: ハットは出来事の入口で、定義は呼び出されて働く処理だよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

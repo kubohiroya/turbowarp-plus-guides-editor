@@ -43,17 +43,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 対応する編集画面で、画像・音・場面のプレビューを確認できます。
+        text: 対応する編集画面で、画像・音・場面のプレビューを確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 対応する作品は、場面や動作を試してから編集結果を反映できる。
+        text: 対応する作品なら、場面や動作を試してから編集結果を反映できるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「素材と場面をプレビュー」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「素材と場面をプレビュー」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -76,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 名前が似た二つの素材があったら、選ぶ前にどこを見て判断する？
+        text: 名前が似た2つの素材があったら、選ぶ前にどこを見て判断する？
         waitFor: advance
     - goto: more
   more:
@@ -89,13 +89,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 画像や音のプレビューを使う。プレビューできる対象と、作品に反映される時点は拡張による。
+        text: 画像や音のプレビューを見て選ぼう。プレビューできる対象や、作品に反映されるタイミングは拡張によって違うよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

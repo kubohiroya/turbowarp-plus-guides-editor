@@ -43,17 +43,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: SB3の作品をフォルダで管理し、ファイルごとの編集やGitを利用できます。
+        text: SB3の作品をフォルダで管理して、ファイルごとに編集したり、Gitを使ったりできるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: ここからのGit・GitHubの章では、作品フォルダとGitHub接続を使うよ。手元のフォルダを選ぶにはChromeかEdgeが必要。用意できないときは、手順を読んで流れをつかもうね。
+        text: ここからのGit・GitHubの章では、作品フォルダとGitHub接続を使うよ。手元のフォルダを選ぶにはChromeかEdgeが必要なんだ。用意できないときは、手順を読んで流れをつかもうね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「作品をフォルダで管理」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「作品をフォルダで管理」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -71,12 +71,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 新しく作るなら「ファイル」→「新しいプロジェクトを作成…」で、ブラウザー内か手元のプロジェクトフォルダを選ぶ。開いているSB3なら、左上の「プロジェクトフォルダ」ボタンから「フォルダを選んで保存…」を押そう。
+        text: 新しく作るなら「ファイル」→「新しいプロジェクトを作成…」で、ブラウザー内か手元のプロジェクトフォルダを選ぶんだ。開いているSB3なら、左上の「プロジェクトフォルダ」ボタンから「フォルダを選んで保存…」を押そう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 一人で試す保存先と、別ツールでも編集する保存先を考えてみよう。
+        text: 一人で試す保存先と、別ツールでも編集する保存先を考えてみるね。
         waitFor: advance
     - goto: more
   more:
@@ -89,13 +89,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 同じブラウザー内で試すならブラウザー保存。手元のツールと使う場合は対応するフォルダを選ぶ。
+        text: 同じブラウザー内で試すなら、ブラウザー保存を選ぼう。手元のツールと使うなら、対応するフォルダを選んでね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

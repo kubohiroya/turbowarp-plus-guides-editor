@@ -20,12 +20,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: 長い設定が一つの引数に詰まっていて、どこを書けばいいか分からない。
+        text: 長い設定が1つの引数に詰まっていて、どこを書けばいいか分からない。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: 一つの文字列ではなく、設定項目ごとに入力内容を確かめたいのかな？
+        text: 1つの文字列ではなく、設定項目ごとに入力内容を確かめたいのかな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -43,17 +43,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 対応する拡張のフォームで、項目名と型を確認しながら値を編集できます。
+        text: 対応する拡張のフォームで、項目名と型を確かめながら値を編集できるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 必須項目や型に誤りがあれば、その場で分かる。入れ子の編集を用意している拡張もある。
+        text: 必須項目や型に誤りがあれば、その場で分かるよ。入れ子の編集を用意している拡張もあるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「フォームで複雑な値を編集」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「フォームで複雑な値を編集」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -71,12 +71,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 対応拡張のブロックからフォームを開き、項目名を見ながら入力する。
+        text: 対応する拡張のブロックからフォームを開いて、項目名を見ながら入力しよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 場面の登場回数に「たくさん」と入れた。数値が必要ならどう直すか考えよう。
+        text: 場面の登場回数に「たくさん」と入れちゃった。数値が必要なら、どう直せばいいのかな？
         waitFor: advance
     - goto: more
   more:
@@ -89,13 +89,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 項目が指定する型に合わせて回数を数字で入れる。フォームは対応する拡張で使える。
+        text: 項目が指定する型に合わせて、回数を数字で入れよう。フォームは、対応している拡張で使えるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

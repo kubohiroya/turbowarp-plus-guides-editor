@@ -43,7 +43,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 作品の修正箇所を検索し、コードと動作と差分を確認できます。
+        text: 作品の修正箇所を検索して、コードと動作と差分を確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -53,7 +53,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「エディターで修正箇所を探して確かめる」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「エディターで修正箇所を探して確かめる」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -71,12 +71,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: エディタ上部の検索欄に、探したいブロックで使うキーワードを入力する。検索結果から、そのスプライトのコードを開けるよ。
+        text: エディター上部の検索欄に、探したいブロックで使うキーワードを入力しよう。検索結果から、そのスプライトのコードを開けるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: まずエディタ上部の検索欄をクリックして、探したいブロックで使う語句を入力しよう。会話の横にある実際のコード画面で、検索結果から修正先を開けるよ。
+        text: まずエディター上部の検索欄をクリックして、探したいブロックで使う語句を入力してみるね。会話の横にある実際のコード画面で、検索結果から修正先を開けるんだね。
         waitFor: advance
     - goto: more
   more:
@@ -89,13 +89,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 作品が大きくなっても、探す・試す・確かめるを同じエディターで続けられる。
+        text: 作品が大きくなっても、探す・試す・確かめるを同じエディターで続けられるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

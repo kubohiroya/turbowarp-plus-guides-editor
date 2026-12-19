@@ -30,7 +30,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: 星が六つ出る変更と、その後クローンが消える動きを確認してほしい。
+        text: 星が6個出る変更と、その後クローンが消える動きを確認してほしい。
         waitFor: advance
     - goto: feature
   feature:
@@ -43,17 +43,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: PRで変更内容と確認結果を示し、差分についてレビューを受けられます。
+        text: PRで変更内容と確認結果を示して、差分についてレビューしてもらえるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: レビューする人は差分とチェック結果を読み、必要に応じてSB3を開いて動作を確認する。レビュー内容を送信する操作と、変更をマージする操作は別だよ。
+        text: レビューする人は、差分とチェック結果を読んで、必要ならSB3を開いて動作を確かめるんだ。レビュー内容を送信する操作と、変更をマージする操作は別だよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「変更を見てもらう」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「変更を見てもらう」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -71,12 +71,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: PRに、変更した処理・確認した操作・期待する結果を記載する。送信前に対象リポジトリと取り込み先ブランチ、権限を確認する。
+        text: PRには、変更した処理・確認した操作・期待する結果を書こう。送る前に、対象のリポジトリと取り込み先のブランチ、権限も確かめてね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 星の数の変更なら、レビューする人に確認してほしいことを一つ添えよう。
+        text: 星の数の変更なら、レビューする人に確認してほしいことを1つ添えてみるね。
         waitFor: advance
     - goto: more
   more:
@@ -89,13 +89,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 例は「一回に6個出て、最後にクローンが消えること」。確認しやすい依頼にする。
+        text: たとえば「1回に6個出て、最後にクローンが消えること」と書くと、確認しやすい依頼になるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

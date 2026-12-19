@@ -43,7 +43,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 選択した対象の変数とリストについて、所属と現在の値を確認できます。
+        text: 選んだ対象の変数とリストについて、どこに属しているかと今の値を確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -53,7 +53,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「変数とリストの値を見る」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「変数とリストの値を見る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -71,12 +71,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 対象の「変数」で位置・向きなどのプロパティと、その対象の変数・リストを確認する。
+        text: 対象の「変数」で、位置・向きなどのプロパティと、その対象の変数・リストを確かめられるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 「関数練習」の変数一覧とステージのグローバル変数一覧を開き、変数の所属と値を見比べよう。項目がない場合は空の一覧になる。
+        text: 「関数練習」の変数一覧とステージのグローバル変数一覧を開いて、変数の所属と値を見比べてみるね。項目がないときは、空の一覧になるんだね。
         waitFor: advance
     - goto: more
   more:
@@ -95,7 +95,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

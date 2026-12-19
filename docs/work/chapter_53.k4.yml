@@ -4,7 +4,7 @@
 kamishibai: "4.0"
 variables:
   title: 案内役がエディターに現れる
-  summary: 案内役スプライトを実エディタ上に表示し、操作する場所を示せます。
+  summary: 案内役スプライトを実際のエディター上に表示し、操作する場所を示せます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -20,7 +20,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: プラとモコが会話画面の外でしゃべってる！ エディタのどこを操作するか、その場所で教えてもらえるの？
+        text: プラとモコが会話画面の外でしゃべってる！ エディターのどこを操作するか、その場所で教えてもらえるの？
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -43,17 +43,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 案内役スプライトを実エディタ上に表示し、操作する場所を示せます。
+        text: 案内役のスプライトを実際のエディター上に出して、操作する場所を示せるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 会話は「前」「次」やセクション見出しで移動できる。プラとモコも会話に合わせて移動するよ。エディタの検索欄やブロックは、利用者が実際に操作できる。
+        text: 会話は「前」「次」やセクション見出しで移動できる。プラとモコも会話に合わせて移動するよ。エディターの検索欄やブロックは、自分で実際に操作できるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「案内役がエディターに現れる」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「案内役がエディターに現れる」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -76,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 「とびだすガイド」にチェックを入れて、「次」を押そう。エディタ上のプラとモコの位置と、会話の吹き出しを見比べてみるね。
+        text: 「とびだすガイド」にチェックを入れて、「次」を押してみる。エディター上のプラとモコの位置と、会話の吹き出しを見比べてみるね。
         waitFor: advance
     - goto: more
   more:
@@ -89,13 +89,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: チェックを外すとエディタ上の案内が閉じ、会話と練習コードは残るよ。「次」を押しても、実際の操作を完了したことにはならない。操作対象が見つからない場合は、必要なパネルを開いてからチェックを入れ直そう。
+        text: チェックを外すとエディター上の案内が閉じ、会話と練習コードは残るよ。「次」を押しても、実際の操作を完了したことにはならない。操作対象が見つからない場合は、必要なパネルを開いてからチェックを入れ直そう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

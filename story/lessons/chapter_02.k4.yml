@@ -4,7 +4,7 @@
 kamishibai: "4.0"
 variables:
   title: Scratchの作品を開く
-  summary: Scratchで保存したSB3ファイルをPlus Editorで開けます。
+  summary: Scratchで保存したSB3ファイルをTurboWarp Plusのエディターで開けます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -43,17 +43,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: Scratchで保存したSB3ファイルをPlus Editorで開けます。
+        text: Scratchで保存したSB3ファイルを、TurboWarp Plusのエディターで開けるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 新規作成、手元のSB3、SB3のURL、作品フォルダは、ファイルメニューから入口を選べる。
+        text: 新規作成、手元のSB3、SB3のURL、作品フォルダ、どの入口もファイルメニューから選べるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「Scratchの作品を開く」の操作方法を教えて。自分でもエディタを操作して確かめたいな。
+        text: 「Scratchの作品を開く」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -76,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: ファイルメニューで「SB3ファイルを開く…」を探そう。実際に別の作品を開く前に、現在の作品を保存してね。作品を切り替えると、とびだすガイドはいったんオフになるよ。
+        text: ファイルメニューで「SB3ファイルを開く…」を探してみるね。実際に別の作品を開く前に、現在の作品を保存しておく。作品を切り替えると、とびだすガイドはいったんオフになるんだね。
         waitFor: advance
     - goto: more
   more:
@@ -89,13 +89,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 別の作品が新しいタブで開く操作では、元のタブへ戻って作業を続けられる。
+        text: 別の作品が新しいタブで開く操作なら、元のタブへ戻って作業を続けられるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を自分で確かめるね。条件が合わないときは、機能ガイドを読み直してから練習に戻ろう。
+        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
