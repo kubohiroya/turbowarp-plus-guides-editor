@@ -9,7 +9,7 @@ const recommended = [1, 6, 7, 19, 24, 36, 45, 53];
 const clickGuides: Record<number, {target: string; message: string}> = {
   1: {target: 'project.search', message: 'エディタ上部の作品全体からのキーワード検索欄をクリックしよう。キーワードを入力する入口だよ。'},
   3: {target: 'code.workspace', message: 'ここが選んだスプライトのコード領域。空いている場所をクリックしてみよう。'},
-  4: {target: 'sprite.list', message: 'この一覧から編集するスプライトを選ぶよ。関数れんしゅうを探してみよう。'},
+  4: {target: 'sprite.list', message: 'この一覧から編集するスプライトを選ぶよ。関数練習を探してみよう。'},
   24: {target: 'project.search', message: 'エディタ上部の作品全体からのキーワード検索欄をクリックし、キーワードとして「点数」と入力してみよう。今はクリックの操作を待つよ。'},
   53: {target: 'project.search', message: 'いまプラが指しているのは作品検索。ここをクリックすれば案内が終わるよ。'}
 };
@@ -198,7 +198,7 @@ export async function createPlusLibrary(storyRoot: string, surface: Surface) {
       guide('library_' + c.id, {actor: 'Pura',
         target: clickGuides[c.number]?.target ?? 'code.workspace',
         message: (clickGuides[c.number]?.message ??
-          '「関数れんしゅう」で個数を一つ変えてみよう。コードの変更を待つよ。') +
+          '「関数練習」で個数を一つ変えてみよう。コードの変更を待つよ。') +
           '省略するときはステージの余白を押して X。',
         action: c.guide}),
       {goto: c.id + '_result'}
