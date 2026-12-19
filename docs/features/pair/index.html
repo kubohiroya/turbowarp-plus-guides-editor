@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二人で作業し、アカウントを管理する — TurboWarp Plus Editor</title>
+<meta name="description" content="同じ画面で役割を交代し、誰の名前で変更を記録し、誰がGitHubへ送るかを確認します。">
+<link rel="stylesheet" href="../guide.css">
+<link rel="alternate" hreflang="en" href="index.en.html">
+</head><body>
+<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
+<main>
+<p class="breadcrumb"><a href="../">機能ガイド</a> › 15. 二人で作業し、アカウントを管理する · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
+<p class="eyebrow">機能ガイド 15/15</p>
+<h1>二人で作業し、アカウントを管理する</h1>
+<p class="lead">同じ画面で役割を交代し、誰の名前で変更を記録し、誰がGitHubへ送るかを確認します。</p>
+<p class="guide-lesson-link"><a href="https://kubohiroya.github.io/turbowarp-plus-guides-pair-programming/">ペアプログラミング講座で練習する</a></p>
+<nav class="topic-nav" aria-label="機能ガイドの分野">
+<ul>
+<li><a href="../open/">作品を開く</a></li>
+<li><a href="../screen/">メニューと画面</a></li>
+<li><a href="../sprites/">スプライトとステージ</a></li>
+<li><a href="../stage/">実行画面</a></li>
+<li><a href="../workspace/">作業領域</a></li>
+<li><a href="../blocks/">ブロック</a></li>
+<li><a href="../search/">検索と置換</a></li>
+<li><a href="../documents/">文書と拡張データ</a></li>
+<li><a href="../reuse/">再利用</a></li>
+<li><a href="../save/">保存と配布</a></li>
+<li><a href="../git/">Gitと作品フォルダ</a></li>
+<li><a href="../github/">GitHubで開発</a></li>
+<li><a href="../testing/">テスト</a></li>
+<li><a href="../editor-guide/">エディター案内</a></li>
+<li><a href="../pair/" aria-current="page">ペア作業とアカウント</a></li>
+</ul>
+<p><a href="../feature-map/">機能索引と利用条件</a></p>
+</nav>
+<nav class="page-toc" aria-label="このページの目次"><ol>
+<li><a href="#start">15.1 二人で同じ作品を開く</a></li>
+<li><a href="#accounts">15.2 一人で使うときも、右上でアカウントを選ぶ</a></li>
+<li><a href="#identity">15.3 再接続するときに本人を確かめる</a></li>
+<li><a href="#roles">15.4 操作する人と確認する人を決める</a></li>
+<li><a href="#switch">15.5 変更の扱いを決めて交代する</a></li>
+<li><a href="#representative">15.6 代表者の候補を確かめる</a></li>
+<li><a href="#commit">15.7 共同コミットの本文を確認する</a></li>
+<li><a href="#push">15.8 送信前に相手先と権限を確認する</a></li>
+<li><a href="#timeline">15.9 作業区間とメモを振り返る</a></li>
+<li><a href="#privacy">15.10 書き出す前に個人情報を確認する</a></li>
+<li><a href="#signout">15.11 共有端末で接続を終了する</a></li>
+<li><a href="#limits">15.12 利用環境を確認する</a></li>
+</ol></nav>
+<section id="start">
+<h2>15.1 二人で同じ作品を開く</h2>
+<p>一人が操作し、もう一人が結果を確かめます。まず同じパソコンで<a href="../git/#project-folder">Gitで管理する作品フォルダ</a>を開き、上部の「ペアプログラミング」を押します。フォルダの案内が出たら、対応するフォルダを開いてからもう一度押してください。</p>
+<figure><img src="../images/pair-start.png" alt="ペアプロの開始前。二人のアカウントを確認するまで開始ボタンは無効です。"><figcaption>「ペアプロ」タブで役割を選びます。接続前は「アカウント」タブを開きます。</figcaption></figure>
+<p>練習では二人の役割を口で決め、「星を並べる」の個数だけを5から6に変えます。会話画面の「ステージ」を選び、黄色い「g キーが押されたとき」のブロックをクリックすると、星を数えられます。アカウントの追加や送信は不要です。実際の役割と時間を記録するには、次の手順で二人の接続を準備します。</p>
+</section>
+<section id="accounts">
+<h2>15.2 一人で使うときも、右上でアカウントを選ぶ</h2>
+<p>右上のアバターから「アカウントの管理」を開きます。Gitの接続設定からも同じ画面に進めます。リポジトリのURLと接続方法を確認し、各自が自分のGitHubアカウントを追加します。コミットに載せる氏名と本人が確認したメールを入力します。公開したくない場合は、GitHubの非公開用メールを確認してください。</p>
+<p>一人なら「コミットに使うアカウント」を選びます。ペア作業中に選び直すと、その人が代表者になります。アカウントを追加しただけでは交代しません。閲覧用の接続で参加でき、プッシュの許可は実際に送る人が別に確認します。</p>
+</section>
+<section id="identity">
+<h2>15.3 再接続するときに本人を確かめる</h2>
+<p>同じ人の再接続では、認証先が確認したGitHubのユーザーIDを照合します。ログイン名が変わってもIDが同じなら同じ人です。同じ名前でもIDが違えば別人です。IDのない古い記録は、当時の参加者と現在の本人を確かめてから手動で対応付けます。別の人に割り当て直さないでください。</p>
+</section>
+<section id="roles">
+<h2>15.4 操作する人と確認する人を決める</h2>
+<p>「ペアプロ」で最初のドライバーとナビゲーターを選び、「ペア作業を開始」を押します。ドライバーは変える場所を声に出して操作し、ナビゲーターは「黄色いGのブロックを1回動かすと星が6個出る」など、確認する条件を伝えます。上部にはドライバー名が出ます。長い名前はボタンにポインターを合わせて確認できます。</p>
+<p>休憩中は名前の横に⏸が付きます。別のタブに移って画面が隠れたときも休憩します。戻ったら二人の準備が整ってから「再開」を押します。異常終了後も休憩状態から始まり、記録が途切れた時間は加算されません。作業が終わったら、結果を残してペア作業を終了します。</p>
+</section>
+<section id="switch">
+<h2>15.5 変更の扱いを決めて交代する</h2>
+<p>「役割を交代」を押す前に、変更した場所と次の確認を伝えます。</p>
+<ul><li>続きを一緒に直すなら、未コミットの変更を残して交代します。</li><li>一つの確認が終わったら、差分を確認してコミットしてから交代します。</li><li>別の案を試すなら、コミットした後で既存のブランチに切り替えて交代します。新しいブランチは先に用意します。</li></ul>
+<p>失敗したら、交代前の役割のまま、今のブランチと最後のコミットを確認します。コミットに成功してから切り替えだけが失敗した場合、同じ変更をもう一度記録する必要はありません。</p>
+</section>
+<section id="representative">
+<h2>15.6 代表者の候補を確かめる</h2>
+<p>ドライバーかナビゲーターのどちらの担当時間を優先するか決めます。休憩を除いて最も長く担当した人が候補です。同率の人の中に前回の代表者がいればその人を優先し、決まらなければ二人で選びます。確定後は担当時間が逆転しても自動で変わりません。</p>
+</section>
+<section id="commit">
+<h2>15.7 共同コミットの本文を確認する</h2>
+<p>差分と対象の作業区間を選び、代表者がGitの作者とコミッターの両方に入ることを確認します。本文の<code>Drivers</code>と<code>Navigators</code>には、その区間で各役割を担当した全員が載ります。作者以外の参加者には<code>Co-authored-by</code>が付きます。各ブロックを誰が変えたかまでは示しません。</p>
+<p>たとえば個数と間隔を変えて個数だけをコミットした場合、間隔の変更が残ります。次に間隔を記録するときは、その作業を始めた区間まで開始点を戻し、参加者と本文を読み直します。</p>
+<details><summary>交代後にモコを代表者にしたコミットの例</summary>
+<p>モコとプラが途中で交代したので、両方の役割に二人の名前があります。作者とコミッターはモコ、共同作者はプラです。練習用の名前とメールを使っています。</p>
+<pre><code>Show six stars
+
+Pair programming:
+Drivers: Pura (@pura), Moko (@moko)
+Navigators: Pura (@pura), Moko (@moko)
+
+Pair-Session: lesson
+Pair-Range: 0..2
+Co-authored-by: Pura &lt;pura@example.invalid&gt;</code></pre>
+</details>
+</section>
+<section id="push">
+<h2>15.8 送信前に相手先と権限を確認する</h2>
+<p>リポジトリとブランチを読み合わせ、送る代表者が「プッシュ用に接続」で書き込みを許可したか確認します。送信前なら代表者を変更できます。すでに作ったコミットの名前は変わりません。送信中は開始時のアカウントを使います。</p>
+<p>ペア終了後も送る履歴に共同作業が含まれるときは代表者を確認します。一人で作ったコミットだけなら選択中のアカウントを使います。プッシュで公開される範囲は共有先の設定で決まります。</p>
+</section>
+<section id="timeline">
+<h2>15.9 作業区間とメモを振り返る</h2>
+<p>「タイムライン」で開始、交代、休憩、再開、メモとコミットをたどります。コミット履歴の「関連する作業区間」からも開けます。複数のコミットやセッションに同じ区間が含まれても、担当時間は一度だけ集計されます。</p>
+<p>履歴は作業場所ごとに、この環境のIndexedDBに保存されます。同じ作品を別タブで操作して競合したら、変更を続けるタブを一つに絞り、最新の記録を読み直します。壊れた記録や新しい版の記録は、削除せず一覧から外します。</p>
+</section>
+<section id="privacy">
+<h2>15.10 書き出す前に個人情報を確認する</h2>
+<p>振り返り用のJSONを書き出す前に保存先を選びます。タイムラインには認証用の秘密情報を保存しませんが、JSONとコミットには人の名前やメールが含まれます。共有画面にはログイン名や画像も出ます。参加者の同意を得てから画面や記録を共有してください。</p>
+</section>
+<section id="signout">
+<h2>15.11 共有端末で接続を終了する</h2>
+<p>右上のアバターから、対象の人だけ、または全員をサインアウトします。代表者が抜けると選択が解除されます。他の人の接続、作品、過去のコミットや役割の履歴は残ります。送信中にサインアウトした場合は、GitHubがすでに受理していないか確認してから再試行します。</p>
+<p>この端末での利用停止、プロキシの接続失効、GitHub側の認可取り消しは別々に結果を確認します。未確認と表示されたら、対象アカウントとアプリをGitHubで照合します。認可を取り消すと他の端末にも影響します。共有端末ではブラウザーでのGitHubのサインアウトも確認してください。</p>
+</section>
+<section id="limits">
+<h2>15.12 利用環境を確認する</h2>
+<p>Web版でのペア接続には、認証を仲介するサーバー（BFF）とGitプロキシの設定が必要です。Desktop版ではペア認証に対応したホストを使います。プッシュの許可と、PR作成や公開サービスの認可は別に確認します。遠隔での同時編集や、一人ずつ独立した作業ツリーを用意する機能は含みません。</p>
+</section>
+<nav class="pager" aria-label="前後のページ"><a class="prev" href="../editor-guide/"><small>前のページ</small>14. スプライトでエディターの操作を案内する</a></nav>
+</main><footer><a href="../../">トップへ</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja">エディターを開く</a><p>独立したTurboWarpフォーク。画面・仕様は撮影時点のものです。現在の配信元は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/build-info.json">配信バージョン</a>で確認できます。</p></footer><script src="../guide-navigation.js" defer></script></body></html>

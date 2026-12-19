@@ -2,16 +2,16 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GitHubで作品を開発する — 機能ガイド — TurboWarp-Plus-Editor</title>
+<title>GitHubで作品を開発する — 機能ガイド — TurboWarp Plus Editor</title>
 <meta name="description" content="GitHubに移したScratch作品を、TurboWarp Plus Editorとissue・ブランチ・コミット・push・プルリクエスト・マージ・リリースの手順で開発する方法。">
 <link rel="stylesheet" href="../guide.css">
 <link rel="alternate" hreflang="en" href="index.en.html">
 </head>
 <body>
-<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
+<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../">機能ガイド</a> › 12. GitHubで作品を開発する · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
-<p class="eyebrow">機能ガイド 12/14 · 2026年12月13日更新</p>
+<p class="eyebrow">機能ガイド 12/15 · 2026年12月13日更新</p>
 <h1>GitHubで作品を開発する</h1>
 <p class="lead">作品フォルダをGitHubで管理し、issueと作業ブランチを使って編集・コミット・レビューを進めます。エディターで作品の差分を確かめてコミットし、プルリクエストはGitHubの画面か、GitHub接続付きのエディター（接続先を設定したWeb版や対応するDesktop版）で作ります。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
 <nav class="topic-nav" aria-label="機能ガイドの分野">
@@ -30,6 +30,7 @@
 <li><a href="../github/" aria-current="page">GitHubで開発</a></li>
 <li><a href="../testing/">テスト</a></li>
 <li><a href="../editor-guide/">エディター案内</a></li>
+<li><a href="../pair/">ペア作業とアカウント</a></li>
 </ul>
 <p><a href="../feature-map/">機能索引と利用条件</a></p>
 </nav>
@@ -167,7 +168,9 @@
 <a href="../images/current-git-commit.png"><img src="../images/current-git-commit.png" width="1440" height="960" alt="ローカルGitの「保存のコミット」。ネコのコードの差分を開き、project.source.jsonだけを選んで、コミットメッセージを入力した状態。" loading="lazy"></a>
 <figcaption>ネコのコードの差分から「コミットに含める」で作品データを選び、左下の固定欄にコミットメッセージを入力した例。README.mdなどの変更は手元に残ります。</figcaption>
 </figure>
-<h3 id="commit-author">コミットの作者を設定する</h3><p>コミット前に、実際に記録される名前とメールアドレスを確認します。アカウントを選択している場合はその情報を使い、ペア作業中は代表者のアカウントも確認します。ドライバーの交代と代表者の変更は別の操作です。アカウントを変えても、過去のコミットの作者は変わりません。</p><p>従来のGit作者設定を使う場合は、作品リポジトリの <code>user.name</code> と <code>user.email</code> を確認します。対応するDesktopホストでは、リポジトリの設定がない場合にグローバル設定を使えます。公開するメールにはGitHubで確認したnoreplyアドレスも使えます。設定後はローカル状態を更新して、記録内容を確認してください。</p>
+<h3 id="commit-author">コミットの作者を設定する</h3>
+<p>一人で選んだ<a href="../pair/#accounts">アカウント</a>の名前とメール、ペアでは<a href="../pair/#commit">確定した代表者</a>が優先されます。従来のGit設定だけを変えても、選択中の人は変わりません。</p>
+<p>コミット前に、実際に記録される名前とメールアドレスを確認します。ドライバーの交代と代表者の変更は別の操作です。アカウントを変えても、過去のコミットの作者は変わりません。</p><p>従来のGit作者設定を使う場合は、作品リポジトリの <code>user.name</code> と <code>user.email</code> を確認します。対応するDesktopホストでは、リポジトリの設定がない場合にグローバル設定を使えます。公開するメールにはGitHubで確認したnoreplyアドレスも使えます。設定後はローカル状態を更新して、記録内容を確認してください。</p>
 <pre><code>git config --local user.name "あなたの名前"
 git config --local user.email "you@example.com"</code></pre>
 <p><a href="../git/#local-git">ローカルGitで変更と履歴を確かめる</a> · <a href="../git/#block-diff">作品の変更をブロックで比べる</a></p>
@@ -177,6 +180,8 @@ git config --local user.email "you@example.com"</code></pre>
 <section id="push">
 
 <h2>12.7 GitHubに送る（push）</h2>
+<p>右上のアバターかGitの接続設定からアカウントを開き、対象リポジトリへの書き込みを確認します。ペアでは<a href="../pair/#push">送信する代表者</a>を確認します。</p>
+
 
 <p>GitHub接続付きのエディターでは、エディターからpush・pullできます。既定の接続方式は、リポジトリを開く前に、左ドロワーの「Git 履歴」の「Git の設定」→「接続方式…」で選びます。</p>
 <ol><li>「Git 履歴」の履歴のグラフの上、またはローカルGitの先頭行にある「GitHub に接続…」を開きます。接続先を確認し、「GitHub に送ることを許可する（push）」にチェックして「GitHub に接続」を押します。表示に従ってGitHubで認証します。</li><li>接続後に「マージ」を開き、「GitHub と同期」の「現在のブランチを送る（push）」を押します。強制pushは行いません。</li><li>GitHubの変更を取り込むときは「リモートの情報を更新（fetch）」と「手元のブランチとファイルを更新（pull）」を使います。pullはfast-forwardできる場合だけ行い、取り込んだあとは「作品を再読込」で開き直します。</li></ol>
@@ -236,7 +241,9 @@ git config --local user.email "you@example.com"</code></pre>
 <p>手元では、メニューバーのブランチ名から<code>main</code>に切り替え、<a href="#push">pull</a>で最新を取り込み、「作品を再読込」で開き直します。</p>
 <p><a href="../git/#pull-request-review">プルリクエストをスクリプト単位でレビューする</a></p>
 
-<h3 id="after-merge">マージ後の版をEditorで開き直す</h3><ol><li>マージ済みのPRを開き、取り込み先のブランチとマージコミットを確認します。必要に応じてPR情報を読み直します。</li><li>作品を停止し、作業中の変更を保存・記録します。取り込み先のブランチへ切り替え、fetch・pullで更新します。履歴が分岐している場合は、理由を確認してから解決します。</li><li>作品を再読み込みし、Editorで開いた版のブランチとコミットを確かめます。マージ後にブランチが進んでいる場合は、マージコミット・手元のブランチ・開いた版を区別します。作品の動作も確認してください。</li></ol><p>GitHubでマージ済みでも、Editorに表示中の作品が自動でその版へ置き換わるわけではありません。</p>
+<h3 id="after-merge">マージ後の版をPlus Editorで開き直す</h3>
+<p>「Merged」と表示されたら、作業ブランチでなく取り込み先で動作を確認します。</p>
+<ol><li>マージ済みのPRを開き、取り込み先のブランチとマージコミットを確認します。必要に応じてPR情報を読み直します。</li><li>作品を停止し、作業中の変更を保存・記録します。取り込み先のブランチへ切り替え、fetch・pullで更新します。履歴が分岐している場合は、理由を確認してから解決します。</li><li>作品を再読み込みし、Plus Editorで開いた版のブランチとコミットを確かめます。マージ後にブランチが進んでいる場合は、マージコミット・手元のブランチ・開いた版を区別します。作品の動作も確認してください。</li></ol><p>GitHubでマージ済みでも、Plus Editorに表示中の作品が自動でその版へ置き換わるわけではありません。</p>
 <!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_51-4.0.sb3">プラとモコの講座「確認して変更を取り込む」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-51">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_51.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_51-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_51.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 
 <section id="release">

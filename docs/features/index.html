@@ -2,17 +2,17 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>機能ガイド — TurboWarp-Plus-Editor</title>
-<meta name="description" content="TurboWarp Plusで作品を開き、画面を整え、ブロックや文書を検索・編集し、Gitで管理して保存・配布するまでの機能ガイド。分野別の14ページで構成。">
+<title>機能ガイド — TurboWarp Plus Editor</title>
+<meta name="description" content="TurboWarp Plusで作品を開き、画面を整え、ブロックや文書を検索・編集し、Gitで管理して保存・配布するまでの機能ガイド。分野別の15ページで構成。">
 <link rel="stylesheet" href="guide.css">
 <link rel="alternate" hreflang="en" href="index.en.html">
 </head>
 <body>
-<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
+<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="eyebrow">機能ガイド · 2026年11月27日更新 · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
-<h1>TurboWarp Plusで作品をつくる</h1>
-<p class="lead">作品を開くところから、画面の整理、ブロック・文書の編集、保存・Git・GitHub、テスト、ガイド付き教材まで、14分野に分けて操作を紹介します。</p>
+<h1>TurboWarp Plus Editorで作品をつくる</h1>
+<p class="lead">作品を開くところから、画面の整理、ブロック・文書の編集、保存・Git・GitHub、テスト、ガイド付き教材、ペア作業まで、15分野に分けて操作を紹介します。</p>
 <p><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja">日本語でエディターを開く</a> · <a href="sb3-compatibility.md">Scratch・TurboWarpのSB3互換性と機能一覧（Markdown）</a> · <a href="images/capture.json">掲載画面の撮影条件</a></p>
 <p>Scratch 3と標準TurboWarpで保存したSB3は、どちらもTurboWarp Plus Editorで開けます。Plusがエディターに組み込んだ機能の一部は、作品が読み込む拡張（ScratchやTurboWarpの拡張）や、その拡張用のデータがないと使えません。</p>
 <p class="guide-note">このガイドでは、GitHub Pagesの公開Web版を「公開版」、GitHubへの接続先を設定したWeb版や対応するDesktop版を「GitHub接続付きのエディター」と呼びます。利用できる操作は配置・ブラウザー・対応拡張によって異なります。「開発中」「試作」の項目は本文に記した範囲で利用してください。2026年11月27日の増補で実装と接続を照合しました。図版の撮影条件と照合元、同梱アドオン・カタログの一覧は<a href="feature-map/">機能索引と利用条件</a>から確認できます。</p>
@@ -61,6 +61,7 @@
 <li><a href="screen/#sprite-restore">複数の削除済みスプライトを復元する</a></li>
 <li><a href="screen/#ai-agents">AIサービス・対応アプリを開く</a></li>
 <li><a href="screen/#debugger">デバッガーでスクリプトを調べる</a></li>
+<li><a href="screen/#code-menu">「コード」メニューで見え方を変える</a></li>
 </ol>
 </section>
 <section class="topic-card" id="topic-sprites">
@@ -119,6 +120,7 @@
 <li><a href="blocks/#clean-up-comments">コメントを含めて整理する</a></li>
 <li><a href="blocks/#palette-add-extension">パレットから拡張を追加する</a></li>
 <li><a href="blocks/#copy-palette-groups">コピー先で使うブロックグループを表示する</a></li>
+<li><a href="blocks/#duplicate-code">重複コードを検索する</a></li>
 </ol>
 </section>
 <section class="topic-card" id="topic-search">
@@ -139,6 +141,7 @@
 <li><a href="documents/#yaml-tabs">作品内YAMLをタブに開いてコードと並べる</a> <span class="badge">一部の拡張で利用可能</span></li>
 <li><a href="documents/#asset-preview">素材を見たり再生したりして選ぶ</a> <span class="badge">一部の拡張で利用可能</span></li>
 <li><a href="documents/#runtime">場面や動作をプレビューしてから反映する</a> <span class="badge">一部の拡張で利用可能</span></li>
+<li><a href="documents/#actor-state">スプライトの状態を保存し、場面の初めに戻す</a></li>
 </ol>
 </section>
 <section class="topic-card" id="topic-reuse">
@@ -204,6 +207,20 @@
 <li><a href="editor-guide/#blocks">案内を表示し、操作を待つ</a></li>
 <li><a href="editor-guide/#results">完了・中断・利用不可を分ける</a></li>
 <li><a href="editor-guide/#editing">編集・デバッガー・保存・Gitと併用する</a></li>
+</ol></section>
+<section class="topic-card" id="topic-pair"><h3><a href="pair/">15. 二人で作業し、アカウントを管理する</a></h3><p>同じ画面で役割を交代し、誰の名前で変更を記録し、誰がGitHubへ送るかを確認します。</p><ol>
+<li><a href="pair/#start">二人で同じ作品を開く</a></li>
+<li><a href="pair/#accounts">一人で使うときも、右上でアカウントを選ぶ</a></li>
+<li><a href="pair/#identity">再接続するときに本人を確かめる</a></li>
+<li><a href="pair/#roles">操作する人と確認する人を決める</a></li>
+<li><a href="pair/#switch">変更の扱いを決めて交代する</a></li>
+<li><a href="pair/#representative">代表者の候補を確かめる</a></li>
+<li><a href="pair/#commit">共同コミットの本文を確認する</a></li>
+<li><a href="pair/#push">送信前に相手先と権限を確認する</a></li>
+<li><a href="pair/#timeline">作業区間とメモを振り返る</a></li>
+<li><a href="pair/#privacy">書き出す前に個人情報を確認する</a></li>
+<li><a href="pair/#signout">共有端末で接続を終了する</a></li>
+<li><a href="pair/#limits">利用環境を確認する</a></li>
 </ol></section>
 </div>
 <h2 id="comparison">標準のTurboWarpに加わる機能</h2>

@@ -2,16 +2,16 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ブロックを探して置く・整理する — 機能ガイド — TurboWarp-Plus-Editor</title>
+<title>ブロックを探して置く・整理する — 機能ガイド — TurboWarp Plus Editor</title>
 <meta name="description" content="TurboWarp Plusの横型パレット、パレット内検索、パレットの別ウィンドウ、削除予告、ミニマップ、右クリックメニュー、コードの並びの切り替えと再配置、別のスプライトへのコピー。">
 <link rel="stylesheet" href="../guide.css">
 <link rel="alternate" hreflang="en" href="index.en.html">
 </head>
 <body>
-<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
+<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../">機能ガイド</a> › 6. ブロックを探して置く・整理する · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
-<p class="eyebrow">機能ガイド 6/14 · 2026年11月27日更新</p>
+<p class="eyebrow">機能ガイド 6/15 · 2026年11月27日更新</p>
 <h1>ブロックを探して置く・整理する</h1>
 <p class="lead">コード画面上部の横型パレットからブロックを探して置きます。長いコードはミニマップで移動し、右クリックメニューで整理します。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
 <nav class="topic-nav" aria-label="機能ガイドの分野">
@@ -30,6 +30,7 @@
 <li><a href="../github/">GitHubで開発</a></li>
 <li><a href="../testing/">テスト</a></li>
 <li><a href="../editor-guide/">エディター案内</a></li>
+<li><a href="../pair/">ペア作業とアカウント</a></li>
 </ul>
 <p><a href="../feature-map/">機能索引と利用条件</a></p>
 </nav>
@@ -48,6 +49,7 @@
 <li><a href="#argument-text">長文・複数行の引数</a></li><li><a href="#clean-up-comments">コメントを含めて整理する</a></li>
 <li><a href="#palette-add-extension">パレットから拡張を追加する</a></li>
 <li><a href="#copy-palette-groups">コピー先で使うブロックグループを表示する</a></li>
+<li><a href="#duplicate-code">6.11 重複コードを検索する</a></li>
 </ol>
 </nav>
 
@@ -197,6 +199,10 @@
 <p>パレットへ戻す、Delete・Backspaceを押す、選択中の右クリックメニューから削除する操作は、選択したスクリプト全体が対象です。まとめた移動・削除は1回の「元に戻す」で戻せます。使用中の関数定義が削除対象に含まれる場合は警告し、一括削除を中止します。削除する前に、選択の枠と対象を確認してください。</p>
 <p>コードを意味に沿って並べ直す場合は<a href="#arrange">再配置のプレビュー</a>、別作品へ渡す場合は<a href="../reuse/#transfer">スクリプトの転送</a>を使います。</p>
 <!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_11-4.0.sb3">プラとモコの講座「スクリプトをまとめて選ぶ」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-11">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_11.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_11-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_11.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --><!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_12-4.0.sb3">プラとモコの講座「別のスプライトにコピー」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-12">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_12.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_12-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_12.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
+<section id="duplicate-code">
+<h2>6.11 重複コードを検索する</h2>
+<p>「コード」から「重複コードの検索…」を選び、一致の厳しさと最小ブロック数を決めます。まず編集中のスプライトで試し、見つからなければ作品全体に広げます。ダイアログかタブに結果を表示し、候補を選んで元のブロックへ移動します。変更後は「もう一度検索」で確かめます。似た処理でも使う変数や対象が違うことがあるので、削除の前に両方を読みます。</p>
+</section>
 <nav class="pager" aria-label="前後のページ">
 <a class="prev" href="../workspace/"><small>前のページ</small>5. 作業領域を分割・別ウィンドウにする</a>
 <a class="next" href="../search/"><small>次のページ</small>7. 作品全体を検索・置換する</a>

@@ -1,0 +1,102 @@
+import {isDeepStrictEqual} from 'node:util';
+import {statSync} from 'node:fs';
+import {join} from 'node:path';
+import {digest, json, requireIds, unique} from './lib.ts';
+
+export function same(actual: unknown, expected: unknown, label: string) {
+    if (!isDeepStrictEqual(actual, expected)) throw new Error('Mismatch: ' + label);
+}
+
+export function parsePage(html: string, path: string) {
+    const anchors = Array.from(html.matchAll(/\sid=["']([^"']+)["']/g), m => m[1]);
+    requireIds(anchors, path);
+    const matches = [...html.matchAll(/<(?:section|h[234])\b[^>]*\bid="([^"]+)"[^>]*>/g)];
+    const sections = matches.map((m, i) => {
+        const body = html.slice(m.index, matches[i + 1]?.index).split(/<nav class="pager"|<\/main>/)[0];
+        const title = body.match(/<h[234]\b[^>]*>([\s\S]*?)<\/h[234]>/)?.[1]?.replace(/<[^>]+>/g, '').trim();
+        if (!title) throw new Error('Missing heading: ' + path + '#' + m[1]);
+        const images = Array.from(body.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g), x => x[1].replace(/^\.\.\/images\//, ''));
+        const links = Array.from(body.matchAll(/\shref="([^"]+)"/g), x => x[1])
+            .filter(x => !x.includes('://') && !x.startsWith('../../') && !x.startsWith('../images/'))
+            .map(x => x.replace(/index\.en\.html/g, 'index.html').replace(/(^|\/)index\.html/g, '$1'));
+        return {id: m[1], title, images, links: unique(links)};
+    });
+    return {anchors, sections};
+}
+
+export function comparePages(ja: ReturnType<typeof parsePage>, en: ReturnType<typeof parsePage>, path: string) {
+    same(ja.sections.map(s => s.id), en.sections.map(s => s.id), path + ' ja/en sections');
+    return ja.sections.flatMap((section, i) => {
+        const other = en.sections[i];
+        const issues = [];
+        if (!isDeepStrictEqual(section.links, other.links)) issues.push('links');
+        if (!isDeepStrictEqual(section.images, other.images.map(x => x.replace(/^en\//, '')))) issues.push('images');
+        return issues.map(issue => path + '/#' + section.id + ' ' + issue);
+    });
+}
+
+export function checkIndexes(html: string, sources: any, file: string) {
+    const addons = Array.from(html.matchAll(/\bid="addon-([^"]+)"/g), m => m[1]);
+    requireIds(addons, file + ' addon');
+    same(addons.sort(), sources.addons, file + ' GUI inventory');
+    const defaults = Array.from(html.matchAll(/<tr id="addon-([^"]+)"[^>]*>([\s\S]*?)<\/tr>/g))
+        .filter(m => /<td>(?:On|有効)/.test(m[2])).map(m => m[1]).sort();
+    same(defaults, sources.defaultAddons, file + ' GUI defaults');
+    const revisions = unique(Array.from(html.matchAll(/scratch-gui\/blob\/([a-f0-9]{40})\/src\/addons/g), m => m[1]));
+    same(revisions, [sources.editor.guiRevision], file + ' GUI links');
+    const rows = [...html.matchAll(/<tr id="extension-([^"]+)"[^>]*>([\s\S]*?)<\/tr>/g)];
+    requireIds(rows.map(m => m[1]), file + ' extension');
+    same(rows.length, sources.catalog.extensions.length, 'catalog size');
+    for (const [, id, row] of rows) {
+        const entry = sources.catalog.extensions.find(item => item.id === id);
+        if (!entry || !row.includes('<code>' + id + '</code> · ' + entry.version + '</small>') ||
+            !row.includes('https://kubohiroya.github.io/' + entry.repository.split('/').pop() + '/'))
+            throw new Error('Stale catalog entry: ' + file + ' ' + id);
+    }
+}
+
+export function checkBuild(root = '.') {
+    const work = join(root, 'docs/work');
+    const talk = join(root, 'docs/talk-lessons');
+    const course = json(join(root, 'story/course.json'));
+    const manifest = json(join(work, 'build-manifest.json'));
+    const dsl = json(join(work, 'dsl-build-manifest.json'));
+    const conversation = json(join(talk, 'build-manifest.json'));
+    const app = json(join(root, 'package.json')).dependencies['@kubohiroya/turbowarp-kamishibai-app'];
+    same([manifest.app.version, dsl.app.version, dsl.course, conversation.course, conversation.lessons],
+        [app, app, course.id, course.id, course.lessons.length], 'course or app pin');
+    for (const [base, entries] of [[root, manifest.sources], [root, conversation.sources], [talk, conversation.files]]) {
+        for (const [path, expected] of Object.entries(entries)) same(digest(join(base, path)), expected, path);
+    }
+    same(dsl.artifacts, manifest.artifacts, 'SB3 manifests');
+    const expected = course.lessons.map(item => 'story/' + item.source).concat('story/' + course.legacyName + '.k4.yml');
+    same(dsl.artifacts.map(a => a.source).sort(), expected.sort(), 'lesson scripts');
+    requireIds(dsl.artifacts.map(a => a.filename), 'SB3');
+    for (const unit of course.lessons) {
+        if (!conversation.sources['story/' + unit.presentation] || !conversation.files[unit.file])
+            throw new Error('Missing lesson record: ' + unit.id);
+    }
+    for (const item of dsl.artifacts) {
+        const file = join(work, item.filename);
+        same(statSync(file).size, item.bytes, item.filename + ' size');
+        same(digest(file), item.sha256, item.filename);
+        same(digest(join(root, item.source)), item.sourceSha256, item.source);
+    }
+    return {app, artifacts: dsl.artifacts.length};
+}
+
+export function impact(previous: any, current: any, matrix: any) {
+    const changes = [];
+    const names = unique([...previous.packages, ...current.packages].map(pkg => pkg.repo));
+    for (const repo of names) {
+        const pin = data => data.packages.find(pkg => pkg.repo === repo);
+        if (isDeepStrictEqual(pin(previous), pin(current))) continue;
+        const rows = matrix.sections.filter(s => s.evidence.some(e => e.package === repo));
+        changes.push({repo, before: pin(previous)?.version ?? null, after: pin(current)?.version ?? null,
+            sections: rows.map(r => r.key), lessons: unique(rows.flatMap(r => r.lessons)),
+            images: unique(rows.flatMap(r => r.images)),
+            tests: unique(rows.flatMap(r => r.evidence.filter(e => e.package === repo).flatMap(e => e.tests)))});
+    }
+    return {packages: changes, sourceChanges: ['editor','published','catalog','addons','defaultAddons','courses','dashboardCourses']
+        .filter(key => !isDeepStrictEqual(previous[key], current[key]))};
+}

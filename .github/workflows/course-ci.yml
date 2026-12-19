@@ -18,13 +18,27 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-node@v7
         with:
           node-version: 26
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npm run prepare:app
-      - run: npm run build
+      - name: Check guide links, fixed inputs and tracked artifacts offline
+        run: npm run audit:all
+      - name: Skip regeneration only for guide-only pull requests
+        id: sources
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]] &&
+             git diff --quiet HEAD^1 HEAD -- . ':!docs/features' ':!docs/guide-audit.md' ':!data' ':!scripts/audit' ':!scripts/check-guide-links.ts' ':!test/guide-audit.test.ts' ':!README.md'; then
+            echo 'rebuild=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'rebuild=true' >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.sources.outputs.rebuild == 'true'
+        run: npm run prepare:app
+      - if: steps.sources.outputs.rebuild == 'true'
+        run: npm run build
       - name: Verify DSL and conversation contracts
         run: |
           npm run check:talk
