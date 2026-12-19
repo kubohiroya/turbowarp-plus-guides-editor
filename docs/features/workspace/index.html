@@ -13,7 +13,7 @@
 <p class="breadcrumb"><a href="../">機能ガイド</a> › 5. 作業領域を分割・別ウィンドウにする · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
 <p class="eyebrow">機能ガイド 5/14 · 2026年11月27日更新</p>
 <h1>作業領域を分割・別ウィンドウにする</h1>
-<p class="lead">編集パネルを左右・上下に分割したり、別ウィンドウに移したりして、作業しやすい配置を作れます。配置は作品ごとに記録され、次にその作品を開くと再現されます。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
+<p class="lead"><a class="term" data-glossary href="../../glossary.html#term-edit-panel" title="索引：編集パネル">編集パネル</a>を左右・上下に分割したり、別ウィンドウに移したりして、作業しやすい配置を作れます。配置は作品ごとに記録され、次にその作品を開くと再現されます。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
 <nav class="topic-nav" aria-label="機能ガイドの分野">
 <ul>
 <li><a href="../open/">作品を開く</a></li>
@@ -48,9 +48,9 @@
 
 <h2>5.1 境界を動かして作業領域を調整する</h2>
 
-<p>境界にある3点のグリップをドラッグすると、隣り合う領域の大きさが変わります。<a href="../screen/#layout">Plus標準配置</a>では、左ドロワー（スプライト一覧など）の幅を調整できます。<a href="../screen/#layout">Scratch配置</a>では、コード領域と実行画面側の幅、実行画面とスプライト一覧の高さを調整できます。</p>
+<p>境界にある3点のグリップをドラッグすると、隣り合う領域の大きさが変わります。<a href="../screen/#layout">Plus標準配置</a>では、左<dfn data-glossary id="dfn-drawer"><a class="term" data-glossary href="../../glossary.html#term-drawer" title="索引：引出し（ドロワー）">ドロワー</a></dfn>（<a class="term" data-glossary href="../../glossary.html#term-sprite-list" title="索引：スプライト一覧">スプライト一覧</a>など）の幅を調整できます。<a href="../screen/#layout">Scratch配置</a>では、<a class="term" data-glossary href="../../glossary.html#term-code-area" title="索引：コード領域">コード領域</a>と<a class="term" data-glossary href="../../glossary.html#term-run-screen" title="索引：実行画面">実行画面</a>側の幅、実行画面とスプライト一覧の高さを調整できます。</p>
 <figure class="guide-detail"><a href="../images/sprite-divider.png"><img src="../images/sprite-divider.png" width="700" height="560" alt="左ドロワーのスプライト一覧とコード領域の境界。フォーカスした境界が赤く強調表示され、一覧の幅が広がっている。" loading="lazy"></a><figcaption>スプライト一覧とコード領域の境界にフォーカスを移し、右矢印キーで一覧を広げたところ。</figcaption></figure>
-<p>境界にフォーカスを移すと、矢印キーでも調整できます。Enterで初期値に戻ります。Scratch配置で調整した比率はブラウザーに保存されます。URLに <code>twPlusSplitter=0</code> を付けて開き直すと、この節で扱う境界がなくなります。その場合も、実行画面自体の大きさの調整や<a href="#split-panes">編集パネルの分割</a>は使えます。</p>
+<p>境界にフォーカスを移すと、矢印キーでも調整できます。Enterで<dfn data-glossary id="dfn-initial-value"><a class="term" data-glossary href="../../glossary.html#term-initial-value" title="索引：初期値">初期値</a></dfn>（はじめに決まっている値のこと。ここでは最初の比率）に戻ります。<a class="term" data-glossary href="../../glossary.html#term-screen-layout" title="索引：画面配置（Plus標準配置・Scratch配置）">Scratch配置</a>で調整した比率はブラウザーに保存されます。URLに <code>twPlusSplitter=0</code> を付けて開き直すと、この節で扱う境界がなくなります。その場合も、実行画面自体の大きさの調整や<a href="#split-panes">編集パネルの分割</a>は使えます。</p>
 
 <!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_06-4.0.sb3">プラとモコの講座「見比べながら作る」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-06">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_06.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_06-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_06.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 
@@ -58,13 +58,13 @@
 
 <h2>5.2 パネルを左右・上下に分割して並べる</h2>
 
-<p>編集パネル右上の「編集パネルのレイアウト」から「パネルを横に分割」または「パネルを縦に分割」を選びます。横に分割すると右側に、縦に分割すると下側に、同じスプライトの編集画面が開きます。</p>
+<p><a class="term" data-glossary href="../../glossary.html#term-edit-panel" title="索引：編集パネル">編集パネル</a>右上の「編集パネルのレイアウト」から「パネルを横に分割」または「パネルを縦に分割」を選びます。横に分割すると右側に、縦に分割すると下側に、同じ<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>の編集画面が開きます。</p>
 <figure class="guide-detail"><a href="../images/layout-menu.png"><img src="../images/layout-menu.png" width="600" height="329" alt="編集パネルのレイアウトメニュー。パネルを横に分割、パネルを縦に分割、この分割パネルを閉じる、パネルを別画面で開く、ブロックパレットを別画面で開く、タブを垂直に並べて表示が並び、その下にチェック付きのパネル切り替えボタンを表示とサムネイルを表示がある。" loading="lazy"></a><figcaption>「編集パネルのレイアウト」メニュー。分割の向き、分割パネルを閉じる操作、<a href="#panel-popout">別ウィンドウで開く操作</a>、タブの並べ方、パネル切り替えボタンとサムネイルの表示を選べます。</figcaption></figure>
 <p>開いているタブを移すには、置きたい領域へドラッグし、配置先の色が変わったところで離します。ドラッグ中はタブのプレビューが表示されます。別のタブ列に落とすと、その列にまとまります。境界をドラッグすると広さを調整でき、分割したパネルは「この分割パネルを閉じる」でまとめて閉じられます。</p>
-<p>「タブを垂直に並べて表示」を選ぶと、タブの列がパネルの左側に縦に並びます。タブが多いときや、長いスプライト名を読みやすくしたいときに使います。元に戻すには、同じメニューの「タブを水平に並べて表示」を選びます。</p>
-<p>メニューの下の2つは、チェックが付いているあいだ、それぞれの部品を表示します。「パネル切り替えボタンを表示」のチェックを外すと、編集パネル左端の「自由配置」から「メッセージ」までのボタン列が隠れ、コード領域が広がります。「サムネイルを表示」のチェックを外すと、コード領域の右下にあるスプライトのサムネイルが隠れます。どちらも、もう一度選ぶと表示に戻り、作業画面の配置と一緒に保存されます。</p>
-<p>たとえばコードを左、実行画面を右に置けます（<a href="../stage/#dock">実行画面を作業領域や別ウィンドウに移す</a>）。対応する拡張で開いたYAML文書も、タブとして並べられます。</p>
-<p>「ハット・関数一覧」や「呼び出し関係」で関数やハットを選んだときも、スプライトの右にパネルが分割され、そのスクリプトだけを表示したコード領域が開きます。表示中のスクリプトを削除すると、この分割は閉じます（<a href="../sprites/#functions">ハットと関数を一覧する・呼び出し関係を見る</a>）。</p>
+<p>「タブを垂直に並べて表示」を選ぶと、タブの列がパネルの左側に縦に並びます。タブが多いときや、長いスプライト名を読みやすくしたいときに使います。<a class="term" data-glossary href="../../glossary.html#term-undo" title="索引：元に戻す（Undo）">元に戻す</a>には、同じメニューの「タブを水平に並べて表示」を選びます。</p>
+<p>メニューの下の2つは、チェックが付いているあいだ、それぞれの部品を表示します。「パネル切り替えボタンを表示」のチェックを外すと、編集パネル左端の「<a class="term" data-glossary href="../../glossary.html#term-free-layout" title="索引：自由配置">自由配置</a>」から「<a class="term" data-glossary href="../../glossary.html#term-message" title="索引：メッセージ（送る・受け取る）">メッセージ</a>」までのボタン列が隠れ、<a class="term" data-glossary href="../../glossary.html#term-code-area" title="索引：コード領域">コード領域</a>が広がります。「サムネイルを表示」のチェックを外すと、コード領域の右下にあるスプライトのサムネイルが隠れます。どちらも、もう一度選ぶと表示に戻り、作業画面の配置と一緒に保存されます。</p>
+<p>たとえば<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>を左、<a class="term" data-glossary href="../../glossary.html#term-run-screen" title="索引：実行画面">実行画面</a>を右に置けます（<a href="../stage/#dock">実行画面を作業領域や別ウィンドウに移す</a>）。対応する<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：拡張（拡張機能）">拡張</a>で開いた<a class="term" data-glossary href="../../glossary.html#term-yaml" title="索引：YAML">YAML</a>文書も、タブとして並べられます。</p>
+<p>「<a class="term" data-glossary href="../../glossary.html#term-hat-block" title="索引：ハット（ハットブロック）">ハット</a>・<a class="term" data-glossary href="../../glossary.html#term-function" title="索引：関数">関数</a>一覧」や「<a class="term" data-glossary href="../../glossary.html#term-call-graph" title="索引：呼び出し関係（図）">呼び出し関係</a>」で関数やハットを選んだときも、スプライトの右にパネルが分割され、その<a class="term" data-glossary href="../../glossary.html#term-script" title="索引：スクリプト">スクリプト</a>だけを表示したコード領域が開きます。表示中のスクリプトを削除すると、この分割は閉じます（<a href="../sprites/#functions">ハットと関数を一覧する・呼び出し関係を見る</a>）。</p>
 <p>パネルの分割を使わない従来の編集レイアウト（作品内の文書をタブではなくダイアログで開く表示）で作業するには、作品を保存してから、URLに <code>twPlusDockview=0</code> を付けて開き直します。</p>
 
 </section>
@@ -73,10 +73,10 @@
 
 <h2>5.3 同じスプライトのコードを2つのペインで見比べる</h2>
 
-<p><a href="#split-panes">パネルを分割</a>して同じスプライトのコードを2つのペインに表示すると、スクロール位置とズーム倍率を別々に保てます。片方で初期化のコードを見ながら、もう片方でイベントのコードを編集するときに使えます。編集したブロックは両方に反映されます。編集するペインを切り替えるには、そのペインをクリックするか、フォーカスを当ててEnterを押します。</p>
-<div class="flow" role="img" aria-label="同じスプライトのコードを2つのペインで共有し、それぞれ別の範囲と倍率で表示する。"><div>コード画面A<br><small>初期化のブロックを表示</small></div><span>↔</span><div>同じスプライト<br><small>ブロックの編集を共有</small></div><span>↔</span><div>コード画面B<br><small>イベントのブロックを表示</small></div></div>
-<p>コードの並びの見え方の切り替えと、ブロックの位置の並べ直し（再配置）は、<a href="../blocks/#arrange">コードを並べ替える・別のスプライトへコピーする</a>で説明しています。</p>
-<p><span class="badge planned">開発中</span> macOS向けDesktop開発版では、同じスプライトをOSの別ウィンドウで開き、コード編集と「取り消し」「やり直し」を共有する動作を検証しています。拡張独自の入力欄を別ウィンドウで使う試作は、対応する形式に限って検証しています。<a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/test/stage6/README.md">Desktopのコードの別ウィンドウと検証範囲</a></p>
+<p><a href="#split-panes">パネルを分割</a>して同じ<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>の<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>を2つの<a class="term" data-glossary href="../../glossary.html#term-pane" title="索引：ペイン">ペイン</a>に表示すると、スクロール位置とズーム倍率を別々に保てます。片方で初期化のコードを見ながら、もう片方でイベントのコードを編集するときに使えます。編集した<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>は両方に反映されます。編集するペインを切り替えるには、そのペインをクリックするか、フォーカスを当ててEnterを押します。</p>
+<div class="flow" role="img" aria-label="同じスプライトのコードを2つのペインで共有し、それぞれ別の範囲と倍率で表示する。"><div><a class="term" data-glossary href="../../glossary.html#term-code-area" title="索引：コード領域">コード画面</a>A<br><small>初期化のブロックを表示</small></div><span>↔</span><div>同じスプライト<br><small>ブロックの編集を共有</small></div><span>↔</span><div>コード画面B<br><small>イベントのブロックを表示</small></div></div>
+<p>コードの並びの見え方の切り替えと、ブロックの位置の並べ直し（<dfn data-glossary id="dfn-rearrange"><a class="term" data-glossary href="../../glossary.html#term-rearrange" title="索引：再配置">再配置</a></dfn>）は、<a href="../blocks/#arrange">コードを並べ替える・別のスプライトへコピーする</a>で説明しています。</p>
+<p><span class="badge planned">開発中</span> macOS向け<a class="term" data-glossary href="../../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a>開発<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>では、同じスプライトをOSの別ウィンドウで開き、コード編集と「取り消し」「やり直し」を共有する動作を検証しています。<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：拡張（拡張機能）">拡張</a>独自の入力欄を別ウィンドウで使う試作は、対応する形式に限って検証しています。<a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/test/stage6/README.md">Desktopのコードの別ウィンドウと検証範囲</a></p>
 
 </section>
 
@@ -84,8 +84,8 @@
 
 <h2>5.4 編集パネルを別ウィンドウで開く</h2>
 
-<p>「編集パネルのレイアウト」から「パネルを別画面で開く」を選ぶと、そのパネルをブラウザーの別ウィンドウで開けます。ディスプレイが2台あるときは、コードと素材の編集を別々のディスプレイに置けます。別ウィンドウのパネルは「このパネルを別画面から元に戻す」で元の位置に戻ります。</p>
-<p>ブロックパレットだけを別ウィンドウにする方法は<a href="../blocks/#palette-popout">ブロックパレットを別ウィンドウで開く</a>で説明しています。</p>
+<p>「<a class="term" data-glossary href="../../glossary.html#term-edit-panel" title="索引：編集パネル">編集パネル</a>のレイアウト」から「パネルを別画面で開く」を選ぶと、そのパネルをブラウザーの別ウィンドウで開けます。ディスプレイが2台あるときは、<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>と<a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a>の編集を別々のディスプレイに置けます。別ウィンドウのパネルは「このパネルを別画面から<a class="term" data-glossary href="../../glossary.html#term-undo" title="索引：元に戻す（Undo）">元に戻す</a>」で元の位置に戻ります。</p>
+<p><a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a><a class="term" data-glossary href="../../glossary.html#term-palette" title="索引：パレット（ブロックパレット）">パレット</a>だけを別ウィンドウにする方法は<a href="../blocks/#palette-popout">ブロックパレットを別ウィンドウで開く</a>で説明しています。</p>
 
 </section>
 
@@ -93,9 +93,9 @@
 
 <h2>5.5 スプライト一覧を別ウィンドウに移す</h2>
 
-<p>Plus標準配置では、起動時から左ドロワーにスプライト一覧が固定表示されています。一覧上部の「アンドック」を押すと、一覧がブラウザーの別ウィンドウに移り、元の場所には「ここに戻す」ボタンが残ります。別ウィンドウでもスプライトの選択・追加・削除ができます。別ウィンドウ右上の「レイアウト変更」から「元の画面に戻す（ドックする）」を選ぶか、元の場所の「ここに戻す」を押すと、左ドロワーに戻ります。ウィンドウの最大化・最小化の項目は、ブラウザーでは選べません。</p>
+<p><a class="term" data-glossary href="../../glossary.html#term-screen-layout" title="索引：画面配置（Plus標準配置・Scratch配置）">Plus標準配置</a>では、起動時から左<a class="term" data-glossary href="../../glossary.html#term-drawer" title="索引：引出し（ドロワー）">ドロワー</a>に<a class="term" data-glossary href="../../glossary.html#term-sprite-list" title="索引：スプライト一覧">スプライト一覧</a>が固定表示されています。一覧上部の「<dfn data-glossary id="dfn-undock"><a class="term" data-glossary href="../../glossary.html#term-undock" title="索引：ドック・アンドック">アンドック</a></dfn>」を押すと、一覧がブラウザーの別ウィンドウに移り、元の場所には「ここに戻す」ボタンが残ります。別ウィンドウでも<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>の選択・追加・削除ができます。別ウィンドウ右上の「レイアウト変更」から「元の画面に戻す（ドックする）」を選ぶか、元の場所の「ここに戻す」を押すと、左ドロワーに戻ります。ウィンドウの最大化・最小化の項目は、ブラウザーでは選べません。</p>
 <figure class="guide-detail"><a href="../images/sprite-list-window.png"><img src="../images/sprite-list-window.png" width="540" height="420" alt="別ウィンドウに移したスプライト一覧。ネコとボールのタイル、ステージのタイル、スプライトを追加するボタン。右上のレイアウト変更から開いたメニューで、元の画面に戻す（ドックする）だけが選べる。" loading="lazy"></a><figcaption>別ウィンドウに移したスプライト一覧で、右上の「レイアウト変更」を開いたところ。</figcaption></figure>
-<p><span class="badge planned">開発中</span> macOSのDesktop開発版では、実行画面・スプライト設定・一覧をアプリの別ウィンドウに移して元に戻す操作も確認しています。</p>
+<p><span class="badge planned">開発中</span> macOSの<a class="term" data-glossary href="../../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a>開発<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>では、<a class="term" data-glossary href="../../glossary.html#term-run-screen" title="索引：実行画面">実行画面</a>・スプライト設定・一覧をアプリの別ウィンドウに移して<a class="term" data-glossary href="../../glossary.html#term-undo" title="索引：元に戻す（Undo）">元に戻す</a>操作も確認しています。</p>
 
 </section>
 
@@ -103,17 +103,17 @@
 
 <h2>5.6 次に開くときに作業配置を復元する</h2>
 
-<p>Plus標準配置では、タブの順序、ペインの分割と大きさ、選んでいたタブを作品ごとにブラウザーに記録します。どの作品の配置かは、開いた作品フォルダまたはSB3ファイル（Desktop版ではファイルの場所）で判断し、どちらもないときは作品名で判断します。同じブラウザーでその作品を開き直すと、読み込んだスプライトや作品内の文書と照合して配置を再現します。記録を読み取れない場合や、作品の内容と照合できない場合は、初期配置で開きます。</p>
-<p>作品を保存すると、そのときの画面も作品に入ります。左側ドロワーで選んでいた表示、タブの配置、各タブで開いていたスプライトと区分、選んでいたコスチュームと音、コード領域の拡大率とスクロール位置が対象です。作品フォルダでは、ツリーで開いていたフォルダと選んでいた項目も対象です。SB3では <code>tw-plus/workspace.json</code>、作品フォルダでは <code>.tw-plus/workspace.json</code> に保存します。別のブラウザーや別の人がその作品を開くと、保存したときの画面で開きます。同じブラウザーの記録の方が新しい場合（保存した後に配置を変えて、保存せずに開き直した場合など）は、ブラウザーの記録を使います。Scratch や TurboWarp はこの項目を無視するので、作品はそのまま開けます。</p>
+<p><a class="term" data-glossary href="../../glossary.html#term-screen-layout" title="索引：画面配置（Plus標準配置・Scratch配置）">Plus標準配置</a>では、タブの順序、<a class="term" data-glossary href="../../glossary.html#term-pane" title="索引：ペイン">ペイン</a>の分割と大きさ、選んでいたタブを作品ごとにブラウザーに記録します。どの作品の配置かは、開いた<a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">作品フォルダ</a>または<a class="term" data-glossary href="../../glossary.html#term-sb3" title="索引：SB3">SB3</a>ファイル（<a class="term" data-glossary href="../../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a>版ではファイルの場所）で判断し、どちらもないときは作品名で判断します。同じブラウザーでその作品を開き直すと、読み込んだ<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>や<dfn data-glossary id="dfn-embedded-document"><a class="term" data-glossary href="../../glossary.html#term-embedded-document" title="索引：作品内文書">作品内文書</a></dfn>（SB3の中に保存される、<a class="term" data-glossary href="../../glossary.html#term-lesson-script" title="索引：台本">台本</a>などの文書のこと）と照合して配置を再現します。記録を読み取れない場合や、作品の内容と照合できない場合は、初期配置で開きます。</p>
+<p>作品を保存すると、そのときの画面も作品に入ります。左側<a class="term" data-glossary href="../../glossary.html#term-drawer" title="索引：引出し（ドロワー）">ドロワー</a>で選んでいた表示、タブの配置、各タブで開いていたスプライトと区分、選んでいた<a class="term" data-glossary href="../../glossary.html#term-costume" title="索引：コスチューム">コスチューム</a>と音、<a class="term" data-glossary href="../../glossary.html#term-code-area" title="索引：コード領域">コード領域</a>の拡大率とスクロール位置が対象です。作品フォルダでは、ツリーで開いていたフォルダと選んでいた項目も対象です。SB3では <code>tw-plus/workspace.json</code>、作品フォルダでは <code>.tw-plus/workspace.json</code> に保存します。別のブラウザーや別の人がその作品を開くと、保存したときの画面で開きます。同じブラウザーの記録の方が新しい場合（保存した後に配置を変えて、保存せずに開き直した場合など）は、ブラウザーの記録を使います。<a class="term" data-glossary href="../../glossary.html#term-scratch" title="索引：Scratch">Scratch</a> や TurboWarp はこの項目を無視するので、作品はそのまま開けます。</p>
 <p>画面を作品に保存しないようにするには、<code>twPlusSaveWorkspace=0</code> を指定します。すでに画面を保存した作品は、保存したときの画面で開きます。</p>
 <div class="table-scroll" role="region" aria-label="次に開くときに使う保存先" tabindex="0">
 <table><caption>次に開くときに使う保存先</caption><thead><tr><th scope="col">保存される内容</th><th scope="col">保存先</th><th scope="col">操作</th></tr></thead><tbody>
 <tr><th scope="row">タブの順序・分割・選択状態</th><td>同じブラウザープロファイル内のエディターの保存領域（作品ごと）</td><td>同じエディターで同じ作品を開く</td></tr>
 <tr><th scope="row">保存したときの画面（ドロワー・タブ・各タブの選択とコード領域・作品フォルダのツリー）</th><td>作品のSB3（<code>tw-plus/workspace.json</code>）または作品フォルダ（<code>.tw-plus/workspace.json</code>）</td><td>ファイルメニューで保存する</td></tr>
-<tr><th scope="row">ブロックや素材、確定した作品内文書</th><td>作品のSB3または作品フォルダ</td><td>編集を反映し、ファイルメニューで保存する</td></tr>
+<tr><th scope="row"><a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>や<a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a>、確定した作品内文書</th><td>作品のSB3または作品フォルダ</td><td>編集を反映し、ファイルメニューで保存する</td></tr>
 </tbody></table></div>
-<p>ブラウザーに残るのは、作品ごとの直近の配置です。Desktop開発版で直接開いた外部YAMLファイルのタブは、復元対象から外れます。</p>
-<p>画面状態には、スプライト・ステージごとの<a href="../blocks/#palette-groups">表示するブロックグループ</a>、カテゴリとグループ内の並び順、グループのピンによる固定も含まれます。自由配置の関数・メッセージ矢印の表示設定はペインごとに保存されます。別の作品を開くと、その作品の設定へ切り替わります。</p>
+<p>ブラウザーに残るのは、作品ごとの直近の配置です。Desktop開発<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>で直接開いた外部<a class="term" data-glossary href="../../glossary.html#term-yaml" title="索引：YAML">YAML</a>ファイルのタブは、復元対象から外れます。</p>
+<p>画面状態には、スプライト・<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>ごとの<a href="../blocks/#palette-groups">表示するブロックグループ</a>（<dfn data-glossary id="dfn-block-group"><a class="term" data-glossary href="../../glossary.html#term-block-group" title="索引：ブロックグループ">ブロックグループ</a></dfn>は、<a class="term" data-glossary href="../../glossary.html#term-palette" title="索引：パレット（ブロックパレット）">パレット</a>に並ぶブロックのまとまりのこと）、<a class="term" data-glossary href="../../glossary.html#term-category" title="索引：カテゴリ">カテゴリ</a>とグループ内の並び順、グループのピンによる固定も含まれます。<a class="term" data-glossary href="../../glossary.html#term-free-layout" title="索引：自由配置">自由配置</a>の<a class="term" data-glossary href="../../glossary.html#term-function" title="索引：関数">関数</a>・<a class="term" data-glossary href="../../glossary.html#term-message" title="索引：メッセージ（送る・受け取る）">メッセージ</a>矢印の表示設定はペインごとに保存されます。別の作品を開くと、その作品の設定へ切り替わります。</p>
 
 </section>
 <nav class="pager" aria-label="前後のページ">

@@ -58,7 +58,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "SB3を保存したよ。そのファイルのコードや素材を引き継ぎたい。",
+          "text": "SB3を保存したよ。そのファイルのコード（作品の動きを決める命令）や素材（絵や音）を引き継ぎたい。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -94,7 +94,7 @@
         {
           "id": "example",
           "actor": "pura",
-          "text": "新規作成、手元のSB3、SB3のURL、作品フォルダ、どの入口もファイルメニューから選べるよ。",
+          "text": "新規作成、手元のSB3、SB3のURL、作品フォルダ（作品を複数のファイルに分けて入れたフォルダ）、どの入口もファイルメニューから選べるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -143,6 +143,21 @@
           }
         },
         {
+          "id": "block-explain",
+          "actor": "pura",
+          "text": "台本は、プラとモコの会話を進めるための教材の部分だよ。ブロックは命令を表す部品で、組み合わせるとコードになるんだ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "entry",
           "actor": "pura",
           "text": "Scratchで保存したSB3を「ファイル」→「SB3ファイルを開く…」で開くよ。",
@@ -170,7 +185,22 @@
         {
           "id": "try",
           "actor": "moko",
-          "text": "ファイルメニューで「SB3ファイルを開く…」を探してみるね。実際に別の作品を開く前に、現在の作品を保存しておく。作品を切り替えると、とびだすガイドはいったんオフになるんだね。",
+          "text": "ファイルメニューで「SB3ファイルを開く…」を探してみるね。実際に別の作品を開く前に、現在の作品を保存しておく。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "guide-off",
+          "actor": "pura",
+          "text": "作品を切り替えると、とびだすガイド（エディターの上に重ねて出る操作の案内）はいったんオフになるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",

@@ -55,12 +55,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: ペイントで、Webフォントと代替フォントを設定できるよ。
+        text: ペイント（絵を描いたり直したりする画面）で、Webフォント（インターネットから読み込むフォント）と代替フォント（読み込めないときに代わりに使うフォント）を設定できるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: カタログは欧文のフォントだから、日本語の文字には効かないこともあるよ。Packagerで書き出したHTMLでは、いつも代替フォントになる。
+        text: フォントのカタログは欧文（英語などのアルファベット）用だから、日本語の文字には効かないこともあるよ。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: example-packager
+        text: Packager（作品をHTMLファイルなどに書き出すツール）で書き出したHTML（ブラウザーで開けるWebページのファイル）では、いつも代替フォントになるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]

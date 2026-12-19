@@ -32,7 +32,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: はじめまして、モコだよ。TurboWarp Plusのエディターを使ってみたいけど、何から始めればいいのかな？
+        text: はじめまして、モコだよ。このエディターを使ってみたいけど、何から始めればいいのかな？
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -43,6 +43,11 @@ scenes:
         styles: [moko]
         stableId: answer
         text: まずは講座の進め方を知りたい。プラとモコの会話を読みながら、自分でもエディターを操作してみたいな。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: plus-explain
+        text: TurboWarp Plusは、Scratchの作品をそのまま開いて、もっと便利に作れるエディターなんだ。Scratchは、命令の部品を組み合わせて作品を作る道具だよ。
         waitFor: advance
     - goto: feature
   feature:
@@ -78,7 +83,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この会話は、ステージで再生される紙芝居だよ。ステージをクリックすると次の会話へ進むよ。Spaceキーで一時停止と再生、←キーと→キーで前後の会話に移れるよ。
+        text: この会話は、ステージ（作品が動いて表示される場所）で再生される紙芝居だよ。紙芝居は、絵とせりふが順に進むしかけのことだよ。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: prepare-keys
+        text: ステージをクリックすると次の会話へ進むよ。Spaceキーで一時停止と再生、←キーと→キーで前後の会話に移れるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -101,7 +111,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 各章の作品には、練習用のスプライトとプラ・モコが入っているよ。自分の作品で試すときは、先に自分の作品を保存してね。分からなくなったら、講座の一覧から同じ章をもう一度開けばいいよ。
+        text: 各章の作品には、練習用のスプライト（ステージの上で動くキャラクターや物）とプラ・モコが入っているよ。自分の作品で試すときは、先に自分の作品を保存してね。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: check-reopen
+        text: 分からなくなったら、講座の一覧から同じ章をもう一度開けばいいよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

@@ -55,12 +55,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 対応する拡張のフォームで、項目名と型を確かめながら値を編集できるよ。
+        text: 対応する拡張のフォームで、項目名と型（数値か文字列かといった値の種類）を確かめながら値を編集できるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 必須項目や型に誤りがあれば、その場で分かるよ。入れ子の編集を用意している拡張もあるんだ。
+        text: 必須項目や型に誤りがあれば、その場で分かるよ。入れ子（項目の中にさらに項目が入っている形）の編集を用意している拡張もあるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]

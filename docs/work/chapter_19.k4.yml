@@ -55,7 +55,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 関数の関係図から、呼び出し元と定義のコードをたどれるよ。
+        text: 関数の関係図（どこからどこを呼ぶかを矢印で示した図）から、呼び出し元（関数を呼んでいるブロックがある場所）と定義のコードをたどれるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -83,7 +83,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 編集パネル左端の「呼び出し関係」で関係図を開こう。図の定義や呼び出し元を選ぶと、そのコードを表示できるよ。
+        text: 編集パネル左端の「呼び出し関係」で関係図を開こう。呼び出し関係は、関数がどこから呼ばれるかのつながりだよ。図の定義や呼び出し元を選ぶと、そのコードを表示できるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]

@@ -60,7 +60,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 止まったら、一時停止したブロックと実行中のスレッドを確かめよう。ステップ実行に対応しているときは一段ずつ進められて、最後に「再開」で作品の実行を続けるよ。
+        text: 止まったら、一時停止したブロックと実行中のスレッド（同時に動いているスクリプト1本1本の流れ）を確かめよう。ステップ実行に対応しているときは一段ずつ進められて、最後に「再開」で作品の実行を続けるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -79,6 +79,11 @@ scenes:
         styles: [pura]
         stableId: prepare
         text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: debugger-terms
+        text: アドオンは、エディターに機能を足すしくみで、設定で有効・無効を切り替えられるよ。ブレークポイントは、実行がそのブロックに来たら一時停止する印なんだ。
         waitFor: advance
     - Pura.say:
         styles: [pura]

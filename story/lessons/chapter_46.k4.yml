@@ -55,7 +55,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 変更内容と作者を確かめて、目的ごとにローカルのGit履歴へ記録できるよ。
+        text: 変更内容と作者を確かめて、目的ごとにローカル（自分のパソコンの中）のGit履歴へ記録できるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -83,7 +83,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: ブランチのボタン「main ▾」から「ローカル Git を開く」→「保存のコミット」を開くよ。記録する変更にチェックを付けて、「コミットメッセージ」を書いたら「コミット」を押そう。
+        text: ブランチのボタン「main ▾」から「ローカル Git を開く」→「保存のコミット」を開くよ。記録する変更にチェックを付けて、「コミットメッセージ」（何を変えたかの説明文）を書いたら「コミット」を押そう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -101,7 +101,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 星の変更だけを選んで記録しよう。コミットに残る名前とメールは、プッシュ（push）すると公開されることがあるんだ。メールはGitHubのnoreplyアドレスにすると安心だね。コミットとプッシュは別の操作だよ。
+        text: 星の変更だけを選んで記録しよう。コミットに残る名前とメールは、プッシュ（push：手元の履歴をGitHubへ送ること）すると公開されることがあるんだ。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: noreply-explain
+        text: メールはGitHubのnoreplyアドレスにすると安心だね。これは本当のメールの代わりにGitHubが用意する、返信を受け付けないアドレスだよ。コミットとプッシュは別の操作なんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

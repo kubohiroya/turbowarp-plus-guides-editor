@@ -79,7 +79,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "Gitの変更をブロックの差分で読んで、変えた値や処理を確かめられるよ。",
+          "text": "Gitの変更をブロックの差分（2つの版を比べたときの違い）で読んで、変えた値や処理を確かめられるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -94,7 +94,7 @@
         {
           "id": "example",
           "actor": "pura",
-          "text": "テキスト上の識別子の違いから読み解かなくても、個数が5から6に変わった場所を探せるんだ。",
+          "text": "テキスト上の識別子（ブロックや変数を見分けるための名前や記号）の違いから読み解かなくても、個数が5から6に変わった場所を探せるんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -131,6 +131,36 @@
           "id": "prepare",
           "actor": "pura",
           "text": "この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "branch-explain",
+          "actor": "pura",
+          "text": "ブランチは、今の版を保ったまま別の変更を試すための作業の流れだよ。mainは、基本になるブランチの名前ね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "commit-explain",
+          "actor": "pura",
+          "text": "コミットは、変更をGitの履歴に1つの記録として残すことだよ。「ローカル Git」は、手元の変更と履歴を確かめてコミットするパネルなんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",

@@ -79,7 +79,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "ペイントで、Webフォントと代替フォントを設定できるよ。",
+          "text": "ペイント（絵を描いたり直したりする画面）で、Webフォント（インターネットから読み込むフォント）と代替フォント（読み込めないときに代わりに使うフォント）を設定できるよ。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -94,7 +94,22 @@
         {
           "id": "example",
           "actor": "pura",
-          "text": "カタログは欧文のフォントだから、日本語の文字には効かないこともあるよ。Packagerで書き出したHTMLでは、いつも代替フォントになる。",
+          "text": "フォントのカタログは欧文（英語などのアルファベット）用だから、日本語の文字には効かないこともあるよ。",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example-packager",
+          "actor": "pura",
+          "text": "Packager（作品をHTMLファイルなどに書き出すツール）で書き出したHTML（ブラウザーで開けるWebページのファイル）では、いつも代替フォントになるよ。",
           "placement": {
             "pura": {
               "target": "sprite.list",

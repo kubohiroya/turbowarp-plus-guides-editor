@@ -55,12 +55,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 作品の中の文書とコードを並べて編集して、保存先も確かめられるよ。
+        text: 作品の中の文書（SB3の中に保存される台本などの文書）とコードを並べて編集して、保存先も確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 作品内の文書・ブロック・外部の原文は、保存先が違うよ。VS Codeで原文を直したいときは「ローカル連携」を使うんだ。
+        text: 作品内の文書・ブロック・外部の原文は、保存先が違うよ。VS Code（コードを書く無料のソフト）で原文を直すときは「ローカル連携」（手元のパソコンでエディターとVS Codeをつなぐプログラム）を使うんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -83,7 +83,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 対応する作品内文書のYAMLタブを開こう。必要なら、コードとペインを分けて並べられるよ。
+        text: "対応する作品内文書のYAMLタブを開こう。YAMLは「名前: 値」の形で書く文書の書き方だよ。必要なら、コードとペインを分けて並べられるよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -101,7 +101,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 保存先を確かめてから編集しよう。VS Codeで直すには、Node.jsとVS Codeを用意して「ローカル連携」を起動するよ。
+        text: 保存先を確かめてから編集しよう。VS Codeで直すには、Node.js（ローカル連携を動かすのに必要なソフト）とVS Codeを用意して「ローカル連携」を起動するよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

@@ -46,7 +46,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_01__want
-        text: はじめまして、モコだよ。TurboWarp Plusのエディターを使ってみたいけど、何から始めればいいのかな？
+        text: はじめまして、モコだよ。このエディターを使ってみたいけど、何から始めればいいのかな？
         waitFor: advance
     - Pura.say:
         styles:
@@ -59,6 +59,12 @@ scenes:
           - moko
         stableId: chapter_01__answer
         text: まずは講座の進め方を知りたい。プラとモコの会話を読みながら、自分でもエディターを操作してみたいな。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: chapter_01__plus-explain
+        text: TurboWarp Plusは、Scratchの作品をそのまま開いて、もっと便利に作れるエディターなんだ。Scratchは、命令の部品を組み合わせて作品を作る道具だよ。
         waitFor: advance
     - goto: chapter_01__feature
   chapter_01__feature:
@@ -128,7 +134,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_01__prepare
-        text: この会話は、ステージで再生される紙芝居だよ。ステージをクリックすると次の会話へ進むよ。Spaceキーで一時停止と再生、←キーと→キーで前後の会話に移れるよ。
+        text: この会話は、ステージ（作品が動いて表示される場所）で再生される紙芝居だよ。紙芝居は、絵とせりふが順に進むしかけのことだよ。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: chapter_01__prepare-keys
+        text: ステージをクリックすると次の会話へ進むよ。Spaceキーで一時停止と再生、←キーと→キーで前後の会話に移れるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -169,7 +181,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_01__check
-        text: 各章の作品には、練習用のスプライトとプラ・モコが入っているよ。自分の作品で試すときは、先に自分の作品を保存してね。分からなくなったら、講座の一覧から同じ章をもう一度開けばいいよ。
+        text: 各章の作品には、練習用のスプライト（ステージの上で動くキャラクターや物）とプラ・モコが入っているよ。自分の作品で試すときは、先に自分の作品を保存してね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: chapter_01__check-reopen
+        text: 分からなくなったら、講座の一覧から同じ章をもう一度開けばいいよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -217,7 +235,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_02__answer
-        text: SB3を保存したよ。そのファイルのコードや素材を引き継ぎたい。
+        text: SB3を保存したよ。そのファイルのコード（作品の動きを決める命令）や素材（絵や音）を引き継ぎたい。
         waitFor: advance
     - goto: chapter_02__feature
   chapter_02__feature:
@@ -252,7 +270,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_02__example
-        text: 新規作成、手元のSB3、SB3のURL、作品フォルダ、どの入口もファイルメニューから選べるよ。
+        text: 新規作成、手元のSB3、SB3のURL、作品フォルダ（作品を複数のファイルに分けて入れたフォルダ）、どの入口もファイルメニューから選べるよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -292,6 +310,12 @@ scenes:
     - Pura.say:
         styles:
           - pura
+        stableId: chapter_02__block-explain
+        text: 台本は、プラとモコの会話を進めるための教材の部分だよ。ブロックは命令を表す部品で、組み合わせるとコードになるんだ。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         stableId: chapter_02__entry
         text: Scratchで保存したSB3を「ファイル」→「SB3ファイルを開く…」で開くよ。
         waitFor: advance
@@ -299,7 +323,13 @@ scenes:
         styles:
           - moko
         stableId: chapter_02__try
-        text: ファイルメニューで「SB3ファイルを開く…」を探してみるね。実際に別の作品を開く前に、現在の作品を保存しておく。作品を切り替えると、とびだすガイドはいったんオフになるんだね。
+        text: ファイルメニューで「SB3ファイルを開く…」を探してみるね。実際に別の作品を開く前に、現在の作品を保存しておく。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: chapter_02__guide-off
+        text: 作品を切り替えると、とびだすガイド（エディターの上に重ねて出る操作の案内）はいったんオフになるよ。
         waitFor: advance
     - goto: chapter_02__more
   chapter_02__more:
@@ -405,7 +435,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_03__capability
-        text: メニューと編集パネルから、目的の操作を選べるよ。
+        text: メニューと編集パネル（選んだスプライトやステージのコード・絵・音を編集する場所）から、目的の操作を選べるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -487,7 +517,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_03__check
-        text: Plus標準配置とScratch配置では、操作の場所が違うよ。慣れた配置で開く方法は機能ガイドで確認できる。
+        text: 画面のパネルの並べ方には、Plus標準配置と、Scratchに近いScratch配置があって、操作の場所が違うよ。慣れた配置で開く方法は機能ガイドで確認できる。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -523,7 +553,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_04__want
-        text: 星も背景も増えてきた。いま誰のコードを見ているんだろう。
+        text: 星も背景（ステージに表示する絵）も増えてきた。いま誰のコードを見ているんだろう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -564,13 +594,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_04__capability
-        text: スプライト一覧で編集する対象を探して、その対象のコードや素材を開けるよ。
+        text: スプライト一覧で編集する対象（コードや素材を直すスプライトかステージ）を探して、その対象のコードや素材を開けるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_04__example
-        text: 一覧は固定できる。ステージを選ぶと背景やグローバル変数を開けるよ。
+        text: 一覧は固定できる。ステージを選ぶと背景やグローバル変数を開けるよ。変数は数や文字を入れておく入れ物で、グローバル変数はどのスプライトからも使えるんだ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -729,7 +759,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_05__example
-        text: 会話を読みながら作品の動きを確かめるときは、同じ画面に開く引出しが便利だよ。作品のキー操作では、IME補正も働くんだ。
+        text: 会話を読みながら作品の動きを確かめるときは、同じ画面に開く引出しが便利だよ。作品のキー操作では、IME補正も働くんだ。IMEは、日本語を入力するための変換の仕組みだよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -841,7 +871,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_06__want
-        text: 関数の呼び出しと定義を、何度も往復しているよ。
+        text: 関数（ブロックをまとめて名前を付けた自作ブロック）の呼び出しと定義（関数の中身を書いた部分）を、何度も往復しているよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -853,7 +883,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_06__answer
-        text: そう。呼び出しと定義を同時に見ながら、引数の意味を確かめたい。
+        text: そう。呼び出しと定義を同時に見ながら、引数（関数に渡す値を入れる欄）の意味を確かめたい。
         waitFor: advance
     - goto: chapter_06__feature
   chapter_06__feature:
@@ -1012,7 +1042,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_07__answer
-        text: これから置く「もし」のブロックを、カテゴリを覚えていなくても探したい。
+        text: これから置く「もし」のブロックを、カテゴリ（「動き」「見た目」など、色分けされたブロックのまとまり）を覚えていなくても探したい。
         waitFor: advance
     - goto: chapter_07__feature
   chapter_07__feature:
@@ -1041,7 +1071,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_07__capability
-        text: パレットから、名前にキーワードを含むブロックを探せるよ。
+        text: パレット（使えるブロックが並ぶ、ブロックを取り出す場所）から、名前にキーワードを含むブロックを探せるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1206,7 +1236,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_08__example
-        text: 拡張の子グループは、ピンで広げられるよ。パレットを別ウィンドウに出せる配置もあるんだ。
+        text: 拡張（ペンや音楽など、あとから追加できるブロックのまとまり）の子グループは、ピンで広げられるよ。パレットを別ウィンドウに出せる配置もあるんだ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -1359,7 +1389,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_09__capability
-        text: 編集する対象ごとに、パレットに表示するブロックグループを選べるよ。
+        text: 編集する対象ごとに、パレットに表示するブロックグループ（拡張やカテゴリごとのブロックのまとまり）を選べるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1636,7 +1666,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_11__want
-        text: 3つのスクリプトを動かすのに、3往復するの？
+        text: 3つのスクリプト（つながったブロックのかたまり）を動かすのに、3往復するの？
         waitFor: advance
     - Pura.say:
         styles:
@@ -1724,7 +1754,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_11__entry
-        text: 自由配置で、Ctrl、Macなら⌘を押しながらクリックしよう。Shiftで背景をドラッグすると、範囲を選べるよ。
+        text: 自由配置（スクリプトを好きな位置に置ける表示のしかた）で、Ctrl、Macなら⌘を押しながらクリックしよう。Shiftで背景をドラッグすると、範囲を選べるよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -2001,7 +2031,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_13__example
-        text: コピーしたコードは、移す先のコード領域の空白を右クリックして「貼り付け」で置けるよ。
+        text: コピーしたコードは、移す先のコード領域（スクリプトを置いて組み立てる広い作業場所）の空白を右クリックして「貼り付け」で置けるよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -2201,7 +2231,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_14__entry
-        text: 元の対象へ戻って、コード画面で「元に戻す」を使おう。取り消し履歴は対象ごとに保たれるよ。
+        text: 元の対象へ戻って、コード画面で「元に戻す」（直前の操作を取り消して前の状態に戻すこと）を使おう。取り消し履歴は対象ごとに保たれるよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -2313,13 +2343,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_15__capability
-        text: ミニマップと表示倍率を使うと、長いコードの全体も細部も確かめられるよ。
+        text: ミニマップ（コード全体を小さく縮めた地図）と表示倍率を使うと、長いコードの全体も細部も確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_15__example
-        text: コードの見え方は「通常配置の見え方」「Z配置の見え方」「N配置の見え方」から選べるよ。
+        text: コードの見え方は「通常配置の見え方」「Z配置の見え方」「N配置の見え方」から選べるよ。通常配置・Z配置・N配置は画面での並べ方の種類で、保存される位置は変わらないよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -2478,7 +2508,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_16__example
-        text: 関数やメッセージでつながる順に並べる機能には、確定前のプレビューがあるよ。
+        text: 関数やメッセージ（スプライトやステージの間で送る合図のこと）でつながる順に並べる機能には、確定前のプレビューがあるよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -2631,7 +2661,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_17__capability
-        text: ハットと関数の一覧から、処理の入口と定義へ移動できるよ。
+        text: ハット（「このスプライトが押されたとき」のような、スクリプトの先頭に置く帽子の形のブロック）と関数の一覧から、処理の入口と定義へ移動できるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -2949,7 +2979,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_19__capability
-        text: 関数の関係図から、呼び出し元と定義のコードをたどれるよ。
+        text: 関数の関係図（どこからどこを呼ぶかを矢印で示した図）から、呼び出し元（関数を呼んでいるブロックがある場所）と定義のコードをたどれるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -2996,7 +3026,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_19__entry
-        text: 編集パネル左端の「呼び出し関係」で関係図を開こう。図の定義や呼び出し元を選ぶと、そのコードを表示できるよ。
+        text: 編集パネル左端の「呼び出し関係」で関係図を開こう。呼び出し関係は、関数がどこから呼ばれるかのつながりだよ。図の定義や呼び出し元を選ぶと、そのコードを表示できるよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -3226,13 +3256,13 @@ scenes:
         styles:
           - moko
         stableId: chapter_21__want
-        text: ステージの得点と、星のクローンが持つ値は同じところにあるの？
+        text: ステージの得点と、星の分身たちが持つ値は同じところにあるの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_21__clarify
-        text: ステージの変数と、クローンが持つ値を分けて調べたいのかな？
+        text: ステージの変数と、クローン（実行中にスプライトから作られる分身）が持つ値を分けて調べたいのかな？
         waitFor: advance
     - Moko.say:
         styles:
@@ -3267,13 +3297,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_21__capability
-        text: 選んだ対象の変数とリストについて、どこに属しているかと今の値を確かめられるよ。
+        text: 選んだ対象の変数とリスト（いくつもの値を順番に並べてしまっておく入れ物）について、どこに属しているかと今の値を確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_21__example
-        text: ステージではグローバル変数、スプライトではスプライト変数が見られるよ。クローンの値は、実行中だけ選んで見られる。
+        text: ステージではグローバル変数、スプライトではスプライト変数（そのスプライトだけが使える変数）が見られるよ。クローンの値は、実行中だけ選んで見られる。
         waitFor: advance
     - Moko.say:
         styles:
@@ -4082,13 +4112,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_26__capability
-        text: コスチュームと音の編集パネルを、分割して並べられるよ。
+        text: コスチューム（スプライトの見た目になる絵）と音の編集パネルを、分割して並べられるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_26__example
-        text: 操作しているペインが編集画面になって、もう片方にはプレビューが残るんだ。
+        text: 操作しているペイン（分割した画面の1つ1つの区画）が編集画面になって、もう片方にはプレビューが残るんだ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -4241,13 +4271,19 @@ scenes:
         styles:
           - pura
         stableId: chapter_27__capability
-        text: ペイントで、Webフォントと代替フォントを設定できるよ。
+        text: ペイント（絵を描いたり直したりする画面）で、Webフォント（インターネットから読み込むフォント）と代替フォント（読み込めないときに代わりに使うフォント）を設定できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_27__example
-        text: カタログは欧文のフォントだから、日本語の文字には効かないこともあるよ。Packagerで書き出したHTMLでは、いつも代替フォントになる。
+        text: フォントのカタログは欧文（英語などのアルファベット）用だから、日本語の文字には効かないこともあるよ。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: chapter_27__example-packager
+        text: Packager（作品をHTMLファイルなどに書き出すツール）で書き出したHTML（ブラウザーで開けるWebページのファイル）では、いつも代替フォントになるよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -4400,7 +4436,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_28__capability
-        text: 作品に同梱された画像や音を、背景・コスチューム・音として取り込めるよ。
+        text: 作品に同梱された（作品ファイルの中に一緒に入れてある）画像や音を、背景・コスチューム・音として取り込めるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -4524,7 +4560,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_29__clarify
-        text: 増やしたいのは素材ではなく、作品の動きを検査するブロックかな？
+        text: 増やしたいのは素材ではなく、作品が期待どおりに動くかを自動で検査する「テスト」のブロックかな？
         waitFor: advance
     - Moko.say:
         styles:
@@ -4559,7 +4595,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_29__capability
-        text: 拡張ライブラリで機能を探して、そのブロックを作品に追加できるよ。
+        text: 拡張ライブラリ（追加できる拡張を説明付きで並べたカタログ）で機能を探して、そのブロックを作品に追加できるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -4641,7 +4677,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_29__check
-        text: 探していたのはTurboWarp-Testだよ。必要条件と対応版を読んでから、練習用の作品に追加しよう。
+        text: 探していたのはTurboWarp-Testだよ。版は、ソフトや作品のある時点での状態のことなんだ。必要条件と対応版を読んでから、練習用の作品に追加しよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -4724,7 +4760,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_30__example
-        text: 取得に失敗したら「もう一度試す」を押すか、「作品のプロパティ」の「作品の診断…」で、どこまで読み込めたか確かめよう。
+        text: 取得に失敗したら「もう一度試す」を押すか、「作品のプロパティ」（タイトルや作者の名前などの作品情報）の「作品の診断…」で、どこまで読み込めたか確かめよう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -4877,13 +4913,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_31__capability
-        text: 対応する拡張のフォームで、項目名と型を確かめながら値を編集できるよ。
+        text: 対応する拡張のフォームで、項目名と型（数値か文字列かといった値の種類）を確かめながら値を編集できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_31__example
-        text: 必須項目や型に誤りがあれば、その場で分かるよ。入れ子の編集を用意している拡張もあるんだ。
+        text: 必須項目や型に誤りがあれば、その場で分かるよ。入れ子（項目の中にさらに項目が入っている形）の編集を用意している拡張もあるんだ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -5036,13 +5072,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_32__capability
-        text: 作品の中の文書とコードを並べて編集して、保存先も確かめられるよ。
+        text: 作品の中の文書（SB3の中に保存される台本などの文書）とコードを並べて編集して、保存先も確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_32__example
-        text: 作品内の文書・ブロック・外部の原文は、保存先が違うよ。VS Codeで原文を直したいときは「ローカル連携」を使うんだ。
+        text: 作品内の文書・ブロック・外部の原文は、保存先が違うよ。VS Code（コードを書く無料のソフト）で原文を直すときは「ローカル連携」（手元のパソコンでエディターとVS Codeをつなぐプログラム）を使うんだ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -5083,7 +5119,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_32__entry
-        text: 対応する作品内文書のYAMLタブを開こう。必要なら、コードとペインを分けて並べられるよ。
+        text: "対応する作品内文書のYAMLタブを開こう。YAMLは「名前: 値」の形で書く文書の書き方だよ。必要なら、コードとペインを分けて並べられるよ。"
         waitFor: advance
     - Moko.say:
         styles:
@@ -5118,7 +5154,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_32__check
-        text: 保存先を確かめてから編集しよう。VS Codeで直すには、Node.jsとVS Codeを用意して「ローカル連携」を起動するよ。
+        text: 保存先を確かめてから編集しよう。VS Codeで直すには、Node.js（ローカル連携を動かすのに必要なソフト）とVS Codeを用意して「ローカル連携」を起動するよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -5360,7 +5396,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_34__example
-        text: 止まったら、一時停止したブロックと実行中のスレッドを確かめよう。ステップ実行に対応しているときは一段ずつ進められて、最後に「再開」で作品の実行を続けるよ。
+        text: 止まったら、一時停止したブロックと実行中のスレッド（同時に動いているスクリプト1本1本の流れ）を確かめよう。ステップ実行に対応しているときは一段ずつ進められて、最後に「再開」で作品の実行を続けるよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -5396,6 +5432,12 @@ scenes:
           - pura
         stableId: chapter_34__prepare
         text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: chapter_34__debugger-terms
+        text: アドオンは、エディターに機能を足すしくみで、設定で有効・無効を切り替えられるよ。ブレークポイントは、実行がそのブロックに来たら一時停止する印なんだ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -5478,7 +5520,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_35__clarify
-        text: 毎回同じ初期値から、同じ操作の結果を確かめたいのかな？
+        text: 毎回同じ初期値（始める前に変数へ入れておく最初の値）から、同じ操作の結果を確かめたいのかな？
         waitFor: advance
     - Moko.say:
         styles:
@@ -5519,7 +5561,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_35__example
-        text: 例えば、得点0から加点を一度呼んだら、結果は10になると期待するんだ。1つのテストで確かめる期待を、短く名前にしよう。
+        text: 例えば、得点0から加点を一度呼んだら、結果は10になると期待するんだ。この「こうなるはず」の値を期待値と言うよ。1つのテストで確かめる期待を、短く名前にしよう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -5560,7 +5602,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_35__entry
-        text: TurboWarp-Testのテストハットに名前を付けて、準備、操作、確かめるブロックを書こう。
+        text: TurboWarp-Testのテストハット（1つのテストの始まりを表すハットブロック）に名前を付けて、準備、操作、確かめるブロックを書こう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -5595,7 +5637,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_35__check
-        text: 得点0から2回呼んで、20と比べよう。テスト用の実行では、緑の旗の初期化は自動では動かないから気をつけてね。
+        text: 得点0から2回呼んで、20と比べよう。テスト用の実行では、緑の旗（作品の実行を始めるボタン）の初期化は自動では動かないから気をつけてね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -5913,7 +5955,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_37__check
-        text: コピー保存では保存先と名前を確かめて、元の作品と区別しよう。作品タイトルの変更と保存先の改名は別の操作で、ブラウザー・Desktop・GitHubで改名できる範囲が違うんだ。
+        text: コピー保存では保存先と名前を確かめて、元の作品と区別しよう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: chapter_37__rename-explain
+        text: 作品タイトル（人に見せるときの名前）の変更と保存先の改名は別の操作だよ。改名できる範囲は、ブラウザー・Desktop（パソコンに入れて使うエディター）・GitHub（作品をネット上に保管・共有するサービス）で違うんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -5996,7 +6044,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_38__example
-        text: 復元ポイントは、エディターがブラウザーに自動で残す記録なんだ。消えることもあるから、作品は自分でも保存しよう。Gitで履歴を残す方法は後の単元で学ぶよ。
+        text: 復元ポイントは、エディターがブラウザーに自動で残す記録なんだ。消えることもあるから、作品は自分でも保存しよう。Git（作品の版を記録する道具）で履歴（いつ・何を変えたかの記録）を残す方法は後の単元で学ぶよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -6155,7 +6203,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_39__example
-        text: 作品タイトルは見せるための名前だよ。保存用の名前は作品フォルダやGitHubのリポジトリの名前に使うから、英数字と「-」「_」「.」で付けよう。
+        text: 作品タイトルは見せるための名前だよ。保存用の名前は作品フォルダやGitHubのリポジトリ（履歴を管理する作品の保管場所）の名前に使うから、英数字と「-」「_」「.」で付けよう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -6196,7 +6244,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_39__entry
-        text: 「ファイル」→「作品のプロパティ」で、作品タイトル・作品概要・作者名・保存用の名前を入れよう。作者名と連絡先はSB3を受け取った人にも見えるから、本名やメールではなくニックネームにしてね。
+        text: 「ファイル」→「作品のプロパティ」で、作品タイトル・作品概要・作者名（作品を作った人として記録される名前）・保存用の名前を入れよう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: chapter_39__author-privacy
+        text: 作者名と連絡先はSB3を受け取った人にも見えるから、本名やメールではなくニックネームにしてね。
         waitFor: advance
     - Moko.say:
         styles:
@@ -6355,7 +6409,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_40__entry
-        text: 拡張コードや素材、ソースデータの格納方式を確かめよう。作品に含めるか参照するかで、条件が変わるんだ。
+        text: 拡張コードや素材、ソースデータ（作品を作り直すもとになるデータ）の格納方式を確かめよう。格納方式は、作品の中に入れるか、ネット上に置いたものを読みに行くかの決め方で、それによって条件が変わるんだ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -6867,7 +6921,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_43__check
-        text: 同じブラウザー内で試すなら、ブラウザー保存を選ぼう。手元のツールと使うなら、対応するフォルダを選んでね。
+        text: 同じブラウザー内で試すなら、ブラウザー保存（作品をブラウザーの中にしまう方法）を選ぼう。手元のツールと使うなら、対応するフォルダを選んでね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -6915,7 +6969,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_44__answer
-        text: そう。どちらの変更も失わないように、差分を見てから選びたい。
+        text: そう。どちらの変更も失わないように、違いを見比べてから選びたい。
         waitFor: advance
     - goto: chapter_44__feature
   chapter_44__feature:
@@ -6944,7 +6998,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_44__capability
-        text: 作品フォルダのファイルと外部の変更を確かめて、編集内容の衝突にも対処できるよ。
+        text: 作品フォルダのファイルと外部の変更を確かめて、編集内容の衝突（同じ所を別々に変えて、どちらを残すか決められない状態）にも対処できるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -7103,13 +7157,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_45__capability
-        text: Gitの変更をブロックの差分で読んで、変えた値や処理を確かめられるよ。
+        text: Gitの変更をブロックの差分（2つの版を比べたときの違い）で読んで、変えた値や処理を確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_45__example
-        text: テキスト上の識別子の違いから読み解かなくても、個数が5から6に変わった場所を探せるんだ。
+        text: テキスト上の識別子（ブロックや変数を見分けるための名前や記号）の違いから読み解かなくても、個数が5から6に変わった場所を探せるんだ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -7145,6 +7199,18 @@ scenes:
           - pura
         stableId: chapter_45__prepare
         text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: chapter_45__branch-explain
+        text: ブランチは、今の版を保ったまま別の変更を試すための作業の流れだよ。mainは、基本になるブランチの名前ね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: chapter_45__commit-explain
+        text: コミットは、変更をGitの履歴に1つの記録として残すことだよ。「ローカル Git」は、手元の変更と履歴を確かめてコミットするパネルなんだ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -7262,7 +7328,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_46__capability
-        text: 変更内容と作者を確かめて、目的ごとにローカルのGit履歴へ記録できるよ。
+        text: 変更内容と作者を確かめて、目的ごとにローカル（自分のパソコンの中）のGit履歴へ記録できるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -7309,7 +7375,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_46__entry
-        text: ブランチのボタン「main ▾」から「ローカル Git を開く」→「保存のコミット」を開くよ。記録する変更にチェックを付けて、「コミットメッセージ」を書いたら「コミット」を押そう。
+        text: ブランチのボタン「main ▾」から「ローカル Git を開く」→「保存のコミット」を開くよ。記録する変更にチェックを付けて、「コミットメッセージ」（何を変えたかの説明文）を書いたら「コミット」を押そう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -7344,7 +7410,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_46__check
-        text: 星の変更だけを選んで記録しよう。コミットに残る名前とメールは、プッシュ（push）すると公開されることがあるんだ。メールはGitHubのnoreplyアドレスにすると安心だね。コミットとプッシュは別の操作だよ。
+        text: 星の変更だけを選んで記録しよう。コミットに残る名前とメールは、プッシュ（push：手元の履歴をGitHubへ送ること）すると公開されることがあるんだ。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: chapter_46__noreply-explain
+        text: メールはGitHubのnoreplyアドレスにすると安心だね。これは本当のメールの代わりにGitHubが用意する、返信を受け付けないアドレスだよ。コミットとプッシュは別の操作なんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -7545,7 +7617,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_48__clarify
-        text: チームに見せるリポジトリの公開範囲と、自分の権限は決まっている？
+        text: チームに見せるリポジトリの公開範囲（誰が見られるか）と、自分の権限（見る・書き込むなど、何をしてよいかの許可）は決まっている？
         waitFor: advance
     - Moko.say:
         styles:
@@ -7628,6 +7700,12 @@ scenes:
           - pura
         stableId: chapter_48__entry
         text: まず学校や家のルールと、GitHubを使える年齢の条件を確かめよう。そのあと機能ガイドで接続方法を選んで、リポジトリと権限を確認してから認証してね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: chapter_48__auth-explain
+        text: 認証は、使っている人が本人だと確かめて、エディターがGitHubを使えるように許可する手続きだよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -7738,6 +7816,12 @@ scenes:
     - Pura.say:
         styles:
           - pura
+        stableId: chapter_49__sync-explain
+        text: フェッチ（fetch）はGitHubにある新しい履歴を調べて取ってくること、プル（pull）はそれを手元のブランチとファイルに取り込むことだよ。フェッチだけなら手元のファイルは変わらないんだ。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         stableId: chapter_49__capability
         text: フェッチ（fetch）・プル（pull）・プッシュ（push）を使い分けて、手元とGitHubの履歴を同期できるよ。
         waitFor: advance
@@ -7785,6 +7869,12 @@ scenes:
     - Pura.say:
         styles:
           - pura
+        stableId: chapter_49__remote-explain
+        text: リモートは、GitHubのように手元のパソコンの外にあるリポジトリのことだよ。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         stableId: chapter_49__entry
         text: 「リモートの情報を更新（fetch）」で、GitHubにある履歴を確かめられる。「手元のブランチとファイルを更新（pull）」で取り込んだら、「作品を再読込」を押そう。「現在のブランチを送る（push）」を押すと、手元の履歴を送れるんだ。
         waitFor: advance
@@ -7821,7 +7911,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_49__check
-        text: まずフェッチして、GitHubにある履歴を調べよう。手元とGitHubの両方に新しいコミットがあると、エディターではプルできないんだ。そのときはGitHub Desktopで取り込むか、最新のmainからブランチを作り直してね。
+        text: まずフェッチして、GitHubにある履歴を調べよう。手元とGitHubの両方に新しいコミットがあると、エディターではプルできないんだ。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: chapter_49__desktop-explain
+        text: そのときはGitHub Desktopで取り込むか、最新のmainからブランチを作り直してね。GitHub Desktopは、パソコンでGitを操作するためのGitHubのアプリだよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -7904,7 +8000,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_50__example
-        text: レビューする人は、差分とチェック結果を読んで、必要ならSB3を開いて動作を確かめるんだ。レビュー内容を送信する操作と、変更をマージする操作は別だよ。
+        text: レビューする人は、差分とチェック結果を読んで、必要ならSB3を開いて動作を確かめるんだ。レビュー内容を送信する操作と、変更をマージする（ブランチの変更を別のブランチに取り込む）操作は別だよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -7945,7 +8041,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_50__entry
-        text: PRには、変更した処理・確認した操作・期待する結果を書こう。送る前に、対象のリポジトリと取り込み先のブランチ、権限も確かめてね。
+        text: PRには、変更した処理・確認した操作・期待する結果を書こう。送る前に、対象のリポジトリと取り込み先（変更を取り込む相手のブランチで、多くはmain）、権限も確かめてね。
         waitFor: advance
     - Moko.say:
         styles:
@@ -8187,7 +8283,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_52__answer
-        text: 星が6個出ることを確認した版だよ。版名と変更の説明も添えたい。
+        text: 星が6個出ることを確認した版だよ。版の名前と変更の説明も添えたい。
         waitFor: advance
     - goto: chapter_52__feature
   chapter_52__feature:
@@ -8216,7 +8312,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_52__capability
-        text: 配布するコミットを決めて、版名や変更の説明と一緒に作品ファイルを公開できるよ。
+        text: 配布するコミットを決めて、版名（配る版を区別するための名前。例：v1.1.0）や変更の説明と一緒に作品ファイルを公開できるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -8334,7 +8430,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_53__want
-        text: プラとモコが会話画面の外でしゃべってる！ エディターのどこを操作するか、その場所で教えてもらえるの？
+        text: プラとモコが会話の画面の外でしゃべってる！ エディターのどこを操作するか、その場所で教えてもらえるの？
         waitFor: advance
     - Pura.say:
         styles:
@@ -8693,7 +8789,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_55__capability
-        text: AIサービスの入口を設定して、直す範囲と確かめ方を伝えて相談できるよ。
+        text: AIサービス（ChatGPTやClaudeのように、質問や依頼に応えて作業を手伝うAI）の入口を設定して、直す範囲と確かめ方を伝えて相談できるよ。
         waitFor: advance
     - Pura.say:
         styles:

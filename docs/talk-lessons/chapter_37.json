@@ -195,7 +195,22 @@
         {
           "id": "check",
           "actor": "pura",
-          "text": "コピー保存では保存先と名前を確かめて、元の作品と区別しよう。作品タイトルの変更と保存先の改名は別の操作で、ブラウザー・Desktop・GitHubで改名できる範囲が違うんだ。",
+          "text": "コピー保存では保存先と名前を確かめて、元の作品と区別しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "rename-explain",
+          "actor": "pura",
+          "text": "作品タイトル（人に見せるときの名前）の変更と保存先の改名は別の操作だよ。改名できる範囲は、ブラウザー・Desktop（パソコンに入れて使うエディター）・GitHub（作品をネット上に保管・共有するサービス）で違うんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",

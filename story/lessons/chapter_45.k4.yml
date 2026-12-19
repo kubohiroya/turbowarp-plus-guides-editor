@@ -55,12 +55,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: Gitの変更をブロックの差分で読んで、変えた値や処理を確かめられるよ。
+        text: Gitの変更をブロックの差分（2つの版を比べたときの違い）で読んで、変えた値や処理を確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: テキスト上の識別子の違いから読み解かなくても、個数が5から6に変わった場所を探せるんだ。
+        text: テキスト上の識別子（ブロックや変数を見分けるための名前や記号）の違いから読み解かなくても、個数が5から6に変わった場所を探せるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -79,6 +79,16 @@ scenes:
         styles: [pura]
         stableId: prepare
         text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: branch-explain
+        text: ブランチは、今の版を保ったまま別の変更を試すための作業の流れだよ。mainは、基本になるブランチの名前ね。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: commit-explain
+        text: コミットは、変更をGitの履歴に1つの記録として残すことだよ。「ローカル Git」は、手元の変更と履歴を確かめてコミットするパネルなんだ。
         waitFor: advance
     - Pura.say:
         styles: [pura]

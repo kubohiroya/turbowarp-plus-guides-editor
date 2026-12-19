@@ -42,7 +42,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: 星が6個出ることを確認した版だよ。版名と変更の説明も添えたい。
+        text: 星が6個出ることを確認した版だよ。版の名前と変更の説明も添えたい。
         waitFor: advance
     - goto: feature
   feature:
@@ -55,7 +55,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 配布するコミットを決めて、版名や変更の説明と一緒に作品ファイルを公開できるよ。
+        text: 配布するコミットを決めて、版名（配る版を区別するための名前。例：v1.1.0）や変更の説明と一緒に作品ファイルを公開できるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]

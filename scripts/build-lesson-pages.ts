@@ -3,12 +3,17 @@ import {readFile, writeFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {prepareDiagrams} from './diagram-index.mjs';
 import {createHash} from 'node:crypto';
+import {analyse, glossaryPage, lineAnchor, linkGuidePage, linkTerms, readGlossary, readGuidePages, targetScript, targetStyle, writeScriptPages, type Analysis, type Glossary} from './glossary.ts';
 const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const style = 'body{font:16px/1.8 system-ui,sans-serif;background:#f3f5fa;color:#263044;margin:0}main{max-width:960px;margin:auto;padding:24px}article{background:white;border:1px solid #d8dce7;border-radius:12px;padding:20px;margin:18px 0}h1{font-size:26px}h2{font-size:20px}a{color:#584087}a:focus-visible{outline:3px solid #7051b5}nav,a[data-project]{display:block;margin:12px 0}a[data-project]{padding:8px 12px;background:#eee8ff;border-radius:6px}details{margin-top:12px}li{margin:6px 0}#contents{background:white;border:1px solid #d8dce7;border-radius:12px;padding:8px 20px 16px}#contents h3{font-size:17px;margin:18px 0 4px}';
 const editorHref = (project: string) => 'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=' + encodeURIComponent(project);
 const localLinks = `<script>const editor=new URL(location.href).searchParams.get('editor');if(editor&&['127.0.0.1','localhost'].includes(location.hostname)){const base=new URL(editor,location.href);if(base.protocol==='http:'&&['127.0.0.1','localhost'].includes(base.hostname)){for(const a of document.querySelectorAll('[data-project],[data-lesson]')){const u=new URL(base);u.searchParams.set('lang','ja');if(a.dataset.project){u.searchParams.set('autoplay','1');u.searchParams.set('screen','editor');}u.searchParams.set(a.dataset.project?'project_url':'twPlusLesson',new URL(a.dataset.project||a.dataset.lesson,location.href).href);a.href=u.href;}for(const a of document.querySelectorAll('[data-catalog]'))a.href=a.href+(a.href.includes('?')?'&':'?')+'editor='+encodeURIComponent(base.href);for(const a of document.querySelectorAll('[data-course]')){const u=new URL('../specialists/'+a.dataset.course+'/talk-lessons/',location.href);u.searchParams.set('editor',base.href);a.href=u.href;}}}</script>`;
-const page = (title: string, body: string) => `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escape(title)}</title><style>${style}</style><main>${body}</main>${localLinks}</html>\n`;
-const transcript = (sections: any[], withLinks = true) => sections.map(s => `<h3>${escape(s.title)}</h3><ol>${s.steps.map((step: any) => `<li><strong>${step.actor === 'pura' ? 'プラ' : 'モコ'}</strong>：${escape(step.text).replaceAll('\n', '<br>')}${withLinks && step.links?.length ? '<p>' + step.links.map((link: any) => `<a href="${escape(link.url)}">${escape(link.label)}</a>`).join(' · ') + '</p>' : ''}</li>`).join('')}</ol>`).join('');
+const page = (title: string, body: string) => `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escape(title)}</title><style>${style}${targetStyle}</style><main>${body}</main>${localLinks}${targetScript}</html>\n`;
+const transcript = (sections: any[], withLinks = true, unit = '', terms?: {glossary: Glossary; analysis: Analysis}) => {
+    const inScope = terms && (!terms.glossary.scope.units || terms.glossary.scope.units.includes(unit));
+    // 場面ごとに、最初に出てきた用語を索引へリンクする（途中の場面から読む人のため）。
+    return sections.map((s, i, _all, seen = new Set<string>()) => `<h3>${escape(s.title)}</h3><ol>${s.steps.map((step: any) => `<li${inScope ? ` id="${escape(lineAnchor(unit, step.id))}"` : ''}><strong>${step.actor === 'pura' ? 'プラ' : 'モコ'}</strong>：${inScope ? linkTerms(step.text, unit, step.id, (terms!.analysis.sceneBase.get(unit) ?? 0) + i + 1, seen, terms!.glossary, terms!.analysis, '../glossary.html') : escape(step.text).replaceAll('\n', '<br>')}${withLinks && step.links?.length ? '<p>' + step.links.map((link: any) => `<a href="${escape(link.url)}">${escape(link.label)}</a>`).join(' · ') + '</p>' : ''}</li>`).join('')}</ol>`).join('');
+};
 
 export async function buildLessonPages(root: string, course: any, lessons: any[]) {
     const output = path.join(root, 'docs/talk-lessons');
@@ -20,11 +25,16 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     for (const {entry, manifest} of lessons) await writeFile(path.join(output, entry.file),
         JSON.stringify({...manifest, diagrams: diagrams.byId.get(entry.id)}, null, 2) + '\n');
     const instructions = '<p>作品を開くと、練習用スプライトのコードと実行画面が並び、プラとモコの会話が始まります。ステージをクリックして次のセリフへ進みます。ステージにポインターを置いて Space キーを押すと、一時停止と再生を切り替えられます。会話の指示に沿って、練習用スプライトのコードで操作を試してください。プラとモコはPlus Editorの新レイアウトで案内します。旧レイアウトで開いたときは「切り替えて続ける」を選びます。初回から、左右の矢印キーで説明を、上下の矢印キーで場面を行き来できます。コードの編集中は、ステージをクリックして会話を進めてください。説明を飛ばしても、練習の操作は完了になりません。</p>';
+    const glossary = await readGlossary(root);
+    const guidePages = glossary.scope.guidePages ?? [];
+    const analysis = analyse(glossary, lessons, await readGuidePages(root, guidePages));
+    if (analysis.problems.length) console.warn('用語索引の検査：\n  ' + analysis.problems.join('\n  '));
+    const terms = {glossary, analysis};
     const native = (item: any) => `<a data-project="${escape(item.project)}" href="${editorHref(publicRoot + '/work/' + item.id + '-4.0.sb3')}">${escape(item.title)}を開いて始める</a>`;
-    const cards = index.map((item: any, i: number) => `<article id="chapter-${String(i + 1).padStart(2, '0')}"><h2>${i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}<details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="${escape(item.script)}">DSL台本</a></li><li><a href="${escape(item.project)}" download>作品を保存</a></li><li><a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a></li></ul></details><details><summary>会話と操作手順を読む</summary>${transcript(lessons[i].manifest.sections)}</details></article>`).join('\n');
+    const cards = index.map((item: any, i: number) => `<article id="chapter-${String(i + 1).padStart(2, '0')}"><h2>${i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}<details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="${escape(item.script)}">DSL台本</a></li><li><a href="${escape(item.project)}" download>作品を保存</a></li><li><a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a></li></ul></details><details><summary>会話と操作手順を読む</summary>${transcript(lessons[i].manifest.sections, true, item.id, terms)}</details></article>`).join('\n');
     const courses = JSON.parse(await readFile(path.join(root, 'story/specialist-courses.json'), 'utf8'));
     const catalog = `専門${courses.length}講座・${courses.reduce((sum: number, item: any) => sum + item.units, 0)}単元`;
-    const nav = course.id === 'intro' ? `<nav><a data-catalog href="specialists.html">${catalog}</a> · <a href="../features/">機能ガイド</a></nav>` : '<nav><a href="../index.html">講座の補足資料</a></nav>';
+    const nav = course.id === 'intro' ? `<nav><a data-catalog href="specialists.html">${catalog}</a> · <a href="../features/">機能ガイド</a> · <a href="../glossary.html">用語索引</a></nav>` : '<nav><a href="../index.html">講座の補足資料</a></nav>';
     // The page opens with the course's table of contents, grouped by topic; each unit's work and
     // conversation follow below under the same #chapter-NN anchors that other pages link to.
     const topics: {topic: string, items: {item: any, number: number}[]}[] = [];
@@ -44,9 +54,16 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     await writeFile(path.join(root, 'docs/index.html'), page(course.title,
         `<h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p>
         <nav><a href="features/">機能ガイドを開く</a> · <a href="features/index.en.html" lang="en" hreflang="en">Read the feature guide in English</a><br>
-        <a data-catalog href="talk-lessons/index.html">入門56単元の会話と操作手順</a> · <a data-catalog href="talk-lessons/specialists.html">${catalog}</a></nav>
+        <a data-catalog href="talk-lessons/index.html">入門56単元の会話と操作手順</a> · <a data-catalog href="talk-lessons/specialists.html">${catalog}</a> · <a href="glossary.html">用語索引</a></nav>
         ${diagrams.html('talk-lessons/')}`));
     if (course.id === 'intro') await linkFeatureGuide(root, lessons, index, publicRoot);
+    // 用語索引：台本ページ、索引ページ、機能ガイドの用語リンク。
+    const unitHref = (unit: string) => editorHref(publicRoot + '/work/' + unit + '-4.0.sb3').replaceAll('&amp;', '&');
+    const chapterOf = (unit: string) => index.findIndex((item: any) => item.id === unit) + 1;
+    await writeScriptPages(root, lessons, glossary, unitHref, style);
+    const guide = await readGuidePages(root, guidePages);
+    await writeFile(path.join(root, 'docs/glossary.html'), glossaryPage(glossary, analysis, unitHref, chapterOf, style, guide));
+    for (const page of guide) await writeFile(page.file, linkGuidePage(page, analysis, page.page ? '../../glossary.html' : '../glossary.html'));
     await writeFile(path.join(root, 'docs/work', course.legacyName + '-index.html'), page(course.title,
         `<h1>${escape(course.title)}</h1>${instructions}<a data-catalog href="../talk-lessons/">単元ごとの会話と操作手順</a><ol>${workLinks}</ol><a data-project="${course.legacyName}-4.0.sb3" href="${editorHref(publicRoot + '/work/' + course.legacyName + '-4.0.sb3')}">全単元を続けて開く</a>`));
     if (course.id === 'intro') {
@@ -66,12 +83,14 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
     const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
     const sources = ['story/diagrams.tsv', 'story/diagram-frames.json', 'scripts/diagram-index.mjs',
         ...['inputs.mjs', 'render.mjs', 'frames.js', 'illustrations.js', 'sync.mjs', 'check.mjs'].map(s => 'scripts/diagrams/' + s),
-        'story/course.json', ...lessons.flatMap(({entry}: any) => ['story/' + entry.source, 'story/' + entry.presentation]),
+        'story/course.json', 'story/glossary.yml', 'scripts/glossary.ts', ...lessons.flatMap(({entry}: any) => ['story/' + entry.source, 'story/' + entry.presentation]),
         ...['build-talk-lessons.ts', 'build-talk-assets.ts', 'build-lesson-pages.ts', 'lesson-dsl.ts'].map(s => 'scripts/' + s),
         ...['pura-explain.png', 'moko-think.png', 'moko-celebrate.png'].map(s => 'story/assets/' + s),
         ...(course.id === 'intro' ? ['story/specialist-courses.json', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
             ['scripts/talk-sprite-builder.ts', 'scripts/talk-star-practice.ts', 'exercises/talk/practice.ts', ...course.extraSources])];
-    const files = ['diagram-index.js', 'diagram-index.css', 'index.json', 'index.html', ...(course.id === 'intro' ? ['specialists.html', '../index.html'] : ['../index.html', 'practice-checks.json']),
+    const glossary = await readGlossary(root);
+    const files = ['diagram-index.js', 'diagram-index.css', 'index.json', 'index.html', '../glossary.html', ...lessons.filter(({entry}: any) => !glossary.scope.units || glossary.scope.units.includes(entry.id)).map(({entry}: any) => 'scripts/' + entry.id + '.html'),
+        ...(glossary.scope.guidePages ?? []).map(page => '../features/' + page + '/index.html'), ...(course.id === 'intro' ? ['specialists.html', '../index.html'] : ['../index.html', 'practice-checks.json']),
         ...lessons.map(({entry}: any) => entry.file), ...(await readdir(path.join(output, 'assets'))).map(file => 'assets/' + file)];
     await writeFile(path.join(output, 'build-manifest.json'), JSON.stringify({version: 1, issue: 'kubohiroya/turbowarp-plus-guides-intro#5',
         course: course.id, lessons: lessons.length,

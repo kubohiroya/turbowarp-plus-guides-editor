@@ -77,6 +77,21 @@
       "title": "機能",
       "steps": [
         {
+          "id": "sync-explain",
+          "actor": "pura",
+          "text": "フェッチ（fetch）はGitHubにある新しい履歴を調べて取ってくること、プル（pull）はそれを手元のブランチとファイルに取り込むことだよ。フェッチだけなら手元のファイルは変わらないんだ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "capability",
           "actor": "pura",
           "text": "フェッチ（fetch）・プル（pull）・プッシュ（push）を使い分けて、手元とGitHubの履歴を同期できるよ。",
@@ -143,6 +158,21 @@
           }
         },
         {
+          "id": "remote-explain",
+          "actor": "pura",
+          "text": "リモートは、GitHubのように手元のパソコンの外にあるリポジトリのことだよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "entry",
           "actor": "pura",
           "text": "「リモートの情報を更新（fetch）」で、GitHubにある履歴を確かめられる。「手元のブランチとファイルを更新（pull）」で取り込んだら、「作品を再読込」を押そう。「現在のブランチを送る（push）」を押すと、手元の履歴を送れるんだ。",
@@ -195,7 +225,22 @@
         {
           "id": "check",
           "actor": "pura",
-          "text": "まずフェッチして、GitHubにある履歴を調べよう。手元とGitHubの両方に新しいコミットがあると、エディターではプルできないんだ。そのときはGitHub Desktopで取り込むか、最新のmainからブランチを作り直してね。",
+          "text": "まずフェッチして、GitHubにある履歴を調べよう。手元とGitHubの両方に新しいコミットがあると、エディターではプルできないんだ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "desktop-explain",
+          "actor": "pura",
+          "text": "そのときはGitHub Desktopで取り込むか、最新のmainからブランチを作り直してね。GitHub Desktopは、パソコンでGitを操作するためのGitHubのアプリだよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",

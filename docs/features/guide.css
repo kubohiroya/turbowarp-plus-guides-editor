@@ -67,3 +67,13 @@ pre { overflow-x:auto; background:var(--panel); border:1px solid var(--line); bo
 .guide-lesson .alt-use { margin:6px 0 2px; }
 .guide-lesson .alt-use summary { cursor:pointer; font-size:.95em; color:var(--muted); }
 .guide-lesson .alt-use ul { margin:4px 0 4px 1.2em; padding:0; }
+
+/* このガイドで使うことば */
+.words dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 16px; margin:8px 0 16px; }
+.words dt { font-weight:bold; }
+.words dd { margin:0; }
+@media (max-width: 560px) { .words dl { grid-template-columns:1fr; } .words dd { margin:0 0 6px 1em; } }
+
+/* 用語索引へのリンク（npm run build:talk が付け直す） */
+a.term[data-glossary] { color:inherit; text-decoration:underline dotted #7051b5 2px; text-underline-offset:3px; }
+dfn[data-glossary] { font-style:normal; font-weight:bold; }

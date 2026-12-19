@@ -37,7 +37,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: 毎回同じ初期値から、同じ操作の結果を確かめたいのかな？
+        text: 毎回同じ初期値（始める前に変数へ入れておく最初の値）から、同じ操作の結果を確かめたいのかな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -60,7 +60,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 例えば、得点0から加点を一度呼んだら、結果は10になると期待するんだ。1つのテストで確かめる期待を、短く名前にしよう。
+        text: 例えば、得点0から加点を一度呼んだら、結果は10になると期待するんだ。この「こうなるはず」の値を期待値と言うよ。1つのテストで確かめる期待を、短く名前にしよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -83,7 +83,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: TurboWarp-Testのテストハットに名前を付けて、準備、操作、確かめるブロックを書こう。
+        text: TurboWarp-Testのテストハット（1つのテストの始まりを表すハットブロック）に名前を付けて、準備、操作、確かめるブロックを書こう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -101,7 +101,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 得点0から2回呼んで、20と比べよう。テスト用の実行では、緑の旗の初期化は自動では動かないから気をつけてね。
+        text: 得点0から2回呼んで、20と比べよう。テスト用の実行では、緑の旗（作品の実行を始めるボタン）の初期化は自動では動かないから気をつけてね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

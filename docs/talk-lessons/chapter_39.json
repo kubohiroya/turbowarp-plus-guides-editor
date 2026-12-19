@@ -94,7 +94,7 @@
         {
           "id": "example",
           "actor": "pura",
-          "text": "作品タイトルは見せるための名前だよ。保存用の名前は作品フォルダやGitHubのリポジトリの名前に使うから、英数字と「-」「_」「.」で付けよう。",
+          "text": "作品タイトルは見せるための名前だよ。保存用の名前は作品フォルダやGitHubのリポジトリ（履歴を管理する作品の保管場所）の名前に使うから、英数字と「-」「_」「.」で付けよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -145,7 +145,7 @@
         {
           "id": "entry",
           "actor": "pura",
-          "text": "「ファイル」→「作品のプロパティ」で、作品タイトル・作品概要・作者名・保存用の名前を入れよう。作者名と連絡先はSB3を受け取った人にも見えるから、本名やメールではなくニックネームにしてね。",
+          "text": "「ファイル」→「作品のプロパティ」で、作品タイトル・作品概要・作者名（作品を作った人として記録される名前）・保存用の名前を入れよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -166,6 +166,21 @@
               "url": "../features/save/#project-uri"
             }
           ]
+        },
+        {
+          "id": "author-privacy",
+          "actor": "pura",
+          "text": "作者名と連絡先はSB3を受け取った人にも見えるから、本名やメールではなくニックネームにしてね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
         },
         {
           "id": "try",
