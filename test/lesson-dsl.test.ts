@@ -18,13 +18,39 @@ const navigation = {ArrowLeft: 'history.previousAction', ArrowRight: 'navigation
 const sha = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
 const readJSON = async (file: string) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
 
+test('both indexes present the same GIFs and captions as the help dialog', async () => {
+    const items = (await readJSON('docs/talk-lessons/index.json')).lessons;
+    const units = await Promise.all(items.map((item: any) => readJSON('docs/talk-lessons/' + item.file)));
+    for (const prefix of ['talk-lessons/', '']) {
+        const file = prefix ? 'docs/index.html' : 'docs/talk-lessons/index.html';
+        const html = await readFile(path.join(root, file), 'utf8');
+        const data = JSON.parse(html.match(/<script type="application\/json">(.+?)<\/script>/)![1]!);
+        assert.equal(data.length, units.length);
+        assert.doesNotMatch(html, /di-play|di-bar|di-cycle|data-frame=|GIF保存/);
+        for (const [i, unit] of units.entries()) {
+            const anchor = '#chapter-' + String(i + 1).padStart(2, '0');
+            assert.ok(html.includes('class="di-unit" href="' + (prefix ? prefix + 'index.html' : '') + anchor + '"'));
+            assert.deepEqual(data[i], unit.diagrams.map((d: any) => ({
+                ...d, src: prefix + d.src
+            })));
+        }
+    }
+});
+
 test('all unit conversations are generated from the editable DSL', async () => {
     assert.equal(lessons.length, course.id === 'intro' ? 56 : 6);
     const page = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
     assert.doesNotMatch(page, /twPlusStandardLayout/);
     assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length);
     for (const {entry, document, manifest} of lessons) {
-        assert.deepEqual(await readJSON('docs/talk-lessons/' + entry.file), manifest);
+        const {diagrams, ...conversation} = await readJSON('docs/talk-lessons/' + entry.file);
+        assert.deepEqual(conversation, manifest);
+        assert.deepEqual(diagrams.map((d: any) => d.category), ['仕組み', '用語', 'Plus Editorの操作', 'FAQ']);
+        for (const [mode, diagram] of diagrams.entries()) {
+            assert.equal(diagram.src, 'assets/diagram-' + entry.id + '-' + mode + '.gif');
+            assert.equal(diagram.captions.length, 3);
+            assert.ok(diagram.title && diagram.description && diagram.captions.every((line: string) => line.trim()));
+        }
         assert.deepEqual(document.controls.keymaps.tutorial, navigation);
         assert.deepEqual(Object.keys(document.actors), ['Pura', 'Moko', 'Heading']);
         for (const id of sectionIds) {
@@ -97,7 +123,7 @@ test('shared practice blocks and broadcast receivers retain matching references 
     assert.equal(fixture.blocks.hat.next, 'send');
 });
 
-test('every SB3 embeds its exact source, source-first workspace, direct start and only real actors/practice', async () => {
+test('every SB3 starts on practice blocks beside the stage and keeps its editable source', async () => {
     const build = await readJSON('docs/work/dsl-build-manifest.json');
     assert.equal(build.artifacts.length, lessons.length + 1);
     for (const artifact of build.artifacts) {
@@ -137,6 +163,18 @@ test('every SB3 embeds its exact source, source-first workspace, direct start an
         }
         const workspace = JSON.parse(strFromU8(files['tw-plus/workspace.json']));
         assert.deepEqual(workspace, lessonWorkspace(project, 'kamishibai-dsl4', 'file:' + sourceName, project.targets[1].name));
+        const layout = workspace.slices.workspace;
+        const [code, stageView] = layout.grid.root.data.map((leaf: any) => leaf.data);
+        assert.equal(layout.activeGroup, code.id);
+        assert.deepEqual(code.views, ['lesson-source', 'lesson-practice']);
+        assert.equal(code.activeView, 'lesson-practice', artifact.filename);
+        assert.equal(layout.editingView, code.activeView);
+        assert.deepEqual(layout.panels[code.activeView], {
+            kind: 'sprite', name: project.targets[1].name, stage: false, section: 0,
+            pane: {code: {scale: 0.675, x: 0, y: 50}}
+        });
+        assert.ok(Object.values(project.targets[1].blocks).some((block: any) => block.topLevel));
+        assert.equal(stageView.activeView, 'tw-plus-stage-display');
         const stage = project.targets[0];
         assert.equal(stage.blocks.titleFlagShow.opcode, 'kubohiroyakamishibai4_kubohiroyakamishibairuntime4__startStory');
         const waits = Object.values(stage.blocks).filter((b: any) => b.opcode === 'kubohiroyaeditorguide_showAndWait');

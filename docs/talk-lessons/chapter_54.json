@@ -258,5 +258,51 @@
         }
       ]
     }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "案内付きの作品を作る",
+      "description": "Guideブロックで操作場所と待つ操作を指定し、結果に応じて案内を続けられます。",
+      "src": "assets/diagram-chapter_54-0.gif",
+      "captions": [
+        "案内を出す場所を決める",
+        "利用者がそこで操作する",
+        "指定した操作を検出して先へ進む"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "操作待ち",
+      "description": "指定した操作が起きるまで待つ仕組み。説明を読んだだけでは操作完了にならない。",
+      "src": "assets/diagram-chapter_54-1.gif",
+      "captions": [
+        "操作待ちとは？",
+        "指定した操作が起きるまで待つ仕組み",
+        "説明を読んだだけでは操作完了にならない"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "案内付きの作品を作る（操作手順）",
+      "description": "「エディター案内」ブロックを置く → 対象にcode.workspaceを指定する → 操作にevent:workspace.changedを指定する",
+      "src": "assets/diagram-chapter_54-2.gif",
+      "captions": [
+        "「エディター案内」ブロックを置く",
+        "対象にcode.workspaceを指定する",
+        "操作にevent:workspace.changedを指定する"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "説明を進めても完了しない？",
+      "description": "コードを変える操作を待っている。案内先で練習用のブロックを編集しよう。",
+      "src": "assets/diagram-chapter_54-3.gif",
+      "captions": [
+        "説明を進めても完了しない？",
+        "コードを変える操作を待っている",
+        "案内先で練習用のブロックを編集しよう"
+      ]
+    }
   ]
 }

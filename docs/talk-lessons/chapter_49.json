@@ -242,5 +242,51 @@
         }
       ]
     }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "手元とGitHubを同期する",
+      "description": "フェッチ（fetch）・プル（pull）・プッシュ（push）を使い分け、手元とGitHubの履歴を同期できます。",
+      "src": "assets/diagram-chapter_49-0.gif",
+      "captions": [
+        "fetchで相手の履歴を調べる",
+        "pullで手元に取り込む",
+        "pushで自分の記録を送る"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "fetch",
+      "description": "GitHub側の履歴の情報を取る操作。作業中のファイルはそのまま保たれる。",
+      "src": "assets/diagram-chapter_49-1.gif",
+      "captions": [
+        "fetchとは？",
+        "GitHub側の履歴の情報を取る操作",
+        "作業中のファイルはそのまま保たれる"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "手元とGitHubを同期する（操作手順）",
+      "description": "「リモートの情報を更新」で履歴を見る → 取り込むならpullして作品を再読込する → 送るなら送信先を確認してpushする",
+      "src": "assets/diagram-chapter_49-2.gif",
+      "captions": [
+        "「リモートの情報を更新」で履歴を見る",
+        "取り込むならpullして作品を再読込する",
+        "送るなら送信先を確認してpushする"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "fetch後も画面が変わらない？",
+      "description": "履歴の確認だけでは作品は切り替わらない。取り込む変更を確認してpullと再読込をしよう。",
+      "src": "assets/diagram-chapter_49-3.gif",
+      "captions": [
+        "fetch後も画面が変わらない？",
+        "履歴の確認だけでは作品は切り替わらない",
+        "取り込む変更を確認してpullと再読込をしよう"
+      ]
+    }
   ]
 }
