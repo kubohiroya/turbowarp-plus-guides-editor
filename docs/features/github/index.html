@@ -87,7 +87,7 @@
 <p>移行期間にScratchでも編集を続ける場合や、Scratch側の作品ページの扱いは、<a href="https://github.com/kubohiroya/turbowarp-plus-project-folder-starter/blob/main/README.ja.md">移行の手順</a>で説明しています。</p>
 <p><a href="https://github.com/kubohiroya/turbowarp-plus-project-folder-starter">turbowarp-plus-project-folder-starter</a> · <a href="../git/#sb3-toolchain">sb3-toolchainの作品フォルダ</a></p>
 
-</section>
+<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_48-4.0.sb3">プラとモコの講座「GitHubへ作品を持っていく」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-48">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_48.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_48-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_48.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 
 <section id="flow">
 
@@ -116,7 +116,7 @@
 </ol>
 <p>エージェントには、保存前の作業ツリーを書き換えないこと、<code>project.source.json</code>を変えたら<code>sb3-toolchain check</code>を通すこと、マージやリリースは頼まれたときだけ行うことを、リポジトリの<code>AGENTS.md</code>で伝えます。Project Starter 0.2.0以降は、<code>AGENTS.md</code>と、Claude Codeにそれを読ませる<code>CLAUDE.md</code>を作ります。それより前に作ったリポジトリには、<a href="https://github.com/kubohiroya/turbowarp-plus-project-folder-starter/blob/main/templates/ja/AGENTS.md">AGENTS.mdのテンプレート</a>を写し、<code>__TOOLCHAIN_VERSION__</code>などをsb3-toolchainの版に置き換えて置きます。</p>
 
-</section>
+<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_47-4.0.sb3">プラとモコの講座「別のアイデアを試す」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-47">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_47.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_47-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_47.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 
 <section id="issue">
 
@@ -204,7 +204,7 @@ git config --local user.email "you@example.com"</code></pre>
 <h3 id="check-project">検査結果とSB3を確認する</h3>
 <p>Project Folder Starterのワークフローを含むリポジトリでプルリクエストを作ると、Actionsの「Check project」が作品フォルダを検査し、SB3を作ります。プルリクエストの「Checks」→「Check project」→「Summary」の「Artifacts」からSB3をダウンロードし、TurboWarpかエディターで開いて、書いた確かめ方のとおりに動くかを試せます。</p>
 
-</section>
+<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_50-4.0.sb3">プラとモコの講座「変更を見てもらう」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-50">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_50.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_50-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_50.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 
 <section id="merge">
 
@@ -237,7 +237,7 @@ git config --local user.email "you@example.com"</code></pre>
 <p><a href="../git/#pull-request-review">プルリクエストをスクリプト単位でレビューする</a></p>
 
 <h3 id="after-merge">マージ後の版をEditorで開き直す</h3><ol><li>マージ済みのPRを開き、取り込み先のブランチとマージコミットを確認します。必要に応じてPR情報を読み直します。</li><li>作品を停止し、作業中の変更を保存・記録します。取り込み先のブランチへ切り替え、fetch・pullで更新します。履歴が分岐している場合は、理由を確認してから解決します。</li><li>作品を再読み込みし、Editorで開いた版のブランチとコミットを確かめます。マージ後にブランチが進んでいる場合は、マージコミット・手元のブランチ・開いた版を区別します。作品の動作も確認してください。</li></ol><p>GitHubでマージ済みでも、Editorに表示中の作品が自動でその版へ置き換わるわけではありません。</p>
-</section>
+<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_51-4.0.sb3">プラとモコの講座「確認して変更を取り込む」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-51">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_51.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_51-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_51.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 
 <section id="release">
 
@@ -259,7 +259,7 @@ git config --local user.email "you@example.com"</code></pre>
 <p>版の名前は、不具合の修正だけなら最後の数字（<code>v1.0.1</code>）、遊べることが増えたら真ん中の数字（<code>v1.1.0</code>）を上げると、遊ぶ人に変更の大きさが伝わります。</p>
 <p><a href="../save/">保存して配布する</a></p>
 
-</section>
+<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_52-4.0.sb3">プラとモコの講座「作品の版を公開する」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-52">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_52.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_52-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_52.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 
 <section id="trouble">
 
