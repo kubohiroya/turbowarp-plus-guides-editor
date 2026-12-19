@@ -12,10 +12,16 @@
     const normalize = s => s.normalize('NFKC').toLowerCase();
     let mode = 0;
 
+    // Some courses use the three captions in sequence as the description.
+    function setTranscript(card, item, show) {
+        card.transcript.hidden = !show;
+        card.description.hidden = show && item.description === item.captions.join(' → ');
+    }
+
     // Keep the unit link live when the diagram is unavailable. Draw only the
     // first frame for reduced motion, and expose all captions in reading order.
     function display(card) {
-        const {view, transcript, node} = card;
+        const {view, node} = card;
         view.replaceChildren();
         if (!card.visible || node.hidden) return;
         const item = units[card.index][mode];
@@ -26,7 +32,7 @@
         image.onerror = () => {
             if (!view.contains(image)) return;
             view.textContent = '図を読み込めないため字幕を表示します。';
-            transcript.hidden = false;
+            setTranscript(card, item, true);
         };
         image.onload = () => {
             if (!view.contains(image) || !motion.matches) return;
@@ -53,7 +59,7 @@
         const view = node.querySelector('.di-view');
         view.hidden = false;
         return {node, index, view, link, visible: false, transcript: node.querySelector('ol'),
-            words: normalize(text.join(' '))};
+            description: node.querySelector('.di-desc'), words: normalize(text.join(' '))};
     });
 
     function select(index) {
@@ -65,9 +71,9 @@
             const {node, transcript, link} = card;
             const item = units[card.index][mode];
             node.querySelector('h3').textContent = item.title;
-            node.querySelector('.di-desc').textContent = item.description;
+            card.description.textContent = item.description;
             link.querySelector('.di-name').hidden = mode === 0 || mode === 2;
-            transcript.hidden = !motion.matches;
+            setTranscript(card, item, motion.matches);
             transcript.replaceChildren(...item.captions.map(caption => {
                 const li = document.createElement('li');
                 li.textContent = caption;
