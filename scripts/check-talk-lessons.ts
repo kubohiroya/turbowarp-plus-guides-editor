@@ -11,6 +11,19 @@ const output = path.join(root, 'docs/talk-lessons');
 const read = async (file: string) => JSON.parse(await readFile(file, 'utf8'));
 const index = await read(path.join(output, 'index.json'));
 assert.equal(index.lessons.length, 56);
+const courses = await read(path.join(root, 'story/specialist-courses.json'));
+const units = courses.reduce((total: number, item: {units: number}) => total + item.units, 0);
+const label = `専門${courses.length}講座・${units}単元`;
+const catalog = await readFile(path.join(output, 'specialists.html'), 'utf8');
+assert.equal(new Set(courses.map((item: {id: string}) => item.id)).size, courses.length);
+assert.equal(courses.find((item: {id: string}) => item.id === 'vibe-coding')?.units, 15);
+assert.equal(catalog.match(/data-course="/g)?.length, courses.length);
+for (const {id} of courses) {
+    assert.ok(catalog.includes(`href="https://kubohiroya.github.io/turbowarp-plus-guides-${id}/talk-lessons/"`), id);
+}
+for (const file of ['../index.html', 'index.html', 'specialists.html']) {
+    assert.ok((await readFile(path.join(output, file), 'utf8')).includes(label), file);
+}
 const referenceFiles = new Map<string, string>();
 const sprites = new Set<string>();
 let references = 0, steps = 0;

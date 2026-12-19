@@ -64,7 +64,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
 export async function recordTalkBuild(root: string, course: any, lessons: any[]) {
     const output = path.join(root, 'docs/talk-lessons');
     const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
-    const sources = ['story/diagrams.tsv', 'story/diagram-frames.json', 'scripts/diagram-index.mjs',
+    const sources = ['story/diagrams.tsv', 'story/diagram-frames.json', 'scripts/diagram-index.mjs', 'scripts/diagram-index-view.mjs',
         ...['inputs.mjs', 'render.mjs', 'frames.js', 'illustrations.js', 'sync.mjs', 'check.mjs'].map(s => 'scripts/diagrams/' + s),
         'story/course.json', ...lessons.flatMap(({entry}: any) => ['story/' + entry.source, 'story/' + entry.presentation]),
         ...['build-talk-lessons.ts', 'build-talk-assets.ts', 'build-lesson-pages.ts', 'lesson-dsl.ts'].map(s => 'scripts/' + s),
