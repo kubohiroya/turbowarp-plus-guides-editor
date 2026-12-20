@@ -15,7 +15,7 @@ presentation:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
 variables:
-  title: 作品をフォルダで管理
+  title: 作品をプロジェクトフォルダで管理する
   summary: SB3の作品をフォルダで管理し、ファイルごとの編集やGitを利用できます。
   motivation_title: 動機
   feature_title: 機能
@@ -65,7 +65,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「作品をフォルダで管理」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 開いているSB3をフォルダ形式で保存するには？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,7 +78,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: 練習用のSB3を開いて、ブラウザー内と手元のフォルダのどちらを使うか考えよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -107,7 +107,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 別の編集ツールとファイルを共有するなら、使える保存先を選ぶ必要があるんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

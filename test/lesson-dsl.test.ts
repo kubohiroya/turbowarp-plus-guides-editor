@@ -236,3 +236,18 @@ test('pages name the App release the SB3 is built from', async () => {
         `[Kamishibai App ${version}](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v${version}) · Kamishibai App ${version}`,
     );
 });
+
+test('intro dialogue uses specific questions and takeaways rather than template text', () => {
+    if (course.id !== 'intro') return;
+    for (const lesson of lessons) {
+        for (const step of lesson.manifest.sections.flatMap(section => section.steps)) {
+            assert.doesNotMatch(step.text, /の操作方法を教えて。自分でもエディターを操作して確かめたいな。|操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら|この教材には、練習用の「関数練習」とプラ・モコが入っているよ。/);
+        }
+    }
+    const unit = lessons.find(lesson => lesson.entry.id === 'chapter_03')!;
+    assert.equal(unit.manifest.title, 'エディターの画面構成を知る');
+    const explanation = unit.manifest.sections[1].steps.find(step => step.id === 'capability')!;
+    assert.equal(explanation.actor, 'pura');
+    assert.equal(explanation.stamp.src, 'assets/editor-screen-annotated.svg');
+    assert.ok(explanation.links.some(link => link.url === explanation.stamp.src));
+});

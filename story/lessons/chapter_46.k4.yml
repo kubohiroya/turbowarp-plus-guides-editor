@@ -15,7 +15,7 @@ presentation:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
 variables:
-  title: 意味のある変更を残す
+  title: 変更を目的ごとにコミットする
   summary: 変更内容と作者を確認し、目的ごとにローカルのGit履歴へ記録できます。
   motivation_title: 動機
   feature_title: 機能
@@ -65,7 +65,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「意味のある変更を残す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 二つの修正を別々に記録するには、どう選ぶの？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,7 +78,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: Git管理された練習用コピーで、保存済みの変更と記録したい変更を確認しよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -107,7 +107,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 二人で変更したときは、コミット前に作業区間と参加者、代表者を確かめるね。送信する人の権限も別に確認するよ。
+        text: 一つの目的に関係する変更を選び、内容が伝わるメッセージで記録するんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -65,7 +65,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「長いセリフと数値を入力」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 長い文章を編集する欄と、数値を入れる欄はどう使うの？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,7 +78,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: 「関数練習」のコードを開こう。文字列と数値の入力欄を見つけてね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -88,7 +88,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 練習用の「星を並べる」の個数を変えて、コードの表示を見てみるね。
+        text: 「〇〇と言う」のブロックを練習用コピーに置いて、長い文章を入力してみるね。「星を並べる」の個数も変えて、入力した値と表示を見比べよう。
         waitFor: advance
     - goto: more
   more:
@@ -107,7 +107,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 長い文字列は表示が省略されても値が残るし、数値欄では数字を確かめればいいんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
