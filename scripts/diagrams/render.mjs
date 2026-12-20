@@ -3,7 +3,7 @@ import {chromium} from 'playwright';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {parseDiagrams} from '../diagram-index.mjs';
-import {scripts, renderer, sha, targets} from './inputs.mjs';
+import {scripts, portraits, renderer, sha, targets} from './inputs.mjs';
 
 
 const browser = await chromium.launch({headless: true, args: ['--disable-background-networking']});
@@ -11,6 +11,14 @@ try {
     const pages = await Promise.all(Array.from({length: 4}, async () => {
         const page = await browser.newPage();
         for (const file of scripts) await page.addScriptTag({path: file});
+        await page.evaluate(async images => {
+            for (const [name, data] of Object.entries(images)) {
+                const img = new Image();
+                img.src = 'data:image/png;base64,' + data;
+                await img.decode();
+                actors[name] = img;
+            }
+        }, Object.fromEntries(Object.entries(portraits).map(([k,v]) => [k,v.toString('base64')])));
         return page;
     }));
     for (const folder of targets) {
@@ -36,7 +44,8 @@ try {
                     records.set(spec.src, cached);
                     continue;
                 }
-                const {gif, frames} = await page.evaluate(data => renderDiagram(data), spec);
+                const {gif, frames} = await page.evaluate(data => renderDiagram(data), spec)
+                    .catch(error => { throw new Error(spec.src + ': ' + error.message); });
                 const bytes = Buffer.from(gif, 'base64');
                 await writeFile(file, bytes);
                 records.set(spec.src, {input, sha256: sha(bytes), frames});

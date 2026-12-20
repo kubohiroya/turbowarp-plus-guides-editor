@@ -11,18 +11,23 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 export function parseDiagrams(source) {
     const rows = new Map();
     for (const row of source.trimEnd().split(/\r?\n/).slice(1)) {
-        const [id, icons, ...groups] = row.split('\t');
-        const symbols = icons.split(' ').map(pair => {
-            const [name, text] = pair.split('=');
-            return {name, text};
-        });
-        if (rows.has(id) || !/^[a-zA-Z0-9_-]+$/.test(id) || groups.length !== 4 ||
-            symbols.length !== 3 || symbols.some(s => !s.name || !s.text)) throw Error('Invalid diagram row: ' + id);
-        rows.set(id, groups.map((group, mode) => {
+        const [id, mechanism, overview, term, operation, faq, example, actions, answers, ...extra] = row.split('\t');
+        if (!answers || extra.length || rows.has(id) || !/^[a-zA-Z0-9_-]+$/.test(id))
+            throw Error('Invalid diagram row: ' + id);
+        const artwork = [mechanism, example, actions, answers];
+        rows.set(id, [overview, term, operation, faq].map((group, mode) => {
+            const tokens = artwork[mode].split(' ');
+            const layout = tokens[0].startsWith('@') ? tokens.shift().slice(1) : '';
+            const symbols = tokens.map(pair => {
+                const [name, text, ...rest] = pair.split('=');
+                if (!name || !text || rest.length) throw Error('Invalid illustration: ' + id + ' ' + pair);
+                return {name, text};
+            });
+            if (symbols.length !== [3, 1, 3, 2][mode]) throw Error('Invalid symbol count: ' + id);
             const captions = group.split('/');
             if (captions.length !== 3 || captions.some(c => !c.trim())) throw Error('Invalid captions: ' + id);
             if (mode === 1) captions[0] += 'とは？';
-            return {symbols, mode, captions, src: 'assets/diagram-' + id + '-' + mode + '.gif'};
+            return {layout, symbols, mode, captions, src: 'assets/diagram-' + id + '-' + mode + '.gif'};
         }));
     }
     return rows;
