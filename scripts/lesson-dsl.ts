@@ -48,8 +48,9 @@ export function lessonManifest(document: any, presentation: any) {
             assert.ok(!seen.has(value.stableId), `Duplicate utterance: ${value.stableId}`);
             seen.add(value.stableId);
             const detail = presentation.annotations[value.stableId] ?? {};
-            assert.ok(!('text' in detail || 'actor' in detail || 'id' in detail), 'Speech belongs in the DSL');
+            assert.ok(!('text' in detail || 'actor' in detail || 'id' in detail || 'point' in detail), 'Speech belongs in the DSL');
             return [{id: value.stableId, actor: command.startsWith('Pura.') ? 'pura' : 'moko', text: value.text,
+                ...(value.point !== undefined ? {point: value.point} : {}),
                 placement: presentation.placement, ...detail}];
         });
         assert.equal(transitions, index < sectionIds.length - 1 ? 1 : 0, `${id}: missing section transition`);
