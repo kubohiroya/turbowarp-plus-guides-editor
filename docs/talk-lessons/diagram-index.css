@@ -83,7 +83,18 @@
 #diagram-index :is(img,canvas) { width: 100%; height: auto; display: block; margin: 0; border: 0; border-radius: 0 }
 #diagram-index .di-desc { font-size: .96rem; margin: .75em 0 1em }
 #diagram-index ol { color: #415777; font-size: .9rem; margin: .25em 0 .9em; padding-left: 1.5rem }
-#diagram-index .di-unit { display: block; margin-top: auto; padding-top: .8rem; border-top: 1px solid #e0e7f4; color: var(--di-accent); text-decoration: none; font-weight: 700; font-size: .95rem }
+#diagram-index .di-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .35rem 1rem;
+    margin-top: auto;
+    padding-top: .8rem;
+    border-top: 1px solid #e0e7f4;
+}
+/* Keep the optional reading link above the stretched lesson link. */
+#diagram-index .di-details { position: relative; color: #415777; font-size: .9rem; margin-left: auto; text-underline-offset: .2em }
+#diagram-index .di-unit { display: block; color: var(--di-accent); text-decoration: none; font-weight: 700; font-size: .95rem }
 #diagram-index .di-unit::after { content: ""; position: absolute; inset: 0; border-radius: 16px }
 #diagram-index .di-card:has(.di-unit:hover) { border-color: var(--di-accent) }
 #diagram-index .di-unit:hover { text-decoration: underline }
@@ -94,32 +105,48 @@
     #diagram-index select { min-width: 0; flex: 1 }
 }
 
-/* The two hosts frame the existing course heading on both entry pages. */
-main:has(> #diagram-index) > :is(header,h1:first-child) {
+/* Use the same frame on the course home and the conversation index. */
+body:has(main > #diagram-index) {
+    background: var(--page, #edf3fb);
+    color: var(--ink, #242e49);
+    font: 16px/1.8 system-ui, sans-serif;
+}
+main:has(> #diagram-index) {
+    box-sizing: content-box;
+    max-width: 850px;
+    margin: auto;
+    padding: clamp(16px, 4vw, 40px);
+}
+main:has(> #diagram-index) > [data-guide-up] a {
+    color: var(--link, #3f399e);
+    text-underline-offset: .2em;
+}
+main:has(> #diagram-index) > header {
     text-align: center;
     text-wrap: balance;
-    background: url("assets/pura-explain.png") left center / contain no-repeat,
-        url("assets/moko-think.png") right center / contain no-repeat;
+    background: url("assets/pura-explain.png") left center no-repeat,
+        url("assets/moko-think.png") right center no-repeat;
+    background-size: clamp(60px,10vw,100px) auto;
     padding: .65rem clamp(62px,10vw,112px);
     box-sizing: border-box;
     margin: 0;
     border: none;
     border-radius: 0;
 }
-main:has(> #diagram-index) > h1:first-child {
-    padding-block: 1.2rem;
-    font-size: clamp(1.16rem,3vw,1.75rem);
-    line-height: 1.4;
-}
-main:has(> #diagram-index) > header {
-    background-size: clamp(60px,10vw,100px) auto;
-}
 main:has(> #diagram-index) > header .series { display: none }
-main:has(> #diagram-index) > header h1 { font-size: clamp(1.16rem,3vw,1.75rem); line-height: 1.4 }
-main:has(> #diagram-index) > header p, main:has(> #diagram-index) > h1:first-child + p,
-main:has(> #diagram-index) > h1:first-child ~ nav { margin: .35rem 0; text-align: center; font-size: .96rem }
+main:has(> #diagram-index) > header h1 { margin: .2em 0; font-size: clamp(1.16rem,3vw,1.75rem); line-height: 1.4 }
+main:has(> #diagram-index) > header p { margin: .35rem 0; font-size: .96rem }
+main:has(> #diagram-index) > header + nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .2rem 1rem;
+    margin: .35rem 0;
+    font-size: .92rem;
+}
+main:has(> #diagram-index) > header + nav a { color: var(--link, #3f399e); text-underline-offset: .2em }
 @media (max-width: 620px) {
-    main:has(> #diagram-index) > :is(header,h1:first-child) {
+    main:has(> #diagram-index) > header {
         background-size: 42px auto;
         background-position: left 10px, right 10px;
         padding: .55rem 46px;

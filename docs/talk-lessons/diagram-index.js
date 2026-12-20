@@ -47,14 +47,31 @@
         image.src = item.src;
     }
 
+    // Preview the local SB3 without forwarding the preview URL to a public editor.
+    const local = url => ['localhost','127.0.0.1','[::1]'].includes(url.hostname);
+    const editor = new URL(location.href).searchParams.get('editor');
+    if (editor && local(location) && URL.canParse(editor, location.href)) {
+        const base = new URL(editor, location.href);
+        if (local(base) && ['http:', 'https:'].includes(base.protocol)) {
+            for (const link of root.querySelectorAll('a')) {
+                const url = new URL(link.href);
+                if (link.dataset.diProject) {
+                    const preview = new URL(base);
+                    for (const key of ['mode','readonly','tutorial_url','twPlusLesson','twPlusTutorialPanel'])
+                        preview.searchParams.delete(key);
+                    for (const [key, value] of url.searchParams) preview.searchParams.set(key, value);
+                    preview.searchParams.set('project_url', new URL(link.dataset.diProject, location.href).href);
+                    link.href = preview.href;
+                } else if (url.origin === location.origin) {
+                    url.searchParams.set('editor', base.href);
+                    link.href = url.href;
+                }
+            }
+        }
+    }
+
     const cards = [...root.querySelectorAll('.di-card')].map((node,index) => {
         const link = node.querySelector('.di-unit');
-        const editor = new URL(location.href).searchParams.get('editor');
-        if (editor && ['localhost','127.0.0.1'].includes(location.hostname)) {
-            const url = new URL(link.href);
-            url.searchParams.set('editor', editor);
-            link.href = url.href;
-        }
         const text = units[index].flatMap(item => [item.title,item.description,...item.captions]);
         const view = node.querySelector('.di-view');
         view.hidden = false;
