@@ -18,7 +18,7 @@ inlineStyles:
   keyword: {color: "#1d4ed8", fontWeight: bold}
   important: {fontWeight: bold}
 variables:
-  title: 処理の入口を一覧する
+  title: ハットと関数の一覧からコードを開く
   summary: ハットと関数の一覧から、処理の入口と定義へ移動できます。
   motivation_title: 動機
   feature_title: 機能
@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: 星を並べている処理、どの黄色い帽子から始まるの？
+        text: 星を並べる処理は、どのハットブロックから始まるの？
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -65,12 +65,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 処理を追加するときも、関数の入口が同じ画面にあるんだ。
+        text: ハットブロックは、イベントが起きたときに処理を始めるブロックだよ。関数の定義も同じ一覧から探せるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「処理の入口を一覧する」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: イベントや関数の定義を一覧で探すには、どこを開くの？
         waitFor: advance
     - goto: practice
   practice:
@@ -83,7 +83,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: 「関数練習」のコードを開いて、左端のアイコンを見よう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -112,7 +112,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: ハットは処理が始まるきっかけ、関数の定義は呼び出される処理なんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

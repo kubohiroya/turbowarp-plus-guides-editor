@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "別のスプライトにコピー",
+  "title": "スクリプトを別の対象にコピーする",
   "summary": "選んだスクリプトを別のスプライトやステージへコピーできます。",
   "sections": [
     {
@@ -89,7 +89,21 @@
               "target": "code.workspace",
               "side": "bottom"
             }
-          }
+          },
+          "textRuns": [
+            "選んだスクリプトを、",
+            {
+              "span": {
+                "text": "別のスプライトやステージ",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "へコピーできるよ。"
+          ]
         },
         {
           "id": "example",
@@ -109,7 +123,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「別のスプライトにコピー」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "元のコードを残したまま、別のスプライトへコピーするには？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +144,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。",
+          "text": "練習用の作品で元のスクリプトとコピー先を選ぼう。元の作品は保存しておいてね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -210,7 +224,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "コピー先でコードだけでなく、変数や関数の参照先も確かめるんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -246,7 +260,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "別のスプライトにコピー",
+      "title": "スクリプトを別の対象にコピーする",
       "description": "選んだスクリプトを別のスプライトやステージへコピーできます。",
       "src": "assets/diagram-chapter_12-0.gif",
       "captions": [
@@ -268,7 +282,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "別のスプライトにコピー（操作手順）",
+      "title": "スクリプトを別の対象にコピーする（操作手順）",
       "description": "自由配置でスクリプトを選ぶ → コピー先のタイルへドラッグする → 受け取った側で参照先を確かめる",
       "src": "assets/diagram-chapter_12-2.gif",
       "captions": [

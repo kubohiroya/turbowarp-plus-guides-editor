@@ -18,7 +18,7 @@ inlineStyles:
   keyword: {color: "#1d4ed8", fontWeight: bold}
   important: {fontWeight: bold}
 variables:
-  title: メッセージの行き先を探す
+  title: メッセージの送信元と受信先を見る
   summary: メッセージの関係図から、送信元と受信先のコードを確認できます。
   motivation_title: 動機
   feature_title: 機能
@@ -65,8 +65,8 @@ scenes:
           - "のコードを確かめられるよ。"
         figure:
           asset: figure_chapter_20
-          alt: "メッセージの行き先を探すの説明図"
-          caption: "メッセージの行き先を探す"
+          alt: "メッセージの送信元と受信先を見る：送信元：メッセージを送る → メッセージ名でつなぐ → 受信先：受け取って処理"
+          caption: "メッセージの送信元と受信先を見る"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -76,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「メッセージの行き先を探す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 送る側と受け取る側をまとめて調べるには、どこを開くの？
         waitFor: advance
     - goto: practice
   practice:
@@ -89,7 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: 練習用コピーで、同じ名前のメッセージを送るブロックと受け取るブロックを用意しよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -99,7 +99,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 講座用スプライトに「ゲームオーバーを送る」と「ゲームオーバーを受け取ったとき」のブロックを置いてから、メッセージパネルで送信元と受信先を確かめてみるね。ブロックをまだ置いていないと、そのメッセージは一覧に出ないんだよね？
+        text: 同じ「ゲームオーバー」という名前で送信と受信のブロックを置き、メッセージパネルでそれぞれの位置を確認してみるね。
         waitFor: advance
     - goto: more
   more:
@@ -118,7 +118,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 同じメッセージ名を使う送信と受信のブロックを、関係図から確かめられるんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

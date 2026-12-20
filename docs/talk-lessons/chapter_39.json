@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "作品に情報を添える",
+  "title": "作品のタイトル・作者・説明を設定する",
   "summary": "作品情報にタイトル・作者・説明を記入し、保存用の名前を確認できます。",
   "sections": [
     {
@@ -89,7 +89,32 @@
               "target": "code.workspace",
               "side": "bottom"
             }
-          }
+          },
+          "textRuns": [
+            "作品情報に",
+            {
+              "span": {
+                "text": "タイトル・作者・説明",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を書いて、",
+            {
+              "span": {
+                "text": "保存用の名前",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "も確かめられるよ。"
+          ]
         },
         {
           "id": "example",
@@ -109,7 +134,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「作品に情報を添える」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "作品情報と保存用の名前は、どこで設定するの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +155,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。",
+          "text": "練習用の作品で、画面に表示されている題名とファイル名を見ておこう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -206,7 +231,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "表示する題名と保存名は別なんだね。配る作品に個人情報を入れないようにするよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -238,7 +263,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "作品に情報を添える",
+      "title": "作品のタイトル・作者・説明を設定する",
       "description": "作品情報にタイトル・作者・説明を記入し、保存用の名前を確認できます。",
       "src": "assets/diagram-chapter_39-0.gif",
       "captions": [
@@ -260,7 +285,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "作品に情報を添える（操作手順）",
+      "title": "作品のタイトル・作者・説明を設定する（操作手順）",
       "description": "「ファイル」の「作品のプロパティ」を開く → タイトルと概要、作者名を入れる → 保存用の名前と公開してよい情報を確認する",
       "src": "assets/diagram-chapter_39-2.gif",
       "captions": [

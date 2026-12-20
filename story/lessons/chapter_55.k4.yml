@@ -66,7 +66,7 @@ scenes:
           - "」から相談できるよ。"
         figure:
           asset: figure_chapter_55
-          alt: "AIに作品の修正を相談するの説明図"
+          alt: "AIに作品の修正を相談する：変更の目的・条件を伝える → AIの変更を確認する → 人が採用するか判断"
           caption: "AIに作品の修正を相談する"
         waitFor: advance
     - Pura.say:
@@ -77,7 +77,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「AIに作品の修正を相談する」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: AIに修正を頼む前に、どんな指示と確認方法を用意するの？
         waitFor: advance
     - goto: practice
   practice:

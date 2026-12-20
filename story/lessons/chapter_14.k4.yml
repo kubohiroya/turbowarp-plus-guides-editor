@@ -73,7 +73,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「間違えた編集を取り消す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: コードを直前の状態に戻したり、消したスプライトを復元したりするには？
         waitFor: advance
     - goto: practice
   practice:
@@ -86,7 +86,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: 練習用のコピーを使おう。コードを少し変更して、どの対象を編集したか確認してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -115,7 +115,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: コードの取り消しと、スプライトの復元は別の操作なんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

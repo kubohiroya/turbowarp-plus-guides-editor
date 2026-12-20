@@ -18,7 +18,7 @@ inlineStyles:
   keyword: {color: "#1d4ed8", fontWeight: bold}
   important: {fontWeight: bold}
 variables:
-  title: 見比べながら作る
+  title: 編集パネルを分割して見比べる
   summary: 編集パネルを分割し、複数のコードや素材を並べて確認できます。
   motivation_title: 動機
   feature_title: 機能
@@ -63,8 +63,8 @@ scenes:
           - "して、複数のコードや素材を並べて確かめられるよ。"
         figure:
           asset: figure_chapter_06
-          alt: "見比べながら作るの説明図"
-          caption: "見比べながら作る"
+          alt: "編集パネルを分割して見比べる：編集パネルを分割 → 一方：コード → もう一方：素材"
+          caption: "編集パネルを分割して見比べる"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -74,7 +74,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「見比べながら作る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 左右にコードを並べるには、どうすればいい？
         waitFor: advance
     - goto: practice
   practice:
@@ -87,7 +87,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: 「関数練習」のコードを開いて、編集パネルのレイアウトを探そう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -97,7 +97,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 練習スプライトのパネルを横に分けて、左右のタブを見比べてみるね。
+        text: 横に分割して、一方に「星を並べる」の呼び出し、もう一方に定義を表示してみるね。二つの場所を読み比べよう。
         waitFor: advance
     - goto: more
   more:
@@ -116,7 +116,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 左右で別々の場所を選べるから、関数の呼び出しと定義を見比べられるね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

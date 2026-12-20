@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "直す場所だけ置換する",
+  "title": "検索結果から選んで文字列を置換する",
   "summary": "検索結果を確認し、選択した一か所の文字列を置換できます。",
   "sections": [
     {
@@ -89,7 +89,32 @@
               "target": "project.search",
               "side": "bottom"
             }
-          }
+          },
+          "textRuns": [
+            "検索結果を確かめて、",
+            {
+              "span": {
+                "text": "選んだ1か所",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "の文字列を",
+            {
+              "span": {
+                "text": "置換",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "できるよ。"
+          ]
         },
         {
           "id": "example",
@@ -109,7 +134,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「直す場所だけ置換する」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "同じ言葉でも、セリフだけを選んで置換できるの？",
           "placement": {
             "pura": {
               "target": "project.search",
@@ -130,7 +155,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。",
+          "text": "練習用コピーで「星」を含むセリフや変数名を探してみよう。",
           "placement": {
             "pura": {
               "target": "project.search",
@@ -202,7 +227,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "検索結果の種類と変更する箇所を確かめてから置換すればいいんだね。",
           "placement": {
             "pura": {
               "target": "project.search",
@@ -230,7 +255,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "直す場所だけ置換する",
+      "title": "検索結果から選んで文字列を置換する",
       "description": "検索結果を確認し、選択した一か所の文字列を置換できます。",
       "src": "assets/diagram-chapter_25-0.gif",
       "captions": [
@@ -252,7 +277,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "直す場所だけ置換する（操作手順）",
+      "title": "検索結果から選んで文字列を置換する（操作手順）",
       "description": "「編集」の「検索と置換」を開く → 「星」を探してセリフだけを選ぶ → 変更する語と対象を確認して置換する",
       "src": "assets/diagram-chapter_25-2.gif",
       "captions": [

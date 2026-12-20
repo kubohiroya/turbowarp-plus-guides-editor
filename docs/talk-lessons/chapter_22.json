@@ -89,6 +89,26 @@
               "target": "sprite.list",
               "side": "bottom"
             }
+          },
+          "textRuns": [
+            "同じ役割の変数やリストを、すでにある項目へ",
+            {
+              "span": {
+                "text": "統合",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "できるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_22",
+            "alt": "変数やリストを統合する：統合元：同じ役割の項目 → ブロックを統合先に付け替える → 統合先の値を維持",
+            "caption": "変数やリストを統合する",
+            "src": "assets/figure_chapter_22.svg"
           }
         },
         {
@@ -109,7 +129,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「変数やリストを統合する」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "二つの変数を一つに統合する前に、何を確かめればいい？",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -130,7 +150,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。",
+          "text": "値がなくなることがあるから、練習コピーで二つの変数を用意して考えよう。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -206,7 +226,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "統合は値を足す操作じゃなくて、参照先を一つにそろえる操作なんだね。",
           "placement": {
             "pura": {
               "target": "sprite.list",

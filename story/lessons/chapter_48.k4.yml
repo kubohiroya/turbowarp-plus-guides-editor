@@ -18,7 +18,7 @@ inlineStyles:
   keyword: {color: "#1d4ed8", fontWeight: bold}
   important: {fontWeight: bold}
 variables:
-  title: GitHubへ作品を持っていく
+  title: GitHubに接続して作品を管理する
   summary: 接続方法と権限を確認し、作品をGitHubのリポジトリで管理できます。
   motivation_title: 動機
   feature_title: 機能
@@ -65,8 +65,8 @@ scenes:
           - "で管理できるよ。"
         figure:
           asset: figure_chapter_48
-          alt: "GitHubへ作品を持っていくの説明図"
-          caption: "GitHubへ作品を持っていく"
+          alt: "GitHubに接続して作品を管理する：接続と権限を確認 → リポジトリを選ぶ → 編集するコピーを作る"
+          caption: "GitHubに接続して作品を管理する"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -76,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「GitHubへ作品を持っていく」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 接続する前に、リポジトリと権限をどう確かめればいい？
         waitFor: advance
     - goto: practice
   practice:
@@ -89,7 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: アカウントや許可がない場合は、認証せずに機能ガイドで手順を確認しよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -118,7 +118,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 接続できることと、書き込みや公開の権限があることは別なんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

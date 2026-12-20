@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "作品をフォルダで管理",
+  "title": "作品をプロジェクトフォルダで管理する",
   "summary": "SB3の作品をフォルダで管理し、ファイルごとの編集やGitを利用できます。",
   "sections": [
     {
@@ -89,6 +89,37 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "textRuns": [
+            "SB3の作品を",
+            {
+              "span": {
+                "text": "フォルダで管理",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "して、ファイルごとに編集したり、",
+            {
+              "span": {
+                "text": "Git",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を使ったりできるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_43",
+            "alt": "作品をプロジェクトフォルダで管理する：作品フォルダのファイル → ファイルごとに編集 → Gitで履歴管理",
+            "caption": "作品をプロジェクトフォルダで管理する",
+            "src": "assets/figure_chapter_43.svg"
           }
         },
         {
@@ -109,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「作品をフォルダで管理」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "開いているSB3をフォルダ形式で保存するには？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +161,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。",
+          "text": "練習用のSB3を開いて、ブラウザー内と手元のフォルダのどちらを使うか考えよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -214,7 +245,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "別の編集ツールとファイルを共有するなら、使える保存先を選ぶ必要があるんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -254,7 +285,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "作品をフォルダで管理",
+      "title": "作品をプロジェクトフォルダで管理する",
       "description": "SB3の作品をフォルダで管理し、ファイルごとの編集やGitを利用できます。",
       "src": "assets/diagram-chapter_43-0.gif",
       "captions": [
@@ -276,7 +307,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "作品をフォルダで管理（操作手順）",
+      "title": "作品をプロジェクトフォルダで管理する（操作手順）",
       "description": "左上の「プロジェクトフォルダ」を押す → 「フォルダを選んで保存…」を選ぶ → 保存先を確認して作品を保存する",
       "src": "assets/diagram-chapter_43-2.gif",
       "captions": [

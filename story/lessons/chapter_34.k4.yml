@@ -18,7 +18,7 @@ inlineStyles:
   keyword: {color: "#1d4ed8", fontWeight: bold}
   important: {fontWeight: bold}
 variables:
-  title: 動かない理由を調べる
+  title: デバッガーで処理を一時停止して調べる
   summary: デバッガーで実行を一時停止し、処理と変数の値を確認できます。
   motivation_title: 動機
   feature_title: 機能
@@ -65,8 +65,8 @@ scenes:
           - "して、処理と変数の値を確かめられるよ。"
         figure:
           asset: figure_chapter_34
-          alt: "動かない理由を調べるの説明図"
-          caption: "動かない理由を調べる"
+          alt: "デバッガーで処理を一時停止して調べる：ブレークポイントで停止 → 処理と変数を調べる → 確認後に再開"
+          caption: "デバッガーで処理を一時停止して調べる"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -76,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「動かない理由を調べる」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 処理の途中で止めて、変数の値を見るには？
         waitFor: advance
     - goto: practice
   practice:
@@ -89,7 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: 練習用のコピーを使おう。デバッガーで停止すると会話も止まるので、先に再開方法を確認してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -118,7 +118,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 止まった場所と変数の値を対応させれば、処理の途中で何が起きているか調べられるね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "パレットを使いやすくする",
+  "title": "パレットの大きさと順序を変える",
   "summary": "ブロックパレットの大きさとカテゴリの順序を調整できます。",
   "sections": [
     {
@@ -89,7 +89,31 @@
               "target": "code.workspace",
               "side": "bottom"
             }
-          }
+          },
+          "textRuns": [
+            {
+              "span": {
+                "text": "ブロックパレット",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "の大きさと、",
+            {
+              "span": {
+                "text": "カテゴリ",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "の順序を調整できるよ。"
+          ]
         },
         {
           "id": "example",
@@ -109,7 +133,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「パレットを使いやすくする」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "パレットの幅とカテゴリの順序は、どうやって変えるの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +154,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。",
+          "text": "コード画面で、よく使うカテゴリを一つ選んで開こう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -214,7 +238,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "カテゴリの順序は作品に、パレットの大きさはブラウザーに記録されるんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -254,7 +278,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "パレットを使いやすくする",
+      "title": "パレットの大きさと順序を変える",
       "description": "ブロックパレットの大きさとカテゴリの順序を調整できます。",
       "src": "assets/diagram-chapter_08-0.gif",
       "captions": [
@@ -276,7 +300,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "パレットを使いやすくする（操作手順）",
+      "title": "パレットの大きさと順序を変える（操作手順）",
       "description": "カテゴリを長押しする → 好きな位置に動かす → 小窓の右下をドラッグして広げる",
       "src": "assets/diagram-chapter_08-2.gif",
       "captions": [

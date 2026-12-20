@@ -67,7 +67,7 @@ scenes:
           - "を使い分けて、手元とGitHubの履歴を同期できるよ。"
         figure:
           asset: figure_chapter_49
-          alt: "手元とGitHubを同期するの説明図"
+          alt: "手元とGitHubを同期する：fetch：遠隔の履歴を取得 → pull：取得して手元に統合 → push：手元の履歴を送る"
           caption: "手元とGitHubを同期する"
         waitFor: advance
     - Pura.say:
@@ -78,7 +78,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「手元とGitHubを同期する」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 履歴を見るだけの操作と、変更を取り込む操作はどう違うの？
         waitFor: advance
     - goto: practice
   practice:
@@ -91,7 +91,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: 接続済みの練習用リポジトリがなければ、図解で三つの操作の向きを考えよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -114,13 +114,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: まずフェッチして、GitHubにある履歴を調べよう。手元とGitHubの両方に新しいコミットがあると、エディターではプルできないんだ。そのときはGitHub Desktopで取り込むか、最新のmainからブランチを作り直してね。
+        text: まずフェッチでGitHubの履歴を調べよう。手元とGitHubの両方に新しいコミットがあると、エディターではプルできないんだ。手元の変更を失わないようバックアップし、GitHub Desktopなどの対応ツールで統合しよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: まずfetchで履歴を確認し、必要ならpullで取り込む。自分の履歴を送るのはpushだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

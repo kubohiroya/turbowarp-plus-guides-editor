@@ -18,7 +18,7 @@ inlineStyles:
   keyword: {color: "#1d4ed8", fontWeight: bold}
   important: {fontWeight: bold}
 variables:
-  title: 実行画面を好きな場所へ
+  title: 実行画面の表示方法を切り替える
   summary: 作品の実行画面を開き、コードと見比べられます。
   motivation_title: 動機
   feature_title: 機能
@@ -71,7 +71,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「実行画面を好きな場所へ」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: コードを見ながら実行画面を開くには、どこを押せばいい？
         waitFor: advance
     - goto: practice
   practice:
@@ -84,7 +84,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: 右上の「実行画面を開く」を探してね。すでに開いている場合は、その表示方法を確かめよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -113,7 +113,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: コードの広さと実行画面の広さを調整できるんだね。別タブや別ウィンドウも使い分けたいな。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

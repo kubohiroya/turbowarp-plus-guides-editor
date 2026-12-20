@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "スクリプトをまとめて選ぶ",
+  "title": "スクリプトを複数選択して移動する",
   "summary": "複数のスクリプトを選び、位置関係を保って移動できます。",
   "sections": [
     {
@@ -89,6 +89,36 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "textRuns": [
+            {
+              "span": {
+                "text": "複数のスクリプト",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を選んで、",
+            {
+              "span": {
+                "text": "位置関係",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を保ったまま移動できるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_11",
+            "alt": "スクリプトを複数選択して移動する：複数のスクリプトを選ぶ → 一緒にドラッグ → 相対位置を保って移動",
+            "caption": "スクリプトを複数選択して移動する",
+            "src": "assets/figure_chapter_11.svg"
           }
         },
         {
@@ -109,7 +139,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「スクリプトをまとめて選ぶ」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "離れたスクリプトを二つ選ぶには、どのキーを使うの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +160,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。",
+          "text": "「関数練習」のコードを自由配置で開こう。移動前の位置を覚えておこうね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -206,7 +236,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "まとめて選ぶと、スクリプト同士の位置関係を保ったまま動かせるんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -238,7 +268,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "スクリプトをまとめて選ぶ",
+      "title": "スクリプトを複数選択して移動する",
       "description": "複数のスクリプトを選び、位置関係を保って移動できます。",
       "src": "assets/diagram-chapter_11-0.gif",
       "captions": [
@@ -260,7 +290,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "スクリプトをまとめて選ぶ（操作手順）",
+      "title": "スクリプトを複数選択して移動する（操作手順）",
       "description": "自由配置を開く → CtrlかMacの⌘を押して二つ選ぶ → 片方をドラッグして一緒に動かす",
       "src": "assets/diagram-chapter_11-2.gif",
       "captions": [

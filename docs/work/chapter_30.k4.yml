@@ -15,7 +15,7 @@ presentation:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
 variables:
-  title: 拡張の確認と診断を読む
+  title: 機能拡張の取得元と実行条件を確認する
   summary: 作品を開く際に、拡張の出所・読み込み状況・実行条件を確認できます。
   motivation_title: 動機
   feature_title: 機能
@@ -65,7 +65,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「拡張の確認と診断を読む」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 見慣れない拡張の確認画面が出たら、どこを見ればいい？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,7 +78,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: 確認画面が表示されない場合は、機能ガイドの例を使って読み方を練習しよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -107,7 +107,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 取得失敗と実行前の確認は別なんだね。判断できない拡張は動かさないよ。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

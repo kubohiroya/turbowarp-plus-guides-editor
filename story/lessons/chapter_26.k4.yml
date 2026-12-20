@@ -18,7 +18,7 @@ inlineStyles:
   keyword: {color: "#1d4ed8", fontWeight: bold}
   important: {fontWeight: bold}
 variables:
-  title: 絵と音を並べて編集
+  title: コスチュームと音を並べて編集する
   summary: コスチュームと音の編集パネルを、分割して並べられます。
   motivation_title: 動機
   feature_title: 機能
@@ -72,7 +72,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「絵と音を並べて編集」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 絵と音の編集画面を左右に並べるには？
         waitFor: advance
     - goto: practice
   practice:
@@ -85,7 +85,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: 「関数練習」を選び、編集パネルを二つに分けられるようにしよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -114,7 +114,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 左右の編集対象を確認しておけば、違うスプライトの素材を間違えて編集しにくいね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "スプライトをすぐ見つける",
+  "title": "スプライト一覧から編集対象を選ぶ",
   "summary": "スプライト一覧で編集対象を探し、その対象のコードや素材を開けます。",
   "sections": [
     {
@@ -89,7 +89,31 @@
               "target": "sprite.list",
               "side": "bottom"
             }
-          }
+          },
+          "textRuns": [
+            {
+              "span": {
+                "text": "スプライト一覧",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "で編集する対象を探して、その対象の",
+            {
+              "span": {
+                "text": "コードや素材",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を開けるよ。"
+          ]
         },
         {
           "id": "example",
@@ -109,7 +133,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「スプライトをすぐ見つける」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "名前が分かっているスプライトを、一覧から探すには？",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -130,7 +154,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。",
+          "text": "左側にスプライト一覧を開いて、練習用の「関数練習」を探してみよう。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -210,7 +234,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "一覧で選ぶ対象と、コード・絵・音のどれを編集するかは別なんだね。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -246,7 +270,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "スプライトをすぐ見つける",
+      "title": "スプライト一覧から編集対象を選ぶ",
       "description": "スプライト一覧で編集対象を探し、その対象のコードや素材を開けます。",
       "src": "assets/diagram-chapter_04-0.gif",
       "captions": [
@@ -268,7 +292,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "スプライトをすぐ見つける（操作手順）",
+      "title": "スプライト一覧から編集対象を選ぶ（操作手順）",
       "description": "左の一覧で「関数練習」を検索する → 名前をクリックする → 左のアイコンで絵や音も見る",
       "src": "assets/diagram-chapter_04-2.gif",
       "captions": [

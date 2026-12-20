@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "素材と場面をプレビュー",
+  "title": "素材と場面をプレビューする",
   "summary": "対応する編集画面で、画像・音・場面のプレビューを確認できます。",
   "sections": [
     {
@@ -89,7 +89,21 @@
               "target": "code.workspace",
               "side": "bottom"
             }
-          }
+          },
+          "textRuns": [
+            "対応する編集画面で、画像・音・場面の",
+            {
+              "span": {
+                "text": "プレビュー",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を確かめられるよ。"
+          ]
         },
         {
           "id": "example",
@@ -109,7 +123,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「素材と場面をプレビュー」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "素材の名前だけで迷ったら、絵や音を確定前に確認できる？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +144,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。",
+          "text": "素材プレビューに対応する紙芝居のブロックを探そう。見つからなければ機能ガイドの例を使ってね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -206,7 +220,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "名前だけでなく実際の絵や音を確認して素材を選べるんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -238,7 +252,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "素材と場面をプレビュー",
+      "title": "素材と場面をプレビューする",
       "description": "対応する編集画面で、画像・音・場面のプレビューを確認できます。",
       "src": "assets/diagram-chapter_33-0.gif",
       "captions": [
@@ -260,7 +274,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "素材と場面をプレビュー（操作手順）",
+      "title": "素材と場面をプレビューする（操作手順）",
       "description": "素材ブロックのアイコンを押す → フォームで候補を選ぶ → プレビューで絵を見たり音を鳴らしたりする",
       "src": "assets/diagram-chapter_33-2.gif",
       "captions": [

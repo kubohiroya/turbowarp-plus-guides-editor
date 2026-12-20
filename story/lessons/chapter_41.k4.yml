@@ -65,7 +65,7 @@ scenes:
           - "を、使い道に合わせて書き出せるよ。"
         figure:
           asset: figure_chapter_41
-          alt: "作品をSB3やHTMLで配るの説明図"
+          alt: "作品をSB3やHTMLで配る：SB3：編集を続ける → HTML：遊ぶために配る"
           caption: "作品をSB3やHTMLで配る"
         waitFor: advance
     - Pura.say:
@@ -76,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「作品をSB3やHTMLで配る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 友だちに編集してもらう場合と遊んでもらう場合では、どの形式にするの？
         waitFor: advance
     - goto: practice
   practice:
@@ -89,7 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: 練習用の作品を保存して、配る目的を決めておこう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -118,7 +118,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 編集用ならSB3、遊ぶためならHTMLが選べるんだね。渡す前に再生も確かめよう。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -18,8 +18,8 @@ inlineStyles:
   keyword: {color: "#1d4ed8", fontWeight: bold}
   important: {fontWeight: bold}
 variables:
-  title: 少し前の状態へ戻る
-  summary: エディターが自動で記録した復元ポイントから、少し前の作品に戻せます。
+  title: 復元ポイントから以前の状態に戻る
+  summary: エディターが自動で記録した復元ポイントから、以前の作品の状態に戻せます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -64,8 +64,8 @@ scenes:
           - "から、少し前の作品に戻せるよ。"
         figure:
           asset: figure_chapter_38
-          alt: "少し前の状態へ戻るの説明図"
-          caption: "少し前の状態へ戻る"
+          alt: "復元ポイントから以前の状態に戻る：自動記録：復元ポイント → 過去の状態を選ぶ → 別途、作品も保存"
+          caption: "復元ポイントから以前の状態に戻る"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -75,7 +75,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「少し前の状態へ戻る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 自動で残った記録から戻したい状態を選ぶには？
         waitFor: advance
     - goto: practice
   practice:
@@ -88,7 +88,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: 復元は練習用作品で試そう。先に現在の状態も別のファイルに保存してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -117,7 +117,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 復元する前に今の状態を残して、どの時点に戻るのか確認するんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

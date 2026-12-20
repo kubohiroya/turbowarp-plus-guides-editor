@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "用意された素材を取り込む",
+  "title": "同梱素材を作品に取り込む",
   "summary": "作品に同梱された画像や音を、背景・コスチューム・音として取り込めます。",
   "sections": [
     {
@@ -58,7 +58,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "まず音で伝えたい。効果音を追加する場所を知りたい。",
+          "text": "まず星が当たったときの効果音を追加したい。どこに入れればいいのかな？",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -89,7 +89,21 @@
               "target": "sprite.list",
               "side": "bottom"
             }
-          }
+          },
+          "textRuns": [
+            "作品に同梱された画像や音を、",
+            {
+              "span": {
+                "text": "背景・コスチューム・音",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "として取り込めるよ。"
+          ]
         },
         {
           "id": "example",
@@ -109,7 +123,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「用意された素材を取り込む」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "素材をどのスプライトやステージに入れるか選べるの？",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -130,7 +144,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。",
+          "text": "同梱素材がある作品の練習用コピーを開いてね。この教材に候補がなければ、機能ガイドで手順を確かめよう。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -170,7 +184,7 @@
         {
           "id": "try",
           "actor": "moko",
-          "text": "星が当たった効果なら、コスチューム、背景、音のどこへ追加すればいいか選んでみるね。",
+          "text": "星が当たったときの効果音は、コスチューム、背景、音のどれとして追加すればいいかな？",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -206,7 +220,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "素材の種類と追加先を選ぶことが大切なんだね。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -238,7 +252,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "用意された素材を取り込む",
+      "title": "同梱素材を作品に取り込む",
       "description": "作品に同梱された画像や音を、背景・コスチューム・音として取り込めます。",
       "src": "assets/diagram-chapter_28-0.gif",
       "captions": [
@@ -260,7 +274,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "用意された素材を取り込む（操作手順）",
+      "title": "同梱素材を作品に取り込む（操作手順）",
       "description": "「ファイル」の「組み込みデータ…」を開く → 「バンドル素材を作品に追加…」を選ぶ → 素材、種類、追加先を指定する",
       "src": "assets/diagram-chapter_28-2.gif",
       "captions": [

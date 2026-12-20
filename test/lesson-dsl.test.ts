@@ -236,3 +236,57 @@ test('pages name the App release the SB3 is built from', async () => {
         `[Kamishibai App ${version}](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v${version}) · Kamishibai App ${version}`,
     );
 });
+
+test('intro dialogue uses specific questions and takeaways rather than template text', () => {
+    if (course.id !== 'intro') return;
+    for (const lesson of lessons) {
+        for (const step of lesson.manifest.sections.flatMap(section => section.steps)) {
+            assert.doesNotMatch(step.text, /の操作方法を教えて。自分でもエディターを操作して確かめたいな。|操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら|この教材には、練習用の「関数練習」とプラ・モコが入っているよ。/);
+        }
+    }
+    const unit = lessons.find(lesson => lesson.entry.id === 'chapter_03')!;
+    assert.equal(unit.manifest.title, 'エディターの画面構成を知る');
+    const explanation = unit.manifest.sections[1].steps.find(step => step.id === 'capability')!;
+    assert.equal(explanation.actor, 'pura');
+    assert.equal(explanation.stamp.src, 'assets/editor-screen-annotated.svg');
+    assert.ok(explanation.links.some(link => link.url === explanation.stamp.src));
+});
+
+test('inline figures and emphasis preserve all 56 editorially reviewed source documents', async () => {
+    if (course.id !== 'intro') return;
+    const baseline = await readJSON('verification/editorial-baseline-46.json');
+    const {document: combined} = combineCourse(course, lessons);
+    assert.equal(Object.keys(baseline.hashes).length, 56);
+    let figures = 0, spans = 0;
+    for (const {entry, document, manifest} of lessons) {
+        const plain = structuredClone(document);
+        delete plain.inlineStyles;
+        for (const [id, asset] of Object.entries(plain.assets) as [string, any][]) {
+            if (asset.kind === 'image') delete plain.assets[id];
+        }
+        for (const [scene, actions] of Object.entries(plain.scenes) as [string, any[]][]) {
+            for (const action of actions) {
+                const say = action['Pura.say'] ?? action['Moko.say'];
+                if (!say) continue;
+                const step = manifest.sections.find(s => s.id === scene)!.steps.find(s => s.id === say.stableId)!;
+                if (Array.isArray(say.text)) {
+                    spans += say.text.filter(run => run.span).length;
+                    say.text = say.text.map(run => typeof run === 'string' ? run : run.span?.text ?? run.ruby.base).join('');
+                    assert.equal(step.text, say.text);
+                }
+                if (say.figure) {
+                    figures++;
+                    const asset = document.assets[say.figure.asset];
+                    const bytes = await readFile(path.join(root, 'story', path.dirname(entry.source), asset.file));
+                    assert.deepEqual(await readFile(path.join(root, 'docs/talk-lessons', step.figure.src)), bytes);
+                    assert.equal(combined.assets[say.figure.asset].file, path.posix.join(path.posix.dirname(entry.source), asset.file));
+                    if (entry.id === 'chapter_03') assert.deepEqual(bytes, await readFile(path.join(root, 'story/assets/editor-screen-annotated.svg')));
+                    delete say.figure;
+                }
+            }
+        }
+        assert.equal(sha(JSON.stringify(plain)), baseline.hashes[entry.id], entry.id + ': editorial text or operation changed');
+    }
+    assert.equal(figures, 28);
+    assert.equal(spans, 91);
+});

@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "テスト失敗からコードへ戻る",
+  "title": "失敗したテストのコードを直して再実行する",
   "summary": "テスト結果から失敗した検査のブロックへ移動し、修正後に再実行できます。",
   "sections": [
     {
@@ -89,7 +89,21 @@
               "target": "code.workspace",
               "side": "bottom"
             }
-          }
+          },
+          "textRuns": [
+            "テスト結果から",
+            {
+              "span": {
+                "text": "失敗した検査のブロック",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "へ移動して、直したあとにもう一度実行できるよ。"
+          ]
         },
         {
           "id": "example",
@@ -109,7 +123,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「テスト失敗からコードへ戻る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "テストに失敗した場所を開いて、修正後にもう一度試すには？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +144,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。",
+          "text": "テストが用意されている練習用作品を開こう。なければ機能ガイドの失敗例を読んで考えよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -214,7 +228,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "コードを直した後は同じテストを実行して、新しい結果を確かめるんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -254,7 +268,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "テスト失敗からコードへ戻る",
+      "title": "失敗したテストのコードを直して再実行する",
       "description": "テスト結果から失敗した検査のブロックへ移動し、修正後に再実行できます。",
       "src": "assets/diagram-chapter_36-0.gif",
       "captions": [
@@ -276,7 +290,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "テスト失敗からコードへ戻る（操作手順）",
+      "title": "失敗したテストのコードを直して再実行する（操作手順）",
       "description": "表示メニューでテスト実行画面を開く → 失敗したテストからコードを見直す → 修正して同じテストをもう一度実行する",
       "src": "assets/diagram-chapter_36-2.gif",
       "captions": [

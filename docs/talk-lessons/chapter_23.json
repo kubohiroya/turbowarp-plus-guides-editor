@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "変数を共有する範囲を変える",
+  "title": "変数・リストの共有範囲を変える",
   "summary": "変数やリストを、作品全体またはスプライト専用として使い分けられます。",
   "sections": [
     {
@@ -89,6 +89,37 @@
               "target": "sprite.list",
               "side": "bottom"
             }
+          },
+          "textRuns": [
+            "変数やリストを、",
+            {
+              "span": {
+                "text": "作品全体",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "で使うか、",
+            {
+              "span": {
+                "text": "スプライト専用",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "にするか使い分けられるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_23",
+            "alt": "変数・リストの共有範囲を変える：作品全体：どの対象も使える → スプライト専用：対象に属する",
+            "caption": "変数・リストの共有範囲を変える",
+            "src": "assets/figure_chapter_23.svg"
           }
         },
         {
@@ -109,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「変数を共有する範囲を変える」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "作品全体で使う変数とスプライト専用の変数を切り替えるには？",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -130,7 +161,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。",
+          "text": "練習用のコピーで、得点を共有する場面と星ごとに値を持つ場面を考えよう。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -202,7 +233,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "全体で同じ値を使うか、対象ごとに別の値を持つかで共有範囲を選ぶんだね。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -230,7 +261,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "変数を共有する範囲を変える",
+      "title": "変数・リストの共有範囲を変える",
       "description": "変数やリストを、作品全体またはスプライト専用として使い分けられます。",
       "src": "assets/diagram-chapter_23-0.gif",
       "captions": [
@@ -252,7 +283,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "変数を共有する範囲を変える（操作手順）",
+      "title": "変数・リストの共有範囲を変える（操作手順）",
       "description": "変数・リストのパレットメニューを開く → 使っている処理を確認する → 全体かスプライト専用かを選ぶ",
       "src": "assets/diagram-chapter_23-2.gif",
       "captions": [

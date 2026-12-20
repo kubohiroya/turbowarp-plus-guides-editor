@@ -18,7 +18,7 @@ inlineStyles:
   keyword: {color: "#1d4ed8", fontWeight: bold}
   important: {fontWeight: bold}
 variables:
-  title: 文書とコードを並べて直す
+  title: 作品内文書とコードを並べて編集する
   summary: 作品内の文書とコードを並べて編集し、保存先を確認できます。
   motivation_title: 動機
   feature_title: 機能
@@ -73,7 +73,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「文書とコードを並べて直す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 台本とコードを同時に見ながら直すには？
         waitFor: advance
     - goto: practice
   practice:
@@ -86,7 +86,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: 作品内文書がある練習用のコピーを開こう。外部ファイルを編集する場合は保存場所も確かめてね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -115,7 +115,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 台本とは別に、スプライトの位置や見た目も文書に残せるんだね。「アクターの状態」の使い方を読んで、場面の始めに同じ位置へ戻す方法を試すよ。
+        text: 作品内の文書と外部ファイルでは保存先が違うから、編集する方を先に確かめるんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

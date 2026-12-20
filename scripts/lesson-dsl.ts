@@ -41,7 +41,14 @@ export function lessonManifest(document: any, presentation: any) {
             assert.equal(typeof value.stableId, 'string');
             const text = typeof value.text === 'string' ? value.text : value.text.map((run: any) => {
                 if (typeof run === 'string') return run;
-                if (run.span) return run.span.text;
+                if (run.span) {
+                    assert.equal(typeof run.span.text, 'string');
+                    const style = document.inlineStyles?.[run.span.style];
+                    assert.ok(style, `Unknown inline style: ${run.span.style}`);
+                    assert.ok(style.color === undefined || /^#[0-9a-f]{6}$/i.test(style.color));
+                    assert.ok(style.fontWeight === undefined || ['normal', 'bold'].includes(style.fontWeight));
+                    return run.span.text;
+                }
                 if (run.ruby) return run.ruby.base;
                 throw new Error('Unknown speech run');
             }).join('');
@@ -53,10 +60,20 @@ export function lessonManifest(document: any, presentation: any) {
             assert.ok(!seen.has(value.stableId), `Duplicate utterance: ${value.stableId}`);
             seen.add(value.stableId);
             const detail = presentation.annotations[value.stableId] ?? {};
+            const figure = value.figure;
+            if (figure) {
+                const asset = document.assets[figure.asset];
+                assert.ok(asset?.kind === 'image' && asset.delivery === 'embedded' && /\.svg$/i.test(asset.file), 'Figure needs an embedded SVG');
+                assert.match(figure.asset, /^[A-Za-z0-9_-]+$/);
+                assert.ok(typeof figure.alt === 'string' && figure.alt.trim(), 'Figure requires alt text');
+            }
             assert.ok(!('text' in detail || 'actor' in detail || 'id' in detail || 'point' in detail), 'Speech belongs in the DSL');
             return [{id: value.stableId, actor: command.startsWith('Pura.') ? 'pura' : 'moko', text,
                 ...(value.point !== undefined ? {point: value.point} : {}),
-                placement: presentation.placement, ...detail}];
+                placement: presentation.placement, ...detail,
+                ...(Array.isArray(value.text) ? {textRuns: value.text.map((run: any) => run.span ?
+                    {...run, style: document.inlineStyles[run.span.style]} : run)} : {}),
+                ...(figure ? {figure: {...figure, src: 'assets/' + figure.asset + '.svg'}} : {})}];
         });
         assert.equal(transitions, index < sectionIds.length - 1 ? 1 : 0, `${id}: missing section transition`);
         assert.ok(steps.length > 0);

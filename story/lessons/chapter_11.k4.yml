@@ -18,7 +18,7 @@ inlineStyles:
   keyword: {color: "#1d4ed8", fontWeight: bold}
   important: {fontWeight: bold}
 variables:
-  title: スクリプトをまとめて選ぶ
+  title: スクリプトを複数選択して移動する
   summary: 複数のスクリプトを選び、位置関係を保って移動できます。
   motivation_title: 動機
   feature_title: 機能
@@ -65,8 +65,8 @@ scenes:
           - "を保ったまま移動できるよ。"
         figure:
           asset: figure_chapter_11
-          alt: "スクリプトをまとめて選ぶの説明図"
-          caption: "スクリプトをまとめて選ぶ"
+          alt: "スクリプトを複数選択して移動する：複数のスクリプトを選ぶ → 一緒にドラッグ → 相対位置を保って移動"
+          caption: "スクリプトを複数選択して移動する"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -76,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「スクリプトをまとめて選ぶ」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 離れたスクリプトを二つ選ぶには、どのキーを使うの？
         waitFor: advance
     - goto: practice
   practice:
@@ -89,7 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: 「関数練習」のコードを自由配置で開こう。移動前の位置を覚えておこうね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -118,7 +118,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: まとめて選ぶと、スクリプト同士の位置関係を保ったまま動かせるんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
