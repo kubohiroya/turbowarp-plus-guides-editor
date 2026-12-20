@@ -64,8 +64,11 @@ function board() {
     return strToU8('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="#eef2fb"/><rect width="480" height="68" fill="#343c78"/><text x="18" y="340" font-family="sans-serif" font-size="12" fill="#343c78">ステージをクリックして進む　Space で一時停止・再生</text></svg>');
 }
 
-/** The Heading actor starts blank; setText replaces its skin with the rendered heading. */
-const blankCostume = strToU8('<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"/>');
+// Plus Editor identifies saved layouts by the first costumes. A non-rendered SVG title
+// keeps units with the same practice sprite from restoring one another's tabs.
+function headingCostume(id: string) {
+    return strToU8(`<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><title>${encodeURIComponent(id)}</title></svg>`);
+}
 
 /** Keep broadcast identities separate when several practice sprites share a course. */
 export function isolatePractice(target: any, prefix: string) {
@@ -162,7 +165,7 @@ export async function buildDslLessons() {
         }
         const heading = structuredClone(project.targets.at(-1));
         Object.assign(heading, {name: 'Heading', visible: false, blocks: {}, variables: {}, lists: {}, broadcasts: {}, comments: {},
-            costumes: [addAsset('Heading', blankCostume, 'svg', [1, 1])], currentCostume: 0, sounds: [],
+            costumes: [addAsset('Heading', headingCostume(job.name), 'svg', [1, 1])], currentCostume: 0, sounds: [],
             layerOrder: project.targets.length, x: 0, y: 146, size: 100, direction: 90, draggable: false});
         project.targets.push(heading);
         if (Object.values(project.targets).some((target: any) => Object.values(target.blocks).some((b: any) => b.opcode.startsWith('kubohiroyaeditorguide_'))))
