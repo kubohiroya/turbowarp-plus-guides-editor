@@ -37,6 +37,18 @@ test('both indexes present the same GIFs and captions as the help dialog', async
     }
 });
 
+test('the same visual cues reach the conversation without replacing the search operation', () => {
+    const cues = (id: string) => lessons.find(l => l.entry.id === id)!.manifest.sections
+        .flatMap(section => section.steps).filter(step => step.point).map(step => [step.id, step.point]);
+    assert.deepEqual(cues('keyword-search'), [['open-search', 'project.search'], ['enter-keyword', 'project.search']]);
+    assert.deepEqual(cues('chapter_55'), [['entry', {block: 'call', input: 'count'}]]);
+    const {practice} = lessons.find(l => l.entry.id === 'keyword-search')!.document.scenes;
+    const open = practice.findIndex(step => step['Pura.say']?.stableId === 'open-search');
+    assert.ok(open >= 0);
+    assert.equal(practice[open + 1].broadcastMessageAndWait, '検索欄のクリックを待つ');
+    assert.equal(practice[open + 2]['Moko.say'].stableId, 'enter-keyword');
+});
+
 test('all unit conversations are generated from the editable DSL', async () => {
     assert.equal(lessons.length, course.id === 'intro' ? 56 : 6);
     const page = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
@@ -152,8 +164,27 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
         assert.ok(config, artifact.filename);
         const options = JSON.parse(config.slice(0, -marker.length));
         assert.deepEqual(options.plusStage, {backdrop: 'original', ...author.stage});
-        assert.deepEqual(options.plusPresentation, {layout: 'chat', history: true, chatTitle: 'プラとモコ',
+        const {guidePractices, ...chat} = options.plusPresentation;
+        assert.deepEqual(chat, {layout: 'chat', history: true, chatTitle: 'プラとモコ',
             speakers: [{target: 'Pura', name: 'プラ', side: 'left'}, {target: 'Moko', name: 'モコ', side: 'right'}]});
+        const combined = sourceName === course.legacyName + '.k4.yml';
+        const expected = {};
+        for (const {entry, manifest} of lessons) {
+            if (!combined && entry.id + '.k4.yml' !== sourceName) continue;
+            const points = manifest.sections.flatMap(section => section.steps).map(step => step.point).filter(Boolean);
+            if (!points.length) continue;
+            const first = lessons.find(other => other.manifest.sprite === manifest.sprite);
+            const prefix = combined ? first.entry.id + ':' : '';
+            const raw = unzipSync(await readFile(path.join(root, 'docs/talk-lessons', manifest.sprite)));
+            const name = JSON.parse(strFromU8(raw['sprite.json'])).name;
+            expected[entry.id] = {name, prefix};
+            for (const point of points) if (typeof point !== 'string') {
+                const block = project.targets.find(t => t.name === name).blocks[prefix + point.block];
+                assert.ok(block);
+                if (point.input) assert.ok(Object.hasOwn(block.inputs, point.input));
+            }
+        }
+        assert.deepEqual(guidePractices, Object.keys(expected).length ? expected : undefined);
         assert.deepEqual(project.targets.map((t: any) => t.name), artifact.targets);
         assert.ok(!project.targets.some((t: any) => /LibrarySlot|AdvanceCue|Answer[AB]|^Unit\d+$/.test(t.name)));
         assert.deepEqual(project.targets[0].costumes.map((c: any) => c.name).filter((n: string) => n !== 'Backdrop'), ['board']);
