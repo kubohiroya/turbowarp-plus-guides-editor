@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: パレットを使いやすくする
   summary: ブロックパレットの大きさとカテゴリの順序を調整できます。
@@ -55,7 +58,11 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: ブロックパレットの大きさと、カテゴリの順序を調整できるよ。
+        text:
+          - span: {text: "ブロックパレット", style: keyword}
+          - "の大きさと、"
+          - span: {text: "カテゴリ", style: keyword}
+          - "の順序を調整できるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

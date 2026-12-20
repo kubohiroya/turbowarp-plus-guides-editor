@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 便利なアドオンを見つける
   summary: 機能索引とアドオン設定から、目的に合う機能と利用条件を調べられます。
@@ -55,7 +58,11 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 機能索引とアドオンの設定から、目的に合う機能と使える条件を調べられるよ。
+        text:
+          - span: {text: "機能索引", style: keyword}
+          - "と"
+          - span: {text: "アドオンの設定", style: keyword}
+          - "から、目的に合う機能と使える条件を調べられるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

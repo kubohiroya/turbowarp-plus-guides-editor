@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 間違えた編集を取り消す
   summary: 編集対象ごとの操作を取り消し、削除したスプライトを復元できます。
@@ -55,7 +58,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 編集対象ごとの操作を取り消したり、削除したスプライトを復元したりできるよ。
+        text:
+          - "編集対象ごとの"
+          - span: {text: "操作を取り消したり", style: keyword}
+          - "、削除したスプライトを"
+          - span: {text: "復元", style: keyword}
+          - "したりできるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

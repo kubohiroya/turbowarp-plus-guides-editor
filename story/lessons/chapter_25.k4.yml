@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 直す場所だけ置換する
   summary: 検索結果を確認し、選択した一か所の文字列を置換できます。
@@ -55,7 +58,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 検索結果を確かめて、選んだ1か所の文字列を置換できるよ。
+        text:
+          - "検索結果を確かめて、"
+          - span: {text: "選んだ1か所", style: keyword}
+          - "の文字列を"
+          - span: {text: "置換", style: keyword}
+          - "できるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

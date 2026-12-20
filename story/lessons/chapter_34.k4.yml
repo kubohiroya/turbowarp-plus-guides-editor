@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 動かない理由を調べる
   summary: デバッガーで実行を一時停止し、処理と変数の値を確認できます。
@@ -55,7 +58,15 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: デバッガーで実行を一時停止して、処理と変数の値を確かめられるよ。
+        text:
+          - span: {text: "デバッガー", style: keyword}
+          - "で実行を"
+          - span: {text: "一時停止", style: keyword}
+          - "して、処理と変数の値を確かめられるよ。"
+        figure:
+          asset: figure_chapter_34
+          alt: "動かない理由を調べるの説明図"
+          caption: "動かない理由を調べる"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -117,6 +128,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_34:
+    kind: image
+    file: figures/chapter-34.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

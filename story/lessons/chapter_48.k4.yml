@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: GitHubへ作品を持っていく
   summary: 接続方法と権限を確認し、作品をGitHubのリポジトリで管理できます。
@@ -55,7 +58,15 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 接続方法と権限を確かめて、作品をGitHubのリポジトリで管理できるよ。
+        text:
+          - span: {text: "接続方法と権限", style: keyword}
+          - "を確かめて、作品をGitHubの"
+          - span: {text: "リポジトリ", style: keyword}
+          - "で管理できるよ。"
+        figure:
+          asset: figure_chapter_48
+          alt: "GitHubへ作品を持っていくの説明図"
+          caption: "GitHubへ作品を持っていく"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -117,6 +128,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_48:
+    kind: image
+    file: figures/chapter-48.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

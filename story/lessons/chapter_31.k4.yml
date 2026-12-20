@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: フォームで複雑な値を編集
   summary: 対応する拡張のフォームで、項目名と型を確認しながら値を編集できます。
@@ -55,7 +58,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 対応する拡張のフォームで、項目名と型を確かめながら値を編集できるよ。
+        text:
+          - "対応する拡張のフォームで、"
+          - span: {text: "項目名と型", style: keyword}
+          - "を確かめながら値を編集できるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

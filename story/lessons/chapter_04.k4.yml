@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: スプライトをすぐ見つける
   summary: スプライト一覧で編集対象を探し、その対象のコードや素材を開けます。
@@ -55,7 +58,11 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: スプライト一覧で編集する対象を探して、その対象のコードや素材を開けるよ。
+        text:
+          - span: {text: "スプライト一覧", style: keyword}
+          - "で編集する対象を探して、その対象の"
+          - span: {text: "コードや素材", style: keyword}
+          - "を開けるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

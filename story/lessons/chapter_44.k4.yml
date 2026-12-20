@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: フォルダと外部編集を見る
   summary: 作品フォルダのファイルと外部変更を確認し、編集内容の衝突を扱えます。
@@ -55,7 +58,16 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 作品フォルダのファイルと外部の変更を確かめて、編集内容の衝突にも対処できるよ。
+        text:
+          - "作品フォルダのファイルと"
+          - span: {text: "外部の変更", style: keyword}
+          - "を確かめて、編集内容の"
+          - span: {text: "衝突", style: keyword}
+          - "にも対処できるよ。"
+        figure:
+          asset: figure_chapter_44
+          alt: "フォルダと外部編集を見るの説明図"
+          caption: "フォルダと外部編集を見る"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -117,6 +129,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_44:
+    kind: image
+    file: figures/chapter-44.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: コードとコメントを整える
   summary: コードとコメントを整列できます。関係に沿った再配置は、確定前にプレビューできます。
@@ -55,7 +58,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: コードとコメントを整列できるよ。関係に沿った再配置は、確定する前にプレビューできるんだ。
+        text:
+          - "コードとコメントを"
+          - span: {text: "整列", style: keyword}
+          - "できるよ。関係に沿った再配置は、確定する前に"
+          - span: {text: "プレビュー", style: keyword}
+          - "できるんだ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

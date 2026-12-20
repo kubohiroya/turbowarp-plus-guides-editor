@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 用意された素材を取り込む
   summary: 作品に同梱された画像や音を、背景・コスチューム・音として取り込めます。
@@ -55,7 +58,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 作品に同梱された画像や音を、背景・コスチューム・音として取り込めるよ。
+        text:
+          - "作品に同梱された画像や音を、"
+          - span: {text: "背景・コスチューム・音", style: keyword}
+          - "として取り込めるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

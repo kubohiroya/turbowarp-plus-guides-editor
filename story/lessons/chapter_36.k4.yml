@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: テスト失敗からコードへ戻る
   summary: テスト結果から失敗した検査のブロックへ移動し、修正後に再実行できます。
@@ -55,7 +58,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: テスト結果から失敗した検査のブロックへ移動して、直したあとにもう一度実行できるよ。
+        text:
+          - "テスト結果から"
+          - span: {text: "失敗した検査のブロック", style: keyword}
+          - "へ移動して、直したあとにもう一度実行できるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

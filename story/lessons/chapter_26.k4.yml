@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 絵と音を並べて編集
   summary: コスチュームと音の編集パネルを、分割して並べられます。
@@ -55,7 +58,11 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: コスチュームと音の編集パネルを、分割して並べられるよ。
+        text:
+          - span: {text: "コスチュームと音", style: keyword}
+          - "の編集パネルを、"
+          - span: {text: "分割", style: keyword}
+          - "して並べられるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

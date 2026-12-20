@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 欲しいブロックを検索
   summary: パレットから、名前にキーワードを含むブロックを探せます。
@@ -55,7 +58,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: パレットから、名前にキーワードを含むブロックを探せるよ。
+        text:
+          - "パレットから、名前に"
+          - span: {text: "キーワード", style: keyword}
+          - "を含むブロックを探せるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

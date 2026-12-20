@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 別作品へコードや背景を渡す
   summary: スクリプトやステージの素材をファイルに書き出し、別作品へ渡せます。
@@ -55,7 +58,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: スクリプトやステージの素材をファイルに書き出して、別作品へ渡せるよ。
+        text:
+          - "スクリプトやステージの素材を"
+          - span: {text: "ファイルに書き出して", style: keyword}
+          - "、別作品へ渡せるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

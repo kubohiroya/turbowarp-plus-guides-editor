@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 確認して変更を取り込む
   summary: PRの取り込み先と差分を確認し、マージ後の版をエディターで開き直せます。
@@ -55,7 +58,16 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: PRの取り込み先と差分を確かめて、マージした後の版をエディターで開き直せるよ。
+        text:
+          - "PRの"
+          - span: {text: "取り込み先と差分", style: keyword}
+          - "を確かめて、"
+          - span: {text: "マージ", style: keyword}
+          - "した後の版をエディターで開き直せるよ。"
+        figure:
+          asset: figure_chapter_51
+          alt: "確認して変更を取り込むの説明図"
+          caption: "確認して変更を取り込む"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -117,6 +129,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_51:
+    kind: image
+    file: figures/chapter-51.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }
