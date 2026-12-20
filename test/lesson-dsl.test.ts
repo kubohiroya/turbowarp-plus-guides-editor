@@ -221,9 +221,11 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
         const waits = Object.values(stage.blocks).filter((b: any) => b.opcode === 'kubohiroyaeditorguide_showAndWait');
         assert.equal(waits.length, artifact.operationWaits);
         for (const wait of waits as any[]) assert.ok(['click', 'event:workspace.changed'].includes(wait.inputs.ACTION[1][1]));
-        const runtime = Buffer.from(project.extensionURLs.kubohiroyakamishibai4.split(',')[1], 'base64');
-        assert.equal(sha(runtime), build.app.runtimeSha256);
-        assert.match(runtime.toString(), /Kamishibai capabilities: direct-story-start-v1/);
+        assert.equal(project.extensionURLs?.kubohiroyakamishibai4, undefined);
+        const url = `https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@${build.app.version}/dist/builder/generated/dsl4-playback-runtime-extension.js`;
+        assert.equal(build.app.runtimeUrl, url);
+        assert.deepEqual(project.turboWarpPlus.extensions, [{id: 'kubohiroyakamishibai4',
+            source: {type: 'remote-cacheable', url}, execution: 'unsandboxed', sha256: build.app.runtimeSha256}]);
         for (const target of project.targets) for (const asset of [...target.costumes, ...target.sounds]) assert.ok(files[asset.md5ext]);
     }
 });
