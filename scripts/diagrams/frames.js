@@ -5,7 +5,7 @@ const themes = [
     ['#205da3','#79b7fc','#e1efff'], ['#ac452b','#ff9f76','#ffeddf']
 ];
 const ink = '#233753', paper = '#ffffff', red = '#db4054', faint = '#dbe3f4';
-const palette = [paper, ink, red, faint, '#f6f8ff', '#ffca56','#ffd480','#486182', ...themes.flat()];
+const palette = [paper, ink, red, faint, '#f6f8ff', '#ffca56','#ffd480','#486182', ...themes.flat(), '#1a315e','#638e55','#f4bd39','#c9effa','#97cbee','#a6ce74','#7edaab','#548ccb','#ef8c58','#e6b6af','#fff4d3','#7c5247','#282e38','#424f60','#466e94','#9eaed7'];
 for (const base of [ink,'#486182',red,...themes.map(t => t[0])]) {
     for (let i = 1; i < 21; i++) {
         palette.push('#' + base.slice(1).match(/../g).map(v => Math.round((parseInt(v,16)*i+255*(21-i))/21).toString(16).padStart(2,'0')).join(''));
@@ -63,7 +63,7 @@ function arrow(x,y,progress,color) {
     line(x,y,tip,y,color,2.2);
     line(tip-4,y-4,tip,y,color);line(tip-4,y+4,tip,y,color);
 }
-function draw({symbols,mode,captions},step,t) {
+function draw({symbols,mode,captions,layout},step,t) {
     const [deep,accent,soft]=themes[mode];
     const pos=step===0 ? 0 : step-1+t;
     const active=i=>Math.max(0,1-Math.abs(pos-i));
@@ -76,16 +76,18 @@ function draw({symbols,mode,captions},step,t) {
         // In the exercises the number of stars is itself the observable result.
         if (/^stars[356]$/.test(name)) {
             const count = Number(name.at(-1));
-            const pitch = Math.min(24, 1.36 * size / count);
+            const pitch = 13;
             for (let n = 0; n < count; n++) {
                 const scale = i === step ? Math.min(1, Math.max(.08, t * count - n)) : 1;
                 illustrate(ctx, 'star', x + (n - (count - 1) / 2) * pitch, y, pitch * scale, accent);
             }
         } else if (name === 'key' && /^[A-Z]/.test(text)) {
-            box(x-size*.46,y-size*.43,size*.92,size*.88,6,accent,ink,2);
-            box(x-size*.46,y-size*.43,size*.92,size*.74,6,paper,ink,2);
-            label(text[0],x,y-size*.06,22,size*.63);
-        } else if (name === 'value' && /[0-9]+$/.test(text)) {
+            const wide = /^(Shift|Space|Ctrl)/.test(text);
+            const w = wide ? 68 : size;
+            box(x-w*.46,y-size*.43,w*.92,size*.88,6,accent,ink,2);
+            box(x-w*.46,y-size*.43,w*.92,size*.74,6,paper,ink,2);
+            label(wide ? text.split('＋')[0] : text[0],x,y-size*.06,Math.min(22,size*.55),w*.88);
+        } else if (name === 'value' && /^[^0-9]*[0-9]+$/.test(text)) {
             box(x-size*.58,y-size*.32,size*1.16,size*.64,12,accent,ink,2);
             label(text.match(/[0-9]+$/)[0],x,y,19,size*.96);
         } else {
@@ -93,7 +95,9 @@ function draw({symbols,mode,captions},step,t) {
         }
     };
     const word=(i,x,y,width=80)=>label(symbols[i].text,x,y,14,width);
-    if (mode===0) {
+    if (layout) {
+        scene(layout, step, t, deep, soft, symbols);
+    } else if (mode===0) {
         // Follow a value or object as it moves between the three locations.
         for(const i of [0,1]) arrow(108+i*110,67,1,pos>i?deep:'#a6b1cc');
         symbols.forEach((symbol,i)=>{
@@ -110,8 +114,8 @@ function draw({symbols,mode,captions},step,t) {
         // A definition stays beside its changing example.
         box(10,10,320,117,12,paper,faint);
         box(18,18,95,101,9,soft);
-        icon(step,65,57,53+5*t);
-        word(step,65,101,88);
+        icon(0,65,57,53+5*t);
+        word(0,65,101,88);
         label(captions[0].replace(/とは？$/,''),129,37,19,190,deep,'left');
         const term=captions[1];
         const cut=term.length>13 ? Math.ceil(term.length/2) : 0;
@@ -125,7 +129,7 @@ function draw({symbols,mode,captions},step,t) {
         box(10,7,320,122,10,paper,'#a6b1cc');
         box(10,7,320,16,[10,10,0,0],ink);
         for(let i=0;i<3;i++)box(18+i*9,13,4,4,2,i===0?accent:paper);
-        label('Plus Editor',319,15,10,100,paper,'right');
+        label('操作の順番',319,15,10,100,paper,'right');
         for(let i=0;i<3;i++) {
             const y=30+i*32;
             box(18,y,125,26,6,step===i?deep:soft);
@@ -143,15 +147,17 @@ function draw({symbols,mode,captions},step,t) {
         box(16,12,24,24,12,deep);
         label('Q',28,24,14,20,paper);
         label(captions[0],48,24,14,275,ink,'left');
+        // Questions are not actions. Distinguish the cause from the answer.
         symbols.forEach((symbol,i)=>{
-            const x=59+i*111;
-            if(i!==2) arrow(x+49,82,1,i<pos?deep:'#a6b1cc');
-            box(x-43,48,86,78,10,step===i?soft:paper,faint);
-            icon(i,x,78,34+8*active(i));
-            word(i,x,112,78);
+            const x=90+160*i;
+            const selected=step===i+1;
+            box(x-71,50,142,76,9,selected?soft:paper,faint);
+            label(i?'答え・確認':'理由',x,63,12,128,deep);
+            icon(i,x,85,selected?28+5*t:26);
+            word(i,x,113,132);
         });
-        focus(13+111*pos,45,92,84);
-        if(step===2)illustrate(ctx,'check',310,57,18+6*t,'#62d7ca');
+        if (!step) focus(8,5,324,38);
+        else focus(16+(step-1)*160,47,148,82);
     }
     box(0,136,340,46,0,paper);
     line(0,136,340,136,faint,1);
