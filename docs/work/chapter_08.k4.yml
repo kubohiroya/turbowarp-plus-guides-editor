@@ -15,7 +15,7 @@ presentation:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
 variables:
-  title: パレットを使いやすくする
+  title: パレットの大きさと順序を変える
   summary: ブロックパレットの大きさとカテゴリの順序を調整できます。
   motivation_title: 動機
   feature_title: 機能
@@ -65,7 +65,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「パレットを使いやすくする」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: パレットの幅とカテゴリの順序は、どうやって変えるの？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,7 +78,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: コード画面で、よく使うカテゴリを一つ選んで開こう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -107,7 +107,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: カテゴリの順序は作品に、パレットの大きさはブラウザーに記録されるんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

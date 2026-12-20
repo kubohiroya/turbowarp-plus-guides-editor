@@ -15,8 +15,8 @@ presentation:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
 variables:
-  title: 画面の地図を覚える
-  summary: メニューと編集パネルから、目的の操作を選べます。
+  title: エディターの画面構成を知る
+  summary: メニュー、検索欄、スプライト一覧、編集パネルなどの位置と役割を確認します。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -32,7 +32,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: スプライトや設定が、Scratchで見慣れた場所にないぞ。
+        text: Scratchとは画面の配置が違うね。スプライトや設定はどこにあるの？
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -55,17 +55,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: メニューと編集パネルから、目的の操作を選べるよ。
+        text: Plus標準配置では、上にメニューと検索欄、左にスプライト一覧、中央に編集パネルがあるよ。画面構成図は機能ガイドでも確認できるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 左上のロゴから、言語・テーマ・動作設定を開けるよ。表示を変えても、作品のコードはそのままなんだ。
+        text: 左上のロゴから言語・テーマ・動作設定を開けるよ。中央の編集パネルはコードや絵、音を編集する場所。右上の「実行画面を開く」から作品の動きも見られるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「画面の地図を覚える」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: まずどの場所から確かめればいい？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,17 +78,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: まずPlus標準配置を見よう。機能ガイドや会話ガイドの画面構成図と、今使っているエディターを見比べてね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 最上段の左に「ファイル」「編集」、真ん中に「検索」欄があるよ。左の一覧で、編集するスプライトを選ぼう。
+        text: 上段の「ファイル」「編集」と検索欄を探そう。次に左の一覧から「関数練習」を選び、中央のタブに名前が表示されるか確かめてね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: タブの名前を見て、どのスプライトのコードを開いているか確かめてみるね。
+        text: 左上のロゴから設定を見てみるね。閉じたら「関数練習」を選んで、中央のタブと右上の実行画面ボタンも探してみよう。
         waitFor: advance
     - goto: more
   more:
@@ -101,13 +101,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: Plus標準配置とScratch配置では、操作の場所が違うよ。慣れた配置で開く方法は機能ガイドで確認できる。
+        text: Plus標準配置とScratch配置では操作の場所が違うよ。この単元ではPlus標準配置を使って説明しているんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: コードを直す場所と、上のペアボタンを見つけたよ。二人で作業するときは、右上のアカウントと今のドライバーも確かめるね。
+        text: 上のメニューは作品や設定の操作、左の一覧は編集対象の選択、中央のタブは選んだ対象の編集に使うんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
