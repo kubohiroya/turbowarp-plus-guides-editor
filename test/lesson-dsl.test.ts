@@ -138,6 +138,7 @@ test('shared practice blocks and broadcast receivers retain matching references 
 test('every SB3 starts on practice blocks beside the stage and keeps its editable source', async () => {
     const build = await readJSON('docs/work/dsl-build-manifest.json');
     assert.equal(build.artifacts.length, lessons.length + 1);
+    const headings = new Set<string>();
     for (const artifact of build.artifacts) {
         const source = await readFile(path.join(root, artifact.source), 'utf8');
         const bytes = await readFile(path.join(root, 'docs/work', artifact.filename));
@@ -192,6 +193,9 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
             const target = project.targets.find((t: any) => t.name === actor);
             assert.ok(target); assert.deepEqual(target.blocks, {});
         }
+        const heading = project.targets.find((t: any) => t.name === 'Heading').costumes[0].assetId;
+        assert.ok(!headings.has(heading), artifact.filename + ' must have a distinct saved layout');
+        headings.add(heading);
         const workspace = JSON.parse(strFromU8(files['tw-plus/workspace.json']));
         assert.deepEqual(workspace, lessonWorkspace(project, 'kamishibai-dsl4', 'file:' + sourceName, project.targets[1].name));
         const layout = workspace.slices.workspace;
