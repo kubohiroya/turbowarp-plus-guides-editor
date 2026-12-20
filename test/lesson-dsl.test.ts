@@ -27,9 +27,15 @@ test('both indexes present the same GIFs and captions as the help dialog', async
         const data = JSON.parse(html.match(/<script type="application\/json">(.+?)<\/script>/)![1]!);
         assert.equal(data.length, units.length);
         assert.doesNotMatch(html, /di-play|di-bar|di-cycle|data-frame=|GIF保存/);
+        const launches = Array.from(html.matchAll(/class="di-unit" href="([^"]+)"/g), m => m[1].replaceAll('&amp;', '&'));
         for (const [i, unit] of units.entries()) {
             const anchor = '#chapter-' + String(i + 1).padStart(2, '0');
-            assert.ok(html.includes('class="di-unit" href="' + (prefix ? prefix + 'index.html' : '') + anchor + '"'));
+            assert.ok(html.includes('class="di-details" href="' + (prefix ? prefix + 'index.html' : '') + anchor + '"'));
+            const url = new URL(launches[i]);
+            assert.equal(url.pathname, '/turbowarp-plus-editor/editor.html');
+            assert.equal(url.searchParams.get('autoplay'), '1');
+            assert.equal(url.searchParams.get('project_url'),
+                'https://kubohiroya.github.io/turbowarp-plus-guides-' + course.id + '/work/' + items[i].id + '-4.0.sb3');
             assert.deepEqual(data[i], unit.diagrams.map((d: any) => ({
                 ...d, src: prefix + d.src
             })));
@@ -53,7 +59,7 @@ test('all unit conversations are generated from the editable DSL', async () => {
     assert.equal(lessons.length, course.id === 'intro' ? 56 : 6);
     const page = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
     assert.doesNotMatch(page, /twPlusStandardLayout/);
-    assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length);
+    assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length * 2);
     for (const {entry, document, manifest} of lessons) {
         const {diagrams, ...conversation} = await readJSON('docs/talk-lessons/' + entry.file);
         assert.deepEqual(conversation, manifest);

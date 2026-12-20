@@ -14,7 +14,8 @@ export function diagramIndex(index, byId, prefix = '') {
         <span role="status"></span></div>` : '';
     const list = index.map((item, i) => {
         const n = String(i + 1).padStart(2,'0');
-        const target = (prefix ? prefix + 'index.html' : '') + '#chapter-' + n;
+        const chapter = (prefix ? prefix + 'index.html' : '') + '#chapter-' + n;
+        if (!item.launchHref) throw Error('Missing lesson destination: ' + item.id);
         const first = data[i][0];
         return `<li class="di-card" data-topic="${esc(item.topic || '')}">
             <div class="di-sub"><span>${n}</span>${esc(item.topic || item.title.split('：')[0])}</div>
@@ -22,7 +23,10 @@ export function diagramIndex(index, byId, prefix = '') {
             <div class="di-view" hidden></div>
             <p class="di-desc">${esc(first.description)}</p>
             <ol hidden></ol>
-            <a class="di-unit" href="${target}" aria-label="単元${n}　${esc(first.title)}を開く">単元${n}<span class="di-name" hidden>　${esc(first.title)}</span>を開く <span aria-hidden="true">→</span></a>
+            <div class="di-links">
+                <a class="di-unit" href="${item.launchHref}" data-di-project="${esc(prefix + item.project)}" target="_blank" rel="noopener" aria-label="単元${n}　${esc(first.title)}を開く">単元${n}<span class="di-name" hidden>　${esc(first.title)}</span>を開く <span aria-hidden="true">↗</span></a>
+                <a class="di-details" href="${esc(chapter)}" aria-label="単元${n}の説明を読む">説明を読む</a>
+            </div>
         </li>`;
     });
     return `<link rel="stylesheet" href="${prefix}diagram-index.css">
