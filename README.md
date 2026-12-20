@@ -43,7 +43,7 @@ npm run build:dsl
 npm run check:dsl
 ```
 
-公式Appベースは `app-release.json` で固定し、公開成果物のサイズとSHA-256を照合します。依存するnpmパッケージも同じ版に固定します。自動開始と標準▼には `direct-story-start-v1` を持つAppランタイムを使用します。生成済みSB3はランタイムと編集可能な台本を内蔵しているため、ローカルAppソースを参照せず再生できます。
+公式Appベースは `app-release.json` で固定し、公開成果物のサイズとSHA-256を照合します。依存するnpmパッケージも同じ版に固定します。自動開始と標準▼には `direct-story-start-v1` を持つAppランタイムを使用します。SB3には台本と版付きのランタイムURL・SHA-256を保存します。Plus Editor が初回に取得・照合し、以後は検証済みのキャッシュを利用できます。
 
 `npm run build` は会話データと全SB3を順に生成します。会話文や表示の実装をEditor本体へ追加していません。講座はこのリポジトリ、台本の実行・自動開始・▼は既存のKamishibai App、実操作の案内は既存のEditor Guideが所有します。
 
