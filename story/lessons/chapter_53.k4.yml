@@ -15,7 +15,7 @@ presentation:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
 variables:
-  title: 案内役がエディターに現れる
+  title: とびだすガイドで操作場所を確認する
   summary: 案内役スプライトを実際のエディター上に表示し、操作する場所を示せます。
   motivation_title: 動機
   feature_title: 機能
@@ -65,7 +65,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「案内役がエディターに現れる」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 実際のエディター上に案内役を表示するには？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,7 +78,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: 今の作品を保存して、会話ガイドを開くためのリンクを講座一覧から探そう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -107,7 +107,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 会話を進めることと、案内された操作を実際に行うことは別なんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

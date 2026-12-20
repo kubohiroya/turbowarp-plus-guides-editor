@@ -16,7 +16,7 @@ presentation:
     Moko: {name: モコ, side: right}
 variables:
   title: 作品全体からのキーワード検索
-  summary: 作品全体の中で、ユーザが指定したキーワードが使われている場所を探せます。
+  summary: 作品全体の中で、指定したキーワードが使われている場所を探せます。
   motivation_title: どの処理を直したい？
   feature_title: キーワードで場所を探す
   practice_title: 「点数」を入力して検索する
@@ -60,7 +60,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 「作品全体からのキーワード検索」では、ユーザが入力したキーワードが使われている場所を、作品全体からまとめて探せるよ。
+        text: 「作品全体からのキーワード検索」では、入力したキーワードが使われている場所を、作品全体からまとめて探せるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
