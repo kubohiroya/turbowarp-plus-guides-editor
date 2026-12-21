@@ -157,8 +157,7 @@ test('the intro URL ends after the first unit and the full catalog stays availab
     const index = await readFile(path.join(root, 'docs/work/plus-library-index.html'), 'utf8');
     assert.doesNotMatch(index, /全単元を続けて/);
     for (const {entry} of lessons) assert.ok(index.includes(`data-project="${entry.id}-4.0.sb3"`));
-    const review = lessons[0].manifest.sections.at(-1).steps.at(-1);
-    assert.ok(review.links.some(link => link.url === 'index.html#chapter-02'));
+    assert.ok(!lessons[0].manifest.sections.at(-1).steps.at(-1).links.some(link => link.url === 'index.html#chapter-02'));
 });
 
 test('every SB3 starts on practice blocks beside the stage and keeps its editable source', async () => {
@@ -191,10 +190,17 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
         assert.ok(config, artifact.filename);
         const options = JSON.parse(config.slice(0, -marker.length));
         assert.deepEqual(options.plusStage, {backdrop: 'original', ...author.stage});
-        const {guidePractices, ...chat} = options.plusPresentation;
+        const {guidePractices, lessonNavigation, ...chat} = options.plusPresentation;
         assert.deepEqual(chat, {layout: 'chat', history: true, chatTitle: 'プラとモコ',
             speakers: [{target: 'Pura', name: 'プラ', side: 'left'}, {target: 'Moko', name: 'モコ', side: 'right'}]});
         const combined = sourceName === course.legacyName + '.k4.yml';
+        if (course.id === 'intro') {
+            const index = combined ? 0 : course.lessons.findIndex(item => item.source === artifact.source.slice('story/'.length));
+            assert.ok(index >= 0);
+            const next = course.lessons[index + 1]?.id ?? null;
+            assert.deepEqual(lessonNavigation, {course: 'intro', next}, artifact.filename);
+            if (next) assert.ok(build.artifacts.some(item => item.filename === next + '-4.0.sb3'));
+        }
         const expected = {};
         const included = lessons.filter(({entry}) => combined ?
             Object.hasOwn(author.scenes, entry.id + '__motivation') : entry.id + '.k4.yml' === sourceName);

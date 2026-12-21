@@ -185,7 +185,9 @@ export async function buildDslLessons() {
                 dsl4NarrativeControl: true, dsl4TurboWarpActionSurface: true, dsl4SpeechAdvanceTypewriter: true},
             replaceExisting: true, distributionProfile: 'source', embeddedSourceDocuments: true});
         const built = unzipSync(result.bytes), builtProject = JSON.parse(strFromU8(built['project.json']));
-        if (guides.size) {
+        // The short launch project uses the same successor as its last included unit.
+        const lastUnit = lessons.indexOf(job.lessons.at(-1)!);
+        if (guides.size || course.id === 'intro') {
             const comments = Object.values(builtProject.targets[0].comments) as {text: string}[];
             const marker = ' // _twconfig_';
             const comment = comments.find(c => c.text.split('\n').some(line => line.endsWith(marker)));
@@ -193,7 +195,10 @@ export async function buildDslLessons() {
             comment.text = comment.text.split('\n').map(line => {
                 if (!line.endsWith(marker)) return line;
                 const config = JSON.parse(line.slice(0, -marker.length));
-                config.plusPresentation.guidePractices = Object.fromEntries(guides);
+                if (guides.size) config.plusPresentation.guidePractices = Object.fromEntries(guides);
+                if (course.id === 'intro') {
+                    config.plusPresentation.lessonNavigation = {course: course.id, next: lessons[lastUnit + 1]?.entry.id ?? null};
+                }
                 return JSON.stringify(config) + marker;
             }).join('\n');
         }
