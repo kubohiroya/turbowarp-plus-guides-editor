@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   verify-editor:
-    if: github.event.before == 'f68c4c2a06d7d247df949393c39f2205025fc826'
+    if: github.event.before == '68bc6b28ae6361918b4ef1541936fb03d4b114c5'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -115,13 +115,14 @@ jobs:
             await thumb.click();await modal.waitFor();await page.mouse.click(2,2);await modal.waitFor({state:'hidden'});assert.equal((await access(page)).path,path);
             console.log(id,'thumbnail, modal, arrow interception, Escape, backdrop passed');
           }
+          let failures=0;
           try {
             for(const id of ['chapter_03','chapter_19']){
               const context=await browser.newContext({viewport:{width:1440,height:1000},locale:'ja-JP',acceptDownloads:true});
               let page;
               try{
                 const opened=await open(context,id);page=opened.page;const chat=opened.chat;
-                const s=await findFigure(page,chat);assert.ok(s.runs.some(x=>x.appearance?.fontWeight==='bold'));
+                const s=await findFigure(page,chat);assert.ok(s.runs.some(x=>x.appearance?.fontWeight==='bold')); const result=await page.evaluate(async asset=>{try{const res=await (window.vm||window.opener?.vm).runtime.kamishibaiChatPresentation.resolveFigure(asset);const result={ok:true,mimeType:res.mimeType,urlScheme:res.url.split(':')[0]};res.release();return result;}catch(e){return {ok:false,name:e.name,message:e.message,stack:e.stack?.slice(0,1000)}}},s.figure.asset);console.log('FIGURE_RESOLUTION',id,JSON.stringify(result));assert.equal(result.ok,true,JSON.stringify(result));
                 const strong=chat.locator('article').last().locator('.plus-tutorial-inline');await strong.first().waitFor();
                 assert.ok(await strong.count()>0);
                 const thumb=chat.locator('.plus-tutorial-figure').last();
@@ -141,7 +142,7 @@ jobs:
                 await page.waitForFunction(p=>(window.vm||window.opener?.vm)?.runtime?.kamishibaiChatPresentation?.getSnapshot?.()?.path===p,s.path,{timeout:15000});
                 await chat.locator('.plus-tutorial-figure').last().waitFor();console.log(id,'back/forward passed');
                 // Use the production VM SB3 save API, verify the persisted source, then reopen in the actual Editor UI.
-                if(id==='chapter_03'){
+                if(id==='chapter_03'||id==='chapter_19'){
                   const bytes=Buffer.from(await page.evaluate(async()=>Array.from(new Uint8Array(await (await (window.vm||window.opener?.vm).saveProjectSb3()).arrayBuffer()))));
                   const original=JSON.parse(strFromU8(unzipSync(new Uint8Array(await readFile('docs/work/'+id+'-4.0.sb3')))['project.json']));
                   const saved=JSON.parse(strFromU8(unzipSync(bytes)['project.json']));
@@ -156,10 +157,11 @@ jobs:
                 console.log('PASS',id);
               }catch(e){
                 for(const [i,p] of context.pages().entries()){console.log('CURRENT URL',p.url().slice(0,300));console.log('VISIBLE BODY',(await p.locator('body').innerText().catch(()=>'' )).slice(0,2500));await p.screenshot({path:'editor-evidence/'+id+'-failure-'+i+'.png'}).catch(()=>{});}
-                throw e;
+                failures++;console.error('CHECK FAILED',id,String(e),e.stack);
               }finally{await context.close();}
             }
           }finally{await browser.close();}
+          assert.equal(failures,0,'One or more Editor checks failed');
           JS
           node .one-off-editor-check.mjs
       - uses: actions/upload-artifact@v7
