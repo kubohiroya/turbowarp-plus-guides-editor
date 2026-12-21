@@ -17,6 +17,8 @@ export function lessonManifest(document: any, presentation: any) {
     const sections = sectionIds.map((id, index) => {
         const actions = document.scenes[id];
         assert.ok(Array.isArray(actions), `${id}: expected scene actions`);
+        const skins: Record<string, string> = {};
+        const overrides = new Set<string>();
         let transitions = 0;
         const steps = actions.flatMap((action: any, actionIndex: number) => {
             assert.equal(Object.keys(action).length, 1);
@@ -35,6 +37,13 @@ export function lessonManifest(document: any, presentation: any) {
             if (!command.endsWith('.say')) {
                 assert.ok(['stage', 'Pura.show', 'Moko.show', 'Pura.setSkin', 'Moko.setSkin', 'Heading.show', 'Heading.setText'].includes(command),
                     `Unsupported conversation action: ${command}`);
+                const change = /^(Pura|Moko)\.(show|setSkin)$/.exec(command);
+                if (change) {
+                    const actor = change[1].toLowerCase();
+                    if (change[2] === 'setSkin') overrides.add(actor);
+                    else overrides.delete(actor);
+                    skins[actor] = change[2] === 'show' ? value.skin : value;
+                }
                 return [];
             }
             assert.ok(['Pura.say', 'Moko.say'].includes(command));
@@ -68,7 +77,13 @@ export function lessonManifest(document: any, presentation: any) {
                 assert.ok(typeof figure.alt === 'string' && figure.alt.trim(), 'Figure requires alt text');
             }
             assert.ok(!('text' in detail || 'actor' in detail || 'id' in detail || 'point' in detail), 'Speech belongs in the DSL');
-            return [{id: value.anchor, actor: command.startsWith('Pura.') ? 'pura' : 'moko', text,
+            const actor = command.startsWith('Pura.') ? 'pura' : 'moko';
+            // Snapshot both poses so jumping backwards or between sections needs no replay.
+            const costumes = {
+                pura: actor === 'pura' || overrides.has('pura') ? skins.pura : 'PuraIdle',
+                moko: actor === 'moko' || overrides.has('moko') ? skins.moko : 'MokoIdle'
+            };
+            return [{id: value.anchor, actor, text, costumes,
                 ...(value.point !== undefined ? {point: value.point} : {}),
                 placement: presentation.placement, ...detail,
                 ...(Array.isArray(value.text) ? {textRuns: value.text.map((run: any) => run.span ?

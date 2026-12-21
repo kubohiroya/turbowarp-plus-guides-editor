@@ -33,6 +33,7 @@ for (const file of ['../index.html', 'index.html', 'specialists.html']) {
 }
 const referenceFiles = new Map<string, string>();
 const sprites = new Set<string>();
+const costumes = new Map<string, Set<string>>();
 let references = 0, steps = 0;
 for (const item of index.lessons) {
     const lesson = await read(path.join(output, item.file));
@@ -49,7 +50,12 @@ for (const item of index.lessons) {
         for (const step of section.steps) {
             assert.ok(!seen.has(step.id), item.file + ':' + step.id); seen.add(step.id); steps++;
             assert.ok(step.text && lesson.actors[step.actor]);
-            for (const actor of ['pura', 'moko']) assert.ok(step.placement[actor]?.target);
+            for (const actor of ['pura', 'moko']) {
+                assert.ok(step.placement[actor]?.target);
+                const sprite = lesson.actors[actor].sprite;
+                if (!costumes.has(sprite)) costumes.set(sprite, new Set());
+                costumes.get(sprite)!.add(step.costumes[actor]);
+            }
             assert.deepEqual(step.placement.pura, step.placement.moko, item.file + ': companions must share an anchor');
             if (step.figure) {
                 assert.ok(step.figure.alt && /^assets\/[A-Za-z0-9_-]+\.svg$/.test(step.figure.src));
@@ -75,6 +81,9 @@ for (const sprite of sprites) {
     const files = unzipSync(await readFile(path.join(output, sprite)));
     const target = JSON.parse(new TextDecoder().decode(files['sprite.json']));
     assert.equal(target.isStage, false); assert.ok(target.name);
+    for (const name of costumes.get(sprite) ?? []) {
+        assert.ok(target.costumes.some((costume: any) => costume.name === name), sprite + ': ' + name);
+    }
     for (const asset of [...target.costumes, ...target.sounds]) assert.ok(files[asset.md5ext]?.length, sprite);
 }
 const manifest = await read(path.join(output, 'build-manifest.json'));

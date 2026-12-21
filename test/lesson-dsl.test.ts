@@ -56,6 +56,21 @@ test('the same visual cues reach the conversation without replacing the search o
     assert.equal(practice[open + 2]['Moko.say'].anchor, 'enter-keyword');
 });
 
+test('each utterance restores the speaking, listening and explicit costume choices', () => {
+    const lesson = lessons.find(item => item.entry.id === 'keyword-search')!;
+    const poses = (manifest: any) => Object.fromEntries(manifest.sections.flatMap((section: any) =>
+        section.steps.map((step: any) => [step.id, step.costumes])));
+    const data = poses(lesson.manifest);
+    assert.deepEqual(data.want, {pura: 'PuraIdle', moko: 'MokoThink'});
+    assert.deepEqual(data.clarify, {pura: 'PuraExplain', moko: 'MokoIdle'});
+    assert.deepEqual(data.how, {pura: 'PuraIdle', moko: 'MokoCelebrate'});
+    assert.deepEqual(data['open-search'], {pura: 'PuraExplain', moko: 'MokoIdle'});
+    const document = structuredClone(lesson.document);
+    const actions = document.scenes.motivation;
+    actions.splice(actions.findIndex((action: any) => action['Moko.say']), 0, {'Pura.setSkin': 'PuraSurprise'});
+    assert.equal(poses(lessonManifest(document, lesson.presentation)).want.pura, 'PuraSurprise');
+});
+
 test('all unit conversations are generated from the editable DSL', async () => {
     assert.equal(lessons.length, course.id === 'intro' ? 56 : 6);
     const page = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');

@@ -25,6 +25,10 @@
           "id": "want",
           "actor": "moko",
           "text": "「星を並べる」のブロックで星が5個並ぶよ。6個にしたいから、AIに作品ファイルの修正を頼めるかな？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,6 +48,10 @@
           "id": "clarify",
           "actor": "pura",
           "text": "直したいのは星を出す処理の個数だけかな？　間隔や消えるタイミングも変えたい？",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,6 +67,10 @@
           "id": "answer",
           "actor": "moko",
           "text": "コードに書いた個数だけを変えたい。ほかの動きまで変わっていないか、自分で確認したいんだ。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,6 +92,10 @@
           "id": "capability",
           "actor": "pura",
           "text": "左上の「TurboWarp Plus」メニューにある「AI エージェント設定…」でサービスを選ぶと、左端の「AI エージェント」から相談できるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -126,6 +142,10 @@
           "id": "example",
           "actor": "pura",
           "text": "学校や家のルールを確認し、AIに渡してよいファイルだけを選ぼう。「Gで出す星を5個から6個にして。間隔と消える動きは変えないで」と頼めば、確認する場所もはっきりするよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -141,6 +161,10 @@
           "id": "how",
           "actor": "moko",
           "text": "AIに修正を頼む前に、どんな指示と確認方法を用意するの？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -162,6 +186,10 @@
           "id": "prepare",
           "actor": "pura",
           "text": "「関数練習」を開いて、会話の右上で「ステージ」を選ぼう。黄色い「g キーが押されたとき」のブロックをクリックして、星が5個出るか見てね。「会話に戻る」で続きを読めるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -177,6 +205,10 @@
           "id": "entry",
           "actor": "pura",
           "text": "AIに頼むときは作品を止め、練習用のコピーをAIが読める場所に保存しよう。ここでは自分で「星を並べる」の最初の5だけを6に直してもいいよ。隣の60は星の間隔だよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "point": {
             "block": "call",
             "input": "count"
@@ -230,6 +262,10 @@
           "id": "try",
           "actor": "moko",
           "text": "差分で個数だけが変わったか見て、ステージを表示して同じ黄色いブロックをクリックするね。星は6個かな？　間隔と消える動きも比べて、テストがあればもう一度動かすよ。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -251,6 +287,10 @@
           "id": "check",
           "actor": "pura",
           "text": "「外部変更あり」で未保存の編集とぶつかったら、破棄する前に比較しよう。検査が失敗したら記録を止め、直して同じ条件で試そう。コミットや公開には別に許可が必要だよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -266,6 +306,10 @@
           "id": "review",
           "actor": "moko",
           "text": "AIを開くだけではフォルダは読めないんだね。まず練習用のコピーで試して、頼んでいない変更があったら、そこを戻してから確かめ直すよ。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
