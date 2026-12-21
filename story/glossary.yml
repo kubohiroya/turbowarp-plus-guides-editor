@@ -405,11 +405,11 @@ terms:
       - page: screen
         anchor: edit-menu
   - id: extension
-    term: 拡張機能
-    reading: かくちょうきのう
+    term: 機能拡張
+    reading: きのうかくちょう
     match:
       - (?:機能)?拡張(?:機能)?(?!子)
-    definition: ペンや音楽のように、作品に追加して使うブロックのまとまりです。Scratch配置では「拡張機能を追加」ボタン、Plus標準配置では横型パレット末尾の ▼ の「機能拡張を追加」から追加します。
+    definition: ペンや音楽のように、作品に追加して使うブロックのまとまりです。Scratch配置では「拡張機能を追加」ボタン、Plus標準配置では横型パレット末尾の ▼ の「機能拡張を追加」から追加します。Scratchから引き継いだ表示では「拡張機能」と書かれていますが、同じものです。
     explained:
       - unit: chapter_08
         line: example
@@ -420,7 +420,7 @@ terms:
     reading: ぶろっくぐるーぷ
     match:
       - ブロックグループ
-    definition: パレットに表示するブロックのまとまりです。拡張ごと・カテゴリごとに表示・非表示を選べます。
+    definition: パレットに表示するブロックのまとまりです。機能拡張ごと・カテゴリごとに表示・非表示を選べます。
     explained:
       - unit: chapter_09
         line: capability
@@ -761,11 +761,11 @@ terms:
       - page: screen
         anchor: extension-controls
   - id: extension-library
-    term: 拡張機能ライブラリ
-    reading: かくちょうきのうらいぶらり
+    term: 機能拡張ライブラリ
+    reading: きのうかくちょうらいぶらり
     match:
-      - 拡張(?:機能)?ライブラリ
-    definition: 追加できる拡張を探して選ぶための画面です。拡張を選ぶと、そのブロックを作品で使えるようになります。
+      - (?:機能)?拡張(?:機能)?ライブラリ
+    definition: 追加できる機能拡張を探して選ぶための画面です。機能拡張を選ぶと、そのブロックを作品で使えるようになります。
     explained:
       - unit: chapter_29
         line: capability
@@ -774,7 +774,7 @@ terms:
     reading: たーぼわーぷてすと
     match:
       - TurboWarp-Test
-    definition: 作品の動きを確かめるテストを書くための拡張です。テストハットの下に、準備・操作・確かめるブロックを並べて使います。
+    definition: 作品の動きを確かめるテストを書くための機能拡張です。テストハットの下に、準備・操作・確かめるブロックを並べて使います。
     explained:
       - unit: chapter_29
         line: check
@@ -785,7 +785,7 @@ terms:
     reading: ふぉーむ
     match:
       - フォーム
-    definition: 拡張が用意する入力画面で、項目名と型を見ながら値を1項目ずつ入力できます。
+    definition: 機能拡張が用意する入力画面で、項目名と型を見ながら値を1項目ずつ入力できます。
     explained:
       - unit: chapter_31
         line: capability
@@ -1112,7 +1112,7 @@ terms:
       - バンドル素材
       - 同梱
       - バンドル
-    definition: 拡張のコードや素材を、作品ファイルの中に一緒に入れておくことです。
+    definition: 機能拡張のコードや素材を、作品ファイルの中に一緒に入れておくことです。
     explained:
       - unit: chapter_28
         line: capability
@@ -1486,11 +1486,11 @@ terms:
       - page: git
         anchor: sb3-toolchain
   - id: custom-extension
-    term: カスタム拡張機能
-    reading: かすたむかくちょう
+    term: カスタム機能拡張
+    reading: かすたむきのうかくちょう
     match:
-      - カスタム拡張(?:機能)?
-    definition: 公式カタログにない、URLやファイルから読み込む拡張です。
+      - カスタム(?:機能)?拡張(?:機能)?
+    definition: 公式カタログにない、URLやファイルから読み込む機能拡張です。TurboWarpの表示では「カスタム拡張機能」です。
     explained:
       - page: open
         anchor: extensions
@@ -1499,7 +1499,7 @@ terms:
     reading: さんどぼっくす
     match:
       - サンドボックス
-    definition: 拡張のコードを作品やエディターから切り離して動かす、守られた実行場所です。サンドボックスなしで動かす拡張は、作品やエディターのデータにアクセスできます。
+    definition: 機能拡張のコードを作品やエディターから切り離して動かす、守られた実行場所です。サンドボックスなしで動かす機能拡張は、作品やエディターのデータにアクセスできます。
     explained:
       - page: open
         anchor: extensions
@@ -1811,11 +1811,11 @@ terms:
       - page: documents
         anchor: vscode
   - id: kamishibai
-    term: 紙芝居拡張機能
-    reading: かみしばいかくちょう
+    term: 紙芝居機能拡張
+    reading: かみしばいきのうかくちょう
     match:
       - 紙芝居
-    definition: 台本のYAMLから場面やせりふを作って動かす拡張です。
+    definition: 台本のYAMLから場面やせりふを作って動かす機能拡張です。
     explained:
       - unit: chapter_01
         line: prepare
@@ -1844,7 +1844,7 @@ terms:
     reading: どっとぶろっくすすりー
     match:
       - \.blocks3
-    definition: スクリプトを別の作品へ移すためのファイル形式です。使うブロック定義・変数・リスト・メッセージ・拡張の情報も含みます。
+    definition: スクリプトを別の作品へ移すためのファイル形式です。使うブロック定義・変数・リスト・メッセージ・機能拡張の情報も含みます。
     explained:
       - page: reuse
         anchor: transfer
@@ -1899,7 +1899,7 @@ terms:
     reading: かくのうほうしき
     match:
       - 格納方式
-    definition: 拡張のコードや素材を、作品の中に入れるか、HTTPSの配信元から取得するかの決め方です。
+    definition: 機能拡張のコードや素材を、作品の中に入れるか、HTTPSの配信元から取得するかの決め方です。
     explained:
       - unit: chapter_40
         line: entry
@@ -1914,7 +1914,7 @@ terms:
     reading: はいしんもと
     match:
       - 配信元
-    definition: 拡張のコードやデータを置いてあり、Webから取得できる場所（サーバー）です。
+    definition: 機能拡張のコードやデータを置いてあり、Webから取得できる場所（サーバー）です。
     explained:
       - page: open
         anchor: retry
@@ -1942,7 +1942,7 @@ terms:
     reading: こうしきかたろぐ
     match:
       - カタログ
-    definition: 追加できる拡張やフォントを選ぶための一覧です。拡張の公式カタログには、信頼済みとして扱う拡張の取得元とコードのSHA-256が載っていて、条件を満たす拡張は個別の承認なしで実行されます。
+    definition: 追加できる機能拡張やフォントを選ぶための一覧です。機能拡張の公式カタログには、信頼済みとして扱う機能拡張の取得元とコードのSHA-256が載っていて、条件を満たす機能拡張は個別の承認なしで実行されます。
     explained:
       - unit: chapter_29
         line: capability
@@ -1959,7 +1959,7 @@ terms:
     reading: うめこみかくちょう
     match:
       - 埋め込み拡張
-    definition: コードを作品の中に入れて持ち運ぶ拡張です。
+    definition: コードを作品の中に入れて持ち運ぶ機能拡張です。
     explained:
       - page: git
         anchor: sb3-toolchain
@@ -1968,7 +1968,7 @@ terms:
     reading: めたでーた
     match:
       - メタデータ
-    definition: データについての情報です。拡張なら名前・説明・サンドボックスの要件などを指します。
+    definition: データについての情報です。機能拡張なら名前・説明・サンドボックスの要件などを指します。
     explained:
       - page: git
         anchor: sb3-toolchain
@@ -1977,7 +1977,7 @@ terms:
     reading: ふくごうかくちょう
     match:
       - 複合拡張
-    definition: 複数の拡張を1つにまとめて作品に埋め込んだ拡張です。実行の許可は全体に対して判断します。
+    definition: 複数の機能拡張を1つにまとめて作品に埋め込んだ機能拡張です。実行の許可は全体に対して判断します。
     explained:
       - page: git
         anchor: sb3-toolchain

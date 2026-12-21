@@ -1236,7 +1236,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_08__example
-        text: 拡張機能（ペンや音楽など、あとから追加できるブロックのまとまり）には、中がさらにグループに分かれているものがあるよ。グループのピンを押すと、その中身をパレットに広げたままにできるんだ。
+        text: 機能拡張（ペンや音楽など、あとから追加できるブロックのまとまり）には、中がさらにグループに分かれているものがあるよ。グループのピンを押すと、その中身をパレットに広げたままにできるんだ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1354,19 +1354,19 @@ scenes:
         styles:
           - moko
         stableId: chapter_09__want
-        text: 拡張機能が増えたら、使いたい道具が埋もれちゃった。
+        text: 機能拡張が増えたら、使いたい道具が埋もれちゃった。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_09__clarify
-        text: 拡張機能を作品から外したい？ 使わないグループをパレットで隠したい？
+        text: 機能拡張を作品から外したい？ 使わないグループをパレットで隠したい？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_09__answer
-        text: 作品の拡張機能は残して、パレットに出すグループだけ整理したい。
+        text: 作品の機能拡張は残して、パレットに出すグループだけ整理したい。
         waitFor: advance
     - goto: chapter_09__feature
   chapter_09__feature:
@@ -1395,7 +1395,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_09__capability
-        text: 編集する対象ごとに、パレットに表示するブロックグループ（拡張機能やカテゴリごとのブロックのまとまり）を選べるよ。
+        text: 編集する対象ごとに、パレットに表示するブロックグループ（機能拡張やカテゴリごとのブロックのまとまり）を選べるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1477,7 +1477,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_09__check
-        text: 非表示にしても、作品に置いたブロックや追加済みの拡張機能は残るよ。
+        text: 非表示にしても、作品に置いたブロックや追加済みの機能拡張は残るよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -2125,7 +2125,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_13__check
-        text: 小さな処理はスクリプトで、ステージのまとまりはステージ書き出しで渡そう。ステージの読み込みはScratch配置でしかできないよ。必要な変数や拡張機能も確認してね。
+        text: 小さな処理はスクリプトで、ステージのまとまりはステージ書き出しで渡そう。ステージの読み込みはScratch配置でしかできないよ。必要な変数や機能拡張も確認してね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -4572,7 +4572,7 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          カタログから拡張機能を追加
+          カタログから機能拡張を追加
           1 動機
     - Moko.say:
         styles:
@@ -4590,7 +4590,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_29__answer
-        text: そう。テストを書くための拡張機能を、説明を読んで選びたい。
+        text: そう。テストを書くための機能拡張を、説明を読んで選びたい。
         waitFor: advance
     - goto: chapter_29__feature
   chapter_29__feature:
@@ -4613,25 +4613,25 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          カタログから拡張機能を追加
+          カタログから機能拡張を追加
           2 機能
     - Pura.say:
         styles:
           - pura
         stableId: chapter_29__capability
-        text: 拡張機能ライブラリ（追加できる拡張機能を説明付きで並べた画面）で機能を探して、作品に追加できるよ。その中には、公式のカタログ（信頼できる拡張機能の一覧）に載ったものも並ぶんだ。
+        text: 機能拡張ライブラリ（追加できる機能拡張を説明付きで並べた画面）で機能を探して、作品に追加できるよ。その中には、公式のカタログ（信頼できる機能拡張の一覧）に載ったものも並ぶんだ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_29__example
-        text: 追加すると、その拡張機能のブロックのカテゴリがパレットに出るよ。選んだ拡張機能が動くのに必要な別の拡張機能も、自動で一緒に選ばれることがあるんだ。
+        text: 追加すると、その機能拡張のブロックのカテゴリがパレットに出るよ。選んだ機能拡張が動くのに必要な別の機能拡張も、自動で一緒に選ばれることがあるんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_29__how
-        text: 「カタログから拡張機能を追加」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 「カタログから機能拡張を追加」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_29__practice
   chapter_29__practice:
@@ -4654,25 +4654,25 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          カタログから拡張機能を追加
+          カタログから機能拡張を追加
           3 使い方
     - Pura.say:
         styles:
           - pura
         stableId: chapter_29__prepare
-        text: この単元では、この教材の作品に拡張機能を追加してみるよ。練習用の作品だから、追加しても大丈夫。自分の作品で試すときは、先に保存してね。
+        text: この単元では、この教材の作品に機能拡張を追加してみるよ。練習用の作品だから、追加しても大丈夫。自分の作品で試すときは、先に保存してね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_29__entry
-        text: パレットの▼から「拡張機能を追加」を選んで、拡張機能ライブラリを開こう。「TurboWarp Plus」タブに、カタログの拡張機能が並ぶよ。名前・説明・利用条件を確かめてね。
+        text: パレットの▼から「機能拡張を追加」を選んで、機能拡張ライブラリを開こう。「TurboWarp Plus」タブに、カタログの機能拡張が並ぶよ。名前・説明・利用条件を確かめてね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: chapter_29__try
-        text: 「テスト」を書くための拡張機能を、「TurboWarp Plus」タブの説明を読んで探してみるね。
+        text: 「テスト」を書くための機能拡張を、「TurboWarp Plus」タブの説明を読んで探してみるね。
         waitFor: advance
     - goto: chapter_29__more
   chapter_29__more:
@@ -4695,7 +4695,7 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          カタログから拡張機能を追加
+          カタログから機能拡張を追加
           4 補足
     - Pura.say:
         styles:
@@ -4731,19 +4731,19 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          拡張機能の確認と診断を読む
+          機能拡張の確認と診断を読む
           1 動機
     - Moko.say:
         styles:
           - moko
         stableId: chapter_30__want
-        text: もらった作品で、拡張機能の確認やエラーが出た。全部押していけばいい？
+        text: もらった作品で、機能拡張の確認やエラーが出た。全部押していけばいい？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_30__clarify
-        text: 全部押すのはだめだよ。知らない拡張機能に「すべて有効にして実行」は選ばないで。今出ているのは取得の失敗かな、実行前の確認かな？
+        text: 全部押すのはだめだよ。知らない機能拡張に「すべて有効にして実行」は選ばないで。今出ているのは取得の失敗かな、実行前の確認かな？
         waitFor: advance
     - Moko.say:
         styles:
@@ -4772,13 +4772,13 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          拡張機能の確認と診断を読む
+          機能拡張の確認と診断を読む
           2 機能
     - Pura.say:
         styles:
           - pura
         stableId: chapter_30__capability
-        text: 作品を開くときに、拡張機能の出所・読み込み状況・実行条件を確かめられるよ。
+        text: 作品を開くときに、機能拡張の出所・読み込み状況・実行条件を確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -4790,7 +4790,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_30__how
-        text: 「拡張機能の確認と診断を読む」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 「機能拡張の確認と診断を読む」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: chapter_30__practice
   chapter_30__practice:
@@ -4813,19 +4813,19 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          拡張機能の確認と診断を読む
+          機能拡張の確認と診断を読む
           3 使い方
     - Pura.say:
         styles:
           - pura
         stableId: chapter_30__prepare
-        text: この単元では、拡張機能を使う作品を開いたときに出る画面を読むよ。別の作品を開くことになるから、今の作品を変えていたら先に保存してね。
+        text: この単元では、機能拡張を使う作品を開いたときに出る画面を読むよ。別の作品を開くことになるから、今の作品を変えていたら先に保存してね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_30__entry
-        text: 確認画面で、拡張機能の取得元や製作者を読もう。分からない拡張機能は「機能拡張を個別に確認」で「動かさない」を選べるよ。
+        text: 確認画面で、機能拡張の取得元や製作者を読もう。分からない機能拡張は「機能拡張を個別に確認」で「動かさない」を選べるよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -4854,7 +4854,7 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          拡張機能の確認と診断を読む
+          機能拡張の確認と診断を読む
           4 補足
     - Pura.say:
         styles:
@@ -4937,13 +4937,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_31__capability
-        text: 対応する拡張機能のフォームで、項目名と型（数値か文字列かといった値の種類）を確かめながら値を編集できるよ。
+        text: 対応する機能拡張のフォームで、項目名と型（数値か文字列かといった値の種類）を確かめながら値を編集できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_31__example
-        text: 必須項目や型に誤りがあれば、その場で分かるよ。入れ子（項目の中にさらに項目が入っている形）の編集を用意している拡張機能もあるんだ。
+        text: 必須項目や型に誤りがあれば、その場で分かるよ。入れ子（項目の中にさらに項目が入っている形）の編集を用意している機能拡張もあるんだ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -4984,7 +4984,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_31__entry
-        text: 対応する拡張機能のブロックからフォームを開いて、項目名を見ながら入力しよう。
+        text: 対応する機能拡張のブロックからフォームを開いて、項目名を見ながら入力しよう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -5019,7 +5019,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_31__check
-        text: 項目が指定する型に合わせて、回数を数字で入れよう。フォームは、対応している拡張機能で使えるよ。
+        text: 項目が指定する型に合わせて、回数を数字で入れよう。フォームは、対応している機能拡張で使えるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -5337,7 +5337,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_33__check
-        text: 画像や音のプレビューを見て選ぼう。プレビューできる対象や、作品に反映されるタイミングは拡張機能によって違うよ。
+        text: 画像や音のプレビューを見て選ぼう。プレビューできる対象や、作品に反映されるタイミングは機能拡張によって違うよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -5820,7 +5820,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_36__check
-        text: もう一度実行しよう。古い結果は、直す前のコードの結果だよ。テストは作品の写しで動くから、普段の緑の旗での動きや、外部と通信する拡張機能の動きは、普通に実行しても確かめてね。
+        text: もう一度実行しよう。古い結果は、直す前のコードの結果だよ。テストは作品の写しで動くから、普段の緑の旗での動きや、外部と通信する機能拡張の動きは、普通に実行しても確かめてね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -6351,7 +6351,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_40__want
-        text: 渡したファイルだけで開ける？ 別の素材や拡張機能も必要？
+        text: 渡したファイルだけで開ける？ 別の素材や機能拡張も必要？
         waitFor: advance
     - Pura.say:
         styles:
@@ -6363,7 +6363,7 @@ scenes:
         styles:
           - moko
         stableId: chapter_40__answer
-        text: ネットのない場所でも開く予定だよ。必要な素材や拡張機能を確認したい。
+        text: ネットのない場所でも開く予定だよ。必要な素材や機能拡張を確認したい。
         waitFor: advance
     - goto: chapter_40__feature
   chapter_40__feature:
@@ -6392,13 +6392,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_40__capability
-        text: 拡張機能や素材を、作品に含める（作品のファイルに同梱する）か、参照する（ネット上から読み込む）かを選んで、開くのに必要な環境を確かめられるよ。
+        text: 機能拡張や素材を、作品に含める（作品のファイルに同梱する）か、参照する（ネット上から読み込む）かを選んで、開くのに必要な環境を確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_40__example
-        text: 拡張機能を参照する方式だと、開く人にもネット接続が必要になることがあるよ。コードを同梱しても、外部のサービスを使う拡張機能は通信が必要なんだ。
+        text: 機能拡張を参照する方式だと、開く人にもネット接続が必要になることがあるよ。コードを同梱しても、外部のサービスを使う機能拡張は通信が必要なんだ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -6433,13 +6433,13 @@ scenes:
         styles:
           - pura
         stableId: chapter_40__prepare
-        text: この単元では、この教材の作品に入っている拡張機能や素材の置き方を確かめるよ。画面を開いて見るだけなら、作品は変わらないよ。
+        text: この単元では、この教材の作品に入っている機能拡張や素材の置き方を確かめるよ。画面を開いて見るだけなら、作品は変わらないよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: chapter_40__entry
-        text: 「ファイル」→「機能拡張…」と「組み込みデータ…」で、拡張機能のコード・素材・ソースデータ（作品の中のYAMLなど、もとの文書）の格納方式を見よう。格納方式は、作品の中に入れるか、ネット上から読みに行くかの置き方だよ。
+        text: 「ファイル」→「機能拡張…」と「組み込みデータ…」で、機能拡張のコード・素材・ソースデータ（作品の中のYAMLなど、もとの文書）の格納方式を見よう。格納方式は、作品の中に入れるか、ネット上から読みに行くかの置き方だよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -6474,7 +6474,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_40__check
-        text: 拡張機能のコードと素材が作品に入っているか確かめよう。外部のサービスを使う拡張機能は、同梱してもHTMLにしてもネットが必要だよ。保存したファイルは、ネットのない状態で開き直して試してね。
+        text: 機能拡張のコードと素材が作品に入っているか確かめよう。外部のサービスを使う機能拡張は、同梱してもHTMLにしてもネットが必要だよ。保存したファイルは、ネットのない状態で開き直して試してね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -6557,7 +6557,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_41__example
-        text: パッケージ化の設定や、フォント・拡張機能の互換性によって、見え方や動作が変わることがあるよ。
+        text: パッケージ化の設定や、フォント・機能拡張の互換性によって、見え方や動作が変わることがあるよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -6633,7 +6633,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_41__check
-        text: 改造するならSB3、遊ぶだけならHTMLで渡そう。外部のサービスを使う拡張機能は、HTMLにしてもネットが必要だよ。配る前に、実際に開いて確かめてね。
+        text: 改造するならSB3、遊ぶだけならHTMLで渡そう。外部のサービスを使う機能拡張は、HTMLにしてもネットが必要だよ。配る前に、実際に開いて確かめてね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -9014,7 +9014,7 @@ scenes:
         styles:
           - pura
         stableId: chapter_56__example
-        text: 組み込み操作、TurboWarp由来のアドオン、作品が追加する拡張機能では、入口も使える条件も違うんだ。
+        text: 組み込み操作、TurboWarp由来のアドオン、作品が追加する機能拡張では、入口も使える条件も違うんだ。
         waitFor: advance
     - Moko.say:
         styles:

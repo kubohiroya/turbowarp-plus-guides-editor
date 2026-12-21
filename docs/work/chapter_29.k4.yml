@@ -15,8 +15,8 @@ presentation:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
 variables:
-  title: カタログから拡張機能を追加
-  summary: 拡張機能ライブラリで機能を探し、そのブロックを作品へ追加できます。
+  title: カタログから機能拡張を追加
+  summary: 機能拡張ライブラリで機能を探し、そのブロックを作品へ追加できます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -42,7 +42,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: そう。テストを書くための拡張機能を、説明を読んで選びたい。
+        text: そう。テストを書くための機能拡張を、説明を読んで選びたい。
         waitFor: advance
     - goto: feature
   feature:
@@ -55,17 +55,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 拡張機能ライブラリ（追加できる拡張機能を説明付きで並べた画面）で機能を探して、作品に追加できるよ。その中には、公式のカタログ（信頼できる拡張機能の一覧）に載ったものも並ぶんだ。
+        text: 機能拡張ライブラリ（追加できる機能拡張を説明付きで並べた画面）で機能を探して、作品に追加できるよ。その中には、公式のカタログ（信頼できる機能拡張の一覧）に載ったものも並ぶんだ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 追加すると、その拡張機能のブロックのカテゴリがパレットに出るよ。選んだ拡張機能が動くのに必要な別の拡張機能も、自動で一緒に選ばれることがあるんだ。
+        text: 追加すると、その機能拡張のブロックのカテゴリがパレットに出るよ。選んだ機能拡張が動くのに必要な別の機能拡張も、自動で一緒に選ばれることがあるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「カタログから拡張機能を追加」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 「カタログから機能拡張を追加」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -78,17 +78,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この単元では、この教材の作品に拡張機能を追加してみるよ。練習用の作品だから、追加しても大丈夫。自分の作品で試すときは、先に保存してね。
+        text: この単元では、この教材の作品に機能拡張を追加してみるよ。練習用の作品だから、追加しても大丈夫。自分の作品で試すときは、先に保存してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: パレットの▼から「拡張機能を追加」を選んで、拡張機能ライブラリを開こう。「TurboWarp Plus」タブに、カタログの拡張機能が並ぶよ。名前・説明・利用条件を確かめてね。
+        text: パレットの▼から「機能拡張を追加」を選んで、機能拡張ライブラリを開こう。「TurboWarp Plus」タブに、カタログの機能拡張が並ぶよ。名前・説明・利用条件を確かめてね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 「テスト」を書くための拡張機能を、「TurboWarp Plus」タブの説明を読んで探してみるね。
+        text: 「テスト」を書くための機能拡張を、「TurboWarp Plus」タブの説明を読んで探してみるね。
         waitFor: advance
     - goto: more
   more:

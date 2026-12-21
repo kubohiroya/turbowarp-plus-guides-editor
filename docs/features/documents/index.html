@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>拡張機能のデータと文書を編集する — 機能ガイド — TurboWarp-Plus-Editor</title>
+<title>機能拡張のデータと文書を編集する — 機能ガイド — TurboWarp-Plus-Editor</title>
 <meta name="description" content="TurboWarp Plusで、対応する拡張のブロックをフォームで編集し、作品内YAMLをタブで開き、素材や場面をプレビューする方法。">
 <link rel="stylesheet" href="../guide.css">
 <link rel="alternate" hreflang="en" href="index.en.html">
@@ -10,10 +10,10 @@
 <body>
 <header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
-<p class="breadcrumb"><a href="../">機能ガイド</a> › 8. 拡張機能のデータと文書を編集する · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
+<p class="breadcrumb"><a href="../">機能ガイド</a> › 8. 機能拡張のデータと文書を編集する · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
 <p class="eyebrow">機能ガイド 8/14 · 2026年11月27日更新</p>
-<h1>拡張機能のデータと文書を編集する</h1>
-<p class="lead">対応する<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：拡張機能">拡張機能</a>を使うと、<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>の値を<dfn data-glossary id="dfn-form"><a class="term" data-glossary href="../../glossary.html#term-form" title="索引：フォーム">フォーム</a></dfn>（項目ごとに入力欄が並んだ入力画面のこと）で編集したり、<a class="term" data-glossary href="../../glossary.html#term-lesson-script" title="索引：台本">台本</a>などの<a class="term" data-glossary href="../../glossary.html#term-yaml" title="索引：YAML">YAML</a>文書をタブで開いて<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>と並べたりできます。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
+<h1>機能拡張のデータと文書を編集する</h1>
+<p class="lead">対応する<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>を使うと、<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>の値を<dfn data-glossary id="dfn-form"><a class="term" data-glossary href="../../glossary.html#term-form" title="索引：フォーム">フォーム</a></dfn>（項目ごとに入力欄が並んだ入力画面のこと）で編集したり、<a class="term" data-glossary href="../../glossary.html#term-lesson-script" title="索引：台本">台本</a>などの<a class="term" data-glossary href="../../glossary.html#term-yaml" title="索引：YAML">YAML</a>文書をタブで開いて<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>と並べたりできます。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
 <nav class="topic-nav" aria-label="機能ガイドの分野">
 <ul>
 <li><a href="../open/">作品を開く</a></li>
@@ -23,7 +23,7 @@
 <li><a href="../workspace/">作業領域</a></li>
 <li><a href="../blocks/">ブロック</a></li>
 <li><a href="../search/">検索と置換</a></li>
-<li><a href="../documents/" aria-current="page">文書と拡張機能のデータ</a></li>
+<li><a href="../documents/" aria-current="page">文書と機能拡張のデータ</a></li>
 <li><a href="../reuse/">再利用</a></li>
 <li><a href="../save/">保存と配布</a></li>
 <li><a href="../git/">Gitと作品フォルダ</a></li>
@@ -45,29 +45,29 @@
 
 <section id="forms">
 
-<h2>8.1 ブロックの値をフォームで編集する <span class="badge">一部の拡張機能で利用可能</span></h2>
+<h2>8.1 ブロックの値をフォームで編集する <span class="badge">一部の機能拡張で利用可能</span></h2>
 
-<p><dfn data-glossary id="dfn-form"><a class="term" data-glossary href="../../glossary.html#term-form" title="索引：フォーム">フォーム</a></dfn>編集に対応する<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：拡張機能">拡張機能</a>では、<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>の<a class="term" data-glossary href="../../glossary.html#term-argument" title="索引：引数">引数</a>を項目ごとの入力欄で編集できます。たとえば、場面名と表示時間を1つの<dfn data-glossary id="dfn-json"><a class="term" data-glossary href="../../glossary.html#term-json" title="索引：JSON">JSON</a></dfn><a class="term" data-glossary href="../../glossary.html#term-string" title="索引：文字列">文字列</a>（JSONは、データを文字で書き表すための書き方の一つ）にまとめて持つブロックでも、それぞれを別の欄に入力できます。</p>
-<p><strong>拡張機能の開発者は、保存するデータの<dfn data-glossary id="dfn-json-schema"><a class="term" data-glossary href="../../glossary.html#term-json-schema" title="索引：JSON Schema（スキーマ）">JSON Schema</a></dfn>を用意し、対象のブロックと引数を指定して登録するだけで、そのブロック専用のフォームを用意できます。</strong>エディターはスキーマから入力欄を組み立て、必須項目や値の範囲を検証します。</p>
-<ol><li>対応するブロックを<a class="term" data-glossary href="../../glossary.html#term-code-area" title="索引：コード領域">コード領域</a>に置き、ブロックの左端にある「ブロックを編集」アイコンを押します。</li><li>フォームで値を変えます。表示される項目は拡張機能ごとに異なります。</li><li>「すべて保存」を押すと、検証に通った値がブロックに反映されます。変更をやめるときは「キャンセル」で閉じます。フォームで保存した変更は、コード画面で「<a class="term" data-glossary href="../../glossary.html#term-undo" title="索引：元に戻す（Undo）">元に戻す</a>」を1回行えば取り消せます。</li><li>作品ファイルに残すには、続けて「ファイル」メニューから保存します。</li></ol>
-<figure><a href="../images/form-dialog.png"><img src="../images/form-dialog.png" width="820" height="520" alt="scene propertiesを編集するフォーム。Scene labelにOpening、Duration (seconds)に2が入力され、キャンセルとすべて保存のボタンがある。" loading="lazy"></a><figcaption>リポジトリのサンプル拡張機能（<code>examples/extensions/block-editor.ts</code>）が登録したフォーム。場面名と表示時間を別々の欄に入力します。</figcaption></figure>
+<p><dfn data-glossary id="dfn-form"><a class="term" data-glossary href="../../glossary.html#term-form" title="索引：フォーム">フォーム</a></dfn>編集に対応する<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>では、<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>の<a class="term" data-glossary href="../../glossary.html#term-argument" title="索引：引数">引数</a>を項目ごとの入力欄で編集できます。たとえば、場面名と表示時間を1つの<dfn data-glossary id="dfn-json"><a class="term" data-glossary href="../../glossary.html#term-json" title="索引：JSON">JSON</a></dfn><a class="term" data-glossary href="../../glossary.html#term-string" title="索引：文字列">文字列</a>（JSONは、データを文字で書き表すための書き方の一つ）にまとめて持つブロックでも、それぞれを別の欄に入力できます。</p>
+<p><strong>機能拡張の開発者は、保存するデータの<dfn data-glossary id="dfn-json-schema"><a class="term" data-glossary href="../../glossary.html#term-json-schema" title="索引：JSON Schema（スキーマ）">JSON Schema</a></dfn>を用意し、対象のブロックと引数を指定して登録するだけで、そのブロック専用のフォームを用意できます。</strong>エディターはスキーマから入力欄を組み立て、必須項目や値の範囲を検証します。</p>
+<ol><li>対応するブロックを<a class="term" data-glossary href="../../glossary.html#term-code-area" title="索引：コード領域">コード領域</a>に置き、ブロックの左端にある「ブロックを編集」アイコンを押します。</li><li>フォームで値を変えます。表示される項目は機能拡張ごとに異なります。</li><li>「すべて保存」を押すと、検証に通った値がブロックに反映されます。変更をやめるときは「キャンセル」で閉じます。フォームで保存した変更は、コード画面で「<a class="term" data-glossary href="../../glossary.html#term-undo" title="索引：元に戻す（Undo）">元に戻す</a>」を1回行えば取り消せます。</li><li>作品ファイルに残すには、続けて「ファイル」メニューから保存します。</li></ol>
+<figure><a href="../images/form-dialog.png"><img src="../images/form-dialog.png" width="820" height="520" alt="scene propertiesを編集するフォーム。Scene labelにOpening、Duration (seconds)に2が入力され、キャンセルとすべて保存のボタンがある。" loading="lazy"></a><figcaption>リポジトリのサンプル機能拡張（<code>examples/extensions/block-editor.ts</code>）が登録したフォーム。場面名と表示時間を別々の欄に入力します。</figcaption></figure>
 <h3>入力の誤りを、その場で見つける</h3>
-<p>図のフォームで指定できる表示時間は1〜60秒です。0を入力すると範囲外であることが示され、値を直すまで保存できません。問題が残っているあいだは、ボタンの横に「2件の問題を直すと保存できます」のように件数が表示されます。どんな値を受け付けるかは拡張機能が決めます。</p>
+<p>図のフォームで指定できる表示時間は1〜60秒です。0を入力すると範囲外であることが示され、値を直すまで保存できません。問題が残っているあいだは、ボタンの横に「2件の問題を直すと保存できます」のように件数が表示されます。どんな値を受け付けるかは機能拡張が決めます。</p>
 <figure><a href="../images/validation-dialog.png"><img src="../images/validation-dialog.png" width="820" height="601" alt="Scene labelを空にすると、入力欄が赤くなり、必須の項目であることを示す検証メッセージが出て、すべて保存のボタンが無効になる。" loading="lazy"></a><figcaption>必須の欄が空のときや値が範囲外のときは入力欄に理由が表示され、「すべて保存」は押せません。</figcaption></figure>
 <h3>入れ子のブロックを編集する</h3>
-<p>拡張機能が親子のブロックを<a class="term" data-glossary href="../../glossary.html#term-edit-target" title="索引：編集対象">編集対象</a>に登録していれば、同じフォームでそれぞれの値を変えられます。数値・文字列・選択肢の固定入力も、対応していれば専用の欄で編集できます。</p>
+<p>機能拡張が親子のブロックを<a class="term" data-glossary href="../../glossary.html#term-edit-target" title="索引：編集対象">編集対象</a>に登録していれば、同じフォームでそれぞれの値を変えられます。数値・文字列・選択肢の固定入力も、対応していれば専用の欄で編集できます。</p>
 <p>固定入力の専用の欄など、<a class="term" data-glossary href="../../glossary.html#term-nesting" title="索引：入れ子">入れ子</a>のブロックを扱わないフォームでは、ボタンは「すべて保存」ではなく「保存」です。値が<a class="term" data-glossary href="../../glossary.html#term-palette" title="索引：パレット（ブロックパレット）">パレット</a>から置いたときの<a class="term" data-glossary href="../../glossary.html#term-initial-value" title="索引：初期値">初期値</a>と違うブロックでは「更新」になり、何も変えていないあいだは押せず、「変更はありません」と表示されます。</p>
 <div class="flow" role="img" aria-label="ブロックの値から下書きを開き、検証に成功したら保存。キャンセルなら元のブロックは変えない。最後にSB3を別途保存する。"><div>ブロックの値</div><span>→</span><div>フォームの下書き<br><small>変更・検証・取消</small></div><span>→</span><div>すべて保存<br><small>ブロックへ反映／元に戻す</small></div><span>→</span><div>ファイルから保存<br><small><a class="term" data-glossary href="../../glossary.html#term-sb3" title="索引：SB3">SB3</a>を手元へ</small></div></div>
-<p>拡張機能の作者向けの入口とサンプルは<a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/docs/block-editor.md">フォームでブロックを編集する機能の仕様</a>にあります。</p>
+<p>機能拡張の作者向けの入口とサンプルは<a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/docs/block-editor.md">フォームでブロックを編集する機能の仕様</a>にあります。</p>
 
 <!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_31-4.0.sb3">プラとモコの講座「フォームで複雑な値を編集」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-31">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_31.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_31-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_31.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 
 <section id="documents">
 
-<h2>8.2 外部YAMLと作品内の文書・ブロックを使い分ける <span class="badge">一部の拡張機能で利用可能</span></h2>
+<h2>8.2 外部YAMLと作品内の文書・ブロックを使い分ける <span class="badge">一部の機能拡張で利用可能</span></h2>
 
-<p>対応する<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：拡張機能">拡張機能</a>が登録した文書は、「データソース」<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>から開けます。開き方は<a href="#yaml-tabs">8.3</a>で説明します。ブロックの表示名や選べる形式は、文書によって異なります。</p>
-<p>文書には、どこから読み込むかを決める「参照元」と、テキストで扱うかブロックで扱うかを決める「形式」の設定があります。参照元を変えられる文書では、「<a class="term" data-glossary href="../../glossary.html#term-sb3" title="索引：SB3">SB3</a>内のファイル」と「外部URL」から選べます。ブロックに変換できるかどうかは、文書を提供する拡張機能が決めます。</p>
+<p>対応する<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>が登録した文書は、「データソース」<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>から開けます。開き方は<a href="#yaml-tabs">8.3</a>で説明します。ブロックの表示名や選べる形式は、文書によって異なります。</p>
+<p>文書には、どこから読み込むかを決める「参照元」と、テキストで扱うかブロックで扱うかを決める「形式」の設定があります。参照元を変えられる文書では、「<a class="term" data-glossary href="../../glossary.html#term-sb3" title="索引：SB3">SB3</a>内のファイル」と「外部URL」から選べます。ブロックに変換できるかどうかは、文書を提供する機能拡張が決めます。</p>
 <div class="flow" role="img" aria-label="対応拡張が登録した文書を原文またはブロックで編集し、所有拡張が変換と検証を行う。文書へ保存後、SB3を保存する。"><div>対応する文書<br><small>ファイルアイコン</small></div><span>→</span><div>原文／ブロック<br><small>提供元が対応する表現</small></div><span>→</span><div>変換・検証・保存<br><small>作品の文書へ反映</small></div><span>→</span><div>SB3を保存</div></div>
 <p>外部URLには、ブラウザーからの取得を許可しているHTTPSのURLを指定します。「取得してプレビュー」で内容を確かめてから、「参照元を検証・保存」で適用します。外部の<a class="term" data-glossary href="../../glossary.html#term-lesson-script" title="索引：台本">台本</a>を編集したいときは、参照元を「SB3内のファイル」に変えて保存し、作品に取り込んだコピーを編集します。</p>
 <div class="table-scroll" role="region" aria-label="文書を扱う4つの形態" tabindex="0">
@@ -86,7 +86,7 @@
 
 <section id="yaml-tabs">
 
-<h2>8.3 作品内YAMLをタブに開いてコードと並べる <span class="badge">一部の拡張機能で利用可能</span></h2>
+<h2>8.3 作品内YAMLをタブに開いてコードと並べる <span class="badge">一部の機能拡張で利用可能</span></h2>
 
 <p><a href="../screen/#layout">Plus標準配置</a>で、対応するデータソース<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>のファイルアイコンを押すと、文書が<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>や<a class="term" data-glossary href="../../glossary.html#term-run-screen" title="索引：実行画面">実行画面</a>と同じ<a class="term" data-glossary href="../../glossary.html#term-workspace" title="索引：作業領域">作業領域</a>にタブとして開きます。ファイル名が同じでも、別の文書は別のタブで開きます。タブを別の<a class="term" data-glossary href="../../glossary.html#term-pane" title="索引：ペイン">ペイン</a>へドラッグすればコードと並べて作業でき、移動しても下書きは消えません。</p>
 <figure class="guide-schematic"><div class="schematic-panels"><div class="schematic-panel"><strong>コードのペイン</strong><div class="schematic-cells"><span>データソースブロック</span><span>ファイルアイコンから文書を開く</span></div></div><div class="schematic-panel"><strong><a class="term" data-glossary href="../../glossary.html#term-yaml" title="索引：YAML">YAML</a>のペイン</strong><div class="schematic-cells"><span>設定のYAMLタブ</span><span>原文・検証・保存</span></div></div></div><figcaption>概念図。コードとYAMLを並べ、文書で設定した値をコードと見比べます。</figcaption></figure>
@@ -97,25 +97,25 @@
 
 <section id="asset-preview">
 
-<h2>8.4 素材を見たり再生したりして選ぶ <span class="badge">一部の拡張機能で利用可能</span></h2>
+<h2>8.4 素材を見たり再生したりして選ぶ <span class="badge">一部の機能拡張で利用可能</span></h2>
 
-<p><a class="term" data-glossary href="../../glossary.html#term-kamishibai" title="索引：紙芝居拡張機能">紙芝居</a><a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：拡張機能">拡張機能</a>4.0.13以降では、編集用の作品（<a class="term" data-glossary href="../../glossary.html#term-lesson-script" title="索引：台本">台本</a>の<a class="term" data-glossary href="../../glossary.html#term-yaml" title="索引：YAML">YAML</a>から作った、<a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a><a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>などを含む編集用の<a class="term" data-glossary href="../../glossary.html#term-sb3" title="索引：SB3">SB3</a>）にある素材ブロック（Asset）のアイコンを押すと、<a class="term" data-glossary href="../../glossary.html#term-form" title="索引：フォーム">フォーム</a>と一緒に素材のプレビューが開きます。素材の指定を変えると、保存する前に新しい画像を見たり、音声や動画を再生したりできます。画像や動画の寸法、ファイルサイズ、素材の保持形態も確かめられます。対応するTeachable Machineの認識モデルなら、カメラやマイクを起動して認識結果を試せます。</p>
-<figure class="guide-detail"><a href="../images/asset-preview-development.png"><img src="../images/asset-preview-development.png" width="374" height="319" alt="公開されている紙芝居拡張4.0.13で開いた画像素材のプレビュー。画像、ピクセル寸法、バイト数、保持形態が表示されている。" loading="lazy"></a><figcaption>紙芝居拡張機能4.0.13で、参照だけを作品に持つ外部画像（保持形態 remote-non-cacheable）を開いた例。外部画像の見た目と保持形態を確認できます。</figcaption></figure>
+<p><a class="term" data-glossary href="../../glossary.html#term-kamishibai" title="索引：紙芝居機能拡張">紙芝居</a><a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>4.0.13以降では、編集用の作品（<a class="term" data-glossary href="../../glossary.html#term-lesson-script" title="索引：台本">台本</a>の<a class="term" data-glossary href="../../glossary.html#term-yaml" title="索引：YAML">YAML</a>から作った、<a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a><a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>などを含む編集用の<a class="term" data-glossary href="../../glossary.html#term-sb3" title="索引：SB3">SB3</a>）にある素材ブロック（Asset）のアイコンを押すと、<a class="term" data-glossary href="../../glossary.html#term-form" title="索引：フォーム">フォーム</a>と一緒に素材のプレビューが開きます。素材の指定を変えると、保存する前に新しい画像を見たり、音声や動画を再生したりできます。画像や動画の寸法、ファイルサイズ、素材の保持形態も確かめられます。対応するTeachable Machineの認識モデルなら、カメラやマイクを起動して認識結果を試せます。</p>
+<figure class="guide-detail"><a href="../images/asset-preview-development.png"><img src="../images/asset-preview-development.png" width="374" height="319" alt="公開されている紙芝居拡張4.0.13で開いた画像素材のプレビュー。画像、ピクセル寸法、バイト数、保持形態が表示されている。" loading="lazy"></a><figcaption>紙芝居機能拡張4.0.13で、参照だけを作品に持つ外部画像（保持形態 remote-non-cacheable）を開いた例。外部画像の見た目と保持形態を確認できます。</figcaption></figure>
 <p>4.0.13以降のプレビューは、エディターの<dfn data-glossary id="dfn-startup-url"><a class="term" data-glossary href="../../glossary.html#term-startup-url" title="索引：起動URL">起動URL</a></dfn>（エディターを開くときのアドレスのこと）に付ける <code>twPlusBlockPreview</code> で次のように切り替わります。設定は起動時に一度だけ読まれるので、変えたときはエディターを開き直します。</p>
 <ul><li>指定しない場合：素材のプレビューと、<a href="#runtime">場面や動作のプレビュー</a>がどちらも有効です。</li><li><code>twPlusBlockPreview=0</code>：プレビューを使わず、素材・場面・動作のブロックのアイコンからはフォームだけが開きます。素材と、場面・動作を分けて切ることはできません。</li></ul>
-<p><a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.13">紙芝居拡張機能4.0.13の公開情報</a> · <a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/v4.0.13/docs/design/dsl-4-block-icon-preview.md">プレビューの対象と設定</a></p>
+<p><a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.13">紙芝居機能拡張4.0.13の公開情報</a> · <a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/v4.0.13/docs/design/dsl-4-block-icon-preview.md">プレビューの対象と設定</a></p>
 
 <!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_33-4.0.sb3">プラとモコの講座「素材と場面をプレビュー」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-33">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_33.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_33-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_33.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 
 <section id="runtime">
 
-<h2>8.5 場面や動作をプレビューしてから反映する <span class="badge">一部の拡張機能で利用可能</span></h2>
+<h2>8.5 場面や動作をプレビューしてから反映する <span class="badge">一部の機能拡張で利用可能</span></h2>
 
-<p><a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：拡張機能">拡張機能</a>がプレビューを登録した<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>では、<a class="term" data-glossary href="../../glossary.html#term-form" title="索引：フォーム">フォーム</a>の下書きのまま表示や動作を確かめられます。たとえば<a class="term" data-glossary href="../../glossary.html#term-kamishibai" title="索引：紙芝居拡張機能">紙芝居</a>の吹き出しブロックなら、せりふや表示時間を変えて見え方を確認できます。</p>
-<p>紙芝居拡張機能4.0.13以降では、対応する場面・動作ブロックを含む編集用の作品を開けば、そのまま場面や動作を試せます。プレビューを使わないときは、エディターの<a class="term" data-glossary href="../../glossary.html#term-startup-url" title="索引：起動URL">起動URL</a>に <code>twPlusBlockPreview=0</code> を指定します（<a href="#asset-preview">8.4</a>）。</p>
+<p><a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>がプレビューを登録した<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>では、<a class="term" data-glossary href="../../glossary.html#term-form" title="索引：フォーム">フォーム</a>の下書きのまま表示や動作を確かめられます。たとえば<a class="term" data-glossary href="../../glossary.html#term-kamishibai" title="索引：紙芝居機能拡張">紙芝居</a>の吹き出しブロックなら、せりふや表示時間を変えて見え方を確認できます。</p>
+<p>紙芝居機能拡張4.0.13以降では、対応する場面・動作ブロックを含む編集用の作品を開けば、そのまま場面や動作を試せます。プレビューを使わないときは、エディターの<a class="term" data-glossary href="../../glossary.html#term-startup-url" title="索引：起動URL">起動URL</a>に <code>twPlusBlockPreview=0</code> を指定します（<a href="#asset-preview">8.4</a>）。</p>
 <figure class="guide-flow"><div class="flow" role="img" aria-label="フォームで下書き。文と表示時間を調整。次に、場面を再生。読める長さかを確認。次に、すべて保存。確定した値をブロックに反映"><div>フォームで下書き<br><small>文と表示時間を調整</small></div><span aria-hidden="true">→</span><div>場面を再生<br><small>読める長さかを確認</small></div><span aria-hidden="true">→</span><div>すべて保存<br><small>確定した値をブロックに反映</small></div></div><figcaption>例。吹き出しの表示を確かめてから、ブロックへ反映する。</figcaption></figure>
-<p>気に入った設定は、フォームの「すべて保存」でブロックに反映します。拡張機能が追加する操作ボタンは、<a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>右端の<a href="../screen/#extension-controls">拡張機能のボタン領域</a>に表示されます。表示される条件と動作は拡張機能ごとに異なります。たとえば紙芝居の制作中に出るリロードのボタンは、紙芝居拡張機能が提供しています。</p>
-<p><a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/v4.0.13/docs/design/dsl-4-block-icon-preview.md">紙芝居拡張機能の場面・動作プレビュー</a> · <a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/docs/gui-integration/extension-stage-controls.md">拡張機能が追加する操作ボタン</a></p>
+<p>気に入った設定は、フォームの「すべて保存」でブロックに反映します。機能拡張が追加する操作ボタンは、<a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>右端の<a href="../screen/#extension-controls">機能拡張のボタン領域</a>に表示されます。表示される条件と動作は機能拡張ごとに異なります。たとえば紙芝居の制作中に出るリロードのボタンは、紙芝居機能拡張が提供しています。</p>
+<p><a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/v4.0.13/docs/design/dsl-4-block-icon-preview.md">紙芝居機能拡張の場面・動作プレビュー</a> · <a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/docs/gui-integration/extension-stage-controls.md">機能拡張が追加する操作ボタン</a></p>
 
 </section>
 <nav class="pager" aria-label="前後のページ">
