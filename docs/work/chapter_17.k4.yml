@@ -83,11 +83,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
+        point: panel.functions
         text: 「関数練習」のコードを開いて、左端のアイコンを見よう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
+        point: panel.functions
         text: 編集パネル（コードを編集する画面）の左端に並ぶボタンから、「ハット・関数一覧」を開くよ。項目をクリックすると、そのスクリプトが右側に開くよ。
         waitFor: advance
     - Moko.say:

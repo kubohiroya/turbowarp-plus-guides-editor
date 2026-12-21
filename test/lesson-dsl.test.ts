@@ -51,13 +51,17 @@ test('the same visual cues reach the conversation without replacing the search o
         ['verify-code', {block: 'change'}], ['related', 'code.find']]);
     assert.deepEqual(cues('chapter_55'), [['prepare', {block: 'key'}], ['entry', {block: 'call', input: 'count'}]]);
     // Only targets the guide registers today may be named; anything else would show as unavailable.
-    const known = new Set(['editor.fileMenu', 'editor.pair', 'editor.account', 'editor.greenFlag',
-        'sprite.list', 'project.search', 'code.find', 'code.workspace']);
+    // Editor Guide 0.11.0 targets (turbowarp-plus-editor-guide src/targets.ts).
+    const known = new Set(['editor.fileMenu', 'editor.editMenu', 'editor.codeMenu', 'editor.logo', 'editor.projectTitle',
+        'editor.runView', 'editor.pair', 'editor.account', 'editor.greenFlag', 'sprite.list', 'sprite.search',
+        'drawer.projectFolder', 'drawer.gitHistory', 'drawer.agents', 'project.search', 'panel.layout', 'panel.code',
+        'panel.functions', 'panel.calls', 'panel.costumes', 'panel.sounds', 'panel.variables', 'panel.messages',
+        'palette.categories', 'palette.variables', 'palette.menu', 'code.find', 'code.workspace']);
     const pointed = lessons.filter(l => cues(l.entry.id).length);
     for (const lesson of pointed) for (const [, point] of cues(lesson.entry.id)) {
         if (typeof point === 'string') assert.ok(known.has(point), lesson.entry.id + ': unknown guide target ' + point);
     }
-    assert.equal(pointed.length, 36);
+    assert.equal(pointed.length, 47);
     const {practice} = lessons.find(l => l.entry.id === 'keyword-search')!.document.scenes;
     const open = practice.findIndex(step => step['Pura.say']?.anchor === 'open-search');
     assert.ok(open >= 0);

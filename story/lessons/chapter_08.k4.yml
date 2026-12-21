@@ -85,11 +85,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
+        point: palette.categories
         text: コード画面で、よく使うカテゴリを一つ選んで開こう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
+        point: palette.categories
         text: カテゴリを長押しして並べ替えよう。小窓は右下をドラッグすると広がるよ。
         waitFor: advance
     - Moko.say:
