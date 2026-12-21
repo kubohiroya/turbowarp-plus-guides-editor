@@ -153,3 +153,16 @@ main:has(> #diagram-index) > header + nav a { color: var(--link, #3f399e); text-
     }
     main:has(> #diagram-index) > header p { margin: .8em -46px 0 }
 }
+
+/* Follow the reader's dark setting; the figures keep their light canvas. */
+@media (prefers-color-scheme: dark) {
+    #diagram-index { --di-tint: #3e386b; --di-border: #465676; color-scheme: dark; color: #edf2ff }
+    #diagram-index :is(button,select,input) { background: #222e47; color: #edf2ff }
+    /* The tabs set a dark accent; lighten it wherever it colors text. */
+    #diagram-index :is(.di-unit,.di-sub span) { color: color-mix(in srgb, var(--di-accent) 40%, white) }
+    #diagram-index .di-sub span, #diagram-index :is(button,select):hover:not([aria-pressed="true"]) { background: color-mix(in srgb, var(--di-accent) 35%, #222e47) }
+    #diagram-index :is(h2,h3,.di-tools) { color: #edf2ff }
+    #diagram-index .di-card { background: #222e47; box-shadow: none }
+    #diagram-index :is(.di-sub,ol,.di-details) { color: #ccd3eb }
+    #diagram-index .di-links { border-top-color: #3a4866 }
+}
