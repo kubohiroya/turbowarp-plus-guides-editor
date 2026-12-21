@@ -30,9 +30,12 @@ for (const file of ['../index.html', 'index.html', 'specialists.html']) {
     assert.ok(page.includes(label), file);
     const nav = page.match(/data-guide-up[^>]*>(.*?)<\/div>/s)?.[1];
     assert.ok(nav, file);
-    const allCourses = file === 'index.html' ? '全講座一覧' : '↑ 全講座一覧';
-    assert.ok(nav.includes('href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">' + allCourses + '</a>'), file);
-    if (file === 'index.html') assert.ok(nav.includes('href="../index.html">↑ 入門講座トップ</a>'), file);
+    // The breadcrumb runs from the whole project down to this page's parent.
+    const order = ['href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a>',
+        'href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a>',
+        ...(file === 'index.html' ? ['href="../index.html">入門講座トップ</a>'] : [])];
+    const at = order.map(link => nav.indexOf(link));
+    assert.ok(at.every((n, i) => n >= 0 && (i === 0 || n > at[i - 1])), file);
 }
 const referenceFiles = new Map<string, string>();
 const sprites = new Set<string>();

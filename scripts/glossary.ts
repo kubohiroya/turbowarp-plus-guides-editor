@@ -366,7 +366,7 @@ export function linkGuidePage(page: GuidePage, analysis: Analysis, toIndex: stri
 
 /** 会話ページで #単元--セリフ を開いたとき、閉じた詳細を開いてそのセリフを見せる。 */
 export const targetScript = '<script>function twOpenTarget(){const id=decodeURIComponent(location.hash.slice(1));const t=id&&document.getElementById(id);if(!t)return;for(let e=t.parentElement;e;e=e.parentElement)if(e.tagName==="DETAILS")e.open=true;t.scrollIntoView({block:"center"});}addEventListener("hashchange",twOpenTarget);twOpenTarget();</script>';
-export const targetStyle = 'li:target,div.action:target{background:#fff3c4;outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted #7051b5 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}';
+export const targetStyle = 'li:target,div.action:target{background:var(--hit,#fff3c4);outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted var(--link,#7051b5) 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}';
 
 // ---- 台本ページ ----
 
@@ -398,7 +398,7 @@ export function scriptPage(entry: any, manifest: any, source: string, editorHref
     }
     const sceneNav = [...scenes.values()].map(s => `<a href="#scene-${s}">${escape(sceneTitle(s))}</a>`).join(' · ');
     return `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>台本：${escape(manifest.title)}</title>` +
-        `<style>${style}pre{background:white;border:1px solid #d8dce7;border-radius:12px;padding:12px 0;overflow-x:auto;font:13px/1.6 ui-monospace,monospace}span.ln{display:inline-block;width:4em;padding-right:1em;text-align:right;color:#8a91a5;user-select:none}div.action{position:relative}a.say{position:absolute;right:12px;font:12px system-ui,sans-serif}${targetStyle}</style>` +
+        `<style>${style}pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 0;overflow-x:auto;font:13px/1.6 ui-monospace,monospace}span.ln{display:inline-block;width:4em;padding-right:1em;text-align:right;color:var(--muted);user-select:none}div.action{position:relative}a.say{position:absolute;right:12px;font:12px system-ui,sans-serif}${targetStyle}</style>` +
         `<main><nav><a href="../../glossary.html">用語索引</a> · <a href="../index.html">講座一覧</a> · <a href="${editorHref}">作品をエディターで開く</a></nav>` +
         `<h1>台本：${escape(manifest.title)}</h1><p>作品に入っている紙芝居の台本（<code>${escape(entry.id)}.k4.yml</code>）です。黄色の枠は、索引から選んだセリフを表示するシーンのアクションです。場面：${sceneNav}</p>` +
         `<pre>${body}</pre>` +
@@ -462,7 +462,7 @@ export function glossaryPage(glossary: Glossary, analysis: Analysis, editorHref:
     const units = analysis.sceneBase.size;
     const sources = guide.length ? `講座の全${units}単元の会話と、機能ガイドの全${guide.filter(g => g.page).length}分野` : `講座の全${units}単元の会話`;
     return `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>用語索引｜${escape(glossary.title)}</title>` +
-        `<style>${style}article:target{outline:3px solid #f0c24b}blockquote{margin:6px 0;padding:6px 12px;border-left:4px solid #b9a7e6;background:#f7f5fc}dt{font-weight:bold;margin-top:8px}dd{margin-left:1em}nav.rows a{display:inline-block;padding:2px 10px;margin:2px;border:1px solid #d8dce7;border-radius:6px;background:white}h2{margin-top:28px}</style>` +
+        `<style>${style}article:target{outline:3px solid #f0c24b}blockquote{margin:6px 0;padding:6px 12px;border-left:4px solid #b9a7e6;background:var(--quote)}dt{font-weight:bold;margin-top:8px}dd{margin-left:1em}nav.rows a{display:inline-block;padding:2px 10px;margin:2px;border:1px solid var(--line);border-radius:6px;background:var(--card)}h2{margin-top:28px}</style>` +
         `<main><nav><a href="index.html">目次</a> · <a href="talk-lessons/index.html">単元ごとの会話と解説</a>${guide.length ? ' · <a href="features/">機能ガイド</a>' : ''}${related}</nav><h1>用語索引</h1>` +
         `<p>${escape(glossary.title)}に出てくる用語を、五十音順に並べています。「会話で読む」はその用語を説明しているセリフ、「台本のアクションを見る」は作品の台本の中でそのセリフを表示するアクションへ移動します。「出てくるところ」の場面名と番号は、会話ページの番号と同じです。会話のページ${guide.length ? 'と機能ガイド' : ''}では、その場面で説明していない用語に点線の下線が付き、この索引へ移動できます。</p>` +
         `<p>（${sources}から${glossary.terms.length}語を探しています。）</p>` +
