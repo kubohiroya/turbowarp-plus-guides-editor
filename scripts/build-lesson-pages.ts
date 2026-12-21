@@ -124,9 +124,9 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
         'story/course.json', 'story/glossary.yml', 'scripts/glossary.ts', ...lessons.flatMap(({entry, document}: any) => ['story/' + entry.source, 'story/' + entry.presentation,
             ...Object.values(document.assets).filter((asset: any) => asset.kind === 'image').map((asset: any) =>
                 path.posix.join('story', path.posix.dirname(entry.source), asset.file))]),
-        ...['build-talk-lessons.ts', 'build-talk-assets.ts', 'build-lesson-pages.ts', 'guide-structure.ts', 'lesson-dsl.ts'].map(s => 'scripts/' + s),
+        ...['build-talk-lessons.ts', 'build-talk-assets.ts', 'cast-art.ts', 'build-lesson-pages.ts', 'guide-structure.ts', 'lesson-dsl.ts'].map(s => 'scripts/' + s),
         ...['pura', 'moko'].flatMap(actor => ['explain', 'idle', 'think', 'celebrate', 'surprise']
-            .map(pose => 'story/assets/' + actor + '-' + pose + '.png')),
+            .map(pose => 'story/assets/' + actor + '-' + pose + '.svg')),
         ...(course.id === 'intro' ? ['story/assets/editor-screen-annotated.svg', 'story/specialist-courses.json', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
             ['scripts/talk-sprite-builder.ts', 'scripts/talk-star-practice.ts', 'exercises/talk/practice.ts', ...course.extraSources])];
     const glossary = await readGlossary(root);

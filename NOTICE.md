@@ -8,3 +8,5 @@ Copyright 2026 Hiroya Kubo
 - 紙芝居SB3は公式の [Kamishibai App 4.0.115](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.115) を基に生成します。Appの同梱物の告知とライセンスは元の配布物に従います。Guideの実装はEditorが読み込む [独立パッケージ](https://github.com/kubohiroya/turbowarp-plus-editor-guide) が持ちます。
 
 ライセンス本文は [GPL-3.0](LICENSE.GPL-3.0) と [MPL-2.0](LICENSE.MPL-2.0) を参照してください。
+
+教材で使うプラとモコの絵は、原画のPNGをパスだけのSVGに変換したものです（AI支援を使用）。原画と同じ条件で利用できます。
