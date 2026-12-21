@@ -66,6 +66,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
+        point: editor.fileMenu
         text: 取得に失敗したら「もう一度試す」を押すか、「作品のプロパティ」（タイトルや作者の名前などの作品情報）の「作品の診断…」で、どこまで読み込めたか確かめよう。
         waitFor: advance
     - Moko.say:
@@ -84,6 +85,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
+        point: tutorial.references
         text: 確認画面が表示されない場合は、機能ガイドの例を使って読み方を練習しよう。
         waitFor: advance
     - Pura.say:

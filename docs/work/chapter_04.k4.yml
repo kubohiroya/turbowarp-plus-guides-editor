@@ -58,6 +58,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
+        point: sprite.list
         text:
           - span: {text: "スプライト一覧", style: keyword}
           - "で編集する対象を探して、その対象の"
@@ -91,7 +92,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: entry
-        point: sprite.list
+        point: sprite.search
         text: 左の一覧で名前を検索して、対象をクリックしよう。タブと左のアイコンで、コード・絵・音などを切り替えられるよ。
         waitFor: advance
     - Moko.say:

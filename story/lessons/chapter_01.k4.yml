@@ -95,6 +95,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
+        point: editor.stage
         text: この会話は、ステージ（作品が動いて表示される場所）で再生される紙芝居だよ。紙芝居は、絵とせりふが順に進むしかけのことだよ。ステージをクリックすると次の会話へ進むよ。Spaceキーで一時停止と再生、←キーと→キーで前後の会話に移れるよ。
         waitFor: advance
     - Pura.say:
@@ -106,6 +107,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
+        point: editor.stage
         text: ステージをクリックして、次の会話へ進んでみるね。Spaceキーで止めたり、←キーで一つ前の会話に戻ったりもしてみよう。
         waitFor: advance
     - goto: more
@@ -119,6 +121,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
+        point: editor.fileMenu
         text: 自分の作品に切り替える前には、今の作業を保存してね。会話だけを進めても実習を終えたことにはならないよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate

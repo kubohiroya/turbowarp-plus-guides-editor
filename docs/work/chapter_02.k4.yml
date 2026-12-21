@@ -89,6 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
+        point: editor.sourceTab
         text: 今開いているこの作品には、プラとモコの会話を進める台本（会話の順番を書いた教材の部分）とブロックが入っているよ。ブロックは命令を表す部品で、組み合わせるとコードになるんだ。今開いている作品を保存して、開きたいSB3ファイルの場所を確かめておこう。
         waitFor: advance
     - Pura.say:
@@ -100,6 +101,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
+        point: editor.fileMenu
         text: ファイルメニューで「SB3ファイルを開く…」を探してみるね。実際に別の作品を開く前に、現在の作品を保存しておく。
         waitFor: advance
     - Pura.say:

@@ -85,11 +85,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
+        point: tutorial.references
         text: 次の作品で困っていることを一つ考えて、機能索引やアドオンの設定を開こう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
+        point: editor.logo
         text: 左上のロゴから開く「TurboWarp Plus」メニューの「アドオン」で、名前や用途を検索して説明と設定を読もう。
         waitFor: advance
     - Moko.say:
