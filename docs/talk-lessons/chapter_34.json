@@ -25,6 +25,10 @@
           "id": "want",
           "actor": "moko",
           "text": "星が急に消える。どの処理が原因か、実行だけでは見えないよ。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,6 +48,10 @@
           "id": "clarify",
           "actor": "pura",
           "text": "星が消える直前の処理を止めて、その時の値を調べたい？",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,6 +67,10 @@
           "id": "answer",
           "actor": "moko",
           "text": "そう。どのブロックで値が変わったか、一段ずつ確かめたい。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,6 +92,10 @@
           "id": "capability",
           "actor": "pura",
           "text": "デバッガーで実行を一時停止して、処理と変数の値を確かめられるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,6 +141,10 @@
           "id": "example",
           "actor": "pura",
           "text": "止まったら、一時停止したブロックと実行中のスレッド（同時に動いているスクリプト1本1本の流れ）を確かめよう。ステップ実行に対応しているときは一段ずつ進められて、最後に「再開」で作品の実行を続けるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,6 +160,10 @@
           "id": "how",
           "actor": "moko",
           "text": "処理の途中で止めて、変数の値を見るには？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,6 +185,10 @@
           "id": "prepare",
           "actor": "pura",
           "text": "練習用のコピーを使おう。デバッガーで停止すると会話も止まるので、先に再開方法を確認してね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -176,6 +204,10 @@
           "id": "entry",
           "actor": "pura",
           "text": "アドオンは、エディターに機能を足すしくみで、設定で有効・無効を切り替えられるよ。ブレークポイントは、実行がそのブロックに来たら一時停止する印なんだ。「TurboWarp Plus」→「アドオン」で「デバッガー」を有効にしよう。調べたいブロックを右クリックして「ブレークポイントを設定」を選ぶんだ。止まったら変数パネルで値を見るよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -201,6 +233,10 @@
           "id": "try",
           "actor": "moko",
           "text": "「星を並べる」の「繰り返す」ブロックで止まったよ。1つ目の星から値を見るには、次に何を押せばいい？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -222,6 +258,10 @@
           "id": "check",
           "actor": "pura",
           "text": "「次に進む」で一段ずつ進めて、変数パネルで値の変化を見よう。見終わったら「再開」だよ。一時停止すると、この講座も含めて作品全体が止まるから気をつけてね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -237,6 +277,10 @@
           "id": "review",
           "actor": "moko",
           "text": "止まった場所と変数の値を対応させれば、処理の途中で何が起きているか調べられるね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",

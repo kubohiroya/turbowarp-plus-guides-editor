@@ -25,6 +25,10 @@
           "id": "want",
           "actor": "moko",
           "text": "チームの変更を見たいだけなのに、いきなり上書きされたら困る。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,6 +48,10 @@
           "id": "clarify",
           "actor": "pura",
           "text": "今は変更を取り込みたい？ GitHubにある履歴だけを先に調べたい？",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,6 +67,10 @@
           "id": "answer",
           "actor": "moko",
           "text": "まずGitHubにある新しい履歴だけを確認したい。取り込みは差分を見てからにする。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,6 +92,10 @@
           "id": "capability",
           "actor": "pura",
           "text": "フェッチはGitHubにある新しい履歴を調べて取ってくること、プルはそれを手元のブランチとファイルに取り込むこと、プッシュは手元の履歴をGitHubへ送ることだよ。フェッチだけなら手元のファイルは変わらないんだ。フェッチ（fetch）・プル（pull）・プッシュ（push）を使い分けて、手元とGitHubの履歴を同期できるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -137,6 +153,10 @@
           "id": "example",
           "actor": "pura",
           "text": "接続すると「GitHub と同期」の欄に、フェッチ・プル・プッシュのボタンが並ぶよ。今のブランチと、手元とGitHubの変更を確かめてから押そう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -152,6 +172,10 @@
           "id": "how",
           "actor": "moko",
           "text": "履歴を見るだけの操作と、変更を取り込む操作はどう違うの？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -173,6 +197,10 @@
           "id": "prepare",
           "actor": "pura",
           "text": "接続済みの練習用リポジトリがなければ、図解で三つの操作の向きを考えよう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -188,6 +216,10 @@
           "id": "entry",
           "actor": "pura",
           "text": "リモートは、GitHubのように手元のパソコンの外にあるリポジトリのことだよ。「リモートの情報を更新（fetch）」で、GitHubにある履歴を確かめられる。「手元のブランチとファイルを更新（pull）」で取り込んだら、「作品を再読込」を押そう。「現在のブランチを送る（push）」を押すと、手元の履歴を送れるんだ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -217,6 +249,10 @@
           "id": "try",
           "actor": "moko",
           "text": "GitHubに新しい変更があるかだけ知りたい。最初にどの操作を選べばいいかな？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -238,6 +274,10 @@
           "id": "check",
           "actor": "pura",
           "text": "まずフェッチでGitHubの履歴を調べよう。手元とGitHubの両方に新しいコミットがあると、エディターではプルできないんだ。手元の変更を失わないようバックアップし、GitHub Desktop（パソコンでGitを操作するGitHubのアプリ）などの対応ツールで統合しよう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -253,6 +293,10 @@
           "id": "review",
           "actor": "moko",
           "text": "まずfetchで履歴を確認し、必要ならpullで取り込む。自分の履歴を送るのはpushだね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",

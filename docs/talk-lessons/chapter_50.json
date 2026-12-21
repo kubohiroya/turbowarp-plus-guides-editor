@@ -25,6 +25,10 @@
           "id": "want",
           "actor": "moko",
           "text": "「できたよ」と言うだけだと、どこを見てほしいか分からない。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,6 +48,10 @@
           "id": "clarify",
           "actor": "pura",
           "text": "相手に確認してほしいのは、変更箇所と、どんな動作かな？",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,6 +67,10 @@
           "id": "answer",
           "actor": "moko",
           "text": "星が6個出る変更と、その後で星のクローン（Scratchの分身）が消える動きを確認してほしい。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,6 +92,10 @@
           "id": "capability",
           "actor": "pura",
           "text": "PRで変更内容と確認結果を示して、差分についてレビューしてもらえるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,6 +141,10 @@
           "id": "example",
           "actor": "pura",
           "text": "レビューする人は、差分とチェック結果（GitHubで自動で動く確認の結果）を読んで、必要ならSB3を開いて動作を確かめるんだ。レビュー内容を送信する操作と、変更をマージする（ブランチの変更を別のブランチに取り込む）操作は別だよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,6 +160,10 @@
           "id": "how",
           "actor": "moko",
           "text": "相手が確認しやすいPRには、どんなことを書けばいい？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,6 +185,10 @@
           "id": "prepare",
           "actor": "pura",
           "text": "この章では星の個数を5から6に変えた例を使うよ。認証なしでも依頼文を考えられるね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -176,6 +204,10 @@
           "id": "entry",
           "actor": "pura",
           "text": "PRには、変更した処理・確認した操作・期待する結果を書こう。送る前に、対象のリポジトリと取り込み先（変更を取り込む相手のブランチで、多くはmain）、権限も確かめてね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -209,6 +241,10 @@
           "id": "try",
           "actor": "moko",
           "text": "星の数の変更なら、レビューする人に確認してほしいことを1つ添えてみるね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -230,6 +266,10 @@
           "id": "check",
           "actor": "pura",
           "text": "たとえば「1回に6個出て、最後に星のクローンが消えること」と書くと、確認しやすい依頼になるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -245,6 +285,10 @@
           "id": "review",
           "actor": "moko",
           "text": "何を変えたか、どう試したか、どんな結果を見てほしいかを伝えるんだね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
