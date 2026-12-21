@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: 整理すると、せっかく書いたコメントが隣のコードに重なりそう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: コメントを消さずに、関係するコードのそばへ整理したいのかな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: そう。説明がどのコードに付くか分かる配置にしたい。
         waitFor: advance
     - goto: feature
@@ -57,7 +57,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - "コードとコメントを"
           - span: {text: "整列", style: keyword}
@@ -67,12 +67,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: 関数やメッセージ（スプライトやステージの間で送る合図のこと）でつながる順に並べる機能には、確定前のプレビューがあるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 今のコードを整列したり、関係に沿って並べ直したりするには？
         waitFor: advance
     - goto: practice
@@ -85,17 +85,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: 「関数練習」の自由配置を開いて、整列前のスクリプトやコメントを見ておこう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: コード領域の空白部分を右クリックして「きれいにする」を選ぶと、コメントも一緒に整うよ。つながる順に並べるときは、「編集」→「コードブロックの再配置」を選ぼう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: 「コードブロックの再配置」のプレビューで、読みたい順番になっているか見てから、「再配置する」か「キャンセル」を選んでみるね。
         waitFor: advance
     - goto: more
@@ -108,13 +108,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: 確定した再配置は、元に戻す（Undo）を1回すれば戻せるよ。図の配置は、実行順そのものを表しているわけじゃないんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: 再配置はプレビューで確かめてから決められるし、配置と実行順は別なんだね。
         waitFor: advance
 bubbleStyles:

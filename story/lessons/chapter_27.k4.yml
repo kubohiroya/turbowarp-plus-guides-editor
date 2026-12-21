@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: タイトルの文字を変えたい。友だちにも同じ見た目で配れる？
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: 配る相手がネットに接続できない場合も、タイトルを読めるようにしたい？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: そう。フォントを取得できなくても、文字が切れないようにしたい。
         waitFor: advance
     - goto: feature
@@ -57,7 +57,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - "ペイントで、"
           - span: {text: "Webフォント", style: keyword}
@@ -71,12 +71,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: 選べるWebフォントの一覧は欧文（英語などのアルファベット）用だから、日本語の文字には効かないこともあるよ。作品をWebページ（HTML：ブラウザーで開けるファイル）として書き出す道具を、Packagerというよ。Packagerで書き出した作品では、いつも代替フォントになるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: ペイントでWebフォントと代替フォントを選ぶには？
         waitFor: advance
     - goto: practice
@@ -89,17 +89,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: 練習用のコピーでコスチュームを開き、文字を選ぶか新しく入力しよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: ペイントの「フォント…」から「Web フォントを追加」を開いて、フォントと代替フォントを選ぼう。追加したフォントは、文字ツールのフォント選択で使えるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: タイトルが1行ぎりぎりなら、代替フォントになったとき何を確かめればいいのかな？
         waitFor: advance
     - goto: more
@@ -112,13 +112,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: 字幅と改行、それに見た目だよ。作品を配る前に、代替フォントでも読めるか確かめよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: フォントを読み込めない場合も、代替フォントで文字が読めるか確かめるんだね。
         waitFor: advance
 bubbleStyles:

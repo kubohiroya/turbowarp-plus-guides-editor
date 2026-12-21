@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: 星集めの古い版が一覧に並んで、今の版が探しにくい。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: 一覧から見えなくしたいだけ？ 保存した作品そのものを消したい？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: まず一覧だけ整理したい。作品のデータは残しておきたい。
         waitFor: advance
     - goto: feature
@@ -57,19 +57,19 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - span: {text: "プロジェクト一覧", style: keyword}
           - "で、作品の並び順・表示名・保存先を確かめられるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: 表示する作品名と、保存先のファイル名・フォルダ名は、別々に変えられるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 最近使った作品を一覧の上に並べるには？
         waitFor: advance
     - goto: practice
@@ -82,17 +82,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: 「ファイル」からプロジェクト一覧を開けるようにしよう。削除はせず、並び順だけ試してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: 「ファイル」→「プロジェクト一覧…」を開くと、「並び順」で最終利用日時・名前・保存場所を選べるよ。昇順と降順も切り替えられるね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: 「並び順」を最終利用日時の降順にして、今の版を上に出してみるね。
         waitFor: advance
     - goto: more
@@ -105,13 +105,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: 古い版を見えなくするだけなら「一覧から除外」。保存データは残るから、あとで開き直せるよ。「保存データを削除」はファイルやフォルダそのものが消えるから気をつけてね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: 一覧から除外することと、保存データそのものを削除することは別なんだね。
         waitFor: advance
 bubbleStyles:

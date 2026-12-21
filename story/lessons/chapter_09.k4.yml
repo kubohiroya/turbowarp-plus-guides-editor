@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: 機能拡張が増えたら、使いたい道具が埋もれちゃった。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: 機能拡張を作品から外したい？ 使わないグループをパレットで隠したい？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: 作品の機能拡張は残して、パレットに出すグループだけ整理したい。
         waitFor: advance
     - goto: feature
@@ -57,7 +57,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - "編集する対象ごとに、パレットに表示する"
           - span: {text: "ブロックグループ", style: keyword}
@@ -65,12 +65,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: 編集中の対象に出すグループを選んで、「確定」を押そう。新規スプライトでは、別の対象の設定もコピーできるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: グループの表示を切り替える設定は、どこにあるの？
         waitFor: advance
     - goto: practice
@@ -83,17 +83,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: まず「関数練習」を選んで、ブロックパレットを開こう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: カテゴリの末尾の▼を押して、「パレット内のブロックグループの表示・非表示の設定」画面を開こう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: 対象を1つ選んで、表示設定でどのグループが有効か確かめてみるね。
         waitFor: advance
     - goto: more
@@ -106,13 +106,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: 非表示にしても、作品に置いたブロックや追加済みの機能拡張は残るよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: グループを非表示にしても、すでに置いたブロックは消えないんだね。
         waitFor: advance
 bubbleStyles:

@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: 関数（ブロックをまとめて名前を付けた自作ブロック）の呼び出しと定義（関数の中身を書いた部分）を、何度も往復しているよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: 並べて見たいのは、同じ関数の呼び出しと定義かな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: そう。呼び出しと定義を同時に見ながら、引数（関数に渡す値を入れる欄）の意味を確かめたい。
         waitFor: advance
     - goto: feature
@@ -57,7 +57,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - span: {text: "編集パネルを分割", style: keyword}
           - "して、複数のコードや素材を並べて確かめられるよ。"
@@ -68,12 +68,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: 片方でコード、もう片方で素材を見ることもできるよ。作品に記録した配置は、次に開くときに戻せる。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 左右にコードを並べるには、どうすればいい？
         waitFor: advance
     - goto: practice
@@ -86,17 +86,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: 「関数練習」のコードを開いて、編集パネルのレイアウトを探そう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: 編集パネル右上の「編集パネルのレイアウト」から、「パネルを横に分割」か「パネルを縦に分割」を選ぼう。同じスプライトの編集画面が、右か下にもう1つ開くよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: 横に分割して、一方に「星を並べる」の呼び出し、もう一方に定義を表示してみるね。二つの場所を読み比べよう。
         waitFor: advance
     - goto: more
@@ -109,13 +109,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: 大きな作業では、編集パネルや一覧を別ウィンドウに出すこともできるよ。使える配置はホスト（Web版のブラウザーやパソコンに入れて使うアプリなど、エディターを動かしている環境）によって違うんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: 左右で別々の場所を選べるから、関数の呼び出しと定義を見比べられるね。
         waitFor: advance
 bubbleStyles:

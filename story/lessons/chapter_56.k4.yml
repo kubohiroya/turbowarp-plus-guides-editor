@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: まだ知らない機能がありそう。どうやって自分に合うものを探す？
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: 次の作品で改善したいのは、作る速さかな。動作を確認する方法かな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: まず動作の確認を助ける機能を1つ選んで、自分の作品で試したい。
         waitFor: advance
     - goto: feature
@@ -57,7 +57,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - span: {text: "機能索引", style: keyword}
           - "と"
@@ -66,12 +66,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: 組み込み操作、TurboWarp由来のアドオン、作品が追加する機能拡張では、入口も使える条件も違うんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 動作確認に役立つ機能を、名前や用途から探すには？
         waitFor: advance
     - goto: practice
@@ -84,17 +84,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: 次の作品で困っていることを一つ考えて、機能索引やアドオンの設定を開こう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: 左上のロゴから開く「TurboWarp Plus」メニューの「アドオン」で、名前や用途を検索して説明と設定を読もう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: 機能ガイドの「機能索引と利用条件」のページから、次の作品で1つだけ試したい機能を選んでみるね。
         waitFor: advance
     - goto: more
@@ -107,13 +107,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: 星集めで試したやり方を、自分の作品にも1つ持ち帰ろう。目次からいつでも戻ってこられるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: 組み込み機能、アドオン、機能拡張はそれぞれ入口と条件が違うんだね。目的に合うものを選ぼう。
         waitFor: advance
 bubbleStyles:

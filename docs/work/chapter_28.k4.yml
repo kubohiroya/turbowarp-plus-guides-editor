@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: 背景や効果音を、毎回新しく描いたり録ったりするの？
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: 星が当たったことを、絵で表したいのかな。音で伝えたいのかな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: まず星が当たったときの効果音を追加したい。どこに入れればいいのかな？
         waitFor: advance
     - goto: feature
@@ -57,7 +57,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - "作品に同梱された画像や音を、"
           - span: {text: "背景・コスチューム・音", style: keyword}
@@ -65,12 +65,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: 取り込んだ素材は対象の一覧で確かめて、作品の見せ方に合わせて選び直せるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 素材をどのスプライトやステージに入れるか選べるの？
         waitFor: advance
     - goto: practice
@@ -83,17 +83,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: 同梱素材がある作品の練習用コピーを開いてね。この教材に候補がなければ、機能ガイドで手順を確かめよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: 「ファイル」→「組み込みデータ…」→「バンドル素材を作品に追加…」と進んで、素材と追加する種類、追加先を選ぶよ。「作品に追加」を押すと、追加先の一覧に加わるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: 星が当たったときの効果音は、コスチューム、背景、音のどれとして追加すればいいかな？
         waitFor: advance
     - goto: more
@@ -106,13 +106,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: 効果音なら音だよ。追加した素材を別の対象で使うときも、保存先と利用条件を確かめてね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: 素材の種類と追加先を選ぶことが大切なんだね。
         waitFor: advance
 bubbleStyles:

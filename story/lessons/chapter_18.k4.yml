@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: ほかの処理が多くて、いま見ているスクリプトが埋もれる。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: ほかのコードを削除したいのではなく、注目する部分を別に見たいんだね？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: うん。ほかの処理は残して、今読むスクリプトだけに集中したい。
         waitFor: advance
     - goto: feature
@@ -57,19 +57,19 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - span: {text: "1つのスクリプト", style: keyword}
           - "を個別の画面で開いて、その処理に集中できるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: 注目するかたまりを、周りのコードと分けて読めるよ。開いた画面でそのまま編集もできる。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 一つのスクリプトだけを表示するには、どこを押せばいい？
         waitFor: advance
     - goto: practice
@@ -82,17 +82,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: 「関数練習」を自由配置で開いて、Gキーの処理を見つけよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: 編集パネル左端の「自由配置」で、見え方を通常配置にしてスクリプトを右クリックし、「このスクリプトを個別の画面で編集する」を選んでね。Z配置・N配置の見え方では、この項目は出ないよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: 「gキーが押されたとき」のかたまりを右クリックして、個別の画面で開いてみるね。左に一覧、右にそのスクリプトだけが出るんだね。
         waitFor: advance
     - goto: more
@@ -105,13 +105,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: 個別の画面で開いても、見る画面が変わるだけだよ。スクリプトが動くきっかけや、ほかのスクリプトは変わらないよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: 個別表示は編集画面を絞るだけで、他のスクリプトを消すわけではないんだね。
         waitFor: advance
 bubbleStyles:

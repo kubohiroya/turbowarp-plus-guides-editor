@@ -34,17 +34,17 @@
 <span class="ln" id="L34">34</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n1 &quot;, { variable: motivation_title }] }] } } }
 <div class="action" id="want"><a class="say" href="../index.html#chapter_27--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
-<span class="ln" id="L37">37</span>        stableId: want
+<span class="ln" id="L37">37</span>        anchor: want
 <span class="ln" id="L38">38</span>        text: タイトルの文字を変えたい。友だちにも同じ見た目で配れる？
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_27--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
-<span class="ln" id="L42">42</span>        stableId: clarify
+<span class="ln" id="L42">42</span>        anchor: clarify
 <span class="ln" id="L43">43</span>        text: 配る相手がネットに接続できない場合も、タイトルを読めるようにしたい？
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_27--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
-<span class="ln" id="L47">47</span>        stableId: answer
+<span class="ln" id="L47">47</span>        anchor: answer
 <span class="ln" id="L48">48</span>        text: そう。フォントを取得できなくても、文字が切れないようにしたい。
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
@@ -57,7 +57,7 @@
 <span class="ln" id="L57">57</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n2 &quot;, { variable: feature_title }] }] } } }
 <div class="action" id="capability"><a class="say" href="../index.html#chapter_27--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
 <span class="ln" id="L59">59</span>        styles: [pura]
-<span class="ln" id="L60">60</span>        stableId: capability
+<span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        text:
 <span class="ln" id="L62">62</span>          - &quot;ペイントで、&quot;
 <span class="ln" id="L63">63</span>          - span: {text: &quot;Webフォント&quot;, style: keyword}
@@ -71,12 +71,12 @@
 <span class="ln" id="L71">71</span>        waitFor: advance
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_27--example">会話で読む</a><span class="ln" id="L72">72</span>    - Pura.say:
 <span class="ln" id="L73">73</span>        styles: [pura]
-<span class="ln" id="L74">74</span>        stableId: example
+<span class="ln" id="L74">74</span>        anchor: example
 <span class="ln" id="L75">75</span>        text: 選べるWebフォントの一覧は欧文（英語などのアルファベット）用だから、日本語の文字には効かないこともあるよ。作品をWebページ（HTML：ブラウザーで開けるファイル）として書き出す道具を、Packagerというよ。Packagerで書き出した作品では、いつも代替フォントになるよ。
 <span class="ln" id="L76">76</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_27--how">会話で読む</a><span class="ln" id="L77">77</span>    - Moko.say:
 <span class="ln" id="L78">78</span>        styles: [moko]
-<span class="ln" id="L79">79</span>        stableId: how
+<span class="ln" id="L79">79</span>        anchor: how
 <span class="ln" id="L80">80</span>        text: ペイントでWebフォントと代替フォントを選ぶには？
 <span class="ln" id="L81">81</span>        waitFor: advance
 </div><span class="ln" id="L82">82</span>    - goto: practice
@@ -89,17 +89,17 @@
 <span class="ln" id="L89">89</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n3 &quot;, { variable: practice_title }] }] } } }
 <div class="action" id="prepare"><a class="say" href="../index.html#chapter_27--prepare">会話で読む</a><span class="ln" id="L90">90</span>    - Pura.say:
 <span class="ln" id="L91">91</span>        styles: [pura]
-<span class="ln" id="L92">92</span>        stableId: prepare
+<span class="ln" id="L92">92</span>        anchor: prepare
 <span class="ln" id="L93">93</span>        text: 練習用のコピーでコスチュームを開き、文字を選ぶか新しく入力しよう。
 <span class="ln" id="L94">94</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_27--entry">会話で読む</a><span class="ln" id="L95">95</span>    - Pura.say:
 <span class="ln" id="L96">96</span>        styles: [pura]
-<span class="ln" id="L97">97</span>        stableId: entry
+<span class="ln" id="L97">97</span>        anchor: entry
 <span class="ln" id="L98">98</span>        text: ペイントの「フォント…」から「Web フォントを追加」を開いて、フォントと代替フォントを選ぼう。追加したフォントは、文字ツールのフォント選択で使えるよ。
 <span class="ln" id="L99">99</span>        waitFor: advance
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_27--try">会話で読む</a><span class="ln" id="L100">100</span>    - Moko.say:
 <span class="ln" id="L101">101</span>        styles: [moko]
-<span class="ln" id="L102">102</span>        stableId: try
+<span class="ln" id="L102">102</span>        anchor: try
 <span class="ln" id="L103">103</span>        text: タイトルが1行ぎりぎりなら、代替フォントになったとき何を確かめればいいのかな？
 <span class="ln" id="L104">104</span>        waitFor: advance
 </div><span class="ln" id="L105">105</span>    - goto: more
@@ -112,13 +112,13 @@
 <span class="ln" id="L112">112</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
 <div class="action" id="check"><a class="say" href="../index.html#chapter_27--check">会話で読む</a><span class="ln" id="L113">113</span>    - Pura.say:
 <span class="ln" id="L114">114</span>        styles: [pura]
-<span class="ln" id="L115">115</span>        stableId: check
+<span class="ln" id="L115">115</span>        anchor: check
 <span class="ln" id="L116">116</span>        text: 字幅と改行、それに見た目だよ。作品を配る前に、代替フォントでも読めるか確かめよう。
 <span class="ln" id="L117">117</span>        waitFor: advance
 </div><span class="ln" id="L118">118</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_27--review">会話で読む</a><span class="ln" id="L119">119</span>    - Moko.say:
 <span class="ln" id="L120">120</span>        styles: [moko]
-<span class="ln" id="L121">121</span>        stableId: review
+<span class="ln" id="L121">121</span>        anchor: review
 <span class="ln" id="L122">122</span>        text: フォントを読み込めない場合も、代替フォントで文字が読めるか確かめるんだね。
 <span class="ln" id="L123">123</span>        waitFor: advance
 </div><span class="ln" id="L124">124</span>bubbleStyles:

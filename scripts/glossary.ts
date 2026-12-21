@@ -32,7 +32,7 @@ export type Glossary = {
 export type Hit = {term: Term; start: number; end: number};
 export type Doc = 'course' | 'guide';
 /**
- * 読む単位1つ。講座ではセリフ（unit=単元ID、line=stableId、scene=場面）、
+ * 読む単位1つ。講座ではセリフ（unit=単元ID、line=anchor、scene=場面）、
  * 機能ガイドでは節（unit=ページ、line=節のid、scene=節）。order は文書ごとの通し番号、
  * step は場面の中の番号（会話ページの番号と同じ。機能ガイドでは0）。
  */
@@ -370,7 +370,7 @@ export const targetStyle = 'li:target,div.action:target{background:#fff3c4;outli
 
 // ---- 台本ページ ----
 
-/** 台本（.k4.yml）を行番号付きで表示し、各セリフのアクションを stableId で開けるページ。 */
+/** 台本（.k4.yml）を行番号付きで表示し、各セリフのアクションを anchor で開けるページ。 */
 export function scriptPage(entry: any, manifest: any, source: string, editorHref: string, style: string) {
     const lines = source.replace(/\n$/, '').split('\n');
     const blocks: {start: number; end: number; id: string}[] = [];
@@ -384,7 +384,7 @@ export function scriptPage(entry: any, manifest: any, source: string, editorHref
         if (!say) continue;
         let end = i + 1;
         while (end < lines.length && /^ +\S/.test(lines[end]) && lines[end].search(/\S/) > say[1].length) end++;
-        const id = lines.slice(i, end).map(l => /^\s+stableId:\s*(\S+)/.exec(l)?.[1]).find(Boolean);
+        const id = lines.slice(i, end).map(l => /^\s+anchor:\s*(\S+)/.exec(l)?.[1]).find(Boolean);
         if (id) blocks.push({start: i, end, id});
     }
     const sceneTitle = (id: string) => manifest.sections.find((s: any) => s.id === id)?.title ?? id;

@@ -28,7 +28,7 @@ test('索引のリンク先が会話・台本・機能ガイドにある', async
                 const script = await readFile(path.join(root, `docs/talk-lessons/scripts/${ref.unit}.html`), 'utf8');
                 const action = new RegExp(`<div class="action" id="${ref.line}">[\\s\\S]*?</div>`).exec(script);
                 assert.ok(action, `${term.id}: 台本にセリフのアクションがない`);
-                assert.match(action[0], new RegExp(`stableId: ${ref.line}\\n`));
+                assert.match(action[0], new RegExp(`anchor: ${ref.line}\\n`));
             } else {
                 const page = await readFile(path.join(root, 'docs/features', ref.page, 'index.html'), 'utf8');
                 if (ref.anchor) assert.ok(page.includes(`id="${ref.anchor}"`), `${term.id}: ${ref.page}#${ref.anchor}`);

@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: プラとモコが会話の画面の外でしゃべってる！ エディターのどこを操作するか、その場所で教えてもらえるの？
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: ステージの中の図ではなく、実際の検索欄を案内してほしいのかな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: うん。会話を読みながら、その検索欄を自分で操作したい。
         waitFor: advance
     - goto: feature
@@ -57,19 +57,19 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - span: {text: "案内役のスプライト", style: keyword}
           - "を実際のエディター上に出して、操作する場所を示せるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: 会話は「前」「次」やセクション見出しで移動できる。プラとモコも会話に合わせて移動するよ。エディターの検索欄やブロックは、自分で実際に操作できるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 実際のエディター上に案内役を表示するには？
         waitFor: advance
     - goto: practice
@@ -82,17 +82,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: 今の作品を保存して、会話ガイドを開くためのリンクを講座一覧から探そう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: 講座一覧の「今の作品で会話ガイドを開く」から会話画面を開こう。この紙芝居の再生画面とは別に、会話の履歴と「とびだすガイド」のチェックボックスが表示されるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: 「とびだすガイド」にチェックを入れて、「次」を押してみる。エディター上のプラとモコの位置と、会話の吹き出しを見比べてみるね。
         waitFor: advance
     - goto: more
@@ -105,13 +105,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: チェックを外すとエディター上の案内が閉じ、会話と練習コードは残るよ。「次」を押しても、実際の操作を完了したことにはならない。操作対象が見つからない場合は、必要なパネルを開いてからチェックを入れ直そう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: 会話を進めることと、案内された操作を実際に行うことは別なんだね。
         waitFor: advance
 bubbleStyles:

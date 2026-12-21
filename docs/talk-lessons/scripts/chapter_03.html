@@ -34,17 +34,17 @@
 <span class="ln" id="L34">34</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n1 &quot;, { variable: motivation_title }] }] } } }
 <div class="action" id="want"><a class="say" href="../index.html#chapter_03--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
-<span class="ln" id="L37">37</span>        stableId: want
+<span class="ln" id="L37">37</span>        anchor: want
 <span class="ln" id="L38">38</span>        text: Scratchとは画面の配置が違うね。スプライトや設定はどこにあるの？
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_03--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
-<span class="ln" id="L42">42</span>        stableId: clarify
+<span class="ln" id="L42">42</span>        anchor: clarify
 <span class="ln" id="L43">43</span>        text: 今探しているのは、作品のコードを変える場所かな。画面の表示設定かな？
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_03--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
-<span class="ln" id="L47">47</span>        stableId: answer
+<span class="ln" id="L47">47</span>        anchor: answer
 <span class="ln" id="L48">48</span>        text: まずコードの場所を知りたい。言語やテーマの入口も区別したいな。
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
@@ -57,7 +57,7 @@
 <span class="ln" id="L57">57</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n2 &quot;, { variable: feature_title }] }] } } }
 <div class="action" id="capability"><a class="say" href="../index.html#chapter_03--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
 <span class="ln" id="L59">59</span>        styles: [pura]
-<span class="ln" id="L60">60</span>        stableId: capability
+<span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        text:
 <span class="ln" id="L62">62</span>          - &quot;画面のパネルの並べ方（画面配置）には、Plus標準配置と、Scratchに近いScratch配置があるよ。&quot;
 <span class="ln" id="L63">63</span>          - &quot;Plus標準配置では、上に&quot;
@@ -74,12 +74,12 @@
 <span class="ln" id="L74">74</span>        waitFor: advance
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_03--example">会話で読む</a><span class="ln" id="L75">75</span>    - Pura.say:
 <span class="ln" id="L76">76</span>        styles: [pura]
-<span class="ln" id="L77">77</span>        stableId: example
+<span class="ln" id="L77">77</span>        anchor: example
 <span class="ln" id="L78">78</span>        text: 左上のロゴから言語・テーマ・動作設定を開けるよ。中央の編集パネルはコードや絵、音を編集する場所。右上の「実行画面を開く」から、作品を動かして表示する実行画面も開けるよ。
 <span class="ln" id="L79">79</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_03--how">会話で読む</a><span class="ln" id="L80">80</span>    - Moko.say:
 <span class="ln" id="L81">81</span>        styles: [moko]
-<span class="ln" id="L82">82</span>        stableId: how
+<span class="ln" id="L82">82</span>        anchor: how
 <span class="ln" id="L83">83</span>        text: まずどの場所から確かめればいい？
 <span class="ln" id="L84">84</span>        waitFor: advance
 </div><span class="ln" id="L85">85</span>    - goto: practice
@@ -92,17 +92,17 @@
 <span class="ln" id="L92">92</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n3 &quot;, { variable: practice_title }] }] } } }
 <div class="action" id="prepare"><a class="say" href="../index.html#chapter_03--prepare">会話で読む</a><span class="ln" id="L93">93</span>    - Pura.say:
 <span class="ln" id="L94">94</span>        styles: [pura]
-<span class="ln" id="L95">95</span>        stableId: prepare
+<span class="ln" id="L95">95</span>        anchor: prepare
 <span class="ln" id="L96">96</span>        text: まずPlus標準配置を見よう。機能ガイドや会話ガイドの画面構成図と、今使っているエディターを見比べてね。
 <span class="ln" id="L97">97</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_03--entry">会話で読む</a><span class="ln" id="L98">98</span>    - Pura.say:
 <span class="ln" id="L99">99</span>        styles: [pura]
-<span class="ln" id="L100">100</span>        stableId: entry
+<span class="ln" id="L100">100</span>        anchor: entry
 <span class="ln" id="L101">101</span>        text: 上段の「ファイル」「編集」と検索欄を探そう。次に左の一覧から「関数練習」を選び、中央のタブに名前が表示されるか確かめてね。
 <span class="ln" id="L102">102</span>        waitFor: advance
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_03--try">会話で読む</a><span class="ln" id="L103">103</span>    - Moko.say:
 <span class="ln" id="L104">104</span>        styles: [moko]
-<span class="ln" id="L105">105</span>        stableId: try
+<span class="ln" id="L105">105</span>        anchor: try
 <span class="ln" id="L106">106</span>        text: 左上のロゴから設定を見てみるね。閉じたら「関数練習」を選んで、中央のタブと右上の実行画面ボタンも探してみよう。
 <span class="ln" id="L107">107</span>        waitFor: advance
 </div><span class="ln" id="L108">108</span>    - goto: more
@@ -115,13 +115,13 @@
 <span class="ln" id="L115">115</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
 <div class="action" id="check"><a class="say" href="../index.html#chapter_03--check">会話で読む</a><span class="ln" id="L116">116</span>    - Pura.say:
 <span class="ln" id="L117">117</span>        styles: [pura]
-<span class="ln" id="L118">118</span>        stableId: check
+<span class="ln" id="L118">118</span>        anchor: check
 <span class="ln" id="L119">119</span>        text: Plus標準配置とScratch配置では操作の場所が違うよ。この単元ではPlus標準配置を使って説明しているんだ。
 <span class="ln" id="L120">120</span>        waitFor: advance
 </div><span class="ln" id="L121">121</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_03--review">会話で読む</a><span class="ln" id="L122">122</span>    - Moko.say:
 <span class="ln" id="L123">123</span>        styles: [moko]
-<span class="ln" id="L124">124</span>        stableId: review
+<span class="ln" id="L124">124</span>        anchor: review
 <span class="ln" id="L125">125</span>        text: 上のメニューは作品や設定の操作、左の一覧は編集するスプライトやステージの選択、中央のタブは選んだ対象の編集に使うんだね。
 <span class="ln" id="L126">126</span>        waitFor: advance
 </div><span class="ln" id="L127">127</span>bubbleStyles:

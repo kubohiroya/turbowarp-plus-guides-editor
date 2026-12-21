@@ -34,17 +34,17 @@
 <span class="ln" id="L34">34</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n1 &quot;, { variable: motivation_title }] }] } } }
 <div class="action" id="want"><a class="say" href="../index.html#chapter_32--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
-<span class="ln" id="L37">37</span>        stableId: want
+<span class="ln" id="L37">37</span>        anchor: want
 <span class="ln" id="L38">38</span>        text: 紙芝居の台本と、呼び出すコードを見比べたい。
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_32--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
-<span class="ln" id="L42">42</span>        stableId: clarify
+<span class="ln" id="L42">42</span>        anchor: clarify
 <span class="ln" id="L43">43</span>        text: 変更したい台本は作品の中？ 手元の外部ファイル？
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_32--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
-<span class="ln" id="L47">47</span>        stableId: answer
+<span class="ln" id="L47">47</span>        anchor: answer
 <span class="ln" id="L48">48</span>        text: まず作品の中の台本を編集したい。外部ファイルとの違いも知りたい。
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
@@ -57,7 +57,7 @@
 <span class="ln" id="L57">57</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n2 &quot;, { variable: feature_title }] }] } } }
 <div class="action" id="capability"><a class="say" href="../index.html#chapter_32--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
 <span class="ln" id="L59">59</span>        styles: [pura]
-<span class="ln" id="L60">60</span>        stableId: capability
+<span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        text:
 <span class="ln" id="L62">62</span>          - &quot;作品の中の&quot;
 <span class="ln" id="L63">63</span>          - span: {text: &quot;文書とコード&quot;, style: keyword}
@@ -67,12 +67,12 @@
 <span class="ln" id="L67">67</span>        waitFor: advance
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_32--example">会話で読む</a><span class="ln" id="L68">68</span>    - Pura.say:
 <span class="ln" id="L69">69</span>        styles: [pura]
-<span class="ln" id="L70">70</span>        stableId: example
+<span class="ln" id="L70">70</span>        anchor: example
 <span class="ln" id="L71">71</span>        text: 作品内の文書・ブロック・外部の原文は、保存先が違うよ。VS Code（コードを書く無料のソフト）で原文を直すときは「ローカル連携」（手元のパソコンでエディターとVS Codeをつなぐプログラム）を使うんだ。
 <span class="ln" id="L72">72</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_32--how">会話で読む</a><span class="ln" id="L73">73</span>    - Moko.say:
 <span class="ln" id="L74">74</span>        styles: [moko]
-<span class="ln" id="L75">75</span>        stableId: how
+<span class="ln" id="L75">75</span>        anchor: how
 <span class="ln" id="L76">76</span>        text: 台本とコードを同時に見ながら直すには？
 <span class="ln" id="L77">77</span>        waitFor: advance
 </div><span class="ln" id="L78">78</span>    - goto: practice
@@ -85,17 +85,17 @@
 <span class="ln" id="L85">85</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n3 &quot;, { variable: practice_title }] }] } } }
 <div class="action" id="prepare"><a class="say" href="../index.html#chapter_32--prepare">会話で読む</a><span class="ln" id="L86">86</span>    - Pura.say:
 <span class="ln" id="L87">87</span>        styles: [pura]
-<span class="ln" id="L88">88</span>        stableId: prepare
+<span class="ln" id="L88">88</span>        anchor: prepare
 <span class="ln" id="L89">89</span>        text: 作品内文書がある練習用のコピーを開こう。外部ファイルを編集する場合は保存場所も確かめてね。
 <span class="ln" id="L90">90</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_32--entry">会話で読む</a><span class="ln" id="L91">91</span>    - Pura.say:
 <span class="ln" id="L92">92</span>        styles: [pura]
-<span class="ln" id="L93">93</span>        stableId: entry
+<span class="ln" id="L93">93</span>        anchor: entry
 <span class="ln" id="L94">94</span>        text: &quot;対応する作品内文書のYAMLタブを開こう。YAMLは「名前: 値」の形で書く文書の書き方だよ。必要なら、コードとペインを分けて並べられるよ。&quot;
 <span class="ln" id="L95">95</span>        waitFor: advance
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_32--try">会話で読む</a><span class="ln" id="L96">96</span>    - Moko.say:
 <span class="ln" id="L97">97</span>        styles: [moko]
-<span class="ln" id="L98">98</span>        stableId: try
+<span class="ln" id="L98">98</span>        anchor: try
 <span class="ln" id="L99">99</span>        text: 変更したいのがSB3の中の台本か、手元の外部ファイルか、先に決めてみるね。
 <span class="ln" id="L100">100</span>        waitFor: advance
 </div><span class="ln" id="L101">101</span>    - goto: more
@@ -108,13 +108,13 @@
 <span class="ln" id="L108">108</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
 <div class="action" id="check"><a class="say" href="../index.html#chapter_32--check">会話で読む</a><span class="ln" id="L109">109</span>    - Pura.say:
 <span class="ln" id="L110">110</span>        styles: [pura]
-<span class="ln" id="L111">111</span>        stableId: check
+<span class="ln" id="L111">111</span>        anchor: check
 <span class="ln" id="L112">112</span>        text: 保存先を確かめてから編集しよう。VS Codeで直すには、Node.js（ローカル連携を動かすのに必要なソフト）とVS Codeを用意して「ローカル連携」を起動するよ。
 <span class="ln" id="L113">113</span>        waitFor: advance
 </div><span class="ln" id="L114">114</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_32--review">会話で読む</a><span class="ln" id="L115">115</span>    - Moko.say:
 <span class="ln" id="L116">116</span>        styles: [moko]
-<span class="ln" id="L117">117</span>        stableId: review
+<span class="ln" id="L117">117</span>        anchor: review
 <span class="ln" id="L118">118</span>        text: 作品内の文書と外部ファイルでは保存先が違うから、編集する方を先に確かめるんだね。
 <span class="ln" id="L119">119</span>        waitFor: advance
 </div><span class="ln" id="L120">120</span>bubbleStyles:

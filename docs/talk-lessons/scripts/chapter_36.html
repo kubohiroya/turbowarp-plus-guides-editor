@@ -34,17 +34,17 @@
 <span class="ln" id="L34">34</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n1 &quot;, { variable: motivation_title }] }] } } }
 <div class="action" id="want"><a class="say" href="../index.html#chapter_36--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
-<span class="ln" id="L37">37</span>        stableId: want
+<span class="ln" id="L37">37</span>        anchor: want
 <span class="ln" id="L38">38</span>        text: 失敗とだけ言われても、何を直せばいいの？
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_36--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
-<span class="ln" id="L42">42</span>        stableId: clarify
+<span class="ln" id="L42">42</span>        anchor: clarify
 <span class="ln" id="L43">43</span>        text: 失敗した検査の場所と、期待値と実際の値を一緒に見たい？
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_36--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
-<span class="ln" id="L47">47</span>        stableId: answer
+<span class="ln" id="L47">47</span>        anchor: answer
 <span class="ln" id="L48">48</span>        text: そう。修正した後に、同じテストで直ったかを確認したい。
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
@@ -57,7 +57,7 @@
 <span class="ln" id="L57">57</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n2 &quot;, { variable: feature_title }] }] } } }
 <div class="action" id="capability"><a class="say" href="../index.html#chapter_36--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
 <span class="ln" id="L59">59</span>        styles: [pura]
-<span class="ln" id="L60">60</span>        stableId: capability
+<span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        text:
 <span class="ln" id="L62">62</span>          - &quot;テスト結果から&quot;
 <span class="ln" id="L63">63</span>          - span: {text: &quot;失敗した検査のブロック&quot;, style: keyword}
@@ -65,12 +65,12 @@
 <span class="ln" id="L65">65</span>        waitFor: advance
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_36--example">会話で読む</a><span class="ln" id="L66">66</span>    - Pura.say:
 <span class="ln" id="L67">67</span>        styles: [pura]
-<span class="ln" id="L68">68</span>        stableId: example
+<span class="ln" id="L68">68</span>        anchor: example
 <span class="ln" id="L69">69</span>        text: 期待が10で実際が8なら、失敗の「ブロックを表示」から、その確かめるブロックへ戻れるよ。
 <span class="ln" id="L70">70</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_36--how">会話で読む</a><span class="ln" id="L71">71</span>    - Moko.say:
 <span class="ln" id="L72">72</span>        styles: [moko]
-<span class="ln" id="L73">73</span>        stableId: how
+<span class="ln" id="L73">73</span>        anchor: how
 <span class="ln" id="L74">74</span>        text: テストに失敗した場所を開いて、修正後にもう一度試すには？
 <span class="ln" id="L75">75</span>        waitFor: advance
 </div><span class="ln" id="L76">76</span>    - goto: practice
@@ -83,17 +83,17 @@
 <span class="ln" id="L83">83</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n3 &quot;, { variable: practice_title }] }] } } }
 <div class="action" id="prepare"><a class="say" href="../index.html#chapter_36--prepare">会話で読む</a><span class="ln" id="L84">84</span>    - Pura.say:
 <span class="ln" id="L85">85</span>        styles: [pura]
-<span class="ln" id="L86">86</span>        stableId: prepare
+<span class="ln" id="L86">86</span>        anchor: prepare
 <span class="ln" id="L87">87</span>        text: テストが用意されている練習用作品を開こう。なければ機能ガイドの失敗例を読んで考えよう。
 <span class="ln" id="L88">88</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_36--entry">会話で読む</a><span class="ln" id="L89">89</span>    - Pura.say:
 <span class="ln" id="L90">90</span>        styles: [pura]
-<span class="ln" id="L91">91</span>        stableId: entry
+<span class="ln" id="L91">91</span>        anchor: entry
 <span class="ln" id="L92">92</span>        text: 実行画面の表示メニューからテスト実行画面を開いて、全件か1件を実行しよう。
 <span class="ln" id="L93">93</span>        waitFor: advance
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_36--try">会話で読む</a><span class="ln" id="L94">94</span>    - Moko.say:
 <span class="ln" id="L95">95</span>        styles: [moko]
-<span class="ln" id="L96">96</span>        stableId: try
+<span class="ln" id="L96">96</span>        anchor: try
 <span class="ln" id="L97">97</span>        text: 実際が8になった原因を直したら、古い結果を見るのと、もう一度実行するのと、どっちがいいのかな？
 <span class="ln" id="L98">98</span>        waitFor: advance
 </div><span class="ln" id="L99">99</span>    - goto: more
@@ -106,13 +106,13 @@
 <span class="ln" id="L106">106</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
 <div class="action" id="check"><a class="say" href="../index.html#chapter_36--check">会話で読む</a><span class="ln" id="L107">107</span>    - Pura.say:
 <span class="ln" id="L108">108</span>        styles: [pura]
-<span class="ln" id="L109">109</span>        stableId: check
+<span class="ln" id="L109">109</span>        anchor: check
 <span class="ln" id="L110">110</span>        text: もう一度実行しよう。古い結果は、直す前のコードの結果だよ。テストは作品の写しで動くから、普段の緑の旗での動きや、外部と通信する機能拡張の動きは、普通に実行しても確かめてね。
 <span class="ln" id="L111">111</span>        waitFor: advance
 </div><span class="ln" id="L112">112</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_36--review">会話で読む</a><span class="ln" id="L113">113</span>    - Moko.say:
 <span class="ln" id="L114">114</span>        styles: [moko]
-<span class="ln" id="L115">115</span>        stableId: review
+<span class="ln" id="L115">115</span>        anchor: review
 <span class="ln" id="L116">116</span>        text: コードを直した後は同じテストを実行して、新しい結果を確かめるんだね。
 <span class="ln" id="L117">117</span>        waitFor: advance
 </div><span class="ln" id="L118">118</span>bubbleStyles:
