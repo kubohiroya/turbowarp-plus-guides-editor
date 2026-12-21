@@ -11,20 +11,18 @@ function navigation(file, intro) {
     const links = [];
     const add = (url, title) => {
         const local = url.startsWith('https:') ? '' : ' data-catalog';
-        const label = links.length ? title : '↑ 上へ　' + title;
+        const label = links.length ? title : '↑ ' + title;
         links.push(`<a${local} href="${url}">${label}</a>`);
     };
     if (file.startsWith('blocks/') && file !== 'blocks/index.html') add('index.html', 'ブロック台本編の目次');
     if (file.startsWith('work/') || file === 'talk-lessons/environment.html') {
         add(prefix + 'talk-lessons/index.html', '単元の目次');
     }
-    if (!intro) {
-        if (file !== 'index.html') add(prefix + 'index.html', '講座トップ');
-        add(guides + 'talk-lessons/specialists.html', '専門講座の目次');
-        add(guides, 'プラとモコの講座一覧');
-    } else if (file !== 'index.html') {
-        add(prefix + 'index.html', 'プラとモコの講座一覧');
+    if (file !== 'index.html' && file !== 'talk-lessons/specialists.html') {
+        add(prefix + 'index.html', intro ? '入門講座トップ' : '講座トップ');
     }
+    if (!intro) add(guides + 'talk-lessons/specialists.html', '専門講座一覧');
+    add(project + 'courses.html', '全講座一覧');
     add(project, 'TurboWarp Plus プロジェクト');
     return `<div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif">${links.join('')}</div>`;
 }
