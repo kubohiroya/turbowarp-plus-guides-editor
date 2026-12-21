@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
+import {drawingSize} from './cast-art.ts';
 import {createHash} from 'node:crypto';
 import {mkdir, readFile, writeFile, copyFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -14,18 +15,19 @@ export async function buildTalkAssets(root: string, course: any, lessons: any[])
         const files: Record<string, Uint8Array> = {};
         const costumes = [];
         for (const pose of new Set([initial, 'Idle', 'Explain', 'Think', 'Celebrate', 'Surprise'])) {
-            const filename = actor.toLowerCase() + '-' + pose.toLowerCase() + '.png';
+            const filename = actor.toLowerCase() + '-' + pose.toLowerCase() + '.svg';
             const image = await readFile(path.join(root, 'story/assets', filename));
-            const assetId = hash(image), md5ext = assetId + '.png';
+            const [width, height] = drawingSize(image);
+            const assetId = hash(image), md5ext = assetId + '.svg';
             files[md5ext] = image;
-            costumes.push({assetId, name: actor + pose, md5ext, dataFormat: 'png', bitmapResolution: 2,
-                rotationCenterX: image.readUInt32BE(16) / 2, rotationCenterY: image.readUInt32BE(20) / 2});
+            costumes.push({assetId, name: actor + pose, md5ext, dataFormat: 'svg', bitmapResolution: 1,
+                rotationCenterX: width / 2, rotationCenterY: height / 2});
             if (pose === initial || actor === 'Moko' && pose === 'Celebrate') await writeFile(path.join(assets, filename), image);
         }
         const first = costumes[0];
         const target = {isStage: false, name, variables: {}, lists: {}, broadcasts: {}, blocks: {}, comments: {},
             currentCostume: 0, costumes, sounds: [], volume: 100,
-            visible: false, x: 0, y: 0, size: 9000 / Math.max(first.rotationCenterX, first.rotationCenterY), direction: 90,
+            visible: false, x: 0, y: 0, size: 4500 / Math.max(first.rotationCenterX, first.rotationCenterY), direction: 90,
             draggable: false, rotationStyle: "don't rotate"};
         files['sprite.json'] = strToU8(JSON.stringify(target));
         await writeFile(path.join(assets, actor.toLowerCase() + '.sprite3'), zip(files));

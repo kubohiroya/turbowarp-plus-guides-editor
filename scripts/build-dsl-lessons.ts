@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
+import {drawingSize} from './cast-art.ts';
 import assert from 'node:assert/strict';
 import {bindRuntime, runtimeReference} from './kamishibai-loader.ts';
 import {createHash} from 'node:crypto';
@@ -155,15 +156,15 @@ export async function buildDslLessons() {
             }
         }
         const practiceName = project.targets[1].name;
-        for (const [actor, costume, filename] of [['Pura', 'PuraExplain', 'pura-explain.png'], ['Moko', 'MokoThink', 'moko-think.png']]) {
+        for (const [actor, costume, filename] of [['Pura', 'PuraExplain', 'pura-explain.svg'], ['Moko', 'MokoThink', 'moko-think.svg']]) {
             const archive = unzipSync(await readFile(path.join(root, 'docs/talk-lessons/assets', actor.toLowerCase() + '.sprite3')));
             const sprite = JSON.parse(strFromU8(archive['sprite.json']));
             const image = await readFile(path.join(storyRoot, 'assets', filename));
             sprite.name = actor; sprite.visible = false;
-            sprite.costumes = [addAsset(costume, image, 'png', [image.readUInt32BE(16) / 2, image.readUInt32BE(20) / 2])];
+            sprite.costumes = [addAsset(costume, image, 'svg', drawingSize(image).map(n => n / 2))];
             if (actor === 'Moko') {
-                const image = await readFile(path.join(storyRoot, 'assets/moko-celebrate.png'));
-                sprite.costumes.push(addAsset('MokoCelebrate', image, 'png', [image.readUInt32BE(16) / 2, image.readUInt32BE(20) / 2]));
+                const image = await readFile(path.join(storyRoot, 'assets/moko-celebrate.svg'));
+                sprite.costumes.push(addAsset('MokoCelebrate', image, 'svg', drawingSize(image).map(n => n / 2)));
             }
             project.targets.push(sprite);
         }
