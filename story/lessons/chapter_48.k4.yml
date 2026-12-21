@@ -40,7 +40,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: チームに見せるリポジトリの公開範囲と、自分の権限は決まっている？
+        text: チームに見せるリポジトリの公開範囲（誰が見られるか）と、自分の権限（見る・書き込むなど、何をしてよいかの許可）は決まっている？
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -94,7 +94,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: まず学校や家のルールと、GitHubを使える年齢の条件を確かめよう。そのあと機能ガイドで接続方法を選んで、リポジトリと権限を確認してから認証してね。
+        text: まず学校や家のルールと、GitHubを使える年齢の条件を確かめよう。そのあと機能ガイドで接続方法を選んで、リポジトリと権限を確認してから認証してね。認証は、使っている人が本人だと確かめて、エディターがGitHubを使えるように許可する手続きだよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]

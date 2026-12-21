@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: 関数の呼び出しと定義を、何度も往復しているよ。
+        text: 関数（ブロックをまとめて名前を付けた自作ブロック）の呼び出しと定義（関数の中身を書いた部分）を、何度も往復しているよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -45,7 +45,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: そう。呼び出しと定義を同時に見ながら、引数の意味を確かめたい。
+        text: そう。呼び出しと定義を同時に見ながら、引数（関数に渡す値を入れる欄）の意味を確かめたい。
         waitFor: advance
     - goto: feature
   feature:
@@ -92,7 +92,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 編集パネルのレイアウトから、横または縦に分割しよう。同じスプライトも並べて見られるよ。
+        text: 編集パネル右上の「編集パネルのレイアウト」から、「パネルを横に分割」か「パネルを縦に分割」を選ぼう。同じスプライトの編集画面が、右か下にもう1つ開くよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -110,7 +110,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 大きな作業では、編集パネルや一覧の別ウィンドウも選べるよ。利用できる配置は、ホストによって異なるんだ。
+        text: 大きな作業では、編集パネルや一覧を別ウィンドウに出すこともできるよ。使える配置はホスト（Web版のブラウザーやパソコンに入れて使うアプリなど、エディターを動かしている環境）によって違うんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: 拡張が増えたら、使いたい道具が埋もれちゃった。
+        text: 機能拡張が増えたら、使いたい道具が埋もれちゃった。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: 拡張を作品から外したい？ 使わないグループをパレットで隠したい？
+        text: 機能拡張を作品から外したい？ 使わないグループをパレットで隠したい？
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: 作品の拡張は残して、パレットに出すグループだけ整理したい。
+        text: 作品の機能拡張は残して、パレットに出すグループだけ整理したい。
         waitFor: advance
     - goto: feature
   feature:
@@ -89,7 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: カテゴリの末尾の▼から「ブロックグループの表示・非表示の設定」を開こう。
+        text: カテゴリの末尾の▼を押して、「パレット内のブロックグループの表示・非表示の設定」画面を開こう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -107,7 +107,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 非表示にしても、作品に置いたブロックや追加済みの拡張は残るよ。
+        text: 非表示にしても、作品に置いたブロックや追加済みの機能拡張は残るよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

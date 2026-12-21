@@ -19,7 +19,7 @@ inlineStyles:
   important: {fontWeight: bold}
 variables:
   title: フォームで複雑な値を編集する
-  summary: 対応する拡張のフォームで、項目名と型を確認しながら値を編集できます。
+  summary: 対応する機能拡張のフォームで、項目名と型を確認しながら値を編集できます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -59,14 +59,14 @@ scenes:
         styles: [pura]
         stableId: capability
         text:
-          - "対応する拡張のフォームで、"
+          - "対応する機能拡張のフォームで、"
           - span: {text: "項目名と型", style: keyword}
           - "を確かめながら値を編集できるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 必須項目や型に誤りがあれば、その場で分かるよ。入れ子の編集を用意している拡張もあるんだ。
+        text: 必須項目や型に誤りがあれば、その場で分かるよ。入れ子（項目の中にさらに項目が入っている形）の編集を用意している機能拡張もあるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -84,12 +84,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: フォームに対応する拡張のブロックを用意しよう。用意できない場合は機能ガイドの例を見てね。
+        text: フォームに対応する機能拡張のブロックを用意しよう。用意できない場合は機能ガイドの例を見てね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 対応する拡張のブロックからフォームを開いて、項目名を見ながら入力しよう。
+        text: 対応する機能拡張のブロックからフォームを開いて、項目名を見ながら入力しよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -107,7 +107,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 項目が指定する型に合わせて、回数を数字で入れよう。フォームは、対応している拡張で使えるよ。
+        text: 項目が指定する型に合わせて、回数を数字で入れよう。フォームは、対応している機能拡張で使えるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

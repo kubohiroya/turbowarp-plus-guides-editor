@@ -68,7 +68,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 関数やメッセージでつながる順に並べる機能には、確定前のプレビューがあるよ。
+        text: 関数やメッセージ（スプライトやステージの間で送る合図のこと）でつながる順に並べる機能には、確定前のプレビューがあるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -91,12 +91,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: コード領域の空白を右クリックして「きれいにする」を選ぼう。ブロックに付いたコメントも一緒に整うよ。
+        text: コード領域の空白部分を右クリックして「きれいにする」を選ぶと、コメントも一緒に整うよ。つながる順に並べるときは、「編集」→「コードブロックの再配置」を選ぼう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 関係に応じた再配置をプレビューして、読みたい順番になっているか見てから確定か取消を選んでみるね。
+        text: 「コードブロックの再配置」のプレビューで、読みたい順番になっているか見てから、「再配置する」か「キャンセル」を選んでみるね。
         waitFor: advance
     - goto: more
   more:

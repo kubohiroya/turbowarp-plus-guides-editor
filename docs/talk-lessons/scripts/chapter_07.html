@@ -1,0 +1,141 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>台本：パレットでブロックを検索する</title><style>body{font:16px/1.8 system-ui,sans-serif;background:#f3f5fa;color:#263044;margin:0}main{max-width:960px;margin:auto;padding:clamp(12px,4vw,24px);overflow-wrap:anywhere}article{background:white;border:1px solid #d8dce7;border-radius:12px;padding:20px;margin:18px 0}h1{font-size:26px}h2{font-size:20px}a{color:#584087}a:focus-visible,summary:focus-visible{outline:3px solid #7051b5;outline-offset:3px}article:target{outline:2px solid #7956d8;scroll-margin-top:12px}.unit-flow{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}.unit-flow a{display:inline;margin:0}dl dt{font-weight:700}dl dd{margin:0 0 .7rem}summary{cursor:pointer;font-weight:650}nav,a[data-project]{display:block;margin:12px 0}a[data-project]{padding:8px 12px;background:#eee8ff;border-radius:6px}details{margin-top:12px}li{margin:6px 0}#contents{background:white;border:1px solid #d8dce7;border-radius:12px;padding:8px 20px 16px}#contents h3{font-size:17px;margin:18px 0 4px}pre{background:white;border:1px solid #d8dce7;border-radius:12px;padding:12px 0;overflow-x:auto;font:13px/1.6 ui-monospace,monospace}span.ln{display:inline-block;width:4em;padding-right:1em;text-align:right;color:#8a91a5;user-select:none}div.action{position:relative}a.say{position:absolute;right:12px;font:12px system-ui,sans-serif}li:target,div.action:target{background:#fff3c4;outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted #7051b5 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}</style><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a data-catalog href="../../index.html">↑ 入門講座トップ</a><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a></div><nav><a href="../../glossary.html">用語索引</a> · <a href="../index.html">講座一覧</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&autoplay=1&screen=editor&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_07-4.0.sb3">作品をエディターで開く</a></nav><h1>台本：パレットでブロックを検索する</h1><p>作品に入っている紙芝居の台本（<code>chapter_07.k4.yml</code>）です。黄色の枠は、索引から選んだセリフを表示するシーンのアクションです。場面：<a href="#scene-motivation">動機</a> · <a href="#scene-feature">機能</a> · <a href="#scene-practice">使い方</a> · <a href="#scene-more">補足</a></p><pre><span class="ln" id="L1">1</span># この単元の正本。会話・場面・操作の順序をここで編集します。
+<span class="ln" id="L2">2</span># ステージをクリックして進みます。Space で一時停止・再生します。操作の指示が出たら、その操作を行ってください。
+<span class="ln" id="L3">3</span>
+<span class="ln" id="L4">4</span>kamishibai: &quot;4.0&quot;
+<span class="ln" id="L5">5</span>stage:
+<span class="ln" id="L6">6</span>  width: 480
+<span class="ln" id="L7">7</span>  height: 360
+<span class="ln" id="L8">8</span>  mode: short
+<span class="ln" id="L9">9</span>  fit: contain
+<span class="ln" id="L10">10</span>presentation:
+<span class="ln" id="L11">11</span>  layout: chat
+<span class="ln" id="L12">12</span>  history: true
+<span class="ln" id="L13">13</span>  chatTitle: プラとモコ
+<span class="ln" id="L14">14</span>  speakers:
+<span class="ln" id="L15">15</span>    Pura: {name: プラ, side: left}
+<span class="ln" id="L16">16</span>    Moko: {name: モコ, side: right}
+<span class="ln" id="L17">17</span>inlineStyles:
+<span class="ln" id="L18">18</span>  keyword: {color: &quot;#1d4ed8&quot;, fontWeight: bold}
+<span class="ln" id="L19">19</span>  important: {fontWeight: bold}
+<span class="ln" id="L20">20</span>variables:
+<span class="ln" id="L21">21</span>  title: パレットでブロックを検索する
+<span class="ln" id="L22">22</span>  summary: パレットから、名前にキーワードを含むブロックを探せます。
+<span class="ln" id="L23">23</span>  motivation_title: 動機
+<span class="ln" id="L24">24</span>  feature_title: 機能
+<span class="ln" id="L25">25</span>  practice_title: 使い方
+<span class="ln" id="L26">26</span>  more_title: 補足
+<span class="ln" id="L27">27</span>scenes:
+<span class="ln" id="L28">28</span><span id="scene-motivation"></span>  motivation:
+<span class="ln" id="L29">29</span>    # 1 動機
+<span class="ln" id="L30">30</span>    - stage: board
+<span class="ln" id="L31">31</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+<span class="ln" id="L32">32</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+<span class="ln" id="L33">33</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+<span class="ln" id="L34">34</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n1 &quot;, { variable: motivation_title }] }] } } }
+<div class="action" id="want"><a class="say" href="../index.html#chapter_07--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
+<span class="ln" id="L36">36</span>        styles: [moko]
+<span class="ln" id="L37">37</span>        stableId: want
+<span class="ln" id="L38">38</span>        text: 「跳ね返る」と「もし」、色を覚えていないと見つからない？
+<span class="ln" id="L39">39</span>        waitFor: advance
+</div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_07--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
+<span class="ln" id="L41">41</span>        styles: [pura]
+<span class="ln" id="L42">42</span>        stableId: clarify
+<span class="ln" id="L43">43</span>        text: これから置くブロックを探したい？ すでに作品に置いたブロックを探したい？
+<span class="ln" id="L44">44</span>        waitFor: advance
+</div><div class="action" id="answer"><a class="say" href="../index.html#chapter_07--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
+<span class="ln" id="L46">46</span>        styles: [moko]
+<span class="ln" id="L47">47</span>        stableId: answer
+<span class="ln" id="L48">48</span>        text: これから置く「もし」のブロックを、カテゴリ（「動き」「見た目」など、色分けされたブロックのまとまり）を覚えていなくても探したい。
+<span class="ln" id="L49">49</span>        waitFor: advance
+</div><span class="ln" id="L50">50</span>    - goto: feature
+<span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
+<span class="ln" id="L52">52</span>    # 2 機能
+<span class="ln" id="L53">53</span>    - stage: board
+<span class="ln" id="L54">54</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+<span class="ln" id="L55">55</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+<span class="ln" id="L56">56</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+<span class="ln" id="L57">57</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n2 &quot;, { variable: feature_title }] }] } } }
+<div class="action" id="capability"><a class="say" href="../index.html#chapter_07--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
+<span class="ln" id="L59">59</span>        styles: [pura]
+<span class="ln" id="L60">60</span>        stableId: capability
+<span class="ln" id="L61">61</span>        text:
+<span class="ln" id="L62">62</span>          - &quot;パレットから、名前に&quot;
+<span class="ln" id="L63">63</span>          - span: {text: &quot;キーワード&quot;, style: keyword}
+<span class="ln" id="L64">64</span>          - &quot;を含むブロックを探せるよ。&quot;
+<span class="ln" id="L65">65</span>        waitFor: advance
+</div><div class="action" id="example"><a class="say" href="../index.html#chapter_07--example">会話で読む</a><span class="ln" id="L66">66</span>    - Pura.say:
+<span class="ln" id="L67">67</span>        styles: [pura]
+<span class="ln" id="L68">68</span>        stableId: example
+<span class="ln" id="L69">69</span>        text: 今開いているカテゴリ以外でも、表示対象のカテゴリなら候補に出るよ。そのままコードへドラッグできる。
+<span class="ln" id="L70">70</span>        waitFor: advance
+</div><div class="action" id="how"><a class="say" href="../index.html#chapter_07--how">会話で読む</a><span class="ln" id="L71">71</span>    - Moko.say:
+<span class="ln" id="L72">72</span>        styles: [moko]
+<span class="ln" id="L73">73</span>        stableId: how
+<span class="ln" id="L74">74</span>        text: 追加したいブロックを名前で探すには、どこに入力するの？
+<span class="ln" id="L75">75</span>        waitFor: advance
+</div><span class="ln" id="L76">76</span>    - goto: practice
+<span class="ln" id="L77">77</span><span id="scene-practice"></span>  practice:
+<span class="ln" id="L78">78</span>    # 3 使い方
+<span class="ln" id="L79">79</span>    - stage: board
+<span class="ln" id="L80">80</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+<span class="ln" id="L81">81</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+<span class="ln" id="L82">82</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+<span class="ln" id="L83">83</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n3 &quot;, { variable: practice_title }] }] } } }
+<div class="action" id="prepare"><a class="say" href="../index.html#chapter_07--prepare">会話で読む</a><span class="ln" id="L84">84</span>    - Pura.say:
+<span class="ln" id="L85">85</span>        styles: [pura]
+<span class="ln" id="L86">86</span>        stableId: prepare
+<span class="ln" id="L87">87</span>        text: 「関数練習」のコード画面（ブロックを並べて組み立てるコード領域）でブロックパレットを開こう。
+<span class="ln" id="L88">88</span>        waitFor: advance
+</div><div class="action" id="entry"><a class="say" href="../index.html#chapter_07--entry">会話で読む</a><span class="ln" id="L89">89</span>    - Pura.say:
+<span class="ln" id="L90">90</span>        styles: [pura]
+<span class="ln" id="L91">91</span>        stableId: entry
+<span class="ln" id="L92">92</span>        text: パレットでカテゴリをクリックして小窓を開き、上部の「ブロックを検索」に語句を入れよう。名前にその語句を含むブロックが並ぶよ。
+<span class="ln" id="L93">93</span>        waitFor: advance
+</div><div class="action" id="try"><a class="say" href="../index.html#chapter_07--try">会話で読む</a><span class="ln" id="L94">94</span>    - Moko.say:
+<span class="ln" id="L95">95</span>        styles: [moko]
+<span class="ln" id="L96">96</span>        stableId: try
+<span class="ln" id="L97">97</span>        text: 「もし」で検索して、別々のカテゴリの候補が並ぶか確かめてみるね。
+<span class="ln" id="L98">98</span>        waitFor: advance
+</div><span class="ln" id="L99">99</span>    - goto: more
+<span class="ln" id="L100">100</span><span id="scene-more"></span>  more:
+<span class="ln" id="L101">101</span>    # 4 補足
+<span class="ln" id="L102">102</span>    - stage: board
+<span class="ln" id="L103">103</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+<span class="ln" id="L104">104</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+<span class="ln" id="L105">105</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+<span class="ln" id="L106">106</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
+<div class="action" id="check"><a class="say" href="../index.html#chapter_07--check">会話で読む</a><span class="ln" id="L107">107</span>    - Pura.say:
+<span class="ln" id="L108">108</span>        styles: [pura]
+<span class="ln" id="L109">109</span>        stableId: check
+<span class="ln" id="L110">110</span>        text: パレット検索は、これから作品へ置くブロックを探す機能なんだ。作品全体からのキーワード検索は、作品内ですでに使われている場所を探す機能だよ。
+<span class="ln" id="L111">111</span>        waitFor: advance
+</div><span class="ln" id="L112">112</span>    - Moko.setSkin: MokoCelebrate
+<div class="action" id="review"><a class="say" href="../index.html#chapter_07--review">会話で読む</a><span class="ln" id="L113">113</span>    - Moko.say:
+<span class="ln" id="L114">114</span>        styles: [moko]
+<span class="ln" id="L115">115</span>        stableId: review
+<span class="ln" id="L116">116</span>        text: 新しく置くブロックはパレット検索、すでに作品にあるブロックは作品全体の検索だね。
+<span class="ln" id="L117">117</span>        waitFor: advance
+</div><span class="ln" id="L118">118</span>bubbleStyles:
+<span class="ln" id="L119">119</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+<span class="ln" id="L120">120</span>  pura: { fillColor: '#cfe2ff' }
+<span class="ln" id="L121">121</span>  moko: { fillColor: '#d3f1c8' }
+<span class="ln" id="L122">122</span>textStyles:
+<span class="ln" id="L123">123</span>  # 上部の見出し。単元名と場面名は variables から表示します。
+<span class="ln" id="L124">124</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+<span class="ln" id="L125">125</span>assets:
+<span class="ln" id="L126">126</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+<span class="ln" id="L127">127</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+<span class="ln" id="L128">128</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+<span class="ln" id="L129">129</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+<span class="ln" id="L130">130</span>  board: { kind: backdrop, name: board }
+<span class="ln" id="L131">131</span>  Heading: { kind: costume, target: Heading, name: Heading }
+<span class="ln" id="L132">132</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+<span class="ln" id="L133">133</span>cover: { backdrop: board }
+<span class="ln" id="L134">134</span>controls:
+<span class="ln" id="L135">135</span>  keymaps:
+<span class="ln" id="L136">136</span>    tutorial:
+<span class="ln" id="L137">137</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L138">138</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L139">139</span>      ArrowUp: history.previousScene
+<span class="ln" id="L140">140</span>      ArrowDown: navigation.nextScene
+</pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

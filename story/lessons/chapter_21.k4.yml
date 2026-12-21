@@ -35,12 +35,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: ステージの得点と、星のクローンが持つ値は同じところにあるの？
+        text: ステージの得点と、星の分身たちが持つ値は同じところにあるの？
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: ステージの変数と、クローンが持つ値を分けて調べたいのかな？
+        text: ステージの変数と、クローン（実行中にスプライトから作られる分身）が持つ値を分けて調べたいのかな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -72,7 +72,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: ステージではグローバル変数、スプライトではスプライト変数が見られるよ。クローンの値は、実行中だけ選んで見られる。
+        text: ステージではグローバル変数（作品全体で1つだけの変数）、スプライトではスプライト変数（そのスプライトだけが使える変数）が見られるよ。クローンの値は、実行中だけ選んで見られる。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -95,7 +95,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 対象の「変数」で、位置・向きなどのプロパティと、その対象の変数・リストを確かめられるよ。
+        text: スプライトでは編集パネル左端の「変数」、ステージでは「グローバル変数」を開こう。位置・向きなどのプロパティと、その対象の変数・リストを確かめられるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]

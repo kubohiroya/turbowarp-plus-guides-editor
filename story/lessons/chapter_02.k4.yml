@@ -45,7 +45,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: SB3を保存したよ。そのファイルのコードや素材を引き継ぎたい。
+        text: SB3を保存したよ。そのファイルのコード（作品の動きを決める命令）や素材（絵や音）を引き継ぎたい。
         waitFor: advance
     - goto: feature
   feature:
@@ -70,7 +70,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 新規作成、手元のSB3、SB3のURL、作品フォルダ、どの入口もファイルメニューから選べるよ。
+        text: 新規作成、手元のSB3、SB3のURL、作品フォルダ（作品を複数のファイルに分けて入れたフォルダ）、どの入口もファイルメニューから選べるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -88,7 +88,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: 今開いている作品を保存して、開きたいSB3ファイルの場所を確かめておこう。
+        text: 今開いているこの作品には、プラとモコの会話を進める台本（会話の順番を書いた教材の部分）とブロックが入っているよ。ブロックは命令を表す部品で、組み合わせるとコードになるんだ。今開いている作品を保存して、開きたいSB3ファイルの場所を確かめておこう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -98,7 +98,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: ファイルメニューで「SB3ファイルを開く…」を探してみるね。実際に別の作品を開く前に、現在の作品を保存しておく。作品を切り替えると、とびだすガイドはいったんオフになるんだね。
+        text: ファイルメニューで「SB3ファイルを開く…」を探してみるね。実際に別の作品を開く前に、現在の作品を保存しておく。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: guide-off
+        text: 作品を切り替えると、とびだすガイド（エディターの上に重ねて出る操作の案内）はいったんオフになるよ。
         waitFor: advance
     - goto: more
   more:

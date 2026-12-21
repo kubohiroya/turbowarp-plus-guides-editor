@@ -45,7 +45,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: 星が6個出ることを確認した版だよ。版名と変更の説明も添えたい。
+        text: 星が6個出ることを確認した版だよ。版の名前と変更の説明も添えたい。
         waitFor: advance
     - goto: feature
   feature:
@@ -89,12 +89,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: 公開せずに、配布するコミット、版名、作品ファイル、変更説明を考えることから始めよう。
+        text: リリースは、配布する版を決めて、版名や変更説明と一緒に公開することだよ。公開せずに、配布するコミット、版名、作品ファイル、変更説明を考えることから始めよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 渡す版を決めたら、対応するコミットのSB3やHTMLを確かめよう。GitHub Releasesも配布先に使えるよ。
+        text: 渡す版を決めたら、そのコミットのSB3やHTMLが期待どおりに動くか確かめよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]

@@ -13,7 +13,7 @@
 <p class="breadcrumb"><a href="../">機能ガイド</a> › 11. 作品フォルダとGitで管理する · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
 <p class="eyebrow">機能ガイド 11/15 · 2026年11月27日更新</p>
 <h1>作品フォルダとGitで管理する</h1>
-<p class="lead">sb3-toolchainで展開した作品フォルダを直接開いて保存し、Gitの変更・差分・履歴をエディターの中で確かめます。公開PRは接続なしで比較できます。GitHub接続付きのエディター（接続先を設定したWeb版や対応するDesktop版）では、同期や非公開PRの確認もできます。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
+<p class="lead"><a class="term" data-glossary href="../../glossary.html#term-sb3-toolchain" title="索引：sb3-toolchain">sb3-toolchain</a>（11.1で説明する道具）で展開した<a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">作品フォルダ</a>を直接開いて保存し、<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a>の変更・<a class="term" data-glossary href="../../glossary.html#term-diff" title="索引：差分">差分</a>・<a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>をエディターの中で確かめます。<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>の公開<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>にある<a class="term" data-glossary href="../../glossary.html#term-pull-request" title="索引：PR（プルリクエスト）">プルリクエスト</a>（PR。自分の変更を取り込んでもらうための依頼。11.6）は、GitHubに接続しなくても比較できます。<dfn data-glossary id="dfn-published-editor"><a class="term" data-glossary href="../../glossary.html#term-published-editor" title="索引：公開版とGitHub接続付きのエディター">GitHub接続付きのエディター</a></dfn>（接続先を設定したWeb版や対応する<a class="term" data-glossary href="../../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a>版）では、GitHubとの同期（変更の受け取りと送信。11.5）や、非公開リポジトリのPRの確認もできます。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
 <nav class="topic-nav" aria-label="機能ガイドの分野">
 <ul>
 <li><a href="../open/">作品を開く</a></li>
@@ -23,7 +23,7 @@
 <li><a href="../workspace/">作業領域</a></li>
 <li><a href="../blocks/">ブロック</a></li>
 <li><a href="../search/">検索と置換</a></li>
-<li><a href="../documents/">文書と拡張データ</a></li>
+<li><a href="../documents/">文書と機能拡張のデータ</a></li>
 <li><a href="../reuse/">再利用</a></li>
 <li><a href="../save/">保存と配布</a></li>
 <li><a href="../git/" aria-current="page">Gitと作品フォルダ</a></li>
@@ -36,7 +36,7 @@
 </nav>
 <nav class="page-toc" aria-label="このページの目次">
 <ol>
-<li><a href="#sb3-toolchain">11.1 sb3-toolchainで作品と拡張を管理する</a></li>
+<li><a href="#sb3-toolchain">11.1 sb3-toolchainで作品と機能拡張を管理する</a></li>
 <li><a href="#project-folder">11.2 作品フォルダを開いて保存する</a></li>
 <li class="subsection"><a href="#open-remote">Gitのリモートリポジトリを開く</a></li>
 <li class="subsection"><a href="#external-changes">外部で変更された作品ファイルを読み込む</a></li>
@@ -50,19 +50,22 @@
 </ol>
 </nav>
 
-<p class="guide-note">図版は2026年11月14日時点の公開版（GitHub Pages）のエディターの画面全体です。作品とリポジトリは説明用の架空のものです。画像を選ぶと原寸で開けます。</p>
+<p class="guide-note">図<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>は2026年11月14日時点の公開版（<a class="term" data-glossary href="../../glossary.html#term-github-pages" title="索引：GitHub Pages">GitHub Pages</a>）のエディターの画面全体です。作品とリポジトリは説明用の架空のものです。画像を選ぶと原寸で開けます。</p>
 <section id="sb3-toolchain">
 
-<h2>11.1 sb3-toolchainで作品と拡張を管理する</h2>
+<h2>11.1 sb3-toolchainで作品と機能拡張を管理する</h2>
 
-<p><code>sb3-toolchain</code>は手元で使うNode.jsのツールです。<code>import</code>でSB3を作品データ・素材・埋め込み拡張に展開し、Gitで変更を確認できます。<code>check</code>で展開したデータを検証し、<code>build</code>で配布用のSB3を生成します。展開した作品フォルダは、エディターで直接開いて編集することもできます（<a href="#project-folder">「作品フォルダを開いて保存する」</a>）。</p>
-<figure class="guide-flow"><div class="flow" role="img" aria-label="手元のSB3。作品を展開する。次に、Gitで管理する展開ソース。作品データ・素材・個別の拡張。次に、配布用SB3。必要に応じて拡張を1つにまとめる"><div>手元のSB3<br><small>作品を展開する</small></div><span aria-hidden="true">→</span><div>Gitで管理する展開ソース<br><small>作品データ・素材・個別の拡張</small></div><span aria-hidden="true">→</span><div>配布用SB3<br><small>必要に応じて拡張を1つにまとめる</small></div></div><figcaption>展開ソースで管理し、配布するSB3を生成する流れ。</figcaption></figure>
+<p><code>sb3-toolchain</code>は、手元のパソコンで動かすコマンドの道具です（<a class="term" data-glossary href="../../glossary.html#term-nodejs" title="索引：Node.js">Node.js</a>という実行環境の上で動きます）。<a class="term" data-glossary href="../../glossary.html#term-sb3" title="索引：SB3">SB3</a>ファイルを、作品データ・<a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a>・<dfn data-glossary id="dfn-embedded-extension"><a class="term" data-glossary href="../../glossary.html#term-embedded-extension" title="索引：埋め込み拡張">埋め込み拡張</a></dfn>（<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>を作品の中に入れて持ち運ぶ<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>）のファイルに分けて<a class="term" data-glossary href="../../glossary.html#term-export" title="索引：書き出し">書き出</a>します。ファイルに分けておくと、作品のどこが変わったかを<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a>で確かめやすくなります。分けたファイルが正しいかを検査したり、配布用のSB3にまとめ直したりもできます（それぞれ <code>import</code>・<code>check</code>・<code>build</code> というコマンドで行います）。展開した<dfn data-glossary id="dfn-project-folder"><a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">作品フォルダ</a></dfn>は、エディターで直接開いて編集することもできます（<a href="#project-folder">「作品フォルダを開いて保存する」</a>）。</p>
+<figure class="guide-flow"><div class="flow" role="img" aria-label="手元のSB3。作品を展開する。次に、Gitで管理する展開ソース。作品データ・素材・個別の機能拡張。次に、配布用SB3。必要に応じて機能拡張を1つにまとめる"><div>手元のSB3<br><small>作品を展開する</small></div><span aria-hidden="true">→</span><div>Gitで管理する展開ソース<br><small>作品データ・素材・個別の機能拡張</small></div><span aria-hidden="true">→</span><div>配布用SB3<br><small>必要に応じて機能拡張を1つにまとめる</small></div></div><figcaption>展開ソースで管理し、配布するSB3を生成する流れ。</figcaption></figure>
+<details>
+<summary>機能拡張を作る人向けの補足</summary>
 <ul>
-<li><strong>拡張のメタデータを管理する。</strong>拡張コードのヘッダーに書いた名前、説明、サンドボックスの要件をバンドル時に読み取ります。GitHubのコミットやnpmのバージョンを固定し、埋め込むコードのSHA-256を検証できます。更新時はAPIマニフェストを使って互換性を調べることもできます。</li>
-<li><strong>複数の拡張を1つにまとめる。</strong>元のコードを残したまま、配布するSB3に複数の拡張を1つの複合拡張として埋め込めます。実行許可は複合拡張全体に対して判断します。</li>
-<li><strong>公式カタログの信頼条件を確認する。</strong>公開版のエディターでは、TurboWarp Plusファミリー公式カタログの条件を満たす拡張を信頼済みとして扱います。エディターはカタログに載っている取得元やコードのSHA-256を照合してから、個別の承認画面を省略します。</li>
+<li><strong>機能拡張の<dfn data-glossary id="dfn-metadata"><a class="term" data-glossary href="../../glossary.html#term-metadata" title="索引：メタデータ">メタデータ</a></dfn>を管理する。</strong>機能拡張のコードのヘッダーに書いた名前、説明、<a class="term" data-glossary href="../../glossary.html#term-sandbox" title="索引：サンドボックス">サンドボックス</a>の要件を<dfn data-glossary id="dfn-bundle"><a class="term" data-glossary href="../../glossary.html#term-bundle" title="索引：バンドル素材（同梱）">バンドル</a></dfn>時に読み取ります。<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>の<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>や<a class="term" data-glossary href="../../glossary.html#term-npm" title="索引：npm">npm</a>のバージョンを固定し、埋め込むコードの<a class="term" data-glossary href="../../glossary.html#term-sha256" title="索引：SHA-256（ハッシュ）">SHA-256</a>を検証できます。更新時は<a class="term" data-glossary href="../../glossary.html#term-api" title="索引：API">API</a>マニフェストを使って互換性を調べることもできます。</li>
+<li><strong>複数の機能拡張を1つにまとめる。</strong>元のコードを残したまま、配布するSB3に複数の機能拡張を1つの<dfn data-glossary id="dfn-composite-extension"><a class="term" data-glossary href="../../glossary.html#term-composite-extension" title="索引：複合拡張">複合拡張</a></dfn>として埋め込めます。実行許可は複合拡張全体に対して判断します。</li>
+<li><strong>公式<dfn data-glossary id="dfn-catalog"><a class="term" data-glossary href="../../glossary.html#term-catalog" title="索引：カタログ">カタログ</a></dfn>の信頼条件を確認する。</strong><a class="term" data-glossary href="../../glossary.html#term-published-editor" title="索引：公開版とGitHub接続付きのエディター">公開版</a>のエディターでは、<a class="term" data-glossary href="../../glossary.html#term-turbowarp-plus" title="索引：TurboWarp Plus">TurboWarp Plus</a>ファミリー公式カタログの条件を満たす機能拡張を信頼済みとして扱います。エディターはカタログに載っている取得元やコードのSHA-256を照合してから、個別の承認画面を省略します。</li>
 </ul>
-<p><a href="https://github.com/kubohiroya/sb3-toolchain/blob/main/README.ja.md">SB3の展開・再生成</a> · <a href="https://github.com/kubohiroya/sb3-toolchain/blob/main/docs/ja/extension-bundles.md">拡張のバンドル</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json">公式カタログ</a></p>
+</details>
+<p><a href="https://github.com/kubohiroya/sb3-toolchain/blob/main/README.ja.md">SB3の展開・再生成</a> · <a href="https://github.com/kubohiroya/sb3-toolchain/blob/main/docs/ja/extension-bundles.md">機能拡張のバンドル</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json">公式カタログ</a></p>
 
 <!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_43-4.0.sb3">プラとモコの講座「作品をプロジェクトフォルダで管理する」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-43">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_43.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_43-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_43.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 
@@ -70,60 +73,60 @@
 
 <h2>11.2 作品フォルダを開いて保存する</h2>
 
-<p>sb3-toolchain v1で展開した作品フォルダを、SB3にまとめ直さずに開いて保存できます。ブラウザーで端末のフォルダを選んで書き込むには、File System Accessに対応したChromeやEdgeが必要です。フォルダを選べないSafariやFirefoxでは、ブラウザーに保存したフォルダ（OPFS）を使います。</p>
+<p><a class="term" data-glossary href="../../glossary.html#term-sb3-toolchain" title="索引：sb3-toolchain">sb3-toolchain</a> v1で展開した<dfn data-glossary id="dfn-project-folder-project-folder"><a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">作品フォルダ</a></dfn>を、<a class="term" data-glossary href="../../glossary.html#term-sb3" title="索引：SB3">SB3</a>にまとめ直さずに開いて保存できます。ブラウザーで端末のフォルダを選んで書き込むには、<dfn data-glossary id="dfn-file-system-access"><a class="term" data-glossary href="../../glossary.html#term-file-system-access" title="索引：File System Access">File System Access</a></dfn>に対応したChromeやEdgeが必要です。フォルダを選べないSafariやFirefoxでは、ブラウザーに保存したフォルダ（<dfn data-glossary id="dfn-opfs"><a class="term" data-glossary href="../../glossary.html#term-opfs" title="索引：OPFS">OPFS</a></dfn>）を使います。</p>
 <h3>作品フォルダを作る</h3>
 <p>新規作品やSB3を開いているときは、画面左上の「プロジェクトフォルダ」ボタンでパネルを開き、「フォルダを選んで保存…」を押して保存先のフォルダを選びます。手元のフォルダを選べないブラウザーや、ブラウザー内に置きたいときは、「名前を付けてブラウザー内に保存…」で名前を入れます。空でないフォルダを選ぶと、中身を上書きしてよいかを確かめる画面が出ます。作成が終わると、そのフォルダのファイルがパネルに表示され、以後の保存はそのフォルダに書き込みます。</p>
 <h3>作品フォルダを開く</h3>
-<p>「ファイル」→「フォルダを開く…」を選ぶと、新しいタブが開きます。そのタブの「フォルダを選ぶ」を押し、作品フォルダを選んで読み書きを許可します。元のタブはそのまま残ります。作品データとローカルの画像・音声が読み込まれます。ブラウザーに保存したフォルダは「ファイル」→「ブラウザーに保存したフォルダを開く…」で開きます。この項目はどのブラウザーにも表示されます。</p>
+<p>「ファイル」→「フォルダを開く…」を選ぶと、新しいタブが開きます。そのタブの「フォルダを選ぶ」を押し、作品フォルダを選んで読み書きを許可します。元のタブはそのまま残ります。作品データと<a class="term" data-glossary href="../../glossary.html#term-local" title="索引：ローカル">ローカル</a>の画像・音声が読み込まれます。ブラウザーに保存したフォルダは「ファイル」→「ブラウザーに保存したフォルダを開く…」で開きます。この項目はどのブラウザーにも表示されます。</p>
 <p>SafariやFirefoxでは、「フォルダを開く…」は表示されますが選べず、「このブラウザーでは端末のフォルダを開けません。Chrome か Edge を使うか、ブラウザーに保存したフォルダを開いてください。」と理由が示されます。</p>
-<p>作品のファイル（<code>project.source.json</code>、<code>sb3-source.json</code>、<code>embedded-extensions.json</code>）は、選んだフォルダの直下にある必要があります。これらがないフォルダはプロジェクトフォルダではないため、「フォルダを開けません」という画面に「このフォルダはプロジェクトフォルダではありません。」と表示され、何も開きません。開いていた作品はそのまま残ります。ブラウザーに保存したフォルダを開くときも同じです。</p>
-<p>以前の版がブラウザーに保存したフォルダには、作品を<code>project/</code>の下に置いたものがあります。こうしたフォルダは、「ブラウザーに保存したフォルダを開く…」で開くときに、作品をフォルダの直下へ移してから開きます。Gitのリポジトリなら、この移動は次のコミットでファイル名の変更として表れます。直下に同じ名前のファイルやフォルダが既にあるときは移さず、「このフォルダはプロジェクトフォルダではありません。」と表示されます。</p>
-<p>選んだフォルダに<code>.git</code>があれば、そのリポジトリがGitに結び付き、左ドロワーの「Git 履歴」とローカルGitで使われます。<code>.git</code>のないフォルダはGitなしで開きます（<a href="#local-git">ローカルGitで変更と履歴を確かめる</a>）。</p>
+<p>作品のファイル（<code>project.source.json</code>、<code>sb3-source.json</code>、<code>embedded-extensions.json</code>）は、選んだフォルダの直下にある必要があります。これらがないフォルダは作品フォルダではないため、「フォルダを開けません」という画面に「このフォルダはプロジェクトフォルダではありません。」と表示され、何も開きません。開いていた作品はそのまま残ります。ブラウザーに保存したフォルダを開くときも同じです。</p>
+<p>以前の<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>がブラウザーに保存したフォルダには、作品を<code>project/</code>の下に置いたものがあります。こうしたフォルダは、「ブラウザーに保存したフォルダを開く…」で開くときに、作品をフォルダの直下へ移してから開きます。<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a>の<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>なら、この移動は次の<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>でファイル名の変更として表れます。直下に同じ名前のファイルやフォルダが既にあるときは移さず、「このフォルダはプロジェクトフォルダではありません。」と表示されます。</p>
+<p>選んだフォルダに<code>.git</code>があれば、そのリポジトリがGitに結び付き、左<a class="term" data-glossary href="../../glossary.html#term-drawer" title="索引：ドロワー">ドロワー</a>の「Git <a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>」と<a class="term" data-glossary href="../../glossary.html#term-local-git" title="索引：ローカル Git（画面）">ローカルGit</a>で使われます。<code>.git</code>のないフォルダはGitなしで開きます（<a href="#local-git">ローカルGitで変更と履歴を確かめる</a>）。</p>
 <figure>
 <a href="../images/current-open-folder.png"><img src="../images/current-open-folder.png" width="1440" height="960" alt="エディターのファイルメニューで、「フォルダを開く…」にポインターを重ねている。その下に「ブラウザーに保存したフォルダを開く…」と「Git のリモートリポジトリを開く…」がある。" loading="lazy"></a>
 <figcaption>左上の「ファイル」から作品フォルダを開きます。</figcaption>
 </figure>
 <!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_44-4.0.sb3">プラとモコの講座「作品フォルダの外部変更を確認する」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-44">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_44.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_44-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_44.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --><h3 id="open-remote">Gitのリモートリポジトリを開く</h3>
-<p>GitHub接続付きのエディターでは、「ファイル」→「Git のリモートリポジトリを開く…」で、GitHubにある作品のリポジトリを取得して開けます。この項目は「ブラウザーに保存したフォルダを開く…」のすぐ下にあり、雲と矢印のアイコンが付いています。</p>
+<p><a class="term" data-glossary href="../../glossary.html#term-published-editor" title="索引：公開版とGitHub接続付きのエディター">GitHub接続付きのエディター</a>では、「ファイル」→「<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a> の<dfn data-glossary id="dfn-remote"><a class="term" data-glossary href="../../glossary.html#term-remote" title="索引：リモート">リモート</a></dfn><a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>を開く…」で、<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>にある作品のリポジトリを取得して開けます。この項目は「ブラウザーに保存したフォルダを開く…」のすぐ下にあり、雲と矢印のアイコンが付いています。</p>
 <figure class="guide-detail"><a href="../images/open-remote-dialog.png"><img src="../images/open-remote-dialog.png" width="462" height="257" alt="「Git のリモートリポジトリを開く」ダイアログ。リポジトリの URL の欄、保存先として手元のフォルダ（選択中）とブラウザー内、開くのボタンが並ぶ。" loading="lazy"></a><figcaption>「ファイル」→「Git のリモートリポジトリを開く…」。URLを入れ、保存先を選んで「開く」を押します。</figcaption></figure>
 <ol>
 <li>「ファイル」→「Git のリモートリポジトリを開く…」を選び、リポジトリのURL（<code>https://github.com/&lt;owner&gt;/&lt;repo&gt;</code>）を入力します。</li>
 <li>保存先に「手元のフォルダ」か「ブラウザー内」を選びます。SafariやFirefoxでは、「フォルダを開く…」と同じ理由で「手元のフォルダ」を選べません。</li>
-<li>エディターがGitHubに読み取りの許可で接続します。ブラウザー版では認可のウィンドウが開き、Desktopではリンクとコードが表示されます。表示に従ってGitHubで認証します。</li>
-<li>エディターが既定のブランチを履歴ごと取得し、リポジトリのルートが作品フォルダかを確かめます。作品フォルダでなければ「フォルダを開けません」と表示され、何も保存しません。空のリポジトリも開けません。</li>
+<li>エディターがGitHubに読み取りの許可で接続します。ブラウザー<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>では<a class="term" data-glossary href="../../glossary.html#term-authentication" title="索引：認証">認可</a>のウィンドウが開き、<a class="term" data-glossary href="../../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a>ではリンクと<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>が表示されます。表示に従ってGitHubで認証します。</li>
+<li>エディターが既定の<a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>を<a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>ごと取得し、リポジトリのルートが<a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">作品フォルダ</a>かを確かめます。作品フォルダでなければ「フォルダを開けません」と表示され、何も保存しません。空のリポジトリも開けません。</li>
 <li>「手元のフォルダ」を選んだ場合は、取得が終わってから「フォルダを選ぶ…」を押し、空のフォルダを選びます。ブラウザーは、長い待ち時間のあとの最初のクリックではフォルダの選択画面を開かせないため、この手順があります。</li>
 <li>作品が開き、Gitのパネルがそのリポジトリに結び付きます。</li>
 </ol>
-<p>開くときの接続は読み取りだけです。pushするときは、「GitHub に接続…」で「GitHub に送ることを許可する（push）」にチェックして接続し直します（<a href="#github-sync">GitHubと同期する</a>）。</p>
+<p>開くときの接続は読み取りだけです。<dfn data-glossary id="dfn-push"><a class="term" data-glossary href="../../glossary.html#term-push" title="索引：プッシュ（push）">push</a></dfn>するときは、「GitHub に接続…」で「GitHub に送ることを許可する（push）」にチェックして接続し直します（<a href="#github-sync">GitHubと同期する</a>）。</p>
 <h3>作品フォルダに保存する</h3>
-<ol><li>ブロック、変数・リスト、スプライトやコスチューム、スプライトの位置や大きさなどを編集します。作品を実行して変わった位置や変数の値も保存の対象です。</li><li>「ファイル」→「プロジェクトを保存」を選ぶと、フォルダ内の<code>project.source.json</code>が更新されます。保存前に、フォルダが外部で変更されていないかを確かめます。</li></ol>
-<p>スプライトの追加・削除・名前の変更と、コスチューム・音の追加・削除も保存します。このとき、フォルダ内の<code>assets/</code>と<code>sb3-source.json</code>も更新し、使われなくなった画像・音声のファイルを消します。システムフォントとWebフォントの参照は作品データに、ファイルのフォントは<code>assets/</code>に保存します。</p>
-<p>埋め込み拡張や、URLで読み込むカスタム拡張を含む作品も開いて保存できます。拡張のコードは<code>extensions/</code>と<code>embedded-extensions.json</code>に書き戻します。拡張を差し替えて出どころの記録（<code>source</code>）が外れたときは、保存時に知らせます。</p>
+<ol><li><a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>、<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>・<a class="term" data-glossary href="../../glossary.html#term-list" title="索引：リスト">リスト</a>、<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>や<a class="term" data-glossary href="../../glossary.html#term-costume" title="索引：コスチューム">コスチューム</a>、スプライトの位置や大きさなどを編集します。作品を実行して変わった位置や変数の値も保存の対象です。</li><li>「ファイル」→「プロジェクトを保存」を選ぶと、フォルダ内の<code>project.source.json</code>が更新されます。保存前に、フォルダが外部で変更されていないかを確かめます。</li></ol>
+<p>スプライトの追加・削除・名前の変更と、コスチューム・音の追加・削除も保存します。このとき、フォルダ内の<code>assets/</code>と<code>sb3-source.json</code>も更新し、使われなくなった画像・音声のファイルを消します。システムフォントと<a class="term" data-glossary href="../../glossary.html#term-web-font" title="索引：Webフォント">Webフォント</a>の参照は作品データに、ファイルのフォントは<code>assets/</code>に保存します。</p>
+<p><a class="term" data-glossary href="../../glossary.html#term-embedded-extension" title="索引：埋め込み拡張">埋め込み拡張</a>や、URLで読み込む<a class="term" data-glossary href="../../glossary.html#term-custom-extension" title="索引：カスタム機能拡張">カスタム機能拡張</a>を含む作品も開いて保存できます。<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>のコードは<code>extensions/</code>と<code>embedded-extensions.json</code>に書き戻します。機能拡張を差し替えて出どころの記録（<code>source</code>）が外れたときは、保存時に知らせます。</p>
 <h3 id="external-changes">フォルダが外で変わったとき</h3>
-<p>自動反映を切っている場合は、変更を確認して手動で読み込みます。自動反映時も、書き込み中のファイルや参照先の素材がそろうまで待ちます。既存のコスチュームや音の差し替えは、対応する環境で参照とデータを検証できた場合に限り、その場で反映できます。未保存の編集と競合したら、先に別のコピーを確保します。</p>
+<p>自動反映を切っている場合は、変更を確認して手動で読み込みます。自動反映時も、書き込み中のファイルや参照先の<a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a>がそろうまで待ちます。既存の<a class="term" data-glossary href="../../glossary.html#term-costume" title="索引：コスチューム">コスチューム</a>や音の差し替えは、対応する環境で参照とデータを検証できた場合に限り、その場で反映できます。未保存の編集と<a class="term" data-glossary href="../../glossary.html#term-conflict" title="索引：競合（コンフリクト）">競合</a>したら、先に別のコピーを確保します。</p>
 
-<p>作品フォルダを開いている間、エディターはフォルダが外で変わっていないかを確かめ続けます。コーディングエージェントやテキストエディターがファイルを書き換えたり、Gitでブランチを切り替えたりpullしたりしてファイルが変わると、画面の右下に「外部変更あり」が出ます。</p>
+<p><a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">作品フォルダ</a>を開いている間、エディターはフォルダが外で変わっていないかを確かめ続けます。<dfn data-glossary id="dfn-ai-agent"><a class="term" data-glossary href="../../glossary.html#term-ai-agent" title="索引：AIエージェント">コーディングエージェント</a></dfn>やテキストエディターがファイルを書き換えたり、<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a>で<dfn data-glossary id="dfn-branch"><a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a></dfn>を切り替えたり<dfn data-glossary id="dfn-pull"><a class="term" data-glossary href="../../glossary.html#term-pull" title="索引：プル（pull）">pull</a></dfn>したりしてファイルが変わると、画面の右下に「<a class="term" data-glossary href="../../glossary.html#term-external-change" title="索引：外部変更">外部変更</a>あり」が出ます。</p>
 <div class="table-scroll" role="region" aria-label="外部の変更を読み込むときの動き" tabindex="0">
 <table><caption>外部の変更を読み込むときの動き</caption><thead><tr><th scope="col">エディターの状態</th><th scope="col">動き</th></tr></thead><tbody>
-<tr><th scope="row">未保存の編集がなく、作品が止まっている</th><td>自動反映が有効なら、書き込みが落ち着いてから、対応するスクリプトの変更を反映します。ブロックの値や位置の変更も、ブロックの追加・削除・つなぎ替えも、変わったスクリプトだけを置き換えます。</td></tr>
+<tr><th scope="row">未保存の編集がなく、作品が止まっている</th><td>自動反映が有効なら、書き込みが落ち着いてから、対応する<a class="term" data-glossary href="../../glossary.html#term-script" title="索引：スクリプト">スクリプト</a>の変更を反映します。<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>の値や位置の変更も、ブロックの追加・削除・つなぎ替えも、変わったスクリプトだけを置き換えます。</td></tr>
 <tr><th scope="row">作品の実行中</th><td>反映を待ち、作品を止めると反映します。</td></tr>
 <tr><th scope="row">未保存の編集がある</th><td>編集はそのまま残ります。「比較して選ぶ…」で未保存の編集とフォルダでの変更を並べて見比べ、「編集を残す」か「編集を破棄してフォルダから読み込む」を選びます。</td></tr>
-<tr><th scope="row">スプライトや変数の構成、素材の追加・削除・並べ替え、拡張が変わった</th><td>その場では置き換えられないため、自動では読み込みません。「作品全体を再読み込み」を押すと、開くときと同じ確認をしてフォルダを読み直します。</td></tr>
+<tr><th scope="row"><a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>や<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>の構成、素材の追加・削除・並べ替え、<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>が変わった</th><td>その場では置き換えられないため、自動では読み込みません。「作品全体を再読み込み」を押すと、開くときと同じ確認をしてフォルダを読み直します。</td></tr>
 <tr><th scope="row">書き込みの途中</th><td>「外部の書き込みが終わるのを待っています。」と出し、少し置いて確かめ直します。</td></tr>
 </tbody></table></div>
 <p>未保存の編集があるときにフォルダが変わると、どちらかを捨てることになります。ほかの道具でブランチを切り替えたりpullしたりする前に、エディターで保存して作品を止めておきます。外で変わったフォルダに保存しようとすると、上書きは止まり、編集はエディターに残ります。</p>
 <h3 id="folder-files">作品フォルダのファイルとGit状態を見る</h3>
-<p>画面左上の「プロジェクトフォルダ」ボタンで「作品フォルダ」パネルを開きます。ファイル名の下には、作品データ、コスチュームと音、拡張など、ファイルの用途が表示されます。</p>
+<p>画面左上の「<a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">プロジェクトフォルダ</a>」ボタンで「作品フォルダ」パネルを開きます。ファイル名の下には、作品データ、<a class="term" data-glossary href="../../glossary.html#term-costume" title="索引：コスチューム">コスチューム</a>と音、<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>など、ファイルの用途が表示されます。</p>
 <ul>
 <li><code>*</code>はエディターで編集中の内容が未保存であることを示します。ファイル名の後ろに半角スペースを空けて表示し、保存すると消えます。</li>
-<li><strong>太字</strong>は、最新コミット（HEAD）と比べて保存済みの内容が変わったファイルや、Gitに追加してまだコミットしていない新しいファイルを示します。</li>
-<li>✨は、保存済みでGitがまだ追跡していないファイルです。</li>
+<li><strong>太字</strong>は、最新<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>（<dfn data-glossary id="dfn-head"><a class="term" data-glossary href="../../glossary.html#term-head" title="索引：HEAD（ヘッド）">HEAD</a></dfn>）と比べて保存済みの内容が変わったファイルや、<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a>に追加してまだコミットしていない新しいファイルを示します。</li>
+<li>✨は、保存済みでGitがまだ<dfn data-glossary id="dfn-tracking"><a class="term" data-glossary href="../../glossary.html#term-tracking" title="索引：追跡">追跡</a></dfn>していない（管理の対象にしていない）ファイルです。</li>
 <li><s>打ち消し線</s>は、最新コミットにあったファイルが削除されたことを示します。削除したファイルは元のフォルダ内に表示されます。</li>
-<li>保存した内容が最新コミットと一致するファイルは、名前が青になります。現在のブランチの追跡先ブランチ（GitHub上の対応するブランチ）にも同じ版があれば紫、GitHubのPRのマージ結果に同じ版が入ったことを確認できれば緑になります。</li>
+<li>保存した内容が最新コミットと一致するファイルは、名前が青になります。現在の<a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>の<dfn data-glossary id="dfn-upstream-branch"><a class="term" data-glossary href="../../glossary.html#term-upstream-branch" title="索引：追跡先ブランチ">追跡先ブランチ</a></dfn>（<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>上の対応するブランチ）にも同じ<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>があれば紫、GitHubの<a class="term" data-glossary href="../../glossary.html#term-pull-request" title="索引：PR（プルリクエスト）">PR</a>の<a class="term" data-glossary href="../../glossary.html#term-merge" title="索引：マージ">マージ</a>結果に同じ版が入ったことを確認できれば緑になります。</li>
 </ul>
 <p>保存済みの内容に変更があり、その上で編集を続けている間は、太字のファイル名に<code>*</code>が付きます。コミットすると、その内容と一致するファイルは通常の太さに戻ります。</p>
-<p>ポインターをファイル名に合わせると、状態が文字で表示されます。変更箇所を見るには、ファイルを開いて「差分」に切り替えるか、ローカルGitで対象のファイルを選びます。画像・音声・動画はプレビューで開きます。</p>
-<p>パネル右上のボタンで、ファイルの検索、ドロワーの固定、別ウィンドウへの切り離しができます。斜線付きのピンは固定を解除した状態です。ファイルやフォルダを右クリックして操作したり、ドラッグして別のフォルダへ移したりもできます。作品が参照する素材や作品フォルダの管理ファイルは、作品の編集画面と保存操作で更新します。</p>
+<p>ポインターをファイル名に合わせると、状態が文字で表示されます。変更箇所を見るには、ファイルを開いて「<a class="term" data-glossary href="../../glossary.html#term-diff" title="索引：差分">差分</a>」に切り替えるか、<a class="term" data-glossary href="../../glossary.html#term-local-git" title="索引：ローカル Git（画面）">ローカルGit</a>で対象のファイルを選びます。画像・音声・動画はプレビューで開きます。</p>
+<p>パネル右上のボタンで、ファイルの検索、<a class="term" data-glossary href="../../glossary.html#term-drawer" title="索引：ドロワー">ドロワー</a>の固定、別ウィンドウへの切り離しができます。斜線付きのピンは固定を解除した状態です。ファイルやフォルダを右クリックして操作したり、ドラッグして別のフォルダへ移したりもできます。作品が参照する<a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a>や作品フォルダの管理ファイルは、作品の編集画面と保存操作で更新します。</p>
 <figure>
 <a href="../images/current-project-folder.png"><img src="../images/current-project-folder.png" width="1440" height="960" alt="画面左の作品フォルダで、project.source.jsonが太字で、その後ろにアクセント色のアスタリスクが付いている。コミット済みのファイル名は青い。右側にネコのコードが表示されている。" loading="lazy"></a>
 <figcaption>左上の「プロジェクトフォルダ」ボタンで開いた「作品フォルダ」パネル。<code>project.source.json</code>に付いた<code>*</code>は未保存の編集、太字はディスクに保存した内容が最新コミットと異なることを示します。青い名前のファイルはコミットと一致しています。</figcaption>
@@ -137,38 +140,38 @@
 <figcaption>テキストはその場で編集できます。「通常表示／差分表示」を切り替えて確認し、右下のミニマップで移動します。「ファイルを保存」は未保存の変更がある場合だけ有効になり、成功すると「保存しました」を表示します。</figcaption>
 </figure>
 <h3>ファイルタブからVSCodeで編集する</h3>
-<p>ローカル補助プロセスからEditorを開くと、右上の「VSCodeで編集」で現在の内容の作業コピーを開けます。VSCodeで保存後、「終了して取り込む」でタブに戻し、「ファイルを保存」で元のファイルに書き込みます。「取り込まずに終了」では、外部編集を開始する前のタブの内容を保持します。外部編集中は、通常表示・差分表示・ミニマップ・操作ボタン全体を無効にします。</p>
-<p>OPFSでも同じ操作を使えます。対象はローカル連携のURLで保存した作品で、通常の配信サイトのOPFSとは保存領域が異なります。ローカル連携を利用していない場合、「VSCodeで編集」は無効になります。組み込みYAML文書の外部編集は<a href="../documents/#vscode">文書のガイド</a>を参照してください。</p>
+<p><a class="term" data-glossary href="../../glossary.html#term-local-bridge" title="索引：ローカル連携">ローカル補助プロセス</a>からEditorを開くと、右上の「<a class="term" data-glossary href="../../glossary.html#term-vscode" title="索引：VS Code">VSCode</a>で編集」で現在の内容の作業コピーを開けます。VSCodeで保存後、「終了して取り込む」でタブに戻し、「ファイルを保存」で元のファイルに書き込みます。「取り込まずに終了」では、外部編集を開始する前のタブの内容を保持します。外部編集中は、通常表示・差分表示・<a class="term" data-glossary href="../../glossary.html#term-minimap" title="索引：ミニマップ">ミニマップ</a>・操作ボタン全体を無効にします。</p>
+<p><a class="term" data-glossary href="../../glossary.html#term-opfs" title="索引：OPFS">OPFS</a>でも同じ操作を使えます。対象はローカル連携のURLで保存した作品で、通常の配信サイトのOPFSとは保存領域が異なります。ローカル連携を利用していない場合、「VSCodeで編集」は無効になります。組み込み<a class="term" data-glossary href="../../glossary.html#term-yaml" title="索引：YAML">YAML</a>文書の外部編集は<a href="../documents/#vscode">文書のガイド</a>を参照してください。</p>
 <figure>
 <a href="../images/current-project-file-external.png"><img src="../images/current-project-file-external.png" width="1440" height="960" alt="VSCodeで編集中の覆い表示。「終了して取り込む」「取り込まずに終了」を選べ、背後のファイルタブ全体は無効になっている。" loading="lazy"></a>
 <figcaption>外部編集中はタブをロックします。VSCodeで保存した内容を取り込んだ後、元のファイルへ保存します。</figcaption>
 </figure>
-<p>SB3を作品フォルダに展開するコマンドProject Folder Starterも使えます（<a href="../github/#starter">Project Folder StarterでScratch作品を移す</a>）。</p>
+<p><a class="term" data-glossary href="../../glossary.html#term-sb3" title="索引：SB3">SB3</a>を作品フォルダに展開するコマンドProject Folder Starterも使えます（<a href="../github/#starter">Project Folder StarterでScratch作品を移す</a>）。</p>
 
 </section>
 
 <section id="local-git">
 
 <h2>11.3 ローカルGitで変更と履歴を確かめる</h2>
-<p><a href="../save/#restore-points">保存時の復元ポイント</a>は作業の控えです。Gitの「この版に戻す…」は過去の内容を今のブランチに新しいコミットとして残します。復元前に作品を止め、未保存の編集と未コミットの変更を退避してください。現在のWeb版ではローカルGitと過去版の復元がともに既定で有効です。起動設定でどちらかを無効にした場合や、書き込めない環境では利用できません。</p>
+<p><a href="../save/#restore-points">保存時の復元ポイント</a>は作業の控えです。<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a>の「この<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>に戻す…」は過去の内容を今の<a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>に新しい<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>として残します。復元前に作品を止め、未保存の編集と未コミットの変更を退避してください。現在のWeb版では<dfn data-glossary id="dfn-local-git"><a class="term" data-glossary href="../../glossary.html#term-local-git" title="索引：ローカル Git（画面）">ローカルGit</a></dfn>と過去版の復元がともに既定で有効です。起動設定でどちらかを無効にした場合や、書き込めない環境では利用できません。</p>
 
 
-<p>「ファイル」→「フォルダを開く…」で、<code>.git</code>を持つリポジトリのルートを選びます。フォルダを開くと、Gitは自動で結び付きます。GitHub接続付きのエディターでは、「ファイル」→「Git のリモートリポジトリを開く…」でGitHubのリポジトリを開くこともできます（<a href="#open-remote">Gitのリモートリポジトリを開く</a>）。<code>.git</code>のないフォルダを開いたときは、Gitのパネルに「開いているフォルダは Git リポジトリではありません。」と表示されます。</p>
-<p>Gitの設定は、左ドロワーの「Git 履歴」で行います。リポジトリが結び付く前は「Git の設定」が表示され、次の順に進めます。</p>
+<p>「ファイル」→「フォルダを開く…」で、<code>.git</code>を持つ<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>のルートを選びます。フォルダを開くと、Gitは自動で結び付きます。<a class="term" data-glossary href="../../glossary.html#term-published-editor" title="索引：公開版とGitHub接続付きのエディター">GitHub接続付きのエディター</a>では、「ファイル」→「Git の<a class="term" data-glossary href="../../glossary.html#term-remote" title="索引：リモート">リモート</a>リポジトリを開く…」で<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>のリポジトリを開くこともできます（<a href="#open-remote">Gitのリモートリポジトリを開く</a>）。<code>.git</code>のないフォルダを開いたときは、Gitのパネルに「開いているフォルダは Git リポジトリではありません。」と表示されます。</p>
+<p>Gitの設定は、左<a class="term" data-glossary href="../../glossary.html#term-drawer" title="索引：ドロワー">ドロワー</a>の「Git <a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>」で行います。リポジトリが結び付く前は「Git の設定」が表示され、次の順に進めます。</p>
 <ol><li>「接続方式…」：GitHubに接続するときの既定の方式を選びます。GitHub接続付きのエディターだけに表示されます（<a href="#github-sync">GitHubと同期する</a>）。</li><li>「フォルダを開く…」または「ブラウザーに保存したフォルダを開く…」：ファイルメニューと同じ操作で、リポジトリのフォルダを開きます。</li></ol>
-<p>リポジトリが結び付くと、メニューバー右側の「実行画面を開く」の左に、現在のブランチ名のボタン（例：「main ▾」）が表示されます。ここからブランチの切り替え、「新しいブランチ…」、「ローカル Git を開く」を選べます。リポジトリが結び付く前は、このボタンは表示されません。</p>
-<p>「ファイル」→「リリース…」の使い方は<a href="../github/#release">リリースして配る</a>で説明しています。</p>
-<p><strong>1リポジトリに1作品</strong>です。作品のファイル（<code>project.source.json</code>、<code>sb3-source.json</code>、<code>embedded-extensions.json</code>、<code>assets/</code>、<code>extensions/</code>など）はリポジトリのルートに置きます。作品が<code>project/</code>にある以前の構成のリポジトリは、<code>project/</code>の中身をリポジトリのルートに移してから開きます（Project Folder Starterで作ったリポジトリの手順は<a href="https://github.com/kubohiroya/turbowarp-plus-project-folder-starter/blob/main/README.ja.md">そのREADME</a>で説明しています）。作品を開くと、ステージやスプライトごとに変更を確認できます。<a href="../github/#migrate">リポジトリの構成</a></p>
-<p>ローカルGitの先頭行には「リポジトリ: 名前」が表示されます。その横の「ローカル状態を更新」はGitの状態を読み直します。エディターの外でGitを操作したら、これを押します。GitHub接続付きのエディターでは、ここに「GitHub に接続…」も表示されます。エディターでブランチを切り替えたりpullしたりすると、結果の表示に「作品を再読込」が出ます。これを押すと、その版の作品を開き直します。左に「作品フォルダ」パネルを表示している間は、フォルダのアイコンが付いた「ローカル Git」タブがタブ列の左端に固定されます。</p>
-<p>その下の「ファイルの保存」「保存のコミット」「PRを作成」「マージ」で表示を切り替えます。「ファイルの保存」と「保存のコミット」には対象のファイル数が表示されます。</p>
+<p>リポジトリが結び付くと、<a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>右側の「<a class="term" data-glossary href="../../glossary.html#term-run-screen" title="索引：実行画面">実行画面</a>を開く」の左に、現在のブランチ名のボタン（例：「<a class="term" data-glossary href="../../glossary.html#term-main" title="索引：main">main</a> ▾」）が表示されます。ここからブランチの切り替え、「新しいブランチ…」、「ローカル Git を開く」を選べます。リポジトリが結び付く前は、このボタンは表示されません。</p>
+<p>「ファイル」→「<a class="term" data-glossary href="../../glossary.html#term-release" title="索引：リリース">リリース</a>…」の使い方は<a href="../github/#release">リリースして配る</a>で説明しています。</p>
+<p><strong>1リポジトリに1作品</strong>です。作品のファイル（<code>project.source.json</code>、<code>sb3-source.json</code>、<code>embedded-extensions.json</code>、<code>assets/</code>、<code>extensions/</code>など）はリポジトリのルートに置きます。作品が<code>project/</code>にある以前の構成のリポジトリは、<code>project/</code>の中身をリポジトリのルートに移してから開きます（Project Folder Starterで作ったリポジトリの手順は<a href="https://github.com/kubohiroya/turbowarp-plus-project-folder-starter/blob/main/README.ja.md">そのREADME</a>で説明しています）。作品を開くと、<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>や<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>ごとに変更を確認できます。<a href="../github/#migrate">リポジトリの構成</a></p>
+<p>ローカルGitの先頭行には「リポジトリ: 名前」が表示されます。その横の「<a class="term" data-glossary href="../../glossary.html#term-local" title="索引：ローカル">ローカル</a>状態を更新」はGitの状態を読み直します。エディターの外でGitを操作したら、これを押します。GitHub接続付きのエディターでは、ここに「GitHub に接続…」も表示されます。エディターでブランチを切り替えたり<a class="term" data-glossary href="../../glossary.html#term-pull" title="索引：プル（pull）">pull</a>したりすると、結果の表示に「作品を再読込」が出ます。これを押すと、その版の作品を開き直します。左に「<a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">作品フォルダ</a>」パネルを表示している間は、フォルダのアイコンが付いた「ローカル Git」タブがタブ列の左端に固定されます。</p>
+<p>その下の「ファイルの保存」「保存のコミット」「<a class="term" data-glossary href="../../glossary.html#term-pull-request" title="索引：PR（プルリクエスト）">PR</a>を作成」「<a class="term" data-glossary href="../../glossary.html#term-merge" title="索引：マージ">マージ</a>」で表示を切り替えます。「ファイルの保存」と「保存のコミット」には対象のファイル数が表示されます。</p>
 <ul>
-<li><strong>ファイルの保存</strong>では、左の一覧でファイル名を選ぶと、現在のブランチの最新コミット（HEAD）と未保存の編集内容の差分が右に表示されます。作品のコードはブロックで比べられます。「未保存のファイルを保存」を押すと、編集内容を作品フォルダに書き込みます。</li>
-<li><strong>保存のコミット</strong>では、保存した内容をHEADと比べます。追加したファイルや削除したファイルも表示されます。変更のあったステージやスプライトが左の一覧の上部に並び、READMEなどは「その他のファイル」に表示されます。作品を保存すると、保存したときの画面を記録する <code>.tw-plus/workspace.json</code> もここに加わります。画面の配置まで共有するかどうかに合わせて、コミットに含めるかを選びます（<a href="../workspace/#workspace-restore">次に開くときに作業配置を復元する</a>）。コード以外の変更は「そのほかの設定」などの項目に分かれます。項目やファイル名を押すと、右に差分が出ます。作品データや素材をファイル単位で選ぶには「ファイル単位の一覧」を開きます。左下のコミット欄は一覧をスクロールしても表示されたままで、選択件数を確かめてコミットメッセージを入力できます（<a href="../github/#commit">保存からコミットまで</a>）。</li>
+<li><strong>ファイルの保存</strong>では、左の一覧でファイル名を選ぶと、現在のブランチの最新コミット（<a class="term" data-glossary href="../../glossary.html#term-head" title="索引：HEAD（ヘッド）">HEAD</a>）と未保存の編集内容の<a class="term" data-glossary href="../../glossary.html#term-diff" title="索引：差分">差分</a>が右に表示されます。作品の<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>は<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>で比べられます。「未保存のファイルを保存」を押すと、編集内容を作品フォルダに書き込みます。</li>
+<li><strong>保存のコミット</strong>では、保存した内容をHEADと比べます。追加したファイルや削除したファイルも表示されます。変更のあったステージやスプライトが左の一覧の上部に並び、<a class="term" data-glossary href="../../glossary.html#term-readme" title="索引：README">README</a>などは「その他のファイル」に表示されます。作品を保存すると、保存したときの画面を記録する <code>.tw-plus/workspace.json</code> もここに加わります。画面の配置まで共有するかどうかに合わせて、コミットに含めるかを選びます（<a href="../workspace/#workspace-restore">次に開くときに作業配置を復元する</a>）。コード以外の変更は「そのほかの設定」などの項目に分かれます。項目やファイル名を押すと、右に差分が出ます。作品データや<a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a>をファイル単位で選ぶには「ファイル単位の一覧」を開きます。左下のコミット欄は一覧をスクロールしても表示されたままで、選択件数を確かめて<dfn data-glossary id="dfn-commit-message"><a class="term" data-glossary href="../../glossary.html#term-commit-message" title="索引：コミットメッセージ">コミットメッセージ</a></dfn>（何を変えたかを書く説明文）を入力できます（<a href="../github/#commit">保存からコミットまで</a>）。</li>
 </ul>
-<p>「PRを作成」では、「コミットの履歴」と「ローカルブランチ」を確認し、コミットを選んで変更を見られます。ブランチの切り替えと作成もここで行います。「GitHub に送ることを許可する（push）」を付けてGitHubに接続していれば、反映先を選んでPRを作れます。「マージ」では「PR一覧」から対象を選び、差分やマージの状態を確かめます。</p>
+<p>「PRを作成」では、「コミットの履歴」と「ローカルブランチ」を確認し、コミットを選んで変更を見られます。ブランチの切り替えと作成もここで行います。「GitHub に送ることを許可する（<a class="term" data-glossary href="../../glossary.html#term-push" title="索引：プッシュ（push）">push</a>）」を付けてGitHubに接続していれば、反映先を選んでPRを作れます。「マージ」では「PR一覧」から対象を選び、差分やマージの状態を確かめます。</p>
 <p>画面左上の「Git 履歴」ボタンでは、選択中のリポジトリのコミットを一覧できます。コミットを選ぶと「ローカル Git」の「PRを作成」が開き、そのコミットの変更が一覧に出ます。ステージ・スプライトやファイルを選ぶと差分を確認できます。</p>
-<p>コミットの「⋯」からは、「この版を開く」「ここからブランチを作る…」「コミットの ID をコピー」を選べます。作品フォルダを開いていれば、「この版を開く」で選んだ版を別のプレイヤーで実行できます。編集中の作品はそのまま残り、プレイヤーを閉じると戻れます。</p>
-<p>「⋯」から「この版に戻す…」を選べます。実行中の作品を停止し、未保存・未コミットの変更を整理してから、対象の作品ファイルと追加・変更・削除を確認します。「復元してコミット」を押すと、現在のブランチに新しいローカルコミットが作られます。過去の履歴や他のブランチ、共有先は変更されません。作品の再読込が必要な場合は画面の案内に従ってください。古い版でメニューがない場合は最新のPlus Editorを利用してください。明示的に無効にするには起動URLに<code>twPlusGitRestoreVersion=0</code>を指定します。</p>
+<p>コミットの「⋯」からは、「この版を開く」「ここからブランチを作る…」「<dfn data-glossary id="dfn-commit-id"><a class="term" data-glossary href="../../glossary.html#term-commit-id" title="索引：コミットID">コミットの ID</a></dfn> をコピー」を選べます。作品フォルダを開いていれば、「この版を開く」で選んだ版を別の<a class="term" data-glossary href="../../glossary.html#term-player" title="索引：プレイヤー">プレイヤー</a>で実行できます。編集中の作品はそのまま残り、プレイヤーを閉じると戻れます。</p>
+<p>「⋯」から「この版に戻す…」を選べます。実行中の作品を停止し、未保存・未コミットの変更を整理してから、対象の作品ファイルと追加・変更・削除を確認します。「復元してコミット」を押すと、現在のブランチに新しいローカルコミットが作られます。過去の履歴や他のブランチ、共有先は変更されません。作品の再読込が必要な場合は画面の案内に従ってください。古い版でメニューがない場合は最新のPlus Editorを利用してください。明示的に無効にするには<a class="term" data-glossary href="../../glossary.html#term-startup-url" title="索引：起動URL">起動URL</a>に<code>twPlusGitRestoreVersion=0</code>を指定します。</p>
 <figure>
 <a href="../images/current-git-unsaved.png"><img src="../images/current-git-unsaved.png" width="1440" height="960" alt="左の作品フォルダではREADME.mdの後ろにアスタリスクがある。ローカルGitの「ファイルの保存」でREADME.mdを選び、右にHEADと未保存の編集の差分が表示されている。" loading="lazy"></a>
 <figcaption>未保存のREADME.mdを選んで、HEADとの差分を確認しているところです。「未保存のファイルを保存」を押すと<code>*</code>が消え、README.mdが「保存のコミット」の一覧に移ります。</figcaption>
@@ -181,7 +184,7 @@
 <a href="../images/current-git-history.png"><img src="../images/current-git-history.png" width="1440" height="960" alt="左のドロワーにGit履歴。ローカルGitの「PRを作成」に、コミットの履歴とローカルブランチ、右に選んだコミットの「そのほかの設定: X 座標」の変更前と変更後がある。" loading="lazy"></a>
 <figcaption>左の「Git 履歴」で「ネコが進む歩数を変更 (#12)」を選ぶと「PRを作成」が開きます。ネコのコードを選び、そのコミットの変更を表示した例。</figcaption>
 </figure>
-<p>git worktreeで追加した作業ツリー、サブモジュール、シンボリックリンクは扱えません。作業ツリーの実行権限の変更はブラウザーからは確認できません。ローカルGitを使わない場合は起動URLに<code>twPlusLocalGit=0</code>を指定します。このときメニューバーのブランチのボタンと「Git 履歴」ボタンも表示されません。</p>
+<p><dfn data-glossary id="dfn-working-tree"><a class="term" data-glossary href="../../glossary.html#term-working-tree" title="索引：作業ツリー">作業ツリー</a></dfn>は、手元のフォルダにある、いま編集しているファイルのことです。git worktreeで追加した別の作業ツリー、サブモジュール、シンボリックリンクは扱えません。作業ツリーの実行<a class="term" data-glossary href="../../glossary.html#term-permission" title="索引：権限">権限</a>の変更はブラウザーからは確認できません。ローカルGitを使わない場合は起動URLに<code>twPlusLocalGit=0</code>を指定します。このときメニューバーのブランチのボタンと「Git 履歴」ボタンも表示されません。</p>
 
 <!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_46-4.0.sb3">プラとモコの講座「変更を目的ごとにコミットする」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-46">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_46.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_46-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_46.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 
@@ -189,14 +192,14 @@
 
 <h2>11.4 作品の変更をブロックで比べる</h2>
 
-<p>「保存のコミット」で対象のステージやスプライトの「コード」を選ぶと、作品データ（<code>project.source.json</code>）の差分をスクリプト単位で表示します。「テキスト」に切り替えると、JSONの行単位の差分を確認できます。</p>
-<ul><li>変更のあったスクリプトだけを比較項目にし、変更前と変更後のブロックを並べて表示します。追加・削除・入力値の変更などには注釈が付き、変更された入力欄やフィールドはオレンジの枠で示します。</li><li>「編集画面で強調」を選ぶと、つながったスクリプトの中で変更箇所を確認できます。</li><li>分割・結合したスクリプトも、両方の版に共通するブロックを手がかりに1つの項目にまとめます。</li><li>変数、リスト、コスチューム・背景、音、モニターなど、スクリプト以外の変更は別に示します。</li></ul>
+<p>「保存の<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>」で対象の<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>や<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>の「<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>」を選ぶと、作品データ（<code>project.source.json</code>）の<a class="term" data-glossary href="../../glossary.html#term-diff" title="索引：差分">差分</a>を<a class="term" data-glossary href="../../glossary.html#term-script" title="索引：スクリプト">スクリプト</a>単位で表示します。「テキスト」に切り替えると、<a class="term" data-glossary href="../../glossary.html#term-json" title="索引：JSON">JSON</a>の行単位の差分を確認できます。</p>
+<ul><li>変更のあったスクリプトだけを比較項目にし、変更前と変更後の<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>を並べて表示します。追加・削除・入力値の変更などには注釈が付き、変更された入力欄やフィールドはオレンジの枠で示します。</li><li>「編集画面で強調」を選ぶと、つながったスクリプトの中で変更箇所を確認できます。</li><li>分割・結合したスクリプトも、両方の<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>に共通するブロックを手がかりに1つの項目にまとめます。</li><li><a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>、<a class="term" data-glossary href="../../glossary.html#term-list" title="索引：リスト">リスト</a>、<a class="term" data-glossary href="../../glossary.html#term-costume" title="索引：コスチューム">コスチューム</a>・<a class="term" data-glossary href="../../glossary.html#term-backdrop" title="索引：背景">背景</a>、音、モニターなど、スクリプト以外の変更は別に示します。</li></ul>
 <p>黄色い縦横の帯とスクロールバーの目印で、変更箇所の位置が分かります。ポインターを帯の横位置や高さに合わせると、対応する帯が濃くなります。</p>
 <figure>
 <a href="../images/current-git-blocks.png"><img src="../images/current-git-blocks.png" width="1440" height="960" alt="「保存のコミット」の右側に、変更前と変更後のブロックが並び、変更した入力欄が枠で示されている。" loading="lazy"></a>
 <figcaption>ネコの進む歩数を10から25に変更した例。比較枠にポインターを重ねると右下にミニマップとズームボタンが出ます。比較枠の下にある「変更前と変更後を連動して動かす」にチェックを入れると、変更前と変更後のスクロールとズームが連動します。</figcaption>
 </figure>
-<p>エディターに定義がない拡張ブロックは、名前とつながりが分かる代替ブロックで示します。拡張のコードを取得したり実行したりはしません。</p>
+<p>エディターに<a class="term" data-glossary href="../../glossary.html#term-definition" title="索引：定義（関数の定義）">定義</a>がない<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>ブロックは、名前とつながりが分かる代替ブロックで示します。機能拡張のコードを取得したり実行したりはしません。</p>
 
 <!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_45-4.0.sb3">プラとモコの講座「変更をブロックの差分で読む」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-45">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_45.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_45-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_45.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 
@@ -204,16 +207,17 @@
 
 <h2>11.5 GitHubと同期する（fetch・pull・push）</h2>
 
-<p>左ドロワーの「Git 履歴」の「Git の設定」で「接続方式…」を開き、接続に使う既定の方式を選びます。設定はブラウザーに保存され、作品やリポジトリを開く前にも変更できます。変更は次の接続から使われ、接続中のセッションはそのまま続きます。</p>
-<p>リポジトリごとの認証は、「GitHub に接続…」で行います。リポジトリが結び付くと、この項目は「Git 履歴」の履歴のグラフの上と、ローカルGitの先頭行に表示されます。接続先（選んだリポジトリのGitHub HTTPSリモート<code>origin</code>）を確認して認証し、必要に応じてpushやPRレビューの送信を許可します。接続の確認と切断もここで行います。接続すると「PRを作成」と「マージ」に「GitHub と同期」の欄が表示され、pullとpushの対象となる現在のローカルブランチと、確認できた同期状況が並びます。</p>
+<p>左<a class="term" data-glossary href="../../glossary.html#term-drawer" title="索引：ドロワー">ドロワー</a>の「<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a> <a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>」の「Git の設定」で「接続方式…」を開き、接続に使う既定の方式を選びます。設定はブラウザーに保存され、作品や<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>を開く前にも変更できます。変更は次の接続から使われ、接続中のセッションはそのまま続きます。</p>
+<p>リポジトリごとの<a class="term" data-glossary href="../../glossary.html#term-authentication" title="索引：認証">認証</a>は、「<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a> に接続…」で行います。リポジトリが結び付くと、この項目は「Git 履歴」の履歴のグラフの上と、<a class="term" data-glossary href="../../glossary.html#term-local-git" title="索引：ローカル Git（画面）">ローカルGit</a>の先頭行に表示されます。接続先（選んだリポジトリのGitHub HTTPS<a class="term" data-glossary href="../../glossary.html#term-remote" title="索引：リモート">リモート</a><code>origin</code>。<dfn data-glossary id="dfn-origin"><a class="term" data-glossary href="../../glossary.html#term-origin" title="索引：origin">origin</a></dfn>は、手元のリポジトリから見たGitHub上の接続先に付く標準の名前）を確認して認証し、必要に応じて<a class="term" data-glossary href="../../glossary.html#term-push" title="索引：プッシュ（push）">push</a>や<a class="term" data-glossary href="../../glossary.html#term-pull-request" title="索引：PR（プルリクエスト）">PR</a><dfn data-glossary id="dfn-review"><a class="term" data-glossary href="../../glossary.html#term-review" title="索引：レビュー">レビュー</a></dfn>（ほかの人の変更を読んで確かめ、意見を伝えること）の送信を許可します。接続の確認と切断もここで行います。接続すると「PRを作成」と「<a class="term" data-glossary href="../../glossary.html#term-merge" title="索引：マージ">マージ</a>」に「GitHub と同期」の欄が表示され、<dfn data-glossary id="dfn-pull-github-sync"><a class="term" data-glossary href="../../glossary.html#term-pull" title="索引：プル（pull）">pull</a></dfn>とpushの対象となる現在の<a class="term" data-glossary href="../../glossary.html#term-local" title="索引：ローカル">ローカル</a><a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>と、確認できた同期状況が並びます。</p>
 <div class="table-scroll" role="region" aria-label="操作に必要なGitHub接続" tabindex="0">
-<table><caption>操作に必要なGitHub接続</caption><thead><tr><th scope="col">操作</th><th scope="col">公開版（GitHub Pages）</th><th scope="col">GitHub接続付きのエディター</th></tr></thead><tbody>
-<tr><th scope="row">ローカルの差分・コミット</th><td>接続なしで操作</td><td>接続なしで操作</td></tr>
-<tr><th scope="row">fetch・pull・push</th><td>GitHub DesktopまたはGitを使う</td><td>選んだリポジトリに接続。pushは接続時に許可する</td></tr>
-<tr><th scope="row">PRの比較・実行</th><td>公開PRの差分を表示。非公開PRはGitHubで開く。動作確認にはGitHub Actionsの「Check project」が作るSB3を使える（<a href="../github/#check-project">12.8</a>）</td><td>接続したリポジトリの公開・非公開PRの差分を表示し、比較した版を手元で実行できる</td></tr>
+<table><caption>操作に必要なGitHub接続</caption><thead><tr><th scope="col">操作</th><th scope="col"><a class="term" data-glossary href="../../glossary.html#term-published-editor" title="索引：公開版とGitHub接続付きのエディター">公開版</a>（<a class="term" data-glossary href="../../glossary.html#term-github-pages" title="索引：GitHub Pages">GitHub Pages</a>）</th><th scope="col">GitHub接続付きのエディター</th></tr></thead><tbody>
+<tr><th scope="row">ローカルの<a class="term" data-glossary href="../../glossary.html#term-diff" title="索引：差分">差分</a>・<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a></th><td>接続なしで操作</td><td>接続なしで操作</td></tr>
+<tr><th scope="row"><dfn data-glossary id="dfn-fetch"><a class="term" data-glossary href="../../glossary.html#term-fetch" title="索引：フェッチ（fetch）">fetch</a></dfn>・pull・push</th><td><dfn data-glossary id="dfn-github-desktop"><a class="term" data-glossary href="../../glossary.html#term-github-desktop" title="索引：GitHub Desktop">GitHub Desktop</a></dfn>またはGitを使う</td><td>選んだリポジトリに接続。pushは接続時に許可する</td></tr>
+<tr><th scope="row">PRの比較・実行</th><td>公開PRの差分を表示。非公開PRはGitHubで開く。動作確認には<dfn data-glossary id="dfn-github-actions"><a class="term" data-glossary href="../../glossary.html#term-github-actions" title="索引：GitHub Actions">GitHub Actions</a></dfn>の「Check project」が作る<a class="term" data-glossary href="../../glossary.html#term-sb3" title="索引：SB3">SB3</a>を使える（<a href="../github/#check-project">12.8</a>）</td><td>接続したリポジトリの公開・非公開PRの差分を表示し、比較した<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>を手元で実行できる</td></tr>
 <tr><th scope="row">PRの作成・マージ</th><td>GitHubで操作</td><td>「GitHub に送ることを許可する（push）」を付けた接続を使う（接続先がPRの作成・マージに対応している場合）</td></tr>
-<tr><th scope="row">レビューの送信</th><td>GitHubのPR画面から送信</td><td>レビュー送信を許可し、対応するGitHub APIを有効にした接続を使う</td></tr>
+<tr><th scope="row">レビューの送信</th><td>GitHubのPR画面から送信</td><td>レビュー送信を許可し、対応するGitHub <a class="term" data-glossary href="../../glossary.html#term-api" title="索引：API">API</a>を有効にした接続を使う</td></tr>
 </tbody></table></div>
+<p>表のGitHub Desktopは、GitHubが提供する、パソコンでGitを操作するためのアプリです。GitHub Actionsは、pushやPRをきっかけに検査などをGitHub上で自動で動かす機能です。このように変更のたびに自動で行う検査やビルドを、<dfn data-glossary id="dfn-ci"><a class="term" data-glossary href="../../glossary.html#term-ci" title="索引：CI（シーアイ）">CI</a></dfn>（シーアイ）と呼びます。</p>
 <p>公開版（GitHub Pages）にはGitHubの接続先がないため、「接続方式…」と「GitHub に接続…」は表示されません。接続できない環境でも、外部のGitとGitHubの画面で同期とレビューを続けられます。<a href="../github/#push-without-connection">接続がない場合の手順</a></p>
 
 <figure>
@@ -229,27 +233,28 @@
 </tbody></table></div>
 <!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_49-4.0.sb3">プラとモコの講座「手元とGitHubを同期する」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-49">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_49.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_49-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_49.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --><h3 id="connection-methods">接続方式を選ぶ</h3>
 <div class="table-scroll" role="region" aria-label="GitHubの接続方式" tabindex="0">
-<table><caption>GitHubの接続方式</caption><thead><tr><th scope="col">方式</th><th scope="col">設定と認証</th></tr></thead><tbody>
-<tr><th scope="row">ブラウザー版（Cloudflare）</th><td>接続先を設定してビルドしたWeb版で、運用者のGitHub Appを認可します。トークンは運用者のサーバーで暗号化して保管され、ログインは最長8時間です</td></tr>
-<tr><th scope="row">DesktopのGitHub App</th><td>Appのclient IDを設定したDesktopで、エディターに表示されたデバイスコードをGitHubに入力します</td></tr>
-<tr><th scope="row">Desktopのfine-grained PAT</th><td>fine-grained PAT（個人用アクセストークン）を使います。対応する同梱版で選べます。GitHubで対象リポジトリを選び、Contentsの読み取り（pushには読み書き）を許可したトークンをDesktopの入力画面に入れます。保存を選べる環境ではOSの保護機能で暗号化します</td></tr>
-<tr><th scope="row">DesktopのGit credential helper</th><td>対応する同梱版で、対象リポジトリに適用されるhelperの認証情報を使います。GitHubアカウント名を入力し、Desktopの確認画面で同意します</td></tr>
+<table><caption><a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>の接続方式</caption><thead><tr><th scope="col">方式</th><th scope="col">設定と<a class="term" data-glossary href="../../glossary.html#term-authentication" title="索引：認証">認証</a></th></tr></thead><tbody>
+<tr><th scope="row">ブラウザー<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>（Cloudflare）</th><td>接続先を設定してビルドしたWeb版で、運用者の<dfn data-glossary id="dfn-github-app"><a class="term" data-glossary href="../../glossary.html#term-github-app" title="索引：GitHub App">GitHub App</a></dfn>を認可します。<dfn data-glossary id="dfn-token"><a class="term" data-glossary href="../../glossary.html#term-token" title="索引：トークン">トークン</a></dfn>は運用者のサーバーで暗号化して保管され、ログインは最長8時間です</td></tr>
+<tr><th scope="row"><a class="term" data-glossary href="../../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a>のGitHub App</th><td>Appのclient IDを設定したDesktopで、エディターに表示された<dfn data-glossary id="dfn-device-code"><a class="term" data-glossary href="../../glossary.html#term-device-code" title="索引：デバイスコード">デバイスコード</a></dfn>をGitHubに入力します</td></tr>
+<tr><th scope="row">Desktopのfine-grained <dfn data-glossary id="dfn-pat"><a class="term" data-glossary href="../../glossary.html#term-pat" title="索引：PAT（個人用アクセストークン）">PAT</a></dfn></th><td>fine-grained PAT（個人用アクセストークン）を使います。対応する<a class="term" data-glossary href="../../glossary.html#term-bundle" title="索引：バンドル素材（同梱）">同梱</a>版で選べます。GitHubで対象<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>を選び、Contentsの読み取り（<a class="term" data-glossary href="../../glossary.html#term-push" title="索引：プッシュ（push）">push</a>には読み書き）を許可したトークンをDesktopの入力画面に入れます。保存を選べる環境ではOS（WindowsやmacOSなど）の保護機能で暗号化します</td></tr>
+<tr><th scope="row">Desktopの<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a> <dfn data-glossary id="dfn-credential-helper"><a class="term" data-glossary href="../../glossary.html#term-credential-helper" title="索引：credential helper">credential helper</a></dfn></th><td>対応する同梱版で、対象リポジトリに適用されるhelperの認証情報を使います。GitHubアカウント名を入力し、Desktopの確認画面で同意します</td></tr>
 </tbody></table></div>
 <p>PATとcredential helperはclient IDなしで使うための方式です。Desktop本体と同梱のエディターの両方が対応している場合に選べます。同梱版は配布物のビルド情報で確認できます。<a href="https://github.com/kubohiroya/turbowarp-plus-desktop/blob/main/config/plus-renderer.json">Desktopの固定リビジョン</a></p>
+</details>
 
 <h3>GitHub Appをインストールして認可する</h3>
 <ol>
 <li>運用者から案内されたGitHub Appのページで「Install」を押します。インストール先のアカウントを選び、組織で必要な場合は管理者に承認を依頼します。</li>
-<li>「Only select repositories」でエディターから使うリポジトリを選びます。同期にはContentsの権限、レビュー送信にはPull requestsの書き込み権限も確認します。</li>
-<li>ローカルGitの「GitHub に接続…」で、対象リポジトリと必要な許可を確認します。GitHubの認可画面ではApp名と権限を確かめます。Desktopの場合は、自分のエディターに表示されたデバイスコードだけを入力します。</li>
+<li>「Only select repositories」でエディターから使うリポジトリを選びます。同期にはContentsの<a class="term" data-glossary href="../../glossary.html#term-permission" title="索引：権限">権限</a>、<a class="term" data-glossary href="../../glossary.html#term-review" title="索引：レビュー">レビュー</a>送信にはPull requestsの書き込み権限も確認します。</li>
+<li><a class="term" data-glossary href="../../glossary.html#term-local-git" title="索引：ローカル Git（画面）">ローカルGit</a>の「GitHub に接続…」で、対象リポジトリと必要な許可を確認します。GitHubの認可画面ではApp名と権限を確かめます。Desktopの場合は、自分のエディターに表示されたデバイスコードだけを入力します。</li>
 <li>利用を終えたらエディターで接続を切ります。GitHubの「Settings」→「Applications」で、インストールは「Installed GitHub Apps」、認可は「Authorized GitHub Apps」から取り消せます。</li>
 </ol>
-<p>Appに権限が追加されたときは、「Installed GitHub Apps」でインストール先の承認を済ませます。GitHub AppのトークンはCloudflareのサーバーまたはDesktopのメインプロセスが保持します。エディターのGitパネルは、対象リポジトリと操作を限定した短時間のプロキシ用の鍵で通信します。<a href="https://github.com/kubohiroya/hierarchidb/blob/main/packages/backend/bff/docs/github-app-setup.md">接続先運用者向けのGitHub App設定</a></p>
+<p>Appに権限が追加されたときは、「Installed GitHub Apps」でインストール先の承認を済ませます。GitHub AppのトークンはCloudflareのサーバーまたはDesktopのアプリ本体が保持します。エディターのGitパネルは、対象リポジトリと操作を限定した、短時間だけ使える中継用の鍵で通信します。<a href="https://github.com/kubohiroya/hierarchidb/blob/main/packages/backend/bff/docs/github-app-setup.md">接続先運用者向けのGitHub App設定</a></p>
 
 <h3>接続したリポジトリを同期する</h3>
 <ul>
-<li><strong>fetch。</strong>「リモートの情報を更新（fetch）」で、リモートのブランチとコミットを取得します。</li>
-<li><strong>pull。</strong>作品の実行を止め、未保存の編集と作業ツリーの変更を片づけてから「手元のブランチとファイルを更新（pull）」を押します。fast-forwardできる場合に取り込み、「作品を再読込」で開き直せます。</li>
+<li><strong><a class="term" data-glossary href="../../glossary.html#term-fetch" title="索引：フェッチ（fetch）">fetch</a>。</strong>「<a class="term" data-glossary href="../../glossary.html#term-remote" title="索引：リモート">リモート</a>の情報を更新（fetch）」で、リモートの<a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>と<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>を取得します。</li>
+<li><strong><a class="term" data-glossary href="../../glossary.html#term-pull" title="索引：プル（pull）">pull</a>。</strong>作品の実行を止め、未保存の編集と<a class="term" data-glossary href="../../glossary.html#term-working-tree" title="索引：作業ツリー">作業ツリー</a>の変更を片づけてから「手元のブランチとファイルを更新（pull）」を押します。<dfn data-glossary id="dfn-fast-forward"><a class="term" data-glossary href="../../glossary.html#term-fast-forward" title="索引：早送り（Fast-forward）">fast-forward</a></dfn>（手元に新しいコミットがなく、ブランチの先を進めるだけで取り込めること）できる場合に取り込み、「作品を再読込」で開き直せます。</li>
 <li><strong>push。</strong>接続時にpushを許可し、「現在のブランチを送る（push）」を押します。結果が不明なら、再送する前にfetchでリモートのブランチを確かめます。</li>
 </ul>
 
@@ -261,16 +266,16 @@
 
 <h2>11.6 プルリクエストをスクリプト単位でレビューする</h2>
 
-<p>GitHubのプルリクエスト（PR）を、変更全体の概要から個々のスクリプトまで確認できます。図版は、GitHub接続のない公開版の「マージ」で公開PRを開いた例です。<a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/pull/219">turbowarp-kamishibai-appのPR #219</a></p>
+<p><a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>の<a class="term" data-glossary href="../../glossary.html#term-pull-request" title="索引：PR（プルリクエスト）">プルリクエスト</a>（PR）を、変更全体の概要から個々の<a class="term" data-glossary href="../../glossary.html#term-script" title="索引：スクリプト">スクリプト</a>まで確認できます。図<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>は、GitHub接続のない<a class="term" data-glossary href="../../glossary.html#term-published-editor" title="索引：公開版とGitHub接続付きのエディター">公開版</a>の「<a class="term" data-glossary href="../../glossary.html#term-merge" title="索引：マージ">マージ</a>」で公開PRを開いた例です。<a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/pull/219">turbowarp-kamishibai-appのPR #219</a></p>
 <ol>
-<li><strong>PRを選ぶ。</strong>対象リポジトリを選んで「マージ」を開き、左の「PR一覧」から対象を選びます。一覧が長いときは「前のページ」「次のページ」で移動します。各行の状態ラベルで、マージ可能、競合あり、ドラフト、マージ済み、クローズ済みなどを確認できます。GitHub接続でCIの状態を取得できる場合は、その結果も表示されます。</li>
-<li><strong>変更概要を確認する。</strong>右側の「概要」でPRの説明とマージ状況を確認します。「コミット」には対象のコミットが並び、「チェック」ではCIの状態と、取得できる場合はチェックごとの結果を確認できます。
+<li><strong>PRを選ぶ。</strong>対象<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>を選んで「マージ」を開き、左の「PR一覧」から対象を選びます。一覧が長いときは「前のページ」「次のページ」で移動します。各行の状態ラベルで、マージ可能、<a class="term" data-glossary href="../../glossary.html#term-conflict" title="索引：競合（コンフリクト）">競合</a>あり、ドラフト、マージ済み、クローズ済みなどを確認できます。GitHub接続で<a class="term" data-glossary href="../../glossary.html#term-ci" title="索引：CI（シーアイ）">CI</a>の状態を取得できる場合は、その結果も表示されます。</li>
+<li><strong>変更概要を確認する。</strong>右側の「概要」でPRの説明とマージ状況を確認します。「<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>」には対象のコミットが並び、「チェック」ではCIの状態と、取得できる場合はチェックごとの結果を確認できます。
 <figure>
 <a href="../images/current-pr-overview.png"><img src="../images/current-pr-overview.png" width="1440" height="960" alt="「マージ」で公開PRの一覧が左、選んだPR #219の概要が右に表示される。" loading="lazy"></a>
 <figcaption>PRを選ぶと、右側に「概要」が開きます。上部のタブで「コミット」「チェック」「変更ファイル」に切り替えられます。</figcaption>
 </figure>
 </li>
-<li><strong>コミットとチェックを見る。</strong>「コミット」にはメッセージ、作者、コミットIDが表示されます。「チェック」ではPRの先端コミットで実行されたチェックの結果を確認できます。
+<li><strong>コミットとチェックを見る。</strong>「コミット」には<a class="term" data-glossary href="../../glossary.html#term-message" title="索引：メッセージ（送る・受け取る）">メッセージ</a>、作者、<a class="term" data-glossary href="../../glossary.html#term-commit-id" title="索引：コミットID">コミットID</a>が表示されます。「チェック」ではPRの先端コミットで実行されたチェックの結果を確認できます。
 <figure>
 <a href="../images/current-pr-commits.png"><img src="../images/current-pr-commits.png" width="1440" height="960" alt="PR #219の「コミット」タブに、5件のコミットのメッセージ、作者、日時、コミットIDが並んでいる。" loading="lazy"></a>
 <figcaption>「コミット」では、このPRのコミットを確認できます。下のリンクからGitHubでも確認できます。</figcaption>
@@ -280,7 +285,7 @@
 <figcaption>「チェック」でPR #219のチェック結果を確認したところ。詳細は「GitHub でチェックを確認」から開けます。</figcaption>
 </figure>
 </li>
-<li><strong>スクリプトをブロックで比較する。</strong>件数が付いた「変更ファイル」タブを開きます。上部の「変更レビュー」で、影響するステージ・スプライトの数、コードの変更の数、確認済みの数が分かります。<code>project.source.json</code>（この例では<code>app/project.source.json</code>）のカードで対象のステージやスプライトの見出しを探し、その下に並ぶスクリプトから、例の「緑の旗が押されたとき」を展開します。左の「変更前」と右の「変更後」を見比べ、枠で示されたブロックがスクリプトのどこにあるかを確かめます。長いスクリプトや横に広いブロックは、比較枠をスクロールして確認できます。比較枠にポインターを重ねると、右下にミニマップと拡大・縮小ボタンが表示されます。
+<li><strong>スクリプトを<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>で比較する。</strong>件数が付いた「変更ファイル」タブを開きます。上部の「変更<a class="term" data-glossary href="../../glossary.html#term-review" title="索引：レビュー">レビュー</a>」で、影響する<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>・<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>の数、<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>の変更の数、確認済みの数が分かります。<code>project.source.json</code>（この例では<code>app/project.source.json</code>）のカードで対象のステージやスプライトの見出しを探し、その下に並ぶスクリプトから、例の「<a class="term" data-glossary href="../../glossary.html#term-green-flag" title="索引：緑の旗">緑の旗</a>が押されたとき」を展開します。左の「変更前」と右の「変更後」を見比べ、枠で示されたブロックがスクリプトのどこにあるかを確かめます。長いスクリプトや横に広いブロックは、比較枠をスクロールして確認できます。比較枠にポインターを重ねると、右下に<a class="term" data-glossary href="../../glossary.html#term-minimap" title="索引：ミニマップ">ミニマップ</a>と拡大・縮小ボタンが表示されます。
 <figure>
 <a href="../images/current-pr-blocks.png"><img src="../images/current-pr-blocks.png" width="1440" height="960" alt="ローカルGitの「マージ」。PRの一覧が左、右にapp/project.source.jsonのステージのスクリプトの変更前と変更後が並び、変更後の枠の右下にミニマップとズームボタンがある。" loading="lazy"></a>
 <figcaption>PRのスクリプトを開くと、変更前と変更後が並びます。枠の右下からズームや表示位置の変更ができ、読み終えたら「確認済み」を付けられます。</figcaption>
@@ -291,15 +296,19 @@
 <a href="../images/current-git-file-window.png"><img src="../images/current-git-file-window.png" width="1200" height="860" alt="別ウィンドウに開いたapp/project.source.jsonのブロック差分。変更前と変更後が横に並び、右下に確認済みがある。" loading="lazy"></a>
 <figcaption>変更ファイルのカード右上にある「別ウィンドウで開く」で、そのファイルの比較を広い画面に表示できます。</figcaption>
 </figure>
-<p>比較を読み終えたら、スクリプトの比較枠の右下にある緑色の「確認済み」で進み具合を記録できます。この印はブラウザーに保存され、パネルを閉じてもエディターを再読み込みしても残ります。PRが更新されると、内容が変わったスクリプトの印だけが外れます。印は作品ファイルにもGitにも書き込まれません。手元の差分に戻るには「保存のコミット」を選びます。</p>
+<p>比較を読み終えたら、スクリプトの比較枠の右下にある緑色の「確認済み」で進み具合を記録できます。この印はブラウザーに保存され、パネルを閉じてもエディターを再読み込みしても残ります。PRが更新されると、内容が変わったスクリプトの印だけが外れます。印は作品ファイルにも<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a>にも書き込まれません。手元の<a class="term" data-glossary href="../../glossary.html#term-diff" title="索引：差分">差分</a>に戻るには「保存のコミット」を選びます。</p>
 
-<p><strong>比較の仕組み。</strong>比較にはPRのマージベースとheadを使います。未接続時は公開APIで公開PRを比較できます。接続中は許可された非公開リポジトリのPRも一覧から選べます。PRのheadとベースのブランチをGit Smart HTTPで取得して比較します。PRの反映先を取得できない場合は、GitHub側の既定ブランチを使います。候補が複数あるときは、比較先のブランチを選べます。ブロックでの表示のしかたは<a href="#block-diff">作品の変更をブロックで比べる</a>で説明しています。</p>
-<p><strong>関連する操作。</strong>右ペインのPR番号とタイトルからGitHubのPRを開けます。PR見出しの右上にある「差分をエディタのタブで開く」アイコンを押すと、作品の差分がエディターの別タブで開きます。変更ファイルのカード右上にある「別ウィンドウで開く」を押すと、そのファイルのブロック差分を別ウィンドウで確認できます。エディターのタブや別ウィンドウで付けた「確認済み」は、ローカルGitの「変更ファイル」の表示にも反映されます。メニューバーのブランチのボタンは、手元で編集するブランチを切り替える操作です。</p>
-<p>PRの版を実行するには、作品フォルダを開いておき、GitHubに接続した状態で開いたPRの「PRの作品を開いて動作確認」を選びます。比較したコミットにローカルブランチ（例：<code>pr/219</code>）を作って切り替え、その版の作品を開き直します。作品の実行中、未保存の編集や作業ツリーの変更があるとき、同名のブランチが別のコミットを指しているときは、切り替えずに止まります。確認を終えたら、メニューバーのブランチ名から元のブランチに切り替え、「作品を再読込」を選びます。確認用のブランチは手元に残ります。</p>
+<p><strong>比較の仕組み。</strong>PRの<a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>が分かれた元の版（変更前）と、PRの最新の版（変更後）を比べます。分かれた元のコミットを<dfn data-glossary id="dfn-merge-base"><a class="term" data-glossary href="../../glossary.html#term-merge-base" title="索引：マージベース">マージベース</a></dfn>、PRのブランチの先端のコミットをheadと呼びます。GitHubに接続していないときは公開リポジトリのPRを、接続中は許可された非公開リポジトリのPRも一覧から選んで比べられます。PRの反映先のブランチ（ベースのブランチ）が分からないときは、GitHub側の既定のブランチと比べます。比べる先の候補が複数あるときは、自分で選べます。（技術的な補足：未接続時はだれでも使えるGitHubの公開<a class="term" data-glossary href="../../glossary.html#term-api" title="索引：API">API</a>で、接続中はGitの通信方式Git Smart HTTPでブランチを取得します。）ブロックでの表示のしかたは<a href="#block-diff">作品の変更をブロックで比べる</a>で説明しています。</p>
+<p><strong>関連する操作。</strong>右<a class="term" data-glossary href="../../glossary.html#term-pane" title="索引：ペイン">ペイン</a>のPR番号とタイトルからGitHubのPRを開けます。PR見出しの右上にある「差分をエディタのタブで開く」アイコンを押すと、作品の差分がエディターの別タブで開きます。変更ファイルのカード右上にある「別ウィンドウで開く」を押すと、そのファイルのブロック差分を別ウィンドウで確認できます。エディターのタブや別ウィンドウで付けた「確認済み」は、<a class="term" data-glossary href="../../glossary.html#term-local-git" title="索引：ローカル Git（画面）">ローカルGit</a>の「変更ファイル」の表示にも反映されます。<a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>のブランチのボタンは、手元で編集するブランチを切り替える操作です。</p>
+<p>PRの版を実行するには、<a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">作品フォルダ</a>を開いておき、GitHubに接続した状態で開いたPRの「PRの作品を開いて動作確認」を選びます。比較したコミットに<a class="term" data-glossary href="../../glossary.html#term-local" title="索引：ローカル">ローカル</a>ブランチ（例：<code>pr/219</code>）を作って切り替え、その版の作品を開き直します。作品の実行中、未保存の編集や<a class="term" data-glossary href="../../glossary.html#term-working-tree" title="索引：作業ツリー">作業ツリー</a>の変更があるとき、同名のブランチが別のコミットを指しているときは、切り替えずに止まります。確認を終えたら、メニューバーのブランチ名から元のブランチに切り替え、「作品を再読込」を選びます。確認用のブランチは手元に残ります。</p>
 <h3 id="send-review">レビューを送信する</h3>
-<p>「確認済み」は自分の確認状況を示す印です。GitHubにレビューを送信するには、接続時に「レビューの送信を許可する」を選んでから、PRを開きます。接続先でレビュー用GitHub APIが有効で、リポジトリでレビューを送れる権限が必要です。</p>
-<p>「レビューを送る」で全体とコードへのコメントを確認し、結果に「コメント」「承認」「修正を依頼」のいずれかを選び、「レビューを送信」を押します。コードへのコメントをスレッドにできるか、本文に入るかは送信前の表示で確認できます。送信欄を使えない場合はGitHubのPRを開き、「Files changed」からレビューします。<a href="../github/#merge">検査・レビュー・マージの手順</a></p>
-<p>接続先の運用者はCloudflareの<code>GIT_GITHUB_API</code>、Desktopの<code>TW_PLUS_DESKTOP_GIT_GITHUB_API</code>でAPIのグループを有効にします。<code>review-threads</code>は差分の位置に付けるコメントを扱い、<code>reviews-body</code>は本文だけのレビュー送信に使えます。DesktopのAPIは既定で無効です。<a href="https://github.com/kubohiroya/hierarchidb/blob/main/packages/backend/bff/docs/git-smart-http.md#github-api-routes">APIの設定</a></p>
+<p>「確認済み」は自分の確認状況を示す印です。<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>に<a class="term" data-glossary href="../../glossary.html#term-review" title="索引：レビュー">レビュー</a>を送信するには、接続時に「レビューの送信を許可する」を選んでから、<a class="term" data-glossary href="../../glossary.html#term-pull-request" title="索引：PR（プルリクエスト）">PR</a>を開きます。エディターを用意した人（運用者）がレビューの送信を使えるように設定していることと、その<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>でレビューを送れる<a class="term" data-glossary href="../../glossary.html#term-permission" title="索引：権限">権限</a>が必要です。使えるかどうか分からないときは、運用者に確かめます。</p>
+<p>「レビューを送る」で全体と<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>へのコメントを確認し、結果に「コメント」「承認」「修正を依頼」のいずれかを選び、「レビューを送信」を押します。コードへのコメントを<a class="term" data-glossary href="../../glossary.html#term-thread" title="索引：スレッド">スレッド</a>にできるか、本文に入るかは送信前の表示で確認できます。送信欄を使えない場合はGitHubのPRを開き、「Files changed」からレビューします。<a href="../github/#merge">検査・レビュー・マージの手順</a></p>
+<details>
+<summary>運用者向けの設定</summary>
+<p>ここからは、エディターを用意して配っている人（運用者）向けの説明です。学ぶ人が設定する必要はありません。</p>
+<p>接続先の運用者はCloudflareの<code>GIT_GITHUB_API</code>、<a class="term" data-glossary href="../../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a>の<code>TW_PLUS_DESKTOP_GIT_GITHUB_API</code>で<a class="term" data-glossary href="../../glossary.html#term-api" title="索引：API">API</a>のグループを有効にします。<code>review-threads</code>は<a class="term" data-glossary href="../../glossary.html#term-diff" title="索引：差分">差分</a>の位置に付けるコメントを扱い、<code>reviews-body</code>は本文だけのレビュー送信に使えます。DesktopのAPIは既定で無効です。<a href="https://github.com/kubohiroya/hierarchidb/blob/main/packages/backend/bff/docs/git-smart-http.md#github-api-routes">APIの設定</a></p>
+</details>
 
 </section>
 <nav class="pager" aria-label="前後のページ">

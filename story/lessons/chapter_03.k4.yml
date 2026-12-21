@@ -59,11 +59,12 @@ scenes:
         styles: [pura]
         stableId: capability
         text:
+          - "画面のパネルの並べ方（画面配置）には、Plus標準配置と、Scratchに近いScratch配置があるよ。"
           - "Plus標準配置では、上に"
           - span: {text: "メニューと検索欄", style: keyword}
           - "、左に"
           - span: {text: "スプライト一覧", style: keyword}
-          - "、中央に"
+          - "（作品のスプライトとステージが並ぶ一覧）、中央に"
           - span: {text: "編集パネル", style: keyword}
           - "があるよ。画面構成図は機能ガイドでも確認できるよ。"
         figure:
@@ -74,7 +75,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 左上のロゴから言語・テーマ・動作設定を開けるよ。中央の編集パネルはコードや絵、音を編集する場所。右上の「実行画面を開く」から作品の動きも見られるよ。
+        text: 左上のロゴから言語・テーマ・動作設定を開けるよ。中央の編集パネルはコードや絵、音を編集する場所。右上の「実行画面を開く」から、作品を動かして表示する実行画面も開けるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -121,7 +122,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 上のメニューは作品や設定の操作、左の一覧は編集対象の選択、中央のタブは選んだ対象の編集に使うんだね。
+        text: 上のメニューは作品や設定の操作、左の一覧は編集するスプライトやステージの選択、中央のタブは選んだ対象の編集に使うんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

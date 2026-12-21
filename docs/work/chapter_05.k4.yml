@@ -66,7 +66,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 会話を読みながら作品の動きを確かめるときは、同じ画面に開く引出しが便利だよ。作品のキー操作では、IME補正も働くんだ。
+        text: 会話を読みながら作品の動きを確かめるときは、同じ画面に開く引出しが便利だよ。IME（日本語を入力するための変換の仕組み）がオンのままでも、作品のキー操作は効くように補正されるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -89,7 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 実行画面は引出し・タブ・別ウィンドウで開ける。引出しの境界で幅を変えられるよ。
+        text: メニューバー（画面のいちばん上の横長の帯）の「実行画面を開く」から、引出し・タブ・別ウィンドウを選んで開けるよ。引出しなら、境界をドラッグして幅を変えられるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -107,7 +107,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 文字入力欄にフォーカスがあるときは文字入力が優先される。作品のキーを試す前にステージの余白を押そう。
+        text: 文字入力欄にフォーカスがある（いま文字の入力を受け付ける状態になっている）ときは、文字入力が優先されるよ。作品のキーを試す前に、ステージの余白を押そう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

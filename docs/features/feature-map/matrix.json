@@ -17,7 +17,11 @@
       "app": "4.0.114",
       "artifacts": 57
     },
-    "warnings": []
+    "warnings": [
+      "save/#save links",
+      "save/#packager links",
+      "testing/#results links"
+    ]
   },
   "sourcesDigest": "a683928ada0c80ab1b10f5544e5037931d41042c1a1dd3d29820e43cc744e655",
   "editorRevision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
@@ -1469,10 +1473,10 @@
       "listedInBuild": true,
       "sections": [
         "open/#start",
-        "open/#startup-playback",
         "open/#loading",
         "open/#project-diagnostics",
         "open/#project-catalog",
+        "open/#startup-playback",
         "screen/#menu-bar",
         "screen/#plus-menu",
         "screen/#ai-agents",
@@ -1994,25 +1998,6 @@
       "connections": []
     },
     {
-      "key": "open/#startup-playback",
-      "ja": "指定した画面で開いて再生する",
-      "en": "Open and play in a chosen view",
-      "images": [],
-      "lessons": [
-        "intro/chapter_01"
-      ],
-      "evidence": [
-        {
-          "package": "turbowarp-plus-editor-workbench",
-          "tests": [
-            "test/stage-launcher.test.ts",
-            "test/tutorial-load.test.ts"
-          ]
-        }
-      ],
-      "connections": []
-    },
-    {
       "key": "open/#loading",
       "ja": "1.2 読み込みの経過を確かめる",
       "en": "1.2 Follow the loading progress",
@@ -2039,7 +2024,7 @@
     },
     {
       "key": "open/#extensions",
-      "ja": "1.3 カタログから拡張を追加する",
+      "ja": "1.3 カタログから機能拡張を追加する",
       "en": "1.3 Add extensions from the catalog",
       "images": [
         "catalog-current.png",
@@ -2079,7 +2064,7 @@
     },
     {
       "key": "open/#review",
-      "ja": "1.4 作品を開く前に拡張の実行条件を確認する",
+      "ja": "1.4 作品を開く前に機能拡張の実行条件を確認する",
       "en": "1.4 Review how extensions will run before opening a project",
       "images": [
         "en/review-dialog.png",
@@ -2111,7 +2096,7 @@
     },
     {
       "key": "open/#retry",
-      "ja": "1.5 拡張の取得に失敗したとき",
+      "ja": "1.5 機能拡張の取得に失敗したとき",
       "en": "1.5 When an extension fails to load",
       "images": [],
       "lessons": [
@@ -2168,6 +2153,25 @@
           "tests": [
             "test/project-catalog.browser.ts",
             "test/project-catalog.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "open/#startup-playback",
+      "ja": "1.8 指定した画面で開いて再生する",
+      "en": "1.8 Open and play in a chosen view",
+      "images": [],
+      "lessons": [
+        "intro/chapter_01"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/stage-launcher.test.ts",
+            "test/tutorial-load.test.ts"
           ]
         }
       ],
@@ -2324,7 +2328,7 @@
     },
     {
       "key": "screen/#extension-controls",
-      "ja": "2.5 右上の拡張ボタンとデバッガー",
+      "ja": "2.5 右上の機能拡張のボタンとデバッガー",
       "en": "2.5 Extension buttons and the debugger at the top right",
       "images": [],
       "lessons": [
@@ -3033,7 +3037,7 @@
     },
     {
       "key": "blocks/#palette-add-extension",
-      "ja": "パレットから拡張を追加する",
+      "ja": "パレットから機能拡張を追加する",
       "en": "Add extensions from the palette",
       "images": [
         "palette-add-detail-046.png"
@@ -3417,7 +3421,7 @@
     },
     {
       "key": "documents/#forms",
-      "ja": "8.1 ブロックの値をフォームで編集する 一部の拡張で利用可能",
+      "ja": "8.1 ブロックの値をフォームで編集する 一部の機能拡張で利用可能",
       "en": "8.1 Edit block values in a form Requires a supported extension",
       "images": [
         "en/form-dialog.png",
@@ -3449,7 +3453,7 @@
     },
     {
       "key": "documents/#documents",
-      "ja": "8.2 外部YAMLと作品内の文書・ブロックを使い分ける 一部の拡張で利用可能",
+      "ja": "8.2 外部YAMLと作品内の文書・ブロックを使い分ける 一部の機能拡張で利用可能",
       "en": "8.2 Choose between external YAML and documents and blocks in the project Requires a supported extension",
       "images": [],
       "lessons": [
@@ -3499,7 +3503,7 @@
     },
     {
       "key": "documents/#yaml-tabs",
-      "ja": "8.3 作品内YAMLをタブに開いてコードと並べる 一部の拡張で利用可能",
+      "ja": "8.3 作品内YAMLをタブに開いてコードと並べる 一部の機能拡張で利用可能",
       "en": "8.3 Open YAML from the project in a tab next to the code Requires a supported extension",
       "images": [],
       "lessons": [
@@ -3526,7 +3530,7 @@
     },
     {
       "key": "documents/#asset-preview",
-      "ja": "8.4 素材を見たり再生したりして選ぶ 一部の拡張で利用可能",
+      "ja": "8.4 素材を見たり再生したりして選ぶ 一部の機能拡張で利用可能",
       "en": "8.4 View or play assets before choosing them Requires a supported extension",
       "images": [
         "asset-preview-development.png"
@@ -3547,7 +3551,7 @@
     },
     {
       "key": "documents/#runtime",
-      "ja": "8.5 場面や動作をプレビューしてから反映する 一部の拡張で利用可能",
+      "ja": "8.5 場面や動作をプレビューしてから反映する 一部の機能拡張で利用可能",
       "en": "8.5 Preview scenes and behavior before applying them Requires a supported extension",
       "images": [],
       "lessons": [
@@ -3642,7 +3646,7 @@
     },
     {
       "key": "save/#save",
-      "ja": "10.1 プロジェクトの保存とコピーの保存を使い分ける",
+      "ja": "10.1 作品の保存とコピーの保存を使い分ける",
       "en": "10.1 Choose between Save and Save a Copy",
       "images": [
         "en/save-as-dialog.png",
@@ -3750,7 +3754,7 @@
     },
     {
       "key": "save/#storage",
-      "ja": "10.5 拡張コードの格納方式を選ぶ",
+      "ja": "10.5 機能拡張のコードの格納方式を選ぶ",
       "en": "10.5 Choose the storage format for extension code",
       "images": [],
       "lessons": [
@@ -3831,7 +3835,7 @@
     },
     {
       "key": "git/#sb3-toolchain",
-      "ja": "11.1 sb3-toolchainで作品と拡張を管理する",
+      "ja": "11.1 sb3-toolchainで作品と機能拡張を管理する",
       "en": "11.1 Manage projects and extensions with sb3-toolchain",
       "images": [],
       "lessons": [
@@ -4519,7 +4523,7 @@
     },
     {
       "key": "github/#trouble",
-      "ja": "12.11 ぶつかったとき・困ったとき",
+      "ja": "12.11 競合したとき・困ったとき",
       "en": "12.11 When you hit a conflict or get stuck",
       "images": [],
       "lessons": [
@@ -4621,7 +4625,7 @@
     },
     {
       "key": "testing/#workflow",
-      "ja": "13.5 編集・Git・拡張づくりに組み込む",
+      "ja": "13.5 編集・Git・機能拡張づくりに組み込む",
       "en": "13.5 Use tests while editing and developing extensions",
       "images": [],
       "lessons": [
@@ -5328,7 +5332,7 @@
     },
     {
       "key": "intro/chapter_29",
-      "title": "拡張ライブラリから機能拡張を追加する",
+      "title": "機能拡張ライブラリから機能拡張を追加する",
       "references": [
         "blocks/#palette-add-extension",
         "feature-map/#catalog",

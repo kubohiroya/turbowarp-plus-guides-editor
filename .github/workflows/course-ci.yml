@@ -43,6 +43,7 @@ jobs:
         run: |
           npm run check:talk
           npm run check:dsl
+          npm run check:glossary
       - name: Verify the checked-in SB3 and generated sources
         run: |
           git diff --exit-code -- story docs NOTICE.md

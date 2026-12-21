@@ -19,7 +19,7 @@ inlineStyles:
   important: {fontWeight: bold}
 variables:
   title: 機能拡張の取得元と実行条件を確認する
-  summary: 作品を開く際に、拡張の出所・読み込み状況・実行条件を確認できます。
+  summary: 作品を開く際に、機能拡張の出所・読み込み状況・実行条件を確認できます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -35,12 +35,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: もらった作品で、拡張の確認やエラーが出た。全部押していけばいい？
+        text: もらった作品で、機能拡張の確認やエラーが出た。全部押していけばいい？
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: 全部押すのはだめだよ。知らない拡張に「すべて有効にして実行」は選ばないで。今出ているのは取得の失敗かな、実行前の確認かな？
+        text: 全部押すのはだめだよ。知らない機能拡張に「すべて有効にして実行」は選ばないで。今出ているのは取得の失敗かな、実行前の確認かな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -59,19 +59,19 @@ scenes:
         styles: [pura]
         stableId: capability
         text:
-          - "作品を開くときに、拡張の"
+          - "作品を開くときに、機能拡張の"
           - span: {text: "出所・読み込み状況・実行条件", style: keyword}
           - "を確かめられるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 取得に失敗したら「もう一度試す」を押すか、「作品のプロパティ」の「作品の診断…」で、どこまで読み込めたか確かめよう。
+        text: 取得に失敗したら「もう一度試す」を押すか、「作品のプロパティ」（タイトルや作者の名前などの作品情報）の「作品の診断…」で、どこまで読み込めたか確かめよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 見慣れない拡張の確認画面が出たら、どこを見ればいい？
+        text: 見慣れない機能拡張の確認画面が出たら、どこを見ればいい？
         waitFor: advance
     - goto: practice
   practice:
@@ -89,7 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 確認画面で、拡張の取得元や製作者を読もう。分からない拡張は「機能拡張を個別に確認」で「動かさない」を選べるよ。
+        text: 確認画面で、機能拡張の取得元や製作者を読もう。分からない機能拡張は「機能拡張を個別に確認」で「動かさない」を選べるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -113,7 +113,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 取得失敗と実行前の確認は別なんだね。判断できない拡張は動かさないよ。
+        text: 取得失敗と実行前の確認は別なんだね。判断できない機能拡張は動かさないよ。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

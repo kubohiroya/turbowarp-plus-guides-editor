@@ -257,7 +257,7 @@ test('intro dialogue uses specific questions and takeaways rather than template 
 
 test('inline figures and emphasis preserve all 56 editorially reviewed source documents', async () => {
     if (course.id !== 'intro') return;
-    const baseline = await readJSON('verification/editorial-baseline-46.json');
+    const baseline = await readJSON('verification/editorial-baseline-glossary.json');
     const {document: combined} = combineCourse(course, lessons);
     assert.equal(Object.keys(baseline.hashes).length, 56);
     let figures = 0, spans = 0;
