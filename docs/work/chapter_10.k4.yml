@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 長いセリフと数値を入力
   summary: ブロックの引数に、長い文章や数値を入力できます。
@@ -55,7 +58,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: ブロックの引数に、長い文章や数値を入力できるよ。
+        text:
+          - "ブロックの"
+          - span: {text: "引数", style: keyword}
+          - "に、長い文章や数値を入力できるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

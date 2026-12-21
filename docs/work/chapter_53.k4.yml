@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: とびだすガイドで操作場所を確認する
   summary: 案内役スプライトを実際のエディター上に表示し、操作する場所を示せます。
@@ -55,7 +58,9 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 案内役のスプライトを実際のエディター上に出して、操作する場所を示せるよ。
+        text:
+          - span: {text: "案内役のスプライト", style: keyword}
+          - "を実際のエディター上に出して、操作する場所を示せるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

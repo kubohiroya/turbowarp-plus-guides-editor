@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 表示するブロックグループを選ぶ
   summary: 編集する対象ごとに、パレットに表示するブロックグループを選べます。
@@ -55,7 +58,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 編集する対象ごとに、パレットに表示するブロックグループを選べるよ。
+        text:
+          - "編集する対象ごとに、パレットに表示する"
+          - span: {text: "ブロックグループ", style: keyword}
+          - "を選べるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

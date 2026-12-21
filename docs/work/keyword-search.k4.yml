@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 作品全体からのキーワード検索
   summary: 作品全体の中で、指定したキーワードが使われている場所を探せます。
@@ -60,7 +63,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 「作品全体からのキーワード検索」では、入力したキーワードが使われている場所を、作品全体からまとめて探せるよ。
+        text:
+          - "「"
+          - span: {text: "作品全体からのキーワード検索", style: keyword}
+          - "」では、入力したキーワードが使われている場所を、作品全体からまとめて探せるよ。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
