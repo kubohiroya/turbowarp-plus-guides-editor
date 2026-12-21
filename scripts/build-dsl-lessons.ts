@@ -197,6 +197,7 @@ export async function buildDslLessons() {
                 const config = JSON.parse(line.slice(0, -marker.length));
                 if (guides.size) config.plusPresentation.guidePractices = Object.fromEntries(guides);
                 if (course.id === 'intro') {
+                    if (guides.size) config.plusPresentation.guideAutoPopout = true;
                     config.plusPresentation.lessonNavigation = {course: course.id, next: lessons[lastUnit + 1]?.entry.id ?? null};
                 }
                 return JSON.stringify(config) + marker;
