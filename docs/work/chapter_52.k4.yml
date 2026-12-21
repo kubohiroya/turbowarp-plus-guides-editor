@@ -71,7 +71,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 版名と遊び方（作品の操作方法）があると、受け取った人は以前の版と区別できるんだ。
+        text: 版名があると、受け取った人は以前の版と区別できるんだ。遊び方（どのキーやボタンで動かすか）も添えると、初めての人も迷わないよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -89,7 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: リリースは、配布する版を決めて、版名や変更説明と一緒に公開することだよ。公開せずに、配布するコミット、版名、作品ファイル、変更説明を考えることから始めよう。
+        text: リリースは、配布する版を決めて、版名や変更説明と一緒に公開することだよ。公開せずに、配布するコミット、版名、作品ファイル、変更説明、遊び方を考えることから始めよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -113,7 +113,7 @@ scenes:
         styles: [pura]
         anchor: check
         point: editor.fileMenu
-        text: たとえば版名は「v1.1.0」、説明は「星の数を5→6に変更」にできるね。「ファイル」→「リリース…」からGitHub Releasesを開いて、遊ぶ人向けのHTMLや編集用のSB3を添えよう。
+        text: たとえば版名は「v1.1.0」、説明は「星の数を5→6に変更」、遊び方は「gキーで星が並ぶ」にできるね。「ファイル」→「リリース…」からGitHub Releasesを開いて、遊ぶ人向けのHTMLや編集用のSB3を添えよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
