@@ -47,8 +47,17 @@ test('both indexes present the same GIFs and captions as the help dialog', async
 test('the same visual cues reach the conversation without replacing the search operation', () => {
     const cues = (id: string) => lessons.find(l => l.entry.id === id)!.manifest.sections
         .flatMap(section => section.steps).filter(step => step.point).map(step => [step.id, step.point]);
-    assert.deepEqual(cues('keyword-search'), [['open-search', 'project.search'], ['enter-keyword', 'project.search']]);
-    assert.deepEqual(cues('chapter_55'), [['entry', {block: 'call', input: 'count'}]]);
+    assert.deepEqual(cues('keyword-search'), [['open-search', 'project.search'], ['enter-keyword', 'project.search'],
+        ['verify-code', {block: 'change'}], ['related', 'code.find']]);
+    assert.deepEqual(cues('chapter_55'), [['prepare', {block: 'key'}], ['entry', {block: 'call', input: 'count'}]]);
+    // Only targets the guide registers today may be named; anything else would show as unavailable.
+    const known = new Set(['editor.fileMenu', 'editor.pair', 'editor.account', 'editor.greenFlag',
+        'sprite.list', 'project.search', 'code.find', 'code.workspace']);
+    const pointed = lessons.filter(l => cues(l.entry.id).length);
+    for (const lesson of pointed) for (const [, point] of cues(lesson.entry.id)) {
+        if (typeof point === 'string') assert.ok(known.has(point), lesson.entry.id + ': unknown guide target ' + point);
+    }
+    assert.equal(pointed.length, 36);
     const {practice} = lessons.find(l => l.entry.id === 'keyword-search')!.document.scenes;
     const open = practice.findIndex(step => step['Pura.say']?.anchor === 'open-search');
     assert.ok(open >= 0);
@@ -312,6 +321,8 @@ test('inline figures and emphasis preserve all 56 editorially reviewed source do
             for (const action of actions) {
                 const say = action['Pura.say'] ?? action['Moko.say'];
                 if (!say) continue;
+                // A point only moves the popout guide's arrow; the reviewed wording stays the same.
+                delete say.point;
                 const step = manifest.sections.find(s => s.id === scene)!.steps.find(s => s.id === say.anchor)!;
                 if (Array.isArray(say.text)) {
                     spans += say.text.filter(run => run.span).length;

@@ -65,6 +65,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
+        point: project.search
         text: 会話は「前」「次」やセクション見出しで移動できる。プラとモコも会話に合わせて移動するよ。エディターの検索欄やブロックは、自分で実際に操作できるんだ。
         waitFor: advance
     - Moko.say:
@@ -93,6 +94,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
+        point: project.search
         text: 「とびだすガイド」にチェックを入れて、「次」を押してみる。エディター上のプラとモコの位置と、会話の吹き出しを見比べてみるね。
         waitFor: advance
     - goto: more

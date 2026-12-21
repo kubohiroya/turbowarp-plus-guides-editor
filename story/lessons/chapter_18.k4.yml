@@ -83,6 +83,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
+        point: {block: key}
         text: 「関数練習」を自由配置で開いて、Gキーの処理を見つけよう。
         waitFor: advance
     - Pura.say:
@@ -93,6 +94,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
+        point: {block: key}
         text: 「gキーが押されたとき」のかたまりを右クリックして、個別の画面で開いてみるね。左に一覧、右にそのスクリプトだけが出るんだね。
         waitFor: advance
     - goto: more

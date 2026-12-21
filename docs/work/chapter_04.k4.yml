@@ -85,11 +85,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
+        point: sprite.list
         text: 左側にスプライト一覧を開いて、練習用の「関数練習」を探してみよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
+        point: sprite.list
         text: 左の一覧で名前を検索して、対象をクリックしよう。タブと左のアイコンで、コード・絵・音などを切り替えられるよ。
         waitFor: advance
     - Moko.say:
