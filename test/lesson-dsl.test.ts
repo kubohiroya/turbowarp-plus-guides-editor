@@ -142,6 +142,25 @@ test('shared practice blocks and broadcast receivers retain matching references 
     assert.equal(fixture.blocks.hat.next, 'send');
 });
 
+test('the intro URL ends after the first unit and the full catalog stays available', async () => {
+    if (course.id !== 'intro') return;
+    const {artifacts} = await readJSON('docs/work/dsl-build-manifest.json');
+    const launch = artifacts.at(-1);
+    assert.equal(launch.filename, 'plus-library-4.0.sb3');
+    assert.equal(launch.speeches, artifacts[0].speeches);
+    assert.equal(launch.sections, 4);
+    assert.equal(launch.operationWaits, 0);
+    const script = YAML.parse(await readFile(path.join(root, launch.source), 'utf8'));
+    assert.deepEqual(Object.keys(script.scenes), sectionIds.map(section => 'chapter_01__' + section));
+    assert.ok(script.scenes.chapter_01__more.at(-1)['Moko.say']);
+    assert.equal(script.variables.summary, lessons[0].manifest.summary);
+    const index = await readFile(path.join(root, 'docs/work/plus-library-index.html'), 'utf8');
+    assert.doesNotMatch(index, /全単元を続けて/);
+    for (const {entry} of lessons) assert.ok(index.includes(`data-project="${entry.id}-4.0.sb3"`));
+    const review = lessons[0].manifest.sections.at(-1).steps.at(-1);
+    assert.ok(review.links.some(link => link.url === 'index.html#chapter-02'));
+});
+
 test('every SB3 starts on practice blocks beside the stage and keeps its editable source', async () => {
     const build = await readJSON('docs/work/dsl-build-manifest.json');
     assert.equal(build.artifacts.length, lessons.length + 1);
@@ -177,11 +196,12 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
             speakers: [{target: 'Pura', name: 'プラ', side: 'left'}, {target: 'Moko', name: 'モコ', side: 'right'}]});
         const combined = sourceName === course.legacyName + '.k4.yml';
         const expected = {};
-        for (const {entry, manifest} of lessons) {
-            if (!combined && entry.id + '.k4.yml' !== sourceName) continue;
+        const included = lessons.filter(({entry}) => combined ?
+            Object.hasOwn(author.scenes, entry.id + '__motivation') : entry.id + '.k4.yml' === sourceName);
+        for (const {entry, manifest} of included) {
             const points = manifest.sections.flatMap(section => section.steps).map(step => step.point).filter(Boolean);
             if (!points.length) continue;
-            const first = lessons.find(other => other.manifest.sprite === manifest.sprite);
+            const first = included.find(other => other.manifest.sprite === manifest.sprite);
             const prefix = combined ? first.entry.id + ':' : '';
             const raw = unzipSync(await readFile(path.join(root, 'docs/talk-lessons', manifest.sprite)));
             const name = JSON.parse(strFromU8(raw['sprite.json'])).name;
