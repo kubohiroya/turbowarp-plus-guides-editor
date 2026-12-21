@@ -2,8 +2,8 @@
   "summary": {
     "sections": 130,
     "introduction": 56,
-    "specialists": 12,
-    "specialistUnits": 90,
+    "specialists": 13,
+    "specialistUnits": 96,
     "introLinked": 122,
     "legacyUnits": 15,
     "packages": 33,
@@ -19,7 +19,7 @@
     },
     "warnings": []
   },
-  "sourcesDigest": "67e809163304d0ae955c822a930af9816dd4cd973b41df5fa589e50470927883",
+  "sourcesDigest": "a683928ada0c80ab1b10f5544e5037931d41042c1a1dd3d29820e43cc744e655",
   "editorRevision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
   "publishedRevision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
   "specialistRevisions": [
@@ -46,6 +46,10 @@
     {
       "id": "debugging",
       "revision": "29316a2b4275a8ac77d54eb731d87466d2bdb2c0"
+    },
+    {
+      "id": "refactoring",
+      "revision": "65c6c8cc76fa9a5d98bb89bf2fac545ac474ddaf"
     },
     {
       "id": "state-design",
@@ -2512,7 +2516,9 @@
         "functions/functions-cohesion",
         "functions/functions-effects",
         "functions/functions-testing",
-        "functions/functions-refactor"
+        "functions/functions-refactor",
+        "refactoring/refactoring-extract",
+        "refactoring/refactoring-duplicate"
       ],
       "evidence": [
         {
@@ -2540,7 +2546,8 @@
         "en/call-graph-current.png"
       ],
       "lessons": [
-        "intro/chapter_19"
+        "intro/chapter_19",
+        "refactoring/refactoring-extract"
       ],
       "evidence": [
         {
@@ -2584,6 +2591,8 @@
       ],
       "lessons": [
         "intro/chapter_21",
+        "refactoring/refactoring-rename",
+        "refactoring/refactoring-move",
         "state-design/state-design-model",
         "state-design/state-design-scope",
         "state-design/state-design-lists",
@@ -2622,6 +2631,8 @@
       ],
       "lessons": [
         "intro/chapter_20",
+        "refactoring/refactoring-rename",
+        "refactoring/refactoring-steps",
         "events/events-entry",
         "events/events-message",
         "events/events-parallel",
@@ -3297,7 +3308,8 @@
       "en": "6.11 Find repeated scripts",
       "images": [],
       "lessons": [
-        "intro/chapter_16"
+        "intro/chapter_16",
+        "refactoring/refactoring-duplicate"
       ],
       "evidence": [
         {
@@ -3332,6 +3344,8 @@
         "debugging/debugging-repair",
         "debugging/debugging-regression",
         "debugging/debugging-handoff",
+        "refactoring/refactoring-move",
+        "refactoring/refactoring-steps",
         "events/events-entry",
         "events/events-message",
         "events/events-parallel",
@@ -4013,7 +4027,8 @@
       ],
       "lessons": [
         "intro/chapter_45",
-        "intro/chapter_55"
+        "intro/chapter_55",
+        "refactoring/refactoring-steps"
       ],
       "evidence": [
         {
@@ -4288,7 +4303,8 @@
         "git/git-remote",
         "git/git-pr-review",
         "git/git-pr-merge",
-        "git/git-publish-safely"
+        "git/git-publish-safely",
+        "refactoring/refactoring-steps"
       ],
       "evidence": [
         {
@@ -4628,7 +4644,8 @@
         "debugging/debugging-pause",
         "debugging/debugging-repair",
         "debugging/debugging-regression",
-        "debugging/debugging-handoff"
+        "debugging/debugging-handoff",
+        "refactoring/refactoring-baseline"
       ],
       "evidence": [
         {
@@ -6064,6 +6081,55 @@
         "blocks/",
         "search/#project-search",
         "testing/#workflow"
+      ]
+    },
+    {
+      "key": "refactoring/refactoring-baseline",
+      "title": "リファクタリング：先に確かめ方を用意する",
+      "references": [
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "refactoring/refactoring-rename",
+      "title": "リファクタリング：名前で意図を伝える",
+      "references": [
+        "sprites/#messages",
+        "sprites/#variable-pane"
+      ]
+    },
+    {
+      "key": "refactoring/refactoring-extract",
+      "title": "リファクタリング：かたまりを取り出す",
+      "references": [
+        "sprites/#call-graph",
+        "sprites/#functions"
+      ]
+    },
+    {
+      "key": "refactoring/refactoring-duplicate",
+      "title": "リファクタリング：まとめる重複・残す重複",
+      "references": [
+        "blocks/#duplicate-code",
+        "sprites/#functions"
+      ]
+    },
+    {
+      "key": "refactoring/refactoring-move",
+      "title": "リファクタリング：持ち主へ移す",
+      "references": [
+        "search/#project-search",
+        "sprites/#variable-pane"
+      ]
+    },
+    {
+      "key": "refactoring/refactoring-steps",
+      "title": "リファクタリング：小さく記録して進める",
+      "references": [
+        "git/#block-diff",
+        "github/#commit",
+        "search/#project-search",
+        "sprites/#messages"
       ]
     },
     {
