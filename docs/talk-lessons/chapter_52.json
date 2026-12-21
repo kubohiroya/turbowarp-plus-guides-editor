@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "作品の版を公開する",
+  "title": "作品のリリース版を公開する",
   "summary": "配布するコミットを決め、版名・変更説明と作品ファイルを公開できます。",
   "sections": [
     {
@@ -79,7 +79,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "配布するコミットを決めて、版名（配る版を区別するための名前。例：v1.1.0）や変更の説明と一緒に作品ファイルを公開できるよ。",
+          "text": "配布するコミットを決めて、版名や変更の説明と一緒に作品ファイルを公開できるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -89,6 +89,36 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "textRuns": [
+            {
+              "span": {
+                "text": "配布するコミット",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を決めて、",
+            {
+              "span": {
+                "text": "版名",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "や変更の説明と一緒に作品ファイルを公開できるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_52",
+            "alt": "作品のリリース版を公開する：公開するコミットを選ぶ → 版名・変更説明を付ける → 作品ファイルを配る",
+            "caption": "作品のリリース版を公開する",
+            "src": "assets/figure_chapter_52.svg"
           }
         },
         {
@@ -109,7 +139,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「作品の版を公開する」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "遊ぶ人に渡す版を決めたら、何を用意するの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +160,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この章では、遊ぶ人に配る版を決めて公開するよ。配る場所には、GitHub Releases（GitHubで版ごとにファイルを配るページ）が使えるんだ。",
+          "text": "リリースは、配布する版を決めて、版名や変更説明と一緒に公開することだよ。公開せずに、配布するコミット、版名、作品ファイル、変更説明を考えることから始めよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -210,7 +240,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "どのコミットを配ったか、版名と変更説明から分かるようにするんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -246,7 +276,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "作品の版を公開する",
+      "title": "作品のリリース版を公開する",
       "description": "配布するコミットを決め、版名・変更説明と作品ファイルを公開できます。",
       "src": "assets/diagram-chapter_52-0.gif",
       "captions": [
@@ -268,7 +298,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "作品の版を公開する（操作手順）",
+      "title": "作品のリリース版を公開する（操作手順）",
       "description": "配る版のコミットを確認する → その版のSB3やHTMLを試す → 変更説明と配布物をリリースにまとめる",
       "src": "assets/diagram-chapter_52-2.gif",
       "captions": [

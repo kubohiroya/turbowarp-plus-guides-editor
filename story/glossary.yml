@@ -106,7 +106,7 @@ terms:
     definition: ステージの上で動くキャラクターや物です。スプライトごとにコードや絵・音を持ちます。
     explained:
       - unit: chapter_01
-        line: check
+        line: entry
       - page: ""
         anchor: words
   - id: backdrop
@@ -131,7 +131,7 @@ terms:
     definition: 命令を表す部品です。組み合わせてコードを作ります。
     explained:
       - unit: chapter_02
-        line: block-explain
+        line: prepare
       - page: ""
         anchor: words
   - id: code
@@ -238,7 +238,7 @@ terms:
     definition: エディター全体のパネルの並べ方です。Plus標準配置と、Scratch に近い Scratch配置などがあり、操作の場所が違います。
     explained:
       - unit: chapter_03
-        line: check
+        line: capability
       - page: ""
         anchor: words
       - page: screen
@@ -250,6 +250,8 @@ terms:
       - スプライト一覧
     definition: 作品のスプライトとステージが並ぶ一覧です。ここで編集する対象を選びます。
     explained:
+      - unit: chapter_03
+        line: capability
       - unit: chapter_04
         line: capability
       - page: ""
@@ -302,6 +304,8 @@ terms:
       - 実行画面
     definition: 作品を動かして表示する画面（ステージ）です。
     explained:
+      - unit: chapter_03
+        line: example
       - unit: chapter_05
         line: capability
       - page: ""
@@ -447,6 +451,8 @@ terms:
       - コード(?:領域|画面)
     definition: 編集パネルの「コード」タブで、ブロックを置いてスクリプトを組み立てる場所です。何もないところを空白部分と呼びます。
     explained:
+      - unit: chapter_07
+        line: prepare
       - unit: chapter_13
         line: example
       - page: ""
@@ -727,7 +733,7 @@ terms:
     definition: TurboWarpの作品を、ブラウザーで開けるHTMLファイルなどに書き出すツールです。
     explained:
       - unit: chapter_27
-        line: example-packager
+        line: example
       - unit: chapter_41
         line: entry
       - page: sprites
@@ -742,7 +748,7 @@ terms:
     definition: Webページを書くための言語、またはその形式のファイルです。ブラウザーで開けます。
     explained:
       - unit: chapter_27
-        line: example-packager
+        line: example
       - unit: chapter_41
         line: capability
       - unit: chapter_52
@@ -757,7 +763,7 @@ terms:
     definition: この講座で、プラとモコの会話を進めるための教材の部分です。
     explained:
       - unit: chapter_02
-        line: block-explain
+        line: prepare
       - page: screen
         anchor: extension-controls
   - id: extension-library
@@ -909,7 +915,7 @@ terms:
     definition: 実行がそのブロックに来たら一時停止するよう付けておく印です。
     explained:
       - unit: chapter_34
-        line: debugger-terms
+        line: entry
       - page: screen
         anchor: debugger
       - page: blocks
@@ -995,7 +1001,7 @@ terms:
     definition: パソコンにインストールして使うエディターです。ブラウザー版とできることが一部違います。
     explained:
       - unit: chapter_37
-        line: rename-explain
+        line: check
       - page: ""
         anchor: words
   - id: github
@@ -1006,7 +1012,7 @@ terms:
     definition: Git のリポジトリをインターネット上で保管・共有するサービスです。
     explained:
       - unit: chapter_37
-        line: rename-explain
+        line: check
       - page: ""
         anchor: words
   - id: restore-point
@@ -1061,7 +1067,7 @@ terms:
     definition: 作品を人に見せるときの名前です。保存用の名前とは別に付けます。
     explained:
       - unit: chapter_37
-        line: rename-explain
+        line: check
       - unit: chapter_39
         line: example
       - page: save
@@ -1214,7 +1220,7 @@ terms:
     definition: 今の版を保ったまま、別の変更を独立して試すための作業の流れです。
     explained:
       - unit: chapter_45
-        line: branch-explain
+        line: entry
       - unit: chapter_47
         line: capability
       - page: ""
@@ -1229,7 +1235,7 @@ terms:
     definition: リポジトリの基本となるブランチの名前です。
     explained:
       - unit: chapter_45
-        line: branch-explain
+        line: entry
       - page: ""
         anchor: words
   - id: local
@@ -1251,7 +1257,7 @@ terms:
     definition: 変更内容をGitの履歴に1つの記録として残すことです。
     explained:
       - unit: chapter_45
-        line: commit-explain
+        line: entry
       - page: ""
         anchor: words
       - page: github
@@ -1264,7 +1270,7 @@ terms:
     definition: GitHubが用意する、返信を受け付けない代わりのメールアドレスです。本当のメールアドレスを公開せずにコミットできます。
     explained:
       - unit: chapter_46
-        line: noreply-explain
+        line: check
       - page: github
         anchor: commit-author
   - id: push
@@ -1296,7 +1302,7 @@ terms:
     definition: GitHubにある新しい履歴を調べて手元に取ってくることです。手元のファイルはまだ変えません。
     explained:
       - unit: chapter_49
-        line: sync-explain
+        line: capability
       - unit: chapter_49
         line: entry
       - unit: chapter_49
@@ -1314,7 +1320,7 @@ terms:
     definition: GitHubにある新しい履歴を、手元のブランチとファイルに取り込むことです。
     explained:
       - unit: chapter_49
-        line: sync-explain
+        line: capability
       - unit: chapter_49
         line: entry
       - page: ""
@@ -1352,7 +1358,7 @@ terms:
     definition: 使っている人が本人であることを確かめ、エディターがGitHubを使えるように許可する手続きです。
     explained:
       - unit: chapter_48
-        line: auth-explain
+        line: entry
       - page: screen
         anchor: pair-programming
   - id: github-desktop
@@ -1363,7 +1369,7 @@ terms:
     definition: GitHubが提供する、パソコンでGitの操作をするためのアプリです。
     explained:
       - unit: chapter_49
-        line: desktop-explain
+        line: check
       - page: git
         anchor: github-sync
   - id: pull-request
@@ -1401,7 +1407,7 @@ terms:
     definition: あるブランチの変更を別のブランチに取り込むことです。
     explained:
       - unit: chapter_50
-        line: example-merge
+        line: example
       - page: ""
         anchor: words
   - id: merge-target
@@ -1469,7 +1475,7 @@ terms:
     definition: TurboWarp由来の、エディターに機能を追加する仕組みです。設定から有効・無効を切り替えられます。
     explained:
       - unit: chapter_34
-        line: debugger-terms
+        line: entry
       - unit: chapter_56
         line: example
       - page: ""
@@ -1599,7 +1605,7 @@ terms:
     definition: GitHubなど、手元の端末の外にあるリポジトリのことです。
     explained:
       - unit: chapter_49
-        line: remote-explain
+        line: entry
       - page: open
         anchor: start
       - page: git
@@ -1612,7 +1618,7 @@ terms:
     definition: エディターの中で、手元のリポジトリの変更と履歴を確かめ、コミットなどを行うパネルです。
     explained:
       - unit: chapter_45
-        line: commit-explain
+        line: entry
       - page: open
         anchor: start
       - page: git
@@ -2324,6 +2330,8 @@ terms:
       - 文字列
     definition: 文字を並べたひとまとまりのデータです。数ではなく文字として扱われます。
     explained:
+      - unit: chapter_10
+        line: prepare
       - unit: chapter_25
         line: capability
       - page: ""

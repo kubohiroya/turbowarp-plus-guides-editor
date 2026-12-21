@@ -2,17 +2,17 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>機能ガイド — TurboWarp-Plus-Editor</title>
-<meta name="description" content="TurboWarp Plusで作品を開き、画面を整え、ブロックや文書を検索・編集し、Gitで管理して保存・配布するまでの機能ガイド。分野別の14ページで構成。">
+<title>機能ガイド — TurboWarp Plus Editor</title>
+<meta name="description" content="TurboWarp Plusで作品を開き、画面を整え、ブロックや文書を検索・編集し、Gitで管理して保存・配布するまでの機能ガイド。分野別の15ページで構成。">
 <link rel="stylesheet" href="guide.css">
 <link rel="alternate" hreflang="en" href="index.en.html">
 </head>
 <body>
-<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
+<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="eyebrow">機能ガイド · 2026年11月27日更新 · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
-<h1>TurboWarp Plusで作品をつくる</h1>
-<p class="lead">作品を開くところから、画面の整理、編集、保存、共同での開発、動作の確認、操作を案内する教材づくりまで、14分野に分けて操作を紹介します。はじめての方は、まず次の「このガイドで使うことば」に目を通してください。</p>
+<h1>TurboWarp Plus Editorで作品をつくる</h1>
+<p class="lead">作品を開くところから、画面の整理、作品と文書の編集、保存と共同での開発、動作の確認、操作を案内する教材づくり、二人での作業まで、15分野に分けて操作を紹介します。はじめての方は、まず次の「このガイドで使うことば」に目を通してください。</p>
 <section id="words" class="words">
 <h2>このガイドで使うことば</h2>
 <p>各分野のページは、ここにあることばを知っている前提で書いています。ことばの一覧と、講座で説明している場面は<a href="../glossary.html">用語索引</a>から探せます。</p>
@@ -48,7 +48,7 @@
 <dt><dfn data-glossary id="dfn-argument"><a class="term" data-glossary href="../glossary.html#term-argument" title="索引：引数">引数</a></dfn></dt><dd>ブロックを使うときに渡す値を入れる欄です。</dd>
 <dt><dfn data-glossary id="dfn-message"><a class="term" data-glossary href="../glossary.html#term-message" title="索引：メッセージ（送る・受け取る）">メッセージ</a></dfn></dt><dd>スプライトやステージの間で合図を送り、受け取ったスクリプトを動かす仕組みです。</dd>
 <dt><dfn data-glossary id="dfn-sprite-clone"><a class="term" data-glossary href="../glossary.html#term-sprite-clone" title="索引：クローン（スプライトの分身）">クローン</a></dfn></dt><dd>作品の実行中に作る、スプライトの分身です。</dd>
-<dt><dfn data-glossary id="dfn-extension"><a class="term" data-glossary href="../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a></dfn></dt><dd>ペンや音楽のように、作品に追加して使うブロックのまとまりです。<dfn data-glossary id="dfn-screen-layout"><a class="term" data-glossary href="../glossary.html#term-screen-layout" title="索引：画面配置（Plus標準配置・Scratch配置）">Scratch配置</a></dfn>ではブロック<dfn data-glossary id="dfn-palette"><a class="term" data-glossary href="../glossary.html#term-palette" title="索引：パレット（ブロックパレット）">パレット</a></dfn>左下の「拡張機能を追加」ボタン、Plus標準配置では横型パレット末尾の ▼ の「機能拡張を追加」から追加します。Scratchから引き継いだ表示では「拡張機能」と書かれていますが、同じものです。</dd>
+<dt><dfn data-glossary id="dfn-extension"><a class="term" data-glossary href="../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a></dfn></dt><dd>ペンや音楽のように、作品に追加して使うブロックのまとまりです。<dfn data-glossary id="dfn-screen-layout"><a class="term" data-glossary href="../glossary.html#term-screen-layout" title="索引：画面配置（Plus標準配置・Scratch配置）">Scratch配置</a></dfn>ではブロック<dfn data-glossary id="dfn-palette"><a class="term" data-glossary href="../glossary.html#term-palette" title="索引：パレット（ブロックパレット）">パレット</a></dfn>左下の「拡張機能を追加」ボタン、Plus標準配置では横型パレット末尾の ▼ の「機能拡張を追加」から追加します。Scratchから引き継いだ表示では「機能拡張」と書かれていますが、同じものです。</dd>
 <dt><dfn data-glossary id="dfn-catalog"><a class="term" data-glossary href="../glossary.html#term-catalog" title="索引：カタログ">カタログ</a></dfn></dt><dd>追加できる機能拡張やフォントを選ぶための一覧です。</dd>
 <dt><dfn data-glossary id="dfn-addon"><a class="term" data-glossary href="../glossary.html#term-addon" title="索引：アドオン">アドオン</a></dfn></dt><dd>エディターに機能を足す追加部品です。作品ではなくエディターの側に入ります。</dd>
 </dl>
@@ -90,9 +90,10 @@
 </dl>
 </section>
 <section id="about">
+<h2>このガイドについて</h2>
 <p><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja">日本語でエディターを開く</a> · <a href="sb3-compatibility.md">Scratch・TurboWarpのSB3互換性と機能一覧（Markdown）</a> · <a href="images/capture.json">掲載画面の撮影条件</a> · <a href="../glossary.html">用語索引</a></p>
 <p><a class="term" data-glossary href="../glossary.html#term-scratch" title="索引：Scratch">Scratch</a> 3と標準TurboWarpで保存した<a class="term" data-glossary href="../glossary.html#term-sb3" title="索引：SB3">SB3</a>は、どちらも<a class="term" data-glossary href="../glossary.html#term-turbowarp-plus" title="索引：TurboWarp Plus">TurboWarp Plus</a> Editorで開けます。Plusがエディターに組み込んだ機能の一部は、作品が読み込む<a class="term" data-glossary href="../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>（ScratchやTurboWarpの機能拡張）や、その機能拡張用のデータがないと使えません。</p>
-<p class="guide-note">利用できる操作は配置・ブラウザー・対応する機能拡張によって異なります。「開発中」「試作」の項目は本文に記した範囲で利用してください。2026年11月27日の増補で実装と接続を照合しました。図<a class="term" data-glossary href="../glossary.html#term-version" title="索引：版">版</a>の撮影条件と照合元、エディターに含まれる<a class="term" data-glossary href="../glossary.html#term-addon" title="索引：アドオン">アドオン</a>や<a class="term" data-glossary href="../glossary.html#term-catalog" title="索引：カタログ">カタログ</a>の一覧は<a href="feature-map/">機能索引と利用条件</a>から確認できます。</p>
+<p class="guide-note">このガイドでは、<a class="term" data-glossary href="../glossary.html#term-github-pages" title="索引：GitHub Pages">GitHub Pages</a>の公開Web版を「<a class="term" data-glossary href="../glossary.html#term-published-editor" title="索引：公開版とGitHub接続付きのエディター">公開版</a>」、<a class="term" data-glossary href="../glossary.html#term-github" title="索引：GitHub">GitHub</a>への接続先を設定したWeb版や対応する<a class="term" data-glossary href="../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a>版を「GitHub接続付きのエディター」と呼びます。利用できる操作は配置・ブラウザー・対応する機能拡張によって異なります。「開発中」「試作」の項目は本文に記した範囲で利用してください。2026年11月27日の増補で実装と接続を照合しました。図<a class="term" data-glossary href="../glossary.html#term-version" title="索引：版">版</a>の撮影条件と照合元、エディターに含まれる<a class="term" data-glossary href="../glossary.html#term-addon" title="索引：アドオン">アドオン</a>や<a class="term" data-glossary href="../glossary.html#term-catalog" title="索引：カタログ">カタログ</a>の一覧は<a href="feature-map/">機能索引と利用条件</a>から確認できます。</p>
 <p><strong>今回の照合先は公開Web版 0.4.6（<code>25655d4</code>）です。</strong> 手順は<a class="term" data-glossary href="../glossary.html#term-screen-layout" title="索引：画面配置（Plus標準配置・Scratch配置）">Plus標準配置</a>を基準にしています。図版はそれぞれの撮影時点の画面です。</p>
 </section>
 <nav class="page-toc" aria-label="やりたいことから探す"><h2 id="quick-start">やりたいことから探す</h2><ol>
@@ -139,6 +140,7 @@
 <li><a href="screen/#sprite-restore">複数の削除済みスプライトを復元する</a></li>
 <li><a href="screen/#ai-agents">AIサービス・対応アプリを開く</a></li>
 <li><a href="screen/#debugger">デバッガーでスクリプトを調べる</a></li>
+<li><a href="screen/#code-menu">「コード」メニューで見え方を変える</a></li>
 </ol>
 </section>
 <section class="topic-card" id="topic-sprites">
@@ -197,6 +199,7 @@
 <li><a href="blocks/#clean-up-comments">コメントを含めて整理する</a></li>
 <li><a href="blocks/#palette-add-extension">パレットから機能拡張を追加する</a></li>
 <li><a href="blocks/#copy-palette-groups">コピー先で使うブロックグループを表示する</a></li>
+<li><a href="blocks/#duplicate-code">重複コードを検索する</a></li>
 </ol>
 </section>
 <section class="topic-card" id="topic-search">
@@ -217,6 +220,7 @@
 <li><a href="documents/#yaml-tabs">作品内YAMLをタブに開いてコードと並べる</a> <span class="badge">一部の機能拡張で利用可能</span></li>
 <li><a href="documents/#asset-preview">素材を見たり再生したりして選ぶ</a> <span class="badge">一部の機能拡張で利用可能</span></li>
 <li><a href="documents/#runtime">場面や動作をプレビューしてから反映する</a> <span class="badge">一部の機能拡張で利用可能</span></li>
+<li><a href="documents/#actor-state">スプライトの状態を保存し、場面の初めに戻す</a></li>
 </ol>
 </section>
 <section class="topic-card" id="topic-reuse">
@@ -282,6 +286,20 @@
 <li><a href="editor-guide/#blocks">案内を表示し、操作を待つ</a></li>
 <li><a href="editor-guide/#results">完了・中断・利用不可を分ける</a></li>
 <li><a href="editor-guide/#editing">編集・デバッガー・保存・Gitと併用する</a></li>
+</ol></section>
+<section class="topic-card" id="topic-pair"><h3><a href="pair/">15. 二人で作業し、アカウントを管理する</a></h3><p>同じ画面で役割を交代し、誰の名前で変更を記録し、誰がGitHubへ送るかを確認します。</p><ol>
+<li><a href="pair/#start">二人で同じ作品を開く</a></li>
+<li><a href="pair/#accounts">一人で使うときも、右上でアカウントを選ぶ</a></li>
+<li><a href="pair/#identity">再接続するときに本人を確かめる</a></li>
+<li><a href="pair/#roles">操作する人と確認する人を決める</a></li>
+<li><a href="pair/#switch">変更の扱いを決めて交代する</a></li>
+<li><a href="pair/#representative">代表者の候補を確かめる</a></li>
+<li><a href="pair/#commit">共同コミットの本文を確認する</a></li>
+<li><a href="pair/#push">送信前に相手先と権限を確認する</a></li>
+<li><a href="pair/#timeline">作業区間とメモを振り返る</a></li>
+<li><a href="pair/#privacy">書き出す前に個人情報を確認する</a></li>
+<li><a href="pair/#signout">共有端末で接続を終了する</a></li>
+<li><a href="pair/#limits">利用環境を確認する</a></li>
 </ol></section>
 </div>
 <h2 id="comparison">標準のTurboWarpに加わる機能</h2>

@@ -14,9 +14,12 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
-  title: フォルダと外部編集を見る
-  summary: 作品フォルダのファイルと外部変更を確認し、編集内容の競合を扱えます。
+  title: 作品フォルダの外部変更を確認する
+  summary: 作品フォルダのファイルと外部変更を確認し、編集内容の衝突を扱えます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -55,7 +58,16 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 作品フォルダのファイルと外部の変更を確かめて、編集内容の競合（同じ所を別々に変えて、どちらを残すか決められない状態）にも対処できるよ。
+        text:
+          - "作品フォルダのファイルと"
+          - span: {text: "外部の変更", style: keyword}
+          - "を確かめて、編集内容の"
+          - span: {text: "衝突", style: keyword}
+          - "にも対処できるよ。"
+        figure:
+          asset: figure_chapter_44
+          alt: "作品フォルダの外部変更を確認する：Editor内の未保存の編集 → 外部で変更されたファイル → 比較して取り込む内容を選ぶ"
+          caption: "作品フォルダの外部変更を確認する"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -65,7 +77,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「フォルダと外部編集を見る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 別のツールでファイルを編集したら、エディターではどこで分かるの？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,7 +90,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この章では、作品フォルダに入っているファイルを、エディターとVS Codeの両方から見るよ。作品フォルダに保存した作品を開いておこう。
+        text: 練習用のプロジェクトフォルダを使おう。外で編集する前にエディターで保存してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -101,18 +113,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: そのまま保存する前に、「比較して選ぶ…」で外での変更と見比べよう。外で編集する前に、エディターで保存しておくのもコツだよ。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: check-reload
-        text: スプライトや素材まで変わったときは「作品全体を再読み込み」を押そう。VS Codeで開く入口は、使う環境によって違うよ。
+        text: そのまま保存する前に、「比較して選ぶ…」で外での変更と見比べよう。外で編集する前に、エディターで保存しておくのもコツだよ。スプライトや素材まで変わったときは「作品全体を再読み込み」を押そう。VS Codeで開く入口は、使う環境によって違うよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 外部変更があれば、古いタブの内容で上書きしないように確認してから反映するんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
@@ -122,6 +129,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_44:
+    kind: image
+    file: figures/chapter-44.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

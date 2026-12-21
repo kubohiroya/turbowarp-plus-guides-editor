@@ -14,9 +14,12 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
-  title: 画面の地図を覚える
-  summary: メニューと編集パネルから、目的の操作を選べます。
+  title: エディターの画面構成を知る
+  summary: メニュー、検索欄、スプライト一覧、編集パネルなどの位置と役割を確認します。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -32,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: スプライトや設定が、Scratchで見慣れた場所にないぞ。
+        text: Scratchとは画面の配置が違うね。スプライトや設定はどこにあるの？
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -55,17 +58,29 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: メニューと編集パネル（選んだスプライトやステージのコード・絵・音を編集する場所）から、目的の操作を選べるよ。
+        text:
+          - "画面のパネルの並べ方（画面配置）には、Plus標準配置と、Scratchに近いScratch配置があるよ。"
+          - "Plus標準配置では、上に"
+          - span: {text: "メニューと検索欄", style: keyword}
+          - "、左に"
+          - span: {text: "スプライト一覧", style: keyword}
+          - "（作品のスプライトとステージが並ぶ一覧）、中央に"
+          - span: {text: "編集パネル", style: keyword}
+          - "があるよ。画面構成図は機能ガイドでも確認できるよ。"
+        figure:
+          asset: figure_chapter_03
+          alt: "Plus標準配置の画面構成。ロゴ、メニュー、検索欄、スプライト一覧、編集タブ、ブロックパレット、編集パネル、実行画面ボタン。"
+          caption: "エディターの画面構成を知る"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 左上のロゴから、言語・テーマ・動作設定を開けるよ。表示を変えても、作品のコードはそのままなんだ。
+        text: 左上のロゴから言語・テーマ・動作設定を開けるよ。中央の編集パネルはコードや絵、音を編集する場所。右上の「実行画面を開く」から、作品を動かして表示する実行画面も開けるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「画面の地図を覚える」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: まずどの場所から確かめればいい？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,17 +93,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この章では、エディターの画面を上から順に見ていくよ。メニューを開いて閉じるだけなら、作品は変わらないから安心してね。
+        text: まずPlus標準配置を見よう。機能ガイドや会話ガイドの画面構成図と、今使っているエディターを見比べてね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 最上段の左に「ファイル」「編集」、真ん中に「検索」欄があるよ。左の一覧で、編集するスプライトを選ぼう。
+        text: 上段の「ファイル」「編集」と検索欄を探そう。次に左の一覧から「関数練習」を選び、中央のタブに名前が表示されるか確かめてね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: タブの名前を見て、どのスプライトのコードを開いているか確かめてみるね。
+        text: 左上のロゴから設定を見てみるね。閉じたら「関数練習」を選んで、中央のタブと右上の実行画面ボタンも探してみよう。
         waitFor: advance
     - goto: more
   more:
@@ -101,13 +116,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 画面のパネルの並べ方には、Plus標準配置と、Scratchに近いScratch配置があって、操作の場所が違うよ。慣れた配置で開く方法は機能ガイドで確認できる。
+        text: Plus標準配置とScratch配置では操作の場所が違うよ。この単元ではPlus標準配置を使って説明しているんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 上のメニューは作品や設定の操作、左の一覧は編集するスプライトやステージの選択、中央のタブは選んだ対象の編集に使うんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
@@ -117,6 +132,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_03:
+    kind: image
+    file: figures/chapter-03.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

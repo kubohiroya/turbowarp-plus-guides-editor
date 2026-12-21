@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reuse scripts and assets — Feature guide — TurboWarp-Plus-Editor</title>
+<title>Reuse scripts and assets — Feature guide — TurboWarp Plus Editor</title>
 <meta name="description" content="How to transfer scripts and the stage to another project in TurboWarp Plus, and how to add bundled assets as backdrops, costumes, and sounds.">
 <link rel="stylesheet" href="../guide.css">
 <link rel="alternate" hreflang="ja" href="index.html">
 </head>
 <body>
-<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
+<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../index.en.html">Feature guide</a> › 9. Reuse scripts and assets · <a href="index.html" hreflang="ja" lang="ja">日本語</a></p>
-<p class="eyebrow">Feature guide 9/14 · Updated November 27, 2026</p>
+<p class="eyebrow">Feature guide 9/15 · Updated November 27, 2026</p>
 <h1>Reuse scripts and assets</h1>
 <p class="lead">Move scripts and the Stage to another project with files or copy and paste, and use an extension's bundled assets as ordinary assets.</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">Choose a Pura and Moko lesson (Japanese)</a></p>
 <nav class="topic-nav" aria-label="Feature guide topics">
@@ -30,6 +30,7 @@
 <li><a href="../github/index.en.html">Develop on GitHub</a></li>
 <li><a href="../testing/index.en.html">Test projects</a></li>
 <li><a href="../editor-guide/index.en.html">Editor Guide</a></li>
+<li><a href="../pair/index.en.html">Pair work and accounts</a></li>
 </ul>
 <p><a href="../feature-map/index.en.html">Feature directory and availability</a></p>
 </nav>
@@ -48,7 +49,7 @@
 <p>TurboWarp Plus Editor does not have the Backpack found at the bottom of the Scratch editor. To reuse scripts, copy and paste them or export and import them as .blocks3 files. You can move the stage to another project as .stage3, and a whole sprite as .sprite3.</p>
 <p>Right-click a block in the script you want to move and choose "Save Stack to File…" or "Copy Whole Stack". Both act on the whole connected group of blocks that contains the block you right-clicked. In the destination, right-click empty space in the code area and choose "Load from File…" for a file or "Paste" for copied content. You can also copy and paste with the <a href="../screen/index.en.html#edit-menu">"Edit" menu</a> or ⌘C / ⌘V (Ctrl+C / Ctrl+V on Windows).</p>
 <p>If you only need to move a script to another sprite in the same project, you can also put two code tabs side by side and drag the blocks into the other code area to copy them (<a href="../blocks/index.en.html#arrange">Rearrange code and copy it to another sprite</a>).</p>
-<figure class="guide-detail"><a href="../images/en/block-context-menu.png"><img src="../images/en/block-context-menu.png" width="640" height="480" alt="The context menu for a hat block: Add Comment, Cut This Block Only, Duplicate, Copy This Block Only, Copy From Here Down, Copy Whole Stack, Save Stack to File…, Tidy Up, Leaving Room Below This Stack, Fold, and Delete Block, grouped by kind of operation." loading="lazy"></a><figcaption>The context menu for a block. "Save Stack to File…" has a downward arrow and "Delete Block" a trash can icon.</figcaption></figure>
+<figure class="guide-detail"><a href="../images/en/block-context-menu.png"><img src="../images/en/block-context-menu.png" width="533" height="424" alt="The context menu for a hat block: Add Comment, Cut This Block Only, Duplicate, Copy This Block Only, Copy From Here Down, Copy Whole Stack, Save Stack to File…, Tidy Up, Leaving Room Below This Stack, Fold, and Delete Block, grouped by kind of operation." loading="lazy"></a><figcaption>The context menu for a block. "Save Stack to File…" has a downward arrow and "Delete Block" a trash can icon.</figcaption></figure>
 <ul><li><strong>.blocks3</strong> contains the script along with the custom blocks, variables, lists, messages, and extensions it uses.</li><li>Between editor windows opened from the same site (the same origin), you can copy and paste without granting access to the OS clipboard. To paste into an editor opened from a different site, you need a supported browser and permission to read the clipboard.</li><li><strong>.stage3</strong>: In the <a href="../screen/index.en.html#layout">Plus layout</a>, right-click the "Stage" tile and choose "Export Stage"; in the Scratch layout, right-click the stage to export it. Import it in the Scratch layout by choosing "Import Stage (add)" from the backdrop's "Choose a Backdrop" menu. The context menu of the "Stage" tile in the Plus layout has no import item. The backdrops, sounds, and scripts are added to the current stage.</li><li>If the destination has a variable or list with the same name, scope, and type, the destination's item and its value are used. Custom blocks and assets whose names collide are renamed as needed. Backdrop and sound names given to a block argument through an operator or a variable are not rewritten to match the destination.</li><li>Whether an extension can run depends on the destination's settings and approvals.</li></ul>
 <p><a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/docs/script-stage-transfer.md">Transfer specification</a></p>
 

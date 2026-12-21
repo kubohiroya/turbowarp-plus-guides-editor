@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: コードとコメントを整える
   summary: コードとコメントを整列できます。関係に沿った再配置は、確定前にプレビューできます。
@@ -55,7 +58,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: コードとコメントを整列できるよ。関係に沿った再配置は、確定する前にプレビューできるんだ。
+        text:
+          - "コードとコメントを"
+          - span: {text: "整列", style: keyword}
+          - "できるよ。関係に沿った再配置は、確定する前に"
+          - span: {text: "プレビュー", style: keyword}
+          - "できるんだ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -65,7 +73,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「コードとコメントを整える」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 今のコードを整列したり、関係に沿って並べ直したりするには？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,7 +86,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この単元では、練習用スプライト「関数練習」のコードとコメントを並べ直すよ。並べ直しても、元に戻す操作で戻せるから安心してね。
+        text: 「関数練習」の自由配置を開いて、整列前のスクリプトやコメントを見ておこう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -107,7 +115,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 再配置はプレビューで確かめてから決められるし、配置と実行順は別なんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

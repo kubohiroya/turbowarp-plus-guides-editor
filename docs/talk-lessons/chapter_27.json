@@ -79,7 +79,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "ペイント（絵を描いたり直したりする画面）で、Webフォント（インターネットから読み込むフォント）と代替フォント（読み込めないときに代わりに使うフォント）を設定できるよ。",
+          "text": "ペイントで、Webフォントと代替フォントを設定できるよ。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -89,27 +89,43 @@
               "target": "sprite.list",
               "side": "bottom"
             }
+          },
+          "textRuns": [
+            "ペイントで、",
+            {
+              "span": {
+                "text": "Webフォント",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "と",
+            {
+              "span": {
+                "text": "代替フォント",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を設定できるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_27",
+            "alt": "文字にWebフォントを使う：Webフォント：使える文字 → 代替フォント：使えない場合",
+            "caption": "文字にWebフォントを使う",
+            "src": "assets/figure_chapter_27.svg"
           }
         },
         {
           "id": "example",
           "actor": "pura",
-          "text": "選べるWebフォントの一覧は欧文（英語などのアルファベット）用だから、日本語の文字には効かないこともあるよ。",
-          "placement": {
-            "pura": {
-              "target": "sprite.list",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "sprite.list",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "example-packager",
-          "actor": "pura",
-          "text": "作品をWebページ（HTML：ブラウザーで開けるファイル）として書き出す道具を、Packagerというよ。Packagerで書き出した作品では、いつも代替フォントになるよ。",
+          "text": "選べるWebフォントの一覧は欧文（英語などのアルファベット）用だから、日本語の文字には効かないこともあるよ。作品をWebページ（HTML：ブラウザーで開けるファイル）として書き出す道具を、Packagerというよ。Packagerで書き出した作品では、いつも代替フォントになるよ。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -124,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「文字にWebフォントを使う」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "ペイントでWebフォントと代替フォントを選ぶには？",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -145,7 +161,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この単元では、ペイントで文字を書いてWebフォントを設定するよ。練習用スプライト「関数練習」のコスチュームで試そう。練習用だから、絵を変えても大丈夫だよ。",
+          "text": "練習用のコピーでコスチュームを開き、文字を選ぶか新しく入力しよう。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -221,7 +237,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "フォントを読み込めない場合も、代替フォントで文字が読めるか確かめるんだね。",
           "placement": {
             "pura": {
               "target": "sprite.list",

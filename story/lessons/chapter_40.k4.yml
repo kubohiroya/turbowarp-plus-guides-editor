@@ -14,8 +14,11 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
-  title: 作品に入れるデータを選ぶ
+  title: 作品へのデータの同梱と外部参照を選ぶ
   summary: 機能拡張や素材を作品に含めるか参照するかを選び、必要な環境を確認できます。
   motivation_title: 動機
   feature_title: 機能
@@ -55,7 +58,14 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 機能拡張や素材を、作品に含める（作品のファイルに同梱する）か、参照する（ネット上から読み込む）かを選んで、開くのに必要な環境を確かめられるよ。
+        text:
+          - "機能拡張や素材を作品に"
+          - span: {text: "含めるか参照するか", style: keyword}
+          - "を選んで、必要な環境を確かめられるよ。"
+        figure:
+          asset: figure_chapter_40
+          alt: "作品へのデータの同梱と外部参照を選ぶ：同梱：データを作品に含める → 参照：外部から取得する"
+          caption: "作品へのデータの同梱と外部参照を選ぶ"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -65,7 +75,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「作品に入れるデータを選ぶ」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: ネットにつながらない場所でも使えるか、どう確かめればいい？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,7 +88,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この単元では、この教材の作品に入っている機能拡張や素材の置き方を確かめるよ。画面を開いて見るだけなら、作品は変わらないよ。
+        text: 機能拡張や素材を使う練習用作品で、格納方式を確認しよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -107,7 +117,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 作品に含めたデータと外部から取得するデータを区別して、配布先と同じ条件で再生を試すんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
@@ -117,6 +127,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_40:
+    kind: image
+    file: figures/chapter-40.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

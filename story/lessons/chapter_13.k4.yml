@@ -14,8 +14,11 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
-  title: 別作品へコードや背景を渡す
+  title: コードやステージを別の作品で再利用する
   summary: スクリプトやステージの素材をファイルに書き出し、別作品へ渡せます。
   motivation_title: 動機
   feature_title: 機能
@@ -55,22 +58,20 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: スクリプトやステージの素材をファイルに書き出して、別作品へ渡せるよ。
+        text:
+          - "スクリプトやステージの素材を"
+          - span: {text: "ファイルに書き出して", style: keyword}
+          - "、別作品へ渡せるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: コピーと貼り付けでも渡せるよ。同じブラウザーで開いた作品同士なら、ブロックを右クリックして「このスクリプトをコピー」、移す先のコード領域（スクリプトを置いて組み立てる場所）の空白部分を右クリックして「貼り付け」だよ。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: example-file
-        text: 別のブラウザーやパソコンの作品へ渡すときや、あとで使うために取っておくときは、ファイルに書き出す方法を使おう。
+        text: コピーと貼り付けでも渡せるよ。同じブラウザーで開いた作品同士なら、ブロックを右クリックして「このスクリプトをコピー」、移す先のコード領域（スクリプトを置いて組み立てる場所）の空白部分を右クリックして「貼り付け」だよ。別のブラウザーやパソコンの作品へ渡すときや、あとで使うために取っておくときは、ファイルに書き出す方法を使おう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「別作品へコードや背景を渡す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 必要な処理だけ別の作品へ渡すには、どうするの？
         waitFor: advance
     - goto: practice
   practice:
@@ -83,12 +84,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この章では、練習用スプライト「関数練習」の「星を並べる」処理を例に、別の作品へ渡す方法を選ぶよ。読み込みを試すときは、移す先の作品を先に保存してね。
+        text: 実際に別作品を開く場合は、今の作品を保存して、練習用のコピーで試そう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 移したいブロックを右クリックして「このスクリプトをファイルに保存…」。移す先ではコード領域の空白部分を右クリックして「ファイルから読み込み…」を選ぶと、スクリプトが置かれるよ。
+        text: スクリプトなら右クリックして「かたまりをファイルに保存…」。移す先のコード領域の空白を右クリックして「ファイルから読み込み…」を選ぶよ。ステージならタイルの右クリックから「ステージを書き出し」を使うんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -112,7 +113,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: コードだけならスクリプト、背景や音も渡すならステージの書き出しを使うんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

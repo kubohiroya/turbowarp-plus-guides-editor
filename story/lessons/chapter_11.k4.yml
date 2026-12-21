@@ -14,8 +14,11 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
-  title: スクリプトをまとめて選ぶ
+  title: スクリプトを複数選択して移動する
   summary: 複数のスクリプトを選び、位置関係を保って移動できます。
   motivation_title: 動機
   feature_title: 機能
@@ -55,7 +58,15 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 複数のスクリプトを選んで、位置関係を保ったまま移動できるよ。
+        text:
+          - span: {text: "複数のスクリプト", style: keyword}
+          - "を選んで、"
+          - span: {text: "位置関係", style: keyword}
+          - "を保ったまま移動できるよ。"
+        figure:
+          asset: figure_chapter_11
+          alt: "スクリプトを複数選択して移動する：複数のスクリプトを選ぶ → 一緒にドラッグ → 相対位置を保って移動"
+          caption: "スクリプトを複数選択して移動する"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -65,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「スクリプトをまとめて選ぶ」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 離れたスクリプトを二つ選ぶには、どのキーを使うの？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,17 +89,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この章では、練習用スプライト「関数練習」のスクリプトを、まとめて選んで動かすよ。動かしても、スクリプトの中身は変わらないよ。
+        text: 「関数練習」のコードを自由配置で開こう。移動前の位置を覚えておこうね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 編集パネルの左端で「自由配置」（スクリプトを好きな位置に置ける表示のしかた）を選んで、Ctrl、Macなら⌘を押しながらスクリプトをクリックしよう。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: entry-range
-        text: Shiftを押しながら空白部分（ブロックのない所）をドラッグすると、囲んだ範囲のスクリプトをまとめて選べるよ。
+        text: 編集パネルの左端で「自由配置」（スクリプトを好きな位置に置ける表示のしかた）を選んで、Ctrl、Macなら⌘を押しながらスクリプトをクリックしよう。Shiftを押しながら空白部分（ブロックのない所）をドラッグすると、囲んだ範囲のスクリプトをまとめて選べるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -112,7 +118,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: まとめて選ぶと、スクリプト同士の位置関係を保ったまま動かせるんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
@@ -122,6 +128,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_11:
+    kind: image
+    file: figures/chapter-11.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

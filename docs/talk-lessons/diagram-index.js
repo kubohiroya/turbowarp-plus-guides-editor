@@ -12,10 +12,16 @@
     const normalize = s => s.normalize('NFKC').toLowerCase();
     let mode = 0;
 
+    // Some courses use the three captions in sequence as the description.
+    function setTranscript(card, item, show) {
+        card.transcript.hidden = !show;
+        card.description.hidden = show && item.description === item.captions.join(' → ');
+    }
+
     // Keep the unit link live when the diagram is unavailable. Draw only the
     // first frame for reduced motion, and expose all captions in reading order.
     function display(card) {
-        const {view, transcript, node} = card;
+        const {view, node} = card;
         view.replaceChildren();
         if (!card.visible || node.hidden) return;
         const item = units[card.index][mode];
@@ -26,7 +32,7 @@
         image.onerror = () => {
             if (!view.contains(image)) return;
             view.textContent = '図を読み込めないため字幕を表示します。';
-            transcript.hidden = false;
+            setTranscript(card, item, true);
         };
         image.onload = () => {
             if (!view.contains(image) || !motion.matches) return;
@@ -41,19 +47,36 @@
         image.src = item.src;
     }
 
+    // Preview the local SB3 without forwarding the preview URL to a public editor.
+    const local = url => ['localhost','127.0.0.1','[::1]'].includes(url.hostname);
+    const editor = new URL(location.href).searchParams.get('editor');
+    if (editor && local(location) && URL.canParse(editor, location.href)) {
+        const base = new URL(editor, location.href);
+        if (local(base) && ['http:', 'https:'].includes(base.protocol)) {
+            for (const link of root.querySelectorAll('a')) {
+                const url = new URL(link.href);
+                if (link.dataset.diProject) {
+                    const preview = new URL(base);
+                    for (const key of ['mode','readonly','tutorial_url','twPlusLesson','twPlusTutorialPanel'])
+                        preview.searchParams.delete(key);
+                    for (const [key, value] of url.searchParams) preview.searchParams.set(key, value);
+                    preview.searchParams.set('project_url', new URL(link.dataset.diProject, location.href).href);
+                    link.href = preview.href;
+                } else if (url.origin === location.origin) {
+                    url.searchParams.set('editor', base.href);
+                    link.href = url.href;
+                }
+            }
+        }
+    }
+
     const cards = [...root.querySelectorAll('.di-card')].map((node,index) => {
         const link = node.querySelector('.di-unit');
-        const editor = new URL(location.href).searchParams.get('editor');
-        if (editor && ['localhost','127.0.0.1'].includes(location.hostname)) {
-            const url = new URL(link.href);
-            url.searchParams.set('editor', editor);
-            link.href = url.href;
-        }
         const text = units[index].flatMap(item => [item.title,item.description,...item.captions]);
         const view = node.querySelector('.di-view');
         view.hidden = false;
         return {node, index, view, link, visible: false, transcript: node.querySelector('ol'),
-            words: normalize(text.join(' '))};
+            description: node.querySelector('.di-desc'), words: normalize(text.join(' '))};
     });
 
     function select(index) {
@@ -65,9 +88,9 @@
             const {node, transcript, link} = card;
             const item = units[card.index][mode];
             node.querySelector('h3').textContent = item.title;
-            node.querySelector('.di-desc').textContent = item.description;
+            card.description.textContent = item.description;
             link.querySelector('.di-name').hidden = mode === 0 || mode === 2;
-            transcript.hidden = !motion.matches;
+            setTranscript(card, item, motion.matches);
             transcript.replaceChildren(...item.captions.map(caption => {
                 const li = document.createElement('li');
                 li.textContent = caption;

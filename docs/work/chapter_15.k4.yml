@@ -14,8 +14,11 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
-  title: 長いコードを見渡す
+  title: ミニマップとズームでコードを見渡す
   summary: ミニマップと表示倍率で、長いコードの全体と細部を確認できます。
   motivation_title: 動機
   feature_title: 機能
@@ -55,22 +58,21 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: ミニマップ（コード全体を小さく縮めた地図）と表示倍率を使うと、長いコードの全体も細部も確かめられるよ。
+        text:
+          - span: {text: "ミニマップ", style: keyword}
+          - "と"
+          - span: {text: "表示倍率", style: keyword}
+          - "を使うと、長いコードの全体も細部も確かめられるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: コードの見え方は「通常配置の見え方」「Z配置の見え方」「N配置の見え方」から選べるよ。通常配置は、保存された位置のままの見え方だよ。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: example-zn
-        text: Z配置は上の段から左→右、N配置は左の列から上→下の順にスクリプトをたどって、縦一列に並べて見せるよ。どれも見え方を変えるだけで、保存される位置は変わらないよ。
+        text: コードの見え方は「通常配置の見え方」「Z配置の見え方」「N配置の見え方」から選べるよ。通常配置は、保存された位置のままの見え方だよ。Z配置は上の段から左→右、N配置は左の列から上→下の順にスクリプトをたどって、縦一列に並べて見せるよ。どれも見え方を変えるだけで、保存される位置は変わらないよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「長いコードを見渡す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: コードが多いとき、ミニマップとズームはどう使うの？
         waitFor: advance
     - goto: practice
   practice:
@@ -83,7 +85,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この単元では、練習用スプライト「関数練習」のコードで、表示する範囲と表示倍率を変えてみるよ。見え方を変えるだけだから、コードの位置は変わらないよ。
+        text: 「関数練習」のコード画面にポインターを置いて、右下のミニマップとズームを探そう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -112,7 +114,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: ミニマップの枠を動かしても、ブロックそのものの位置は変わらないんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

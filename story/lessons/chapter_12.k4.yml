@@ -14,8 +14,11 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
-  title: 別のスプライトにコピー
+  title: スクリプトを別の対象にコピーする
   summary: 選んだスクリプトを別のスプライトやステージへコピーできます。
   motivation_title: 動機
   feature_title: 機能
@@ -55,7 +58,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 選んだスクリプトを、別のスプライトやステージへコピーできるよ。
+        text:
+          - "選んだスクリプトを、"
+          - span: {text: "別のスプライトやステージ", style: keyword}
+          - "へコピーできるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -65,7 +71,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「別のスプライトにコピー」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 元のコードを残したまま、別のスプライトへコピーするには？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,7 +84,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この章では、練習用スプライト「関数練習」のスクリプトを別のスプライトへコピーするよ。スプライトを1つ追加してコピー先にすると、プラとモコのコードを変えずにすむよ。
+        text: 練習用の作品で元のスクリプトとコピー先を選ぼう。元の作品は保存しておいてね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -107,7 +113,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: コピー先でコードだけでなく、変数や関数の参照先も確かめるんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

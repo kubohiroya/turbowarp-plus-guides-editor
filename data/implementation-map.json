@@ -1,0 +1,191 @@
+[
+  {
+    "section": "screen/#target-undo",
+    "package": "turbowarp-plus-editor-code-views",
+    "entrypoint": "target-undo-history",
+    "symbol": "attachTargetUndoHistory",
+    "integration": "site/plus-integration.ts"
+  },
+  {
+    "section": "screen/#sprite-restore",
+    "package": "turbowarp-plus-editor-code-views",
+    "entrypoint": "sprite-restore-history",
+    "symbol": "attachSpriteRestoreHistory",
+    "integration": "site/plus-integration.ts"
+  },
+  {
+    "section": "sprites/#variable-merge",
+    "package": "turbowarp-plus-editor-code-views",
+    "entrypoint": "variable-merge",
+    "symbol": "attachVariableMerge",
+    "integration": "site/plus-integration.ts"
+  },
+  {
+    "section": "blocks/#argument-text",
+    "package": "turbowarp-plus-editor-code-views",
+    "entrypoint": "block-argument-text",
+    "symbol": "installBlockArgumentText",
+    "integration": "site/plus-integration.ts"
+  },
+  {
+    "section": "blocks/#argument-text",
+    "package": "turbowarp-plus-editor-code-views",
+    "entrypoint": "block-number-input",
+    "symbol": "installBlockNumberInput",
+    "integration": "site/plus-integration.ts"
+  },
+  {
+    "section": "blocks/#clean-up-comments",
+    "package": "turbowarp-plus-editor-code-views",
+    "entrypoint": "clean-up-comments",
+    "symbol": "installCleanUpComments",
+    "integration": "site/plus-integration.ts"
+  },
+  {
+    "section": "stage/#ime-keys",
+    "package": "turbowarp-plus-editor-workbench",
+    "entrypoint": "ime-key",
+    "symbol": "installImeKeyInput",
+    "integration": "site/plus-integration.ts"
+  },
+  {
+    "section": "screen/#debugger",
+    "package": "turbowarp-plus-editor-workbench",
+    "entrypoint": "debugger-breakpoints",
+    "symbol": "attachBreakpointMenu",
+    "integration": "site/plus-integration.ts"
+  },
+  {
+    "section": "blocks/#minimap",
+    "package": "turbowarp-plus-editor-workbench",
+    "entrypoint": "workspace-navigation",
+    "symbol": "attachWorkspaceNavigation",
+    "integration": "site/plus-integration.ts"
+  },
+  {
+    "section": "stage/#stage-controls",
+    "package": "turbowarp-plus-editor-workbench",
+    "entrypoint": "stage-controls",
+    "symbol": "getStageControls",
+    "integration": "site/plus-integration.ts"
+  },
+  {
+    "section": "documents/#yaml-tabs",
+    "package": "turbowarp-document-editor",
+    "entrypoint": "",
+    "symbol": "mountDocumentEditor",
+    "integration": "site/plus-integration.ts"
+  },
+  {
+    "section": "documents/#forms",
+    "package": "turbowarp-extension-data-editor",
+    "entrypoint": "plus",
+    "symbol": "createPlusBlockEditor",
+    "integration": "site/plus-integration.ts"
+  },
+  {
+    "section": "search/#search-scope",
+    "package": "turbowarp-plus-editor-project-model",
+    "entrypoint": "project-search-connections",
+    "symbol": "connectProjectSearchDocuments",
+    "integration": "site/plus-integration.ts"
+  },
+  {
+    "section": "reuse/#transfer",
+    "package": "turbowarp-script-transfer",
+    "entrypoint": "",
+    "symbol": "attachScriptTransfer",
+    "integration": "site/plus-integration.ts"
+  },
+  {
+    "section": "editor-guide/#try",
+    "package": "turbowarp-plus-editor-guide",
+    "entrypoint": "host",
+    "symbol": "attachEditorGuide",
+    "integration": "site/plus-integration.ts"
+  },
+  {
+    "section": "editor-guide/#blocks",
+    "package": "turbowarp-plus-editor-guide",
+    "entrypoint": "host",
+    "symbol": "installGuideExtension",
+    "integration": "site/plus-integration.ts"
+  },
+  {
+    "section": "sprites/#web-fonts",
+    "package": "turbowarp-plus-editor-fonts",
+    "entrypoint": "web-fonts",
+    "symbol": "webFontOwnsKeyEvent",
+    "integration": "site/plus-integration.ts"
+  },
+  {
+    "section": "blocks/#palette",
+    "package": "turbowarp-plus-editor-code-views",
+    "entrypoint": "horizontal-block-palette",
+    "symbol": "createHorizontalBlockPalette",
+    "integration": "site/horizontal-block-palette/index.ts"
+  },
+  {
+    "section": "blocks/#palette-groups",
+    "package": "turbowarp-plus-editor-code-views",
+    "entrypoint": "horizontal-block-palette",
+    "symbol": "connectPaletteVisibility",
+    "integration": "site/horizontal-block-palette/index.ts"
+  },
+  {
+    "section": "blocks/#palette-add-extension",
+    "package": "turbowarp-plus-editor-code-views",
+    "entrypoint": "horizontal-block-palette",
+    "symbol": "createHorizontalBlockPalette",
+    "integration": "site/horizontal-block-palette/index.ts"
+  },
+  {
+    "section": "sprites/#variable-pane",
+    "package": "turbowarp-plus-editor-sprite-panes",
+    "entrypoint": "sprite-properties",
+    "symbol": "SpritePropertiesPanel",
+    "integration": "site/gui-integration/lib/tw-sprite-properties-panel.tsx"
+  },
+  {
+    "section": "git/#project-folder",
+    "package": "turbowarp-plus-editor-workbench",
+    "entrypoint": "project-folder-integration",
+    "symbol": "createProjectFolderIntegration",
+    "integration": "site/project-folder-host.ts"
+  },
+  {
+    "section": "testing/#run",
+    "package": "turbowarp-plus-editor-test",
+    "entrypoint": "editor-host",
+    "symbol": "createTestRunEditor",
+    "integration": "site/test-run/editor.ts"
+  },
+  {
+    "section": "testing/#results",
+    "package": "turbowarp-plus-editor-test",
+    "entrypoint": "editor-host",
+    "symbol": "createTestRunEditor",
+    "integration": "site/test-run/editor.ts"
+  },
+  {
+    "section": "save/#packager",
+    "package": "turbowarp-extension-loader",
+    "entrypoint": "packager-handoff",
+    "symbol": "createProjectPackager",
+    "integration": "site/packager/handoff.ts"
+  },
+  {
+    "section": "pair/#start",
+    "package": "turbowarp-plus-editor-pair-programming",
+    "entrypoint": "",
+    "symbol": "mountPairProgrammingControls",
+    "integration": "site/gui-integration/lib/tw-plus-pair-programming.ts"
+  },
+  {
+    "section": "pair/#accounts",
+    "package": "turbowarp-plus-editor-pair-programming",
+    "entrypoint": "",
+    "symbol": "mountPairAccountControls",
+    "integration": "site/gui-integration/lib/tw-plus-pair-programming.ts"
+  }
+]

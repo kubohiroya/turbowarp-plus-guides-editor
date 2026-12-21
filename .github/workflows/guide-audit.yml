@@ -1,0 +1,32 @@
+name: Guide source audit
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [guide-sources-updated]
+  schedule:
+    - cron: '17 20 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run audit:all
+      - run: npm run audit:upstream
+      - name: Check the guide with headless Chromium on manual runs
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          npx --no-install playwright install --with-deps chromium
+          npm run audit:browser

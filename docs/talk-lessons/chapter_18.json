@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "1つのスクリプトに集中",
+  "title": "スクリプトを個別の画面で編集する",
   "summary": "1つのスクリプトを個別の画面で開き、処理に集中できます。",
   "sections": [
     {
@@ -89,7 +89,20 @@
               "target": "code.workspace",
               "side": "bottom"
             }
-          }
+          },
+          "textRuns": [
+            {
+              "span": {
+                "text": "1つのスクリプト",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を個別の画面で開いて、その処理に集中できるよ。"
+          ]
         },
         {
           "id": "example",
@@ -109,7 +122,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「1つのスクリプトに集中」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "一つのスクリプトだけを表示するには、どこを押せばいい？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +143,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この単元では、練習用スプライト「関数練習」のスクリプトを1つだけ別の画面で開くよ。ほかのスクリプトは消えずに、そのまま残るよ。",
+          "text": "「関数練習」を自由配置で開いて、Gキーの処理を見つけよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -206,7 +219,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "個別表示は編集画面を絞るだけで、他のスクリプトを消すわけではないんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -238,7 +251,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "1つのスクリプトに集中",
+      "title": "スクリプトを個別の画面で編集する",
       "description": "1つのスクリプトを個別の画面で開き、処理に集中できます。",
       "src": "assets/diagram-chapter_18-0.gif",
       "captions": [
@@ -260,7 +273,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "1つのスクリプトに集中（操作手順）",
+      "title": "スクリプトを個別の画面で編集する（操作手順）",
       "description": "自由配置でGキーの処理を探す → かたまりを右クリックする → 「このスクリプトを個別の画面で編集する」を選ぶ",
       "src": "assets/diagram-chapter_18-2.gif",
       "captions": [

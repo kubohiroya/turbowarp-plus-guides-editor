@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 間違えた編集を取り消す
   summary: 編集対象ごとの操作を取り消し、削除したスプライトを復元できます。
@@ -55,7 +58,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 編集対象ごとの操作を取り消したり、削除したスプライトを復元したりできるよ。
+        text:
+          - "編集対象ごとの"
+          - span: {text: "操作を取り消したり", style: keyword}
+          - "、削除したスプライトを"
+          - span: {text: "復元", style: keyword}
+          - "したりできるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -65,7 +73,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「間違えた編集を取り消す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: コードを直前の状態に戻したり、消したスプライトを復元したりするには？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,7 +86,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この章では、編集メニューから取り消しの操作を探すよ。練習用の作品なので、試しにブロックを動かしてから戻してみても大丈夫だよ。
+        text: 練習用のコピーを使おう。コードを少し変更して、どの対象を編集したか確認してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -107,7 +115,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: コードの取り消しと、スプライトの復元は別の操作なんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -89,27 +89,42 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "textRuns": [
+            {
+              "span": {
+                "text": "今の保存先への保存",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "と、別の場所への",
+            {
+              "span": {
+                "text": "コピー保存",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を選べるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_37",
+            "alt": "保存とコピーを使い分ける：保存：今の保存先を更新 → コピー保存：別の保存先へ",
+            "caption": "保存とコピーを使い分ける",
+            "src": "assets/figure_chapter_37.svg"
           }
         },
         {
           "id": "example",
           "actor": "pura",
-          "text": "まだ保存していない変更があると、メニューバーの作品名やタブ名の後ろに「*」が付くよ。保存すると消えるから、保存したかどうかの目印になるんだ。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "example-shortcut",
-          "actor": "pura",
-          "text": "保存のショートカット（Ctrl+S、Macでは⌘S）は、左端のパネルによって、作品全体の保存か、いま選んでいるタブのファイルだけの保存かが変わるよ。メニューの項目の横で確かめよう。",
+          "text": "まだ保存していない変更があると、メニューバーの作品名やタブ名の後ろに「*」が付くよ。保存すると消えるから、保存したかどうかの目印になるんだ。保存のショートカット（Ctrl+S、Macでは⌘S）は、左端のパネルによって、作品全体の保存か、いま選んでいるタブのファイルだけの保存かが変わるよ。メニューの項目の横で確かめよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -124,7 +139,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「保存とコピーを使い分ける」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "元の作品を残しながら、試作用のコピーを保存するには？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -145,7 +160,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この単元では、「ファイル」メニューの保存の項目を見比べるよ。メニューを開いて見るだけなら、作品は変わらないよ。",
+          "text": "ファイルメニューを開く前に、現在編集中の作品と保存先を確認しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -210,22 +225,7 @@
         {
           "id": "check",
           "actor": "pura",
-          "text": "コピー保存では保存先と名前を確かめて、元の作品と区別しよう。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "rename-explain",
-          "actor": "pura",
-          "text": "作品タイトル（人に見せるときの名前）の変更と保存先の改名は別の操作だよ。改名できる範囲は、ブラウザー・Desktop（パソコンに入れて使うエディター）・GitHub（作品をネット上に保管・共有するサービス）で違うんだ。",
+          "text": "コピー保存では保存先と名前を確かめて、元の作品と区別しよう。作品タイトル（人に見せるときの名前）の変更と保存先の改名は別の操作だよ。改名できる範囲は、ブラウザー・Desktop（パソコンに入れて使うエディター）・GitHub（作品をネット上に保管・共有するサービス）で違うんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -240,7 +240,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "コピーを保存しても編集先は変わらないんだね。コピーを編集するなら開き直そう。",
           "placement": {
             "pura": {
               "target": "code.workspace",

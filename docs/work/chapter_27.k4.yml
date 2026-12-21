@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 文字にWebフォントを使う
   summary: ペイントでWebフォントと代替フォントを設定できます。
@@ -55,22 +58,26 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: ペイント（絵を描いたり直したりする画面）で、Webフォント（インターネットから読み込むフォント）と代替フォント（読み込めないときに代わりに使うフォント）を設定できるよ。
+        text:
+          - "ペイントで、"
+          - span: {text: "Webフォント", style: keyword}
+          - "と"
+          - span: {text: "代替フォント", style: keyword}
+          - "を設定できるよ。"
+        figure:
+          asset: figure_chapter_27
+          alt: "文字にWebフォントを使う：Webフォント：使える文字 → 代替フォント：使えない場合"
+          caption: "文字にWebフォントを使う"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 選べるWebフォントの一覧は欧文（英語などのアルファベット）用だから、日本語の文字には効かないこともあるよ。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: example-packager
-        text: 作品をWebページ（HTML：ブラウザーで開けるファイル）として書き出す道具を、Packagerというよ。Packagerで書き出した作品では、いつも代替フォントになるよ。
+        text: 選べるWebフォントの一覧は欧文（英語などのアルファベット）用だから、日本語の文字には効かないこともあるよ。作品をWebページ（HTML：ブラウザーで開けるファイル）として書き出す道具を、Packagerというよ。Packagerで書き出した作品では、いつも代替フォントになるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「文字にWebフォントを使う」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: ペイントでWebフォントと代替フォントを選ぶには？
         waitFor: advance
     - goto: practice
   practice:
@@ -83,7 +90,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この単元では、ペイントで文字を書いてWebフォントを設定するよ。練習用スプライト「関数練習」のコスチュームで試そう。練習用だから、絵を変えても大丈夫だよ。
+        text: 練習用のコピーでコスチュームを開き、文字を選ぶか新しく入力しよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -112,7 +119,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: フォントを読み込めない場合も、代替フォントで文字が読めるか確かめるんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
@@ -122,6 +129,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_27:
+    kind: image
+    file: figures/chapter-27.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

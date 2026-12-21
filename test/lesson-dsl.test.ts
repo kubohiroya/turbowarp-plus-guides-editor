@@ -5,6 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import YAML from 'yaml';
+import {parseFragment} from 'parse5';
 import {createHash} from 'node:crypto';
 import {unzipSync, strFromU8} from 'fflate';
 import {readCourse, lessonManifest, sectionIds, combineCourse} from '../scripts/lesson-dsl.ts';
@@ -27,9 +28,15 @@ test('both indexes present the same GIFs and captions as the help dialog', async
         const data = JSON.parse(html.match(/<script type="application\/json">(.+?)<\/script>/)![1]!);
         assert.equal(data.length, units.length);
         assert.doesNotMatch(html, /di-play|di-bar|di-cycle|data-frame=|GIF保存/);
+        const launches = Array.from(html.matchAll(/class="di-unit" href="([^"]+)"/g), m => m[1].replaceAll('&amp;', '&'));
         for (const [i, unit] of units.entries()) {
             const anchor = '#chapter-' + String(i + 1).padStart(2, '0');
-            assert.ok(html.includes('class="di-unit" href="' + (prefix ? prefix + 'index.html' : '') + anchor + '"'));
+            assert.ok(html.includes('class="di-details" href="' + (prefix ? prefix + 'index.html' : '') + anchor + '"'));
+            const url = new URL(launches[i]);
+            assert.equal(url.pathname, '/turbowarp-plus-editor/editor.html');
+            assert.equal(url.searchParams.get('autoplay'), '1');
+            assert.equal(url.searchParams.get('project_url'),
+                'https://kubohiroya.github.io/turbowarp-plus-guides-' + course.id + '/work/' + items[i].id + '-4.0.sb3');
             assert.deepEqual(data[i], unit.diagrams.map((d: any) => ({
                 ...d, src: prefix + d.src
             })));
@@ -37,11 +44,23 @@ test('both indexes present the same GIFs and captions as the help dialog', async
     }
 });
 
+test('the same visual cues reach the conversation without replacing the search operation', () => {
+    const cues = (id: string) => lessons.find(l => l.entry.id === id)!.manifest.sections
+        .flatMap(section => section.steps).filter(step => step.point).map(step => [step.id, step.point]);
+    assert.deepEqual(cues('keyword-search'), [['open-search', 'project.search'], ['enter-keyword', 'project.search']]);
+    assert.deepEqual(cues('chapter_55'), [['entry', {block: 'call', input: 'count'}]]);
+    const {practice} = lessons.find(l => l.entry.id === 'keyword-search')!.document.scenes;
+    const open = practice.findIndex(step => step['Pura.say']?.stableId === 'open-search');
+    assert.ok(open >= 0);
+    assert.equal(practice[open + 1].broadcastMessageAndWait, '検索欄のクリックを待つ');
+    assert.equal(practice[open + 2]['Moko.say'].stableId, 'enter-keyword');
+});
+
 test('all unit conversations are generated from the editable DSL', async () => {
     assert.equal(lessons.length, course.id === 'intro' ? 56 : 6);
     const page = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
     assert.doesNotMatch(page, /twPlusStandardLayout/);
-    assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length);
+    assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length * 2);
     for (const {entry, document, manifest} of lessons) {
         const {diagrams, ...conversation} = await readJSON('docs/talk-lessons/' + entry.file);
         assert.deepEqual(conversation, manifest);
@@ -126,6 +145,7 @@ test('shared practice blocks and broadcast receivers retain matching references 
 test('every SB3 starts on practice blocks beside the stage and keeps its editable source', async () => {
     const build = await readJSON('docs/work/dsl-build-manifest.json');
     assert.equal(build.artifacts.length, lessons.length + 1);
+    const headings = new Set<string>();
     for (const artifact of build.artifacts) {
         const source = await readFile(path.join(root, artifact.source), 'utf8');
         const bytes = await readFile(path.join(root, 'docs/work', artifact.filename));
@@ -152,8 +172,27 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
         assert.ok(config, artifact.filename);
         const options = JSON.parse(config.slice(0, -marker.length));
         assert.deepEqual(options.plusStage, {backdrop: 'original', ...author.stage});
-        assert.deepEqual(options.plusPresentation, {layout: 'chat', history: true, chatTitle: 'プラとモコ',
+        const {guidePractices, ...chat} = options.plusPresentation;
+        assert.deepEqual(chat, {layout: 'chat', history: true, chatTitle: 'プラとモコ',
             speakers: [{target: 'Pura', name: 'プラ', side: 'left'}, {target: 'Moko', name: 'モコ', side: 'right'}]});
+        const combined = sourceName === course.legacyName + '.k4.yml';
+        const expected = {};
+        for (const {entry, manifest} of lessons) {
+            if (!combined && entry.id + '.k4.yml' !== sourceName) continue;
+            const points = manifest.sections.flatMap(section => section.steps).map(step => step.point).filter(Boolean);
+            if (!points.length) continue;
+            const first = lessons.find(other => other.manifest.sprite === manifest.sprite);
+            const prefix = combined ? first.entry.id + ':' : '';
+            const raw = unzipSync(await readFile(path.join(root, 'docs/talk-lessons', manifest.sprite)));
+            const name = JSON.parse(strFromU8(raw['sprite.json'])).name;
+            expected[entry.id] = {name, prefix};
+            for (const point of points) if (typeof point !== 'string') {
+                const block = project.targets.find(t => t.name === name).blocks[prefix + point.block];
+                assert.ok(block);
+                if (point.input) assert.ok(Object.hasOwn(block.inputs, point.input));
+            }
+        }
+        assert.deepEqual(guidePractices, Object.keys(expected).length ? expected : undefined);
         assert.deepEqual(project.targets.map((t: any) => t.name), artifact.targets);
         assert.ok(!project.targets.some((t: any) => /LibrarySlot|AdvanceCue|Answer[AB]|^Unit\d+$/.test(t.name)));
         assert.deepEqual(project.targets[0].costumes.map((c: any) => c.name).filter((n: string) => n !== 'Backdrop'), ['board']);
@@ -161,6 +200,9 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
             const target = project.targets.find((t: any) => t.name === actor);
             assert.ok(target); assert.deepEqual(target.blocks, {});
         }
+        const heading = project.targets.find((t: any) => t.name === 'Heading').costumes[0].assetId;
+        assert.ok(!headings.has(heading), artifact.filename + ' must have a distinct saved layout');
+        headings.add(heading);
         const workspace = JSON.parse(strFromU8(files['tw-plus/workspace.json']));
         assert.deepEqual(workspace, lessonWorkspace(project, 'kamishibai-dsl4', 'file:' + sourceName, project.targets[1].name));
         const layout = workspace.slices.workspace;
@@ -180,9 +222,11 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
         const waits = Object.values(stage.blocks).filter((b: any) => b.opcode === 'kubohiroyaeditorguide_showAndWait');
         assert.equal(waits.length, artifact.operationWaits);
         for (const wait of waits as any[]) assert.ok(['click', 'event:workspace.changed'].includes(wait.inputs.ACTION[1][1]));
-        const runtime = Buffer.from(project.extensionURLs.kubohiroyakamishibai4.split(',')[1], 'base64');
-        assert.equal(sha(runtime), build.app.runtimeSha256);
-        assert.match(runtime.toString(), /Kamishibai capabilities: direct-story-start-v1/);
+        assert.equal(project.extensionURLs?.kubohiroyakamishibai4, undefined);
+        const url = `https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@${build.app.version}/dist/builder/generated/dsl4-playback-runtime-extension.js`;
+        assert.equal(build.app.runtimeUrl, url);
+        assert.deepEqual(project.turboWarpPlus.extensions, [{id: 'kubohiroyakamishibai4',
+            source: {type: 'remote-cacheable', url}, execution: 'unsandboxed', sha256: build.app.runtimeSha256}]);
         for (const target of project.targets) for (const asset of [...target.costumes, ...target.sounds]) assert.ok(files[asset.md5ext]);
     }
 });
@@ -194,4 +238,80 @@ test('pages name the App release the SB3 is built from', async () => {
         withAppVersion('[Kamishibai App 4.0.39](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.39) · Kamishibai App 4.0.0-rc.12', version),
         `[Kamishibai App ${version}](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v${version}) · Kamishibai App ${version}`,
     );
+});
+
+test('intro dialogue uses specific questions and takeaways rather than template text', () => {
+    if (course.id !== 'intro') return;
+    for (const lesson of lessons) {
+        for (const step of lesson.manifest.sections.flatMap(section => section.steps)) {
+            assert.doesNotMatch(step.text, /の操作方法を教えて。自分でもエディターを操作して確かめたいな。|操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら|この教材には、練習用の「関数練習」とプラ・モコが入っているよ。/);
+        }
+    }
+    const unit = lessons.find(lesson => lesson.entry.id === 'chapter_03')!;
+    assert.equal(unit.manifest.title, 'エディターの画面構成を知る');
+    const explanation = unit.manifest.sections[1].steps.find(step => step.id === 'capability')!;
+    assert.equal(explanation.actor, 'pura');
+    assert.equal(explanation.stamp.src, 'assets/editor-screen-annotated.svg');
+    assert.ok(explanation.links.some(link => link.url === explanation.stamp.src));
+});
+
+test('inline figures and emphasis preserve all 56 editorially reviewed source documents', async () => {
+    if (course.id !== 'intro') return;
+    const baseline = await readJSON('verification/editorial-baseline-glossary.json');
+    const {document: combined} = combineCourse(course, lessons);
+    assert.equal(Object.keys(baseline.hashes).length, 56);
+    let figures = 0, spans = 0;
+    for (const {entry, document, manifest} of lessons) {
+        const plain = structuredClone(document);
+        delete plain.inlineStyles;
+        for (const [id, asset] of Object.entries(plain.assets) as [string, any][]) {
+            if (asset.kind === 'image') delete plain.assets[id];
+        }
+        for (const [scene, actions] of Object.entries(plain.scenes) as [string, any[]][]) {
+            for (const action of actions) {
+                const say = action['Pura.say'] ?? action['Moko.say'];
+                if (!say) continue;
+                const step = manifest.sections.find(s => s.id === scene)!.steps.find(s => s.id === say.stableId)!;
+                if (Array.isArray(say.text)) {
+                    spans += say.text.filter(run => run.span).length;
+                    say.text = say.text.map(run => typeof run === 'string' ? run : run.span?.text ?? run.ruby.base).join('');
+                    assert.equal(step.text, say.text);
+                }
+                if (say.figure) {
+                    figures++;
+                    const asset = document.assets[say.figure.asset];
+                    const bytes = await readFile(path.join(root, 'story', path.dirname(entry.source), asset.file));
+                    assert.deepEqual(await readFile(path.join(root, 'docs/talk-lessons', step.figure.src)), bytes);
+                    assert.equal(combined.assets[say.figure.asset].file, path.posix.join(path.posix.dirname(entry.source), asset.file));
+                    // Interactive figures must be self-contained safe SVGs, unlike
+                    // the separate feature-guide screenshot (which embeds a PNG).
+                    const svg = bytes.toString('utf8');
+                    assert.ok(bytes.length <= 1024 * 1024);
+                    assert.doesNotMatch(svg, /<!DOCTYPE|<!ENTITY|<\?xml-stylesheet/i);
+                    const nodes: any[] = parseFragment(svg).childNodes.filter((n: any) => n.tagName);
+                    assert.equal(nodes.length, 1);
+                    assert.equal(nodes[0].tagName, 'svg');
+                    while (nodes.length) {
+                        const node = nodes.pop();
+                        assert.ok(!['script','foreignobject','iframe','object','embed','link','style','animate','set','animatetransform','animatemotion'].includes(node.tagName?.toLowerCase()), entry.id);
+                        for (const attr of node.attrs ?? []) {
+                            const name = attr.name.toLowerCase(), value = attr.value.trim();
+                            assert.ok(!name.startsWith('on') && name !== 'src' &&
+                                (name !== 'href' || value.startsWith('#')) &&
+                                !/@import|url\(\s*['"]?(?!#)/i.test(value), `${entry.id}: unsafe ${name}`);
+                        }
+                        nodes.push(...(node.childNodes ?? []));
+                    }
+                    if (entry.id === 'chapter_03') {
+                        assert.match(svg, /Plus標準配置の模式図/);
+                        assert.equal(step.stamp.src, 'assets/editor-screen-annotated.svg');
+                    }
+                    delete say.figure;
+                }
+            }
+        }
+        assert.equal(sha(JSON.stringify(plain)), baseline.hashes[entry.id], entry.id + ': editorial text or operation changed');
+    }
+    assert.equal(figures, 28);
+    assert.equal(spans, 91);
 });

@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "意味のある変更を残す",
+  "title": "変更を目的ごとにコミットする",
   "summary": "変更内容と作者を確認し、目的ごとにローカルのGit履歴へ記録できます。",
   "sections": [
     {
@@ -58,7 +58,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "まず星の数の変更だけ記録したい。READMEの誤字は別に残したい。",
+          "text": "星を出すブロックの個数を5から6に変えたから、まずその変更だけ記録したい。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -79,7 +79,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "変更内容と作者（コミットに残る名前とメール）を確かめて、目的ごとにローカル（自分のパソコンの中）のGit履歴へ記録できるよ。この記録がコミットだよ。",
+          "text": "変更内容と作者を確かめて、目的ごとにローカルのGit履歴へ記録できるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -89,12 +89,32 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "textRuns": [
+            "変更内容と作者を確かめて、目的ごとに",
+            {
+              "span": {
+                "text": "ローカルのGit履歴",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "へ記録できるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_46",
+            "alt": "変更を目的ごとにコミットする：作品を保存 → 変更内容を確認 → Gitへコミット",
+            "caption": "変更を目的ごとにコミットする",
+            "src": "assets/figure_chapter_46.svg"
           }
         },
         {
           "id": "example",
           "actor": "pura",
-          "text": "「星を1つ増やす」のように目的を書いて、ローカルに記録するんだ。別件の変更は別に残せるよ。",
+          "text": "「Gで出す星の個数を5から6に変更」のように、コードの何を変えたか書こう。実行中に今いくつ見えるかは、別に動かして確かめよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -109,7 +129,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「意味のある変更を残す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "二つの修正を別々に記録するには、どう選ぶの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +150,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この章では、保存した変更を選んで、Gitの履歴に記録するよ。Gitで管理している作品フォルダを開いて、記録したい変更を保存しておこう。",
+          "text": "Git管理された練習用コピーで、保存済みの変更と記録したい変更を確認しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -172,6 +192,14 @@
             {
               "label": "詳しい操作手順 4",
               "url": "../features/github/#commit-author"
+            },
+            {
+              "label": "二人の作業をコミットする",
+              "url": "../features/pair/#commit"
+            },
+            {
+              "label": "誰が送信するか確認する",
+              "url": "../features/pair/#push"
             }
           ]
         },
@@ -199,22 +227,7 @@
         {
           "id": "check",
           "actor": "pura",
-          "text": "星の変更だけを選んで記録しよう。作者の名前とメールは、選んでいるアカウントかGitの設定から入るよ。プッシュ（push：手元の履歴をGitHubへ送ること）すると、公開されることがあるんだ。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "noreply-explain",
-          "actor": "pura",
-          "text": "メールはGitHubのnoreplyアドレスにすると安心だね。これは本当のメールの代わりにGitHubが用意する、返信を受け付けないアドレスだよ。コミットとプッシュは別の操作なんだ。",
+          "text": "星の変更だけを選んで記録しよう。作者の名前とメールは、選んでいるアカウントかGitの設定から入るよ。プッシュ（push：手元の履歴をGitHubへ送ること）すると、公開されることがあるんだ。メールはGitHubのnoreplyアドレスにすると安心だね。これは本当のメールの代わりにGitHubが用意する、返信を受け付けないアドレスだよ。コミットとプッシュは別の操作なんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -229,7 +242,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "一つの目的に関係する変更を選び、内容が伝わるメッセージで記録するんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -260,6 +273,14 @@
             {
               "label": "詳しい操作手順 4",
               "url": "../features/github/#commit-author"
+            },
+            {
+              "label": "二人の作業をコミットする",
+              "url": "../features/pair/#commit"
+            },
+            {
+              "label": "誰が送信するか確認する",
+              "url": "../features/pair/#push"
             }
           ]
         }
@@ -269,7 +290,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "意味のある変更を残す",
+      "title": "変更を目的ごとにコミットする",
       "description": "変更内容と作者を確認し、目的ごとにローカルのGit履歴へ記録できます。",
       "src": "assets/diagram-chapter_46-0.gif",
       "captions": [
@@ -291,7 +312,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "意味のある変更を残す（操作手順）",
+      "title": "変更を目的ごとにコミットする（操作手順）",
       "description": "ローカルGitの「保存のコミット」を開く → 対象に印を付けてメッセージを書く → 差分を確認し「コミット」を押す",
       "src": "assets/diagram-chapter_46-2.gif",
       "captions": [

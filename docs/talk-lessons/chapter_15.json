@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "長いコードを見渡す",
+  "title": "ミニマップとズームでコードを見渡す",
   "summary": "ミニマップと表示倍率で、長いコードの全体と細部を確認できます。",
   "sections": [
     {
@@ -79,7 +79,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "ミニマップ（コード全体を小さく縮めた地図）と表示倍率を使うと、長いコードの全体も細部も確かめられるよ。",
+          "text": "ミニマップと表示倍率を使うと、長いコードの全体も細部も確かめられるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -89,27 +89,36 @@
               "target": "code.workspace",
               "side": "bottom"
             }
-          }
+          },
+          "textRuns": [
+            {
+              "span": {
+                "text": "ミニマップ",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "と",
+            {
+              "span": {
+                "text": "表示倍率",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を使うと、長いコードの全体も細部も確かめられるよ。"
+          ]
         },
         {
           "id": "example",
           "actor": "pura",
-          "text": "コードの見え方は「通常配置の見え方」「Z配置の見え方」「N配置の見え方」から選べるよ。通常配置は、保存された位置のままの見え方だよ。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "example-zn",
-          "actor": "pura",
-          "text": "Z配置は上の段から左→右、N配置は左の列から上→下の順にスクリプトをたどって、縦一列に並べて見せるよ。どれも見え方を変えるだけで、保存される位置は変わらないよ。",
+          "text": "コードの見え方は「通常配置の見え方」「Z配置の見え方」「N配置の見え方」から選べるよ。通常配置は、保存された位置のままの見え方だよ。Z配置は上の段から左→右、N配置は左の列から上→下の順にスクリプトをたどって、縦一列に並べて見せるよ。どれも見え方を変えるだけで、保存される位置は変わらないよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -124,7 +133,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「長いコードを見渡す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "コードが多いとき、ミニマップとズームはどう使うの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -145,7 +154,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この単元では、練習用スプライト「関数練習」のコードで、表示する範囲と表示倍率を変えてみるよ。見え方を変えるだけだから、コードの位置は変わらないよ。",
+          "text": "「関数練習」のコード画面にポインターを置いて、右下のミニマップとズームを探そう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -221,7 +230,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "ミニマップの枠を動かしても、ブロックそのものの位置は変わらないんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -253,7 +262,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "長いコードを見渡す",
+      "title": "ミニマップとズームでコードを見渡す",
       "description": "ミニマップと表示倍率で、長いコードの全体と細部を確認できます。",
       "src": "assets/diagram-chapter_15-0.gif",
       "captions": [
@@ -275,7 +284,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "長いコードを見渡す（操作手順）",
+      "title": "ミニマップとズームでコードを見渡す（操作手順）",
       "description": "ズームで全体を見渡す → ミニマップの枠を目的地へ動かす → ブロックの文字が読めるまで拡大する",
       "src": "assets/diagram-chapter_15-2.gif",
       "captions": [

@@ -14,8 +14,11 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
-  title: GitHubへ作品を持っていく
+  title: GitHubに接続して作品を管理する
   summary: 接続方法と権限を確認し、作品をGitHubのリポジトリで管理できます。
   motivation_title: 動機
   feature_title: 機能
@@ -55,7 +58,15 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 接続方法と権限を確かめて、作品をGitHubのリポジトリで管理できるよ。
+        text:
+          - span: {text: "接続方法と権限", style: keyword}
+          - "を確かめて、作品をGitHubの"
+          - span: {text: "リポジトリ", style: keyword}
+          - "で管理できるよ。"
+        figure:
+          asset: figure_chapter_48
+          alt: "GitHubに接続して作品を管理する：接続と権限を確認 → リポジトリを選ぶ → 編集するコピーを作る"
+          caption: "GitHubに接続して作品を管理する"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -65,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「GitHubへ作品を持っていく」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 接続する前に、リポジトリと権限をどう確かめればいい？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,17 +89,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この章では、手元の作品をGitHubのリポジトリへ移す手順を確かめるよ。実際につなぐには、GitHubのアカウントが必要なんだ。
+        text: アカウントや許可がない場合は、認証せずに機能ガイドで手順を確認しよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: まず学校や家のルールと、GitHubを使える年齢の条件を確かめよう。そのあと機能ガイドで接続方法を選んで、リポジトリと権限を確認してから認証してね。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: auth-explain
-        text: 認証は、使っている人が本人だと確かめて、エディターがGitHubを使えるように許可する手続きだよ。
+        text: まず学校や家のルールと、GitHubを使える年齢の条件を確かめよう。そのあと機能ガイドで接続方法を選んで、リポジトリと権限を確認してから認証してね。認証は、使っている人が本人だと確かめて、エディターがGitHubを使えるように許可する手続きだよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -112,7 +118,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 接続できることと、書き込みや公開の権限があることは別なんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
@@ -122,6 +128,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_48:
+    kind: image
+    file: figures/chapter-48.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

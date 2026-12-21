@@ -3,6 +3,7 @@
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
+import {diagramIndex} from './diagram-index-view.mjs';
 
 const categories = ['仕組み', '用語', 'Plus Editorの操作', 'FAQ'];
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -10,18 +11,23 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 export function parseDiagrams(source) {
     const rows = new Map();
     for (const row of source.trimEnd().split(/\r?\n/).slice(1)) {
-        const [id, icons, ...groups] = row.split('\t');
-        const symbols = icons.split(' ').map(pair => {
-            const [name, text] = pair.split('=');
-            return {name, text};
-        });
-        if (rows.has(id) || !/^[a-zA-Z0-9_-]+$/.test(id) || groups.length !== 4 ||
-            symbols.length !== 3 || symbols.some(s => !s.name || !s.text)) throw Error('Invalid diagram row: ' + id);
-        rows.set(id, groups.map((group, mode) => {
+        const [id, mechanism, overview, term, operation, faq, example, actions, answers, ...extra] = row.split('\t');
+        if (!answers || extra.length || rows.has(id) || !/^[a-zA-Z0-9_-]+$/.test(id))
+            throw Error('Invalid diagram row: ' + id);
+        const artwork = [mechanism, example, actions, answers];
+        rows.set(id, [overview, term, operation, faq].map((group, mode) => {
+            const tokens = artwork[mode].split(' ');
+            const layout = tokens[0].startsWith('@') ? tokens.shift().slice(1) : '';
+            const symbols = tokens.map(pair => {
+                const [name, text, ...rest] = pair.split('=');
+                if (!name || !text || rest.length) throw Error('Invalid illustration: ' + id + ' ' + pair);
+                return {name, text};
+            });
+            if (symbols.length !== [3, 1, 3, 2][mode]) throw Error('Invalid symbol count: ' + id);
             const captions = group.split('/');
             if (captions.length !== 3 || captions.some(c => !c.trim())) throw Error('Invalid captions: ' + id);
             if (mode === 1) captions[0] += 'とは？';
-            return {symbols, mode, captions, src: 'assets/diagram-' + id + '-' + mode + '.gif'};
+            return {layout, symbols, mode, captions, src: 'assets/diagram-' + id + '-' + mode + '.gif'};
         }));
     }
     return rows;
@@ -59,40 +65,4 @@ export async function prepareDiagrams(root, index) {
         byId,
         html: (prefix = '') => diagramIndex(index, byId, prefix)
     };
-}
-
-const esc = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
-function diagramIndex(index, byId, prefix) {
-    const topics = [...new Set(index.map(item => item.topic).filter(Boolean))];
-    const data = index.map(item => byId.get(item.id).map(diagram => ({
-        ...diagram, src: prefix + diagram.src
-    })));
-    const tabs = categories.map((name,i) => `<button type="button" data-category="${i}" aria-pressed="${!i}">${name}</button>`);
-    const filter = topics.length ? `<div class="di-filter">
-        <label>分野 <select><option value="">すべての分野</option>${topics.map(topic => `<option>${esc(topic)}</option>`).join('')}</select></label>
-        <input type="search" aria-label="単元を検索" placeholder="単元名やキーワードで検索">
-        <span role="status"></span></div>` : '';
-    const list = index.map((item, i) => {
-        const n = String(i + 1).padStart(2,'0');
-        const target = (prefix ? prefix + 'index.html' : '') + '#chapter-' + n;
-        const first = data[i][0];
-        return `<li class="di-card" data-topic="${esc(item.topic || '')}">
-            <div class="di-sub"><span>${n}</span>${esc(item.topic || item.title.split('：')[0])}</div>
-            <h3>${esc(first.title)}</h3>
-            <div class="di-view" hidden></div>
-            <p class="di-desc">${esc(first.description)}</p>
-            <ol hidden></ol>
-            <a class="di-unit" href="${target}" aria-label="単元${n}　${esc(first.title)}を開く">単元${n}<span class="di-name" hidden>　${esc(first.title)}</span>を開く <span aria-hidden="true">→</span></a>
-        </li>`;
-    });
-    return `<link rel="stylesheet" href="${prefix}diagram-index.css">
-    <section id="diagram-index" aria-labelledby="di-title">
-        <h2 id="di-title">動く図解目次</h2>
-        <div class="di-tools" hidden>
-            <div role="group" aria-label="図解の切り口" class="di-tabs">${tabs.join('')}</div>${filter}
-        </div>
-        <ul class="di-grid">${list.join('\n')}</ul>
-        <script type="application/json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>
-    </section>
-    <script defer src="${prefix}diagram-index.js"></script>`;
 }

@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Save and distribute — Feature guide — TurboWarp-Plus-Editor</title>
+<title>Save and distribute — Feature guide — TurboWarp Plus Editor</title>
 <meta name="description" content="How to save projects in TurboWarp Plus, record project information, choose how extension code and assets are stored, and export a single HTML file.">
 <link rel="stylesheet" href="../guide.css">
 <link rel="alternate" hreflang="ja" href="index.html">
 </head>
 <body>
-<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
+<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../index.en.html">Feature guide</a> › 10. Save and distribute · <a href="index.html" hreflang="ja" lang="ja">日本語</a></p>
-<p class="eyebrow">Feature guide 10/14 · Updated December 13, 2026</p>
+<p class="eyebrow">Feature guide 10/15 · Updated December 13, 2026</p>
 <h1>Save and distribute</h1>
 <p class="lead">Save your project, record project information, decide where extension code and assets are kept, and hand the project over as an SB3 or a single HTML file.</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">Choose a Pura and Moko lesson (Japanese)</a></p>
 <nav class="topic-nav" aria-label="Feature guide topics">
@@ -30,6 +30,7 @@
 <li><a href="../github/index.en.html">Develop on GitHub</a></li>
 <li><a href="../testing/index.en.html">Test projects</a></li>
 <li><a href="../editor-guide/index.en.html">Editor Guide</a></li>
+<li><a href="../pair/index.en.html">Pair work and accounts</a></li>
 </ul>
 <p><a href="../feature-map/index.en.html">Feature directory and availability</a></p>
 </nav>
@@ -38,6 +39,7 @@
 <li><a href="#save">10.1 Choose between Save and Save a Copy</a></li>
 <li><a href="#restore-points">10.2 Restore a project from a restore point</a></li>
 <li><a href="#project-properties">10.3 Record project information in the SB3</a></li>
+<li class="subsection"><a href="#rename">Rename the project and its saved location</a></li>
 <li><a href="#project-uri">10.4 Set the project URI to keep caches separate</a></li>
 <li><a href="#storage">10.5 Choose the storage format for extension code</a></li>
 <li><a href="#payload-formats">10.6 Choose the storage format for source data and assets</a></li>
@@ -86,7 +88,9 @@
 <h3>Save name</h3>
 <p>The "Save name" is the name used for the project folder or the GitHub repository. Use letters, digits, "-", "_" and ".", up to 100 characters. ".", ".." and names ending in ".git" cannot be used. When the project title follows these rules, the title is used while the save name is empty.</p>
 <p>When a project saved in a project folder or a repository gets a title in the menu bar that does not follow these rules, a dialog asks for a save name (only while the project has none). The field starts with a name made from the title. If you cancel, the save name stays empty. "Save a Copy of the Project…" and "Save Project" use the save name as the initial name of a new repository. The save name entered in "Create New Project…" is recorded in the new project.</p>
-<h3 id="rename">Rename the project and its saved location</h3><p>Changing the title and renaming its saved location have different requirements. A project folder stored in the browser can be renamed. A browser cannot rename the device folder you selected. In Desktop, save pending edits, choose the project folder when prompted, then reopen it.</p><p>For a GitHub repository, follow the notice to its GitHub settings and rename it there. Return to Editor and confirm the change so the local remote URL follows it. Repository administration and a connection that can write are required. Dismissing the notice keeps the repository name.</p>
+<h3 id="rename">Rename the project and its saved location</h3>
+<p>Confirm a title in the top bar by pressing Enter or leaving the field. The saved name follows the destination’s character and length limits. Check both the list and the actual location after a rename.</p>
+<p>Changing the title and renaming its saved location have different requirements. A project folder stored in the browser can be renamed. A browser cannot rename the device folder you selected. In Desktop, save pending edits, choose the project folder when prompted, then reopen it.</p><p>For a GitHub repository, follow the notice to its GitHub settings and rename it there. Return to Editor and confirm the change so the local remote URL follows it. Repository administration and a connection that can write are required. Dismissing the notice keeps the repository name.</p>
 <h3>Choose the author name and contact from the history</h3>
 <p>The browser remembers up to five recent author names and contacts that you applied. Using a value again moves it to the top of the history, and you can edit a suggestion you pick. Only the values applied this time go into the SB3. If browser storage is unavailable, the history is available only while the editor is open.</p>
 <p>An email address or <code>mailto:</code> address entered as the contact becomes an email link, and an <code>https:</code> address becomes a web page link, shown below the field. Email links open in your mail app, and web page links open in a new tab. Enter the description as plain text. In the preview below the field, HTTPS URLs can be opened as links.</p>

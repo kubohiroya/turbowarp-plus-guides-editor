@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "別のアイデアを試す",
+  "title": "Gitのブランチで別の変更を試す",
   "summary": "Gitのブランチで別の変更を試し、取り込む条件を決められます。",
   "sections": [
     {
@@ -89,6 +89,26 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "textRuns": [
+            "Gitの",
+            {
+              "span": {
+                "text": "ブランチ",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "で別の変更を試して、取り込む条件を決められるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_47",
+            "alt": "Gitのブランチで別の変更を試す：基準の履歴 → ブランチ：別の変更を試す → 確認して取り込むか判断",
+            "caption": "Gitのブランチで別の変更を試す",
+            "src": "assets/figure_chapter_47.svg"
           }
         },
         {
@@ -109,7 +129,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「別のアイデアを試す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "元の版を残して月を追加するには、どうブランチを作るの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +150,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この章では、Gitで管理している作品フォルダに、月を試すためのブランチを作るよ。今の版はmainに残るから、安心して試せるんだ。",
+          "text": "Git管理された練習用コピーで、現在のブランチと未保存・未コミットの変更を確かめよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -214,7 +234,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "基準の版を残し、別のブランチで試して、取り込む前に条件を確かめるんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -254,7 +274,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "別のアイデアを試す",
+      "title": "Gitのブランチで別の変更を試す",
       "description": "Gitのブランチで別の変更を試し、取り込む条件を決められます。",
       "src": "assets/diagram-chapter_47-0.gif",
       "captions": [
@@ -276,7 +296,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "別のアイデアを試す（操作手順）",
+      "title": "Gitのブランチで別の変更を試す（操作手順）",
       "description": "Gitの作品フォルダを開く → 「main ▾」で「新しいブランチ…」を選ぶ → 試す内容を表す短い名前を付ける",
       "src": "assets/diagram-chapter_47-2.gif",
       "captions": [

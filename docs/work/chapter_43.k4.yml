@@ -14,8 +14,11 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
-  title: 作品をフォルダで管理
+  title: 作品をプロジェクトフォルダで管理する
   summary: SB3の作品をフォルダで管理し、ファイルごとの編集やGitを利用できます。
   motivation_title: 動機
   feature_title: 機能
@@ -55,7 +58,16 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: SB3の作品を作品フォルダ（中身をファイルに分けて入れたフォルダ）で管理して、ファイルごとに編集したり、Gitを使ったりできるよ。
+        text:
+          - "SB3の作品を"
+          - span: {text: "フォルダで管理", style: keyword}
+          - "して、ファイルごとに編集したり、"
+          - span: {text: "Git", style: keyword}
+          - "を使ったりできるよ。"
+        figure:
+          asset: figure_chapter_43
+          alt: "作品をプロジェクトフォルダで管理する：作品フォルダのファイル → ファイルごとに編集 → Gitで履歴管理"
+          caption: "作品をプロジェクトフォルダで管理する"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -65,7 +77,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「作品をフォルダで管理」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 開いているSB3をフォルダ形式で保存するには？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,7 +90,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この章では、ファイルメニューと「プロジェクトフォルダ」ボタンから、作品の保存先を選ぶよ。自分の作品で試すときは、その作品を先に保存してね。
+        text: 練習用のSB3を開いて、ブラウザー内と手元のフォルダのどちらを使うか考えよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -107,7 +119,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 別の編集ツールとファイルを共有するなら、使える保存先を選ぶ必要があるんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
@@ -117,6 +129,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_43:
+    kind: image
+    file: figures/chapter-43.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

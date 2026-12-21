@@ -14,8 +14,11 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
-  title: 1つのスクリプトに集中
+  title: スクリプトを個別の画面で編集する
   summary: 1つのスクリプトを個別の画面で開き、処理に集中できます。
   motivation_title: 動機
   feature_title: 機能
@@ -55,7 +58,9 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 1つのスクリプトを個別の画面で開いて、その処理に集中できるよ。
+        text:
+          - span: {text: "1つのスクリプト", style: keyword}
+          - "を個別の画面で開いて、その処理に集中できるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -65,7 +70,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「1つのスクリプトに集中」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 一つのスクリプトだけを表示するには、どこを押せばいい？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,7 +83,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この単元では、練習用スプライト「関数練習」のスクリプトを1つだけ別の画面で開くよ。ほかのスクリプトは消えずに、そのまま残るよ。
+        text: 「関数練習」を自由配置で開いて、Gキーの処理を見つけよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -107,7 +112,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 個別表示は編集画面を絞るだけで、他のスクリプトを消すわけではないんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

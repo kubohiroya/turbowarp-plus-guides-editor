@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Develop projects on GitHub — Feature guide — TurboWarp-Plus-Editor</title>
+<title>Develop projects on GitHub — Feature guide — TurboWarp Plus Editor</title>
 <meta name="description" content="How to develop a Scratch project moved to GitHub with TurboWarp Plus Editor, following issues, branches, commits, push, pull requests, merge, and releases.">
 <link rel="stylesheet" href="../guide.css">
 <link rel="alternate" hreflang="ja" href="index.html">
 </head>
 <body>
-<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
+<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../index.en.html">Feature guide</a> › 12. Develop projects on GitHub · <a href="index.html" hreflang="ja" lang="ja">日本語</a></p>
-<p class="eyebrow">Feature guide 12/14 · Updated December 13, 2026</p>
+<p class="eyebrow">Feature guide 12/15 · Updated December 13, 2026</p>
 <h1>Develop projects on GitHub</h1>
 <p class="lead">Manage a project folder on GitHub, and move edits, commits, and reviews forward with issues and working branches. Check project diffs and commit in the editor, and create pull requests on GitHub or in an editor with a GitHub connection (a web build with a connection target set up, or a supported Desktop app).</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">Choose a Pura and Moko lesson (Japanese)</a></p>
 <nav class="topic-nav" aria-label="Feature guide topics">
@@ -30,20 +30,27 @@
 <li><a href="../github/index.en.html" aria-current="page">Develop on GitHub</a></li>
 <li><a href="../testing/index.en.html">Test projects</a></li>
 <li><a href="../editor-guide/index.en.html">Editor Guide</a></li>
+<li><a href="../pair/index.en.html">Pair work and accounts</a></li>
 </ul>
 <p><a href="../feature-map/index.en.html">Feature directory and availability</a></p>
 </nav>
 <nav class="page-toc" aria-label="On this page">
 <ol>
 <li><a href="#migrate">12.1 Put your project on GitHub</a></li>
+<li class="subsection"><a href="#starter">Move a Scratch project with Project Folder Starter</a></li>
 <li><a href="#flow">12.2 The development flow and where each step happens</a></li>
+<li class="subsection"><a href="#agent">Ask a coding agent to run Git and GitHub operations</a></li>
 <li><a href="#issue">12.3 Write tasks as issues</a></li>
 <li><a href="#branch">12.4 Create a working branch</a></li>
 <li><a href="#edit">12.5 Edit and save the project</a></li>
 <li><a href="#commit">12.6 Review changes and commit locally</a></li>
+<li class="subsection"><a href="#commit-author">Set the commit author</a></li>
 <li><a href="#push">12.7 Send to GitHub (push)</a></li>
+<li class="subsection"><a href="#push-without-connection">Push and pull when Plus Editor cannot connect to GitHub</a></li>
 <li><a href="#pull-request">12.8 Create a pull request</a></li>
+<li class="subsection"><a href="#check-project">Check the GitHub Actions results and the SB3</a></li>
 <li><a href="#merge">12.9 Check and merge</a></li>
+<li class="subsection"><a href="#after-merge">Reopen the merged project in Plus Editor</a></li>
 <li><a href="#release">12.10 Release and distribute</a></li>
 <li><a href="#trouble">12.11 When you hit a conflict or get stuck</a></li>
 </ol>
@@ -114,7 +121,7 @@
 <li>When the agent switches branches or pulls and the project folder changes, "External changes detected." appears at the bottom right of the editor and the changes are loaded (<a href="../git/index.en.html#external-changes">When the folder changes outside the editor</a>).</li>
 <li>When the pull request is ready, compare it block by block in the editor's "Merge" as in <a href="#merge">12.9</a>, or check it on GitHub, and a person merges it.</li>
 </ol>
-<p>Tell the agent in the repository's <code>AGENTS.md</code> not to rewrite the working tree before you save, to run <code>sb3-toolchain check</code> after changing <code>project.source.json</code>, and to merge or release only when asked. Project Starter 0.2.0 and later create <code>AGENTS.md</code> and a <code>CLAUDE.md</code> that has Claude Code read it. For a repository made earlier, copy the <a href="https://github.com/kubohiroya/turbowarp-plus-project-folder-starter/blob/main/templates/en/AGENTS.md">AGENTS.md template</a> and replace <code>__TOOLCHAIN_VERSION__</code> and the other placeholders with your sb3-toolchain version.</p>
+<p>In the repository’s <code>AGENTS.md</code>, tell the agent to wait until you save the project and to merge or release only when asked. Specify how to check edits to <code>project.source.json</code>. For example, if the folder is named <code>project</code>, run <code>sb3-toolchain check project</code> from its parent folder. Project Starter 0.2.0 and later create <code>AGENTS.md</code> and a <code>CLAUDE.md</code> that has Claude Code read it. For a repository made earlier, copy the <a href="https://github.com/kubohiroya/turbowarp-plus-project-folder-starter/blob/main/templates/en/AGENTS.md">AGENTS.md template</a> and replace <code>__TOOLCHAIN_VERSION__</code> and the other placeholders with your sb3-toolchain version.</p>
 
 </section>
 
@@ -167,7 +174,9 @@
 <a href="../images/en/current-git-commit.png"><img src="../images/en/current-git-commit.png" width="1440" height="960" alt="Commit saved changes in Local Git. The diff of the Cat's code is open, only project.source.json is selected, and a commit message is entered." loading="lazy"></a>
 <figcaption>The project data is selected with "Include in commit" from the diff of the Cat's code, and a commit message is entered in the fixed box at the lower left. Changes such as README.md stay in your working folder.</figcaption>
 </figure>
-<h3 id="commit-author">Set the commit author</h3><p>Before committing, check the name and email that will actually be recorded. When an account is selected, its identity is used; during a pair session, also check the representative account. Changing the driver does not by itself change the representative. Existing commits keep their original authors.</p><p>When using conventional Git author configuration, check the repository's <code>user.name</code> and <code>user.email</code>. A supported Desktop host can supply global settings when repository settings are absent. For a public repository you may use the noreply address shown by GitHub. Refresh local status after changing the settings.</p>
+<h3 id="commit-author">Set the commit author</h3>
+<p>The <a href="../pair/index.en.html#accounts">selected solo account</a> or the <a href="../pair/index.en.html#commit">confirmed pair representative</a> takes precedence. Changing the Git configuration alone does not change that selection.</p>
+<p>Before committing, check the name and email that will actually be recorded. Changing the driver does not by itself change the representative. Existing commits keep their original authors.</p><p>When using conventional Git author configuration, check the repository's <code>user.name</code> and <code>user.email</code>. A supported Desktop host can supply global settings when repository settings are absent. For a public repository you may use the noreply address shown by GitHub. Refresh local status after changing the settings.</p>
 <pre><code>git config --local user.name "Your Name"
 git config --local user.email "you@example.com"</code></pre>
 <p><a href="../git/index.en.html#local-git">Check changes and history with local Git</a> · <a href="../git/index.en.html#block-diff">Compare project changes as blocks</a></p>
@@ -177,6 +186,8 @@ git config --local user.email "you@example.com"</code></pre>
 <section id="push">
 
 <h2>12.7 Send to GitHub (push)</h2>
+<p>Open accounts from the avatar or Git connection settings and check write access to the repository. For pair work, check <a href="../pair/index.en.html#push">who will push</a>.</p>
+
 
 <p>In an editor with a GitHub connection, you can push and pull from the editor. Before opening a repository, choose the default connection method with "Set up Git" → "Connection Mode…" in "Git history" in the left drawer.</p>
 <ol><li>Open "Connect to GitHub…" above the history graph in "Git history" or on the first line of Local Git. Confirm the target, check "Allow sending to GitHub (push)", and click "Connect to GitHub". Follow the instructions to authenticate on GitHub.</li><li>After connecting, open "Merge" and click "Send current branch (push)" in "Sync with GitHub". The editor never force-pushes.</li><li>To bring in changes from GitHub, use "Update remote refs (fetch)" and "Update local branch and files (pull)". Pull runs only when a fast-forward is possible; afterwards, reopen the project with "Reload Project".</li></ol>
@@ -236,7 +247,9 @@ git config --local user.email "you@example.com"</code></pre>
 <p>Locally, switch to <code>main</code> from the branch name in the menu bar, bring in the latest with <a href="#push">pull</a>, and reopen the project with "Reload Project".</p>
 <p><a href="../git/index.en.html#pull-request-review">Review pull requests script by script</a></p>
 
-<h3 id="after-merge">Reopen the merged version in Editor</h3><ol><li>Open the merged PR and check its target branch and merge commit. Reload the PR information if needed.</li><li>Stop the project and save and record your current work. Switch to the target branch, fetch and pull. If the histories diverge, resolve that condition before proceeding.</li><li>Reload the project and check the branch and commit of the version opened in Editor. A branch may have advanced beyond the merge; distinguish the merge commit, the local branch and the opened version. Check the project's behavior too.</li></ol><p>Merging on GitHub does not automatically replace the project already displayed in Editor.</p>
+<h3 id="after-merge">Reopen the merged version in Plus Editor</h3>
+<p>When GitHub shows Merged, verify the project on the target branch.</p>
+<ol><li>Open the merged PR and check its target branch and merge commit. Reload the PR information if needed.</li><li>Stop the project and save and record your current work. Switch to the target branch, fetch and pull. If the histories diverge, resolve that condition before proceeding.</li><li>Reload the project and check the branch and commit of the version opened in Plus Editor. A branch may have advanced beyond the merge; distinguish the merge commit, the local branch and the opened version. Check the project's behavior too.</li></ol><p>Merging on GitHub does not automatically replace the project already displayed in Plus Editor.</p>
 </section>
 
 <section id="release">

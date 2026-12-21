@@ -10,7 +10,8 @@ for (const nav of document.querySelectorAll('.page-toc')) {
         else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next--;
         else if (event.key === 'Home') next = 0;
         else if (event.key === 'End') next = links.length - 1;
-        else return;
+        // Enter activates the current link and keeps subsequent arrow keys in this index.
+        else if (event.key !== 'Enter') return;
         event.preventDefault();
         const link = links[Math.max(0, Math.min(links.length - 1, next))];
         link.click(); link.focus({preventScroll: true});

@@ -14,8 +14,11 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
-  title: スプライトをすぐ見つける
+  title: スプライト一覧から編集対象を選ぶ
   summary: スプライト一覧で編集対象を探し、その対象のコードや素材を開けます。
   motivation_title: 動機
   feature_title: 機能
@@ -55,7 +58,11 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: スプライト一覧で編集する対象（コードや素材を直すスプライトかステージ）を探して、その対象のコードや素材を開けるよ。
+        text:
+          - span: {text: "スプライト一覧", style: keyword}
+          - "で編集する対象を探して、その対象の"
+          - span: {text: "コードや素材", style: keyword}
+          - "を開けるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -65,7 +72,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「スプライトをすぐ見つける」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 名前が分かっているスプライトを、一覧から探すには？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,7 +85,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この章では、左のスプライト一覧で練習用スプライト「関数練習」を探すよ。一覧には、プラとモコのスプライトも並んでいるよ。
+        text: 左側にスプライト一覧を開いて、練習用の「関数練習」を探してみよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -107,7 +114,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 一覧で選ぶ対象と、コード・絵・音のどれを編集するかは別なんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

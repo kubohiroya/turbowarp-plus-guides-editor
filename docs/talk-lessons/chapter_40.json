@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "作品に入れるデータを選ぶ",
+  "title": "作品へのデータの同梱と外部参照を選ぶ",
   "summary": "機能拡張や素材を作品に含めるか参照するかを選び、必要な環境を確認できます。",
   "sections": [
     {
@@ -79,7 +79,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "機能拡張や素材を、作品に含める（作品のファイルに同梱する）か、参照する（ネット上から読み込む）かを選んで、開くのに必要な環境を確かめられるよ。",
+          "text": "機能拡張や素材を作品に含めるか参照するかを選んで、必要な環境を確かめられるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -89,6 +89,26 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "textRuns": [
+            "機能拡張や素材を作品に",
+            {
+              "span": {
+                "text": "含めるか参照するか",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を選んで、必要な環境を確かめられるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_40",
+            "alt": "作品へのデータの同梱と外部参照を選ぶ：同梱：データを作品に含める → 参照：外部から取得する",
+            "caption": "作品へのデータの同梱と外部参照を選ぶ",
+            "src": "assets/figure_chapter_40.svg"
           }
         },
         {
@@ -109,7 +129,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「作品に入れるデータを選ぶ」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "ネットにつながらない場所でも使えるか、どう確かめればいい？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +150,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この単元では、この教材の作品に入っている機能拡張や素材の置き方を確かめるよ。画面を開いて見るだけなら、作品は変わらないよ。",
+          "text": "機能拡張や素材を使う練習用作品で、格納方式を確認しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -206,7 +226,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "作品に含めたデータと外部から取得するデータを区別して、配布先と同じ条件で再生を試すんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -238,7 +258,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "作品に入れるデータを選ぶ",
+      "title": "作品へのデータの同梱と外部参照を選ぶ",
       "description": "機能拡張や素材を作品に含めるか参照するかを選び、必要な環境を確認できます。",
       "src": "assets/diagram-chapter_40-0.gif",
       "captions": [
@@ -260,7 +280,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "作品に入れるデータを選ぶ（操作手順）",
+      "title": "作品へのデータの同梱と外部参照を選ぶ（操作手順）",
       "description": "拡張や素材の格納方式を見る → 作品に含めるデータを選ぶ → 配布先と同じ環境で開いてみる",
       "src": "assets/diagram-chapter_40-2.gif",
       "captions": [

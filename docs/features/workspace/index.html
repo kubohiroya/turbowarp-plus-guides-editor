@@ -2,16 +2,16 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>作業領域を分割・別ウィンドウにする — 機能ガイド — TurboWarp-Plus-Editor</title>
+<title>作業領域を分割・別ウィンドウにする — 機能ガイド — TurboWarp Plus Editor</title>
 <meta name="description" content="TurboWarp Plusで編集パネルを分割し、同じスプライトのコードを2つのペインで見比べ、パネルやスプライト一覧を別ウィンドウに移し、作品ごとに配置を復元する方法。">
 <link rel="stylesheet" href="../guide.css">
 <link rel="alternate" hreflang="en" href="index.en.html">
 </head>
 <body>
-<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
+<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../">機能ガイド</a> › 5. 作業領域を分割・別ウィンドウにする · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
-<p class="eyebrow">機能ガイド 5/14 · 2026年11月27日更新</p>
+<p class="eyebrow">機能ガイド 5/15 · 2026年11月27日更新</p>
 <h1>作業領域を分割・別ウィンドウにする</h1>
 <p class="lead"><a class="term" data-glossary href="../../glossary.html#term-edit-panel" title="索引：編集パネル">編集パネル</a>を左右・上下に分割したり、別ウィンドウに移したりして、作業しやすい配置を作れます。配置は作品ごとに記録され、次にその作品を開くと再現されます。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
 <nav class="topic-nav" aria-label="機能ガイドの分野">
@@ -30,6 +30,7 @@
 <li><a href="../github/">GitHubで開発</a></li>
 <li><a href="../testing/">テスト</a></li>
 <li><a href="../editor-guide/">エディター案内</a></li>
+<li><a href="../pair/">ペア作業とアカウント</a></li>
 </ul>
 <p><a href="../feature-map/">機能索引と利用条件</a></p>
 </nav>
@@ -52,7 +53,7 @@
 <figure class="guide-detail"><a href="../images/sprite-divider.png"><img src="../images/sprite-divider.png" width="700" height="560" alt="左ドロワーのスプライト一覧とコード領域の境界。フォーカスした境界が赤く強調表示され、一覧の幅が広がっている。" loading="lazy"></a><figcaption>スプライト一覧とコード領域の境界にフォーカスを移し、右矢印キーで一覧を広げたところ。</figcaption></figure>
 <p>境界に<a class="term" data-glossary href="../../glossary.html#term-focus" title="索引：フォーカス">フォーカス</a>を移すと、矢印キーでも調整できます。Enterで<dfn data-glossary id="dfn-initial-value"><a class="term" data-glossary href="../../glossary.html#term-initial-value" title="索引：初期値">初期値</a></dfn>（はじめに決まっている値のこと。ここでは最初の比率）に戻ります。<a class="term" data-glossary href="../../glossary.html#term-screen-layout" title="索引：画面配置（Plus標準配置・Scratch配置）">Scratch配置</a>で調整した比率はブラウザーに保存されます。URLに <code>twPlusSplitter=0</code> を付けて開き直すと、この節で扱う境界がなくなります。その場合も、実行画面自体の大きさの調整や<a href="#split-panes">編集パネルの分割</a>は使えます。</p>
 
-<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_06-4.0.sb3">プラとモコの講座「見比べながら作る」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-06">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_06.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_06-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_06.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
+<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_06-4.0.sb3">プラとモコの講座「編集パネルを分割して見比べる」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-06">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_06.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_06-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_06.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 
 <section id="split-panes">
 

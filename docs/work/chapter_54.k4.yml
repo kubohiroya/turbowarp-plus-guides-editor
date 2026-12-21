@@ -14,9 +14,12 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
-  title: 案内付きの作品を作る
-  summary: 「Plus Editor 案内」のブロックで操作場所と待つ操作を指定し、結果に応じて案内を続けられます。
+  title: エディター案内ブロックで操作を案内する
+  summary: Guideブロックで操作場所と待つ操作を指定し、結果に応じて案内を続けられます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -55,7 +58,16 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 「Plus Editor 案内」のブロックで操作する場所と待つ操作を指定して、結果に合わせて案内を続けられるよ。
+        text:
+          - "「"
+          - span: {text: "エディター案内", style: keyword}
+          - "」ブロックで操作する場所と"
+          - span: {text: "待つ操作", style: keyword}
+          - "を指定して、結果に合わせて案内を続けられるよ。"
+        figure:
+          asset: figure_chapter_54
+          alt: "エディター案内ブロックで操作を案内する：案内する場所を指定 → 必要な操作を待つ → 操作結果に応じて進む"
+          caption: "エディター案内ブロックで操作を案内する"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -65,7 +77,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「案内付きの作品を作る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 操作の場所と、何が起きるまで待つかはどう指定するの？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,17 +90,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用スプライト「関数練習」が入っているよ。この章では、そこに「Plus Editor 案内」のブロックを置いて、コードを変えたら案内が閉じるか試すんだ。
+        text: 練習用コピーで「エディター案内」カテゴリが使えることを確かめよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 「Plus Editor 案内」のブロックで、案内する場所の名前（対象）と待つ操作を指定するよ。コードの変更を待つなら、対象は code.workspace（コード領域）、操作は event:workspace.changed にしてね。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: entry-targets
-        text: 対象には、決められた名前の中から選んで使うよ。名前の一覧は、機能ガイドの「スプライトでエディターの操作を案内する」にあるんだ。
+        text: 「Plus Editor 案内」のブロックで、案内する場所の名前（対象）と待つ操作を指定するよ。コードの変更を待つなら、対象は code.workspace（コード領域）、操作は event:workspace.changed にしてね。対象には、決められた名前の中から選んで使うよ。名前の一覧は、機能ガイドの「スプライトでエディターの操作を案内する」にあるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -106,18 +113,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 案内の結果は、completed（操作が届いた）・cancelled（途中で閉じた）・unavailable（場所が使えない）で分けよう。completedのときだけ次へ進むんだ。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: check-next
-        text: 次の教材のボタンも表示できるけど、押しただけでは課題の達成にはならないよ。作品を止めたり切り替えたりすると、案内は解除されるんだ。
+        text: 案内の結果は、completed（操作が届いた）・cancelled（途中で閉じた）・unavailable（場所が使えない）で分けよう。completedのときだけ次へ進むんだ。次の教材のボタンも表示できるけど、押しただけでは課題の達成にはならないよ。作品を止めたり切り替えたりすると、案内は解除されるんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 操作が起きたことと正しい答えかどうかは別だから、結果に合わせて案内を分けるんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
@@ -127,6 +129,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_54:
+    kind: image
+    file: figures/chapter-54.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

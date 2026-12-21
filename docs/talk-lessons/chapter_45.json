@@ -79,7 +79,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "Gitの変更をブロックの差分（2つの版を比べたときの違い）で読んで、変えた値や処理を確かめられるよ。",
+          "text": "Gitの変更をブロックの差分で読んで、変えた値や処理を確かめられるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -89,6 +89,26 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "textRuns": [
+            "Gitの変更を",
+            {
+              "span": {
+                "text": "ブロックの差分",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "で読んで、変えた値や処理を確かめられるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_45",
+            "alt": "変更をブロックの差分で読む：変更前：星の個数 5 → 変更後：星の個数 6 → 差分：5 → 6",
+            "caption": "変更をブロックの差分で読む",
+            "src": "assets/figure_chapter_45.svg"
           }
         },
         {
@@ -109,7 +129,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「変更をブロックの差分で読む」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "変更したブロックと値をGitの差分で読むには？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,37 +150,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この章では、Gitで管理している作品フォルダの変更を、ブロックの形で見比べるよ。手元に用意できないときは、流れを読んでつかもうね。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "branch-explain",
-          "actor": "pura",
-          "text": "ブランチは、今の版を保ったまま別の変更を試すための作業の流れだよ。mainは、基本になるブランチの名前ね。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "commit-explain",
-          "actor": "pura",
-          "text": "コミットは、変更をGitの履歴に1つの記録として残すことだよ。「ローカル Git」は、手元の変更と履歴を確かめてコミットするパネルなんだ。",
+          "text": "Git管理された練習用の作品フォルダを使おう。なければ機能ガイドの差分例を見てね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -175,7 +165,7 @@
         {
           "id": "entry",
           "actor": "pura",
-          "text": "ブランチのボタン「main ▾」から「ローカル Git を開く」を選び、「保存のコミット」でスプライトの「コード」を選ぼう。ブロックの差分が見られるよ。",
+          "text": "コミットは、変更をGitの履歴に1つの記録として残すことだよ。ブランチは今の版を保ったまま別の変更を試すための作業の流れで、mainは基本になるブランチの名前。「ローカル Git」は、手元の変更と履歴を確かめてコミットするパネルなんだ。ブランチのボタン「main ▾」から「ローカル Git を開く」を選び、「保存のコミット」でスプライトの「コード」を選ぼう。ブロックの差分が見られるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -236,7 +226,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "差分を見れば星の個数だけ変わって、間隔はそのままだと説明できるね。",
           "placement": {
             "pura": {
               "target": "code.workspace",

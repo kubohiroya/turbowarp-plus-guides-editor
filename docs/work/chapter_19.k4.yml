@@ -14,8 +14,11 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
-  title: 関数のつながりを見る
+  title: 関数の呼び出し関係を見る
   summary: 関数の関係図から、呼び出し元と定義のコードをたどれます。
   motivation_title: 動機
   feature_title: 機能
@@ -55,7 +58,15 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 関数の関係図（どこからどこを呼ぶかを矢印で示した図）から、呼び出し元（関数を呼んでいるブロックがある場所）と定義のコードをたどれるよ。
+        text:
+          - span: {text: "関数の関係図", style: keyword}
+          - "から、"
+          - span: {text: "呼び出し元と定義", style: keyword}
+          - "のコードをたどれるよ。"
+        figure:
+          asset: figure_chapter_19
+          alt: "関数の呼び出し関係を見る：呼び出し元 A → 関数 F → 呼び出し元 B → 関数 F → 関数の定義を開いて確認"
+          caption: "関数の呼び出し関係を見る"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -65,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「関数のつながりを見る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: どの処理から関数が呼ばれているか、図で見るには？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,7 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この単元では、練習用スプライト「関数練習」の関数「星を並べる」が、どこから呼ばれているかを図で確かめるよ。図を見るだけだから、コードは変わらないよ。
+        text: 「関数練習」のコードを開こう。「星を並べる」の呼び出しと定義を探してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -107,7 +118,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 呼び出し元から定義へ移動して、関数が実際に何をするか読めるんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
@@ -117,6 +128,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_19:
+    kind: image
+    file: figures/chapter-19.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

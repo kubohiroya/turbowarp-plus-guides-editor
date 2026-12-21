@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "必要なグループだけ表示",
+  "title": "表示するブロックグループを選ぶ",
   "summary": "編集する対象ごとに、パレットに表示するブロックグループを選べます。",
   "sections": [
     {
@@ -79,7 +79,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "編集する対象ごとに、パレットに表示するブロックグループ（機能拡張やカテゴリごとのブロックのまとまり）を選べるよ。",
+          "text": "編集する対象ごとに、パレットに表示するブロックグループを選べるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -89,7 +89,21 @@
               "target": "code.workspace",
               "side": "bottom"
             }
-          }
+          },
+          "textRuns": [
+            "編集する対象ごとに、パレットに表示する",
+            {
+              "span": {
+                "text": "ブロックグループ",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を選べるよ。"
+          ]
         },
         {
           "id": "example",
@@ -109,7 +123,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「必要なグループだけ表示」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "グループの表示を切り替える設定は、どこにあるの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +144,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この章では、練習用スプライト「関数練習」を選んで、パレットに出すブロックグループの設定を開くよ。",
+          "text": "まず「関数練習」を選んで、ブロックパレットを開こう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -202,7 +216,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "グループを非表示にしても、すでに置いたブロックは消えないんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -230,7 +244,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "必要なグループだけ表示",
+      "title": "表示するブロックグループを選ぶ",
       "description": "編集する対象ごとに、パレットに表示するブロックグループを選べます。",
       "src": "assets/diagram-chapter_09-0.gif",
       "captions": [
@@ -252,7 +266,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "必要なグループだけ表示（操作手順）",
+      "title": "表示するブロックグループを選ぶ（操作手順）",
       "description": "カテゴリの末尾で▼を押す → 「ブロックグループの表示・非表示の設定」を開く → 使うグループに印を付ける",
       "src": "assets/diagram-chapter_09-2.gif",
       "captions": [

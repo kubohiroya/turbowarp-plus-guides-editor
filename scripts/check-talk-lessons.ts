@@ -11,6 +11,26 @@ const output = path.join(root, 'docs/talk-lessons');
 const read = async (file: string) => JSON.parse(await readFile(file, 'utf8'));
 const index = await read(path.join(output, 'index.json'));
 assert.equal(index.lessons.length, 56);
+const courses = await read(path.join(root, 'story/specialist-courses.json'));
+const units = courses.reduce((total: number, item: {units: number, blockUnits?: number}) => total + item.units + (item.blockUnits ?? 0), 0);
+const label = `専門${courses.length}講座・${units}単元`;
+const catalog = await readFile(path.join(output, 'specialists.html'), 'utf8');
+assert.equal(new Set(courses.map((item: {id: string}) => item.id)).size, courses.length);
+assert.equal(courses.find((item: {id: string}) => item.id === 'vibe-coding')?.units, 15);
+assert.equal(catalog.match(/data-course="/g)?.length, courses.length);
+assert.ok(catalog.includes('href="https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/blocks/">第7〜25単元　ブロック台本編</a>'));
+for (const {id} of courses) {
+    assert.ok(catalog.includes(`href="https://kubohiroya.github.io/turbowarp-plus-guides-${id}/talk-lessons/"`), id);
+}
+for (const file of ['../index.html', 'index.html', 'specialists.html']) {
+    const page = await readFile(path.join(output, file), 'utf8');
+    assert.ok(page.includes(label), file);
+    const nav = page.match(/data-guide-up[^>]*>(.*?)<\/div>/s)?.[1];
+    assert.ok(nav, file);
+    const allCourses = file === 'index.html' ? '全講座一覧' : '↑ 全講座一覧';
+    assert.ok(nav.includes('href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">' + allCourses + '</a>'), file);
+    if (file === 'index.html') assert.ok(nav.includes('href="../index.html">↑ 入門講座トップ</a>'), file);
+}
 const referenceFiles = new Map<string, string>();
 const sprites = new Set<string>();
 let references = 0, steps = 0;
@@ -31,6 +51,14 @@ for (const item of index.lessons) {
             assert.ok(step.text && lesson.actors[step.actor]);
             for (const actor of ['pura', 'moko']) assert.ok(step.placement[actor]?.target);
             assert.deepEqual(step.placement.pura, step.placement.moko, item.file + ': companions must share an anchor');
+            if (step.figure) {
+                assert.ok(step.figure.alt && /^assets\/[A-Za-z0-9_-]+\.svg$/.test(step.figure.src));
+                const image = await readFile(path.join(output, step.figure.src), 'utf8');
+                assert.match(image, /<svg\b/);
+            }
+            if (step.textRuns) {
+                assert.equal(step.textRuns.map((run: any) => typeof run === 'string' ? run : run.span?.text ?? run.ruby.base).join(''), step.text);
+            }
             if (step.stamp) {assert.ok(step.stamp.alt); await readFile(path.join(output, step.stamp.src));}
             for (const link of step.links || []) {
                 references++;

@@ -2,16 +2,16 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>保存して配布する — 機能ガイド — TurboWarp-Plus-Editor</title>
+<title>保存して配布する — 機能ガイド — TurboWarp Plus Editor</title>
 <meta name="description" content="TurboWarp Plusで作品を保存し、作品情報を記録し、拡張コードと素材の格納方式を選び、単一HTMLに書き出す方法。">
 <link rel="stylesheet" href="../guide.css">
 <link rel="alternate" hreflang="en" href="index.en.html">
 </head>
 <body>
-<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
+<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../">機能ガイド</a> › 10. 保存して配布する · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
-<p class="eyebrow">機能ガイド 10/14 · 2026年12月13日更新</p>
+<p class="eyebrow">機能ガイド 10/15 · 2026年12月13日更新</p>
 <h1>保存して配布する</h1>
 <p class="lead">作品を保存し、<a class="term" data-glossary href="../../glossary.html#term-project-properties" title="索引：作品情報">作品情報</a>を記録し、<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>の<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>や<a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a>をどこに置くかを決めて、<a class="term" data-glossary href="../../glossary.html#term-sb3" title="索引：SB3">SB3</a>や単一<a class="term" data-glossary href="../../glossary.html#term-html" title="索引：HTML">HTML</a>として渡します。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
 <nav class="topic-nav" aria-label="機能ガイドの分野">
@@ -30,6 +30,7 @@
 <li><a href="../github/">GitHubで開発</a></li>
 <li><a href="../testing/">テスト</a></li>
 <li><a href="../editor-guide/">エディター案内</a></li>
+<li><a href="../pair/">ペア作業とアカウント</a></li>
 </ul>
 <p><a href="../feature-map/">機能索引と利用条件</a></p>
 </nav>
@@ -38,6 +39,7 @@
 <li><a href="#save">10.1 作品の保存とコピーの保存を使い分ける</a></li>
 <li><a href="#restore-points">10.2 復元ポイントから作品を戻す</a></li>
 <li><a href="#project-properties">10.3 作品情報を記入してSB3に保存する</a></li>
+<li class="subsection"><a href="#rename">作品タイトルと保存先の名前を変更する</a></li>
 <li><a href="#project-uri">10.4 作品のURIを指定してキャッシュを分ける</a></li>
 <li><a href="#storage">10.5 機能拡張のコードの格納方式を選ぶ</a></li>
 <li><a href="#payload-formats">10.6 ソースデータと素材の格納方式を選ぶ</a></li>
@@ -74,7 +76,7 @@
 <p>保存に失敗したときや保存し忘れたときは、「ファイル」→「<dfn data-glossary id="dfn-restore-point"><a class="term" data-glossary href="../../glossary.html#term-restore-point" title="索引：復元ポイント">復元ポイント</a></dfn>」を開きます。TurboWarpが一定の間隔でブラウザーに記録した復元ポイントから、作品を戻せます。記録の間隔は「1分ごと」から「30分ごと」までの5段階か、「なし」から選びます。</p>
 <p>復元ポイントは最後の手段で、消えることもあります。作品は<a href="#save">保存</a>して残してください。</p>
 
-<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_38-4.0.sb3">プラとモコの講座「少し前の状態へ戻る」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-38">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_38.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_38-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_38.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
+<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_38-4.0.sb3">プラとモコの講座「復元ポイントから以前の状態に戻る」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-38">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_38.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_38-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_38.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 
 <section id="project-properties">
 
@@ -86,7 +88,9 @@
 <h3>保存用の名前</h3>
 <p>「保存用の名前」は、<a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">作品フォルダ</a>や<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>の<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>の名前に使う名前です。使える文字は英数字と「-」「_」「.」で、100文字までです。「.」「..」と、末尾が「.git」の名前は使えません。作品タイトルがこの規則に収まれば、空のままでも作品タイトルを使います。</p>
 <p>作品フォルダやリポジトリに保存してある作品で、メニューバーの作品タイトルをこの規則に収まらない名前に変えると、保存用の名前を尋ねるダイアログが開きます（保存用の名前がまだないときだけ）。入力欄には作品タイトルから作った候補が入ります。キャンセルすると、保存用の名前は空のままです。「プロジェクトの<a class="term" data-glossary href="../../glossary.html#term-copy-save" title="索引：コピー保存">コピーを保存</a>…」と「プロジェクトを保存」は、保存用の名前を新しいリポジトリの名前の<a class="term" data-glossary href="../../glossary.html#term-initial-value" title="索引：初期値">初期値</a>に使います。「新しいプロジェクトを作成…」で入力した保存用の名前は、新しい作品に記録されます。</p>
-<h3 id="rename">作品タイトルと保存先の名前を変更する</h3><p><a class="term" data-glossary href="../../glossary.html#term-project-title" title="索引：作品タイトル">作品タイトル</a>の変更と保存先の改名には、異なる条件があります。ブラウザー内の<a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">作品フォルダ</a>は改名できますが、ブラウザーから選択した手元のフォルダ自身は改名できません。<a class="term" data-glossary href="../../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a>では未保存の変更を保存し、案内に従って作品フォルダを選び、改名後に開き直します。</p><p><a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>の<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>は、Editorの案内からGitHubの設定画面を開き、自分で改名します。Editorへ戻って変更を確認すると、手元の接続先URLも追従します。リポジトリの管理<a class="term" data-glossary href="../../glossary.html#term-permission" title="索引：権限">権限</a>と書き込み可能な接続が必要です。案内を閉じた場合はリポジトリ名を変えません。</p>
+<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_39-4.0.sb3">プラとモコの講座「作品のタイトル・作者・説明を設定する」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-39">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_39.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_39-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_39.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --><h3 id="rename">作品タイトルと保存先の名前を変更する</h3>
+<p>上部で<a class="term" data-glossary href="../../glossary.html#term-project-title" title="索引：作品タイトル">作品タイトル</a>を入力し、Enterキーを押すか入力欄から離れて確定します。保存先の名前には、その場所で使える文字や長さに合わせた名前が使われます。改名後は一覧と実際の保存先を見比べます。</p>
+<p>作品タイトルの変更と保存先の改名には、異なる条件があります。ブラウザー内の<a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">作品フォルダ</a>は改名できますが、ブラウザーから選択した手元のフォルダ自身は改名できません。<a class="term" data-glossary href="../../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a>では未保存の変更を保存し、案内に従って作品フォルダを選び、改名後に開き直します。</p><p><a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>の<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>は、Editorの案内からGitHubの設定画面を開き、自分で改名します。Editorへ戻って変更を確認すると、手元の接続先URLも追従します。リポジトリの管理<a class="term" data-glossary href="../../glossary.html#term-permission" title="索引：権限">権限</a>と書き込み可能な接続が必要です。案内を閉じた場合はリポジトリ名を変えません。</p>
 <h3>作者名と連絡先を履歴から選ぶ</h3>
 <p>適用した<a class="term" data-glossary href="../../glossary.html#term-author" title="索引：作者名とメール">作者名</a>と連絡先は、それぞれ直近5件までブラウザーに記録されます。同じ値を使うと<a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>の先頭に移り、選んだ候補は編集できます。<a class="term" data-glossary href="../../glossary.html#term-sb3" title="索引：SB3">SB3</a>に入るのは今回適用した値です。ブラウザーの保存機能が使えない場合、候補の履歴はエディターを開いている間だけ利用できます。</p>
 <p>連絡先に入力したメールアドレスや <code>mailto:</code> のアドレスはメールのリンクに、<code>https:</code> のアドレスはWebページのリンクになり、入力欄の下に表示されます。メールのリンクは使っている環境のメールアプリで、Webページのリンクは別のタブで開きます。作品概要はプレーンテキストで入力します。入力欄の下のプレビューでは、HTTPSのURLをリンクとして開けます。</p>
@@ -95,7 +99,7 @@
 <div class="flow" role="img" aria-label="作品情報を入力して適用すると現在の作品へ反映。続けてSB3を保存すると情報と更新日時を作品ファイルに記録し、TurboWarp Plus Editorで開き直すと復元する。"><div>作品情報を入力<br><small>履歴選択・新規入力</small></div><span>→</span><div>適用<br><small>現在の作品へ反映</small></div><span>→</span><div>SB3を保存<br><small>情報・更新日時を記録</small></div><span>→</span><div>Plusで開き直す<br><small>タイトル・情報を復元</small></div></div>
 <p>これらはPlus独自の作品情報としてSB3に保存されます。作者名と連絡先は、SB3を受け取った人にも見えます。標準の<a class="term" data-glossary href="../../glossary.html#term-scratch" title="索引：Scratch">Scratch</a>やTurboWarp、作品情報を無効にしたエディターで保存し直すと、独自の情報が消えることがあるので、元のSB3を残しておいてください。保存仕様は<a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/docs/project-tools.md">作品情報と診断の仕様</a>を参照してください。</p>
 
-<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_39-4.0.sb3">プラとモコの講座「作品に情報を添える」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-39">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_39.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_39-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_39.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
+</section>
 
 <section id="project-uri">
 
@@ -125,13 +129,13 @@
 <p>配信元から取得する格納方式では、URLが同じでも内容が変わると照合に失敗します。通信なしで開けるかどうかは、必要なコードやデータが手元にそろっているかで決まります。コードを同梱しても、機能拡張が外部の<dfn data-glossary id="dfn-api"><a class="term" data-glossary href="../../glossary.html#term-api" title="索引：API">API</a></dfn>（ほかのサービスの機能を、プログラムから呼び出すための窓口）や画像などを取得するなら通信が必要です。</p>
 <p>キャッシュを作品ごとに分けるには、<a href="#project-uri">作品のURI</a>を使います。細かな制約・互換性は<a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/docs/sb3-save-format.md">SB3保存形式</a>と<a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/docs/extension-authoring-ui.md">機能拡張一覧の仕様</a>を参照してください。</p>
 
-<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_40-4.0.sb3">プラとモコの講座「作品に入れるデータを選ぶ」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-40">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_40.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_40-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_40.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
+<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_40-4.0.sb3">プラとモコの講座「作品へのデータの同梱と外部参照を選ぶ」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-40">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_40.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_40-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_40.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 
 <section id="payload-formats">
 
 <h2>10.6 ソースデータと素材の格納方式を選ぶ</h2>
 
-<p>「ファイル」→「組み込みデータ…」を開くと、「作品データの形式」が表示されます。「<dfn data-glossary id="dfn-asset"><a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">アセット</a></dfn>」欄で、<a class="term" data-glossary href="../../glossary.html#term-backdrop" title="索引：背景">背景</a>・<a class="term" data-glossary href="../../glossary.html#term-costume" title="索引：コスチューム">コスチューム</a>・音などの素材ごとに<dfn data-glossary id="dfn-storage-method"><a class="term" data-glossary href="../../glossary.html#term-storage-method" title="索引：格納方式">格納方式</a></dfn>を選びます。対応する<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>の<a class="term" data-glossary href="../../glossary.html#term-yaml" title="索引：YAML">YAML</a>など、対象の<dfn data-glossary id="dfn-source-data"><a class="term" data-glossary href="../../glossary.html#term-source-data" title="索引：ソースデータ">ソースデータ</a></dfn>が作品内にあれば「ソースデータ」欄にも並びます。HTTPSから取得する格納方式を選ぶと、その項目の「HTTPS URL」欄が現れるので、URLを入力します。URLから取得した内容は、現在のデータとバイト単位で一致している必要があります。</p>
+<p>「ファイル」→「組み込みデータ…」を開くと、「作品データの形式」が表示されます。「<dfn data-glossary id="dfn-asset"><a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">アセット</a></dfn>」欄で、<a class="term" data-glossary href="../../glossary.html#term-backdrop" title="索引：背景">背景</a>・<a class="term" data-glossary href="../../glossary.html#term-costume" title="索引：コスチューム">コスチューム</a>・音などの素材ごとに<dfn data-glossary id="dfn-storage-method-payload-formats"><a class="term" data-glossary href="../../glossary.html#term-storage-method" title="索引：格納方式">格納方式</a></dfn>を選びます。対応する<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>の<a class="term" data-glossary href="../../glossary.html#term-yaml" title="索引：YAML">YAML</a>など、対象の<dfn data-glossary id="dfn-source-data"><a class="term" data-glossary href="../../glossary.html#term-source-data" title="索引：ソースデータ">ソースデータ</a></dfn>が作品内にあれば「ソースデータ」欄にも並びます。HTTPSから取得する格納方式を選ぶと、その項目の「HTTPS URL」欄が現れるので、URLを入力します。URLから取得した内容は、現在のデータとバイト単位で一致している必要があります。</p>
 <figure class="guide-detail"><a href="../images/project-data-dialog.png"><img src="../images/project-data-dialog.png" width="640" height="716" alt="作品データの形式ダイアログ。上部にバンドル素材を作品に追加…のボタン、ソースデータ欄、背景1・コスチューム1・ポーン・ボールの形式選択がある。コスチューム1はHTTPS から毎回取得を選んでいて、その下にHTTPS URLの入力欄が出ている。右下にキャンセルと適用のボタンがある。" loading="lazy"></a><figcaption>「組み込みデータ…」で開く「作品データの形式」。作品の素材ごとに形式を選べます。図はネコとボールの作品で、コスチューム1にHTTPSの形式を選んだところです。</figcaption></figure>
 <div class="table-scroll" role="region" aria-label="ソースデータと素材の格納方式" tabindex="0">
 <table><caption>ソースデータと素材の格納方式</caption><thead><tr><th scope="col">画面で選ぶ項目</th><th scope="col">使い分け</th></tr></thead><tbody>

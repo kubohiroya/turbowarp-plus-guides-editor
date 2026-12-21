@@ -77,24 +77,9 @@
       "title": "機能",
       "steps": [
         {
-          "id": "sync-explain",
-          "actor": "pura",
-          "text": "フェッチ（fetch）はGitHubにある新しい履歴を調べて取ってくること、プル（pull）はそれを手元のブランチとファイルに取り込むことだよ。フェッチだけなら手元のファイルは変わらないんだ。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
           "id": "capability",
           "actor": "pura",
-          "text": "フェッチ（fetch）・プル（pull）・プッシュ（push）を使い分けて、手元とGitHubの履歴を同期できるよ。",
+          "text": "フェッチはGitHubにある新しい履歴を調べて取ってくること、プルはそれを手元のブランチとファイルに取り込むこと、プッシュは手元の履歴をGitHubへ送ることだよ。フェッチだけなら手元のファイルは変わらないんだ。フェッチ（fetch）・プル（pull）・プッシュ（push）を使い分けて、手元とGitHubの履歴を同期できるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -104,6 +89,48 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "textRuns": [
+            "フェッチはGitHubにある新しい履歴を調べて取ってくること、プルはそれを手元のブランチとファイルに取り込むこと、プッシュは手元の履歴をGitHubへ送ることだよ。フェッチだけなら手元のファイルは変わらないんだ。",
+            {
+              "span": {
+                "text": "フェッチ（fetch）",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "・",
+            {
+              "span": {
+                "text": "プル（pull）",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "・",
+            {
+              "span": {
+                "text": "プッシュ（push）",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を使い分けて、手元とGitHubの履歴を同期できるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_49",
+            "alt": "手元とGitHubを同期する：fetch：遠隔の履歴を取得 → pull：取得して手元に統合 → push：手元の履歴を送る",
+            "caption": "手元とGitHubを同期する",
+            "src": "assets/figure_chapter_49.svg"
           }
         },
         {
@@ -124,7 +151,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「手元とGitHubを同期する」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "履歴を見るだけの操作と、変更を取り込む操作はどう違うの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -145,22 +172,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この章では、GitHubにつないだ作品フォルダで、手元とGitHubの履歴を見比べるよ。前の章でつないだリポジトリを開いておこう。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "remote-explain",
-          "actor": "pura",
-          "text": "リモートは、GitHubのように手元のパソコンの外にあるリポジトリのことだよ。",
+          "text": "接続済みの練習用リポジトリがなければ、図解で三つの操作の向きを考えよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -175,7 +187,7 @@
         {
           "id": "entry",
           "actor": "pura",
-          "text": "「リモートの情報を更新（fetch）」で、GitHubにある履歴を確かめられる。「手元のブランチとファイルを更新（pull）」で取り込んだら、「作品を再読込」を押そう。「現在のブランチを送る（push）」を押すと、手元の履歴を送れるんだ。",
+          "text": "リモートは、GitHubのように手元のパソコンの外にあるリポジトリのことだよ。「リモートの情報を更新（fetch）」で、GitHubにある履歴を確かめられる。「手元のブランチとファイルを更新（pull）」で取り込んだら、「作品を再読込」を押そう。「現在のブランチを送る（push）」を押すと、手元の履歴を送れるんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -225,22 +237,7 @@
         {
           "id": "check",
           "actor": "pura",
-          "text": "まずフェッチして、GitHubにある履歴を調べよう。手元とGitHubの両方に、相手がまだ持っていないコミットがあると、エディターではプルできないんだ。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "desktop-explain",
-          "actor": "pura",
-          "text": "そのときはGitHub Desktopで取り込むか、最新のmainからブランチを作り直そう。GitHub Desktopは、パソコンでGitを操作するGitHubのアプリで、手順は機能ガイドの「GitHubで作品を開発する」にあるよ。",
+          "text": "まずフェッチでGitHubの履歴を調べよう。手元とGitHubの両方に新しいコミットがあると、エディターではプルできないんだ。手元の変更を失わないようバックアップし、GitHub Desktop（パソコンでGitを操作するGitHubのアプリ）などの対応ツールで統合しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -255,7 +252,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "まずfetchで履歴を確認し、必要ならpullで取り込む。自分の履歴を送るのはpushだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",

@@ -19,7 +19,7 @@
   "sections": [
     {
       "id": "motivation",
-      "title": "動機",
+      "title": "どの処理を直したい？",
       "steps": [
         {
           "id": "want",
@@ -56,7 +56,7 @@
           }
         },
         {
-          "id": "answer",
+          "id": "scope",
           "actor": "moko",
           "text": "変数「点数」を変えるブロックがある場所を探したい！ そのブロックがどのスプライトにあるかも分からないんだ。",
           "placement": {
@@ -89,7 +89,7 @@
     },
     {
       "id": "feature",
-      "title": "機能",
+      "title": "キーワードで場所を探す",
       "steps": [
         {
           "id": "capability",
@@ -104,7 +104,21 @@
               "target": "project.search",
               "side": "bottom"
             }
-          }
+          },
+          "textRuns": [
+            "「",
+            {
+              "span": {
+                "text": "作品全体からのキーワード検索",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "」では、入力したキーワードが使われている場所を、作品全体からまとめて探せるよ。"
+          ]
         },
         {
           "id": "how",
@@ -129,12 +143,13 @@
     },
     {
       "id": "practice",
-      "title": "使い方",
+      "title": "「点数」を入力して検索する",
       "steps": [
         {
           "id": "open-search",
           "actor": "pura",
-          "text": "この単元では、練習用スプライト「講座：作品全体からのキーワード検索」の、変数「点数」を変えるブロックを探すよ。まず、エディター上部の「作品全体を検索」の欄をクリックしよう。",
+          "text": "エディター上部の作品全体からのキーワード検索欄をクリックしよう。この講座で使うスプライトには、変数「点数」を変える練習用のブロックが入っているよ。",
+          "point": "project.search",
           "placement": {
             "pura": {
               "target": "project.search",
@@ -155,7 +170,8 @@
         {
           "id": "enter-keyword",
           "actor": "moko",
-          "text": "検索欄に「点数」と入力してみるね。練習用スプライトの中で「点数」が使われている場所が、結果に並ぶんだね。",
+          "text": "検索するキーワードとして「点数」と入力しよう。わたしも、練習用スプライトの中で「点数」が使われている場所を探してみるね。",
+          "point": "project.search",
           "placement": {
             "pura": {
               "target": "project.search",
@@ -201,10 +217,10 @@
     },
     {
       "id": "more",
-      "title": "補足",
+      "title": "検索範囲と処理を確かめる",
       "steps": [
         {
-          "id": "check",
+          "id": "caution",
           "actor": "pura",
           "text": "同じキーワードが、複数のスプライトやブロックで使われている場合もあるよ。検索結果の名前だけで判断せず、ブロックが行う処理も確認しよう。",
           "placement": {
@@ -216,13 +232,7 @@
               "target": "project.search",
               "side": "bottom"
             }
-          },
-          "links": [
-            {
-              "label": "機能ガイド：検索する対象の選び方",
-              "url": "../features/search/#search-scope"
-            }
-          ]
+          }
         },
         {
           "id": "apply",
@@ -259,7 +269,7 @@
           }
         },
         {
-          "id": "review",
+          "id": "recap",
           "actor": "moko",
           "text": "作品全体を調べるか、今のコードだけを調べるかを選んでから、検索結果の処理を確かめればいいんだね。",
           "placement": {

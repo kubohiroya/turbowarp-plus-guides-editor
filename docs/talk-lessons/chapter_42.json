@@ -79,7 +79,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "「プロジェクト一覧」で、作品の並び順・表示名・保存先を確かめられるよ。",
+          "text": "プロジェクト一覧で、作品の並び順・表示名・保存先を確かめられるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -89,7 +89,20 @@
               "target": "code.workspace",
               "side": "bottom"
             }
-          }
+          },
+          "textRuns": [
+            {
+              "span": {
+                "text": "プロジェクト一覧",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "で、作品の並び順・表示名・保存先を確かめられるよ。"
+          ]
         },
         {
           "id": "example",
@@ -109,7 +122,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「作品一覧を整理する」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "最近使った作品を一覧の上に並べるには？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +143,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この単元では、「ファイル」→「プロジェクト一覧…」で作品の並び順を変えてみるよ。並び順を変えても、作品のデータは変わらないよ。",
+          "text": "「ファイル」からプロジェクト一覧を開けるようにしよう。削除はせず、並び順だけ試してね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -202,7 +215,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "一覧から除外することと、保存データそのものを削除することは別なんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",

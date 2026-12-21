@@ -337,6 +337,7 @@ export function linkTerms(text: string, unit: string, line: string, sceneOrder: 
 export function linkGuidePage(page: GuidePage, analysis: Analysis, toIndex: string) {
     const {tokens, segments} = parseGuide(page.html);
     const seen = new Map<number, Set<string>>();
+    const ids = new Set<string>();  // 同じページの2つの節で説明する用語にも、重ならない id を付ける
     return tokens.map(token => {
         if (!token.text || !token.linkable) return token.raw;
         const anchor = segments[token.segment].anchor;
@@ -350,7 +351,11 @@ export function linkGuidePage(page: GuidePage, analysis: Analysis, toIndex: stri
             html += token.raw.slice(at, hit.start);
             const word = token.raw.slice(hit.start, hit.end);
             if (done.has(hit.term.id) || !all.length) html += word;
-            else if (here) html += `<dfn data-glossary id="dfn-${hit.term.id}">${termLink(hit.term, word, toIndex)}</dfn>`;
+            else if (here) {
+                const id = ids.has('dfn-' + hit.term.id) ? `dfn-${hit.term.id}-${anchor}` : 'dfn-' + hit.term.id;
+                ids.add(id);
+                html += `<dfn data-glossary id="${id}">${termLink(hit.term, word, toIndex)}</dfn>`;
+            }
             else html += termLink(hit.term, word, toIndex);
             done.add(hit.term.id);
             at = hit.end;

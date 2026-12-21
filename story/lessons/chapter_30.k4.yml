@@ -14,9 +14,12 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
-  title: 機能拡張の確認と診断を読む
-  summary: 作品を開くときに、機能拡張の出所・読み込み状況・実行条件を確認できます。
+  title: 機能拡張の取得元と実行条件を確認する
+  summary: 作品を開く際に、機能拡張の出所・読み込み状況・実行条件を確認できます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -55,7 +58,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 作品を開くときに、機能拡張の出所・読み込み状況・実行条件を確かめられるよ。
+        text:
+          - "作品を開くときに、機能拡張の"
+          - span: {text: "出所・読み込み状況・実行条件", style: keyword}
+          - "を確かめられるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -65,7 +71,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「機能拡張の確認と診断を読む」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 見慣れない機能拡張の確認画面が出たら、どこを見ればいい？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,7 +84,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この単元では、機能拡張を使う作品を開いたときに出る画面を読むよ。別の作品を開くことになるから、今の作品を変えていたら先に保存してね。
+        text: 確認画面が表示されない場合は、機能ガイドの例を使って読み方を練習しよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -107,7 +113,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 取得失敗と実行前の確認は別なんだね。判断できない機能拡張は動かさないよ。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 import assert from 'node:assert/strict';
+import {bindRuntime, runtimeReference} from './kamishibai-loader.ts';
 import {createHash} from 'node:crypto';
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import path from 'node:path';
@@ -64,8 +65,11 @@ function board() {
     return strToU8('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="#eef2fb"/><rect width="480" height="68" fill="#343c78"/><text x="18" y="340" font-family="sans-serif" font-size="12" fill="#343c78">ステージをクリックして進む　Space で一時停止・再生</text></svg>');
 }
 
-/** The Heading actor starts blank; setText replaces its skin with the rendered heading. */
-const blankCostume = strToU8('<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"/>');
+// Plus Editor identifies saved layouts by the first costumes. A non-rendered SVG title
+// keeps units with the same practice sprite from restoring one another's tabs.
+function headingCostume(id: string) {
+    return strToU8(`<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><title>${encodeURIComponent(id)}</title></svg>`);
+}
 
 /** Keep broadcast identities separate when several practice sprites share a course. */
 export function isolatePractice(target: any, prefix: string) {
@@ -91,7 +95,8 @@ export async function buildDslLessons() {
     const release = await readAppRelease(root), base = await readFile(appBasePath(release.version, root));
     assert.equal(sha(base), release.artifact.sha256); assert.equal(base.length, release.artifact.size);
     assert.equal(JSON.parse(await readFile(path.join(appRoot, 'package.json'), 'utf8')).version, release.version);
-    const runtime = await readFile(path.join(appRoot, 'dist/builder/generated/dsl4-narrative-playback-runtime-extension.js'), 'utf8');
+    const runtime = await readFile(path.join(appRoot, 'dist/builder/generated/dsl4-playback-runtime-extension.js'), 'utf8');
+    const playback = runtimeReference(release.version, 'playback', sha(runtime));
     assert.ok(runtime.includes('Kamishibai capabilities: direct-story-start-v1'),
         'The pinned Kamishibai App must provide direct-story-start-v1.');
     const {buildDsl4RuntimeComponent, createDsl4ProductionSourceFrontend, dsl4CliDefaultLimits} =
@@ -110,7 +115,6 @@ export async function buildDslLessons() {
     for (const job of jobs) {
         const files: Record<string, Uint8Array> = unzipSync(base);
         const project = JSON.parse(strFromU8(files['project.json'])), stage = project.targets[0];
-        project.extensionURLs.kubohiroyakamishibai4 = 'data:text/javascript;base64,' + Buffer.from(runtime).toString('base64');
         stage.blocks.titleFlagShow.opcode = 'kubohiroyakamishibai4_kubohiroyakamishibairuntime4__startStory';
         delete stage.blocks.titleStageClick; delete stage.blocks.titleStageClickClose;
         const addAsset = (name: string, data: Uint8Array, format: string, center: number[]) => {
@@ -120,17 +124,32 @@ export async function buildDslLessons() {
         stage.costumes.push(addAsset('board', board(), 'svg', [240, 180]));
         stage.currentCostume = stage.costumes.length - 1;
         Object.entries(job.waits).forEach(([message, spec], i) => installWait(stage, message, spec, i));
-        const spriteFiles = new Set<string>();
+        // The same sprite can serve several units. Bind cues to its actual isolated block IDs.
+        const spriteFiles = new Map<string, {name: string; prefix: string}>();
+        const guides = new Map<string, {name: string; prefix: string}>();
         for (const lesson of job.lessons) {
             const filename = lesson.manifest.sprite;
-            if (spriteFiles.has(filename)) continue;
-            spriteFiles.add(filename);
-            const archive = unzipSync(await readFile(path.join(root, 'docs/talk-lessons', filename)));
-            let sprite = JSON.parse(strFromU8(archive['sprite.json']));
-            if (job.combined) sprite = isolatePractice(sprite, lesson.entry.id + ':');
-            sprite.visible = false;
-            for (const [file, data] of Object.entries(archive)) if (file !== 'sprite.json') files[file] = data;
-            project.targets.push(sprite);
+            if (!spriteFiles.has(filename)) {
+                const archive = unzipSync(await readFile(path.join(root, 'docs/talk-lessons', filename)));
+                const source = JSON.parse(strFromU8(archive['sprite.json']));
+                const prefix = job.combined ? lesson.entry.id + ':' : '';
+                spriteFiles.set(filename, {name: source.name, prefix});
+                const sprite = prefix ? isolatePractice(source, prefix) : source;
+                sprite.visible = false;
+                for (const [file, data] of Object.entries(archive)) if (file !== 'sprite.json') files[file] = data;
+                project.targets.push(sprite);
+            }
+            const binding = spriteFiles.get(filename)!;
+            for (const section of lesson.manifest.sections) for (const {point} of section.steps) {
+                if (point === undefined) continue;
+                if (typeof point !== 'string') {
+                    const target = project.targets.find(t => t.name === binding.name);
+                    const block = target.blocks[binding.prefix + point.block];
+                    assert.ok(block && (!point.input || Object.hasOwn(block.inputs, point.input)),
+                        lesson.entry.id + ': missing practice block or input ' + JSON.stringify(point));
+                }
+                guides.set(lesson.entry.id, binding);
+            }
         }
         const practiceName = project.targets[1].name;
         for (const [actor, costume, filename] of [['Pura', 'PuraExplain', 'pura-explain.png'], ['Moko', 'MokoThink', 'moko-think.png']]) {
@@ -147,7 +166,7 @@ export async function buildDslLessons() {
         }
         const heading = structuredClone(project.targets.at(-1));
         Object.assign(heading, {name: 'Heading', visible: false, blocks: {}, variables: {}, lists: {}, broadcasts: {}, comments: {},
-            costumes: [addAsset('Heading', blankCostume, 'svg', [1, 1])], currentCostume: 0, sounds: [],
+            costumes: [addAsset('Heading', headingCostume(job.name), 'svg', [1, 1])], currentCostume: 0, sounds: [],
             layerOrder: project.targets.length, x: 0, y: 146, size: 100, direction: 90, draggable: false});
         project.targets.push(heading);
         if (Object.values(project.targets).some((target: any) => Object.values(target.blocks).some((b: any) => b.opcode.startsWith('kubohiroyaeditorguide_'))))
@@ -163,7 +182,20 @@ export async function buildDslLessons() {
                 dsl4NarrativeControl: true, dsl4TurboWarpActionSurface: true, dsl4SpeechAdvanceTypewriter: true},
             replaceExisting: true, distributionProfile: 'source', embeddedSourceDocuments: true});
         const built = unzipSync(result.bytes), builtProject = JSON.parse(strFromU8(built['project.json']));
+        if (guides.size) {
+            const comments = Object.values(builtProject.targets[0].comments) as {text: string}[];
+            const marker = ' // _twconfig_';
+            const comment = comments.find(c => c.text.split('\n').some(line => line.endsWith(marker)));
+            assert.ok(comment, 'Missing chat configuration');
+            comment.text = comment.text.split('\n').map(line => {
+                if (!line.endsWith(marker)) return line;
+                const config = JSON.parse(line.slice(0, -marker.length));
+                config.plusPresentation.guidePractices = Object.fromEntries(guides);
+                return JSON.stringify(config) + marker;
+            }).join('\n');
+        }
         builtProject.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4.application.startup = 'story';
+        bindRuntime(builtProject, playback);
         built['project.json'] = strToU8(JSON.stringify(builtProject));
         const hat = Object.values(builtProject.targets[0].blocks).find((b: any) => b.opcode.endsWith('__embeddedYamlRoot')) as any;
         assert.ok(hat, 'Missing editable source root');
@@ -180,7 +212,7 @@ export async function buildDslLessons() {
         console.log(`${course.id}: ${filename} (${bytes.length} bytes)`);
     }
     const manifest = {version: 1, course: course.id,
-        app: {version: release.version, baseSha256: release.artifact.sha256, runtimeSha256: sha(runtime), requiredCapability: 'direct-story-start-v1'},
+        app: {version: release.version, baseSha256: release.artifact.sha256, runtimeSha256: playback.sha256, runtimeUrl: playback.source.url, requiredCapability: 'direct-story-start-v1'},
         artifacts: records};
     await writeFile(path.join(output, 'dsl-build-manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
     await recordCourseBuild(root, course, manifest);
@@ -189,7 +221,7 @@ export async function buildDslLessons() {
 
 /** Keep the original release manifest location in sync with the DSL artifacts. */
 export async function recordCourseBuild(root: string, course: any, manifest: any) {
-    const scripts = ['scripts/build.ts', 'scripts/build-dsl-lessons.ts', 'scripts/lesson-dsl.ts'];
+    const scripts = ['scripts/build.ts', 'scripts/kamishibai-loader.ts', 'scripts/build-dsl-lessons.ts', 'scripts/lesson-dsl.ts'];
     const sources = Object.fromEntries(await Promise.all([...scripts, 'story/course.json'].map(async file =>
         [file, sha(await readFile(path.join(root, file)))])));
     for (const artifact of manifest.artifacts) sources[artifact.source] = artifact.sourceSha256;

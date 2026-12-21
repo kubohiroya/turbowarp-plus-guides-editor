@@ -39,8 +39,20 @@ export function lessonManifest(document: any, presentation: any) {
             }
             assert.ok(['Pura.say', 'Moko.say'].includes(command));
             assert.equal(typeof value.stableId, 'string');
-            assert.equal(typeof value.text, 'string');
-            assert.ok(value.text.trim());
+            const text = typeof value.text === 'string' ? value.text : value.text.map((run: any) => {
+                if (typeof run === 'string') return run;
+                if (run.span) {
+                    assert.equal(typeof run.span.text, 'string');
+                    const style = document.inlineStyles?.[run.span.style];
+                    assert.ok(style, `Unknown inline style: ${run.span.style}`);
+                    assert.ok(style.color === undefined || /^#[0-9a-f]{6}$/i.test(style.color));
+                    assert.ok(style.fontWeight === undefined || ['normal', 'bold'].includes(style.fontWeight));
+                    return run.span.text;
+                }
+                if (run.ruby) return run.ruby.base;
+                throw new Error('Unknown speech run');
+            }).join('');
+            assert.ok(text.trim());
             assert.equal(value.waitFor, 'advance');
             // Each speaker keeps its own bubble colour (bubbleStyles.pura / bubbleStyles.moko).
             assert.deepEqual(value.styles, [command.startsWith('Pura.') ? 'pura' : 'moko'],
@@ -48,9 +60,20 @@ export function lessonManifest(document: any, presentation: any) {
             assert.ok(!seen.has(value.stableId), `Duplicate utterance: ${value.stableId}`);
             seen.add(value.stableId);
             const detail = presentation.annotations[value.stableId] ?? {};
-            assert.ok(!('text' in detail || 'actor' in detail || 'id' in detail), 'Speech belongs in the DSL');
-            return [{id: value.stableId, actor: command.startsWith('Pura.') ? 'pura' : 'moko', text: value.text,
-                placement: presentation.placement, ...detail}];
+            const figure = value.figure;
+            if (figure) {
+                const asset = document.assets[figure.asset];
+                assert.ok(asset?.kind === 'image' && asset.delivery === 'embedded' && /\.svg$/i.test(asset.file), 'Figure needs an embedded SVG');
+                assert.match(figure.asset, /^[A-Za-z0-9_-]+$/);
+                assert.ok(typeof figure.alt === 'string' && figure.alt.trim(), 'Figure requires alt text');
+            }
+            assert.ok(!('text' in detail || 'actor' in detail || 'id' in detail || 'point' in detail), 'Speech belongs in the DSL');
+            return [{id: value.stableId, actor: command.startsWith('Pura.') ? 'pura' : 'moko', text,
+                ...(value.point !== undefined ? {point: value.point} : {}),
+                placement: presentation.placement, ...detail,
+                ...(Array.isArray(value.text) ? {textRuns: value.text.map((run: any) => run.span ?
+                    {...run, style: document.inlineStyles[run.span.style]} : run)} : {}),
+                ...(figure ? {figure: {...figure, src: 'assets/' + figure.asset + '.svg'}} : {})}];
         });
         assert.equal(transitions, index < sectionIds.length - 1 ? 1 : 0, `${id}: missing section transition`);
         assert.ok(steps.length > 0);
@@ -94,7 +117,9 @@ function resolveText(node: any, variables: Record<string, any>): string {
 /** Combine units for existing course URLs without creating menu/helper sprites. */
 export function combineCourse(course: any, lessons: any[]) {
     const first = lessons[0].document;
-    const assets = structuredClone(first.assets);
+    const sharedAssets = (document: any) => Object.fromEntries(Object.entries(document.assets).filter(([, a]: any) => a.kind !== 'image'));
+    const assets: Record<string, any> = structuredClone(sharedAssets(first));
+    const inlineStyles: Record<string, any> = {};
     const variables: Record<string, any> = {title: course.title, summary: course.summary};
     const scenes: Record<string, any[]> = {}, waits: Record<string, any> = {};
     for (const [index, lesson] of lessons.entries()) {
@@ -102,7 +127,18 @@ export function combineCourse(course: any, lessons: any[]) {
         assert.deepEqual(lesson.document.presentation, first.presentation, `${lesson.entry.id}: presentation differs from the first unit`);
         const prefix = lesson.entry.id + '__';
         // All units share the cast, the heading style and the single board backdrop.
-        assert.deepEqual(lesson.document.assets, first.assets, `${lesson.entry.id}: assets differ from the first unit`);
+        assert.deepEqual(sharedAssets(lesson.document), sharedAssets(first), `${lesson.entry.id}: shared assets differ from the first unit`);
+        for (const [id, value] of Object.entries(lesson.document.inlineStyles ?? {})) {
+            if (Object.hasOwn(inlineStyles, id)) assert.deepEqual(inlineStyles[id], value, `Conflicting inline style: ${id}`);
+            else inlineStyles[id] = structuredClone(value);
+        }
+        for (const [id, value] of Object.entries(lesson.document.assets) as [string, any][]) {
+            if (value.kind !== 'image') continue;
+            const asset = {...value, file: path.posix.join(path.posix.dirname(lesson.entry.source), value.file)};
+            assert.ok(!Object.hasOwn(assets, id) || assets[id].kind === 'image', `Asset collision: ${id}`);
+            if (Object.hasOwn(assets, id)) assert.deepEqual(assets[id], asset, `Conflicting image asset: ${id}`);
+            else assets[id] = asset;
+        }
         assert.deepEqual(lesson.document.textStyles, first.textStyles, `${lesson.entry.id}: text styles differ from the first unit`);
         for (const [id, actions] of Object.entries(lesson.document.scenes) as any) {
             scenes[prefix + id] = actions.map((action: any) => {
@@ -122,5 +158,5 @@ export function combineCourse(course: any, lessons: any[]) {
     for (const lesson of lessons) assert.deepEqual(lesson.document.bubbleStyles, first.bubbleStyles, `${lesson.entry.id}: bubble styles differ from the first unit`);
     return {document: {kamishibai: '4.0', stage: structuredClone(first.stage),
         presentation: structuredClone(first.presentation), variables, scenes, bubbleStyles: structuredClone(first.bubbleStyles), textStyles: structuredClone(first.textStyles), assets,
-        actors: first.actors, cover: structuredClone(first.cover), controls: structuredClone(first.controls)}, waits};
+        ...(Object.keys(inlineStyles).length ? {inlineStyles} : {}), actors: first.actors, cover: structuredClone(first.cover), controls: structuredClone(first.controls)}, waits};
 }

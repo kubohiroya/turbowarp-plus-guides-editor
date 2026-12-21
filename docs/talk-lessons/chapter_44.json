@@ -14,8 +14,8 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "フォルダと外部編集を見る",
-  "summary": "作品フォルダのファイルと外部変更を確認し、編集内容の競合を扱えます。",
+  "title": "作品フォルダの外部変更を確認する",
+  "summary": "作品フォルダのファイルと外部変更を確認し、編集内容の衝突を扱えます。",
   "sections": [
     {
       "id": "motivation",
@@ -79,7 +79,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "作品フォルダのファイルと外部の変更を確かめて、編集内容の競合（同じ所を別々に変えて、どちらを残すか決められない状態）にも対処できるよ。",
+          "text": "作品フォルダのファイルと外部の変更を確かめて、編集内容の衝突にも対処できるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -89,6 +89,37 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "textRuns": [
+            "作品フォルダのファイルと",
+            {
+              "span": {
+                "text": "外部の変更",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を確かめて、編集内容の",
+            {
+              "span": {
+                "text": "衝突",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "にも対処できるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_44",
+            "alt": "作品フォルダの外部変更を確認する：Editor内の未保存の編集 → 外部で変更されたファイル → 比較して取り込む内容を選ぶ",
+            "caption": "作品フォルダの外部変更を確認する",
+            "src": "assets/figure_chapter_44.svg"
           }
         },
         {
@@ -109,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「フォルダと外部編集を見る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "別のツールでファイルを編集したら、エディターではどこで分かるの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +161,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この章では、作品フォルダに入っているファイルを、エディターとVS Codeの両方から見るよ。作品フォルダに保存した作品を開いておこう。",
+          "text": "練習用のプロジェクトフォルダを使おう。外で編集する前にエディターで保存してね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -195,22 +226,7 @@
         {
           "id": "check",
           "actor": "pura",
-          "text": "そのまま保存する前に、「比較して選ぶ…」で外での変更と見比べよう。外で編集する前に、エディターで保存しておくのもコツだよ。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "check-reload",
-          "actor": "pura",
-          "text": "スプライトや素材まで変わったときは「作品全体を再読み込み」を押そう。VS Codeで開く入口は、使う環境によって違うよ。",
+          "text": "そのまま保存する前に、「比較して選ぶ…」で外での変更と見比べよう。外で編集する前に、エディターで保存しておくのもコツだよ。スプライトや素材まで変わったときは「作品全体を再読み込み」を押そう。VS Codeで開く入口は、使う環境によって違うよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -225,7 +241,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "外部変更があれば、古いタブの内容で上書きしないように確認してから反映するんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -261,8 +277,8 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "フォルダと外部編集を見る",
-      "description": "作品フォルダのファイルと外部変更を確認し、編集内容の競合を扱えます。",
+      "title": "作品フォルダの外部変更を確認する",
+      "description": "作品フォルダのファイルと外部変更を確認し、編集内容の衝突を扱えます。",
       "src": "assets/diagram-chapter_44-0.gif",
       "captions": [
         "外で文書を書き替える",
@@ -283,7 +299,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "フォルダと外部編集を見る（操作手順）",
+      "title": "作品フォルダの外部変更を確認する（操作手順）",
       "description": "作品フォルダのパネルを開く → ファイル名の印を調べる → 右下の「外部変更あり」を確認する",
       "src": "assets/diagram-chapter_44-2.gif",
       "captions": [

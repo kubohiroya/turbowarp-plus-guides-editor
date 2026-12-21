@@ -14,8 +14,11 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
-  title: 便利なアドオンを見つける
+  title: 機能索引とアドオン設定から機能を探す
   summary: 機能索引とアドオン設定から、目的に合う機能と利用条件を調べられます。
   motivation_title: 動機
   feature_title: 機能
@@ -55,7 +58,11 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 機能索引とアドオンの設定から、目的に合う機能と使える条件を調べられるよ。
+        text:
+          - span: {text: "機能索引", style: keyword}
+          - "と"
+          - span: {text: "アドオンの設定", style: keyword}
+          - "から、目的に合う機能と使える条件を調べられるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -65,7 +72,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「便利なアドオンを見つける」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 動作確認に役立つ機能を、名前や用途から探すには？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,7 +85,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この章では、アドオンの設定と機能ガイドから、次に試す機能を1つ探すよ。設定を変えたときは、元に戻せるように何を変えたかメモしておこう。
+        text: 次の作品で困っていることを一つ考えて、機能索引やアドオンの設定を開こう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -107,7 +114,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 組み込み機能、アドオン、機能拡張はそれぞれ入口と条件が違うんだね。目的に合うものを選ぼう。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

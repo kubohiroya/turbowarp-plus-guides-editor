@@ -14,8 +14,8 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "画面の地図を覚える",
-  "summary": "メニューと編集パネルから、目的の操作を選べます。",
+  "title": "エディターの画面構成を知る",
+  "summary": "メニュー、検索欄、スプライト一覧、編集パネルなどの位置と役割を確認します。",
   "sections": [
     {
       "id": "motivation",
@@ -24,7 +24,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "スプライトや設定が、Scratchで見慣れた場所にないぞ。",
+          "text": "Scratchとは画面の配置が違うね。スプライトや設定はどこにあるの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -79,7 +79,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "メニューと編集パネル（選んだスプライトやステージのコード・絵・音を編集する場所）から、目的の操作を選べるよ。",
+          "text": "画面のパネルの並べ方（画面配置）には、Plus標準配置と、Scratchに近いScratch配置があるよ。Plus標準配置では、上にメニューと検索欄、左にスプライト一覧（作品のスプライトとステージが並ぶ一覧）、中央に編集パネルがあるよ。画面構成図は機能ガイドでも確認できるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -89,12 +89,65 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "stamp": {
+            "src": "assets/editor-screen-annotated.svg",
+            "alt": "Plus標準配置の画面構成。ロゴ、メニュー、検索欄、スプライト一覧、編集タブ、ブロックパレット、編集パネル、実行画面ボタン。"
+          },
+          "links": [
+            {
+              "label": "画面構成図を拡大して見る",
+              "url": "assets/editor-screen-annotated.svg"
+            }
+          ],
+          "textRuns": [
+            "画面のパネルの並べ方（画面配置）には、Plus標準配置と、Scratchに近いScratch配置があるよ。",
+            "Plus標準配置では、上に",
+            {
+              "span": {
+                "text": "メニューと検索欄",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "、左に",
+            {
+              "span": {
+                "text": "スプライト一覧",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "（作品のスプライトとステージが並ぶ一覧）、中央に",
+            {
+              "span": {
+                "text": "編集パネル",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "があるよ。画面構成図は機能ガイドでも確認できるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_03",
+            "alt": "Plus標準配置の画面構成。ロゴ、メニュー、検索欄、スプライト一覧、編集タブ、ブロックパレット、編集パネル、実行画面ボタン。",
+            "caption": "エディターの画面構成を知る",
+            "src": "assets/figure_chapter_03.svg"
           }
         },
         {
           "id": "example",
           "actor": "pura",
-          "text": "左上のロゴから、言語・テーマ・動作設定を開けるよ。表示を変えても、作品のコードはそのままなんだ。",
+          "text": "左上のロゴから言語・テーマ・動作設定を開けるよ。中央の編集パネルはコードや絵、音を編集する場所。右上の「実行画面を開く」から、作品を動かして表示する実行画面も開けるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -109,7 +162,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「画面の地図を覚える」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "まずどの場所から確かめればいい？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +183,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この章では、エディターの画面を上から順に見ていくよ。メニューを開いて閉じるだけなら、作品は変わらないから安心してね。",
+          "text": "まずPlus標準配置を見よう。機能ガイドや会話ガイドの画面構成図と、今使っているエディターを見比べてね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -145,7 +198,7 @@
         {
           "id": "entry",
           "actor": "pura",
-          "text": "最上段の左に「ファイル」「編集」、真ん中に「検索」欄があるよ。左の一覧で、編集するスプライトを選ぼう。",
+          "text": "上段の「ファイル」「編集」と検索欄を探そう。次に左の一覧から「関数練習」を選び、中央のタブに名前が表示されるか確かめてね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -180,13 +233,25 @@
             {
               "label": "詳しい操作手順 6",
               "url": "../features/screen/#layout"
+            },
+            {
+              "label": "ペアボタンとアカウントの場所",
+              "url": "../features/screen/#pair-programming"
+            },
+            {
+              "label": "同じ画面でペア作業を始める",
+              "url": "../features/pair/#start"
+            },
+            {
+              "label": "一人で使うアカウントを選ぶ",
+              "url": "../features/pair/#accounts"
             }
           ]
         },
         {
           "id": "try",
           "actor": "moko",
-          "text": "タブの名前を見て、どのスプライトのコードを開いているか確かめてみるね。",
+          "text": "左上のロゴから設定を見てみるね。閉じたら「関数練習」を選んで、中央のタブと右上の実行画面ボタンも探してみよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -207,7 +272,7 @@
         {
           "id": "check",
           "actor": "pura",
-          "text": "画面のパネルの並べ方には、Plus標準配置と、Scratchに近いScratch配置があって、操作の場所が違うよ。慣れた配置で開く方法は機能ガイドで確認できる。",
+          "text": "Plus標準配置とScratch配置では操作の場所が違うよ。この単元ではPlus標準配置を使って説明しているんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -222,7 +287,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "上のメニューは作品や設定の操作、左の一覧は編集するスプライトやステージの選択、中央のタブは選んだ対象の編集に使うんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -261,6 +326,18 @@
             {
               "label": "詳しい操作手順 6",
               "url": "../features/screen/#layout"
+            },
+            {
+              "label": "ペアボタンとアカウントの場所",
+              "url": "../features/screen/#pair-programming"
+            },
+            {
+              "label": "同じ画面でペア作業を始める",
+              "url": "../features/pair/#start"
+            },
+            {
+              "label": "一人で使うアカウントを選ぶ",
+              "url": "../features/pair/#accounts"
             }
           ]
         }
@@ -270,8 +347,8 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "画面の地図を覚える",
-      "description": "メニューと編集パネルから、目的の操作を選べます。",
+      "title": "エディターの画面構成を知る",
+      "description": "メニュー、検索欄、スプライト一覧、編集パネルなどの位置と役割を確認します。",
       "src": "assets/diagram-chapter_03-0.gif",
       "captions": [
         "上のメニューで作品を操作する",
@@ -292,7 +369,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "画面の地図を覚える（操作手順）",
+      "title": "エディターの画面構成を知る（操作手順）",
       "description": "上段の「ファイル」と検索欄を探す → 左の一覧でスプライトを選ぶ → 開いたタブの名前を確かめる",
       "src": "assets/diagram-chapter_03-2.gif",
       "captions": [

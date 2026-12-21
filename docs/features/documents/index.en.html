@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Edit extension data and documents — Feature guide — TurboWarp-Plus-Editor</title>
+<title>Edit extension data and documents — Feature guide — TurboWarp Plus Editor</title>
 <meta name="description" content="How to edit block values from supported extensions in a form, open YAML from the project in a tab, and preview assets and scenes in TurboWarp Plus.">
 <link rel="stylesheet" href="../guide.css">
 <link rel="alternate" hreflang="ja" href="index.html">
 </head>
 <body>
-<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp-Plus-Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
+<header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../index.en.html">Feature guide</a> › 8. Edit extension data and documents · <a href="index.html" hreflang="ja" lang="ja">日本語</a></p>
-<p class="eyebrow">Feature guide 8/14 · Updated November 27, 2026</p>
+<p class="eyebrow">Feature guide 8/15 · Updated November 27, 2026</p>
 <h1>Edit extension data and documents</h1>
 <p class="lead">With a supported extension, you can edit block values in a form, or open YAML documents such as Kamishibai YAML scripts in a tab next to your code.</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">Choose a Pura and Moko lesson (Japanese)</a></p>
 <nav class="topic-nav" aria-label="Feature guide topics">
@@ -30,6 +30,7 @@
 <li><a href="../github/index.en.html">Develop on GitHub</a></li>
 <li><a href="../testing/index.en.html">Test projects</a></li>
 <li><a href="../editor-guide/index.en.html">Editor Guide</a></li>
+<li><a href="../pair/index.en.html">Pair work and accounts</a></li>
 </ul>
 <p><a href="../feature-map/index.en.html">Feature directory and availability</a></p>
 </nav>
@@ -37,9 +38,11 @@
 <ol>
 <li><a href="#forms">8.1 Edit block values in a form</a></li>
 <li><a href="#documents">8.2 Choose between external YAML and documents and blocks in the project</a></li>
+<li class="subsection"><a href="#vscode">Edit the source text in VS Code on your computer</a></li>
 <li><a href="#yaml-tabs">8.3 Open YAML from the project in a tab next to the code</a></li>
 <li><a href="#asset-preview">8.4 View or play assets before choosing them</a></li>
 <li><a href="#runtime">8.5 Preview scenes and behavior before applying them</a></li>
+<li><a href="#actor-state">8.6 Save a sprite state and restore the start of a scene</a></li>
 </ol>
 </nav>
 
@@ -117,6 +120,10 @@
 <p>When you are happy with the settings, apply them to the block with "Save all" in the form. Buttons added by extensions appear in the <a href="../screen/index.en.html#extension-controls">extension button area</a> at the right end of the menu bar. When they appear and what they do depends on the extension. For example, the reload button shown while making a Kamishibai project is provided by the Kamishibai extension.</p>
 <p><a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/v4.0.13/docs/design/dsl-4-block-icon-preview.md">Scene and behavior previews in the Kamishibai extension</a> · <a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/docs/gui-integration/extension-stage-controls.md">Buttons added by extensions</a></p>
 
+</section>
+<section id="actor-state">
+<h2>8.6 Save a sprite state and restore the start of a scene</h2>
+<p>Use Actor State to record a sprite’s position and costume at the start of a scene. Store a file under <code>actor-states/&lt;name&gt;.yml</code> in the project or use a named hat to see the state as blocks. Move the sprite and apply the saved state by name. Check costume compatibility before applying it to another sprite. Inspect the last operation result if it fails.</p>
 </section>
 <nav class="pager" aria-label="Previous and next pages">
 <a class="prev" href="../search/index.en.html"><small>Previous</small>7. Search and replace across the project</a>

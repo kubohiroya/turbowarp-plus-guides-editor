@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "文書とコードを並べて直す",
+  "title": "作品内文書とコードを並べて編集する",
   "summary": "作品内の文書とコードを並べて編集し、保存先を確認できます。",
   "sections": [
     {
@@ -79,7 +79,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "作品の中の文書（SB3の中に保存される台本などの文書）とコードを並べて編集して、保存先も確かめられるよ。",
+          "text": "作品の中の文書とコードを並べて編集して、保存先も確かめられるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -89,7 +89,32 @@
               "target": "code.workspace",
               "side": "bottom"
             }
-          }
+          },
+          "textRuns": [
+            "作品の中の",
+            {
+              "span": {
+                "text": "文書とコード",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を並べて編集して、",
+            {
+              "span": {
+                "text": "保存先",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "も確かめられるよ。"
+          ]
         },
         {
           "id": "example",
@@ -109,7 +134,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「文書とコードを並べて直す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "台本とコードを同時に見ながら直すには？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +155,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この単元では、この教材の台本（作品の中の文書）のタブを開いて、コードと並べてみるよ。編集したら、保存先を確かめてね。",
+          "text": "作品内文書がある練習用のコピーを開こう。外部ファイルを編集する場合は保存場所も確かめてね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -168,6 +193,10 @@
             {
               "label": "詳しい操作手順 3",
               "url": "../features/documents/#vscode"
+            },
+            {
+              "label": "スプライトの状態を文書に残す",
+              "url": "../features/documents/#actor-state"
             }
           ]
         },
@@ -210,7 +239,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "作品内の文書と外部ファイルでは保存先が違うから、編集する方を先に確かめるんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -237,6 +266,10 @@
             {
               "label": "詳しい操作手順 3",
               "url": "../features/documents/#vscode"
+            },
+            {
+              "label": "スプライトの状態を文書に残す",
+              "url": "../features/documents/#actor-state"
             }
           ]
         }
@@ -246,7 +279,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "文書とコードを並べて直す",
+      "title": "作品内文書とコードを並べて編集する",
       "description": "作品内の文書とコードを並べて編集し、保存先を確認できます。",
       "src": "assets/diagram-chapter_32-0.gif",
       "captions": [
@@ -268,7 +301,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "文書とコードを並べて直す（操作手順）",
+      "title": "作品内文書とコードを並べて編集する（操作手順）",
       "description": "対象の文書のYAMLタブを開く → 編集パネルを分割する → 隣のコードと照らし合わせて直す",
       "src": "assets/diagram-chapter_32-2.gif",
       "captions": [

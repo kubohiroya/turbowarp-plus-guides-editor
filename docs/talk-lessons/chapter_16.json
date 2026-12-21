@@ -89,7 +89,32 @@
               "target": "code.workspace",
               "side": "bottom"
             }
-          }
+          },
+          "textRuns": [
+            "コードとコメントを",
+            {
+              "span": {
+                "text": "整列",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "できるよ。関係に沿った再配置は、確定する前に",
+            {
+              "span": {
+                "text": "プレビュー",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "できるんだ。"
+          ]
         },
         {
           "id": "example",
@@ -109,7 +134,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「コードとコメントを整える」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "今のコードを整列したり、関係に沿って並べ直したりするには？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +155,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この単元では、練習用スプライト「関数練習」のコードとコメントを並べ直すよ。並べ直しても、元に戻す操作で戻せるから安心してね。",
+          "text": "「関数練習」の自由配置を開いて、整列前のスクリプトやコメントを見ておこう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -163,11 +188,15 @@
             },
             {
               "label": "詳しい操作手順 2",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-editor/features/screen/#code-menu"
+              "url": "../features/screen/#code-menu"
             },
             {
               "label": "詳しい操作手順 3",
               "url": "../features/blocks/#arrange"
+            },
+            {
+              "label": "似た処理を検索する",
+              "url": "../features/blocks/#duplicate-code"
             }
           ]
         },
@@ -210,7 +239,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "再配置はプレビューで確かめてから決められるし、配置と実行順は別なんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -232,11 +261,15 @@
             },
             {
               "label": "詳しい操作手順 2",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-editor/features/screen/#code-menu"
+              "url": "../features/screen/#code-menu"
             },
             {
               "label": "詳しい操作手順 3",
               "url": "../features/blocks/#arrange"
+            },
+            {
+              "label": "似た処理を検索する",
+              "url": "../features/blocks/#duplicate-code"
             }
           ]
         }

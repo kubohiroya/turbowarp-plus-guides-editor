@@ -1,0 +1,32 @@
+name: Published Editor integration
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app-release.json'
+      - 'docs/work/**'
+      - 'test/chat-figures.browser.mjs'
+      - '.github/workflows/published-editor-integration.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  figure-regression:
+    name: Verify Intro figures in the published Plus Editor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Test normal speech and conversation history
+        run: node test/chat-figures.browser.mjs

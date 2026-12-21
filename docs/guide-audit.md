@@ -1,0 +1,53 @@
+# 機能ガイドと講座の照合方法
+
+[親 Issue #5](https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/5) と [監査の子 Issue #6](https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/6) のための手順です。[対応表](features/feature-map/matrix-audit.md)から日英の説明、関連パッケージとテストを開けます。[JSON](features/feature-map/matrix.json) には単元からの逆引きと画像の撮影版もあります。
+
+## 通常の変更を調べる
+
+Node.js 26 で、このリポジトリのルートから実行します。最初の依存導入後は、次の検査にネットワーク接続は不要です。
+
+```sh
+npm ci --ignore-scripts
+npm run audit:all
+npm run check:talk
+npm run check:dsl
+```
+
+- `audit:all` は異常系を含む監査テスト、HTML のローカルリンクと画像、固定入力から再計算した対応表の順に調べます。章内の目次と本文の節の順序、日英の索引が示すリポジトリと版、配布用台本と原稿のハッシュ、紙芝居の実行プログラムの生成記録も照合します。ファイルは書き換えません。
+- `matrix:generate` で対応表だけを更新します。台本や説明の参照先を変えたときは先に `npm run prepare:app` と `npm run build` を実行してください。SB3 を再生成せずに古い生成記録だけを書き換えないでください。
+- `npm run matrix:generate -- --preview ../turbowarp-plus-guides-pair-programming` は専門講座の作業中の原稿と生成記録を使い、`.tmp/preview/` に比較用の表を出します。通常の表は専門講座の固定コミットを使います。
+- `npm run audit:browser` は Playwright の Chromium が必要です。日英の各章を幅375ピクセルで開き、画像の大きさと代替テキスト、横方向のはみ出しを確認します。章内目次では矢印だけで移動でき、Enter でリンクを開いた後も矢印で移動を続けられることを調べます。日本語の各教材は、台本の注釈が最初に参照する節に SB3 と会話のリンクが並んでいるかを照合します。
+- `npm run audit:upstream` は Plus Editor、ダッシュボード、各専門講座のリモート先頭、公開中のビルド情報とカタログを比較します。差分は確認対象として出力します。取得できなかった場合は検査を失敗させます。
+
+通常の PR では Course CI が固定入力で照合します。ガイドと監査だけの変更では教材の全再生成を省き、チェックイン済みの教材を検査します。Guide source audit は週次、手動、または `repository_dispatch` の `guide-sources-updated` を受けたときに上流と比較します。手動実行時にはブラウザー検査も加わります。監査が自動でコミットや Issue を更新することはありません。
+
+## 固定入力を更新する
+
+1. `data/guide-sources.json` の各リポジトリは `kubohiroya` 配下です。同じ親ディレクトリに各リポジトリ名でチェックアウトを用意します。Plus Editor、turbowarp-plus-packages、専門講座の HEAD を対象版に合わせます。Scratch GUI は Plus Editor の `site/source.json` にあるコミットを、各機能パッケージは `package-lock.json` の版の `v<version>` タグを参照できるようにします。未コミットのファイルは収集に使いません。
+2. 公開版の [build-info.json](https://kubohiroya.github.io/turbowarp-plus-editor/build-info.json) と [extensions-v1.json](https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json) をバイト列のまま保存します。公開版と手元の固定版が異なるときは、別々に扱います。
+3. 次の例では、`../checkouts` にリポジトリ、`../inputs` にダウンロードしたファイルを置いています。収集はローカルの Git オブジェクトと保存したファイルだけを読みます。
+
+```sh
+mkdir -p .tmp
+npm run audit:collect -- ../checkouts ../inputs/build-info.json ../inputs/extensions-v1.json .tmp/next.json
+node scripts/audit/matrix.ts --against .tmp/next.json
+```
+
+4. 表示された節、教材、画像、テストとパッケージ側の差分を照合します。未対応の公開口が利用者向けの操作か、内部の呼び出しや型などに限られるかを調べます。日英の両方で説明とアンカー、アドオンの初期値、カタログの版とリンクを更新します。必要な撮影は動作確認後に行い、`docs/features/images/capture.json` に出所と版を記録します。
+5. 確認した入力を `data/guide-sources.json` に採用し、`npm run matrix:generate`、`npm run audit:all` を実行します。最後に、生成した差分と公開先を見比べます。
+
+## 根拠の読み方
+
+- 正本はこのリポジトリの `docs/features/` です。Plus Editor 側の旧ページは過去のリンクを維持し、同じ言語・章・節の正本を案内します。講座の題名は DSL 4 の `variables.title`、参照は各単元の `.presentation.json` から取得します。章全体への参照、旧版への参照、個別節への直接参照は分けます。
+- `data/section-tests.txt` の各行は章、節ID、パッケージ略称、関連するテストのファイル名です。複数の節やファイルはカンマで区切ります。`data/implementation-map.json` は接続ファイル、公開口、シンボルを人が対応付けたものです。PR #4 の候補を現行版に照合し、二つのペア接続を第15章に対応付けています。
+- `data/guide-sources.json` の `packages` は npm の直下に固定された同一所有者のパッケージです。`direct` は Plus Editor の直接依存、`listedInBuild` は公開ビルドの配布一覧への同版の掲載を表します。`exports` は公開サブパス、`imports` は site 内の静的な参照候補、`tests` は固定タグのテストファイルです。実行結果は[検証記録](../verification/guide-coverage.md)で区別します。
+- `matrix.json` の `sections` から関連する単元、画像、テスト候補、接続シンボルを引けます。`units` は単元ごとの参照、`inventories` はパッケージごとの対応です。`noDirectImport` は直接参照が見つからない公開口です。内部用のAPIも含むため、利用可能な操作や説明漏れの件数には加えません。
+- `indirect` は別の機能パッケージの src 内で参照が見つかった公開口、`excluded` は単独の操作と数えないCSS・SVG・JSONです。残りの `review` は `data/api-review.txt` で説明の候補節、ホスト連携、ビルド、ライブラリのいずれかに振り分けます。新しい公開口は要分類として報告します。相対パスでの内部参照や動的に組み立てたパスはこの方法では判定できません。
+- `editor.buildReferences` は Plus Editor の `scripts/site` にパッケージ名や公開サブパスが文字列で現れる箇所を記録します。対応表では `review` の該当項目から固定版の行を開けます。ビルド時に挿入する参照や任意の依存の確認も含むため、実際に読み込まれるか、利用者が操作できるかは別途確認します。
+- `images` の `matched` は撮影記録にある公開版と画像ハッシュが一致、`review` は過去の版または再確認が必要、`unknown` は版が不明です。表示できることと画面の内容が最新であることは別々に判定します。
+- 日英で節の順序とID、本文のガイド内リンク、画像の対応を調べます。日本語教材への導線と外部サイトは日英の同一性の比較から除きます。章ごとの教材リンクは HTML のローカルリンク検査でも調べます。翻訳の意味は人が確認します。
+- ID重複、内部リンク切れ、参照先・テスト候補の消失、生成物と原稿のハッシュ不一致はエラーです。節に対応する教材がないこと、上流の更新、日英の参照や画像構成の違いは再確認の候補です。未確認のホストでの操作は表から推定しません。
+
+## 公開の順序と切り戻し
+
+第15章の公開を先に行い、次にペア講座と旧版からの案内を反映します。公開した専門講座と Plus Editor のコミットを再収集してから対応表を確定します。切り戻すときは先に新しい節を参照する教材と旧版からの案内、次に入門の台本・参照・生成物・ガイドと固定入力を組み合わせて直前の版に戻します。監査だけを戻す場合はスクリプト、テスト、ワークフロー、開発依存、固定入力と生成した対応表をまとめて戻します。

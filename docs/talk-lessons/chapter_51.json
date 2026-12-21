@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "確認して変更を取り込む",
+  "title": "PRを確認してマージし、作品に反映する",
   "summary": "PRの取り込み先と差分を確認し、マージ後の版をエディターで開き直せます。",
   "sections": [
     {
@@ -89,6 +89,37 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "textRuns": [
+            "PRの",
+            {
+              "span": {
+                "text": "取り込み先と差分",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を確かめて、",
+            {
+              "span": {
+                "text": "マージ",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "した後の版をエディターで開き直せるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_51",
+            "alt": "PRを確認してマージし、作品に反映する：取り込み先と差分を確認 → PRをマージ → 手元を同期して開き直す",
+            "caption": "PRを確認してマージし、作品に反映する",
+            "src": "assets/figure_chapter_51.svg"
           }
         },
         {
@@ -109,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「確認して変更を取り込む」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "マージした版をエディターで開き直すには、何を確認するの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +161,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この章では、GitHubでマージした版を、エディターに読み込み直す手順をたどるよ。作業中の変更は、先に保存してコミットしておこう。",
+          "text": "練習用のPRを想定しよう。実際の共有作品のマージは権限とチームの確認を得てからだよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -210,7 +241,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "GitHubでマージしただけでは手元は変わらないから、同期と再読み込みの後に動作を確かめるんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -246,7 +277,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "確認して変更を取り込む",
+      "title": "PRを確認してマージし、作品に反映する",
       "description": "PRの取り込み先と差分を確認し、マージ後の版をエディターで開き直せます。",
       "src": "assets/diagram-chapter_51-0.gif",
       "captions": [
@@ -268,7 +299,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "確認して変更を取り込む（操作手順）",
+      "title": "PRを確認してマージし、作品に反映する（操作手順）",
       "description": "PRの取り込み先を確認する → 「チェック」と「変更ファイル」を見る → 内容に問題がなければマージする",
       "src": "assets/diagram-chapter_51-2.gif",
       "captions": [

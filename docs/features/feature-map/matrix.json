@@ -1,0 +1,7168 @@
+{
+  "summary": {
+    "sections": 130,
+    "introduction": 56,
+    "specialists": 12,
+    "specialistUnits": 90,
+    "introLinked": 122,
+    "legacyUnits": 15,
+    "packages": 33,
+    "integrations": 27,
+    "addons": 81,
+    "extensions": 46,
+    "images": 135,
+    "currentImages": 4,
+    "unknownImages": 0,
+    "build": {
+      "app": "4.0.114",
+      "artifacts": 57
+    },
+    "warnings": [
+      "save/#save links",
+      "save/#packager links",
+      "testing/#results links"
+    ]
+  },
+  "sourcesDigest": "67e809163304d0ae955c822a930af9816dd4cd973b41df5fa589e50470927883",
+  "editorRevision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
+  "publishedRevision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
+  "specialistRevisions": [
+    {
+      "id": "functions",
+      "revision": "a511373fea6d19e026e74b7291db9a823d8bb8ab"
+    },
+    {
+      "id": "git",
+      "revision": "f514e1e3166eae1c4bdb0bee815cff7049f0a465"
+    },
+    {
+      "id": "vibe-coding",
+      "revision": "0b692cf56393cb9465f2dfdb31e0ff53c7593d07"
+    },
+    {
+      "id": "extension-authoring",
+      "revision": "041311884a9febb1951482076aede03e16276a8b"
+    },
+    {
+      "id": "pair-programming",
+      "revision": "5a329c2856561e1f4f29f12ce473fd19f99b3b08"
+    },
+    {
+      "id": "debugging",
+      "revision": "29316a2b4275a8ac77d54eb731d87466d2bdb2c0"
+    },
+    {
+      "id": "state-design",
+      "revision": "afc47807d4e243bc6b3c7ef2078597a5b0b06539"
+    },
+    {
+      "id": "events",
+      "revision": "6c24598dd314fb9e3e101e1d46b099f653263b14"
+    },
+    {
+      "id": "playtesting",
+      "revision": "00c3678483955d8ffd90e242634b4ea8be200843"
+    },
+    {
+      "id": "remix",
+      "revision": "32e855631a02279215f22a3018e33193bce325d5"
+    },
+    {
+      "id": "distribution",
+      "revision": "83f045dba2c0e28c5ad97a971d30480a28f797a4"
+    },
+    {
+      "id": "kamishibai-authoring",
+      "revision": "1425033d376c006257682ab3f637c66f90a8014e"
+    }
+  ],
+  "inventories": [
+    {
+      "repo": "sb3-toolchain",
+      "revision": "359919ef1985cc286fa49a998fc807587ea44488",
+      "version": "0.35.3",
+      "listedInBuild": true,
+      "sections": [
+        "documents/#actor-state",
+        "git/#sb3-toolchain"
+      ],
+      "imports": [
+        "./web-distribution"
+      ],
+      "noDirectImport": [
+        ".",
+        "./browser",
+        "./package.json",
+        "./project-extensions",
+        "./standard-extension-build"
+      ],
+      "indirect": [
+        {
+          "entry": ".",
+          "via": [
+            "turbowarp-plus-project-folder-starter"
+          ]
+        },
+        {
+          "entry": "./browser",
+          "via": [
+            "turbowarp-plus-editor-project-folder"
+          ]
+        },
+        {
+          "entry": "./package.json",
+          "via": [
+            "turbowarp-plus-project-folder-starter"
+          ]
+        },
+        {
+          "entry": "./project-extensions",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        }
+      ],
+      "excluded": [],
+      "review": [
+        {
+          "entry": "./standard-extension-build",
+          "destination": "build"
+        }
+      ],
+      "tests": 31
+    },
+    {
+      "repo": "turbowarp-app-shell",
+      "revision": "93336544ad607aa75bfb87c821d0d9d5eb48a77e",
+      "version": "0.6.4",
+      "listedInBuild": true,
+      "sections": [
+        "open/#loading"
+      ],
+      "imports": [],
+      "noDirectImport": [
+        ".",
+        "./package.json"
+      ],
+      "indirect": [
+        {
+          "entry": ".",
+          "via": [
+            "turbowarp-title-menu"
+          ]
+        }
+      ],
+      "excluded": [
+        "./package.json"
+      ],
+      "review": [],
+      "tests": 2
+    },
+    {
+      "repo": "turbowarp-document-data",
+      "revision": "1422dcf512f3050ad256705855cdaba09b2f626e",
+      "version": "0.9.0",
+      "listedInBuild": true,
+      "sections": [
+        "documents/#asset-preview",
+        "documents/#runtime"
+      ],
+      "imports": [],
+      "noDirectImport": [
+        "./assets/yaml-file.svg",
+        "./composition",
+        "./document-source",
+        "./document-views",
+        "./extension",
+        "./package.json",
+        "./project-views",
+        "./source-documents",
+        "./view-metadata"
+      ],
+      "indirect": [
+        {
+          "entry": "./composition",
+          "via": [
+            "turbowarp-document-editor",
+            "turbowarp-structured-data"
+          ]
+        },
+        {
+          "entry": "./document-source",
+          "via": [
+            "turbowarp-document-editor"
+          ]
+        },
+        {
+          "entry": "./project-views",
+          "via": [
+            "turbowarp-document-editor"
+          ]
+        }
+      ],
+      "excluded": [
+        "./assets/yaml-file.svg",
+        "./package.json"
+      ],
+      "review": [
+        {
+          "entry": "./document-views",
+          "destination": "documents/#documents"
+        },
+        {
+          "entry": "./extension",
+          "destination": "library"
+        },
+        {
+          "entry": "./source-documents",
+          "destination": "documents/#documents"
+        },
+        {
+          "entry": "./view-metadata",
+          "destination": "documents/#documents"
+        }
+      ],
+      "tests": 25
+    },
+    {
+      "repo": "turbowarp-document-editor",
+      "revision": "8a24951399f740d3f30f5710f5337a464389ccd3",
+      "version": "0.4.6",
+      "listedInBuild": true,
+      "sections": [
+        "documents/#documents",
+        "documents/#vscode",
+        "documents/#yaml-tabs"
+      ],
+      "imports": [
+        "."
+      ],
+      "noDirectImport": [
+        "./block-preview",
+        "./cli",
+        "./client",
+        "./dialog-window",
+        "./document",
+        "./focus-document",
+        "./hat-entry",
+        "./host",
+        "./package.json",
+        "./provider-bootstrap",
+        "./root-shape",
+        "./schema",
+        "./style.css",
+        "./vscode",
+        "./webpack4",
+        "./workspace-patch"
+      ],
+      "indirect": [],
+      "excluded": [
+        "./package.json",
+        "./style.css"
+      ],
+      "review": [
+        {
+          "entry": "./block-preview",
+          "destination": "documents/#asset-preview"
+        },
+        {
+          "entry": "./cli",
+          "destination": "build"
+        },
+        {
+          "entry": "./client",
+          "destination": "integration"
+        },
+        {
+          "entry": "./dialog-window",
+          "destination": "integration"
+        },
+        {
+          "entry": "./document",
+          "destination": "documents/#documents"
+        },
+        {
+          "entry": "./focus-document",
+          "destination": "documents/#documents"
+        },
+        {
+          "entry": "./hat-entry",
+          "destination": "documents/#documents"
+        },
+        {
+          "entry": "./host",
+          "destination": "integration"
+        },
+        {
+          "entry": "./provider-bootstrap",
+          "destination": "integration"
+        },
+        {
+          "entry": "./root-shape",
+          "destination": "integration"
+        },
+        {
+          "entry": "./schema",
+          "destination": "integration"
+        },
+        {
+          "entry": "./vscode",
+          "destination": "documents/#vscode"
+        },
+        {
+          "entry": "./webpack4",
+          "destination": "build",
+          "buildReferences": [
+            "scripts/site/webpack.config.cts#L480",
+            "scripts/site/webpack.config.cts#L482"
+          ]
+        },
+        {
+          "entry": "./workspace-patch",
+          "destination": "documents/#vscode"
+        }
+      ],
+      "tests": 10
+    },
+    {
+      "repo": "turbowarp-document-source",
+      "revision": "e9543333147af405a4733be9749237c862291062",
+      "version": "0.4.3",
+      "listedInBuild": true,
+      "sections": [
+        "documents/#documents"
+      ],
+      "imports": [],
+      "noDirectImport": [
+        ".",
+        "./package.json",
+        "./protocol"
+      ],
+      "indirect": [
+        {
+          "entry": ".",
+          "via": [
+            "turbowarp-document-data",
+            "turbowarp-document-editor",
+            "turbowarp-yaml-json"
+          ]
+        },
+        {
+          "entry": "./protocol",
+          "via": [
+            "turbowarp-document-data",
+            "turbowarp-yaml-json"
+          ]
+        }
+      ],
+      "excluded": [
+        "./package.json"
+      ],
+      "review": [],
+      "tests": 2
+    },
+    {
+      "repo": "turbowarp-extension-data-editor",
+      "revision": "9b8246daacb5a8292b63364641d98e81b6a68016",
+      "version": "0.11.9",
+      "listedInBuild": true,
+      "sections": [
+        "documents/#forms"
+      ],
+      "imports": [
+        "./plus",
+        "./plus.css",
+        "./react/styles.css",
+        "./turbowarp"
+      ],
+      "noDirectImport": [
+        ".",
+        "./build-info",
+        "./react",
+        "./rjsf",
+        "./schema",
+        "./webpack4"
+      ],
+      "indirect": [
+        {
+          "entry": ".",
+          "via": [
+            "turbowarp-document-data",
+            "turbowarp-named-functions",
+            "turbowarp-structured-data",
+            "turbowarp-yaml-json"
+          ]
+        },
+        {
+          "entry": "./rjsf",
+          "via": [
+            "turbowarp-named-functions"
+          ]
+        },
+        {
+          "entry": "./schema",
+          "via": [
+            "turbowarp-document-data",
+            "turbowarp-named-functions",
+            "turbowarp-structured-data",
+            "turbowarp-yaml-json"
+          ]
+        }
+      ],
+      "excluded": [],
+      "review": [
+        {
+          "entry": "./build-info",
+          "destination": "build"
+        },
+        {
+          "entry": "./react",
+          "destination": "integration"
+        },
+        {
+          "entry": "./webpack4",
+          "destination": "build",
+          "buildReferences": [
+            "scripts/site/webpack.config.cts#L497"
+          ]
+        }
+      ],
+      "tests": 61
+    },
+    {
+      "repo": "turbowarp-extension-loader",
+      "revision": "5093ec5eff25febfc10659cb986d341873aec726",
+      "version": "0.19.2",
+      "listedInBuild": true,
+      "sections": [
+        "open/#extensions",
+        "open/#review",
+        "open/#retry",
+        "save/#project-uri",
+        "save/#packager"
+      ],
+      "imports": [
+        ".",
+        "./catalog-trust",
+        "./indexeddb-cache",
+        "./packager",
+        "./packager-handoff",
+        "./packager-page",
+        "./scratch-vm",
+        "./scratch-vm/catalog-load",
+        "./scratch-vm/catalog-settings",
+        "./scratch-vm/extension-host",
+        "./scratch-vm/project-size-gate",
+        "./shared-project-archive"
+      ],
+      "noDirectImport": [
+        "./memory-cache",
+        "./project-authoring",
+        "./project-catalog",
+        "./project-codec",
+        "./scratch-vm/runtime",
+        "./session-trust",
+        "./webpack4"
+      ],
+      "indirect": [
+        {
+          "entry": "./project-codec",
+          "via": [
+            "turbowarp-plus-editor-workbench",
+            "turbowarp-sb3-save-format"
+          ]
+        },
+        {
+          "entry": "./scratch-vm/runtime",
+          "via": [
+            "turbowarp-sb3-save-format"
+          ]
+        }
+      ],
+      "excluded": [],
+      "review": [
+        {
+          "entry": "./memory-cache",
+          "destination": "open/#extensions"
+        },
+        {
+          "entry": "./project-authoring",
+          "destination": "integration"
+        },
+        {
+          "entry": "./project-catalog",
+          "destination": "open/#extensions"
+        },
+        {
+          "entry": "./session-trust",
+          "destination": "open/#review"
+        },
+        {
+          "entry": "./webpack4",
+          "destination": "build",
+          "buildReferences": [
+            "scripts/site/build-extension-runtime.cts#L19",
+            "scripts/site/build-plus-packager.cts#L34",
+            "scripts/site/webpack.config.cts#L489"
+          ]
+        }
+      ],
+      "tests": 34
+    },
+    {
+      "repo": "turbowarp-extension-manifest",
+      "revision": "e454ff5da68bd4dd82ed57b656ceaed9b9cd9e9b",
+      "version": "0.10.2",
+      "listedInBuild": true,
+      "sections": [
+        "save/#payload-formats"
+      ],
+      "imports": [],
+      "noDirectImport": [
+        ".",
+        "./build-profile",
+        "./distribution",
+        "./extension-build.schema.json",
+        "./extension-package.schema.json",
+        "./package.json",
+        "./resource-declaration.schema.json",
+        "./resources"
+      ],
+      "indirect": [
+        {
+          "entry": ".",
+          "via": [
+            "sb3-toolchain"
+          ]
+        },
+        {
+          "entry": "./build-profile",
+          "via": [
+            "sb3-toolchain"
+          ]
+        },
+        {
+          "entry": "./distribution",
+          "via": [
+            "sb3-toolchain"
+          ]
+        },
+        {
+          "entry": "./resources",
+          "via": [
+            "sb3-toolchain",
+            "turbowarp-extension-security-dialog"
+          ]
+        }
+      ],
+      "excluded": [
+        "./extension-build.schema.json",
+        "./extension-package.schema.json",
+        "./package.json",
+        "./resource-declaration.schema.json"
+      ],
+      "review": [],
+      "tests": 5
+    },
+    {
+      "repo": "turbowarp-extension-security-dialog",
+      "revision": "27aa6bb04b2ab4f8923e497e3f859338ef1694ac",
+      "version": "0.17.0",
+      "listedInBuild": true,
+      "sections": [
+        "open/#extensions",
+        "open/#review"
+      ],
+      "imports": [
+        ".",
+        "./catalog-library",
+        "./catalog-library.css",
+        "./load-errors",
+        "./permission-ui",
+        "./project-review",
+        "./project-review-channel",
+        "./project-review.css",
+        "./webpack4.css"
+      ],
+      "noDirectImport": [
+        "./build-info",
+        "./react",
+        "./styles.css",
+        "./turbowarp"
+      ],
+      "indirect": [],
+      "excluded": [
+        "./styles.css"
+      ],
+      "review": [
+        {
+          "entry": "./build-info",
+          "destination": "build"
+        },
+        {
+          "entry": "./react",
+          "destination": "integration",
+          "buildReferences": [
+            "scripts/site/webpack.config.cts#L491"
+          ]
+        },
+        {
+          "entry": "./turbowarp",
+          "destination": "integration"
+        }
+      ],
+      "tests": 27
+    },
+    {
+      "repo": "turbowarp-named-data",
+      "revision": "a2e8a26bf65ee4b7cc9d62be123dfc23aab8312e",
+      "version": "0.9.1",
+      "listedInBuild": true,
+      "sections": [
+        "documents/#forms"
+      ],
+      "imports": [],
+      "noDirectImport": [
+        "./composition",
+        "./package.json"
+      ],
+      "indirect": [
+        {
+          "entry": "./composition",
+          "via": [
+            "turbowarp-document-data",
+            "turbowarp-structured-data"
+          ]
+        }
+      ],
+      "excluded": [
+        "./package.json"
+      ],
+      "review": [],
+      "tests": 5
+    },
+    {
+      "repo": "turbowarp-named-functions",
+      "revision": "dcab06741aad6afd431001dbdb79945592120efc",
+      "version": "0.6.4",
+      "listedInBuild": true,
+      "sections": [
+        "sprites/#functions"
+      ],
+      "imports": [],
+      "noDirectImport": [
+        "./composition",
+        "./package.json",
+        "./turbowarp-named-functions.js"
+      ],
+      "indirect": [
+        {
+          "entry": "./composition",
+          "via": [
+            "turbowarp-structured-data"
+          ]
+        }
+      ],
+      "excluded": [
+        "./package.json"
+      ],
+      "review": [
+        {
+          "entry": "./turbowarp-named-functions.js",
+          "destination": "sprites/#functions"
+        }
+      ],
+      "tests": 13
+    },
+    {
+      "repo": "turbowarp-plus-editor-actor-state",
+      "revision": "5e25b03815040d43afae072934741f9e39bde8b9",
+      "version": "0.1.4",
+      "listedInBuild": true,
+      "sections": [
+        "documents/#actor-state"
+      ],
+      "imports": [
+        "."
+      ],
+      "noDirectImport": [
+        "./schema.json"
+      ],
+      "indirect": [],
+      "excluded": [
+        "./schema.json"
+      ],
+      "review": [],
+      "tests": 1
+    },
+    {
+      "repo": "turbowarp-plus-editor-auth",
+      "revision": "067167a0051f782eb1fb3c7446d59e9289097f60",
+      "version": "0.5.4",
+      "listedInBuild": true,
+      "sections": [
+        "git/#connection-methods",
+        "pair/#accounts",
+        "pair/#identity",
+        "pair/#limits"
+      ],
+      "imports": [],
+      "noDirectImport": [
+        "."
+      ],
+      "indirect": [
+        {
+          "entry": ".",
+          "via": [
+            "turbowarp-plus-editor-git",
+            "turbowarp-plus-editor-workbench"
+          ]
+        }
+      ],
+      "excluded": [],
+      "review": [],
+      "tests": 7
+    },
+    {
+      "repo": "turbowarp-plus-editor-block-guides",
+      "revision": "1862304be357bc430f9f295f4bb457578ab265f4",
+      "version": "0.2.0",
+      "listedInBuild": true,
+      "sections": [
+        "search/#project-search",
+        "git/#block-diff"
+      ],
+      "imports": [],
+      "noDirectImport": [
+        ".",
+        "./package.json"
+      ],
+      "indirect": [
+        {
+          "entry": ".",
+          "via": [
+            "turbowarp-plus-editor-git",
+            "turbowarp-plus-editor-workbench"
+          ]
+        }
+      ],
+      "excluded": [
+        "./package.json"
+      ],
+      "review": [],
+      "tests": 2
+    },
+    {
+      "repo": "turbowarp-plus-editor-code-views",
+      "revision": "e0a66e26588713a0a2c012294480585395e6da0b",
+      "version": "0.40.0",
+      "listedInBuild": true,
+      "sections": [
+        "screen/#edit-menu",
+        "screen/#target-undo",
+        "screen/#sprite-restore",
+        "sprites/#variable-merge",
+        "workspace/#multi-edit-view",
+        "blocks/#palette",
+        "blocks/#palette-groups",
+        "blocks/#argument-text",
+        "blocks/#palette-add-extension",
+        "blocks/#palette-search",
+        "blocks/#palette-size",
+        "blocks/#palette-order",
+        "blocks/#palette-popout",
+        "blocks/#delete-preview",
+        "blocks/#minimap",
+        "blocks/#context-menu",
+        "blocks/#clean-up-comments",
+        "blocks/#arrange",
+        "blocks/#copy-palette-groups",
+        "blocks/#script-selection"
+      ],
+      "imports": [
+        ".",
+        "./block-argument-text",
+        "./block-number-input",
+        "./clean-up-comments",
+        "./code-popout",
+        "./code-workspace-registry",
+        "./context-menu-icons",
+        "./context-menu-icons.css",
+        "./desktop-code",
+        "./horizontal-block-palette",
+        "./horizontal-block-palette.css",
+        "./palette-category-visibility",
+        "./palette-delete-preview",
+        "./palette-delete-preview.css",
+        "./script-layout",
+        "./sprite-code-windows",
+        "./sprite-copy-notice",
+        "./sprite-restore-history",
+        "./styles.css",
+        "./target-undo-history",
+        "./variable-merge"
+      ],
+      "noDirectImport": [
+        "./asset-edit-session",
+        "./block-palette-editor",
+        "./code-extensions",
+        "./detached-block-palette",
+        "./dockview-unsaved",
+        "./package.json",
+        "./palette-category-groups",
+        "./palette-category-reorder",
+        "./palette-category-search",
+        "./palette-dropdown-resize",
+        "./palette-layout",
+        "./palette-visibility-dialog",
+        "./procedure-editor",
+        "./script-selection",
+        "./target-combobox",
+        "./variable-references",
+        "./workspace-tidy"
+      ],
+      "indirect": [],
+      "excluded": [
+        "./package.json"
+      ],
+      "review": [
+        {
+          "entry": "./asset-edit-session",
+          "destination": "sprites/#media-panes",
+          "buildReferences": [
+            "scripts/site/connect-asset-edits.cts#L3"
+          ]
+        },
+        {
+          "entry": "./block-palette-editor",
+          "destination": "blocks/#palette"
+        },
+        {
+          "entry": "./code-extensions",
+          "destination": "blocks/#palette-add-extension"
+        },
+        {
+          "entry": "./detached-block-palette",
+          "destination": "blocks/#palette-popout"
+        },
+        {
+          "entry": "./dockview-unsaved",
+          "destination": "workspace/#workspace-restore",
+          "buildReferences": [
+            "scripts/site/connect-document-edit-state.cts#L9",
+            "scripts/site/connect-sprite-tabs.cts#L35"
+          ]
+        },
+        {
+          "entry": "./palette-category-groups",
+          "destination": "blocks/#palette-groups"
+        },
+        {
+          "entry": "./palette-category-reorder",
+          "destination": "blocks/#palette-order"
+        },
+        {
+          "entry": "./palette-category-search",
+          "destination": "blocks/#palette-search"
+        },
+        {
+          "entry": "./palette-dropdown-resize",
+          "destination": "blocks/#palette"
+        },
+        {
+          "entry": "./palette-layout",
+          "destination": "blocks/#palette"
+        },
+        {
+          "entry": "./palette-visibility-dialog",
+          "destination": "blocks/#palette-groups"
+        },
+        {
+          "entry": "./procedure-editor",
+          "destination": "sprites/#functions"
+        },
+        {
+          "entry": "./script-selection",
+          "destination": "blocks/#script-selection"
+        },
+        {
+          "entry": "./target-combobox",
+          "destination": "sprites/#sprite-tabs"
+        },
+        {
+          "entry": "./variable-references",
+          "destination": "sprites/#variable-pane"
+        },
+        {
+          "entry": "./workspace-tidy",
+          "destination": "blocks/#arrange"
+        }
+      ],
+      "tests": 40
+    },
+    {
+      "repo": "turbowarp-plus-editor-fonts",
+      "revision": "31a9832ae28b140990d6f1a2dd66a17a3851e1e8",
+      "version": "0.1.4",
+      "listedInBuild": true,
+      "sections": [
+        "sprites/#web-fonts"
+      ],
+      "imports": [
+        "./styles.css",
+        "./web-font-dialogs",
+        "./web-fonts"
+      ],
+      "noDirectImport": [
+        ".",
+        "./package.json",
+        "./paint-fonts-button"
+      ],
+      "indirect": [],
+      "excluded": [
+        "./package.json"
+      ],
+      "review": [
+        {
+          "entry": ".",
+          "destination": "sprites/#web-fonts"
+        },
+        {
+          "entry": "./paint-fonts-button",
+          "destination": "sprites/#web-fonts",
+          "buildReferences": [
+            "scripts/site/connect-paint-fonts-button.cts#L6"
+          ]
+        }
+      ],
+      "tests": 3
+    },
+    {
+      "repo": "turbowarp-plus-editor-git",
+      "revision": "c0798d565bac5520df7380bfa3ab1fa2b8ce4012",
+      "version": "0.38.1",
+      "listedInBuild": true,
+      "sections": [
+        "save/#rename",
+        "git/#open-remote",
+        "git/#local-git",
+        "git/#block-diff",
+        "git/#github-sync",
+        "git/#pull-request-review",
+        "git/#send-review",
+        "github/#flow",
+        "github/#agent",
+        "github/#issue",
+        "github/#branch",
+        "github/#edit",
+        "github/#commit",
+        "github/#commit-author",
+        "github/#push",
+        "github/#push-without-connection",
+        "github/#pull-request",
+        "github/#check-project",
+        "github/#merge",
+        "github/#after-merge",
+        "github/#release",
+        "github/#trouble",
+        "pair/#commit",
+        "pair/#push"
+      ],
+      "imports": [
+        ".",
+        "./project-repository-host",
+        "./project-version-preview",
+        "./style.css"
+      ],
+      "noDirectImport": [
+        "./cloudflare-publication",
+        "./github-publication-host",
+        "./initial-commit",
+        "./local-repository",
+        "./pages-asset-publication",
+        "./project-commit-dialog",
+        "./project-merge",
+        "./project-publication",
+        "./project-publication-dialog",
+        "./project-repository-creation",
+        "./project-source-diff",
+        "./pull-request-queue",
+        "./remote-repository",
+        "./repository",
+        "./repository-rename",
+        "./save-commit-workflows",
+        "./smart-http",
+        "./task-queue"
+      ],
+      "indirect": [
+        {
+          "entry": "./cloudflare-publication",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./local-repository",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./pages-asset-publication",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./project-commit-dialog",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./project-publication",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./project-publication-dialog",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./project-repository-creation",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./repository-rename",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./save-commit-workflows",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        }
+      ],
+      "excluded": [],
+      "review": [
+        {
+          "entry": "./github-publication-host",
+          "destination": "github/#release"
+        },
+        {
+          "entry": "./initial-commit",
+          "destination": "github/#commit",
+          "buildReferences": [
+            "scripts/site/webpack.config.cts#L42"
+          ]
+        },
+        {
+          "entry": "./project-merge",
+          "destination": "github/#merge"
+        },
+        {
+          "entry": "./project-source-diff",
+          "destination": "git/#block-diff"
+        },
+        {
+          "entry": "./pull-request-queue",
+          "destination": "git/#pull-request-review"
+        },
+        {
+          "entry": "./remote-repository",
+          "destination": "git/#github-sync"
+        },
+        {
+          "entry": "./repository",
+          "destination": "integration"
+        },
+        {
+          "entry": "./smart-http",
+          "destination": "integration"
+        },
+        {
+          "entry": "./task-queue",
+          "destination": "integration",
+          "buildReferences": [
+            "scripts/site/webpack.config.cts#L41"
+          ]
+        }
+      ],
+      "tests": 53
+    },
+    {
+      "repo": "turbowarp-plus-editor-guide",
+      "revision": "1405b922c331f003a1696a22a5f30e1bc62189a3",
+      "version": "0.8.0",
+      "listedInBuild": true,
+      "sections": [
+        "editor-guide/#try",
+        "editor-guide/#targets",
+        "editor-guide/#blocks",
+        "editor-guide/#results",
+        "editor-guide/#editing",
+        "editor-guide/#next-lesson",
+        "editor-guide/#talk-lesson"
+      ],
+      "imports": [
+        "./extension",
+        "./host"
+      ],
+      "noDirectImport": [
+        "."
+      ],
+      "indirect": [],
+      "excluded": [],
+      "review": [
+        {
+          "entry": ".",
+          "destination": "editor-guide/#try"
+        }
+      ],
+      "tests": 11
+    },
+    {
+      "repo": "turbowarp-plus-editor-host",
+      "revision": "00e7f9cd0e4132e92423fd4effeac464bcece996",
+      "version": "0.1.2",
+      "listedInBuild": true,
+      "sections": [
+        "git/#connection-methods"
+      ],
+      "imports": [
+        "."
+      ],
+      "noDirectImport": [],
+      "indirect": [],
+      "excluded": [],
+      "review": [],
+      "tests": 1
+    },
+    {
+      "repo": "turbowarp-plus-editor-pair-programming",
+      "revision": "7695660a0b50d35c8943344b0b112d11d711a243",
+      "version": "0.1.6",
+      "listedInBuild": true,
+      "sections": [
+        "screen/#pair-programming",
+        "github/#commit-author",
+        "github/#push",
+        "pair/#start",
+        "pair/#accounts",
+        "pair/#identity",
+        "pair/#roles",
+        "pair/#switch",
+        "pair/#representative",
+        "pair/#commit",
+        "pair/#push",
+        "pair/#timeline",
+        "pair/#privacy",
+        "pair/#signout",
+        "pair/#limits"
+      ],
+      "imports": [
+        ".",
+        "./styles.css"
+      ],
+      "noDirectImport": [],
+      "indirect": [],
+      "excluded": [],
+      "review": [],
+      "tests": 8
+    },
+    {
+      "repo": "turbowarp-plus-editor-project-folder",
+      "revision": "dcfd684ec1b8bf85b29cb884bbec5638a0933204",
+      "version": "0.24.5",
+      "listedInBuild": true,
+      "sections": [
+        "screen/#ai-project-edit",
+        "save/#restore-points",
+        "save/#storage",
+        "git/#project-folder",
+        "git/#external-changes",
+        "git/#folder-files"
+      ],
+      "imports": [
+        ".",
+        "./explorer"
+      ],
+      "noDirectImport": [
+        "./snapshot-workflows"
+      ],
+      "indirect": [
+        {
+          "entry": "./snapshot-workflows",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        }
+      ],
+      "excluded": [],
+      "review": [],
+      "tests": 20
+    },
+    {
+      "repo": "turbowarp-plus-editor-project-model",
+      "revision": "4e6c5935940ee582394c2352389c2292dc7ac89c",
+      "version": "0.4.1",
+      "listedInBuild": true,
+      "sections": [
+        "sprites/#variable-pane",
+        "sprites/#messages",
+        "blocks/#duplicate-code",
+        "search/#project-search",
+        "search/#search-scope",
+        "search/#replace"
+      ],
+      "imports": [
+        "./project-search-connections"
+      ],
+      "noDirectImport": [
+        ".",
+        "./duplicate-code",
+        "./project-focus",
+        "./project-messages",
+        "./project-search",
+        "./project-search-replace",
+        "./sprite-variable-edit"
+      ],
+      "indirect": [
+        {
+          "entry": "./duplicate-code",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./project-focus",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./project-messages",
+          "via": [
+            "turbowarp-plus-editor-sprite-panes",
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./project-search",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./project-search-replace",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./sprite-variable-edit",
+          "via": [
+            "turbowarp-plus-editor-sprite-panes",
+            "turbowarp-plus-editor-workbench"
+          ]
+        }
+      ],
+      "excluded": [],
+      "review": [
+        {
+          "entry": ".",
+          "destination": "library"
+        }
+      ],
+      "tests": 5
+    },
+    {
+      "repo": "turbowarp-plus-editor-sprite-panes",
+      "revision": "5c5974a332570ae5aa46e49516b5c3a922a81ddf",
+      "version": "0.14.2",
+      "listedInBuild": true,
+      "sections": [
+        "sprites/#functions",
+        "sprites/#call-graph",
+        "sprites/#media-panes",
+        "sprites/#variable-pane",
+        "sprites/#messages",
+        "sprites/#backdrop"
+      ],
+      "imports": [
+        "./sprite-asset-pane.css",
+        "./sprite-editor-toolbar",
+        "./sprite-editor-toolbar.css",
+        "./sprite-properties",
+        "./sprite-properties.css"
+      ],
+      "noDirectImport": [
+        "./block-image",
+        "./native-tile-title",
+        "./script-start",
+        "./sprite-asset-pane",
+        "./sprite-clone-inspector",
+        "./sprite-function-pane",
+        "./sprite-message-pane",
+        "./temporary-variables"
+      ],
+      "indirect": [
+        {
+          "entry": "./block-image",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./native-tile-title",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./script-start",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./sprite-asset-pane",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./sprite-clone-inspector",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./sprite-function-pane",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./sprite-message-pane",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./temporary-variables",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        }
+      ],
+      "excluded": [],
+      "review": [],
+      "tests": 20
+    },
+    {
+      "repo": "turbowarp-plus-editor-test",
+      "revision": "1a1c6ca45e8566f9cb16d1daa5678d62c0d0bf64",
+      "version": "0.6.4",
+      "listedInBuild": true,
+      "sections": [
+        "testing/#prepare",
+        "testing/#run",
+        "testing/#results",
+        "testing/#isolation",
+        "testing/#workflow"
+      ],
+      "imports": [
+        "./editor-host",
+        "./frame-host"
+      ],
+      "noDirectImport": [
+        ".",
+        "./junit",
+        "./test-discovery",
+        "./test-frame",
+        "./test-run-view",
+        "./test-runner"
+      ],
+      "indirect": [
+        {
+          "entry": "./junit",
+          "via": [
+            "sb3-toolchain"
+          ]
+        },
+        {
+          "entry": "./test-discovery",
+          "via": [
+            "sb3-toolchain"
+          ]
+        },
+        {
+          "entry": "./test-runner",
+          "via": [
+            "sb3-toolchain"
+          ]
+        }
+      ],
+      "excluded": [],
+      "review": [
+        {
+          "entry": ".",
+          "destination": "library",
+          "buildReferences": [
+            "scripts/site/webpack.config.cts#L308"
+          ]
+        },
+        {
+          "entry": "./test-frame",
+          "destination": "testing/#isolation"
+        },
+        {
+          "entry": "./test-run-view",
+          "destination": "testing/#run"
+        }
+      ],
+      "tests": 10
+    },
+    {
+      "repo": "turbowarp-plus-editor-windows",
+      "revision": "0ea3c6d5c80855bf3640150f12c98a13df3465b8",
+      "version": "0.3.4",
+      "listedInBuild": true,
+      "sections": [
+        "workspace/#panel-popout",
+        "workspace/#detached-panels"
+      ],
+      "imports": [
+        ".",
+        "./opener-document",
+        "./styles.css",
+        "./surfaces"
+      ],
+      "noDirectImport": [
+        "./transfer"
+      ],
+      "indirect": [
+        {
+          "entry": "./transfer",
+          "via": [
+            "turbowarp-plus-editor-code-views",
+            "turbowarp-plus-editor-workbench"
+          ]
+        }
+      ],
+      "excluded": [],
+      "review": [],
+      "tests": 10
+    },
+    {
+      "repo": "turbowarp-plus-editor-workbench",
+      "revision": "30aea1bfa7930da3e0628f6e05fb377156200470",
+      "version": "0.69.0",
+      "listedInBuild": true,
+      "sections": [
+        "open/#start",
+        "open/#loading",
+        "open/#project-diagnostics",
+        "open/#project-catalog",
+        "open/#startup-playback",
+        "screen/#menu-bar",
+        "screen/#plus-menu",
+        "screen/#ai-agents",
+        "screen/#file-menu",
+        "screen/#extension-controls",
+        "screen/#debugger",
+        "screen/#layout",
+        "screen/#ai-project-edit",
+        "screen/#code-menu",
+        "sprites/#sprite-drawer",
+        "sprites/#sprite-tabs",
+        "stage/#stage-open",
+        "stage/#stage-controls",
+        "stage/#stage-menu",
+        "stage/#dock",
+        "stage/#ime-keys",
+        "workspace/#splitter",
+        "workspace/#split-panes",
+        "workspace/#panel-popout",
+        "workspace/#workspace-restore",
+        "blocks/#minimap",
+        "blocks/#duplicate-code",
+        "search/#project-search",
+        "save/#project-properties",
+        "save/#rename",
+        "save/#payload-formats",
+        "git/#project-folder"
+      ],
+      "imports": [
+        ".",
+        "./ai-agents",
+        "./backpack",
+        "./basic-panel",
+        "./busy-cursor",
+        "./cache-manager",
+        "./code-menu",
+        "./debugger-breakpoints",
+        "./debugger-panel",
+        "./debugger-panel.css",
+        "./dockview-styles",
+        "./edit-menu",
+        "./edit-menu.css",
+        "./editor-tabs",
+        "./editor.css",
+        "./extension-file-menu",
+        "./ime-key",
+        "./info-menu.css",
+        "./layout-preference",
+        "./popup-layout",
+        "./popup-layout.css",
+        "./project-catalog.css",
+        "./project-diagnostics",
+        "./project-dialogs",
+        "./project-file-dialogs",
+        "./project-file-menu",
+        "./project-file-menu.css",
+        "./project-folder-integration",
+        "./project-folder-workflows",
+        "./project-history",
+        "./project-info-menu",
+        "./project-links",
+        "./project-load-failure",
+        "./project-load-progress",
+        "./project-load-progress.css",
+        "./project-open-tabs",
+        "./project-payload-approval",
+        "./project-payload-forms",
+        "./project-properties",
+        "./project-search",
+        "./project-search.css",
+        "./project-size-approval",
+        "./project-snackbar.css",
+        "./project-tools",
+        "./project-url",
+        "./sprite-layout-menu.css",
+        "./sprite-tabs",
+        "./stage-controls",
+        "./stage-controls-view",
+        "./stage-controls.css",
+        "./stage-display-menu",
+        "./stage-display-menu.css",
+        "./stage-panel",
+        "./standard-layout",
+        "./targets.css",
+        "./workspace-navigation"
+      ],
+      "noDirectImport": [
+        "./asset-publication",
+        "./browser-tab-title",
+        "./duplicate-code",
+        "./new-project",
+        "./project-catalog",
+        "./project-catalog-dialog",
+        "./project-catalog-host",
+        "./project-focus",
+        "./project-load-progress-view",
+        "./project-messages",
+        "./project-notice",
+        "./project-screen-state",
+        "./project-title",
+        "./stage-runtime",
+        "./stage-settings",
+        "./stage-surface"
+      ],
+      "indirect": [
+        {
+          "entry": "./project-notice",
+          "via": [
+            "turbowarp-plus-editor-workspace-hub"
+          ]
+        }
+      ],
+      "excluded": [],
+      "review": [
+        {
+          "entry": "./asset-publication",
+          "destination": "github/#release"
+        },
+        {
+          "entry": "./browser-tab-title",
+          "destination": "save/#rename",
+          "buildReferences": [
+            "scripts/site/brand-editor.ts#L4",
+            "scripts/site/connect-editor-tab-title.cts#L4"
+          ]
+        },
+        {
+          "entry": "./duplicate-code",
+          "destination": "blocks/#duplicate-code"
+        },
+        {
+          "entry": "./new-project",
+          "destination": "open/#start"
+        },
+        {
+          "entry": "./project-catalog",
+          "destination": "open/#project-catalog"
+        },
+        {
+          "entry": "./project-catalog-dialog",
+          "destination": "open/#project-catalog"
+        },
+        {
+          "entry": "./project-catalog-host",
+          "destination": "integration"
+        },
+        {
+          "entry": "./project-focus",
+          "destination": "integration"
+        },
+        {
+          "entry": "./project-load-progress-view",
+          "destination": "open/#loading",
+          "buildReferences": [
+            "scripts/site/connect-project-load-progress.cts#L8"
+          ]
+        },
+        {
+          "entry": "./project-messages",
+          "destination": "sprites/#messages"
+        },
+        {
+          "entry": "./project-screen-state",
+          "destination": "workspace/#workspace-restore"
+        },
+        {
+          "entry": "./project-title",
+          "destination": "save/#rename"
+        },
+        {
+          "entry": "./stage-runtime",
+          "destination": "stage/#stage-open"
+        },
+        {
+          "entry": "./stage-settings",
+          "destination": "stage/#stage-controls"
+        },
+        {
+          "entry": "./stage-surface",
+          "destination": "stage/#stage-open"
+        }
+      ],
+      "tests": 84
+    },
+    {
+      "repo": "turbowarp-plus-editor-workspace-hub",
+      "revision": "867477839eee0705f7fe12a606d3ad016e27ae7b",
+      "version": "0.2.2",
+      "listedInBuild": true,
+      "sections": [
+        "workspace/#workspace-restore",
+        "reuse/#transfer"
+      ],
+      "imports": [
+        "."
+      ],
+      "noDirectImport": [
+        "./hub-worker.js",
+        "./package.json"
+      ],
+      "indirect": [],
+      "excluded": [
+        "./package.json"
+      ],
+      "review": [
+        {
+          "entry": "./hub-worker.js",
+          "destination": "integration",
+          "buildReferences": [
+            "scripts/site/webpack.config.cts#L258"
+          ]
+        }
+      ],
+      "tests": 29
+    },
+    {
+      "repo": "turbowarp-plus-project-folder-starter",
+      "revision": "0423c02fdcb52344fbaf06abb40d744d047fc096",
+      "version": "0.4.10",
+      "listedInBuild": true,
+      "sections": [
+        "github/#migrate",
+        "github/#starter"
+      ],
+      "imports": [],
+      "noDirectImport": [
+        ".",
+        "./package.json",
+        "./seed"
+      ],
+      "indirect": [],
+      "excluded": [
+        "./package.json"
+      ],
+      "review": [
+        {
+          "entry": ".",
+          "destination": "github/#starter"
+        },
+        {
+          "entry": "./seed",
+          "destination": "github/#starter",
+          "buildReferences": [
+            "scripts/site/webpack.config.cts#L43"
+          ]
+        }
+      ],
+      "tests": 4
+    },
+    {
+      "repo": "turbowarp-sb3-save-format",
+      "revision": "28506708a60d026f90022c26278679bf295647a4",
+      "version": "0.8.6",
+      "listedInBuild": true,
+      "sections": [
+        "save/#save",
+        "save/#payload-formats"
+      ],
+      "imports": [
+        "./native-assets",
+        "./project-payload-host",
+        "./project-payloads"
+      ],
+      "noDirectImport": [
+        ".",
+        "./dialog-model",
+        "./extension-format",
+        "./package.json",
+        "./payload-publication",
+        "./react",
+        "./styles.css",
+        "./writer"
+      ],
+      "indirect": [
+        {
+          "entry": ".",
+          "via": [
+            "sb3-toolchain",
+            "turbowarp-plus-editor-workbench"
+          ]
+        },
+        {
+          "entry": "./extension-format",
+          "via": [
+            "sb3-toolchain"
+          ]
+        },
+        {
+          "entry": "./payload-publication",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        }
+      ],
+      "excluded": [
+        "./package.json",
+        "./styles.css"
+      ],
+      "review": [
+        {
+          "entry": "./dialog-model",
+          "destination": "save/#payload-formats"
+        },
+        {
+          "entry": "./react",
+          "destination": "integration"
+        },
+        {
+          "entry": "./writer",
+          "destination": "save/#payload-formats"
+        }
+      ],
+      "tests": 9
+    },
+    {
+      "repo": "turbowarp-script-transfer",
+      "revision": "eee58bc767e15113f3183fe1c88ceb64aed44c40",
+      "version": "0.4.2",
+      "listedInBuild": true,
+      "sections": [
+        "reuse/#transfer",
+        "reuse/#bundle-assets"
+      ],
+      "imports": [
+        "."
+      ],
+      "noDirectImport": [
+        "./package.json"
+      ],
+      "indirect": [],
+      "excluded": [
+        "./package.json"
+      ],
+      "review": [],
+      "tests": 7
+    },
+    {
+      "repo": "turbowarp-structured-data",
+      "revision": "2bf89d35a384e20891e6c66ad1adba57fc8a1f0e",
+      "version": "0.13.0",
+      "listedInBuild": true,
+      "sections": [
+        "documents/#documents"
+      ],
+      "imports": [],
+      "noDirectImport": [
+        "./*",
+        "./bundle-module",
+        "./document-source",
+        "./editor-metadata"
+      ],
+      "indirect": [],
+      "excluded": [],
+      "review": [
+        {
+          "entry": "./*",
+          "destination": "library"
+        },
+        {
+          "entry": "./bundle-module",
+          "destination": "library"
+        },
+        {
+          "entry": "./document-source",
+          "destination": "library"
+        },
+        {
+          "entry": "./editor-metadata",
+          "destination": "library"
+        }
+      ],
+      "tests": 14
+    },
+    {
+      "repo": "turbowarp-title-menu",
+      "revision": "a1326c0f57dec7bbb5275af5e2031ea772e107bb",
+      "version": "0.11.2",
+      "listedInBuild": true,
+      "sections": [
+        "open/#extensions"
+      ],
+      "imports": [],
+      "noDirectImport": [
+        ".",
+        "./composition",
+        "./extension",
+        "./extension-manifest.json"
+      ],
+      "indirect": [
+        {
+          "entry": "./composition",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        }
+      ],
+      "excluded": [
+        "./extension-manifest.json"
+      ],
+      "review": [
+        {
+          "entry": ".",
+          "destination": "library",
+          "buildReferences": [
+            "scripts/site/webpack.config.cts#L507",
+            "scripts/site/webpack.config.cts#L510"
+          ]
+        },
+        {
+          "entry": "./extension",
+          "destination": "library"
+        }
+      ],
+      "tests": 11
+    },
+    {
+      "repo": "turbowarp-yaml-json",
+      "revision": "8957be2e0deab335e4ac6ae2e0b5c7371d83eb62",
+      "version": "0.12.5",
+      "listedInBuild": true,
+      "sections": [
+        "documents/#yaml-tabs"
+      ],
+      "imports": [],
+      "noDirectImport": [
+        ".",
+        "./assets/yaml-block.svg",
+        "./bundle-module",
+        "./codec",
+        "./extension",
+        "./runtime",
+        "./schema",
+        "./source-syntax",
+        "./source-view",
+        "./yaml-blocks"
+      ],
+      "indirect": [
+        {
+          "entry": "./codec",
+          "via": [
+            "turbowarp-document-data",
+            "turbowarp-structured-data"
+          ]
+        },
+        {
+          "entry": "./runtime",
+          "via": [
+            "turbowarp-document-data"
+          ]
+        },
+        {
+          "entry": "./schema",
+          "via": [
+            "turbowarp-document-data"
+          ]
+        },
+        {
+          "entry": "./source-syntax",
+          "via": [
+            "turbowarp-document-data"
+          ]
+        },
+        {
+          "entry": "./source-view",
+          "via": [
+            "turbowarp-document-data"
+          ]
+        },
+        {
+          "entry": "./yaml-blocks",
+          "via": [
+            "turbowarp-document-data"
+          ]
+        }
+      ],
+      "excluded": [
+        "./assets/yaml-block.svg"
+      ],
+      "review": [
+        {
+          "entry": ".",
+          "destination": "library"
+        },
+        {
+          "entry": "./bundle-module",
+          "destination": "library"
+        },
+        {
+          "entry": "./extension",
+          "destination": "library"
+        }
+      ],
+      "tests": 10
+    }
+  ],
+  "sections": [
+    {
+      "key": "open/#start",
+      "ja": "1.1 作品を新しく作る・SB3を開く",
+      "en": "1.1 Start a new project or open an SB3",
+      "images": [
+        "current-open-folder.png",
+        "en/current-open-folder.png",
+        "en/new-project-dialog.png",
+        "new-project-dialog.png"
+      ],
+      "lessons": [
+        "intro/chapter_02"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/project-startup.test.ts",
+            "test/project-load-progress.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "open/#loading",
+      "ja": "1.2 読み込みの経過を確かめる",
+      "en": "1.2 Follow the loading progress",
+      "images": [],
+      "lessons": [
+        "intro/chapter_02"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/project-startup.test.ts",
+            "test/project-load-progress.browser.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-app-shell",
+          "tests": [
+            "tests/app-shell.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "open/#extensions",
+      "ja": "1.3 カタログから機能拡張を追加する",
+      "en": "1.3 Add extensions from the catalog",
+      "images": [
+        "catalog-current.png",
+        "en/catalog-current.png",
+        "en/extensions-dialog.png",
+        "extensions-dialog.png"
+      ],
+      "lessons": [
+        "intro/chapter_29"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-title-menu",
+          "tests": [
+            "tests/extension-cache-dialog.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-extension-security-dialog",
+          "tests": [
+            "test/catalog-library.test.cts",
+            "test/decisions.test.cts"
+          ]
+        },
+        {
+          "package": "turbowarp-extension-loader",
+          "tests": [
+            "test/authorization.test.ts",
+            "test/cache-policy.test.ts",
+            "test/cached-source.test.ts",
+            "test/catalog-trust.test.ts",
+            "test/fetch-retry.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "open/#review",
+      "ja": "1.4 作品を開く前に機能拡張の実行条件を確認する",
+      "en": "1.4 Review how extensions will run before opening a project",
+      "images": [
+        "en/review-dialog.png",
+        "review-dialog.png"
+      ],
+      "lessons": [
+        "intro/chapter_30"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-extension-security-dialog",
+          "tests": [
+            "test/catalog-library.test.cts",
+            "test/decisions.test.cts"
+          ]
+        },
+        {
+          "package": "turbowarp-extension-loader",
+          "tests": [
+            "test/authorization.test.ts",
+            "test/cache-policy.test.ts",
+            "test/cached-source.test.ts",
+            "test/catalog-trust.test.ts",
+            "test/fetch-retry.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "open/#retry",
+      "ja": "1.5 機能拡張の取得に失敗したとき",
+      "en": "1.5 When an extension fails to load",
+      "images": [],
+      "lessons": [
+        "intro/chapter_30"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-extension-loader",
+          "tests": [
+            "test/authorization.test.ts",
+            "test/cache-policy.test.ts",
+            "test/cached-source.test.ts",
+            "test/catalog-trust.test.ts",
+            "test/fetch-retry.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "open/#project-diagnostics",
+      "ja": "1.6 作品が開けないときに診断を読む",
+      "en": "1.6 Read the diagnostics when a project will not open",
+      "images": [
+        "en/project-diagnostics-failure.png",
+        "en/project-diagnostics.png",
+        "project-diagnostics-failure.png",
+        "project-diagnostics.png"
+      ],
+      "lessons": [
+        "intro/chapter_30"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/project-diagnostics.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "open/#project-catalog",
+      "ja": "1.7 プロジェクト一覧で作品を管理する",
+      "en": "1.7 Manage projects in the project catalog",
+      "images": [],
+      "lessons": [
+        "intro/chapter_42"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/project-catalog.browser.ts",
+            "test/project-catalog.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "open/#startup-playback",
+      "ja": "1.8 指定した画面で開いて再生する",
+      "en": "1.8 Open and play in a chosen view",
+      "images": [],
+      "lessons": [
+        "intro/chapter_01"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/stage-launcher.test.ts",
+            "test/tutorial-load.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "screen/#menu-bar",
+      "ja": "2.1 最上段のメニューバー",
+      "en": "2.1 The menu bar",
+      "images": [
+        "en/plus-workspace-current.png",
+        "plus-workspace-current.png"
+      ],
+      "lessons": [
+        "intro/chapter_03"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/layout.browser.ts",
+            "test/layout.test.ts",
+            "test/layout-preference.browser.ts",
+            "test/layout-preference.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "screen/#plus-menu",
+      "ja": "2.2 TurboWarp Plusメニュー",
+      "en": "2.2 The TurboWarp Plus menu",
+      "images": [
+        "en/plus-menu.png",
+        "plus-menu.png"
+      ],
+      "lessons": [
+        "intro/chapter_03",
+        "intro/chapter_56"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/layout.browser.ts",
+            "test/layout.test.ts",
+            "test/layout-preference.browser.ts",
+            "test/layout-preference.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "screen/#ai-agents",
+      "ja": "AIサービスや対応するDesktopアプリを開く",
+      "en": "Open an AI service or a supported Desktop app",
+      "images": [],
+      "lessons": [
+        "intro/chapter_55"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/ai-agents.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "screen/#file-menu",
+      "ja": "2.3 ファイルメニュー",
+      "en": "2.3 The File menu",
+      "images": [],
+      "lessons": [
+        "intro/chapter_03",
+        "intro/chapter_37"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/project-file-menu.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "screen/#edit-menu",
+      "ja": "2.4 編集メニューとショートカット",
+      "en": "2.4 The Edit menu and shortcuts",
+      "images": [
+        "current-save-active-tab.png",
+        "edit-menu.png",
+        "en/current-save-active-tab.png",
+        "en/edit-menu.png"
+      ],
+      "lessons": [
+        "intro/chapter_03"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/target-undo-history.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "screen/#target-undo",
+      "ja": "スプライトを切り替えても取り消し履歴を保つ",
+      "en": "Keep undo history when switching sprites",
+      "images": [],
+      "lessons": [
+        "intro/chapter_14"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/target-undo-history.test.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "attachTargetUndoHistory"
+      ]
+    },
+    {
+      "key": "screen/#sprite-restore",
+      "ja": "複数の削除済みスプライトを復元する",
+      "en": "Restore more than one deleted sprite",
+      "images": [],
+      "lessons": [
+        "intro/chapter_14"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/sprite-restore-history.test.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "attachSpriteRestoreHistory"
+      ]
+    },
+    {
+      "key": "screen/#extension-controls",
+      "ja": "2.5 右上の機能拡張のボタンとデバッガー",
+      "en": "2.5 Extension buttons and the debugger at the top right",
+      "images": [],
+      "lessons": [
+        "intro/chapter_03",
+        "intro/chapter_34"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/extension-file-menu.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "screen/#debugger",
+      "ja": "処理を一時停止して、止まった場所を調べる",
+      "en": "Pause a script and find where it stopped",
+      "images": [
+        "debugger-tab-046.png"
+      ],
+      "lessons": [
+        "intro/chapter_34"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/debugger-panel.test.ts",
+            "test/debugger-breakpoints.test.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "attachBreakpointMenu"
+      ]
+    },
+    {
+      "key": "screen/#layout",
+      "ja": "2.6 Plus標準配置とScratch配置を使い分ける",
+      "en": "2.6 Choose between the Plus layout and the Scratch layout",
+      "images": [],
+      "lessons": [
+        "intro/chapter_01",
+        "intro/chapter_03"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/layout.browser.ts",
+            "test/layout.test.ts",
+            "test/layout-preference.browser.ts",
+            "test/layout-preference.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "screen/#pair-programming",
+      "ja": "2.7 二人で作業し、アカウントを選ぶ",
+      "en": "2.7 Work in a pair and choose an account",
+      "images": [],
+      "lessons": [
+        "intro/chapter_03",
+        "pair-programming/pair-programming-roles",
+        "pair-programming/pair-programming-goal",
+        "pair-programming/pair-programming-talk-edit",
+        "pair-programming/pair-programming-switch",
+        "pair-programming/pair-programming-disagree",
+        "pair-programming/pair-programming-handoff"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-pair-programming",
+          "tests": [
+            "test/toolbar.browser.js",
+            "test/accounts.browser.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "screen/#ai-project-edit",
+      "ja": "2.8 AIに作品の修正を依頼し、変更を確認する",
+      "en": "2.8 Ask AI to edit a project and check the changes",
+      "images": [],
+      "lessons": [
+        "intro/chapter_55"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/ai-agents.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-project-folder",
+          "tests": [
+            "test/external-changes.test.js",
+            "test/script-reload.test.js",
+            "test/asset-reload.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "screen/#code-menu",
+      "ja": "2.9 「コード」メニューで見え方を変える",
+      "en": "2.9 Use the Code menu",
+      "images": [],
+      "lessons": [
+        "intro/chapter_16"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/code-menu.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "sprites/#sprite-drawer",
+      "ja": "3.1 スプライト一覧で探す・固定する",
+      "en": "3.1 Find and pin sprites in the sprite list",
+      "images": [
+        "en/sprite-search.png",
+        "sprite-search.png"
+      ],
+      "lessons": [
+        "intro/chapter_04"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/drawer-views.test.ts",
+            "test/sprite-tabs.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "sprites/#sprite-tabs",
+      "ja": "3.2 スプライトのタブと編集パネルのアイコン",
+      "en": "3.2 Sprite tabs and the editor panel icons",
+      "images": [
+        "en/plus-workspace-current.png",
+        "plus-workspace-current.png"
+      ],
+      "lessons": [
+        "intro/chapter_04"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/drawer-views.test.ts",
+            "test/sprite-tabs.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "sprites/#functions",
+      "ja": "3.3 ハットと関数を一覧する・呼び出し関係を見る",
+      "en": "3.3 List hats and functions and see their calls",
+      "images": [
+        "en/sprite-functions.png",
+        "sprite-functions.png"
+      ],
+      "lessons": [
+        "intro/chapter_17",
+        "intro/chapter_18",
+        "intro/chapter_19",
+        "functions/functions-role",
+        "functions/functions-inputs",
+        "functions/functions-cohesion",
+        "functions/functions-effects",
+        "functions/functions-testing",
+        "functions/functions-refactor"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-sprite-panes",
+          "tests": [
+            "test/sprite-function-pane.browser.ts",
+            "test/sprite-function-pane.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-named-functions",
+          "tests": [
+            "tests/composition.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "sprites/#call-graph",
+      "ja": "関数の呼び出し関係を図で見る",
+      "en": "Seeing which function calls which",
+      "images": [
+        "call-graph-current.png",
+        "en/call-graph-current.png"
+      ],
+      "lessons": [
+        "intro/chapter_19"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-sprite-panes",
+          "tests": [
+            "test/message-call-graph.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "sprites/#media-panes",
+      "ja": "3.4 コスチュームと音を編集する",
+      "en": "3.4 Edit costumes and sounds",
+      "images": [
+        "en/media-panes.png",
+        "local-media-panes.png",
+        "media-panes.png"
+      ],
+      "lessons": [
+        "intro/chapter_26"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-sprite-panes",
+          "tests": [
+            "test/sprite-asset-pane.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "sprites/#variable-pane",
+      "ja": "3.5 プロパティ・変数・リストを編集する",
+      "en": "3.5 Edit properties, variables and lists",
+      "images": [
+        "en/properties-variables.png",
+        "properties-variables.png"
+      ],
+      "lessons": [
+        "intro/chapter_21",
+        "state-design/state-design-model",
+        "state-design/state-design-scope",
+        "state-design/state-design-lists",
+        "state-design/state-design-owners",
+        "state-design/state-design-reset",
+        "state-design/state-design-clones"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-sprite-panes",
+          "tests": [
+            "test/project-variable-matrix.browser.ts",
+            "test/editor-variable-details.browser.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-project-model",
+          "tests": [
+            "test/sprite-variable-edit.test.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "SpritePropertiesPanel"
+      ]
+    },
+    {
+      "key": "sprites/#messages",
+      "ja": "3.6 メッセージの送受信を確かめる",
+      "en": "3.6 Check who sends and receives messages",
+      "images": [
+        "en/messages-sprite.png",
+        "en/messages-stage.png",
+        "messages-sprite.png",
+        "messages-stage.png"
+      ],
+      "lessons": [
+        "intro/chapter_20",
+        "events/events-entry",
+        "events/events-message",
+        "events/events-parallel",
+        "events/events-race",
+        "events/events-guard",
+        "events/events-ownership"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-sprite-panes",
+          "tests": [
+            "test/sprite-message-pane.browser.ts",
+            "test/sprite-message-pane.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-project-model",
+          "tests": [
+            "test/project-messages.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "sprites/#backdrop",
+      "ja": "3.7 ステージを編集する",
+      "en": "3.7 Edit the Stage",
+      "images": [],
+      "lessons": [
+        "intro/chapter_04",
+        "intro/chapter_13",
+        "intro/chapter_28"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-sprite-panes",
+          "tests": [
+            "test/sprite-asset-pane.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "sprites/#variable-merge",
+      "ja": "3.8 変数・リストを統合し、使える範囲を変える",
+      "en": "3.8 Merge variables and lists and change their scope",
+      "images": [],
+      "lessons": [
+        "intro/chapter_22",
+        "intro/chapter_23",
+        "state-design/state-design-model",
+        "state-design/state-design-scope",
+        "state-design/state-design-lists",
+        "state-design/state-design-owners",
+        "state-design/state-design-reset",
+        "state-design/state-design-clones"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/variable-merge.test.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "attachVariableMerge"
+      ]
+    },
+    {
+      "key": "sprites/#web-fonts",
+      "ja": "3.9 コスチュームの文字にWebフォントを使う",
+      "en": "3.9 Use web fonts for costume text",
+      "images": [],
+      "lessons": [
+        "intro/chapter_27"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-fonts",
+          "tests": [
+            "test/web-font-fallbacks.test.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "webFontOwnsKeyEvent"
+      ]
+    },
+    {
+      "key": "stage/#stage-open",
+      "ja": "4.1 メニューバーから実行画面を開く",
+      "en": "4.1 Open the Run view from the menu bar",
+      "images": [
+        "en/stage-menu-current.png",
+        "stage-menu-current.png"
+      ],
+      "lessons": [
+        "intro/chapter_05"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/stage-launcher.test.ts",
+            "test/stage-surface.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "stage/#stage-controls",
+      "ja": "4.2 右端の引出しで作品を動かす",
+      "en": "4.2 Run your project from the drawer on the right edge",
+      "images": [],
+      "lessons": [
+        "intro/chapter_05"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/stage-controls.test.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "getStageControls"
+      ]
+    },
+    {
+      "key": "stage/#stage-menu",
+      "ja": "4.3 実行画面の表示メニュー",
+      "en": "4.3 The Run view display menu",
+      "images": [],
+      "lessons": [
+        "intro/chapter_05"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/stage-display-menu.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "stage/#dock",
+      "ja": "4.4 実行画面を作業領域や別ウィンドウに移す",
+      "en": "4.4 Move the Run view into the workspace or a separate window",
+      "images": [
+        "en/local-stage-workspace.png",
+        "en/stage-tab.png",
+        "local-stage-workspace.png",
+        "stage-tab.png"
+      ],
+      "lessons": [
+        "intro/chapter_05"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/stage-drawer.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "stage/#ime-keys",
+      "ja": "4.5 日本語入力を有効にしたままキーで操作する",
+      "en": "4.5 Use project keys while an IME is enabled",
+      "images": [],
+      "lessons": [
+        "intro/chapter_05"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/ime-key.test.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "installImeKeyInput"
+      ]
+    },
+    {
+      "key": "workspace/#splitter",
+      "ja": "5.1 境界を動かして作業領域を調整する",
+      "en": "5.1 Resize the work areas by dragging the dividers",
+      "images": [
+        "en/sprite-divider.png",
+        "sprite-divider.png"
+      ],
+      "lessons": [
+        "intro/chapter_06"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/editor-splitter-details.browser.ts",
+            "test/workspace-layout.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "workspace/#split-panes",
+      "ja": "5.2 パネルを左右・上下に分割して並べる",
+      "en": "5.2 Split panels side by side or top and bottom",
+      "images": [
+        "en/layout-menu.png",
+        "layout-menu.png"
+      ],
+      "lessons": [
+        "intro/chapter_06",
+        "intro/chapter_26"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/editor-splitter-details.browser.ts",
+            "test/workspace-layout.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "workspace/#multi-edit-view",
+      "ja": "5.3 同じスプライトのコードを2つのペインで見比べる",
+      "en": "5.3 Compare the same sprite's code in two panes",
+      "images": [],
+      "lessons": [
+        "intro/chapter_06"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/multiview-sync.browser.ts",
+            "test/code-session.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "workspace/#panel-popout",
+      "ja": "5.4 編集パネルを別ウィンドウで開く",
+      "en": "5.4 Open an editing panel in a separate window",
+      "images": [],
+      "lessons": [
+        "intro/chapter_06"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-windows",
+          "tests": [
+            "test/browser-host.test.ts",
+            "test/surfaces-recovery.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/panel-fullscreen.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "workspace/#detached-panels",
+      "ja": "5.5 スプライト一覧を別ウィンドウに移す",
+      "en": "5.5 Move the sprite list to a separate window",
+      "images": [
+        "en/sprite-list-window.png",
+        "sprite-list-window.png"
+      ],
+      "lessons": [
+        "intro/chapter_06"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-windows",
+          "tests": [
+            "test/browser-host.test.ts",
+            "test/surfaces-recovery.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "workspace/#workspace-restore",
+      "ja": "5.6 次に開くときに作業配置を復元する",
+      "en": "5.6 Restore the layout the next time you open a project",
+      "images": [],
+      "lessons": [
+        "intro/chapter_06"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/workspace-layout-store.test.ts",
+            "test/project-screen-state.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-workspace-hub",
+          "tests": [
+            "test/stage2/unit/recovery.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "blocks/#palette",
+      "ja": "6.1 横型パレットからブロックを置く",
+      "en": "6.1 Place blocks from the horizontal palette",
+      "images": [],
+      "lessons": [
+        "intro/chapter_07",
+        "intro/chapter_10"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/palette-layout.test.ts",
+            "test/palette-menu.browser.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "createHorizontalBlockPalette"
+      ]
+    },
+    {
+      "key": "blocks/#palette-groups",
+      "ja": "表示するブロックグループを選ぶ",
+      "en": "Choose which block groups to show",
+      "images": [
+        "en/palette-groups-current.png",
+        "palette-groups-current.png"
+      ],
+      "lessons": [
+        "intro/chapter_08",
+        "intro/chapter_09"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/palette-category-groups.test.ts",
+            "test/palette-groups.browser.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "connectPaletteVisibility"
+      ]
+    },
+    {
+      "key": "blocks/#argument-text",
+      "ja": "長い文字列・改行を含む引数を編集する",
+      "en": "Edit long or multiline text",
+      "images": [],
+      "lessons": [
+        "intro/chapter_10"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/block-argument-text.test.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "installBlockArgumentText",
+        "installBlockNumberInput"
+      ]
+    },
+    {
+      "key": "blocks/#palette-add-extension",
+      "ja": "パレットから機能拡張を追加する",
+      "en": "Add extensions from the palette",
+      "images": [
+        "palette-add-detail-046.png"
+      ],
+      "lessons": [
+        "intro/chapter_29"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/block-palette-editor.browser.ts",
+            "test/horizontal-block-palette-host.test.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "createHorizontalBlockPalette"
+      ]
+    },
+    {
+      "key": "blocks/#palette-search",
+      "ja": "6.2 パレット全体からブロックを検索する",
+      "en": "6.2 Search across the block palette",
+      "images": [
+        "en/palette-search.png",
+        "palette-search.png"
+      ],
+      "lessons": [
+        "intro/chapter_07"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/block-palette-editor.browser.ts",
+            "test/horizontal-block-palette-host.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "blocks/#palette-size",
+      "ja": "6.3 カテゴリの小窓を見やすい大きさにする",
+      "en": "6.3 Resize a category flyout",
+      "images": [
+        "en/palette-resize-detail.png",
+        "palette-resize-detail.png"
+      ],
+      "lessons": [
+        "intro/chapter_08"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/palette-layout.test.ts",
+            "test/palette-menu.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "blocks/#palette-order",
+      "ja": "6.4 カテゴリの順序を変える",
+      "en": "6.4 Reorder the categories",
+      "images": [
+        "en/palette-order-detail.png",
+        "palette-order-detail.png"
+      ],
+      "lessons": [
+        "intro/chapter_08"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/palette-layout.test.ts",
+            "test/palette-menu.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "blocks/#palette-popout",
+      "ja": "6.5 ブロックパレットを別ウィンドウで開く",
+      "en": "6.5 Open the block palette in a separate window",
+      "images": [
+        "en/palette-popout.png",
+        "palette-popout.png"
+      ],
+      "lessons": [
+        "intro/chapter_08"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/block-palette-editor.browser.ts",
+            "test/horizontal-block-palette-host.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "blocks/#delete-preview",
+      "ja": "6.6 パレットに戻すとブロックを削除する",
+      "en": "6.6 Delete blocks by dropping them on the palette",
+      "images": [],
+      "lessons": [
+        "intro/chapter_11",
+        "intro/chapter_14"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/script-editor-menu.browser.ts",
+            "test/context-menu-icons.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "blocks/#minimap",
+      "ja": "6.7 ミニマップとズームで長いコードを移動する",
+      "en": "6.7 Move around long code with the minimap and zoom",
+      "images": [
+        "en/minimap-current.png",
+        "minimap-current.png"
+      ],
+      "lessons": [
+        "intro/chapter_15"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/workspace-overview.browser.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/workspace-navigation.test.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "attachWorkspaceNavigation"
+      ]
+    },
+    {
+      "key": "blocks/#context-menu",
+      "ja": "6.8 右クリックメニューで操作する",
+      "en": "6.8 Work with context menus",
+      "images": [
+        "block-context-menu.png",
+        "en/block-context-menu.png",
+        "en/sprite-context-menu.png",
+        "en/workspace-context-menu.png",
+        "sprite-context-menu.png",
+        "workspace-context-menu.png"
+      ],
+      "lessons": [
+        "intro/chapter_18",
+        "intro/chapter_19"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/script-editor-menu.browser.ts",
+            "test/context-menu-icons.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "blocks/#clean-up-comments",
+      "ja": "コメントを含めて「きれいにする」",
+      "en": "Keep comments with scripts during cleanup",
+      "images": [],
+      "lessons": [
+        "intro/chapter_16"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/clean-up-comments.test.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "installCleanUpComments"
+      ]
+    },
+    {
+      "key": "blocks/#arrange",
+      "ja": "6.9 コードを並べ替える・別のスプライトへコピーする",
+      "en": "6.9 Rearrange code and copy it to another sprite",
+      "images": [
+        "en/zn-layout.png",
+        "zn-layout.png"
+      ],
+      "lessons": [
+        "intro/chapter_12",
+        "intro/chapter_15",
+        "intro/chapter_16"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/semantic-layout.browser.ts",
+            "test/serial-layout.browser.ts",
+            "test/workspace-tidy.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "blocks/#copy-palette-groups",
+      "ja": "コピー先で使うブロックグループを表示する",
+      "en": "Show groups used by a copied script",
+      "images": [],
+      "lessons": [
+        "intro/chapter_12"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/palette-category-groups.test.ts",
+            "test/palette-groups.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "blocks/#script-selection",
+      "ja": "6.10 複数のスクリプトをまとめて選択・移動・コピーする",
+      "en": "6.10 Select, move and copy several scripts together",
+      "images": [],
+      "lessons": [
+        "intro/chapter_11",
+        "intro/chapter_12"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/script-selection.browser.ts",
+            "test/script-selection.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "blocks/#duplicate-code",
+      "ja": "6.11 重複コードを検索する",
+      "en": "6.11 Find repeated scripts",
+      "images": [],
+      "lessons": [
+        "intro/chapter_16"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-project-model",
+          "tests": [
+            "test/duplicate-code.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/duplicate-code.browser.ts",
+            "test/duplicate-code.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "search/#project-search",
+      "ja": "7.1 作品全体からのキーワード検索",
+      "en": "7.1 Keyword search across the whole project",
+      "images": [
+        "en/project-search-blocks.png",
+        "project-search-blocks.png"
+      ],
+      "lessons": [
+        "intro/keyword-search",
+        "debugging/debugging-reproduce",
+        "debugging/debugging-find",
+        "debugging/debugging-pause",
+        "debugging/debugging-repair",
+        "debugging/debugging-regression",
+        "debugging/debugging-handoff",
+        "events/events-entry",
+        "events/events-message",
+        "events/events-parallel",
+        "events/events-race",
+        "events/events-guard",
+        "events/events-ownership"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-project-model",
+          "tests": [
+            "test/project-search.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-block-guides",
+          "tests": [
+            "test/block-guides.browser.ts",
+            "test/block-guides.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/project-search-guides.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "search/#search-scope",
+      "ja": "7.2 検索対象を選ぶ（作品内YAMLを含む）",
+      "en": "7.2 Choose what to search (including YAML in the project)",
+      "images": [],
+      "lessons": [
+        "intro/chapter_22",
+        "intro/keyword-search"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-project-model",
+          "tests": [
+            "test/project-search.test.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "connectProjectSearchDocuments"
+      ]
+    },
+    {
+      "key": "search/#replace",
+      "ja": "7.3 選択箇所を置換する",
+      "en": "7.3 Replace the selected match",
+      "images": [],
+      "lessons": [
+        "intro/chapter_25"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-project-model",
+          "tests": [
+            "test/project-search.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "documents/#forms",
+      "ja": "8.1 ブロックの値をフォームで編集する 一部の機能拡張で利用可能",
+      "en": "8.1 Edit block values in a form Requires a supported extension",
+      "images": [
+        "en/form-dialog.png",
+        "en/validation-dialog.png",
+        "form-dialog.png",
+        "validation-dialog.png"
+      ],
+      "lessons": [
+        "intro/chapter_31"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-extension-data-editor",
+          "tests": [
+            "test/editor-block-host.test.ts",
+            "test/fixed-fields.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-named-data",
+          "tests": [
+            "tests/registry.test.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "createPlusBlockEditor"
+      ]
+    },
+    {
+      "key": "documents/#documents",
+      "ja": "8.2 外部YAMLと作品内の文書・ブロックを使い分ける 一部の機能拡張で利用可能",
+      "en": "8.2 Choose between external YAML and documents and blocks in the project Requires a supported extension",
+      "images": [],
+      "lessons": [
+        "intro/chapter_32"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-document-editor",
+          "tests": [
+            "test/document-sources.browser.ts",
+            "test/focus-document.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-document-source",
+          "tests": [
+            "test/protocol.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-structured-data",
+          "tests": [
+            "tests/document-tree.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "documents/#vscode",
+      "ja": "手元のVS Codeで原文を編集する",
+      "en": "Edit the source text in VS Code on your computer",
+      "images": [],
+      "lessons": [
+        "intro/chapter_32"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-document-editor",
+          "tests": [
+            "test/document-sources.browser.ts",
+            "test/focus-document.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "documents/#yaml-tabs",
+      "ja": "8.3 作品内YAMLをタブに開いてコードと並べる 一部の機能拡張で利用可能",
+      "en": "8.3 Open YAML from the project in a tab next to the code Requires a supported extension",
+      "images": [],
+      "lessons": [
+        "intro/chapter_32"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-document-editor",
+          "tests": [
+            "test/yaml-host.test.ts",
+            "test/yaml-ui.browser.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-yaml-json",
+          "tests": [
+            "tests/codec.test.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "mountDocumentEditor"
+      ]
+    },
+    {
+      "key": "documents/#asset-preview",
+      "ja": "8.4 素材を見たり再生したりして選ぶ 一部の機能拡張で利用可能",
+      "en": "8.4 View or play assets before choosing them Requires a supported extension",
+      "images": [
+        "asset-preview-development.png"
+      ],
+      "lessons": [
+        "intro/chapter_33"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-document-data",
+          "tests": [
+            "test-source/project-preview.test.ts",
+            "test-source/project-views.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "documents/#runtime",
+      "ja": "8.5 場面や動作をプレビューしてから反映する 一部の機能拡張で利用可能",
+      "en": "8.5 Preview scenes and behavior before applying them Requires a supported extension",
+      "images": [],
+      "lessons": [
+        "intro/chapter_33"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-document-data",
+          "tests": [
+            "test-source/project-preview.test.ts",
+            "test-source/project-views.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "documents/#actor-state",
+      "ja": "8.6 スプライトの状態を保存し、場面の初めに戻す",
+      "en": "8.6 Save a sprite state and restore the start of a scene",
+      "images": [],
+      "lessons": [
+        "intro/chapter_32"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-actor-state",
+          "tests": [
+            "test/actor-state.test.ts"
+          ]
+        },
+        {
+          "package": "sb3-toolchain",
+          "tests": [
+            "test/actor-states.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "reuse/#transfer",
+      "ja": "9.1 スクリプトとステージを別作品へ転送する",
+      "en": "9.1 Transfer scripts and the Stage to another project",
+      "images": [
+        "block-context-menu.png",
+        "en/block-context-menu.png"
+      ],
+      "lessons": [
+        "intro/chapter_13"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-script-transfer",
+          "tests": [
+            "test/clipboard.test.mjs",
+            "test/extensions.test.mjs",
+            "test/menu.test.mjs"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-workspace-hub",
+          "tests": [
+            "test/browser/integration.test.ts",
+            "test/stage2/browser/integration.test.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "attachScriptTransfer"
+      ]
+    },
+    {
+      "key": "reuse/#bundle-assets",
+      "ja": "9.2 バンドル素材を背景・コスチューム・音に追加する",
+      "en": "9.2 Add bundled assets as backdrops, costumes and sounds",
+      "images": [],
+      "lessons": [
+        "intro/chapter_28"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-script-transfer",
+          "tests": [
+            "test/clipboard.test.mjs",
+            "test/extensions.test.mjs",
+            "test/menu.test.mjs"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "save/#save",
+      "ja": "10.1 作品の保存とコピーの保存を使い分ける",
+      "en": "10.1 Choose between Save and Save a Copy",
+      "images": [
+        "en/save-as-dialog.png",
+        "save-as-dialog.png"
+      ],
+      "lessons": [
+        "intro/chapter_37",
+        "intro/chapter_41"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-sb3-save-format",
+          "tests": [
+            "tests/dialog-model.test.ts",
+            "tests/sb3-save-format.test.ts",
+            "tests/writer.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "save/#restore-points",
+      "ja": "10.2 復元ポイントから作品を戻す",
+      "en": "10.2 Restore a project from a restore point",
+      "images": [],
+      "lessons": [
+        "intro/chapter_38"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-project-folder",
+          "tests": [
+            "test/snapshot-workflows.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "save/#project-properties",
+      "ja": "10.3 作品情報を記入してSB3に保存する",
+      "en": "10.3 Record project information in the SB3",
+      "images": [
+        "en/properties-current.png",
+        "properties-current.png"
+      ],
+      "lessons": [
+        "intro/chapter_39"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/project-properties.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "save/#rename",
+      "ja": "作品タイトルと保存先の名前を変更する",
+      "en": "Rename the project and its saved location",
+      "images": [],
+      "lessons": [
+        "intro/chapter_37"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/project-title.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/repository-rename.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "save/#project-uri",
+      "ja": "10.4 作品のURIを指定してキャッシュを分ける",
+      "en": "10.4 Set the project URI to keep caches separate",
+      "images": [
+        "en/project-uri-detail.png",
+        "project-uri-detail.png"
+      ],
+      "lessons": [
+        "intro/chapter_39"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-extension-loader",
+          "tests": [
+            "test/scratch-vm/editor-project-uri.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "save/#storage",
+      "ja": "10.5 機能拡張のコードの格納方式を選ぶ",
+      "en": "10.5 Choose the storage format for extension code",
+      "images": [],
+      "lessons": [
+        "intro/chapter_40"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-project-folder",
+          "tests": [
+            "test/browser-storage-mode.test.js",
+            "test/folder-destinations.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "save/#payload-formats",
+      "ja": "10.6 ソースデータと素材の格納方式を選ぶ",
+      "en": "10.6 Choose the storage format for source data and assets",
+      "images": [
+        "en/project-data-dialog.png",
+        "project-data-dialog.png"
+      ],
+      "lessons": [
+        "intro/chapter_40"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-sb3-save-format",
+          "tests": [
+            "tests/dialog-model.test.ts",
+            "tests/sb3-save-format.test.ts",
+            "tests/writer.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/project-save-format.test.ts",
+            "test/project-payload-approval.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-extension-manifest",
+          "tests": [
+            "tests/distribution.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "save/#packager",
+      "ja": "10.7 作品を書き出して単一HTMLで配布する",
+      "en": "10.7 Export a project as a single HTML file",
+      "images": [
+        "en/export-dialog.png",
+        "export-dialog.png"
+      ],
+      "lessons": [
+        "intro/chapter_27",
+        "intro/chapter_41",
+        "intro/chapter_52"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-extension-loader",
+          "tests": [
+            "test/packager-handoff.test.ts",
+            "test/packager-page.test.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "createProjectPackager"
+      ]
+    },
+    {
+      "key": "git/#sb3-toolchain",
+      "ja": "11.1 sb3-toolchainで作品と機能拡張を管理する",
+      "en": "11.1 Manage projects and extensions with sb3-toolchain",
+      "images": [],
+      "lessons": [
+        "intro/chapter_43"
+      ],
+      "evidence": [
+        {
+          "package": "sb3-toolchain",
+          "tests": [
+            "test/build.test.ts",
+            "test/browser-unpack.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "git/#project-folder",
+      "ja": "11.2 作品フォルダを開いて保存する",
+      "en": "11.2 Open and save a project folder",
+      "images": [
+        "current-open-folder.png",
+        "en/current-open-folder.png"
+      ],
+      "lessons": [
+        "intro/chapter_43",
+        "intro/chapter_44",
+        "pair-programming/pair-programming-roles",
+        "pair-programming/pair-programming-goal",
+        "pair-programming/pair-programming-talk-edit",
+        "pair-programming/pair-programming-switch",
+        "pair-programming/pair-programming-disagree",
+        "pair-programming/pair-programming-handoff"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-project-folder",
+          "tests": [
+            "test/explorer.browser.js",
+            "test/explorer.test.js",
+            "test/selected-directory.test.js"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/project-folder-integration.browser.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "createProjectFolderIntegration"
+      ]
+    },
+    {
+      "key": "git/#open-remote",
+      "ja": "Gitのリモートリポジトリを開く",
+      "en": "Open a remote Git repository",
+      "images": [
+        "en/open-remote-dialog.png",
+        "open-remote-dialog.png"
+      ],
+      "lessons": [
+        "intro/chapter_48"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/remote-clone.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "git/#external-changes",
+      "ja": "フォルダが外で変わったとき",
+      "en": "When the folder changes outside the editor",
+      "images": [],
+      "lessons": [
+        "intro/chapter_44",
+        "intro/chapter_55",
+        "git/git-history-intro",
+        "git/git-repository",
+        "git/git-snapshot",
+        "git/git-diff",
+        "git/git-stage",
+        "git/git-history",
+        "git/git-recovery",
+        "git/git-branch",
+        "git/git-merge",
+        "git/git-conflict",
+        "git/git-clone",
+        "git/git-remote",
+        "git/git-pr-review",
+        "git/git-pr-merge",
+        "git/git-publish-safely"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-project-folder",
+          "tests": [
+            "test/asset-reload.test.js",
+            "test/script-reload.test.js",
+            "test/external-changes.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "git/#folder-files",
+      "ja": "作品フォルダのファイルとGit状態を見る",
+      "en": "See project folder files and their Git status",
+      "images": [
+        "current-project-file-external.png",
+        "current-project-file-states.png",
+        "current-project-file.png",
+        "current-project-folder.png",
+        "en/current-project-file-external.png",
+        "en/current-project-file-states.png",
+        "en/current-project-file.png",
+        "en/current-project-folder.png"
+      ],
+      "lessons": [
+        "intro/chapter_44"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-project-folder",
+          "tests": [
+            "test/explorer.browser.js",
+            "test/explorer.test.js",
+            "test/selected-directory.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "git/#local-git",
+      "ja": "11.3 ローカルGitで変更と履歴を確かめる",
+      "en": "11.3 Check changes and history with local Git",
+      "images": [
+        "current-git-file.png",
+        "current-git-history.png",
+        "current-git-unsaved.png",
+        "en/current-git-file.png",
+        "en/current-git-history.png",
+        "en/current-git-unsaved.png"
+      ],
+      "lessons": [
+        "intro/chapter_38",
+        "intro/chapter_45",
+        "intro/chapter_46",
+        "intro/chapter_47",
+        "git/git-history-intro",
+        "git/git-repository",
+        "git/git-snapshot",
+        "git/git-diff",
+        "git/git-stage",
+        "git/git-history",
+        "git/git-recovery",
+        "git/git-branch",
+        "git/git-merge",
+        "git/git-conflict",
+        "git/git-clone",
+        "git/git-remote",
+        "git/git-pr-review",
+        "git/git-pr-merge",
+        "git/git-publish-safely"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/local-operations.test.js",
+            "test/history.test.js",
+            "test/save-commit-workflows.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "git/#block-diff",
+      "ja": "11.4 作品の変更をブロックで比べる",
+      "en": "11.4 Compare project changes as blocks",
+      "images": [
+        "current-git-blocks.png",
+        "en/current-git-blocks.png"
+      ],
+      "lessons": [
+        "intro/chapter_45",
+        "intro/chapter_55"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/project-comparison.test.js",
+            "test/project-source-diff.test.js"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-block-guides",
+          "tests": [
+            "test/block-guides.browser.ts",
+            "test/block-guides.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "git/#github-sync",
+      "ja": "11.5 GitHubと同期する（fetch・pull・push）",
+      "en": "11.5 Sync with GitHub (fetch, pull, push)",
+      "images": [
+        "current-git-remote.png",
+        "en/current-git-remote.png"
+      ],
+      "lessons": [
+        "intro/chapter_48",
+        "intro/chapter_49"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/remote-operations.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "git/#connection-methods",
+      "ja": "接続方式を選ぶ",
+      "en": "Choose a connection method",
+      "images": [],
+      "lessons": [
+        "intro/chapter_48"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-auth",
+          "tests": [
+            "test/connection-settings.test.mjs",
+            "test/desktop-auth-methods.test.mjs"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-host",
+          "tests": [
+            "test/verify.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "git/#pull-request-review",
+      "ja": "11.6 プルリクエストをスクリプト単位でレビューする",
+      "en": "11.6 Review pull requests script by script",
+      "images": [
+        "current-git-file-window.png",
+        "current-pr-blocks.png",
+        "current-pr-checks.png",
+        "current-pr-commits.png",
+        "current-pr-overview.png",
+        "en/current-git-file-window.png",
+        "en/current-pr-blocks.png",
+        "en/current-pr-checks.png",
+        "en/current-pr-commits.png",
+        "en/current-pr-overview.png"
+      ],
+      "lessons": [
+        "intro/chapter_50"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/github-review-api.test.js",
+            "test/pull-request-fetch.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "git/#send-review",
+      "ja": "レビューを送信する",
+      "en": "Send a review",
+      "images": [],
+      "lessons": [
+        "intro/chapter_50"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/review-submit.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "github/#migrate",
+      "ja": "12.1 作品をGitHubに置く",
+      "en": "12.1 Put your project on GitHub",
+      "images": [],
+      "lessons": [
+        "intro/chapter_43",
+        "intro/chapter_48"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-project-folder-starter",
+          "tests": [
+            "test/seed.test.js",
+            "test/starter.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "github/#starter",
+      "ja": "Project Folder StarterでScratch作品を移す",
+      "en": "Move a Scratch project with Project Folder Starter",
+      "images": [],
+      "lessons": [
+        "intro/chapter_43"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-project-folder-starter",
+          "tests": [
+            "test/seed.test.js",
+            "test/starter.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "github/#flow",
+      "ja": "12.2 開発の流れと、どこで何をするか",
+      "en": "12.2 The development flow and where each step happens",
+      "images": [],
+      "lessons": [
+        "intro/chapter_47"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/branch-operations.test.js",
+            "test/local-operations.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "github/#agent",
+      "ja": "GitとGitHubの操作をコーディングエージェントに任せる",
+      "en": "Leave Git and GitHub to a coding agent",
+      "images": [],
+      "lessons": [
+        "intro/chapter_55"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/branch-operations.test.js",
+            "test/local-operations.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "github/#issue",
+      "ja": "12.3 やることをissueに書く",
+      "en": "12.3 Write tasks as issues",
+      "images": [],
+      "lessons": [
+        "intro/chapter_47"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/branch-operations.test.js",
+            "test/local-operations.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "github/#branch",
+      "ja": "12.4 作業用のブランチを作る",
+      "en": "12.4 Create a working branch",
+      "images": [
+        "en/git-branch-workspace.png",
+        "git-branch-workspace.png"
+      ],
+      "lessons": [
+        "intro/chapter_47"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/branch-operations.test.js",
+            "test/local-operations.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "github/#edit",
+      "ja": "12.5 作品を編集して保存する",
+      "en": "12.5 Edit and save the project",
+      "images": [],
+      "lessons": [
+        "intro/chapter_46"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/project-source-diff.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "github/#commit",
+      "ja": "12.6 変更を確認してローカルにコミットする",
+      "en": "12.6 Review changes and commit locally",
+      "images": [
+        "current-git-commit.png",
+        "en/current-git-commit.png"
+      ],
+      "lessons": [
+        "intro/chapter_46",
+        "git/git-history-intro",
+        "git/git-repository",
+        "git/git-snapshot",
+        "git/git-diff",
+        "git/git-stage",
+        "git/git-history",
+        "git/git-recovery",
+        "git/git-branch",
+        "git/git-merge",
+        "git/git-conflict",
+        "git/git-clone",
+        "git/git-remote",
+        "git/git-pr-review",
+        "git/git-pr-merge",
+        "git/git-publish-safely"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/save-commit-workflows.test.ts",
+            "test/commit-selection.browser.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "github/#commit-author",
+      "ja": "コミットの作者を設定する",
+      "en": "Set the commit author",
+      "images": [],
+      "lessons": [
+        "intro/chapter_46",
+        "pair-programming/pair-programming-roles",
+        "pair-programming/pair-programming-goal",
+        "pair-programming/pair-programming-talk-edit",
+        "pair-programming/pair-programming-switch",
+        "pair-programming/pair-programming-disagree",
+        "pair-programming/pair-programming-handoff"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/save-commit-workflows.test.ts",
+            "test/commit-selection.browser.js"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-pair-programming",
+          "tests": [
+            "test/controller.test.js",
+            "test/accounts.browser.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "github/#push",
+      "ja": "12.7 GitHubに送る（push）",
+      "en": "12.7 Send to GitHub (push)",
+      "images": [],
+      "lessons": [
+        "intro/chapter_49"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-pair-programming",
+          "tests": [
+            "test/controller.test.js",
+            "test/accounts.browser.js"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/remote-operations.test.js",
+            "test/send-preview.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "github/#push-without-connection",
+      "ja": "接続がない場合",
+      "en": "Without a connection",
+      "images": [],
+      "lessons": [
+        "intro/chapter_49"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/remote-operations.test.js",
+            "test/send-preview.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "github/#pull-request",
+      "ja": "12.8 プルリクエストを作る",
+      "en": "12.8 Create a pull request",
+      "images": [
+        "current-git-create-pr.png",
+        "en/current-git-create-pr.png"
+      ],
+      "lessons": [
+        "intro/chapter_50"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/github-pull-requests.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "github/#check-project",
+      "ja": "検査結果とSB3を確認する",
+      "en": "Check the results and the SB3",
+      "images": [],
+      "lessons": [
+        "intro/chapter_50"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/merge-playtest-acceptance.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "github/#merge",
+      "ja": "12.9 確かめてマージする",
+      "en": "12.9 Check and merge",
+      "images": [
+        "current-git-merge-ready.png",
+        "current-pr-files-tab.png",
+        "en/current-git-merge-ready.png",
+        "en/current-pr-files-tab.png",
+        "github-files-changed.png"
+      ],
+      "lessons": [
+        "intro/chapter_51"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/merge-plan.browser.js",
+            "test/merge-plan.test.js",
+            "test/project-merge.test.js",
+            "test/remote-operations.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "github/#after-merge",
+      "ja": "マージ後の版をPlus Editorで開き直す",
+      "en": "Reopen the merged version in Plus Editor",
+      "images": [],
+      "lessons": [
+        "intro/chapter_51",
+        "git/git-history-intro",
+        "git/git-repository",
+        "git/git-snapshot",
+        "git/git-diff",
+        "git/git-stage",
+        "git/git-history",
+        "git/git-recovery",
+        "git/git-branch",
+        "git/git-merge",
+        "git/git-conflict",
+        "git/git-clone",
+        "git/git-remote",
+        "git/git-pr-review",
+        "git/git-pr-merge",
+        "git/git-publish-safely"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/merge-plan.browser.js",
+            "test/merge-plan.test.js",
+            "test/project-merge.test.js",
+            "test/remote-operations.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "github/#release",
+      "ja": "12.10 リリースして配る",
+      "en": "12.10 Release and distribute",
+      "images": [
+        "current-git-release-workflow.png",
+        "en/current-git-release-workflow.png"
+      ],
+      "lessons": [
+        "intro/chapter_52"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/project-publication.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "github/#trouble",
+      "ja": "12.11 競合したとき・困ったとき",
+      "en": "12.11 When you hit a conflict or get stuck",
+      "images": [],
+      "lessons": [
+        "intro/chapter_51",
+        "intro/chapter_52"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/connection-settings.browser.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "testing/#prepare",
+      "ja": "13.1 作品の中にテストを書く",
+      "en": "13.1 Write tests inside a project",
+      "images": [],
+      "lessons": [
+        "intro/chapter_35"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-test",
+          "tests": [
+            "test/test-discovery.test.ts",
+            "test/runner-preparation.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "testing/#run",
+      "ja": "13.2 専用のテスト実行画面で動かす",
+      "en": "13.2 Run tests in their own view",
+      "images": [],
+      "lessons": [
+        "intro/chapter_36",
+        "intro/chapter_55"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-test",
+          "tests": [
+            "test/runner.browser.ts",
+            "test/editor-host.test.ts",
+            "test/view.browser.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "createTestRunEditor"
+      ]
+    },
+    {
+      "key": "testing/#results",
+      "ja": "13.3 失敗した値とブロックを確認する",
+      "en": "13.3 Inspect failed values and blocks",
+      "images": [],
+      "lessons": [
+        "intro/chapter_36"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-test",
+          "tests": [
+            "test/runner.browser.ts",
+            "test/editor-host.test.ts",
+            "test/view.browser.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "createTestRunEditor"
+      ]
+    },
+    {
+      "key": "testing/#isolation",
+      "ja": "13.4 編集中の作品とテストの関係を理解する",
+      "en": "13.4 Understand the relationship to your editor",
+      "images": [],
+      "lessons": [
+        "intro/chapter_36"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-test",
+          "tests": [
+            "test/frame-host.test.ts",
+            "test/isolated-frame.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "testing/#workflow",
+      "ja": "13.5 編集・Git・機能拡張づくりに組み込む",
+      "en": "13.5 Use tests while editing and developing extensions",
+      "images": [],
+      "lessons": [
+        "intro/chapter_36",
+        "intro/chapter_55",
+        "functions/functions-role",
+        "functions/functions-inputs",
+        "functions/functions-cohesion",
+        "functions/functions-effects",
+        "functions/functions-testing",
+        "functions/functions-refactor",
+        "extension-authoring/extension-authoring-first",
+        "extension-authoring/extension-authoring-contract",
+        "extension-authoring/extension-authoring-arguments",
+        "extension-authoring/extension-authoring-state",
+        "extension-authoring/extension-authoring-async",
+        "extension-authoring/extension-authoring-share",
+        "debugging/debugging-reproduce",
+        "debugging/debugging-find",
+        "debugging/debugging-pause",
+        "debugging/debugging-repair",
+        "debugging/debugging-regression",
+        "debugging/debugging-handoff"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-test",
+          "tests": [
+            "test/junit.test.ts",
+            "test/runner.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "editor-guide/#try",
+      "ja": "14.1 ガイド付き作品を開いて試す",
+      "en": "14.1 Open a guided project",
+      "images": [
+        "editor-guide-search.png"
+      ],
+      "lessons": [
+        "intro/chapter_53"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-guide",
+          "tests": [
+            "test/core.test.ts",
+            "test/host.browser.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "attachEditorGuide"
+      ]
+    },
+    {
+      "key": "editor-guide/#targets",
+      "ja": "14.2 座標の代わりに場所の名前を選ぶ",
+      "en": "14.2 Choose a named place instead of coordinates",
+      "images": [],
+      "lessons": [
+        "intro/chapter_53",
+        "intro/chapter_54"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-guide",
+          "tests": [
+            "test/core.test.ts",
+            "test/host.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "editor-guide/#blocks",
+      "ja": "14.3 案内を表示し、操作を待つ",
+      "en": "14.3 Show a guide and wait for an action",
+      "images": [
+        "editor-guide-workspace.png"
+      ],
+      "lessons": [
+        "intro/chapter_54"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-guide",
+          "tests": [
+            "test/core.test.ts",
+            "test/host.browser.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "installGuideExtension"
+      ]
+    },
+    {
+      "key": "editor-guide/#results",
+      "ja": "14.4 完了・中断・利用不可を分けて場面を進める",
+      "en": "14.4 Separate completion, cancellation and unavailability",
+      "images": [],
+      "lessons": [
+        "intro/chapter_54"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-guide",
+          "tests": [
+            "test/core.test.ts",
+            "test/host.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "editor-guide/#editing",
+      "ja": "14.5 編集・デバッガー・保存・Gitと併用する",
+      "en": "14.5 Combine guides with editing, debugging, saving and Git",
+      "images": [],
+      "lessons": [
+        "intro/chapter_54"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-guide",
+          "tests": [
+            "test/core.test.ts",
+            "test/host.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "editor-guide/#next-lesson",
+      "ja": "14.6 次の教材へのボタンを表示する",
+      "en": "14.6 Open the next lesson",
+      "images": [],
+      "lessons": [
+        "intro/chapter_54"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-guide",
+          "tests": [
+            "test/next.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "editor-guide/#talk-lesson",
+      "ja": "14.7 会話を読み、とびだすガイドを使う",
+      "en": "14.7 Read the conversation and enable the pop-out guide",
+      "images": [],
+      "lessons": [
+        "intro/chapter_01"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-guide",
+          "tests": [
+            "test/lesson.browser.ts",
+            "test/lesson.test.ts",
+            "test/lesson-help.browser.ts",
+            "test/lesson-help.test.ts",
+            "test/lesson-pair.browser.ts",
+            "test/lesson-pair.test.ts",
+            "test/lesson-sprite.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "pair/#start",
+      "ja": "15.1 二人で同じ作品を開く",
+      "en": "15.1 Open one project together",
+      "images": [
+        "en/pair-start.png",
+        "pair-start.png"
+      ],
+      "lessons": [
+        "intro/chapter_03",
+        "pair-programming/pair-programming-roles"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-pair-programming",
+          "tests": [
+            "test/toolbar.browser.js",
+            "test/pause.browser.js"
+          ]
+        }
+      ],
+      "connections": [
+        "mountPairProgrammingControls"
+      ]
+    },
+    {
+      "key": "pair/#accounts",
+      "ja": "15.2 一人で使うときも、右上でアカウントを選ぶ",
+      "en": "15.2 Choose your account, even when working alone",
+      "images": [],
+      "lessons": [
+        "intro/chapter_03",
+        "pair-programming/pair-programming-roles"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-pair-programming",
+          "tests": [
+            "test/accounts.browser.js",
+            "test/signout.browser.js",
+            "test/controller.test.js"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-auth",
+          "tests": [
+            "test/account-connections.test.mjs"
+          ]
+        }
+      ],
+      "connections": [
+        "mountPairAccountControls"
+      ]
+    },
+    {
+      "key": "pair/#identity",
+      "ja": "15.3 再接続するときに本人を確かめる",
+      "en": "15.3 Verify identity when reconnecting",
+      "images": [],
+      "lessons": [
+        "pair-programming/pair-programming-roles"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-pair-programming",
+          "tests": [
+            "test/accounts.browser.js",
+            "test/signout.browser.js",
+            "test/controller.test.js"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-auth",
+          "tests": [
+            "test/account-connections.test.mjs"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "pair/#roles",
+      "ja": "15.4 操作する人と確認する人を決める",
+      "en": "15.4 Assign roles and take a break",
+      "images": [],
+      "lessons": [
+        "pair-programming/pair-programming-talk-edit",
+        "pair-programming/pair-programming-switch"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-pair-programming",
+          "tests": [
+            "test/toolbar.browser.js",
+            "test/pause.browser.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "pair/#switch",
+      "ja": "15.5 変更の扱いを決めて交代する",
+      "en": "15.5 Choose how to hand over the keyboard",
+      "images": [],
+      "lessons": [
+        "pair-programming/pair-programming-switch",
+        "pair-programming/pair-programming-disagree"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-pair-programming",
+          "tests": [
+            "test/controller.test.js",
+            "test/model.test.js",
+            "test/timeline.browser.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "pair/#representative",
+      "ja": "15.6 代表者の候補を確かめる",
+      "en": "15.6 Confirm the representative",
+      "images": [],
+      "lessons": [
+        "pair-programming/pair-programming-handoff"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-pair-programming",
+          "tests": [
+            "test/controller.test.js",
+            "test/model.test.js",
+            "test/timeline.browser.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "pair/#commit",
+      "ja": "15.7 共同コミットの本文を確認する",
+      "en": "15.7 Read the joint commit before saving it",
+      "images": [],
+      "lessons": [
+        "intro/chapter_46",
+        "pair-programming/pair-programming-handoff"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-pair-programming",
+          "tests": [
+            "test/controller.test.js",
+            "test/model.test.js",
+            "test/timeline.browser.js"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/save-commit-workflows.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "pair/#push",
+      "ja": "15.8 送信前に相手先と権限を確認する",
+      "en": "15.8 Check the destination and push permission",
+      "images": [],
+      "lessons": [
+        "intro/chapter_46",
+        "pair-programming/pair-programming-handoff"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-pair-programming",
+          "tests": [
+            "test/controller.test.js",
+            "test/model.test.js",
+            "test/timeline.browser.js"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/save-commit-workflows.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "pair/#timeline",
+      "ja": "15.9 作業区間とメモを振り返る",
+      "en": "15.9 Review the timeline and notes",
+      "images": [],
+      "lessons": [
+        "pair-programming/pair-programming-goal"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-pair-programming",
+          "tests": [
+            "test/timeline.browser.js",
+            "test/store.browser.js",
+            "test/pause.browser.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "pair/#privacy",
+      "ja": "15.10 書き出す前に個人情報を確認する",
+      "en": "15.10 Check personal details before exporting",
+      "images": [],
+      "lessons": [
+        "pair-programming/pair-programming-handoff"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-pair-programming",
+          "tests": [
+            "test/timeline.browser.js",
+            "test/store.browser.js",
+            "test/pause.browser.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "pair/#signout",
+      "ja": "15.11 共有端末で接続を終了する",
+      "en": "15.11 Sign out on a shared computer",
+      "images": [],
+      "lessons": [
+        "pair-programming/pair-programming-handoff"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-pair-programming",
+          "tests": [
+            "test/accounts.browser.js",
+            "test/signout.browser.js",
+            "test/controller.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "pair/#limits",
+      "ja": "15.12 利用環境を確認する",
+      "en": "15.12 Check host support",
+      "images": [],
+      "lessons": [
+        "pair-programming/pair-programming-handoff"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-auth",
+          "tests": [
+            "test/account-connections.test.mjs"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-pair-programming",
+          "tests": [
+            "test/controller.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    }
+  ],
+  "units": [
+    {
+      "key": "intro/chapter_01",
+      "title": "プラとモコと講座の進め方",
+      "references": [
+        "editor-guide/#talk-lesson",
+        "open/#startup-playback",
+        "screen/#layout"
+      ]
+    },
+    {
+      "key": "intro/chapter_02",
+      "title": "Scratchの作品を開く",
+      "references": [
+        "open/#loading",
+        "open/#start"
+      ]
+    },
+    {
+      "key": "intro/chapter_03",
+      "title": "エディターの画面構成を知る",
+      "references": [
+        "pair/#accounts",
+        "pair/#start",
+        "screen/#edit-menu",
+        "screen/#extension-controls",
+        "screen/#file-menu",
+        "screen/#layout",
+        "screen/#menu-bar",
+        "screen/#pair-programming",
+        "screen/#plus-menu"
+      ]
+    },
+    {
+      "key": "intro/chapter_04",
+      "title": "スプライト一覧から編集対象を選ぶ",
+      "references": [
+        "sprites/#backdrop",
+        "sprites/#sprite-drawer",
+        "sprites/#sprite-tabs"
+      ]
+    },
+    {
+      "key": "intro/chapter_05",
+      "title": "実行画面の表示方法を切り替える",
+      "references": [
+        "stage/#dock",
+        "stage/#ime-keys",
+        "stage/#stage-controls",
+        "stage/#stage-menu",
+        "stage/#stage-open"
+      ]
+    },
+    {
+      "key": "intro/chapter_06",
+      "title": "編集パネルを分割して見比べる",
+      "references": [
+        "workspace/#detached-panels",
+        "workspace/#multi-edit-view",
+        "workspace/#panel-popout",
+        "workspace/#split-panes",
+        "workspace/#splitter",
+        "workspace/#workspace-restore"
+      ]
+    },
+    {
+      "key": "intro/chapter_07",
+      "title": "パレットでブロックを検索する",
+      "references": [
+        "blocks/#palette",
+        "blocks/#palette-search"
+      ]
+    },
+    {
+      "key": "intro/chapter_08",
+      "title": "パレットの大きさと順序を変える",
+      "references": [
+        "blocks/#palette-groups",
+        "blocks/#palette-order",
+        "blocks/#palette-popout",
+        "blocks/#palette-size"
+      ]
+    },
+    {
+      "key": "intro/chapter_09",
+      "title": "表示するブロックグループを選ぶ",
+      "references": [
+        "blocks/#palette-groups"
+      ]
+    },
+    {
+      "key": "intro/chapter_10",
+      "title": "長いセリフと数値を入力",
+      "references": [
+        "blocks/#argument-text",
+        "blocks/#palette"
+      ]
+    },
+    {
+      "key": "intro/chapter_11",
+      "title": "スクリプトを複数選択して移動する",
+      "references": [
+        "blocks/#delete-preview",
+        "blocks/#script-selection"
+      ]
+    },
+    {
+      "key": "intro/chapter_12",
+      "title": "スクリプトを別の対象にコピーする",
+      "references": [
+        "blocks/#arrange",
+        "blocks/#copy-palette-groups",
+        "blocks/#script-selection"
+      ]
+    },
+    {
+      "key": "intro/chapter_13",
+      "title": "コードやステージを別の作品で再利用する",
+      "references": [
+        "reuse/#transfer",
+        "sprites/#backdrop"
+      ]
+    },
+    {
+      "key": "intro/chapter_14",
+      "title": "間違えた編集を取り消す",
+      "references": [
+        "blocks/#delete-preview",
+        "screen/#sprite-restore",
+        "screen/#target-undo"
+      ]
+    },
+    {
+      "key": "intro/chapter_15",
+      "title": "ミニマップとズームでコードを見渡す",
+      "references": [
+        "blocks/#arrange",
+        "blocks/#minimap"
+      ]
+    },
+    {
+      "key": "intro/chapter_16",
+      "title": "コードとコメントを整える",
+      "references": [
+        "blocks/#arrange",
+        "blocks/#clean-up-comments",
+        "blocks/#duplicate-code",
+        "screen/#code-menu"
+      ]
+    },
+    {
+      "key": "intro/chapter_17",
+      "title": "ハットと関数の一覧からコードを開く",
+      "references": [
+        "sprites/#functions"
+      ]
+    },
+    {
+      "key": "intro/chapter_18",
+      "title": "スクリプトを個別の画面で編集する",
+      "references": [
+        "blocks/#context-menu",
+        "sprites/#functions"
+      ]
+    },
+    {
+      "key": "intro/chapter_19",
+      "title": "関数の呼び出し関係を見る",
+      "references": [
+        "blocks/#context-menu",
+        "sprites/#call-graph",
+        "sprites/#functions"
+      ]
+    },
+    {
+      "key": "intro/chapter_20",
+      "title": "メッセージの送信元と受信先を見る",
+      "references": [
+        "sprites/#messages"
+      ]
+    },
+    {
+      "key": "intro/chapter_21",
+      "title": "変数とリストの値を見る",
+      "references": [
+        "sprites/#variable-pane"
+      ]
+    },
+    {
+      "key": "intro/chapter_22",
+      "title": "変数やリストを統合する",
+      "references": [
+        "search/#search-scope",
+        "sprites/#variable-merge"
+      ]
+    },
+    {
+      "key": "intro/chapter_23",
+      "title": "変数・リストの共有範囲を変える",
+      "references": [
+        "sprites/#variable-merge"
+      ]
+    },
+    {
+      "key": "intro/keyword-search",
+      "title": "作品全体からのキーワード検索",
+      "references": [
+        "search/#project-search",
+        "search/#search-scope"
+      ]
+    },
+    {
+      "key": "intro/chapter_25",
+      "title": "検索結果から選んで文字列を置換する",
+      "references": [
+        "search/#replace"
+      ]
+    },
+    {
+      "key": "intro/chapter_26",
+      "title": "コスチュームと音を並べて編集する",
+      "references": [
+        "sprites/#media-panes",
+        "workspace/#split-panes"
+      ]
+    },
+    {
+      "key": "intro/chapter_27",
+      "title": "文字にWebフォントを使う",
+      "references": [
+        "save/#packager",
+        "sprites/#web-fonts"
+      ]
+    },
+    {
+      "key": "intro/chapter_28",
+      "title": "同梱素材を作品に取り込む",
+      "references": [
+        "reuse/#bundle-assets",
+        "sprites/#backdrop"
+      ]
+    },
+    {
+      "key": "intro/chapter_29",
+      "title": "機能拡張ライブラリから機能拡張を追加する",
+      "references": [
+        "blocks/#palette-add-extension",
+        "feature-map/#catalog",
+        "open/#extensions"
+      ]
+    },
+    {
+      "key": "intro/chapter_30",
+      "title": "機能拡張の取得元と実行条件を確認する",
+      "references": [
+        "open/#project-diagnostics",
+        "open/#retry",
+        "open/#review"
+      ]
+    },
+    {
+      "key": "intro/chapter_31",
+      "title": "フォームで複雑な値を編集する",
+      "references": [
+        "documents/#forms"
+      ]
+    },
+    {
+      "key": "intro/chapter_32",
+      "title": "作品内文書とコードを並べて編集する",
+      "references": [
+        "documents/#actor-state",
+        "documents/#documents",
+        "documents/#vscode",
+        "documents/#yaml-tabs"
+      ]
+    },
+    {
+      "key": "intro/chapter_33",
+      "title": "素材と場面をプレビューする",
+      "references": [
+        "documents/#asset-preview",
+        "documents/#runtime"
+      ]
+    },
+    {
+      "key": "intro/chapter_34",
+      "title": "デバッガーで処理を一時停止して調べる",
+      "references": [
+        "screen/#debugger",
+        "screen/#extension-controls"
+      ]
+    },
+    {
+      "key": "intro/chapter_35",
+      "title": "テストで期待する動きを確認する",
+      "references": [
+        "testing/#prepare"
+      ]
+    },
+    {
+      "key": "intro/chapter_36",
+      "title": "失敗したテストのコードを直して再実行する",
+      "references": [
+        "testing/#isolation",
+        "testing/#results",
+        "testing/#run",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "intro/chapter_37",
+      "title": "保存とコピーを使い分ける",
+      "references": [
+        "save/#rename",
+        "save/#save",
+        "screen/#file-menu"
+      ]
+    },
+    {
+      "key": "intro/chapter_38",
+      "title": "復元ポイントから以前の状態に戻る",
+      "references": [
+        "git/#local-git",
+        "save/#restore-points"
+      ]
+    },
+    {
+      "key": "intro/chapter_39",
+      "title": "作品のタイトル・作者・説明を設定する",
+      "references": [
+        "save/#project-properties",
+        "save/#project-uri"
+      ]
+    },
+    {
+      "key": "intro/chapter_40",
+      "title": "作品へのデータの同梱と外部参照を選ぶ",
+      "references": [
+        "save/#payload-formats",
+        "save/#storage"
+      ]
+    },
+    {
+      "key": "intro/chapter_41",
+      "title": "作品をSB3やHTMLで配る",
+      "references": [
+        "save/#packager",
+        "save/#save"
+      ]
+    },
+    {
+      "key": "intro/chapter_42",
+      "title": "作品一覧を整理する",
+      "references": [
+        "open/#project-catalog"
+      ]
+    },
+    {
+      "key": "intro/chapter_43",
+      "title": "作品をプロジェクトフォルダで管理する",
+      "references": [
+        "git/#project-folder",
+        "git/#sb3-toolchain",
+        "github/#migrate",
+        "github/#starter"
+      ]
+    },
+    {
+      "key": "intro/chapter_44",
+      "title": "作品フォルダの外部変更を確認する",
+      "references": [
+        "git/#external-changes",
+        "git/#folder-files",
+        "git/#project-folder"
+      ]
+    },
+    {
+      "key": "intro/chapter_45",
+      "title": "変更をブロックの差分で読む",
+      "references": [
+        "git/#block-diff",
+        "git/#local-git"
+      ]
+    },
+    {
+      "key": "intro/chapter_46",
+      "title": "変更を目的ごとにコミットする",
+      "references": [
+        "git/#local-git",
+        "github/#commit",
+        "github/#commit-author",
+        "github/#edit",
+        "pair/#commit",
+        "pair/#push"
+      ]
+    },
+    {
+      "key": "intro/chapter_47",
+      "title": "Gitのブランチで別の変更を試す",
+      "references": [
+        "git/#local-git",
+        "github/#branch",
+        "github/#flow",
+        "github/#issue"
+      ]
+    },
+    {
+      "key": "intro/chapter_48",
+      "title": "GitHubに接続して作品を管理する",
+      "references": [
+        "git/#connection-methods",
+        "git/#github-sync",
+        "git/#open-remote",
+        "github/#migrate"
+      ]
+    },
+    {
+      "key": "intro/chapter_49",
+      "title": "手元とGitHubを同期する",
+      "references": [
+        "git/#github-sync",
+        "github/#push",
+        "github/#push-without-connection"
+      ]
+    },
+    {
+      "key": "intro/chapter_50",
+      "title": "PRで変更のレビューを依頼する",
+      "references": [
+        "git/#pull-request-review",
+        "git/#send-review",
+        "github/#check-project",
+        "github/#pull-request"
+      ]
+    },
+    {
+      "key": "intro/chapter_51",
+      "title": "PRを確認してマージし、作品に反映する",
+      "references": [
+        "github/#after-merge",
+        "github/#merge",
+        "github/#trouble"
+      ]
+    },
+    {
+      "key": "intro/chapter_52",
+      "title": "作品のリリース版を公開する",
+      "references": [
+        "github/#release",
+        "github/#trouble",
+        "save/#packager"
+      ]
+    },
+    {
+      "key": "intro/chapter_53",
+      "title": "とびだすガイドで操作場所を確認する",
+      "references": [
+        "editor-guide/#targets",
+        "editor-guide/#try"
+      ]
+    },
+    {
+      "key": "intro/chapter_54",
+      "title": "エディター案内ブロックで操作を案内する",
+      "references": [
+        "editor-guide/#blocks",
+        "editor-guide/#editing",
+        "editor-guide/#next-lesson",
+        "editor-guide/#results",
+        "editor-guide/#targets"
+      ]
+    },
+    {
+      "key": "intro/chapter_55",
+      "title": "AIに作品の修正を相談する",
+      "references": [
+        "feature-map/#availability",
+        "git/#block-diff",
+        "git/#external-changes",
+        "github/#agent",
+        "screen/#ai-agents",
+        "screen/#ai-project-edit",
+        "testing/#run",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "intro/chapter_56",
+      "title": "機能索引とアドオン設定から機能を探す",
+      "references": [
+        "feature-map/#addons",
+        "feature-map/#catalog",
+        "screen/#plus-menu"
+      ]
+    },
+    {
+      "key": "functions/functions-role",
+      "title": "関数：関数の正体",
+      "references": [
+        "sprites/#functions",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "functions/functions-inputs",
+      "title": "関数：引数と戻り値",
+      "references": [
+        "sprites/#functions",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "functions/functions-cohesion",
+      "title": "関数：どう分ける？",
+      "references": [
+        "sprites/#functions",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "functions/functions-effects",
+      "title": "関数：副作用と状態",
+      "references": [
+        "sprites/#functions",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "functions/functions-testing",
+      "title": "関数：どう確かめる？",
+      "references": [
+        "sprites/#functions",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "functions/functions-refactor",
+      "title": "関数：育てる・直す",
+      "references": [
+        "sprites/#functions",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "git/git-history-intro",
+      "title": "Git：昨日の作品を取り戻したい！",
+      "references": [
+        "git/#external-changes",
+        "git/#local-git",
+        "github/#after-merge",
+        "github/#commit"
+      ]
+    },
+    {
+      "key": "git/git-repository",
+      "title": "Git：作品の履歴を作ろう",
+      "references": [
+        "git/#external-changes",
+        "git/#local-git",
+        "github/#after-merge",
+        "github/#commit"
+      ]
+    },
+    {
+      "key": "git/git-snapshot",
+      "title": "Git：保存と記録は違う？",
+      "references": [
+        "git/#external-changes",
+        "git/#local-git",
+        "github/#after-merge",
+        "github/#commit"
+      ]
+    },
+    {
+      "key": "git/git-diff",
+      "title": "Git：何が変わったのかな？",
+      "references": [
+        "git/#external-changes",
+        "git/#local-git",
+        "github/#after-merge",
+        "github/#commit"
+      ]
+    },
+    {
+      "key": "git/git-stage",
+      "title": "Git：意味のある記録を残そう",
+      "references": [
+        "git/#external-changes",
+        "git/#local-git",
+        "github/#after-merge",
+        "github/#commit"
+      ]
+    },
+    {
+      "key": "git/git-history",
+      "title": "Git：昨日のコードを読んでみよう",
+      "references": [
+        "git/#external-changes",
+        "git/#local-git",
+        "github/#after-merge",
+        "github/#commit"
+      ]
+    },
+    {
+      "key": "git/git-recovery",
+      "title": "Git：間違えたらどうしよう？",
+      "references": [
+        "git/#external-changes",
+        "git/#local-git",
+        "github/#after-merge",
+        "github/#commit"
+      ]
+    },
+    {
+      "key": "git/git-branch",
+      "title": "Git：作品の未来を枝分かれさせよう",
+      "references": [
+        "git/#external-changes",
+        "git/#local-git",
+        "github/#after-merge",
+        "github/#commit"
+      ]
+    },
+    {
+      "key": "git/git-merge",
+      "title": "Git：二つの未来を一つにしよう",
+      "references": [
+        "git/#external-changes",
+        "git/#local-git",
+        "github/#after-merge",
+        "github/#commit"
+      ]
+    },
+    {
+      "key": "git/git-conflict",
+      "title": "Git：二つの変更がぶつかった！",
+      "references": [
+        "git/#external-changes",
+        "git/#local-git",
+        "github/#after-merge",
+        "github/#commit"
+      ]
+    },
+    {
+      "key": "git/git-clone",
+      "title": "Git：離れていても同じ作品を作る",
+      "references": [
+        "git/#external-changes",
+        "git/#local-git",
+        "github/#after-merge",
+        "github/#commit"
+      ]
+    },
+    {
+      "key": "git/git-remote",
+      "title": "Git：仲間に変更を届けよう",
+      "references": [
+        "git/#external-changes",
+        "git/#local-git",
+        "github/#after-merge",
+        "github/#commit"
+      ]
+    },
+    {
+      "key": "git/git-pr-review",
+      "title": "Git：変更を提案して相談しよう",
+      "references": [
+        "git/#external-changes",
+        "git/#local-git",
+        "github/#after-merge",
+        "github/#commit"
+      ]
+    },
+    {
+      "key": "git/git-pr-merge",
+      "title": "Git：完成した変更を取り込もう",
+      "references": [
+        "git/#external-changes",
+        "git/#local-git",
+        "github/#after-merge",
+        "github/#commit"
+      ]
+    },
+    {
+      "key": "git/git-publish-safely",
+      "title": "Git：作品を安全に公開しよう",
+      "references": [
+        "git/#external-changes",
+        "git/#local-git",
+        "github/#after-merge",
+        "github/#commit"
+      ]
+    },
+    {
+      "key": "vibe-coding/vibe-intro",
+      "title": "バイブコーディング：バイブコーディングって何？",
+      "references": [],
+      "legacy": [
+        "git/",
+        "github/#agent"
+      ]
+    },
+    {
+      "key": "vibe-coding/vibe-first-request",
+      "title": "バイブコーディング：AIにお願いしてみよう",
+      "references": [],
+      "legacy": [
+        "git/",
+        "github/#agent"
+      ]
+    },
+    {
+      "key": "vibe-coding/vibe-iterate",
+      "title": "バイブコーディング：動かして、もっとよくしよう",
+      "references": [],
+      "legacy": [
+        "git/",
+        "github/#agent"
+      ]
+    },
+    {
+      "key": "vibe-coding/vibe-project-folder",
+      "title": "バイブコーディング：AIと作品を共有しよう",
+      "references": [],
+      "legacy": [
+        "git/",
+        "github/#agent"
+      ]
+    },
+    {
+      "key": "vibe-coding/vibe-prompt",
+      "title": "「いい感じに」を言葉にしよう",
+      "references": [],
+      "legacy": [
+        "git/",
+        "github/#agent"
+      ]
+    },
+    {
+      "key": "vibe-coding/vibe-spec",
+      "title": "作りたいものを設計しよう",
+      "references": [],
+      "legacy": [
+        "git/",
+        "github/#agent"
+      ]
+    },
+    {
+      "key": "vibe-coding/vibe-decompose",
+      "title": "大きな仕事を小さく分けよう",
+      "references": [],
+      "legacy": [
+        "git/",
+        "github/#agent"
+      ]
+    },
+    {
+      "key": "vibe-coding/vibe-rules",
+      "title": "AIとの約束を決めよう",
+      "references": [],
+      "legacy": [
+        "git/",
+        "github/#agent"
+      ]
+    },
+    {
+      "key": "vibe-coding/vibe-review-diff",
+      "title": "AIが書いたコードを読もう",
+      "references": [],
+      "legacy": [
+        "git/",
+        "github/#agent"
+      ]
+    },
+    {
+      "key": "vibe-coding/vibe-testing",
+      "title": "動いているから大丈夫？",
+      "references": [],
+      "legacy": [
+        "git/",
+        "github/#agent"
+      ]
+    },
+    {
+      "key": "vibe-coding/vibe-restore",
+      "title": "失敗しても元に戻せる",
+      "references": [],
+      "legacy": [
+        "git/",
+        "github/#agent"
+      ]
+    },
+    {
+      "key": "vibe-coding/vibe-debug",
+      "title": "AIと一緒にバグを直そう",
+      "references": [],
+      "legacy": [
+        "git/",
+        "github/#agent"
+      ]
+    },
+    {
+      "key": "vibe-coding/vibe-alternatives",
+      "title": "いくつかの作り方を試そう",
+      "references": [],
+      "legacy": [
+        "git/",
+        "github/#agent"
+      ]
+    },
+    {
+      "key": "vibe-coding/vibe-pr-review",
+      "title": "AIに仕事を任せてレビューしよう",
+      "references": [],
+      "legacy": [
+        "git/",
+        "github/#agent"
+      ]
+    },
+    {
+      "key": "vibe-coding/vibe-showcase",
+      "title": "AIとつくった作品を発表しよう",
+      "references": [],
+      "legacy": [
+        "git/",
+        "github/#agent"
+      ]
+    },
+    {
+      "key": "extension-authoring/extension-authoring-first",
+      "title": "拡張づくり：ブロックを増やす",
+      "references": [
+        "open/",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "extension-authoring/extension-authoring-contract",
+      "title": "拡張づくり：見た目と処理",
+      "references": [
+        "open/",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "extension-authoring/extension-authoring-arguments",
+      "title": "拡張づくり：入力と結果",
+      "references": [
+        "open/",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "extension-authoring/extension-authoring-state",
+      "title": "拡張づくり：状態を持つなら",
+      "references": [
+        "open/",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "extension-authoring/extension-authoring-async",
+      "title": "拡張づくり：待つ処理を作る",
+      "references": [
+        "open/",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "extension-authoring/extension-authoring-share",
+      "title": "拡張づくり：試す・配る",
+      "references": [
+        "open/",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "pair-programming/pair-programming-roles",
+      "title": "ペアプログラミング：二人で一つの作業",
+      "references": [
+        "git/#project-folder",
+        "github/#commit-author",
+        "pair/#accounts",
+        "pair/#identity",
+        "pair/#start",
+        "screen/#pair-programming"
+      ]
+    },
+    {
+      "key": "pair-programming/pair-programming-goal",
+      "title": "ペアプログラミング：確かめられる目標",
+      "references": [
+        "git/#project-folder",
+        "github/#commit-author",
+        "pair/#timeline",
+        "screen/#pair-programming"
+      ]
+    },
+    {
+      "key": "pair-programming/pair-programming-talk-edit",
+      "title": "ペアプログラミング：声に出しながら直す",
+      "references": [
+        "git/#project-folder",
+        "github/#commit-author",
+        "pair/#roles",
+        "screen/#pair-programming"
+      ]
+    },
+    {
+      "key": "pair-programming/pair-programming-switch",
+      "title": "ペアプログラミング：作業の区切りで交代",
+      "references": [
+        "git/#project-folder",
+        "github/#commit-author",
+        "pair/#roles",
+        "pair/#switch",
+        "screen/#pair-programming"
+      ]
+    },
+    {
+      "key": "pair-programming/pair-programming-disagree",
+      "title": "ペアプログラミング：意見が違ったら試す",
+      "references": [
+        "git/#project-folder",
+        "github/#commit-author",
+        "pair/#switch",
+        "screen/#pair-programming"
+      ]
+    },
+    {
+      "key": "pair-programming/pair-programming-handoff",
+      "title": "ペアプログラミング：終わりに確認と記録",
+      "references": [
+        "git/#project-folder",
+        "github/#commit-author",
+        "pair/#commit",
+        "pair/#limits",
+        "pair/#privacy",
+        "pair/#push",
+        "pair/#representative",
+        "pair/#signout",
+        "screen/#pair-programming"
+      ]
+    },
+    {
+      "key": "debugging/debugging-reproduce",
+      "title": "デバッグ・テスト：同じ手順で再現する",
+      "references": [
+        "blocks/",
+        "search/#project-search",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "debugging/debugging-find",
+      "title": "デバッグ・テスト：得点を書き換える場所",
+      "references": [
+        "blocks/",
+        "search/#project-search",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "debugging/debugging-pause",
+      "title": "デバッグ・テスト：止めて通り道を見る",
+      "references": [
+        "blocks/",
+        "search/#project-search",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "debugging/debugging-repair",
+      "title": "デバッグ・テスト：一か所だけ直す",
+      "references": [
+        "blocks/",
+        "search/#project-search",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "debugging/debugging-regression",
+      "title": "デバッグ・テスト：テストで約束を残す",
+      "references": [
+        "blocks/",
+        "search/#project-search",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "debugging/debugging-handoff",
+      "title": "デバッグ・テスト：直した理由を書き残す",
+      "references": [
+        "blocks/",
+        "search/#project-search",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "key": "state-design/state-design-model",
+      "title": "変数・リストと状態の設計：値は何を表す？",
+      "references": [
+        "sprites/#variable-merge",
+        "sprites/#variable-pane"
+      ]
+    },
+    {
+      "key": "state-design/state-design-scope",
+      "title": "変数・リストと状態の設計：どの対象が持つか",
+      "references": [
+        "sprites/#variable-merge",
+        "sprites/#variable-pane"
+      ]
+    },
+    {
+      "key": "state-design/state-design-lists",
+      "title": "変数・リストと状態の設計：リストに順番を残す",
+      "references": [
+        "sprites/#variable-merge",
+        "sprites/#variable-pane"
+      ]
+    },
+    {
+      "key": "state-design/state-design-owners",
+      "title": "変数・リストと状態の設計：書き換える担当を決める",
+      "references": [
+        "sprites/#variable-merge",
+        "sprites/#variable-pane"
+      ]
+    },
+    {
+      "key": "state-design/state-design-reset",
+      "title": "変数・リストと状態の設計：いつ初期化するか",
+      "references": [
+        "sprites/#variable-merge",
+        "sprites/#variable-pane"
+      ]
+    },
+    {
+      "key": "state-design/state-design-clones",
+      "title": "変数・リストと状態の設計：クローンの個体差を見る",
+      "references": [
+        "sprites/#variable-merge",
+        "sprites/#variable-pane"
+      ]
+    },
+    {
+      "key": "events/events-entry",
+      "title": "イベント・メッセージ：処理の入口を見つける",
+      "references": [
+        "search/#project-search",
+        "sprites/#messages"
+      ]
+    },
+    {
+      "key": "events/events-message",
+      "title": "イベント・メッセージ：依頼をメッセージで渡す",
+      "references": [
+        "search/#project-search",
+        "sprites/#messages"
+      ]
+    },
+    {
+      "key": "events/events-parallel",
+      "title": "イベント・メッセージ：一緒に動く処理を比べる",
+      "references": [
+        "search/#project-search",
+        "sprites/#messages"
+      ]
+    },
+    {
+      "key": "events/events-race",
+      "title": "イベント・メッセージ：終了後も動く理由",
+      "references": [
+        "search/#project-search",
+        "sprites/#messages"
+      ]
+    },
+    {
+      "key": "events/events-guard",
+      "title": "イベント・メッセージ：進む前に状態を確かめる",
+      "references": [
+        "search/#project-search",
+        "sprites/#messages"
+      ]
+    },
+    {
+      "key": "events/events-ownership",
+      "title": "イベント・メッセージ：開始と終了の担当",
+      "references": [
+        "search/#project-search",
+        "sprites/#messages"
+      ]
+    },
+    {
+      "key": "playtesting/playtesting-question",
+      "title": "プレイテスト：何を知りたい？",
+      "references": [
+        "save/",
+        "stage/"
+      ]
+    },
+    {
+      "key": "playtesting/playtesting-observe",
+      "title": "プレイテスト：黙って見てみる",
+      "references": [
+        "save/",
+        "stage/"
+      ]
+    },
+    {
+      "key": "playtesting/playtesting-ask",
+      "title": "プレイテスト：遊び手の言葉を聞く",
+      "references": [
+        "save/",
+        "stage/"
+      ]
+    },
+    {
+      "key": "playtesting/playtesting-change",
+      "title": "プレイテスト：一度に一つ直す",
+      "references": [
+        "save/",
+        "stage/"
+      ]
+    },
+    {
+      "key": "playtesting/playtesting-again",
+      "title": "プレイテスト：もう一度試してもらう",
+      "references": [
+        "save/",
+        "stage/"
+      ]
+    },
+    {
+      "key": "playtesting/playtesting-iterate",
+      "title": "プレイテスト：次に変えることを決める",
+      "references": [
+        "save/",
+        "stage/"
+      ]
+    },
+    {
+      "key": "remix/remix-source",
+      "title": "リミックス：使うものを決める",
+      "references": [
+        "reuse/"
+      ]
+    },
+    {
+      "key": "remix/remix-permission",
+      "title": "リミックス：出典を確かめる",
+      "references": [
+        "reuse/"
+      ]
+    },
+    {
+      "key": "remix/remix-dependencies",
+      "title": "リミックス：つながりを探す",
+      "references": [
+        "reuse/"
+      ]
+    },
+    {
+      "key": "remix/remix-transfer",
+      "title": "リミックス：小さく移す",
+      "references": [
+        "reuse/"
+      ]
+    },
+    {
+      "key": "remix/remix-adapt",
+      "title": "リミックス：一つ変えて試す",
+      "references": [
+        "reuse/"
+      ]
+    },
+    {
+      "key": "remix/remix-credit",
+      "title": "リミックス：次の人へ渡す",
+      "references": [
+        "reuse/"
+      ]
+    },
+    {
+      "key": "distribution/distribution-audience",
+      "title": "配布・発表：誰にどう届ける",
+      "references": [
+        "save/",
+        "stage/"
+      ]
+    },
+    {
+      "key": "distribution/distribution-format",
+      "title": "配布・発表：配布形式を選ぶ",
+      "references": [
+        "save/",
+        "stage/"
+      ]
+    },
+    {
+      "key": "distribution/distribution-version",
+      "title": "配布・発表：配布版を保存する",
+      "references": [
+        "save/",
+        "stage/"
+      ]
+    },
+    {
+      "key": "distribution/distribution-instructions",
+      "title": "配布・発表：最初の操作を書く",
+      "references": [
+        "save/",
+        "stage/"
+      ]
+    },
+    {
+      "key": "distribution/distribution-fresh-open",
+      "title": "配布・発表：新しい状態で開く",
+      "references": [
+        "save/",
+        "stage/"
+      ]
+    },
+    {
+      "key": "distribution/distribution-showcase",
+      "title": "配布・発表：発表して改善する",
+      "references": [
+        "save/",
+        "stage/"
+      ]
+    },
+    {
+      "key": "kamishibai-authoring/kamishibai-authoring-plan",
+      "title": "紙芝居をつくる：場面を二つ考える",
+      "references": [
+        "editor-guide/",
+        "save/"
+      ]
+    },
+    {
+      "key": "kamishibai-authoring/kamishibai-authoring-scene",
+      "title": "紙芝居をつくる：舞台とセリフを書く",
+      "references": [
+        "editor-guide/",
+        "save/"
+      ]
+    },
+    {
+      "key": "kamishibai-authoring/kamishibai-authoring-assets",
+      "title": "紙芝居をつくる：画像を指定する",
+      "references": [
+        "editor-guide/",
+        "save/"
+      ]
+    },
+    {
+      "key": "kamishibai-authoring/kamishibai-authoring-navigate",
+      "title": "紙芝居をつくる：場面をつなぐ",
+      "references": [
+        "editor-guide/",
+        "save/"
+      ]
+    },
+    {
+      "key": "kamishibai-authoring/kamishibai-authoring-guide",
+      "title": "紙芝居をつくる：Editor の中を案内する",
+      "references": [
+        "editor-guide/",
+        "save/"
+      ]
+    },
+    {
+      "key": "kamishibai-authoring/kamishibai-authoring-finish",
+      "title": "紙芝居をつくる：書き出して開き直す",
+      "references": [
+        "editor-guide/",
+        "save/"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "file": "asset-preview-development.png",
+      "sha256": "81f0fed099c68a882b15f4eb3d77e77c39e9da9c00a8677f0615cead07daeffe",
+      "revision": "aa4f4b391cf43fb926260057a3bab8258dd90edf",
+      "status": "review"
+    },
+    {
+      "file": "block-context-menu.png",
+      "sha256": "3c24a527501b9b0a5c45ec1f51f6fe69dd68aa956778321bbe2b86bf00e5b7da",
+      "revision": "fc9a8db6d61712f11d1129c0e6c9a321723fa18c",
+      "status": "review"
+    },
+    {
+      "file": "call-graph-current.png",
+      "sha256": "a8bd03675561ff5a00126b60e92636663e2ce07367cbdcaf3ec83f86566ff45d",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "catalog-current.png",
+      "sha256": "a1d61b9b2037496f5f34b90b87ab9e638ab442ebe273f0a11659dc6ef09b180a",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "current-git-blocks.png",
+      "sha256": "1e5c93bce5ff0de77f6a61d0622b2e37a730115b6fd4ef3165cdac64925fefb6",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "current-git-commit.png",
+      "sha256": "94fb64d7e33465a99e7f41fcf6abab61bc10a4eedd0405dee8e950c3ba9f718e",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "current-git-create-pr.png",
+      "sha256": "a3dc815bfbd0c01bd6833d5309b46166a91b701f8d735ceb7b726c08a0a52fc9",
+      "revision": "40dc4c60d7a4e67993751a87687940fe57dcd362",
+      "status": "review"
+    },
+    {
+      "file": "current-git-file-window.png",
+      "sha256": "4cab7b84555bbf99b6d58ec55329d444a55f42e8178946fe8288736a8c3a537c",
+      "revision": "0b8b47d5c4d542b84f120f07eb6d5372caec039e",
+      "status": "review"
+    },
+    {
+      "file": "current-git-file.png",
+      "sha256": "fd9d208609d0c3189009be904b171d1b238a61ac600e5a993d218a4df4ce6cfa",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "current-git-history.png",
+      "sha256": "6c9197e040245dbeb530f1bae75452e9b251afa145765204f2c581ea4cbd0932",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "current-git-merge-ready.png",
+      "sha256": "bd009abf567276886928152058223472a52b8f02507507099a82901f1285443d",
+      "revision": "40dc4c60d7a4e67993751a87687940fe57dcd362",
+      "status": "review"
+    },
+    {
+      "file": "current-git-release-workflow.png",
+      "sha256": "c8cabf7ae2c0db4ec08bcd6e149349692f0f29dd1cdfeb671f646f611fa4a2c6",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "current-git-remote.png",
+      "sha256": "7b4c7f99ab9468c5d1d110c5541911f67111ef1b67d0f50bd3cf922e9357d536",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "current-git-unsaved.png",
+      "sha256": "89c26151b49857bd8215d664c5fba241a61e94d4825020918c020143b51e826a",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "current-open-folder.png",
+      "sha256": "8ea6bc44da39fec59056d6ec5481f4fda7f2d85f2354036147f6e6b2e5512810",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "current-pr-blocks.png",
+      "sha256": "ab1df07bd711886cffcfdb2f695cf641ed15a1ce4c6488682361627af5660d8b",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "current-pr-checks.png",
+      "sha256": "478b2ab121e5f6575ff616eee0b6c6232b5b16c9713eb6f39465a59ebf02c370",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "current-pr-commits.png",
+      "sha256": "640800962b7eb8714be4603eba0e76322cd024f824821e87d61b15e020303d46",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "current-pr-files-tab.png",
+      "sha256": "b0a19cc65e3d3bf3bd9fa46ea895554a8e579264a721f595f7c0b556babe83d0",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "current-pr-overview.png",
+      "sha256": "48f3d32f77fa0a44863ccff69c799ef19dd391e3d040a6c485b18f4a2590f7a2",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "current-project-file-external.png",
+      "sha256": "b25882abdf894f1735e8a8f604863ab729ca90cad09f96481800abcace86ec93",
+      "revision": "ad2d8d25c357a25ad5fc825f3c523b881649f1ac",
+      "status": "review"
+    },
+    {
+      "file": "current-project-file-states.png",
+      "sha256": "189889e8da6abf9881891f310a748f0b36dbe20d5ac661b1553239a833eada90",
+      "revision": "ad2d8d25c357a25ad5fc825f3c523b881649f1ac",
+      "status": "review"
+    },
+    {
+      "file": "current-project-file.png",
+      "sha256": "3edfe0c04b06594f14d00683a1baf04a9ac58050c180b6ac96b69ac45cca320b",
+      "revision": "ad2d8d25c357a25ad5fc825f3c523b881649f1ac",
+      "status": "review"
+    },
+    {
+      "file": "current-project-folder.png",
+      "sha256": "fd40119611b3a377f5c4f5ce5eef42737881a4b0243c7c44f18542339ffca606",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "current-save-active-tab.png",
+      "sha256": "17691fb60bd21314163b9f91d86c3de7c656364c4f76523500dbd1c9345b8ed9",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "debugger-tab-046.png",
+      "sha256": "a8913f371bb9c15474429b383dea2028fffd3c493035b3690e1343ae4f7b45a2",
+      "revision": "25655d487b20630f77f61cc2397991e25f9bbe55",
+      "status": "review"
+    },
+    {
+      "file": "edit-menu.png",
+      "sha256": "b765d9b9a34dc0f64675165481e8ba93083aeb88e100b5d0f315cec04d2f7bd7",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "editor-guide-search.png",
+      "sha256": "0440741a31cc9833ce77bfff3507d6858deced8561db7c0e8c234626667a38ba",
+      "revision": "1558b6c8a70794cd8182ef3e4066f5b63ca68643",
+      "status": "review"
+    },
+    {
+      "file": "editor-guide-workspace.png",
+      "sha256": "c7b09029b319604d593e3dc2128ca3dcf3679849aa8a5b43e143eeb095cbbdbc",
+      "revision": "1558b6c8a70794cd8182ef3e4066f5b63ca68643",
+      "status": "review"
+    },
+    {
+      "file": "en/block-context-menu.png",
+      "sha256": "d8825069c94e7c41cac453df4f919702d55244f023b387178949599ca3590d7c",
+      "revision": "fc9a8db6d61712f11d1129c0e6c9a321723fa18c",
+      "status": "review"
+    },
+    {
+      "file": "en/call-graph-current.png",
+      "sha256": "6353a86461507341b4205fe3c2926a098d00eaa74d7dd82249221206a2d96948",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/catalog-current.png",
+      "sha256": "8bbb1ca1370d88af3996e9428459306aa8c50508fb92802db3e12993a0171258",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/current-git-blocks.png",
+      "sha256": "472e6418b0e9f65c971b475942ba7ff031a85cfeca87614875a874bd699e334b",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/current-git-commit.png",
+      "sha256": "a5fe4fecc6bfb58458cc64dbe63663c5c8ed21a7ae37df5d55c6d611c1b2c0cb",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/current-git-create-pr.png",
+      "sha256": "19cd2e4cf1b2bfe2c7130b7e8ce5277a273a9c0db57d352da5187222b80c183e",
+      "revision": "40dc4c60d7a4e67993751a87687940fe57dcd362",
+      "status": "review"
+    },
+    {
+      "file": "en/current-git-file-window.png",
+      "sha256": "b62a1cbc4a65c4cef7d5a4de08ce120f500dc2583398248f137989734083c3f4",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/current-git-file.png",
+      "sha256": "3975af00bea1bf453e966433c68ac31f2f83dcc0f34ba22ded7db7abbd5076c6",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/current-git-history.png",
+      "sha256": "1766dc7d3ffabd754180446435c2d6acd2aef94e0c4672a905dfffaae437ad38",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/current-git-merge-ready.png",
+      "sha256": "38f847999ece15c3f9a363dddf38ad03344b96705953dc54667fd9a5a8a35d4d",
+      "revision": "40dc4c60d7a4e67993751a87687940fe57dcd362",
+      "status": "review"
+    },
+    {
+      "file": "en/current-git-release-workflow.png",
+      "sha256": "ea62a2298659f9029763d04318d72ecd6ad1f2da6d99a3dca75ad26841855a11",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/current-git-remote.png",
+      "sha256": "d92e261460bbf19549f8da6443e28a4a25e4cf9b3c5b01e491558ee654b0af4f",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/current-git-unsaved.png",
+      "sha256": "b2653f6e2a975affb7cad6b631b98684e950bacc4f3a595c09c75f9f71057f2b",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/current-open-folder.png",
+      "sha256": "ebb76773a96f98852e3c67628781aabb019f45bd1facb718cb82454bfbc0a3e4",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/current-pr-blocks.png",
+      "sha256": "92dfa880a30dd9f03c7115a822ea9e239cc3cec1864788449f2bb916384a299e",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/current-pr-checks.png",
+      "sha256": "0045b84ed1c5d3049b32530827b60cef9c5ed81c0e968cb2922063ff918f60b5",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/current-pr-commits.png",
+      "sha256": "33fc29882321243886d3848a672533d022a10f98848896fbed7d4c560fc410fa",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/current-pr-files-tab.png",
+      "sha256": "4b53f9a7d148722db21cf8d3d40d80e93e3bc42a54246c92cad95828ae289610",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/current-pr-overview.png",
+      "sha256": "4a6f079ffb05c59a1258d66f7195efc3c32055d8d874892602cec56799ad0bf1",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/current-project-file-external.png",
+      "sha256": "8699a9262c547598ad10509e4d2ed72933d9b3aaa23302d2f10251cb192922f2",
+      "revision": "ad2d8d25c357a25ad5fc825f3c523b881649f1ac",
+      "status": "review"
+    },
+    {
+      "file": "en/current-project-file-states.png",
+      "sha256": "1e62239657dfdb593174c5627e9f93710521a30d343b2be12f345e9244271ac9",
+      "revision": "ad2d8d25c357a25ad5fc825f3c523b881649f1ac",
+      "status": "review"
+    },
+    {
+      "file": "en/current-project-file.png",
+      "sha256": "94482a02fed30b4b85c0dd22e82f148b085e95f17bc1d49776ac87391fbb0da9",
+      "revision": "ad2d8d25c357a25ad5fc825f3c523b881649f1ac",
+      "status": "review"
+    },
+    {
+      "file": "en/current-project-folder.png",
+      "sha256": "c1e709ce50aede34242a2da7224db95bc28727ded347a5afbe953cb49eb4df94",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/current-save-active-tab.png",
+      "sha256": "d25b5095b7bb90a244956b7cdf4f04a1ba3c6fb53fef1d27a45183a1db095bf9",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/edit-menu.png",
+      "sha256": "c3acc7d345d0739cc89f010d7d75bb9cf53bd048a49257ebd22fafd3bc4337f0",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/export-dialog.png",
+      "sha256": "8936f895cb5cf7a4eb792768511843db1098ea57a0911bf97515938374003a93",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/extensions-dialog.png",
+      "sha256": "a94b6302944ceb73fe396e5561096515f2c5bc2efbea804d1c1740dd73efcb1a",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/form-dialog.png",
+      "sha256": "cf30149ce21ac7bdbe89507ee791a5250f14a6bb3560a7722226eee58e0a3ead",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/git-branch-workspace.png",
+      "sha256": "33256d7277064ac72d0c1d6429bb9ebd04e7044195082597945b52a46bc449af",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/layout-menu.png",
+      "sha256": "c2bd19f314a2b15c6b872d200e9e804abcd58630a527c4a7984693306b8ba4dd",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/local-stage-workspace.png",
+      "sha256": "b9278671608c249d4a7dbff5e2d4e60e80feb432e7b8fda1d066339eca142e08",
+      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
+      "status": "review"
+    },
+    {
+      "file": "en/media-panes.png",
+      "sha256": "c351af2344a1d2aa814517f9e0562d03aabc0bdf150c4d390f6628b67700f835",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/messages-sprite.png",
+      "sha256": "735fd0ff9aae06839b9b0f9550d4dcb70f418b3533ca524acca9b7ce5bf92bce",
+      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
+      "status": "review"
+    },
+    {
+      "file": "en/messages-stage.png",
+      "sha256": "b69e55615a53c326c8cba83481e16aa0038269ad5ce75bdc18085c5e5a16fbad",
+      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
+      "status": "review"
+    },
+    {
+      "file": "en/minimap-current.png",
+      "sha256": "472525d77aeb433f8620222f26fa65fd793b71be1a079c977a40ba6dcd512708",
+      "revision": "dbf1ba3f4a2ef316dd321090d32e411bec24c449",
+      "status": "review"
+    },
+    {
+      "file": "en/new-project-dialog.png",
+      "sha256": "e0f01893985dcbd1b7e965956a9f0c519750c28af33bddc990a7554f72a50321",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/open-remote-dialog.png",
+      "sha256": "5c975d93abe8f5f70a7ac5384c0b2a23ebf0412eb14e566771b637e720dea14a",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/pair-start.png",
+      "sha256": "aa3431363f8cb1d6b27fbafc523f58e91a8ecef2b8dfcfa0bab19146f4cc15ca",
+      "revision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
+      "status": "matched"
+    },
+    {
+      "file": "en/palette-groups-current.png",
+      "sha256": "cd8d377392be773cb223340ce999c32ae987985633b5c0410e1740f746e5b92a",
+      "revision": "fc9a8db6d61712f11d1129c0e6c9a321723fa18c",
+      "status": "review"
+    },
+    {
+      "file": "en/palette-order-detail.png",
+      "sha256": "7dc44b9059bbdb049f8694dc0cbcf19048a6eea892f024e21660757c15147f7e",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/palette-popout.png",
+      "sha256": "7d1d94481bf8cfdd526c7b6d742b085ca0c15868ab55640c5d80f23a53a82f9b",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/palette-resize-detail.png",
+      "sha256": "89ba503af9c004cc4cd92452b815840f8cb8f70c8cb5c2420b121a31d99d32fb",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/palette-search.png",
+      "sha256": "9cc84e126d84a93f56337b6e8327f79dab66fe33b8cce04126e0944257702d16",
+      "revision": "fc9a8db6d61712f11d1129c0e6c9a321723fa18c",
+      "status": "review"
+    },
+    {
+      "file": "en/plus-menu.png",
+      "sha256": "7229ec60ee4ad0b3b08d6e47bc86a7fdc16879eb0cb456b833b288147a4b4175",
+      "revision": "23174d523a82ebfc27d07a93f90b90643489858e",
+      "status": "review"
+    },
+    {
+      "file": "en/plus-workspace-current.png",
+      "sha256": "32eecdc56a10083ed27ebe9a5586366429b5ea987942e96d44f174e30866d975",
+      "revision": "dbf1ba3f4a2ef316dd321090d32e411bec24c449",
+      "status": "review"
+    },
+    {
+      "file": "en/project-data-dialog.png",
+      "sha256": "7d09323b8d9d1d324a6f3fd7c78505fbcf8b19744d5d494150f10f89b6a4adc3",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/project-diagnostics-failure.png",
+      "sha256": "1105c9c161cf572189947dfe9c3041a307823707e17921ea9ebc42e5594a2d43",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/project-diagnostics.png",
+      "sha256": "21f9456ec1e3fbfa651b2ae1d4a615765fc120363b7c094e3e6c713e774fd344",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/project-search-blocks.png",
+      "sha256": "dcd080beb765f8a54e9ec706c42da78fc824d9c8d609a933dae52c3a3a2ecae5",
+      "revision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
+      "status": "matched"
+    },
+    {
+      "file": "en/project-uri-detail.png",
+      "sha256": "c6f0f531b3817b65a77babf252e9b05bbefa31445752f7ef2cd3792f188fb5ab",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/properties-current.png",
+      "sha256": "97c2a92dad97c856684ae18dde150af643750e38e44440c4fd7a16c20f09068a",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/properties-variables.png",
+      "sha256": "222ba0015dbd5faa0b92c65d7961d70a397117c026a3acfbee7b54aee2704ccf",
+      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
+      "status": "review"
+    },
+    {
+      "file": "en/review-dialog.png",
+      "sha256": "527e2080a6fb6090ad69de8f3fb7c8701aef68878fb034d002b4f1f903fc1030",
+      "revision": "96106f13f8c408db37b1b90048f05d383d3c27ad",
+      "status": "review"
+    },
+    {
+      "file": "en/save-as-dialog.png",
+      "sha256": "b4a7ecf5733c95fbf53af4d2b95dba9ab49088f9cb6bff0804728a2c365d8167",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/sprite-context-menu.png",
+      "sha256": "19050c2177c92ceae34dbb598c914dcab6922b221f3def9a0120e6cc9687d42b",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/sprite-divider.png",
+      "sha256": "63055f90e7d9f68041cbe450fe98747d94430fcac3763242da1559c533c78228",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/sprite-functions.png",
+      "sha256": "6b7fd55ecca0b946918cade3f9bfabe53660f1142b6bb5a9f20e52d11c1ca3a8",
+      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
+      "status": "review"
+    },
+    {
+      "file": "en/sprite-list-window.png",
+      "sha256": "92b2834f1603a26c6f7cecf856da7f2956ff4e60559aded948d5b227e3adcd1e",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "en/sprite-search.png",
+      "sha256": "8e6c51f388b3fe17c41677524f2fd4858d94682af0f835ec05daa0829e19e2cf",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/stage-menu-current.png",
+      "sha256": "896d9ad5110d967706223a39f3e5fff2a7fea2f56356913227a5f7c7af9ef929",
+      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
+      "status": "review"
+    },
+    {
+      "file": "en/stage-tab.png",
+      "sha256": "d89724696d5b499b217aceb359c60ba254d1c51aa578274eafa854ca7da25be9",
+      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
+      "status": "review"
+    },
+    {
+      "file": "en/validation-dialog.png",
+      "sha256": "57ae4c695a9f17303daabf2f8b9a2ada5b3bf5fa073c9675ba22c6bb34584876",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/workspace-context-menu.png",
+      "sha256": "d8caf30c9678c1502f3ad2b92f728fa5c127ff7eafdc0af60b13be3fe8dd9813",
+      "revision": "dbf1ba3f4a2ef316dd321090d32e411bec24c449",
+      "status": "review"
+    },
+    {
+      "file": "en/zn-layout.png",
+      "sha256": "7722e38a7505fd0444825d73240b7a11508db5c947f2bd310e07e841f45a736d",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "export-dialog.png",
+      "sha256": "a3e9eacc204a6f964a35002a7502bb1881a90ab13e35d5835c51ec3b10a6cd45",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "extensions-dialog.png",
+      "sha256": "c84058cd630e6810c41cce5651d5c9ff010b61286f9023aac123dc5835729759",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "form-dialog.png",
+      "sha256": "f39187534ca3c6fe326ab3495054b56abca7bc892c34f1b7a69a4bc391948da6",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "git-branch-workspace.png",
+      "sha256": "12bf65b0866fe96b81a696961d5735f838bc0971d8fc1a7e91845ded42620da9",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "github-files-changed.png",
+      "sha256": "2775c42821c01a9eb007953982eac2abef32842dabe3fdda0b1419d472fb4029",
+      "revision": "40dc4c60d7a4e67993751a87687940fe57dcd362",
+      "status": "review"
+    },
+    {
+      "file": "layout-menu.png",
+      "sha256": "50e97678a3ffb1f5ca6b8f723eb0ce47fc7976390ffb1dc65e67e2ffa42ca434",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "local-media-panes.png",
+      "sha256": "094dcebf02991cf221977ade2d1a984599c0e533a77572730ced01c2cd9cc331",
+      "revision": "f27a349ce697cfc36c0f953149235995f3f710b6",
+      "status": "review"
+    },
+    {
+      "file": "local-stage-workspace.png",
+      "sha256": "457f02b41df14343643c7c8b2a3294810726815a74bc832c0c5a5e367fefcc22",
+      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
+      "status": "review"
+    },
+    {
+      "file": "media-panes.png",
+      "sha256": "3449701f70391be0c8376837796fb07f953e00563401daa39cfe6c3798a7d8ca",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "messages-sprite.png",
+      "sha256": "5c92dbfb48859fb890ce02525eb5d70930ededd84bf97248cebc128abe00eeab",
+      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
+      "status": "review"
+    },
+    {
+      "file": "messages-stage.png",
+      "sha256": "a656b06ccce3c2c91437ea1753e0fe7c2635c9bf9b36366eba7ac89b23c84311",
+      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
+      "status": "review"
+    },
+    {
+      "file": "minimap-current.png",
+      "sha256": "2973ea7639af898365b69c030f122091c49a7e70794a58b27e48593ef2b00dbd",
+      "revision": "dbf1ba3f4a2ef316dd321090d32e411bec24c449",
+      "status": "review"
+    },
+    {
+      "file": "new-project-dialog.png",
+      "sha256": "0ad40526fbfe94dc08c9a55b2a6eec29a97165109c8b291a0272e465e6727e00",
+      "revision": "0b8b47d5c4d542b84f120f07eb6d5372caec039e",
+      "status": "review"
+    },
+    {
+      "file": "open-remote-dialog.png",
+      "sha256": "03383ce6232610e7c0f5098a70cd2b0566c453906a3462478e2ab15b971325d1",
+      "revision": "0b8b47d5c4d542b84f120f07eb6d5372caec039e",
+      "status": "review"
+    },
+    {
+      "file": "pair-start.png",
+      "sha256": "f1331ade30b60c892c4d993afcc80291b49dddb4ce939b1b03ffc38f21c49bad",
+      "revision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
+      "status": "matched"
+    },
+    {
+      "file": "palette-add-detail-046.png",
+      "sha256": "a7b4f0553dff7afe013811b1e6d8ca9f1bd1bfe7bb4049485ed73d13ee8c3c08",
+      "revision": "25655d487b20630f77f61cc2397991e25f9bbe55",
+      "status": "review"
+    },
+    {
+      "file": "palette-groups-current.png",
+      "sha256": "ba84d50f808a87ebc8ef2e0eea88fd5eb68e6c80f44f5b70352c451cb83da9c5",
+      "revision": "fc9a8db6d61712f11d1129c0e6c9a321723fa18c",
+      "status": "review"
+    },
+    {
+      "file": "palette-order-detail.png",
+      "sha256": "152144b3cb6c4abe77e000785b6559e3c808f12dee7e7bbc9a6ac736d4d25720",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "palette-popout.png",
+      "sha256": "dfc3edaae5d033524845b4270f0787045008a1de8d3ed1d3d0cfacffe05fdcf5",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "palette-resize-detail.png",
+      "sha256": "42dfa9a88f562dc3af8106c151041f3fbddf760870eb7a805316435167e9918a",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "palette-search.png",
+      "sha256": "a61c5c7043df1993743fa155a7209b8432e9da00a1f3f6afadd0616a7b7fb74b",
+      "revision": "fc9a8db6d61712f11d1129c0e6c9a321723fa18c",
+      "status": "review"
+    },
+    {
+      "file": "plus-menu.png",
+      "sha256": "ee54b63b311feaef3e7386df8b9d07c2bb761f344ff56a0ac5824249b6040b32",
+      "revision": "23174d523a82ebfc27d07a93f90b90643489858e",
+      "status": "review"
+    },
+    {
+      "file": "plus-workspace-current.png",
+      "sha256": "3922df11c469eeadaf7d20b5cb5d62028029670b1955cf23e7886a88414a7daf",
+      "revision": "dbf1ba3f4a2ef316dd321090d32e411bec24c449",
+      "status": "review"
+    },
+    {
+      "file": "project-data-dialog.png",
+      "sha256": "a707db1f5de66fb65adbdf7dc590e28418880017583666f4128478a0e4c5761d",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "project-diagnostics-failure.png",
+      "sha256": "217de0aa221d8dad22f01e11eae543f24583acbd50810466e68db1fb2ff09d95",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "project-diagnostics.png",
+      "sha256": "8d490f2fa95871bb0c42e3f05c223e188e4bf16d3c419bdc2f2d3a50b7d7b2d9",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "project-search-blocks.png",
+      "sha256": "3f5fd3503146d69138787b6c033d8ded97f88c89a63d7da924361c620a6baf40",
+      "revision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
+      "status": "matched"
+    },
+    {
+      "file": "project-uri-detail.png",
+      "sha256": "e1f8334c7bd6daae26754793ab49092a21a9a625376ffee13e86ecca40abbf85",
+      "revision": "0b8b47d5c4d542b84f120f07eb6d5372caec039e",
+      "status": "review"
+    },
+    {
+      "file": "properties-current.png",
+      "sha256": "c12b1a76bdf515ea9b945cea59453543355c0fee3dfe1078a82b8ad76342dece",
+      "revision": "0b8b47d5c4d542b84f120f07eb6d5372caec039e",
+      "status": "review"
+    },
+    {
+      "file": "properties-variables.png",
+      "sha256": "58b0851ee61ae2ee7247ce1df5be9346aa8c237f8ee3c306eb2f9fdead4784c8",
+      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
+      "status": "review"
+    },
+    {
+      "file": "review-dialog.png",
+      "sha256": "41b52df2d43f5206eb4895667b29afafdd4ba11bdf81e1afb1cf8ee72a0c94e6",
+      "revision": "96106f13f8c408db37b1b90048f05d383d3c27ad",
+      "status": "review"
+    },
+    {
+      "file": "save-as-dialog.png",
+      "sha256": "d63a2a6e3e8de6100d837ea4e63e37624d19bfde1081f1555950b4399627c005",
+      "revision": "0b8b47d5c4d542b84f120f07eb6d5372caec039e",
+      "status": "review"
+    },
+    {
+      "file": "sprite-context-menu.png",
+      "sha256": "f721b6b9d28d96e13531f8117c30dba663aa75126f27fd7b3c826756bbeb1187",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "sprite-divider.png",
+      "sha256": "ca3f779ce5fd2ecf273b6e6adaea319a864ead514c377648de136de97d3b44e3",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "sprite-functions.png",
+      "sha256": "27d4a07738dbede5d26d900cfcc976b512fd1b2dbfc2a404dfcdeccee120a921",
+      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
+      "status": "review"
+    },
+    {
+      "file": "sprite-list-window.png",
+      "sha256": "d1fcb2e1e96a0dccd1f0584d059efdcad8c58b017f8113ed0d7dd48cc1d47306",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    },
+    {
+      "file": "sprite-search.png",
+      "sha256": "3b585f4e3f31511d70f0a41ac1fd91d5e421f8b768d5d6515c9f82598b842f1b",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "stage-menu-current.png",
+      "sha256": "f1a28e68ebd5ca5de4f4ca1a70a1ccaaa2e5f843672911fc6825807e46a24de3",
+      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
+      "status": "review"
+    },
+    {
+      "file": "stage-tab.png",
+      "sha256": "7a28af7c04b7b17c7b587f3ffbff4ebe238f5d6c2937bda877a2cf1730233ac1",
+      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
+      "status": "review"
+    },
+    {
+      "file": "validation-dialog.png",
+      "sha256": "3c5645779d4eed008796cf38d665240ae3c883c524de513a0e1f71ce0fabd255",
+      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "workspace-context-menu.png",
+      "sha256": "53cd7e41c977265c8dcc7d8eabffb1b47061bcde761e31fb8975cc6e3aaaff2c",
+      "revision": "dbf1ba3f4a2ef316dd321090d32e411bec24c449",
+      "status": "review"
+    },
+    {
+      "file": "zn-layout.png",
+      "sha256": "6d3c0ec2c327b3039886aecf3ef8f1245b591b0b7d68faa37c0d81713c975205",
+      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
+      "status": "review"
+    }
+  ]
+}

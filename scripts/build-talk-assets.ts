@@ -22,7 +22,15 @@ export async function buildTalkAssets(root: string, course: any, lessons: any[])
         await writeFile(path.join(assets, actor + '.sprite3'), zip({'sprite.json': strToU8(JSON.stringify(target)), [assetId + '.png']: image}));
     }
     await copyFile(path.join(root, 'story/assets/moko-celebrate.png'), path.join(assets, 'moko-celebrate.png'));
+    for (const {entry, document} of lessons) {
+        for (const [id, asset] of Object.entries(document.assets) as [string, any][]) {
+            if (asset.kind !== 'image') continue;
+            if (!/^[A-Za-z0-9_-]+$/.test(id) || !/^figures\/[A-Za-z0-9_-]+\.svg$/.test(asset.file)) throw new Error('Invalid figure path');
+            await copyFile(path.join(root, 'story', path.dirname(entry.source), asset.file), path.join(assets, id + '.svg'));
+        }
+    }
     if (course.id === 'intro') {
+        await copyFile(path.join(root, 'story/assets/editor-screen-annotated.svg'), path.join(assets, 'editor-screen-annotated.svg'));
         for (const file of ['functions-practice.sprite3', 'keyword-search.sprite3']) {
             await copyFile(path.join(root, 'exercises/talk', file), path.join(assets, file));
         }

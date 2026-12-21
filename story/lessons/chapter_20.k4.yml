@@ -14,8 +14,11 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
-  title: メッセージの行き先を探す
+  title: メッセージの送信元と受信先を見る
   summary: メッセージの関係図から、送信元と受信先のコードを確認できます。
   motivation_title: 動機
   feature_title: 機能
@@ -55,7 +58,15 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: メッセージの関係図から、送信元と受信先のコードを確かめられるよ。
+        text:
+          - span: {text: "メッセージの関係図", style: keyword}
+          - "から、"
+          - span: {text: "送信元と受信先", style: keyword}
+          - "のコードを確かめられるよ。"
+        figure:
+          asset: figure_chapter_20
+          alt: "メッセージの送信元と受信先を見る：送信元：メッセージを送る → メッセージ名でつなぐ → 受信先：受け取って処理"
+          caption: "メッセージの送信元と受信先を見る"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -65,7 +76,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「メッセージの行き先を探す」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 送る側と受け取る側をまとめて調べるには、どこを開くの？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,7 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この単元では、練習用スプライト「関数練習」にメッセージを送るブロックと受け取るブロックを置いて、つながりを確かめるよ。練習用の作品だから、ブロックを足しても大丈夫だよ。
+        text: 練習用コピーで、同じ名前のメッセージを送るブロックと受け取るブロックを用意しよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -88,7 +99,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 「関数練習」に「ゲームオーバーを送る」と「ゲームオーバーを受け取ったとき」を置いてから、「メッセージ」で送信元と受信先を確かめてみるね。ブロックを置く前は、一覧に出ないんだよね？
+        text: 同じ「ゲームオーバー」という名前で送信と受信のブロックを置き、メッセージパネルでそれぞれの位置を確認してみるね。
         waitFor: advance
     - goto: more
   more:
@@ -107,7 +118,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 同じメッセージ名を使う送信と受信のブロックを、関係図から確かめられるんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
@@ -117,6 +128,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_20:
+    kind: image
+    file: figures/chapter-20.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

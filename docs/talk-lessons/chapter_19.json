@@ -14,7 +14,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "関数のつながりを見る",
+  "title": "関数の呼び出し関係を見る",
   "summary": "関数の関係図から、呼び出し元と定義のコードをたどれます。",
   "sections": [
     {
@@ -79,7 +79,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "関数の関係図（どこからどこを呼ぶかを矢印で示した図）から、呼び出し元（関数を呼んでいるブロックがある場所）と定義のコードをたどれるよ。",
+          "text": "関数の関係図から、呼び出し元と定義のコードをたどれるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -89,6 +89,36 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "textRuns": [
+            {
+              "span": {
+                "text": "関数の関係図",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "から、",
+            {
+              "span": {
+                "text": "呼び出し元と定義",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "のコードをたどれるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_19",
+            "alt": "関数の呼び出し関係を見る：呼び出し元 A → 関数 F → 呼び出し元 B → 関数 F → 関数の定義を開いて確認",
+            "caption": "関数の呼び出し関係を見る",
+            "src": "assets/figure_chapter_19.svg"
           }
         },
         {
@@ -109,7 +139,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「関数のつながりを見る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "どの処理から関数が呼ばれているか、図で見るには？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +160,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この単元では、練習用スプライト「関数練習」の関数「星を並べる」が、どこから呼ばれているかを図で確かめるよ。図を見るだけだから、コードは変わらないよ。",
+          "text": "「関数練習」のコードを開こう。「星を並べる」の呼び出しと定義を探してね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -210,7 +240,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "呼び出し元から定義へ移動して、関数が実際に何をするか読めるんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -246,7 +276,7 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "関数のつながりを見る",
+      "title": "関数の呼び出し関係を見る",
       "description": "関数の関係図から、呼び出し元と定義のコードをたどれます。",
       "src": "assets/diagram-chapter_19-0.gif",
       "captions": [
@@ -268,7 +298,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "関数のつながりを見る（操作手順）",
+      "title": "関数の呼び出し関係を見る（操作手順）",
       "description": "左端で「呼び出し関係」を開く → Gキーの入口から矢印をたどる → 「星を並べる」を選んで定義を読む",
       "src": "assets/diagram-chapter_19-2.gif",
       "captions": [

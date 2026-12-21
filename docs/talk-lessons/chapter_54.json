@@ -14,8 +14,8 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "案内付きの作品を作る",
-  "summary": "「Plus Editor 案内」のブロックで操作場所と待つ操作を指定し、結果に応じて案内を続けられます。",
+  "title": "エディター案内ブロックで操作を案内する",
+  "summary": "Guideブロックで操作場所と待つ操作を指定し、結果に応じて案内を続けられます。",
   "sections": [
     {
       "id": "motivation",
@@ -79,7 +79,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "「Plus Editor 案内」のブロックで操作する場所と待つ操作を指定して、結果に合わせて案内を続けられるよ。",
+          "text": "「エディター案内」ブロックで操作する場所と待つ操作を指定して、結果に合わせて案内を続けられるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -89,6 +89,37 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "textRuns": [
+            "「",
+            {
+              "span": {
+                "text": "エディター案内",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "」ブロックで操作する場所と",
+            {
+              "span": {
+                "text": "待つ操作",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を指定して、結果に合わせて案内を続けられるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_54",
+            "alt": "エディター案内ブロックで操作を案内する：案内する場所を指定 → 必要な操作を待つ → 操作結果に応じて進む",
+            "caption": "エディター案内ブロックで操作を案内する",
+            "src": "assets/figure_chapter_54.svg"
           }
         },
         {
@@ -109,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「案内付きの作品を作る」の操作方法を教えて。自分でもエディターを操作して確かめたいな。",
+          "text": "操作の場所と、何が起きるまで待つかはどう指定するの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +161,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材には、練習用スプライト「関数練習」が入っているよ。この章では、そこに「Plus Editor 案内」のブロックを置いて、コードを変えたら案内が閉じるか試すんだ。",
+          "text": "練習用コピーで「エディター案内」カテゴリが使えることを確かめよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -145,7 +176,7 @@
         {
           "id": "entry",
           "actor": "pura",
-          "text": "「Plus Editor 案内」のブロックで、案内する場所の名前（対象）と待つ操作を指定するよ。コードの変更を待つなら、対象は code.workspace（コード領域）、操作は event:workspace.changed にしてね。",
+          "text": "「Plus Editor 案内」のブロックで、案内する場所の名前（対象）と待つ操作を指定するよ。コードの変更を待つなら、対象は code.workspace（コード領域）、操作は event:workspace.changed にしてね。対象には、決められた名前の中から選んで使うよ。名前の一覧は、機能ガイドの「スプライトでエディターの操作を案内する」にあるんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -180,21 +211,6 @@
           ]
         },
         {
-          "id": "entry-targets",
-          "actor": "pura",
-          "text": "対象には、決められた名前の中から選んで使うよ。名前の一覧は、機能ガイドの「スプライトでエディターの操作を案内する」にあるんだ。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
           "id": "try",
           "actor": "moko",
           "text": "練習用スプライトに「Plus Editor 案内」のブロックを置いて、対象と待つ操作を同じように設定してみる。案内ブロックを実行してから練習用ブロックの値を変えて、案内が閉じるか確かめるね。",
@@ -218,22 +234,7 @@
         {
           "id": "check",
           "actor": "pura",
-          "text": "案内の結果は、completed（操作が届いた）・cancelled（途中で閉じた）・unavailable（場所が使えない）で分けよう。completedのときだけ次へ進むんだ。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "check-next",
-          "actor": "pura",
-          "text": "次の教材のボタンも表示できるけど、押しただけでは課題の達成にはならないよ。作品を止めたり切り替えたりすると、案内は解除されるんだ。",
+          "text": "案内の結果は、completed（操作が届いた）・cancelled（途中で閉じた）・unavailable（場所が使えない）で分けよう。completedのときだけ次へ進むんだ。次の教材のボタンも表示できるけど、押しただけでは課題の達成にはならないよ。作品を止めたり切り替えたりすると、案内は解除されるんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -248,7 +249,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。",
+          "text": "操作が起きたことと正しい答えかどうかは別だから、結果に合わせて案内を分けるんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -292,8 +293,8 @@
   "diagrams": [
     {
       "category": "仕組み",
-      "title": "案内付きの作品を作る",
-      "description": "「Plus Editor 案内」のブロックで操作場所と待つ操作を指定し、結果に応じて案内を続けられます。",
+      "title": "エディター案内ブロックで操作を案内する",
+      "description": "Guideブロックで操作場所と待つ操作を指定し、結果に応じて案内を続けられます。",
       "src": "assets/diagram-chapter_54-0.gif",
       "captions": [
         "案内を出す場所を決める",
@@ -314,7 +315,7 @@
     },
     {
       "category": "Plus Editorの操作",
-      "title": "案内付きの作品を作る（操作手順）",
+      "title": "エディター案内ブロックで操作を案内する（操作手順）",
       "description": "「エディター案内」ブロックを置く → 対象にcode.workspaceを指定する → 操作にevent:workspace.changedを指定する",
       "src": "assets/diagram-chapter_54-2.gif",
       "captions": [

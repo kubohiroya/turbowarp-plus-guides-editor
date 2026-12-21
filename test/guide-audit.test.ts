@@ -1,0 +1,128 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync, mkdirSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {checkLinks} from '../scripts/check-guide-links.ts';
+import {checkBuild, checkIndexes, comparePages, impact, parsePage} from '../scripts/audit/checks.ts';
+import {courseUnits, guideRefs, json, matrixDir, read, sha, siteBuildReferences, snapshot} from '../scripts/audit/lib.ts';
+
+test('build evidence includes generated imports and optional entries, separately from site imports', () => {
+    const files = ['site/client.ts', 'scripts/site/options.cts', 'scripts/site/notes.md'];
+    const code = [
+        'const code = "import Button from \'@kubohiroya/fonts/button\';";',
+        "const entry = optional('@kubohiroya/git/queue');",
+        "// import '@kubohiroya/unused';",
+        "const other = require.resolve('@kubohiroya/git/queue');"
+    ].join('\n');
+    assert.deepEqual(siteBuildReferences(files, () => code), {
+        'fonts/button': ['scripts/site/options.cts#L1'],
+        'git/queue': ['scripts/site/options.cts#L2', 'scripts/site/options.cts#L4']
+    });
+});
+
+test('only actual local links count and a legacy reference stays separate', () => {
+    const links = [
+        {url:'../features/git/#local-git'}, {url:'../features/git/#local-git'},
+        {url:'https://kubohiroya.github.io/turbowarp-plus-editor/features/git/#legacy'},
+        {url:'https://elsewhere.invalid/turbowarp-plus-guides-intro/features/git/#other'}
+    ];
+    assert.deepEqual(guideRefs({links}, 'intro'), ['git/#local-git']);
+    assert.deepEqual(guideRefs(links, 'intro', '/turbowarp-plus-editor/features/'), ['git/#legacy']);
+});
+test('the DSL and presentation must describe the same unit', () => {
+    const source = path => ({
+        'story/course.json': '{"id":"test","lessons":[{"id":"one","source":"a","presentation":"b"}]}',
+        'story/a': 'variables:\n  title: Example',
+        'story/b': '{"id":"two"}'
+    })[path];
+    assert.throws(() => courseUnits('test', source), /Invalid unit/);
+});
+test('reject duplicate headings, mismatched IDs and missing image structure', () => {
+    const a = '<section id="one"><h2>Heading</h2><img src="../images/photo.png"></section>';
+    assert.throws(() => parsePage(a + a, 'fixture'), /duplicate/);
+    const ja = parsePage(a,'ja');
+    assert.throws(() => comparePages(ja, parsePage(a.replace('one','two'),'en'), 'test'), /Mismatch/);
+    assert.deepEqual(comparePages(ja, parsePage(a.replace('/photo','/en/photo'),'en'), 'test'), []);
+    assert.deepEqual(comparePages(ja, parsePage(a.replace('/photo','/other'),'en'), 'test'), ['test/#one images']);
+});
+test('the chapter pager visits all headings in reading order, including nested topics', () => {
+    const toc = '<nav class="page-toc"><a href="#one">One</a><a href="#two">Two</a></nav>';
+    const main = '<section id="one"><h2>One</h2><!-- <h3 id="ignored"> --><h3 id="two">Two</h3></section>';
+    const result = parsePage(toc + main, 'fixture', true);
+    assert.deepEqual(result.anchors, ['one','two']);
+    assert.deepEqual(result.sections.map(s => s.title), ['One','Two']);
+    const reversed = '<nav class="page-toc"><a href="#two">Two</a><a href="#one">One</a></nav>';
+    for (const invalid of ['', toc.replace('#two', '#one'), reversed])
+        assert.throws(() => parsePage(invalid + main, 'fixture', true), /section navigation/);
+});
+test('check anchors, escaped fragments and missing assets without loading external sites', t => {
+    const root = mkdtempSync(join(tmpdir(), 'guide-link-test-'));
+    t.after(() => rmSync(root, {recursive:true, force:true}));
+    const dir = join(root, 'docs/features');
+    mkdirSync(dir, {recursive:true});
+    writeFileSync(join(dir,'index.html'), '<h1 id="あ">A</h1><a href="#%E3%81%82">ok</a><a href="https://example.org">external</a>' +
+        '<!-- <img src="ignore.png"> --><img src="missing.png"><a href="#missing">broken</a>');
+    const report = checkLinks(root);
+    assert.equal(report.checked, 1);
+    assert.equal(report.errors.length, 2);
+});
+test('compare the catalog, add-on defaults and pinned GUI using fixed input', () => {
+    const s = json(snapshot);
+    const html = read(matrixDir + 'index.html');
+    checkIndexes(html, s, 'ja');
+    assert.throws(() => checkIndexes(html.replaceAll(s.editor.revision, '0'.repeat(40)), s, 'ja'), /source revision/);
+    assert.throws(() => checkIndexes(html.replaceAll('github.com/kubohiroya/scratch-gui/tree/', 'example.invalid/scratch-gui/tree/'), s, 'ja'), /source revision/);
+    assert.throws(() => checkIndexes(html, {...s, defaultAddons: []}, 'ja'), /defaults/);
+    const bad = structuredClone(s);
+    bad.catalog.extensions[0].version = '0-bad';
+    assert.throws(() => checkIndexes(html, bad, 'ja'), /catalog entry/);
+});
+test('stale source, missing conversation and same-size SB3 replacement are rejected', t => {
+    const root = mkdtempSync(join(tmpdir(), 'guide-build-test-'));
+    t.after(() => rmSync(root, {recursive:true, force:true}));
+    for (const dir of ['story','docs/work','docs/talk-lessons']) mkdirSync(join(root,dir), {recursive:true});
+    const put = (path, data) => writeFileSync(join(root,path), typeof data === 'string' ? data : JSON.stringify(data));
+    const version = '1.0.0';
+    put('package.json', {dependencies:{'@kubohiroya/turbowarp-kamishibai-app':version}});
+    const lessons = [{source:'a.yml', presentation:'a.meta', file:'a.json'}];
+    put('story/course.json', {id:'demo', legacyName:'all', lessons});
+    put('story/a.meta', 'metadata');
+    put('docs/talk-lessons/a.json', 'talk');
+    const artifacts = ['a','all'].map(id => {
+        put('story/' + id + (id === 'a' ? '.yml' : '.k4.yml'), 'source');
+        put('docs/work/' + id + (id === 'a' ? '.yml' : '.k4.yml'), 'source');
+        put('docs/work/' + id + '.sb3', 'data');
+        return {filename:id + '.sb3', bytes:4, sha256:sha('data'), sourceSha256:sha('source'),
+            source:id === 'a' ? 'story/a.yml' : 'story/all.k4.yml'};
+    });
+    const manifest = {app:{version}, runtime:{version}, course:'demo', sources:{}, artifacts};
+    put('docs/work/build-manifest.json', manifest);
+    put('docs/work/dsl-build-manifest.json', manifest);
+    put('docs/talk-lessons/build-manifest.json', {course:'demo', lessons:1,
+        sources:{'story/a.meta':sha('metadata')}, files:{'a.json':sha('talk')}});
+    assert.equal(checkBuild(root).artifacts, 2);
+    put('docs/work/all.k4.yml', 'stale');
+    assert.throws(() => checkBuild(root), /all.k4.yml/);
+    put('docs/work/all.k4.yml', 'source');
+    put('docs/work/build-manifest.json', {...manifest, runtime: {version:'old'}});
+    assert.throws(() => checkBuild(root), /runtime manifest/);
+    put('docs/work/build-manifest.json', manifest);
+    put('story/a.yml','edited');
+    assert.throws(() => checkBuild(root), /story\/a.yml/);
+    put('story/a.yml','source');
+    put('docs/work/a.sb3','bad!');
+    assert.throws(() => checkBuild(root), /a.sb3/);
+    rmSync(join(root,'docs/talk-lessons/a.json'));
+    assert.throws(() => checkBuild(root), /a.json/);
+});
+test('only a changed dependency contributes its affected pages, tests, images and lessons', () => {
+    const before = {packages:[{repo:'pair',version:'1'}, {repo:'guide',version:'1'}]};
+    const after = structuredClone(before);
+    after.packages[0].version = '2';
+    const matrix = {sections:[{key:'pair/#start', images:['pair.png'], lessons:['intro/one'],
+        evidence:[{package:'pair', tests:['roles.test.js']}, {package:'guide', tests:['other.test.js']}]}]};
+    assert.deepEqual(impact(before, before, matrix).packages, []);
+    assert.deepEqual(impact(before, after, matrix).packages, [{repo:'pair', before:'1', after:'2',
+        sections:['pair/#start'], lessons:['intro/one'], images:['pair.png'], tests:['roles.test.js']}]);
+});

@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: Scratchの作品を開く
   summary: Scratchで保存したSB3ファイルをTurboWarp Plusのエディターで開けます。
@@ -55,7 +58,14 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: Scratchで保存したSB3ファイルを、TurboWarp Plusのエディターで開けるよ。
+        text:
+          - "Scratchで保存した"
+          - span: {text: "SB3ファイル", style: keyword}
+          - "を、TurboWarp Plusのエディターで開けるよ。"
+        figure:
+          asset: figure_chapter_02
+          alt: "Scratchの作品を開く：SB3ファイル：作品を保存 → ファイルメニュー：作品を開く → Editor：編集を続ける"
+          caption: "Scratchの作品を開く"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -65,7 +75,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「Scratchの作品を開く」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 保存したSB3は、どのメニューから開けばいい？
         waitFor: advance
     - goto: practice
   practice:
@@ -78,12 +88,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この章では、ファイルメニューから手元のSB3ファイルを開くよ。開くと今の作品から切り替わるから、試す前に今の作品を保存しておこう。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: block-explain
-        text: 今開いているこの作品には、プラとモコの会話を進める台本（会話の順番を書いた教材の部分）とブロックが入っているよ。ブロックは命令を表す部品で、組み合わせるとコードになるんだ。
+        text: 今開いているこの作品には、プラとモコの会話を進める台本（会話の順番を書いた教材の部分）とブロックが入っているよ。ブロックは命令を表す部品で、組み合わせるとコードになるんだ。今開いている作品を保存して、開きたいSB3ファイルの場所を確かめておこう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -117,7 +122,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: review
-        text: 操作した場所と結果を、自分で確かめてみるね。うまくいかなかったら、機能ガイドを読み直してもう一度やってみる。
+        text: 別の作品を開く前には、今の作品を保存しておくんだね。新しく開いた作品名も確認しよう。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
@@ -127,6 +132,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_02:
+    kind: image
+    file: figures/chapter-02.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }
