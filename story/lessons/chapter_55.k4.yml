@@ -58,6 +58,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
+        point: editor.logo
         text:
           - "左上の「TurboWarp Plus」メニューにある「"
           - span: {text: "AI エージェント設定", style: keyword}
@@ -102,6 +103,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
+        point: {block: key}
         text: 差分で個数だけが変わったか見て、ステージを表示して同じ黄色いブロックをクリックするね。星は6個かな？　間隔と消える動きも比べて、テストがあればもう一度動かすよ。
         waitFor: advance
     - goto: more

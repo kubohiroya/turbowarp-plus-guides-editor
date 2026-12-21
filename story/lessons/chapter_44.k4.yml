@@ -90,11 +90,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
+        point: editor.fileMenu
         text: 練習用のプロジェクトフォルダを使おう。外で編集する前にエディターで保存してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
+        point: drawer.projectFolder
         text: 左上の「プロジェクトフォルダ」ボタンで、作品フォルダのパネルを開こう。ファイル名の後ろの「*」は、エディターでの編集をまだ保存していない印で、保存すると消えるよ。外で変わったときは、右下に「外部変更あり」が出るんだ。
         waitFor: advance
     - Moko.say:

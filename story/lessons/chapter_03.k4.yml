@@ -75,6 +75,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
+        point: editor.logo
         text: 左上のロゴから言語・テーマ・動作設定を開けるよ。中央の編集パネルはコードや絵、音を編集する場所。右上の「実行画面を開く」から、作品を動かして表示する実行画面も開けるよ。
         waitFor: advance
     - Moko.say:
@@ -104,6 +105,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
+        point: editor.logo
         text: 左上のロゴから設定を見てみるね。閉じたら「関数練習」を選んで、中央のタブと右上の実行画面ボタンも探してみよう。
         waitFor: advance
     - goto: more

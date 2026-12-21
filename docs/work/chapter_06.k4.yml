@@ -87,11 +87,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
+        point: panel.code
         text: 「関数練習」のコードを開いて、編集パネルのレイアウトを探そう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
+        point: panel.layout
         text: 編集パネル右上の「編集パネルのレイアウト」から、「パネルを横に分割」か「パネルを縦に分割」を選ぼう。同じスプライトの編集画面が、右か下にもう1つ開くよ。
         waitFor: advance
     - Moko.say:

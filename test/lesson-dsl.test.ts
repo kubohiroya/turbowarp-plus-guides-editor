@@ -49,15 +49,24 @@ test('the same visual cues reach the conversation without replacing the search o
         .flatMap(section => section.steps).filter(step => step.point).map(step => [step.id, step.point]);
     assert.deepEqual(cues('keyword-search'), [['open-search', 'project.search'], ['enter-keyword', 'project.search'],
         ['verify-code', {block: 'change'}], ['related', 'code.find']]);
-    assert.deepEqual(cues('chapter_55'), [['prepare', {block: 'key'}], ['entry', {block: 'call', input: 'count'}]]);
-    // Only targets the guide registers today may be named; anything else would show as unavailable.
+    assert.deepEqual(cues('chapter_01'), [['prepare', 'editor.stage'], ['entry', 'sprite.list'],
+        ['try', 'editor.stage'], ['check', 'editor.fileMenu']]);
+    assert.deepEqual(cues('chapter_55'), [['capability', 'editor.logo'], ['prepare', {block: 'key'}],
+        ['entry', {block: 'call', input: 'count'}], ['try', {block: 'key'}]]);
     const known = new Set(['editor.fileMenu', 'editor.pair', 'editor.account', 'editor.greenFlag',
-        'sprite.list', 'project.search', 'code.find', 'code.workspace']);
-    const pointed = lessons.filter(l => cues(l.entry.id).length);
-    for (const lesson of pointed) for (const [, point] of cues(lesson.entry.id)) {
-        if (typeof point === 'string') assert.ok(known.has(point), lesson.entry.id + ': unknown guide target ' + point);
+        'sprite.list', 'project.search', 'code.find', 'code.workspace', 'editor.editMenu', 'editor.stage',
+        'editor.logo', 'editor.sourceTab', 'editor.runView', 'editor.runMenu', 'editor.displayMenu', 'panel.layout',
+        'sprite.search', 'panel.code', 'panel.functions', 'panel.calls', 'panel.messages', 'panel.variables',
+        'panel.sounds', 'panel.costumes', 'palette.categories', 'palette.menu', 'palette.events', 'palette.variables',
+        'code.zoom', 'palette.guide', 'editor.projectTitle', 'drawer.projectFolder', 'drawer.gitHistory', 'tutorial.references',
+        'tutorial.notes', 'tutorial.toggle']);
+    for (const {entry} of lessons) {
+        const points = cues(entry.id);
+        assert.ok(points.length, entry.id + ': missing guide point');
+        for (const [, point] of points) {
+            if (typeof point === 'string') assert.ok(known.has(point), entry.id + ': unknown guide target ' + point);
+        }
     }
-    assert.equal(pointed.length, 36);
     const {practice} = lessons.find(l => l.entry.id === 'keyword-search')!.document.scenes;
     const open = practice.findIndex(step => step['Pura.say']?.anchor === 'open-search');
     assert.ok(open >= 0);
@@ -219,11 +228,12 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
         assert.ok(config, artifact.filename);
         const options = JSON.parse(config.slice(0, -marker.length));
         assert.deepEqual(options.plusStage, {backdrop: 'original', ...author.stage});
-        const {guidePractices, lessonNavigation, ...chat} = options.plusPresentation;
+        const {guidePractices, guideAutoPopout, lessonNavigation, ...chat} = options.plusPresentation;
         assert.deepEqual(chat, {layout: 'chat', history: true, chatTitle: 'プラとモコ',
             speakers: [{target: 'Pura', name: 'プラ', side: 'left'}, {target: 'Moko', name: 'モコ', side: 'right'}]});
         const combined = sourceName === course.legacyName + '.k4.yml';
         if (course.id === 'intro') {
+            assert.equal(guideAutoPopout, true, artifact.filename);
             const index = combined ? 0 : course.lessons.findIndex(item => item.source === artifact.source.slice('story/'.length));
             assert.ok(index >= 0);
             const next = course.lessons[index + 1]?.id ?? null;
