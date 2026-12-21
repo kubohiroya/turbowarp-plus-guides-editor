@@ -13,14 +13,17 @@ const index = await read(path.join(output, 'index.json'));
 assert.equal(index.lessons.length, 56);
 const courses = await read(path.join(root, 'story/specialist-courses.json'));
 const units = courses.reduce((total: number, item: {units: number, blockUnits?: number}) => total + item.units + (item.blockUnits ?? 0), 0);
-const label = `専門${courses.length}講座・${units}単元`;
+const label = `専門${courses.reduce((sum: number,item: any)=>sum+(item.routes?.length??1),0)}講座・${units}単元`;
 const catalog = await readFile(path.join(output, 'specialists.html'), 'utf8');
 assert.equal(new Set(courses.map((item: {id: string}) => item.id)).size, courses.length);
 assert.equal(courses.find((item: {id: string}) => item.id === 'vibe-coding')?.units, 15);
-assert.equal(catalog.match(/data-course="/g)?.length, courses.length);
+assert.equal(catalog.match(/data-course="/g)?.length, courses.reduce((sum:number,item:any)=>sum+(item.routes?.length??1),0));
 assert.ok(catalog.includes('href="https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/blocks/">第7〜25単元　ブロック台本編</a>'));
-for (const {id} of courses) {
-    assert.ok(catalog.includes(`href="https://kubohiroya.github.io/turbowarp-plus-guides-${id}/talk-lessons/"`), id);
+for (const {id, routes, units} of courses) {
+    if (routes) {
+        assert.equal(routes.reduce((sum:number,r:any)=>sum+r.units,0),units);
+        for (const route of routes) assert.ok(catalog.includes(`href="https://kubohiroya.github.io/turbowarp-plus-guides-${id}/talk-lessons/${route.file}"`), id + route.file);
+    } else assert.ok(catalog.includes(`href="https://kubohiroya.github.io/turbowarp-plus-guides-${id}/talk-lessons/"`), id);
 }
 for (const file of ['../index.html', 'index.html', 'specialists.html']) {
     const page = await readFile(path.join(output, file), 'utf8');
