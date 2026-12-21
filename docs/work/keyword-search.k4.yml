@@ -34,22 +34,22 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: この作品で「点数」を増やしているブロックを直したいんだけど、そのブロックを書いた場所を忘れちゃった。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: モコが確認したいのは、変数「点数」の現在の値かな？ それとも、変数「点数」を変えるブロックがある場所かな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: scope
+        anchor: scope
         text: 変数「点数」を変えるブロックがある場所を探したい！ そのブロックがどのスプライトにあるかも分からないんだ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: keyword
+        anchor: keyword
         text: それなら、「点数」をキーワードにして、作品全体から「点数」が使われている場所を探してみよう。
         waitFor: advance
     - goto: feature
@@ -62,7 +62,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - "「"
           - span: {text: "作品全体からのキーワード検索", style: keyword}
@@ -71,7 +71,7 @@ scenes:
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: スプライトを一つずつ開かなくても、「点数」が使われている場所が分かるんだね。この検索機能は、どう操作するの？
         waitFor: advance
     - goto: practice
@@ -84,25 +84,25 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: open-search
+        anchor: open-search
         point: project.search
         text: エディター上部の作品全体からのキーワード検索欄をクリックしよう。この講座で使うスプライトには、変数「点数」を変える練習用のブロックが入っているよ。
         waitFor: advance
     - broadcastMessageAndWait: 検索欄のクリックを待つ
     - Moko.say:
         styles: [moko]
-        stableId: enter-keyword
+        anchor: enter-keyword
         point: project.search
         text: 検索するキーワードとして「点数」と入力しよう。わたしも、練習用スプライトの中で「点数」が使われている場所を探してみるね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: read-results
+        anchor: read-results
         text: 検索結果に表示されたスプライト名とブロックを確認しよう。練習用スプライトの「点数」を変えるブロックが見つかったら、その検索結果を選んでコードを表示してみて。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: verify-code
+        anchor: verify-code
         text: 検索結果から開いたブロックと、その前後のブロックを見て、直したい処理かどうかを確認するんだね。検索結果を読むだけでも、使われている場所を確かめられるね。
         waitFor: advance
     - goto: more
@@ -115,23 +115,23 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: caution
+        anchor: caution
         text: 同じキーワードが、複数のスプライトやブロックで使われている場合もあるよ。検索結果の名前だけで判断せず、ブロックが行う処理も確認しよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: apply
+        anchor: apply
         text: 一つのブロックが見つかった後も、同じキーワードで検索すれば、ほかの場所でも使われているかを調べられるんだね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: related
+        anchor: related
         text: 今開いているコードだけを検索したいときは、「コード内の検索」を使おう。検索する範囲に合わせて、二つの検索機能を選べるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: recap
+        anchor: recap
         text: 作品全体を調べるか、今のコードだけを調べるかを選んでから、検索結果の処理を確かめればいいんだね。
         waitFor: advance
 bubbleStyles:

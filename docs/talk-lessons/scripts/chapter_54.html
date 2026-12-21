@@ -34,17 +34,17 @@
 <span class="ln" id="L34">34</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n1 &quot;, { variable: motivation_title }] }] } } }
 <div class="action" id="want"><a class="say" href="../index.html#chapter_54--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
-<span class="ln" id="L37">37</span>        stableId: want
+<span class="ln" id="L37">37</span>        anchor: want
 <span class="ln" id="L38">38</span>        text: 自分の作品でも「ここを変えてね」と言えるようにしたい！
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_54--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
-<span class="ln" id="L42">42</span>        stableId: clarify
+<span class="ln" id="L42">42</span>        anchor: clarify
 <span class="ln" id="L43">43</span>        text: 待ちたいのはコードの変更かな。それとも課題の正解まで確認したい？
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_54--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
-<span class="ln" id="L47">47</span>        stableId: answer
+<span class="ln" id="L47">47</span>        anchor: answer
 <span class="ln" id="L48">48</span>        text: まずコードが変わるまで待ちたい。正解の確認は別に必要なんだね。
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
@@ -57,7 +57,7 @@
 <span class="ln" id="L57">57</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n2 &quot;, { variable: feature_title }] }] } } }
 <div class="action" id="capability"><a class="say" href="../index.html#chapter_54--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
 <span class="ln" id="L59">59</span>        styles: [pura]
-<span class="ln" id="L60">60</span>        stableId: capability
+<span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        text:
 <span class="ln" id="L62">62</span>          - &quot;「&quot;
 <span class="ln" id="L63">63</span>          - span: {text: &quot;エディター案内&quot;, style: keyword}
@@ -71,12 +71,12 @@
 <span class="ln" id="L71">71</span>        waitFor: advance
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_54--example">会話で読む</a><span class="ln" id="L72">72</span>    - Pura.say:
 <span class="ln" id="L73">73</span>        styles: [pura]
-<span class="ln" id="L74">74</span>        stableId: example
+<span class="ln" id="L74">74</span>        anchor: example
 <span class="ln" id="L75">75</span>        text: 変化の通知と、正しい答えかどうかは別なんだ。結果に応じて、次へ・再試行・スキップを用意しよう。
 <span class="ln" id="L76">76</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_54--how">会話で読む</a><span class="ln" id="L77">77</span>    - Moko.say:
 <span class="ln" id="L78">78</span>        styles: [moko]
-<span class="ln" id="L79">79</span>        stableId: how
+<span class="ln" id="L79">79</span>        anchor: how
 <span class="ln" id="L80">80</span>        text: 操作の場所と、何が起きるまで待つかはどう指定するの？
 <span class="ln" id="L81">81</span>        waitFor: advance
 </div><span class="ln" id="L82">82</span>    - goto: practice
@@ -89,17 +89,17 @@
 <span class="ln" id="L89">89</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n3 &quot;, { variable: practice_title }] }] } } }
 <div class="action" id="prepare"><a class="say" href="../index.html#chapter_54--prepare">会話で読む</a><span class="ln" id="L90">90</span>    - Pura.say:
 <span class="ln" id="L91">91</span>        styles: [pura]
-<span class="ln" id="L92">92</span>        stableId: prepare
+<span class="ln" id="L92">92</span>        anchor: prepare
 <span class="ln" id="L93">93</span>        text: 練習用コピーで「エディター案内」カテゴリが使えることを確かめよう。
 <span class="ln" id="L94">94</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_54--entry">会話で読む</a><span class="ln" id="L95">95</span>    - Pura.say:
 <span class="ln" id="L96">96</span>        styles: [pura]
-<span class="ln" id="L97">97</span>        stableId: entry
+<span class="ln" id="L97">97</span>        anchor: entry
 <span class="ln" id="L98">98</span>        text: 「Plus Editor 案内」のブロックで、案内する場所の名前（対象）と待つ操作を指定するよ。コードの変更を待つなら、対象は code.workspace（コード領域）、操作は event:workspace.changed にしてね。対象には、決められた名前の中から選んで使うよ。名前の一覧は、機能ガイドの「スプライトでエディターの操作を案内する」にあるんだ。
 <span class="ln" id="L99">99</span>        waitFor: advance
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_54--try">会話で読む</a><span class="ln" id="L100">100</span>    - Moko.say:
 <span class="ln" id="L101">101</span>        styles: [moko]
-<span class="ln" id="L102">102</span>        stableId: try
+<span class="ln" id="L102">102</span>        anchor: try
 <span class="ln" id="L103">103</span>        text: 練習用スプライトに「Plus Editor 案内」のブロックを置いて、対象と待つ操作を同じように設定してみる。案内ブロックを実行してから練習用ブロックの値を変えて、案内が閉じるか確かめるね。
 <span class="ln" id="L104">104</span>        waitFor: advance
 </div><span class="ln" id="L105">105</span>    - goto: more
@@ -112,13 +112,13 @@
 <span class="ln" id="L112">112</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
 <div class="action" id="check"><a class="say" href="../index.html#chapter_54--check">会話で読む</a><span class="ln" id="L113">113</span>    - Pura.say:
 <span class="ln" id="L114">114</span>        styles: [pura]
-<span class="ln" id="L115">115</span>        stableId: check
+<span class="ln" id="L115">115</span>        anchor: check
 <span class="ln" id="L116">116</span>        text: 案内の結果は、completed（操作が届いた）・cancelled（途中で閉じた）・unavailable（場所が使えない）で分けよう。completedのときだけ次へ進むんだ。次の教材のボタンも表示できるけど、押しただけでは課題の達成にはならないよ。作品を止めたり切り替えたりすると、案内は解除されるんだ。
 <span class="ln" id="L117">117</span>        waitFor: advance
 </div><span class="ln" id="L118">118</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_54--review">会話で読む</a><span class="ln" id="L119">119</span>    - Moko.say:
 <span class="ln" id="L120">120</span>        styles: [moko]
-<span class="ln" id="L121">121</span>        stableId: review
+<span class="ln" id="L121">121</span>        anchor: review
 <span class="ln" id="L122">122</span>        text: 操作が起きたことと正しい答えかどうかは別だから、結果に合わせて案内を分けるんだね。
 <span class="ln" id="L123">123</span>        waitFor: advance
 </div><span class="ln" id="L124">124</span>bubbleStyles:

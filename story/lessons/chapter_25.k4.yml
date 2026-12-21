@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: セリフの「星」を「宝石」に変えたい。でも変数名までは変えたくない。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: 変更したい「星」は、セリフの文字かな。変数の名前かな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: セリフの「星」だけを「宝石」に変えたい。変数名はそのままにしたい。
         waitFor: advance
     - goto: feature
@@ -57,7 +57,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - "検索結果を確かめて、"
           - span: {text: "選んだ1か所", style: keyword}
@@ -67,12 +67,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: 置換する前に検索結果を読んで、直したい箇所だけを選ぼう。作品全体を一度に置き換える操作はないから、1か所ずつ確かめられるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 同じ言葉でも、セリフだけを選んで置換できるの？
         waitFor: advance
     - goto: practice
@@ -85,17 +85,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: 練習用コピーで「星」を含むセリフや変数名を探してみよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: 「編集」→「検索と置換」で「星」を探して、置き換えたい結果を1つ選ぶよ。「置換後の文字列」に「宝石」と入れて、「選択箇所を置換」を押すんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: 「星を集めよう」というセリフと「星の数」という変数名があるけど、今回選ぶのはどっちかな？
         waitFor: advance
     - goto: more
@@ -108,13 +108,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: 今回はセリフだよ。検索と置換は対象を確かめてから使って、変数の統合や名前の変更と使い分けよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: 検索結果の種類と変更する箇所を確かめてから置換すればいいんだね。
         waitFor: advance
 bubbleStyles:

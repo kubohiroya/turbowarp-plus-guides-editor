@@ -34,17 +34,17 @@
 <span class="ln" id="L34">34</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n1 &quot;, { variable: motivation_title }] }] } } }
 <div class="action" id="want"><a class="say" href="../index.html#chapter_40--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
-<span class="ln" id="L37">37</span>        stableId: want
+<span class="ln" id="L37">37</span>        anchor: want
 <span class="ln" id="L38">38</span>        text: 渡したファイルだけで開ける？ 別の素材や機能拡張も必要？
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_40--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
-<span class="ln" id="L42">42</span>        stableId: clarify
+<span class="ln" id="L42">42</span>        anchor: clarify
 <span class="ln" id="L43">43</span>        text: 受け取る人はネットを使える？ 保存したファイルだけで開く予定？
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_40--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
-<span class="ln" id="L47">47</span>        stableId: answer
+<span class="ln" id="L47">47</span>        anchor: answer
 <span class="ln" id="L48">48</span>        text: ネットのない場所でも開く予定だよ。必要な素材や機能拡張を確認したい。
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
@@ -57,7 +57,7 @@
 <span class="ln" id="L57">57</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n2 &quot;, { variable: feature_title }] }] } } }
 <div class="action" id="capability"><a class="say" href="../index.html#chapter_40--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
 <span class="ln" id="L59">59</span>        styles: [pura]
-<span class="ln" id="L60">60</span>        stableId: capability
+<span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        text:
 <span class="ln" id="L62">62</span>          - &quot;機能拡張や素材を作品に&quot;
 <span class="ln" id="L63">63</span>          - span: {text: &quot;含めるか参照するか&quot;, style: keyword}
@@ -69,12 +69,12 @@
 <span class="ln" id="L69">69</span>        waitFor: advance
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_40--example">会話で読む</a><span class="ln" id="L70">70</span>    - Pura.say:
 <span class="ln" id="L71">71</span>        styles: [pura]
-<span class="ln" id="L72">72</span>        stableId: example
+<span class="ln" id="L72">72</span>        anchor: example
 <span class="ln" id="L73">73</span>        text: 機能拡張を参照する方式だと、開く人にもネット接続が必要になることがあるよ。コードを同梱しても、外部のサービスを使う機能拡張は通信が必要なんだ。
 <span class="ln" id="L74">74</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_40--how">会話で読む</a><span class="ln" id="L75">75</span>    - Moko.say:
 <span class="ln" id="L76">76</span>        styles: [moko]
-<span class="ln" id="L77">77</span>        stableId: how
+<span class="ln" id="L77">77</span>        anchor: how
 <span class="ln" id="L78">78</span>        text: ネットにつながらない場所でも使えるか、どう確かめればいい？
 <span class="ln" id="L79">79</span>        waitFor: advance
 </div><span class="ln" id="L80">80</span>    - goto: practice
@@ -87,17 +87,17 @@
 <span class="ln" id="L87">87</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n3 &quot;, { variable: practice_title }] }] } } }
 <div class="action" id="prepare"><a class="say" href="../index.html#chapter_40--prepare">会話で読む</a><span class="ln" id="L88">88</span>    - Pura.say:
 <span class="ln" id="L89">89</span>        styles: [pura]
-<span class="ln" id="L90">90</span>        stableId: prepare
+<span class="ln" id="L90">90</span>        anchor: prepare
 <span class="ln" id="L91">91</span>        text: 機能拡張や素材を使う練習用作品で、格納方式を確認しよう。
 <span class="ln" id="L92">92</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_40--entry">会話で読む</a><span class="ln" id="L93">93</span>    - Pura.say:
 <span class="ln" id="L94">94</span>        styles: [pura]
-<span class="ln" id="L95">95</span>        stableId: entry
+<span class="ln" id="L95">95</span>        anchor: entry
 <span class="ln" id="L96">96</span>        text: 「ファイル」→「機能拡張…」と「組み込みデータ…」で、機能拡張のコード・素材・ソースデータ（作品の中のYAMLなど、もとの文書）の格納方式を見よう。格納方式は、作品の中に入れるか、ネット上から読みに行くかの置き方だよ。
 <span class="ln" id="L97">97</span>        waitFor: advance
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_40--try">会話で読む</a><span class="ln" id="L98">98</span>    - Moko.say:
 <span class="ln" id="L99">99</span>        styles: [moko]
-<span class="ln" id="L100">100</span>        stableId: try
+<span class="ln" id="L100">100</span>        anchor: try
 <span class="ln" id="L101">101</span>        text: ネットのない場所で開く予定なら、保存と配布の前に何を確かめる？
 <span class="ln" id="L102">102</span>        waitFor: advance
 </div><span class="ln" id="L103">103</span>    - goto: more
@@ -110,13 +110,13 @@
 <span class="ln" id="L110">110</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
 <div class="action" id="check"><a class="say" href="../index.html#chapter_40--check">会話で読む</a><span class="ln" id="L111">111</span>    - Pura.say:
 <span class="ln" id="L112">112</span>        styles: [pura]
-<span class="ln" id="L113">113</span>        stableId: check
+<span class="ln" id="L113">113</span>        anchor: check
 <span class="ln" id="L114">114</span>        text: 機能拡張のコードと素材が作品に入っているか確かめよう。外部のサービスを使う機能拡張は、同梱してもHTMLにしてもネットが必要だよ。保存したファイルは、ネットのない状態で開き直して試してね。
 <span class="ln" id="L115">115</span>        waitFor: advance
 </div><span class="ln" id="L116">116</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_40--review">会話で読む</a><span class="ln" id="L117">117</span>    - Moko.say:
 <span class="ln" id="L118">118</span>        styles: [moko]
-<span class="ln" id="L119">119</span>        stableId: review
+<span class="ln" id="L119">119</span>        anchor: review
 <span class="ln" id="L120">120</span>        text: 作品に含めたデータと外部から取得するデータを区別して、配布先と同じ条件で再生を試すんだね。
 <span class="ln" id="L121">121</span>        waitFor: advance
 </div><span class="ln" id="L122">122</span>bubbleStyles:

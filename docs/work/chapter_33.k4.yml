@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: 紙芝居の素材ブロック、ファイル名だけではどの絵か分からないよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: 名前だけで選ばず、使う前に素材の内容を確かめたいんだね？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: うん。似た名前の素材を、画像や音で見分けたい。
         waitFor: advance
     - goto: feature
@@ -57,7 +57,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - "対応する編集画面で、画像・音・場面の"
           - span: {text: "プレビュー", style: keyword}
@@ -65,12 +65,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: 対応する作品なら、場面や動作を試してから編集結果を反映できるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 素材の名前だけで迷ったら、絵や音を確定前に確認できる？
         waitFor: advance
     - goto: practice
@@ -83,17 +83,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: 素材プレビューに対応する紙芝居のブロックを探そう。見つからなければ機能ガイドの例を使ってね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: 紙芝居の素材ブロックのアイコンを押すと、フォームと一緒にプレビューが開くよ。保存する前に絵を見たり、音を鳴らしたりできる。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: 名前が似た2つの素材があったら、選ぶ前にどこを見て判断する？
         waitFor: advance
     - goto: more
@@ -106,13 +106,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: 画像や音のプレビューを見て選ぼう。プレビューできる対象や、作品に反映されるタイミングは機能拡張によって違うよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: 名前だけでなく実際の絵や音を確認して素材を選べるんだね。
         waitFor: advance
 bubbleStyles:

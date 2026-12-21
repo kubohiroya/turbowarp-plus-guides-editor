@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: 「できたよ」と言うだけだと、どこを見てほしいか分からない。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: 相手に確認してほしいのは、変更箇所と、どんな動作かな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: 星が6個出る変更と、その後で星のクローン（Scratchの分身）が消える動きを確認してほしい。
         waitFor: advance
     - goto: feature
@@ -57,7 +57,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - span: {text: "PR", style: keyword}
           - "で変更内容と確認結果を示して、差分について"
@@ -70,12 +70,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: レビューする人は、差分とチェック結果（GitHubで自動で動く確認の結果）を読んで、必要ならSB3を開いて動作を確かめるんだ。レビュー内容を送信する操作と、変更をマージする（ブランチの変更を別のブランチに取り込む）操作は別だよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 相手が確認しやすいPRには、どんなことを書けばいい？
         waitFor: advance
     - goto: practice
@@ -88,17 +88,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: この章では星の個数を5から6に変えた例を使うよ。認証なしでも依頼文を考えられるね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: PRには、変更した処理・確認した操作・期待する結果を書こう。送る前に、対象のリポジトリと取り込み先（変更を取り込む相手のブランチで、多くはmain）、権限も確かめてね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: 星の数の変更なら、レビューする人に確認してほしいことを1つ添えてみるね。
         waitFor: advance
     - goto: more
@@ -111,13 +111,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: たとえば「1回に6個出て、最後に星のクローンが消えること」と書くと、確認しやすい依頼になるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: 何を変えたか、どう試したか、どんな結果を見てほしいかを伝えるんだね。
         waitFor: advance
 bubbleStyles:

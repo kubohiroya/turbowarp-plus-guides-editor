@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: 手元の星集めを、チームにも見える場所へ置きたい。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: チームに見せるリポジトリの公開範囲（誰が見られるか）と、自分の権限（見る・書き込むなど、何をしてよいかの許可）は決まっている？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: その2つを確かめてから、作品を共有できる場所へ移したい。
         waitFor: advance
     - goto: feature
@@ -57,7 +57,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - span: {text: "接続方法と権限", style: keyword}
           - "を確かめて、作品をGitHubの"
@@ -70,12 +70,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: GitHubから開くときは、リポジトリを選んで、編集するコピーの保存先を決めるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 接続する前に、リポジトリと権限をどう確かめればいい？
         waitFor: advance
     - goto: practice
@@ -88,17 +88,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: アカウントや許可がない場合は、認証せずに機能ガイドで手順を確認しよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: まず学校や家のルールと、GitHubを使える年齢の条件を確かめよう。そのあと機能ガイドで接続方法を選んで、リポジトリと権限を確認してから認証してね。認証は、使っている人が本人だと確かめて、エディターがGitHubを使えるように許可する手続きだよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: 共有する前に、リポジトリの公開範囲と自分の権限をどこで確かめればいいのかな？
         waitFor: advance
     - goto: more
@@ -111,13 +111,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: GitHub側の設定と、エディターの接続情報を見るといいよ。この章は、認証しなくても手順を読めるからね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: 接続できることと、書き込みや公開の権限があることは別なんだね。
         waitFor: advance
 bubbleStyles:

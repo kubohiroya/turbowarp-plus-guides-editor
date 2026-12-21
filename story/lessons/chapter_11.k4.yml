@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: 3つのスクリプト（つながったブロックのかたまり）を動かすのに、3往復するの？
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: 3つのスクリプトは、並び方を保ったまま一緒に動かしたい？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: うん。スクリプト同士の距離を変えずに、まとめて移動したい。
         waitFor: advance
     - goto: feature
@@ -57,7 +57,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - span: {text: "複数のスクリプト", style: keyword}
           - "を選んで、"
@@ -70,12 +70,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: Ctrl、Macなら⌘を押しながらクリックで選ぶよ。Shift+Altで囲めば選択から外せる。選んだものをドラッグすると、位置関係を保って一緒に動くよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 離れたスクリプトを二つ選ぶには、どのキーを使うの？
         waitFor: advance
     - goto: practice
@@ -88,17 +88,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: 「関数練習」のコードを自由配置で開こう。移動前の位置を覚えておこうね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: 編集パネルの左端で「自由配置」（スクリプトを好きな位置に置ける表示のしかた）を選んで、Ctrl、Macなら⌘を押しながらスクリプトをクリックしよう。Shiftを押しながら空白部分（ブロックのない所）をドラッグすると、囲んだ範囲のスクリプトをまとめて選べるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: 自由配置で2つのスクリプトを選んで、少し動かしてから元に戻してみるね。
         waitFor: advance
     - goto: more
@@ -111,13 +111,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: パレットへ落とすと、選んだ分がまとめて削除される。使われている関数の定義が含まれていたら、警告が出て削除は中止されるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: まとめて選ぶと、スクリプト同士の位置関係を保ったまま動かせるんだね。
         waitFor: advance
 bubbleStyles:

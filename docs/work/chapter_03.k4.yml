@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: Scratchとは画面の配置が違うね。スプライトや設定はどこにあるの？
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: 今探しているのは、作品のコードを変える場所かな。画面の表示設定かな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: まずコードの場所を知りたい。言語やテーマの入口も区別したいな。
         waitFor: advance
     - goto: feature
@@ -57,7 +57,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - "画面のパネルの並べ方（画面配置）には、Plus標準配置と、Scratchに近いScratch配置があるよ。"
           - "Plus標準配置では、上に"
@@ -74,12 +74,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: 左上のロゴから言語・テーマ・動作設定を開けるよ。中央の編集パネルはコードや絵、音を編集する場所。右上の「実行画面を開く」から、作品を動かして表示する実行画面も開けるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: まずどの場所から確かめればいい？
         waitFor: advance
     - goto: practice
@@ -92,17 +92,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: まずPlus標準配置を見よう。機能ガイドや会話ガイドの画面構成図と、今使っているエディターを見比べてね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: 上段の「ファイル」「編集」と検索欄を探そう。次に左の一覧から「関数練習」を選び、中央のタブに名前が表示されるか確かめてね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: 左上のロゴから設定を見てみるね。閉じたら「関数練習」を選んで、中央のタブと右上の実行画面ボタンも探してみよう。
         waitFor: advance
     - goto: more
@@ -115,13 +115,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: Plus標準配置とScratch配置では操作の場所が違うよ。この単元ではPlus標準配置を使って説明しているんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: 上のメニューは作品や設定の操作、左の一覧は編集するスプライトやステージの選択、中央のタブは選んだ対象の編集に使うんだね。
         waitFor: advance
 bubbleStyles:

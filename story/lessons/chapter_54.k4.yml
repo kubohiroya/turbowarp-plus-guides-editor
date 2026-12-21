@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: 自分の作品でも「ここを変えてね」と言えるようにしたい！
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: 待ちたいのはコードの変更かな。それとも課題の正解まで確認したい？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: まずコードが変わるまで待ちたい。正解の確認は別に必要なんだね。
         waitFor: advance
     - goto: feature
@@ -57,7 +57,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - "「"
           - span: {text: "エディター案内", style: keyword}
@@ -71,12 +71,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: 変化の通知と、正しい答えかどうかは別なんだ。結果に応じて、次へ・再試行・スキップを用意しよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 操作の場所と、何が起きるまで待つかはどう指定するの？
         waitFor: advance
     - goto: practice
@@ -89,17 +89,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: 練習用コピーで「エディター案内」カテゴリが使えることを確かめよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: 「Plus Editor 案内」のブロックで、案内する場所の名前（対象）と待つ操作を指定するよ。コードの変更を待つなら、対象は code.workspace（コード領域）、操作は event:workspace.changed にしてね。対象には、決められた名前の中から選んで使うよ。名前の一覧は、機能ガイドの「スプライトでエディターの操作を案内する」にあるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: 練習用スプライトに「Plus Editor 案内」のブロックを置いて、対象と待つ操作を同じように設定してみる。案内ブロックを実行してから練習用ブロックの値を変えて、案内が閉じるか確かめるね。
         waitFor: advance
     - goto: more
@@ -112,13 +112,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: 案内の結果は、completed（操作が届いた）・cancelled（途中で閉じた）・unavailable（場所が使えない）で分けよう。completedのときだけ次へ進むんだ。次の教材のボタンも表示できるけど、押しただけでは課題の達成にはならないよ。作品を止めたり切り替えたりすると、案内は解除されるんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: 操作が起きたことと正しい答えかどうかは別だから、結果に合わせて案内を分けるんだね。
         waitFor: advance
 bubbleStyles:

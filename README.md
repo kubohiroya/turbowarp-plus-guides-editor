@@ -10,7 +10,7 @@
 
 ## 台本を編集する
 
-正本は [story/lessons/](story/lessons/) の各 `.k4.yml` です。例は [lessons/chapter_01.k4.yml](story/lessons/chapter_01.k4.yml) です。`variables.title`、`variables.summary`、4場面の `Pura.say` / `Moko.say` を編集します。会話は「動機 → 機能 → 使い方 → 補足」の順です。セリフの追加は台本だけで行えます。各セリフに重複しない `stableId` と、話者に合わせた `styles: [pura]`（薄い青の吹き出し）または `styles: [moko]`（薄い緑の吹き出し）を付け、`waitFor: advance` を指定します。ステージ上部の見出しは、各場面の `Heading.setText` が `variables.title` と `<場面>_title` から表示します。背景画像は全場面で共通の1枚です。
+正本は [story/lessons/](story/lessons/) の各 `.k4.yml` です。例は [lessons/chapter_01.k4.yml](story/lessons/chapter_01.k4.yml) です。`variables.title`、`variables.summary`、4場面の `Pura.say` / `Moko.say` を編集します。会話は「動機 → 機能 → 使い方 → 補足」の順です。セリフの追加は台本だけで行えます。各セリフに重複しない `anchor` と、話者に合わせた `styles: [pura]`（薄い青の吹き出し）または `styles: [moko]`（薄い緑の吹き出し）を付け、`waitFor: advance` を指定します。ステージ上部の見出しは、各場面の `Heading.setText` が `variables.title` と `<場面>_title` から表示します。背景画像は全場面で共通の1枚です。
 
 同名の `.presentation.json` は、会話画面用の配置・スタンプ・参照先と実操作待ちの接続情報です。セリフや会話の順序は持ちません。[story/course.json](story/course.json) は単元の一覧と順序を持ちます。以前の `story/lesson.ts`、`story/talk-lessons.json`、章一覧テキスト等は移行前の比較資料で、現在のビルドは読みません。
 
@@ -27,9 +27,9 @@
 
 ## 用語索引
 
-[用語索引](docs/glossary.html)は、用語から「講座でその用語を説明しているセリフ」「作品の台本でそのセリフを表示するアクション」「機能ガイドで説明している節」へ移動できます。正本は [story/glossary.yml](story/glossary.yml) で、各用語について、説明している箇所（`explained`：講座は単元IDと `stableId`、機能ガイドはページと節のアンカー。複数可。講座・機能ガイドそれぞれ読む順に書き、最初が初めての説明）と、一致しても別の意味の箇所（`except`）を書きます。用語が出てくる箇所は本文から自動で探し、索引にすべて並べます。
+[用語索引](docs/glossary.html)は、用語から「講座でその用語を説明しているセリフ」「作品の台本でそのセリフを表示するアクション」「機能ガイドで説明している節」へ移動できます。正本は [story/glossary.yml](story/glossary.yml) で、各用語について、説明している箇所（`explained`：講座は単元IDと `anchor`、機能ガイドはページと節のアンカー。複数可。講座・機能ガイドそれぞれ読む順に書き、最初が初めての説明）と、一致しても別の意味の箇所（`except`）を書きます。用語が出てくる箇所は本文から自動で探し、索引にすべて並べます。
 
-`npm run build:talk` は、索引、台本ページ（`docs/talk-lessons/scripts/<単元ID>.html#<stableId>`）、会話ページの用語リンク（場面ごとに最初の出現）を生成し、機能ガイドの各ページに用語リンクを付け直します（`<a class="term" data-glossary>` と説明箇所の `<dfn data-glossary>`。手で書いた本文はそのまま残ります）。機能ガイドの目次ページにある「このガイドで使うことば」は、各分野のページが前提にする基本の用語の説明です。分野別の目次の要約と、`data-glossary-skip` を付けた一覧表は検査の対象外です。
+`npm run build:talk` は、索引、台本ページ（`docs/talk-lessons/scripts/<単元ID>.html#<anchor>`）、会話ページの用語リンク（場面ごとに最初の出現）を生成し、機能ガイドの各ページに用語リンクを付け直します（`<a class="term" data-glossary>` と説明箇所の `<dfn data-glossary>`。手で書いた本文はそのまま残ります）。機能ガイドの目次ページにある「このガイドで使うことば」は、各分野のページが前提にする基本の用語の説明です。分野別の目次の要約と、`data-glossary-skip` を付けた一覧表は検査の対象外です。
 
 `npm run check:glossary` と `npm run build:talk` は、講座と機能ガイドのそれぞれを順に読んだとき、用語が説明より前に使われていないか（講座では同じ場面の直前2セリフまでの問いかけを導入として許可）、説明のない用語がないか、二つの用語が同じ語に一致していないか、リンク先があるかを検査します。単元の題名と要約が、その単元より後で説明する用語を使っていないかも検査します。Git講座の索引（turbowarp-plus-guides-git）とは `related` で相互にリンクしています。
 

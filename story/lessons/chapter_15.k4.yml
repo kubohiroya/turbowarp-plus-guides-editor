@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: スクリプトが増えて、画面の端に何があるか分からない！
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: コードの位置を保存し直したい？ 今は表示する範囲だけを変えたい？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: まず表示範囲だけを変えて、画面の外にあるスクリプトを見たい。
         waitFor: advance
     - goto: feature
@@ -57,7 +57,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - span: {text: "ミニマップ", style: keyword}
           - "と"
@@ -66,12 +66,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: コードの見え方は「通常配置の見え方」「Z配置の見え方」「N配置の見え方」から選べるよ。通常配置は、保存された位置のままの見え方だよ。Z配置は上の段から左→右、N配置は左の列から上→下の順にスクリプトをたどって、縦一列に並べて見せるよ。どれも見え方を変えるだけで、保存される位置は変わらないよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: コードが多いとき、ミニマップとズームはどう使うの？
         waitFor: advance
     - goto: practice
@@ -84,17 +84,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: 「関数練習」のコード画面にポインターを置いて、右下のミニマップとズームを探そう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: コード領域の右下にあるミニマップで表示範囲を動かして、拡大・縮小のボタンで表示倍率を切り替えるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: 縮小して全体を見てから、ミニマップでスクリプトが集まっている場所へ移動してみるね。画面に映る場所だけが変わるんだね。
         waitFor: advance
     - goto: more
@@ -107,13 +107,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: 見え方は、コード領域の空白部分を右クリックして「コードの並びの見え方を変更する」から選ぶよ。作品に保存される座標を変える再配置とは、別の操作だよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: ミニマップの枠を動かしても、ブロックそのものの位置は変わらないんだね。
         waitFor: advance
 bubbleStyles:

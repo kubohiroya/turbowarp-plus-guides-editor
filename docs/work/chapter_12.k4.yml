@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: 星の動きを別のキャラにも使いたい。元のコードは残したいな。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: 元のコードも使い続けたい？ 移した後は元から消してよい？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: 元のコードも残して、別のスプライトで同じ処理を使いたい。
         waitFor: advance
     - goto: feature
@@ -57,7 +57,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - "選んだスクリプトを、"
           - span: {text: "別のスプライトやステージ", style: keyword}
@@ -65,12 +65,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: 選んだスクリプトは位置関係を保ってコピーされる。使っているブロックのグループは、コピー先のパレットに自動で表示されるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 元のコードを残したまま、別のスプライトへコピーするには？
         waitFor: advance
     - goto: practice
@@ -83,17 +83,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: 練習用の作品で元のスクリプトとコピー先を選ぼう。元の作品は保存しておいてね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: 自由配置でスクリプトを選んで、スプライト一覧にあるコピー先のタイルへドラッグしよう。タイルは、一覧でスプライトやステージを1つずつ表す四角だよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: コピー後に開くべきなのは元と先のどっち？ 先を開いて、置かれたスクリプトと参照先を確認してみるね。
         waitFor: advance
     - goto: more
@@ -106,13 +106,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: 固有の変数や関数に依存する場合は、コピー先で使えるかを確かめよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: コピー先でコードだけでなく、変数や関数の参照先も確かめるんだね。
         waitFor: advance
 bubbleStyles:

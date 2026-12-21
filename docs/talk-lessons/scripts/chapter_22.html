@@ -34,17 +34,17 @@
 <span class="ln" id="L34">34</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n1 &quot;, { variable: motivation_title }] }] } } }
 <div class="action" id="want"><a class="say" href="../index.html#chapter_22--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
-<span class="ln" id="L37">37</span>        stableId: want
+<span class="ln" id="L37">37</span>        anchor: want
 <span class="ln" id="L38">38</span>        text: 「点数」と「得点」が同じ役なのに、2つできてしまった！
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_22--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
-<span class="ln" id="L42">42</span>        stableId: clarify
+<span class="ln" id="L42">42</span>        anchor: clarify
 <span class="ln" id="L43">43</span>        text: 2つの項目を1つにするとき、どちらの値を残したいのかな？
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_22--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
-<span class="ln" id="L47">47</span>        stableId: answer
+<span class="ln" id="L47">47</span>        anchor: answer
 <span class="ln" id="L48">48</span>        text: 「得点」の値を残して、「点数」を使うブロックも得点へ揃えたい。
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
@@ -57,7 +57,7 @@
 <span class="ln" id="L57">57</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n2 &quot;, { variable: feature_title }] }] } } }
 <div class="action" id="capability"><a class="say" href="../index.html#chapter_22--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
 <span class="ln" id="L59">59</span>        styles: [pura]
-<span class="ln" id="L60">60</span>        stableId: capability
+<span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        text:
 <span class="ln" id="L62">62</span>          - &quot;同じ役割の変数やリストを、すでにある項目へ&quot;
 <span class="ln" id="L63">63</span>          - span: {text: &quot;統合&quot;, style: keyword}
@@ -69,12 +69,12 @@
 <span class="ln" id="L69">69</span>        waitFor: advance
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_22--example">会話で読む</a><span class="ln" id="L70">70</span>    - Pura.say:
 <span class="ln" id="L71">71</span>        styles: [pura]
-<span class="ln" id="L72">72</span>        stableId: example
+<span class="ln" id="L72">72</span>        anchor: example
 <span class="ln" id="L73">73</span>        text: 使っているブロックが統合先へ付け替わって、統合先の値が残るよ。リストも統合先の中身が残るんだ。
 <span class="ln" id="L74">74</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_22--how">会話で読む</a><span class="ln" id="L75">75</span>    - Moko.say:
 <span class="ln" id="L76">76</span>        styles: [moko]
-<span class="ln" id="L77">77</span>        stableId: how
+<span class="ln" id="L77">77</span>        anchor: how
 <span class="ln" id="L78">78</span>        text: 二つの変数を一つに統合する前に、何を確かめればいい？
 <span class="ln" id="L79">79</span>        waitFor: advance
 </div><span class="ln" id="L80">80</span>    - goto: practice
@@ -87,17 +87,17 @@
 <span class="ln" id="L87">87</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n3 &quot;, { variable: practice_title }] }] } } }
 <div class="action" id="prepare"><a class="say" href="../index.html#chapter_22--prepare">会話で読む</a><span class="ln" id="L88">88</span>    - Pura.say:
 <span class="ln" id="L89">89</span>        styles: [pura]
-<span class="ln" id="L90">90</span>        stableId: prepare
+<span class="ln" id="L90">90</span>        anchor: prepare
 <span class="ln" id="L91">91</span>        text: 値がなくなることがあるから、練習コピーで二つの変数を用意して考えよう。
 <span class="ln" id="L92">92</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_22--entry">会話で読む</a><span class="ln" id="L93">93</span>    - Pura.say:
 <span class="ln" id="L94">94</span>        styles: [pura]
-<span class="ln" id="L95">95</span>        stableId: entry
+<span class="ln" id="L95">95</span>        anchor: entry
 <span class="ln" id="L96">96</span>        text: 「点数」を右クリックして「変数名を変更」を選び、すでにある「得点」に変えよう。すでにある名前にすると「変数を統合」が開くから、残る値を確かめて「統合」を押そう。
 <span class="ln" id="L97">97</span>        waitFor: advance
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_22--try">会話で読む</a><span class="ln" id="L98">98</span>    - Moko.say:
 <span class="ln" id="L99">99</span>        styles: [moko]
-<span class="ln" id="L100">100</span>        stableId: try
+<span class="ln" id="L100">100</span>        anchor: try
 <span class="ln" id="L101">101</span>        text: 「点数」が3、「得点」が10のとき、点数を得点に統合した後の値を考えてみるね。
 <span class="ln" id="L102">102</span>        waitFor: advance
 </div><span class="ln" id="L103">103</span>    - goto: more
@@ -110,13 +110,13 @@
 <span class="ln" id="L110">110</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
 <div class="action" id="check"><a class="say" href="../index.html#chapter_22--check">会話で読む</a><span class="ln" id="L111">111</span>    - Pura.say:
 <span class="ln" id="L112">112</span>        styles: [pura]
-<span class="ln" id="L113">113</span>        stableId: check
+<span class="ln" id="L113">113</span>        anchor: check
 <span class="ln" id="L114">114</span>        text: 残るのは10だよ。削除される側の値やリスト項目が必要なら、統合する前に別に取っておいてね。
 <span class="ln" id="L115">115</span>        waitFor: advance
 </div><span class="ln" id="L116">116</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_22--review">会話で読む</a><span class="ln" id="L117">117</span>    - Moko.say:
 <span class="ln" id="L118">118</span>        styles: [moko]
-<span class="ln" id="L119">119</span>        stableId: review
+<span class="ln" id="L119">119</span>        anchor: review
 <span class="ln" id="L120">120</span>        text: 統合は値を足す操作じゃなくて、参照先を一つにそろえる操作なんだね。
 <span class="ln" id="L121">121</span>        waitFor: advance
 </div><span class="ln" id="L122">122</span>bubbleStyles:

@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: 星のコードを直した後、別のスプライトを開いた。もう戻せない？
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: 取り消したいのはコードの編集かな。スプライトの削除かな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: 星のコードの編集を戻したい。スプライトを消した場合の戻し方も知りたい。
         waitFor: advance
     - goto: feature
@@ -57,7 +57,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - "編集対象ごとの"
           - span: {text: "操作を取り消したり", style: keyword}
@@ -67,12 +67,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: 削除したスプライトは「編集」→「削除の取り消し」で、直近から順に復元できるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: コードを直前の状態に戻したり、消したスプライトを復元したりするには？
         waitFor: advance
     - goto: practice
@@ -85,17 +85,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: 練習用のコピーを使おう。コードを少し変更して、どの対象を編集したか確認してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: 元の対象へ戻って、コード画面で「元に戻す」（直前の操作を取り消して前の状態に戻すこと）を使おう。取り消し履歴は対象ごとに保たれるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: コード修正を戻す操作と、消したスプライトを戻す操作を、編集メニューで探してみるね。
         waitFor: advance
     - goto: more
@@ -108,13 +108,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: 履歴はSB3には残らないよ。別画面などでコードが変わった場合は、古い履歴が破棄されることがあるんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: コードの取り消しと、スプライトの復元は別の操作なんだね。
         waitFor: advance
 bubbleStyles:

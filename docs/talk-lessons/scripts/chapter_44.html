@@ -34,17 +34,17 @@
 <span class="ln" id="L34">34</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n1 &quot;, { variable: motivation_title }] }] } } }
 <div class="action" id="want"><a class="say" href="../index.html#chapter_44--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
-<span class="ln" id="L37">37</span>        stableId: want
+<span class="ln" id="L37">37</span>        anchor: want
 <span class="ln" id="L38">38</span>        text: エディターとVS Codeで同じ説明文を直すとどうなる？
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_44--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
-<span class="ln" id="L42">42</span>        stableId: clarify
+<span class="ln" id="L42">42</span>        anchor: clarify
 <span class="ln" id="L43">43</span>        text: エディターにも未保存の変更がある状態で、外部のファイルを変更したのかな？
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_44--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
-<span class="ln" id="L47">47</span>        stableId: answer
+<span class="ln" id="L47">47</span>        anchor: answer
 <span class="ln" id="L48">48</span>        text: そう。どちらの変更も失わないように、違いを見比べてから選びたい。
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
@@ -57,7 +57,7 @@
 <span class="ln" id="L57">57</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n2 &quot;, { variable: feature_title }] }] } } }
 <div class="action" id="capability"><a class="say" href="../index.html#chapter_44--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
 <span class="ln" id="L59">59</span>        styles: [pura]
-<span class="ln" id="L60">60</span>        stableId: capability
+<span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        text:
 <span class="ln" id="L62">62</span>          - &quot;作品フォルダのファイルと&quot;
 <span class="ln" id="L63">63</span>          - span: {text: &quot;外部の変更&quot;, style: keyword}
@@ -71,12 +71,12 @@
 <span class="ln" id="L71">71</span>        waitFor: advance
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_44--example">会話で読む</a><span class="ln" id="L72">72</span>    - Pura.say:
 <span class="ln" id="L73">73</span>        styles: [pura]
-<span class="ln" id="L74">74</span>        stableId: example
+<span class="ln" id="L74">74</span>        anchor: example
 <span class="ln" id="L75">75</span>        text: 外でファイルが変わると、右下に「外部変更あり」が出るよ。未保存の編集があるときは自動では混ぜないんだ。「比較して選ぶ…」で見比べて、「編集を残す」か「編集を破棄してフォルダから読み込む」を選ぼう。
 <span class="ln" id="L76">76</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_44--how">会話で読む</a><span class="ln" id="L77">77</span>    - Moko.say:
 <span class="ln" id="L78">78</span>        styles: [moko]
-<span class="ln" id="L79">79</span>        stableId: how
+<span class="ln" id="L79">79</span>        anchor: how
 <span class="ln" id="L80">80</span>        text: 別のツールでファイルを編集したら、エディターではどこで分かるの？
 <span class="ln" id="L81">81</span>        waitFor: advance
 </div><span class="ln" id="L82">82</span>    - goto: practice
@@ -89,17 +89,17 @@
 <span class="ln" id="L89">89</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n3 &quot;, { variable: practice_title }] }] } } }
 <div class="action" id="prepare"><a class="say" href="../index.html#chapter_44--prepare">会話で読む</a><span class="ln" id="L90">90</span>    - Pura.say:
 <span class="ln" id="L91">91</span>        styles: [pura]
-<span class="ln" id="L92">92</span>        stableId: prepare
+<span class="ln" id="L92">92</span>        anchor: prepare
 <span class="ln" id="L93">93</span>        text: 練習用のプロジェクトフォルダを使おう。外で編集する前にエディターで保存してね。
 <span class="ln" id="L94">94</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_44--entry">会話で読む</a><span class="ln" id="L95">95</span>    - Pura.say:
 <span class="ln" id="L96">96</span>        styles: [pura]
-<span class="ln" id="L97">97</span>        stableId: entry
+<span class="ln" id="L97">97</span>        anchor: entry
 <span class="ln" id="L98">98</span>        text: 左上の「プロジェクトフォルダ」ボタンで、作品フォルダのパネルを開こう。ファイル名の後ろの「*」は、エディターでの編集をまだ保存していない印で、保存すると消えるよ。外で変わったときは、右下に「外部変更あり」が出るんだ。
 <span class="ln" id="L99">99</span>        waitFor: advance
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_44--try">会話で読む</a><span class="ln" id="L100">100</span>    - Moko.say:
 <span class="ln" id="L101">101</span>        styles: [moko]
-<span class="ln" id="L102">102</span>        stableId: try
+<span class="ln" id="L102">102</span>        anchor: try
 <span class="ln" id="L103">103</span>        text: README（作品の説明を書いたファイル）をVS Codeで変えた後、エディターに開いたままの古い内容を、そのまま保存してよいのかな？ 考えてみるね。
 <span class="ln" id="L104">104</span>        waitFor: advance
 </div><span class="ln" id="L105">105</span>    - goto: more
@@ -112,13 +112,13 @@
 <span class="ln" id="L112">112</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
 <div class="action" id="check"><a class="say" href="../index.html#chapter_44--check">会話で読む</a><span class="ln" id="L113">113</span>    - Pura.say:
 <span class="ln" id="L114">114</span>        styles: [pura]
-<span class="ln" id="L115">115</span>        stableId: check
+<span class="ln" id="L115">115</span>        anchor: check
 <span class="ln" id="L116">116</span>        text: そのまま保存する前に、「比較して選ぶ…」で外での変更と見比べよう。外で編集する前に、エディターで保存しておくのもコツだよ。スプライトや素材まで変わったときは「作品全体を再読み込み」を押そう。VS Codeで開く入口は、使う環境によって違うよ。
 <span class="ln" id="L117">117</span>        waitFor: advance
 </div><span class="ln" id="L118">118</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_44--review">会話で読む</a><span class="ln" id="L119">119</span>    - Moko.say:
 <span class="ln" id="L120">120</span>        styles: [moko]
-<span class="ln" id="L121">121</span>        stableId: review
+<span class="ln" id="L121">121</span>        anchor: review
 <span class="ln" id="L122">122</span>        text: 外部変更があれば、古いタブの内容で上書きしないように確認してから反映するんだね。
 <span class="ln" id="L123">123</span>        waitFor: advance
 </div><span class="ln" id="L124">124</span>bubbleStyles:

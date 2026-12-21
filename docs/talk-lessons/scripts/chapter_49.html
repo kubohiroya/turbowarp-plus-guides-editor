@@ -34,17 +34,17 @@
 <span class="ln" id="L34">34</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n1 &quot;, { variable: motivation_title }] }] } } }
 <div class="action" id="want"><a class="say" href="../index.html#chapter_49--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
-<span class="ln" id="L37">37</span>        stableId: want
+<span class="ln" id="L37">37</span>        anchor: want
 <span class="ln" id="L38">38</span>        text: チームの変更を見たいだけなのに、いきなり上書きされたら困る。
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_49--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
-<span class="ln" id="L42">42</span>        stableId: clarify
+<span class="ln" id="L42">42</span>        anchor: clarify
 <span class="ln" id="L43">43</span>        text: 今は変更を取り込みたい？ GitHubにある履歴だけを先に調べたい？
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_49--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
-<span class="ln" id="L47">47</span>        stableId: answer
+<span class="ln" id="L47">47</span>        anchor: answer
 <span class="ln" id="L48">48</span>        text: まずGitHubにある新しい履歴だけを確認したい。取り込みは差分を見てからにする。
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
@@ -57,7 +57,7 @@
 <span class="ln" id="L57">57</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n2 &quot;, { variable: feature_title }] }] } } }
 <div class="action" id="capability"><a class="say" href="../index.html#chapter_49--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
 <span class="ln" id="L59">59</span>        styles: [pura]
-<span class="ln" id="L60">60</span>        stableId: capability
+<span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        text:
 <span class="ln" id="L62">62</span>          - &quot;フェッチはGitHubにある新しい履歴を調べて取ってくること、プルはそれを手元のブランチとファイルに取り込むこと、プッシュは手元の履歴をGitHubへ送ることだよ。フェッチだけなら手元のファイルは変わらないんだ。&quot;
 <span class="ln" id="L63">63</span>          - span: {text: &quot;フェッチ（fetch）&quot;, style: keyword}
@@ -73,12 +73,12 @@
 <span class="ln" id="L73">73</span>        waitFor: advance
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_49--example">会話で読む</a><span class="ln" id="L74">74</span>    - Pura.say:
 <span class="ln" id="L75">75</span>        styles: [pura]
-<span class="ln" id="L76">76</span>        stableId: example
+<span class="ln" id="L76">76</span>        anchor: example
 <span class="ln" id="L77">77</span>        text: 接続すると「GitHub と同期」の欄に、フェッチ・プル・プッシュのボタンが並ぶよ。今のブランチと、手元とGitHubの変更を確かめてから押そう。
 <span class="ln" id="L78">78</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_49--how">会話で読む</a><span class="ln" id="L79">79</span>    - Moko.say:
 <span class="ln" id="L80">80</span>        styles: [moko]
-<span class="ln" id="L81">81</span>        stableId: how
+<span class="ln" id="L81">81</span>        anchor: how
 <span class="ln" id="L82">82</span>        text: 履歴を見るだけの操作と、変更を取り込む操作はどう違うの？
 <span class="ln" id="L83">83</span>        waitFor: advance
 </div><span class="ln" id="L84">84</span>    - goto: practice
@@ -91,17 +91,17 @@
 <span class="ln" id="L91">91</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n3 &quot;, { variable: practice_title }] }] } } }
 <div class="action" id="prepare"><a class="say" href="../index.html#chapter_49--prepare">会話で読む</a><span class="ln" id="L92">92</span>    - Pura.say:
 <span class="ln" id="L93">93</span>        styles: [pura]
-<span class="ln" id="L94">94</span>        stableId: prepare
+<span class="ln" id="L94">94</span>        anchor: prepare
 <span class="ln" id="L95">95</span>        text: 接続済みの練習用リポジトリがなければ、図解で三つの操作の向きを考えよう。
 <span class="ln" id="L96">96</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_49--entry">会話で読む</a><span class="ln" id="L97">97</span>    - Pura.say:
 <span class="ln" id="L98">98</span>        styles: [pura]
-<span class="ln" id="L99">99</span>        stableId: entry
+<span class="ln" id="L99">99</span>        anchor: entry
 <span class="ln" id="L100">100</span>        text: リモートは、GitHubのように手元のパソコンの外にあるリポジトリのことだよ。「リモートの情報を更新（fetch）」で、GitHubにある履歴を確かめられる。「手元のブランチとファイルを更新（pull）」で取り込んだら、「作品を再読込」を押そう。「現在のブランチを送る（push）」を押すと、手元の履歴を送れるんだ。
 <span class="ln" id="L101">101</span>        waitFor: advance
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_49--try">会話で読む</a><span class="ln" id="L102">102</span>    - Moko.say:
 <span class="ln" id="L103">103</span>        styles: [moko]
-<span class="ln" id="L104">104</span>        stableId: try
+<span class="ln" id="L104">104</span>        anchor: try
 <span class="ln" id="L105">105</span>        text: GitHubに新しい変更があるかだけ知りたい。最初にどの操作を選べばいいかな？
 <span class="ln" id="L106">106</span>        waitFor: advance
 </div><span class="ln" id="L107">107</span>    - goto: more
@@ -114,13 +114,13 @@
 <span class="ln" id="L114">114</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
 <div class="action" id="check"><a class="say" href="../index.html#chapter_49--check">会話で読む</a><span class="ln" id="L115">115</span>    - Pura.say:
 <span class="ln" id="L116">116</span>        styles: [pura]
-<span class="ln" id="L117">117</span>        stableId: check
+<span class="ln" id="L117">117</span>        anchor: check
 <span class="ln" id="L118">118</span>        text: まずフェッチでGitHubの履歴を調べよう。手元とGitHubの両方に新しいコミットがあると、エディターではプルできないんだ。手元の変更を失わないようバックアップし、GitHub Desktop（パソコンでGitを操作するGitHubのアプリ）などの対応ツールで統合しよう。
 <span class="ln" id="L119">119</span>        waitFor: advance
 </div><span class="ln" id="L120">120</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_49--review">会話で読む</a><span class="ln" id="L121">121</span>    - Moko.say:
 <span class="ln" id="L122">122</span>        styles: [moko]
-<span class="ln" id="L123">123</span>        stableId: review
+<span class="ln" id="L123">123</span>        anchor: review
 <span class="ln" id="L124">124</span>        text: まずfetchで履歴を確認し、必要ならpullで取り込む。自分の履歴を送るのはpushだね。
 <span class="ln" id="L125">125</span>        waitFor: advance
 </div><span class="ln" id="L126">126</span>bubbleStyles:

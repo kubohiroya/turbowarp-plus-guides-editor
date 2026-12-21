@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
+        anchor: want
         text: レビューが終わった！ 自分の画面にも自動で入る？
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: GitHubでマージした版が、今のエディターにも読み込まれたか確かめたい？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: そう。手元のブランチとコミットを見て、開いた版を確認したい。
         waitFor: advance
     - goto: feature
@@ -57,7 +57,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text:
           - "PRの"
           - span: {text: "取り込み先と差分", style: keyword}
@@ -71,12 +71,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: example
+        anchor: example
         text: まず、マージしたPRの取り込み先とコミットを確かめよう。それから作品を止めて作業を保存・記録して、そのブランチをフェッチ（fetch）・プル（pull）してから作品を再読み込みするんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: マージした版をエディターで開き直すには、何を確認するの？
         waitFor: advance
     - goto: practice
@@ -89,17 +89,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         text: 練習用のPRを想定しよう。実際の共有作品のマージは権限とチームの確認を得てからだよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: entry
+        anchor: entry
         text: 取り込み先がmainか、「チェック」が通ったか、「変更ファイル」の差分を確かめてからマージしよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: try
+        anchor: try
         text: GitHubではマージ済みなのに、手元では星が5個のままだ。どこから調べればいいかな？
         waitFor: advance
     - goto: more
@@ -112,13 +112,13 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: check
+        anchor: check
         text: エディターで開いているブランチとコミット、同期と再読み込みの状況を見てみよう。マージ済みコミットを含む版を開いているか、作品の動作も確かめてね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: review
+        anchor: review
         text: GitHubでマージしただけでは手元は変わらないから、同期と再読み込みの後に動作を確かめるんだね。
         waitFor: advance
 bubbleStyles:

@@ -50,10 +50,10 @@ test('the same visual cues reach the conversation without replacing the search o
     assert.deepEqual(cues('keyword-search'), [['open-search', 'project.search'], ['enter-keyword', 'project.search']]);
     assert.deepEqual(cues('chapter_55'), [['entry', {block: 'call', input: 'count'}]]);
     const {practice} = lessons.find(l => l.entry.id === 'keyword-search')!.document.scenes;
-    const open = practice.findIndex(step => step['Pura.say']?.stableId === 'open-search');
+    const open = practice.findIndex(step => step['Pura.say']?.anchor === 'open-search');
     assert.ok(open >= 0);
     assert.equal(practice[open + 1].broadcastMessageAndWait, '検索欄のクリックを待つ');
-    assert.equal(practice[open + 2]['Moko.say'].stableId, 'enter-keyword');
+    assert.equal(practice[open + 2]['Moko.say'].anchor, 'enter-keyword');
 });
 
 test('all unit conversations are generated from the editable DSL', async () => {
@@ -86,7 +86,7 @@ test('all unit conversations are generated from the editable DSL', async () => {
 
 test('authors can insert and edit a speech without a duplicate conversation source', () => {
     const lesson = lessons[0], document = structuredClone(lesson.document);
-    document.scenes.motivation.splice(6, 0, {'Moko.say': {stableId: 'new-question', text: '別の方法も試せる？', styles: ['moko'], waitFor: 'advance'}});
+    document.scenes.motivation.splice(6, 0, {'Moko.say': {anchor: 'new-question', text: '別の方法も試せる？', styles: ['moko'], waitFor: 'advance'}});
     const manifest = lessonManifest(document, lesson.presentation);
     assert.equal(manifest.sections[0].steps[1].text, '別の方法も試せる？');
     assert.deepEqual(manifest.sections[0].steps[1].placement, lesson.presentation.placement);
@@ -99,7 +99,7 @@ test('each speaker keeps its own bubble colour', () => {
         assert.deepEqual(document.bubbleStyles, {pura: {fillColor: '#cfe2ff'}, moko: {fillColor: '#d3f1c8'}});
     }
     const lesson = lessons[0], document = structuredClone(lesson.document);
-    document.scenes.motivation.splice(6, 0, {'Pura.say': {stableId: 'uncoloured', text: '色がないよ。', waitFor: 'advance'}});
+    document.scenes.motivation.splice(6, 0, {'Pura.say': {anchor: 'uncoloured', text: '色がないよ。', waitFor: 'advance'}});
     assert.throws(() => lessonManifest(document, lesson.presentation), /needs styles: \[pura\]/);
 });
 
@@ -271,7 +271,7 @@ test('inline figures and emphasis preserve all 56 editorially reviewed source do
             for (const action of actions) {
                 const say = action['Pura.say'] ?? action['Moko.say'];
                 if (!say) continue;
-                const step = manifest.sections.find(s => s.id === scene)!.steps.find(s => s.id === say.stableId)!;
+                const step = manifest.sections.find(s => s.id === scene)!.steps.find(s => s.id === say.anchor)!;
                 if (Array.isArray(say.text)) {
                     spans += say.text.filter(run => run.span).length;
                     say.text = say.text.map(run => typeof run === 'string' ? run : run.span?.text ?? run.ruby.base).join('');
