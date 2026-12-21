@@ -36,13 +36,13 @@
 <nav class="page-toc" aria-label="On this page">
 <ol>
 <li><a href="#start">1.1 Start a new project or open an SB3</a></li>
-<li><a href="#startup-playback">Open and play in a chosen view</a></li>
 <li><a href="#loading">1.2 Follow the loading progress</a></li>
 <li><a href="#extensions">1.3 Add extensions from the catalog</a></li>
 <li><a href="#review">1.4 Review how extensions will run before opening a project</a></li>
 <li><a href="#retry">1.5 When an extension fails to load</a></li>
 <li><a href="#project-diagnostics">1.6 Read the diagnostics when a project will not open</a></li>
 <li><a href="#project-catalog">1.7 Manage projects in the project catalog</a></li>
+<li><a href="#startup-playback">1.8 Open and play in a chosen view</a></li>
 </ol>
 </nav>
 
@@ -67,12 +67,6 @@
 
 </section>
 
-<section id="startup-playback"><h2>Open and play in a chosen view</h2>
-<p>Use <code>project_url</code> for the project URL and <code>autoplay=1</code> to start it once after loading and view preparation succeed. If an extension review appears, playback waits until you confirm that the extensions may run.</p>
-<table><thead><tr><th>URL setting</th><th>View</th></tr></thead><tbody><tr><td><code>screen=editor</code></td><td>The editor. Show the run view if the Stage is hidden.</td></tr><tr><td><code>screen=player</code></td><td>The player</td></tr><tr><td><code>screen=fullscreen</code></td><td>The Stage filling the browser viewport</td></tr></tbody></table>
-<p>Example: <code>editor.html?project_url=https%3A%2F%2Fexample.com%2Flesson.sb3&amp;autoplay=1&amp;screen=editor</code>. URL-encode the project URL. The view setting also works without autoplay.</p>
-<p>Pura and Moko's open-and-play tutorial links enable autoplay. Set <code>autoplay=0</code> to disable it. Failed or cancelled loads never start playback. Stopping or opening another project in the same tab does not restart playback automatically. If the browser restricts audio, interact with the page to enable it.</p>
-<p>Conversation lessons open at their first utterance. Required actions and Next buttons are not advanced automatically.</p></section>
 <section id="loading">
 
 <h2>1.2 Follow the loading progress</h2>
@@ -156,6 +150,12 @@
 <p>Unavailable actions are disabled with a reason. Renaming or deleting local storage depends on browser file APIs and access permission. Open a different project before deleting the currently open project's saved data. Use Remove from List to forget a remote repository; this dialog does not rename or delete repositories on GitHub.</p>
 <p>Browser projects live in that browser's storage. Moving a catalog reference to another device does not move the project. Use an <a href="../save/index.en.html#save">SB3 copy</a> or <a href="../git/index.en.html">Git</a> for sharing and backups.</p>
 </section>
+<section id="startup-playback"><h2>1.8 Open and play in a chosen view</h2>
+<p>Use <code>project_url</code> for the project URL and <code>autoplay=1</code> to start it once after loading and view preparation succeed. If an extension review appears, playback waits until you confirm that the extensions may run.</p>
+<table><thead><tr><th>URL setting</th><th>View</th></tr></thead><tbody><tr><td><code>screen=editor</code></td><td>The editor. Show the run view if the Stage is hidden.</td></tr><tr><td><code>screen=player</code></td><td>The player</td></tr><tr><td><code>screen=fullscreen</code></td><td>The Stage filling the browser viewport</td></tr></tbody></table>
+<p>Example: <code>editor.html?project_url=https%3A%2F%2Fexample.com%2Flesson.sb3&amp;autoplay=1&amp;screen=editor</code>. URL-encode the project URL. The view setting also works without autoplay.</p>
+<p>Pura and Moko's open-and-play tutorial links enable autoplay. Set <code>autoplay=0</code> to disable it. Failed or cancelled loads never start playback. Stopping or opening another project in the same tab does not restart playback automatically. If the browser restricts audio, interact with the page to enable it.</p>
+<p>Conversation lessons open at their first utterance. Required actions and Next buttons are not advanced automatically.</p></section>
 <nav class="pager" aria-label="Previous and next pages">
 <a class="prev" href="../index.en.html"><small>Previous</small>Feature guide contents</a>
 <a class="next" href="../screen/index.en.html"><small>Next</small>2. Screen layout and menus</a>
