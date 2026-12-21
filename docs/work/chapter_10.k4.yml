@@ -94,6 +94,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
+        point: {block: call, input: count}
         text: 「〇〇と言う」のブロックを練習用コピーに置いて、長い文章を入力してみるね。「星を並べる」の個数も変えて、入力した値と表示を見比べよう。
         waitFor: advance
     - goto: more
@@ -107,6 +108,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
+        point: {block: call, input: count}
         text: 数値の補正は数値欄の機能だよ。練習用ブロックを変更したら、入力した個数がコードに残っているか確認しよう。会話を先へ進める操作は、入力内容の正誤を判定しない。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate

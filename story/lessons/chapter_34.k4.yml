@@ -94,6 +94,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: entry
+        point: {block: repeat}
         text: アドオンは、エディターに機能を足すしくみで、設定で有効・無効を切り替えられるよ。ブレークポイントは、実行がそのブロックに来たら一時停止する印なんだ。「TurboWarp Plus」→「アドオン」で「デバッガー」を有効にしよう。調べたいブロックを右クリックして「ブレークポイントを設定」を選ぶんだ。止まったら変数パネルで値を見るよ。
         waitFor: advance
     - Moko.say:

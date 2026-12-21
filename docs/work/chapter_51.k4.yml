@@ -100,6 +100,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
+        point: {block: call, input: count}
         text: GitHubではマージ済みなのに、手元では星が5個のままだ。どこから調べればいいかな？
         waitFor: advance
     - goto: more

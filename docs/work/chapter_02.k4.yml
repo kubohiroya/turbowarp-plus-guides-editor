@@ -70,6 +70,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
+        point: editor.fileMenu
         text: 新規作成、手元のSB3、SB3のURL、作品フォルダ（作品を複数のファイルに分けて入れたフォルダ）、どの入口もファイルメニューから選べるよ。
         waitFor: advance
     - Moko.say:
@@ -93,6 +94,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: entry
+        point: editor.fileMenu
         text: Scratchで保存したSB3を「ファイル」→「SB3ファイルを開く…」で開くよ。
         waitFor: advance
     - Moko.say:

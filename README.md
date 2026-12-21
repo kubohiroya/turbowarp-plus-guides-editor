@@ -23,6 +23,12 @@
 - [検索欄を指す例](story/lessons/keyword-search.k4.yml) では `point: project.search` を使います。クリックを待つ既存の `broadcastMessageAndWait` と受信処理は別に残します。
 - [第55単元の例](story/lessons/chapter_55.k4.yml) では `point: {block: call, input: count}` で「星を並べる」の個数だけを指します。`input` を省略するとブロック本体を囲みます。練習用スプライトのブロック ID と入力名は、生成時に照合します。
 
+現在は36単元（第1〜55単元のうち35単元とキーワード検索）の49か所で使っています。会話画面の「とびだすガイド」チェックボックスは、`point` が1つ以上ある単元にだけ表示されます。
+
+- 名前で指せる対象は、Editor Guide が登録している `editor.fileMenu`、`editor.pair`、`editor.account`、`editor.greenFlag`、`sprite.list`、`project.search`、`code.find`、`code.workspace` だけです。ほかの名前は `npm run check:dsl` が止めます。パレットや編集パネル左端のボタンなどを指すには、先に Editor Guide へ対象を追加します。
+- 指すのは、操作する場所を伝える行（主に `prepare`・`entry`）です。答えを考えさせる問いかけの行、自分で探してもらう行、押してほしくないボタンを話題にする行には付けません。
+- `point` は本文ではないため、本文の保護検査（`verification/editorial-baseline-glossary.json`）では比較から外しています。
+
 会話ガイドと SB3 の両方に同じ指定が反映されます。対象が画面外にあるときは、練習用スプライトを選んで該当するブロックを画面内に戻してください。強調を取り消す場合は該当する `point` を削除して再生成します。
 
 ## 用語索引

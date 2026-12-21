@@ -156,6 +156,10 @@
           "id": "prepare",
           "actor": "pura",
           "text": "練習用のコピーを使おう。コードを少し変更して、どの対象を編集したか確認してね。",
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -171,6 +175,7 @@
           "id": "entry",
           "actor": "pura",
           "text": "元の対象へ戻って、コード画面で「元に戻す」（直前の操作を取り消して前の状態に戻すこと）を使おう。取り消し履歴は対象ごとに保たれるよ。",
+          "point": "code.workspace",
           "placement": {
             "pura": {
               "target": "code.workspace",
