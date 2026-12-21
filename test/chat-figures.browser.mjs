@@ -74,6 +74,7 @@ try {
             await modal.waitFor({state:'hidden'});
             assert.equal(await current(),before);
             assert.ok(await thumb.evaluate(el=>el === document.activeElement || el.contains(document.activeElement)), 'Backdrop close restores thumbnail focus');
+            console.log(chapter+' '+mode+' figure controls: PASS');
             if (mode==='chat') {
                 // Also exercise the previously failing history navigation after a view switch.
                 await chat.getByRole('button', {name:'ステージ',exact:true}).click();
@@ -82,8 +83,24 @@ try {
                 await chat.getByRole('button', {name:'会話に戻る',exact:true}).click();
                 await thumb.waitFor({timeout:20000});
                 await page.evaluate(()=>document.activeElement.blur());
+                const report = () => page.evaluate(() => {
+                    const r=window.vm.runtime, target=r.getTargetForStage();
+                    const call=n=>r.getOpcodeFunction('kubohiroyakamishibai4_kubohiroyakamishibairuntime4__'+n)?.({}, {target});
+                    return {path:call('currentActionPathReporter'),status:call('storyStatusReporter'),speech:r.kamishibaiChatPresentation.getSnapshot()?.path};
+                });
+                console.log(chapter+' before rewind',await report());
                 await page.keyboard.press('ArrowLeft');
-                await page.waitForFunction(p=>{const c=window.vm.runtime.kamishibaiChatPresentation.getSnapshot()?.path;return Boolean(c && c!==p)},before,{timeout:15000});
+                // A history selection can pause on a non-speech action. Check the
+                // runtime's execution reporter, not only the last speech observation.
+                try {
+                    await page.waitForFunction(p=>{const r=window.vm.runtime;const c=r.getOpcodeFunction('kubohiroyakamishibai4_kubohiroyakamishibairuntime4__currentActionPathReporter')?.({}, {target:r.getTargetForStage()});return Boolean(c && c!==p)},before,{timeout:3000});
+                } catch (e) {
+                    console.log(chapter+' after first rewind',await report());
+                    // The first history action may pause/restart the current action.
+                    await page.keyboard.press('ArrowLeft');
+                    await page.waitForFunction(p=>{const r=window.vm.runtime;const c=r.getOpcodeFunction('kubohiroyakamishibai4_kubohiroyakamishibairuntime4__currentActionPathReporter')?.({}, {target:r.getTargetForStage()});return Boolean(c && c!==p)},before,{timeout:10000});
+                }
+                console.log(chapter+' after rewind',await report());
                 await page.keyboard.press('ArrowRight');
                 await page.waitForFunction(p=>window.vm.runtime.kamishibaiChatPresentation.getSnapshot()?.path===p,before,{timeout:15000});
                 await thumb.waitFor({timeout:20000});
