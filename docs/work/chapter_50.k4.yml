@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: PRで変更のレビューを依頼する
   summary: PRで変更内容と確認結果を示し、差分についてレビューを受けられます。
@@ -55,7 +58,15 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: PRで変更内容と確認結果を示して、差分についてレビューしてもらえるよ。
+        text:
+          - span: {text: "PR", style: keyword}
+          - "で変更内容と確認結果を示して、差分について"
+          - span: {text: "レビュー", style: keyword}
+          - "してもらえるよ。"
+        figure:
+          asset: figure_chapter_50
+          alt: "PRで変更のレビューを依頼する：PR：変更内容の提案 → 差分・動作をレビュー → 必要なら修正を求める"
+          caption: "PRで変更のレビューを依頼する"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -117,6 +128,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_50:
+    kind: image
+    file: figures/chapter-50.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

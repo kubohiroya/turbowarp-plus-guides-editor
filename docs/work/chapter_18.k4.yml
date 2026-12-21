@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: スクリプトを個別の画面で編集する
   summary: 1つのスクリプトを個別の画面で開き、処理に集中できます。
@@ -55,7 +58,9 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 1つのスクリプトを個別の画面で開いて、その処理に集中できるよ。
+        text:
+          - span: {text: "1つのスクリプト", style: keyword}
+          - "を個別の画面で開いて、その処理に集中できるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 作品のタイトル・作者・説明を設定する
   summary: 作品情報にタイトル・作者・説明を記入し、保存用の名前を確認できます。
@@ -55,7 +58,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 作品情報にタイトル・作者・説明を書いて、保存用の名前も確かめられるよ。
+        text:
+          - "作品情報に"
+          - span: {text: "タイトル・作者・説明", style: keyword}
+          - "を書いて、"
+          - span: {text: "保存用の名前", style: keyword}
+          - "も確かめられるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

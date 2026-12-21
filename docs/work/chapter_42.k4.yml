@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 作品一覧を整理する
   summary: プロジェクト一覧で、作品の並び順・表示名・保存先を確認できます。
@@ -55,7 +58,9 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: プロジェクト一覧で、作品の並び順・表示名・保存先を確かめられるよ。
+        text:
+          - span: {text: "プロジェクト一覧", style: keyword}
+          - "で、作品の並び順・表示名・保存先を確かめられるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

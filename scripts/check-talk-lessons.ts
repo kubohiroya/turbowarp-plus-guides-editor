@@ -51,6 +51,14 @@ for (const item of index.lessons) {
             assert.ok(step.text && lesson.actors[step.actor]);
             for (const actor of ['pura', 'moko']) assert.ok(step.placement[actor]?.target);
             assert.deepEqual(step.placement.pura, step.placement.moko, item.file + ': companions must share an anchor');
+            if (step.figure) {
+                assert.ok(step.figure.alt && /^assets\/[A-Za-z0-9_-]+\.svg$/.test(step.figure.src));
+                const image = await readFile(path.join(output, step.figure.src), 'utf8');
+                assert.match(image, /<svg\b/);
+            }
+            if (step.textRuns) {
+                assert.equal(step.textRuns.map((run: any) => typeof run === 'string' ? run : run.span?.text ?? run.ruby.base).join(''), step.text);
+            }
             if (step.stamp) {assert.ok(step.stamp.alt); await readFile(path.join(output, step.stamp.src));}
             for (const link of step.links || []) {
                 references++;

@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 手元とGitHubを同期する
   summary: フェッチ（fetch）・プル（pull）・プッシュ（push）を使い分け、手元とGitHubの履歴を同期できます。
@@ -55,7 +58,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: フェッチ（fetch）・プル（pull）・プッシュ（push）を使い分けて、手元とGitHubの履歴を同期できるよ。
+        text:
+          - span: {text: "フェッチ（fetch）", style: keyword}
+          - "・"
+          - span: {text: "プル（pull）", style: keyword}
+          - "・"
+          - span: {text: "プッシュ（push）", style: keyword}
+          - "を使い分けて、手元とGitHubの履歴を同期できるよ。"
+        figure:
+          asset: figure_chapter_49
+          alt: "手元とGitHubを同期する：fetch：遠隔の履歴を取得 → pull：取得して手元に統合 → push：手元の履歴を送る"
+          caption: "手元とGitHubを同期する"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -117,6 +130,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_49:
+    kind: image
+    file: figures/chapter-49.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

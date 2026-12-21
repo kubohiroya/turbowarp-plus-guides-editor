@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 実行画面の表示方法を切り替える
   summary: 作品の実行画面を開き、コードと見比べられます。
@@ -55,7 +58,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 作品の実行画面を開いて、コードと見比べられるよ。
+        text:
+          - "作品の"
+          - span: {text: "実行画面", style: keyword}
+          - "を開いて、コードと見比べられるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

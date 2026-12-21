@@ -5,6 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import YAML from 'yaml';
+import {parseFragment} from 'parse5';
 import {createHash} from 'node:crypto';
 import {unzipSync, strFromU8} from 'fflate';
 import {readCourse, lessonManifest, sectionIds, combineCourse} from '../scripts/lesson-dsl.ts';
@@ -252,4 +253,65 @@ test('intro dialogue uses specific questions and takeaways rather than template 
     assert.equal(explanation.actor, 'pura');
     assert.equal(explanation.stamp.src, 'assets/editor-screen-annotated.svg');
     assert.ok(explanation.links.some(link => link.url === explanation.stamp.src));
+});
+
+test('inline figures and emphasis preserve all 56 editorially reviewed source documents', async () => {
+    if (course.id !== 'intro') return;
+    const baseline = await readJSON('verification/editorial-baseline-46.json');
+    const {document: combined} = combineCourse(course, lessons);
+    assert.equal(Object.keys(baseline.hashes).length, 56);
+    let figures = 0, spans = 0;
+    for (const {entry, document, manifest} of lessons) {
+        const plain = structuredClone(document);
+        delete plain.inlineStyles;
+        for (const [id, asset] of Object.entries(plain.assets) as [string, any][]) {
+            if (asset.kind === 'image') delete plain.assets[id];
+        }
+        for (const [scene, actions] of Object.entries(plain.scenes) as [string, any[]][]) {
+            for (const action of actions) {
+                const say = action['Pura.say'] ?? action['Moko.say'];
+                if (!say) continue;
+                const step = manifest.sections.find(s => s.id === scene)!.steps.find(s => s.id === say.stableId)!;
+                if (Array.isArray(say.text)) {
+                    spans += say.text.filter(run => run.span).length;
+                    say.text = say.text.map(run => typeof run === 'string' ? run : run.span?.text ?? run.ruby.base).join('');
+                    assert.equal(step.text, say.text);
+                }
+                if (say.figure) {
+                    figures++;
+                    const asset = document.assets[say.figure.asset];
+                    const bytes = await readFile(path.join(root, 'story', path.dirname(entry.source), asset.file));
+                    assert.deepEqual(await readFile(path.join(root, 'docs/talk-lessons', step.figure.src)), bytes);
+                    assert.equal(combined.assets[say.figure.asset].file, path.posix.join(path.posix.dirname(entry.source), asset.file));
+                    // Interactive figures must be self-contained safe SVGs, unlike
+                    // the separate feature-guide screenshot (which embeds a PNG).
+                    const svg = bytes.toString('utf8');
+                    assert.ok(bytes.length <= 1024 * 1024);
+                    assert.doesNotMatch(svg, /<!DOCTYPE|<!ENTITY|<\?xml-stylesheet/i);
+                    const nodes: any[] = parseFragment(svg).childNodes.filter((n: any) => n.tagName);
+                    assert.equal(nodes.length, 1);
+                    assert.equal(nodes[0].tagName, 'svg');
+                    while (nodes.length) {
+                        const node = nodes.pop();
+                        assert.ok(!['script','foreignobject','iframe','object','embed','link','style','animate','set','animatetransform','animatemotion'].includes(node.tagName?.toLowerCase()), entry.id);
+                        for (const attr of node.attrs ?? []) {
+                            const name = attr.name.toLowerCase(), value = attr.value.trim();
+                            assert.ok(!name.startsWith('on') && name !== 'src' &&
+                                (name !== 'href' || value.startsWith('#')) &&
+                                !/@import|url\(\s*['"]?(?!#)/i.test(value), `${entry.id}: unsafe ${name}`);
+                        }
+                        nodes.push(...(node.childNodes ?? []));
+                    }
+                    if (entry.id === 'chapter_03') {
+                        assert.match(svg, /Plus標準配置の模式図/);
+                        assert.equal(step.stamp.src, 'assets/editor-screen-annotated.svg');
+                    }
+                    delete say.figure;
+                }
+            }
+        }
+        assert.equal(sha(JSON.stringify(plain)), baseline.hashes[entry.id], entry.id + ': editorial text or operation changed');
+    }
+    assert.equal(figures, 28);
+    assert.equal(spans, 91);
 });

@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 作品をSB3やHTMLで配る
   summary: 編集用のSB3と、遊ぶためのHTMLを用途に合わせて書き出せます。
@@ -55,7 +58,15 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 編集用のSB3と、遊ぶためのHTMLを、使い道に合わせて書き出せるよ。
+        text:
+          - span: {text: "編集用のSB3", style: keyword}
+          - "と、"
+          - span: {text: "遊ぶためのHTML", style: keyword}
+          - "を、使い道に合わせて書き出せるよ。"
+        figure:
+          asset: figure_chapter_41
+          alt: "作品をSB3やHTMLで配る：SB3：編集を続ける → HTML：遊ぶために配る"
+          caption: "作品をSB3やHTMLで配る"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -117,6 +128,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_41:
+    kind: image
+    file: figures/chapter-41.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

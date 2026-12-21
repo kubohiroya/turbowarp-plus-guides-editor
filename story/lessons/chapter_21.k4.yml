@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 変数とリストの値を見る
   summary: 選択した対象の変数とリストについて、所属と現在の値を確認できます。
@@ -55,7 +58,16 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 選んだ対象の変数とリストについて、どこに属しているかと今の値を確かめられるよ。
+        text:
+          - "選んだ対象の"
+          - span: {text: "変数とリスト", style: keyword}
+          - "について、"
+          - span: {text: "どこに属しているか", style: keyword}
+          - "と今の値を確かめられるよ。"
+        figure:
+          asset: figure_chapter_21
+          alt: "変数とリストの値を見る：ステージ：グローバル変数 → スプライト：専用変数 → クローン：実行中の値"
+          caption: "変数とリストの値を見る"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -117,6 +129,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_21:
+    kind: image
+    file: figures/chapter-21.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

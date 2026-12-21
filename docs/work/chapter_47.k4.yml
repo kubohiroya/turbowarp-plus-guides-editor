@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: Gitのブランチで別の変更を試す
   summary: Gitのブランチで別の変更を試し、取り込む条件を決められます。
@@ -55,7 +58,14 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: Gitのブランチで別の変更を試して、取り込む条件を決められるよ。
+        text:
+          - "Gitの"
+          - span: {text: "ブランチ", style: keyword}
+          - "で別の変更を試して、取り込む条件を決められるよ。"
+        figure:
+          asset: figure_chapter_47
+          alt: "Gitのブランチで別の変更を試す：基準の履歴 → ブランチ：別の変更を試す → 確認して取り込むか判断"
+          caption: "Gitのブランチで別の変更を試す"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -117,6 +127,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_chapter_47:
+    kind: image
+    file: figures/chapter-47.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

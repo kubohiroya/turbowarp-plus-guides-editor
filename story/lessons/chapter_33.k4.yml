@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 素材と場面をプレビューする
   summary: 対応する編集画面で、画像・音・場面のプレビューを確認できます。
@@ -55,7 +58,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 対応する編集画面で、画像・音・場面のプレビューを確かめられるよ。
+        text:
+          - "対応する編集画面で、画像・音・場面の"
+          - span: {text: "プレビュー", style: keyword}
+          - "を確かめられるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
