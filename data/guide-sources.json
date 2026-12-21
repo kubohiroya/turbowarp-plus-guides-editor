@@ -3829,6 +3829,7 @@
     "turbowarp-plus-guides-kamishibai-authoring",
     "turbowarp-plus-guides-pair-programming",
     "turbowarp-plus-guides-playtesting",
+    "turbowarp-plus-guides-refactoring",
     "turbowarp-plus-guides-remix",
     "turbowarp-plus-guides-state-design",
     "turbowarp-plus-guides-vibe-coding"
@@ -4369,6 +4370,61 @@
             "blocks/",
             "search/#project-search",
             "testing/#workflow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refactoring",
+      "revision": "65c6c8cc76fa9a5d98bb89bf2fac545ac474ddaf",
+      "units": [
+        {
+          "id": "refactoring-baseline",
+          "title": "リファクタリング：先に確かめ方を用意する",
+          "references": [
+            "testing/#workflow"
+          ]
+        },
+        {
+          "id": "refactoring-rename",
+          "title": "リファクタリング：名前で意図を伝える",
+          "references": [
+            "sprites/#messages",
+            "sprites/#variable-pane"
+          ]
+        },
+        {
+          "id": "refactoring-extract",
+          "title": "リファクタリング：かたまりを取り出す",
+          "references": [
+            "sprites/#call-graph",
+            "sprites/#functions"
+          ]
+        },
+        {
+          "id": "refactoring-duplicate",
+          "title": "リファクタリング：まとめる重複・残す重複",
+          "references": [
+            "blocks/#duplicate-code",
+            "sprites/#functions"
+          ]
+        },
+        {
+          "id": "refactoring-move",
+          "title": "リファクタリング：持ち主へ移す",
+          "references": [
+            "search/#project-search",
+            "sprites/#variable-pane"
+          ]
+        },
+        {
+          "id": "refactoring-steps",
+          "title": "リファクタリング：小さく記録して進める",
+          "references": [
+            "git/#block-diff",
+            "github/#commit",
+            "search/#project-search",
+            "sprites/#messages"
           ]
         }
       ]
