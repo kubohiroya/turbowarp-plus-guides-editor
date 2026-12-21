@@ -100,7 +100,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     await writeFile(path.join(root, 'docs/glossary.html'), glossaryPage(glossary, analysis, unitHref, chapterOf, style, guide));
     for (const page of guide) await writeFile(page.file, linkGuidePage(page, analysis, page.page ? '../../glossary.html' : '../glossary.html'));
     await writeFile(path.join(root, 'docs/work', course.legacyName + '-index.html'), page(course.title,
-        `<h1>${escape(course.title)}</h1>${instructions}<a data-catalog href="../talk-lessons/">単元ごとの会話と操作手順</a><ol>${workLinks}</ol><a data-project="${course.legacyName}-4.0.sb3" href="${editorHref(publicRoot + '/work/' + course.legacyName + '-4.0.sb3')}">全単元を続けて開く</a>`));
+        `<h1>${escape(course.title)}</h1>${instructions}<a data-catalog href="../talk-lessons/">単元ごとの会話と操作手順</a><ol>${workLinks}</ol><a data-project="${course.legacyName}-4.0.sb3" href="${editorHref(publicRoot + '/work/' + course.legacyName + '-4.0.sb3')}">${course.id === 'intro' ? '講座の進め方を開く（第1単元のみ）' : '全単元を続けて開く'}</a>`));
     if (course.id === 'intro') {
         await writeFile(path.join(output, 'specialists.html'), page('プラとモコの専門講座', `<h1>${catalog}</h1><p>すべての単元を、プラとモコの会話と練習で学べます。</p><a data-catalog href="index.html">入門56単元へ</a>` + courses.map((c: any) => `<article><h2>${escape(c.title)}</h2><p>${escape(c.summary)}</p><a data-course="${escape(c.id)}" href="https://kubohiroya.github.io/turbowarp-plus-guides-${c.id}/talk-lessons/">${c.blockUnits ? '第1〜' + c.units + '単元　入門編' : c.units + '単元の会話を選ぶ'}</a>${c.blockUnits ? '　<a href="https://kubohiroya.github.io/turbowarp-plus-guides-' + escape(c.id) + '/blocks/">第' + (c.units + 1) + '〜' + (c.units + c.blockUnits) + '単元　ブロック台本編</a>' : ''}</article>`).join('')));
     } else {

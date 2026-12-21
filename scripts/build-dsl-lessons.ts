@@ -102,15 +102,18 @@ export async function buildDslLessons() {
     const {buildDsl4RuntimeComponent, createDsl4ProductionSourceFrontend, dsl4CliDefaultLimits} =
         await import(pathToFileURL(path.join(appRoot, 'dist/builder/index.js')).href);
     const schema = JSON.parse(await readFile(path.join(appRoot, 'schema/dsl-4.schema.json'), 'utf8'));
-    const combined = combineCourse(course, lessons);
-    const combinedSource = '# 各単元の story/lessons/*.k4.yml から生成した通し台本。作品内では直接編集できます。\n' +
+    // Keep the original launch URL and unit-prefixed scene IDs for the help panel.
+    const launchLessons = course.id === 'intro' ? lessons.slice(0, 1) : lessons;
+    const combined = combineCourse(course, launchLessons);
+    if (course.id === 'intro') combined.document.variables.summary = launchLessons[0].manifest.summary;
+    const combinedSource = '# story/lessons/*.k4.yml から生成した台本。作品内では直接編集できます。\n' +
         YAML.stringify(combined.document, {lineWidth: 0, aliasDuplicateObjects: false});
     await writeFile(path.join(storyRoot, course.legacyName + '.k4.yml'), combinedSource);
     await mkdir(output, {recursive: true});
     const jobs = [...lessons.map(lesson => ({name: lesson.entry.id, sourcePath: lesson.entry.source, source: lesson.source,
         document: lesson.document, waits: lesson.presentation.operationWaits, lessons: [lesson], combined: false})),
     {name: course.legacyName, sourcePath: course.legacyName + '.k4.yml', source: combinedSource,
-        document: combined.document, waits: combined.waits, lessons, combined: true}];
+        document: combined.document, waits: combined.waits, lessons: launchLessons, combined: true}];
     const records = [];
     for (const job of jobs) {
         const files: Record<string, Uint8Array> = unzipSync(base);
