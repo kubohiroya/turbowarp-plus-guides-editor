@@ -25,6 +25,10 @@
           "id": "want",
           "actor": "moko",
           "text": "「星を少し増やしたよ」って、どこが変わったの？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,6 +48,10 @@
           "id": "clarify",
           "actor": "pura",
           "text": "変更したブロックだけでなく、変更していない条件も確認したい？",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,6 +67,10 @@
           "id": "answer",
           "actor": "moko",
           "text": "うん。星の数は増やしたけれど、間隔は変えていないことも確かめたい。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,6 +92,10 @@
           "id": "capability",
           "actor": "pura",
           "text": "Gitの変更をブロックの差分で読んで、変えた値や処理を確かめられるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -115,6 +131,10 @@
           "id": "example",
           "actor": "pura",
           "text": "ファイルの文字や識別子（ブロックや変数を見分けるための名前や記号）を見比べなくても、ブロックの形のまま、個数が5から6に変わった場所を探せるんだ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "point": {
             "block": "call",
             "input": "count"
@@ -134,6 +154,10 @@
           "id": "how",
           "actor": "moko",
           "text": "変更したブロックと値をGitの差分で読むには？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -155,6 +179,10 @@
           "id": "prepare",
           "actor": "pura",
           "text": "Git管理された練習用の作品フォルダを使おう。なければ機能ガイドの差分例を見てね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -170,6 +198,10 @@
           "id": "entry",
           "actor": "pura",
           "text": "コミットは、変更をGitの履歴に1つの記録として残すことだよ。ブランチは今の版を保ったまま別の変更を試すための作業の流れで、mainは基本になるブランチの名前。「ローカル Git」は、手元の変更と履歴を確かめてコミットするパネルなんだ。ブランチのボタン「main ▾」から「ローカル Git を開く」を選び、「保存のコミット」でスプライトの「コード」を選ぼう。ブロックの差分が見られるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -195,6 +227,10 @@
           "id": "try",
           "actor": "moko",
           "text": "星の個数が5→6になって、間隔は60のまま変わっていない。この変更を一言で説明してみるね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "point": {
             "block": "call",
             "input": "gap"
@@ -220,6 +256,10 @@
           "id": "check",
           "actor": "pura",
           "text": "「一度に出す星を1つ増やした」と言えるね。差分を読めると、変更の目的まで説明しやすいんだ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -235,6 +275,10 @@
           "id": "review",
           "actor": "moko",
           "text": "差分を見れば星の個数だけ変わって、間隔はそのままだと説明できるね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",

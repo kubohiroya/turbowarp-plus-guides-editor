@@ -10,18 +10,26 @@ export async function buildTalkAssets(root: string, course: any, lessons: any[])
     await mkdir(assets, {recursive: true});
     const hash = (bytes: Uint8Array) => createHash('md5').update(bytes).digest('hex');
     const zip = (files: any) => zipSync(files, {mtime: new Date(1980, 0, 1)});
-    for (const [actor, filename, name] of [['pura', 'pura-explain.png', 'プラ（講座）'], ['moko', 'moko-think.png', 'モコ（講座）']]) {
-        const image = await readFile(path.join(root, 'story/assets', filename));
-        const assetId = hash(image), width = image.readUInt32BE(16), height = image.readUInt32BE(20);
+    for (const [actor, name, initial] of [['Pura', 'プラ（講座）', 'Explain'], ['Moko', 'モコ（講座）', 'Think']]) {
+        const files: Record<string, Uint8Array> = {};
+        const costumes = [];
+        for (const pose of new Set([initial, 'Idle', 'Explain', 'Think', 'Celebrate', 'Surprise'])) {
+            const filename = actor.toLowerCase() + '-' + pose.toLowerCase() + '.png';
+            const image = await readFile(path.join(root, 'story/assets', filename));
+            const assetId = hash(image), md5ext = assetId + '.png';
+            files[md5ext] = image;
+            costumes.push({assetId, name: actor + pose, md5ext, dataFormat: 'png', bitmapResolution: 2,
+                rotationCenterX: image.readUInt32BE(16) / 2, rotationCenterY: image.readUInt32BE(20) / 2});
+            if (pose === initial || actor === 'Moko' && pose === 'Celebrate') await writeFile(path.join(assets, filename), image);
+        }
+        const first = costumes[0];
         const target = {isStage: false, name, variables: {}, lists: {}, broadcasts: {}, blocks: {}, comments: {},
-            currentCostume: 0, costumes: [{assetId, name, md5ext: assetId + '.png', dataFormat: 'png',
-                bitmapResolution: 2, rotationCenterX: width / 2, rotationCenterY: height / 2}], sounds: [], volume: 100,
-            visible: false, x: 0, y: 0, size: 18000 / Math.max(width, height), direction: 90,
+            currentCostume: 0, costumes, sounds: [], volume: 100,
+            visible: false, x: 0, y: 0, size: 9000 / Math.max(first.rotationCenterX, first.rotationCenterY), direction: 90,
             draggable: false, rotationStyle: "don't rotate"};
-        await copyFile(path.join(root, 'story/assets', filename), path.join(assets, filename));
-        await writeFile(path.join(assets, actor + '.sprite3'), zip({'sprite.json': strToU8(JSON.stringify(target)), [assetId + '.png']: image}));
+        files['sprite.json'] = strToU8(JSON.stringify(target));
+        await writeFile(path.join(assets, actor.toLowerCase() + '.sprite3'), zip(files));
     }
-    await copyFile(path.join(root, 'story/assets/moko-celebrate.png'), path.join(assets, 'moko-celebrate.png'));
     for (const {entry, document} of lessons) {
         for (const [id, asset] of Object.entries(document.assets) as [string, any][]) {
             if (asset.kind !== 'image') continue;

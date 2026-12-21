@@ -25,6 +25,10 @@
           "id": "want",
           "actor": "moko",
           "text": "保存したのに「コミット」も必要なの？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,6 +48,10 @@
           "id": "clarify",
           "actor": "pura",
           "text": "保存済みの変更を全部記録する？ 今回の目的に合う変更だけ残す？",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,6 +67,10 @@
           "id": "answer",
           "actor": "moko",
           "text": "星を出すブロックの個数を5から6に変えたから、まずその変更だけ記録したい。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,6 +92,10 @@
           "id": "capability",
           "actor": "pura",
           "text": "変更内容と作者を確かめて、目的ごとにローカルのGit履歴へ記録できるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -115,6 +131,10 @@
           "id": "example",
           "actor": "pura",
           "text": "「Gで出す星の個数を5から6に変更」のように、コードの何を変えたか書こう。実行中に今いくつ見えるかは、別に動かして確かめよう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "point": {
             "block": "call",
             "input": "count"
@@ -134,6 +154,10 @@
           "id": "how",
           "actor": "moko",
           "text": "二つの修正を別々に記録するには、どう選ぶの？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -155,6 +179,10 @@
           "id": "prepare",
           "actor": "pura",
           "text": "Git管理された練習用コピーで、保存済みの変更と記録したい変更を確認しよう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -170,6 +198,10 @@
           "id": "entry",
           "actor": "pura",
           "text": "ブランチのボタン「main ▾」から「ローカル Git を開く」→「保存のコミット」を開くよ。記録する変更にチェックを付けて、「コミットメッセージ」（何を変えたかの説明文）を書いたら「コミット」を押そう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -211,6 +243,10 @@
           "id": "try",
           "actor": "moko",
           "text": "星の数の修正とREADMEの誤字修正があるね。星の変更だけの履歴に含めるのはどっちかな？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -232,6 +268,10 @@
           "id": "check",
           "actor": "pura",
           "text": "星の変更だけを選んで記録しよう。作者の名前とメールは、選んでいるアカウントかGitの設定から入るよ。プッシュ（push：手元の履歴をGitHubへ送ること）すると、公開されることがあるんだ。メールはGitHubのnoreplyアドレスにすると安心だね。これは本当のメールの代わりにGitHubが用意する、返信を受け付けないアドレスだよ。コミットとプッシュは別の操作なんだ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -247,6 +287,10 @@
           "id": "review",
           "actor": "moko",
           "text": "一つの目的に関係する変更を選び、内容が伝わるメッセージで記録するんだね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
