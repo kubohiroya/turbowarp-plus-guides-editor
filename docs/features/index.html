@@ -25,6 +25,7 @@
 <dt><dfn data-glossary id="dfn-github-pages"><a class="term" data-glossary href="../glossary.html#term-github-pages" title="索引：GitHub Pages">GitHub Pages</a></dfn></dt><dd><dfn data-glossary id="dfn-github"><a class="term" data-glossary href="../glossary.html#term-github" title="索引：GitHub">GitHub</a></dfn>に置いたファイルをWebサイトとして公開するGitHubの仕組みです。<dfn data-glossary id="dfn-published-editor"><a class="term" data-glossary href="../glossary.html#term-published-editor" title="索引：公開版とGitHub接続付きのエディター">公開版</a></dfn>のエディターはここから配信しています。</dd>
 <dt>公開版</dt><dd>GitHub Pagesで公開しているWeb版のエディターです。</dd>
 <dt>GitHub接続付きのエディター</dt><dd>GitHubへの接続先を設定したWeb版や、対応する<dfn data-glossary id="dfn-desktop"><a class="term" data-glossary href="../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a></dfn>版のエディターです。GitHubと同期する操作は、このエディターで使えます。</dd>
+<dt><dfn data-glossary id="dfn-host"><a class="term" data-glossary href="../glossary.html#term-host" title="索引：ホスト">ホスト</a></dfn></dt><dd>エディターを動かしている環境（Web版のブラウザーや、パソコンに入れて使うアプリ）です。使える機能はホストによって違うことがあります。</dd>
 <dt>Desktop</dt><dd>パソコンにインストールして使うエディター（Desktop版）です。ブラウザーで開くWeb版と区別して呼びます。</dd>
 </dl>
 <h3>Scratchの基本</h3>
@@ -39,6 +40,7 @@
 <dt>コード</dt><dd>スプライトやステージが持つスクリプトの集まりで、作品の動きを決めるプログラムです。</dd>
 <dt><dfn data-glossary id="dfn-hat-block"><a class="term" data-glossary href="../glossary.html#term-hat-block" title="索引：ハット（ハットブロック）">ハット</a></dfn></dt><dd>スクリプトの先頭に置き、いつ動き始めるかを決めるブロックです（「<dfn data-glossary id="dfn-green-flag"><a class="term" data-glossary href="../glossary.html#term-green-flag" title="索引：緑の旗">緑の旗</a></dfn>が押されたとき」など）。</dd>
 <dt>緑の旗</dt><dd>作品を動かし始めるボタンです。</dd>
+<dt><dfn data-glossary id="dfn-string"><a class="term" data-glossary href="../glossary.html#term-string" title="索引：文字列">文字列</a></dfn></dt><dd>文字を並べたひとまとまりのデータです。数ではなく文字として扱われます。</dd>
 <dt><dfn data-glossary id="dfn-variable"><a class="term" data-glossary href="../glossary.html#term-variable" title="索引：変数">変数</a></dfn></dt><dd>数や文字を入れておき、後で読み出したり変えたりできる入れ物です。</dd>
 <dt><dfn data-glossary id="dfn-list"><a class="term" data-glossary href="../glossary.html#term-list" title="索引：リスト">リスト</a></dfn></dt><dd>いくつもの値を順番に並べて入れておける入れ物です。</dd>
 <dt><dfn data-glossary id="dfn-function"><a class="term" data-glossary href="../glossary.html#term-function" title="索引：関数">関数</a></dfn></dt><dd>いくつかのブロックをまとめて名前を付けた自作のブロックです。Scratchでは「ブロック<dfn data-glossary id="dfn-definition"><a class="term" data-glossary href="../glossary.html#term-definition" title="索引：定義（関数の定義）">定義</a></dfn>」と呼びます。</dd>
@@ -46,19 +48,25 @@
 <dt><dfn data-glossary id="dfn-argument"><a class="term" data-glossary href="../glossary.html#term-argument" title="索引：引数">引数</a></dfn></dt><dd>ブロックを使うときに渡す値を入れる欄です。</dd>
 <dt><dfn data-glossary id="dfn-message"><a class="term" data-glossary href="../glossary.html#term-message" title="索引：メッセージ（送る・受け取る）">メッセージ</a></dfn></dt><dd>スプライトやステージの間で合図を送り、受け取ったスクリプトを動かす仕組みです。</dd>
 <dt><dfn data-glossary id="dfn-sprite-clone"><a class="term" data-glossary href="../glossary.html#term-sprite-clone" title="索引：クローン（スプライトの分身）">クローン</a></dfn></dt><dd>作品の実行中に作る、スプライトの分身です。</dd>
-<dt><dfn data-glossary id="dfn-extension"><a class="term" data-glossary href="../glossary.html#term-extension" title="索引：拡張（拡張機能）">拡張</a></dfn></dt><dd>ペンや音楽のように、作品に追加して使うブロックのまとまりです（拡張機能とも呼びます）。</dd>
-<dt><dfn data-glossary id="dfn-catalog"><a class="term" data-glossary href="../glossary.html#term-catalog" title="索引：カタログ">カタログ</a></dfn></dt><dd>追加できる拡張やフォントを選ぶための一覧です。</dd>
+<dt><dfn data-glossary id="dfn-extension"><a class="term" data-glossary href="../glossary.html#term-extension" title="索引：拡張機能">拡張機能</a></dfn></dt><dd>ペンや音楽のように、作品に追加して使うブロックのまとまりです。<dfn data-glossary id="dfn-screen-layout"><a class="term" data-glossary href="../glossary.html#term-screen-layout" title="索引：画面配置（Plus標準配置・Scratch配置）">Scratch配置</a></dfn>ではブロック<dfn data-glossary id="dfn-palette"><a class="term" data-glossary href="../glossary.html#term-palette" title="索引：パレット（ブロックパレット）">パレット</a></dfn>左下の「拡張機能を追加」ボタン、Plus標準配置では横型パレット末尾の ▼ の「機能拡張を追加」から追加します。</dd>
+<dt><dfn data-glossary id="dfn-catalog"><a class="term" data-glossary href="../glossary.html#term-catalog" title="索引：カタログ">カタログ</a></dfn></dt><dd>追加できる拡張機能やフォントを選ぶための一覧です。</dd>
 <dt><dfn data-glossary id="dfn-addon"><a class="term" data-glossary href="../glossary.html#term-addon" title="索引：アドオン">アドオン</a></dfn></dt><dd>エディターに機能を足す追加部品です。作品ではなくエディターの側に入ります。</dd>
 </dl>
 <h3>画面</h3>
 <dl>
-<dt><dfn data-glossary id="dfn-screen-layout"><a class="term" data-glossary href="../glossary.html#term-screen-layout" title="索引：画面配置（Plus標準配置・Scratch配置）">Plus標準配置</a></dfn>とScratch配置</dt><dd>エディター全体の並べ方です。このガイドの手順はPlus標準配置を基準にしています。Scratch配置はScratchに近い並べ方です。</dd>
+<dt>Plus標準配置とScratch配置</dt><dd>エディター全体の並べ方です。このガイドの手順はPlus標準配置を基準にしています。Scratch配置はScratchに近い並べ方です。</dd>
 <dt><dfn data-glossary id="dfn-menu-bar"><a class="term" data-glossary href="../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a></dfn></dt><dd>画面のいちばん上の横長の帯です。ファイルや編集などのメニューが並びます。</dd>
 <dt><dfn data-glossary id="dfn-run-screen"><a class="term" data-glossary href="../glossary.html#term-run-screen" title="索引：実行画面">実行画面</a></dfn></dt><dd>作品を動かして表示するステージの画面です。</dd>
 <dt><dfn data-glossary id="dfn-edit-panel"><a class="term" data-glossary href="../glossary.html#term-edit-panel" title="索引：編集パネル">編集パネル</a></dfn></dt><dd>選んだスプライトやステージのコード・コスチューム・音を編集する区画です。</dd>
-<dt><dfn data-glossary id="dfn-palette"><a class="term" data-glossary href="../glossary.html#term-palette" title="索引：パレット（ブロックパレット）">パレット</a></dfn></dt><dd>使えるブロックが並び、作業する場所へドラッグして取り出す場所です。</dd>
+<dt>パレット</dt><dd>使えるブロックが並び、作業する場所へドラッグして取り出す場所です。</dd>
 <dt><dfn data-glossary id="dfn-category"><a class="term" data-glossary href="../glossary.html#term-category" title="索引：カテゴリ">カテゴリ</a></dfn></dt><dd>「動き」「見た目」のように、ブロックを種類ごとに色分けしたまとまりです。</dd>
-<dt><dfn data-glossary id="dfn-workspace"><a class="term" data-glossary href="../glossary.html#term-workspace" title="索引：作業領域">作業領域</a></dfn></dt><dd>ブロックを置いてスクリプトを組み立てる広い場所です（<dfn data-glossary id="dfn-code-area"><a class="term" data-glossary href="../glossary.html#term-code-area" title="索引：コード領域">コード領域</a></dfn>とも呼びます）。</dd>
+<dt><dfn data-glossary id="dfn-workspace"><a class="term" data-glossary href="../glossary.html#term-workspace" title="索引：作業領域">作業領域</a></dfn></dt><dd>メニューバーの下で、編集パネルや実行画面を並べて作業する部分全体です。境界を動かしたり、分割したりできます。</dd>
+<dt><dfn data-glossary id="dfn-code-area"><a class="term" data-glossary href="../glossary.html#term-code-area" title="索引：コード領域">コード領域</a></dfn></dt><dd>編集パネルの「コード」タブで、ブロックを置いてスクリプトを組み立てる場所です。何もないところを「空白部分」と呼びます。</dd>
+<dt><dfn data-glossary id="dfn-sprite-list"><a class="term" data-glossary href="../glossary.html#term-sprite-list" title="索引：スプライト一覧">スプライト一覧</a></dfn></dt><dd>作品のスプライトとステージが並ぶ一覧です。スプライトやステージは1つずつ四角い<dfn data-glossary id="dfn-tile"><a class="term" data-glossary href="../glossary.html#term-tile" title="索引：タイル">タイル</a></dfn>で表示され、ここで編集するものを選びます。</dd>
+<dt><dfn data-glossary id="dfn-focus"><a class="term" data-glossary href="../glossary.html#term-focus" title="索引：フォーカス">フォーカス</a></dfn></dt><dd>キーボードからの入力を受け付ける状態です。文字の入力欄にフォーカスがあると、キー操作は文字の入力になります。</dd>
+<dt><dfn data-glossary id="dfn-replace"><a class="term" data-glossary href="../glossary.html#term-replace" title="索引：置換">置換</a></dfn></dt><dd>見つけた文字や値を、別の文字や値に置き換えることです。</dd>
+<dt><dfn data-glossary id="dfn-drawer"><a class="term" data-glossary href="../glossary.html#term-drawer" title="索引：ドロワー">ドロワー</a></dfn></dt><dd>画面の左側に<dfn data-glossary id="dfn-stage-drawer"><a class="term" data-glossary href="../glossary.html#term-stage-drawer" title="索引：引出し（実行画面）">引き出し</a></dfn>て、スプライト一覧などを表示する領域です。</dd>
+<dt>引出し</dt><dd>実行画面を、編集パネルの横に引き出して表示する領域です（「引出しで表示」）。</dd>
 </dl>
 <h3>保存と共同での開発</h3>
 <dl>
@@ -76,14 +84,15 @@
 <dt><dfn data-glossary id="dfn-pull-request"><a class="term" data-glossary href="../glossary.html#term-pull-request" title="索引：PR（プルリクエスト）">PR</a></dfn></dt><dd>プルリクエストの略です。ブランチの変更を本流へ取り込む前に、内容を見てもらうための依頼です。</dd>
 <dt><dfn data-glossary id="dfn-merge"><a class="term" data-glossary href="../glossary.html#term-merge" title="索引：マージ">マージ</a></dfn></dt><dd>ブランチの変更を別のブランチに取り込むことです。</dd>
 <dt><dfn data-glossary id="dfn-issue"><a class="term" data-glossary href="../glossary.html#term-issue" title="索引：Issue">Issue</a></dfn></dt><dd>GitHubで、やりたいことや不具合を1件ずつ書き留めて話し合う場所です。</dd>
+<dt><dfn data-glossary id="dfn-readme"><a class="term" data-glossary href="../glossary.html#term-readme" title="索引：README">README</a></dfn></dt><dd>作品やリポジトリの説明を書いたファイルです。GitHubではリポジトリの最初のページに表示されます。</dd>
 <dt><dfn data-glossary id="dfn-test"><a class="term" data-glossary href="../glossary.html#term-test" title="索引：テスト">テスト</a></dfn></dt><dd>作品が期待どおりに動くかを、決めた手順で確かめることです。Plusではテスト用のスクリプトを作品の中に書けます。</dd>
 <dt><dfn data-glossary id="dfn-html"><a class="term" data-glossary href="../glossary.html#term-html" title="索引：HTML">HTML</a></dfn></dt><dd>Webページを書くための形式です。作品をHTMLにすると、エディターなしでブラウザーだけで遊べます。</dd>
 </dl>
 </section>
 <section id="about">
 <p><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja">日本語でエディターを開く</a> · <a href="sb3-compatibility.md">Scratch・TurboWarpのSB3互換性と機能一覧（Markdown）</a> · <a href="images/capture.json">掲載画面の撮影条件</a> · <a href="../glossary.html">用語索引</a></p>
-<p><a class="term" data-glossary href="../glossary.html#term-scratch" title="索引：Scratch">Scratch</a> 3と標準TurboWarpで保存した<a class="term" data-glossary href="../glossary.html#term-sb3" title="索引：SB3">SB3</a>は、どちらも<a class="term" data-glossary href="../glossary.html#term-turbowarp-plus" title="索引：TurboWarp Plus">TurboWarp Plus</a> Editorで開けます。Plusがエディターに組み込んだ機能の一部は、作品が読み込む<a class="term" data-glossary href="../glossary.html#term-extension" title="索引：拡張（拡張機能）">拡張</a>（ScratchやTurboWarpの拡張）や、その拡張用のデータがないと使えません。</p>
-<p class="guide-note">利用できる操作は配置・ブラウザー・対応拡張によって異なります。「開発中」「試作」の項目は本文に記した範囲で利用してください。2026年11月27日の増補で実装と接続を照合しました。図<a class="term" data-glossary href="../glossary.html#term-version" title="索引：版">版</a>の撮影条件と照合元、エディターに含まれる<a class="term" data-glossary href="../glossary.html#term-addon" title="索引：アドオン">アドオン</a>や<a class="term" data-glossary href="../glossary.html#term-catalog" title="索引：カタログ">カタログ</a>の一覧は<a href="feature-map/">機能索引と利用条件</a>から確認できます。</p>
+<p><a class="term" data-glossary href="../glossary.html#term-scratch" title="索引：Scratch">Scratch</a> 3と標準TurboWarpで保存した<a class="term" data-glossary href="../glossary.html#term-sb3" title="索引：SB3">SB3</a>は、どちらも<a class="term" data-glossary href="../glossary.html#term-turbowarp-plus" title="索引：TurboWarp Plus">TurboWarp Plus</a> Editorで開けます。Plusがエディターに組み込んだ機能の一部は、作品が読み込む<a class="term" data-glossary href="../glossary.html#term-extension" title="索引：拡張機能">拡張機能</a>（ScratchやTurboWarpの拡張機能）や、その拡張機能用のデータがないと使えません。</p>
+<p class="guide-note">利用できる操作は配置・ブラウザー・対応する拡張機能によって異なります。「開発中」「試作」の項目は本文に記した範囲で利用してください。2026年11月27日の増補で実装と接続を照合しました。図<a class="term" data-glossary href="../glossary.html#term-version" title="索引：版">版</a>の撮影条件と照合元、エディターに含まれる<a class="term" data-glossary href="../glossary.html#term-addon" title="索引：アドオン">アドオン</a>や<a class="term" data-glossary href="../glossary.html#term-catalog" title="索引：カタログ">カタログ</a>の一覧は<a href="feature-map/">機能索引と利用条件</a>から確認できます。</p>
 <p><strong>今回の照合先は公開Web版 0.4.6（<code>25655d4</code>）です。</strong> 手順は<a class="term" data-glossary href="../glossary.html#term-screen-layout" title="索引：画面配置（Plus標準配置・Scratch配置）">Plus標準配置</a>を基準にしています。図版はそれぞれの撮影時点の画面です。</p>
 </section>
 <nav class="page-toc" aria-label="やりたいことから探す"><h2 id="quick-start">やりたいことから探す</h2><ol>
@@ -104,27 +113,27 @@
 <h2 id="contents">分野別の目次</h2>
 <div class="topic-cards">
 <section class="topic-card" id="topic-open">
-<h3><a href="open/">1. 作品を開き、拡張を準備する</a></h3>
-<p>新規作成とSB3の読み込み、読み込みの経過、拡張の追加と実行前の確認、診断。</p>
+<h3><a href="open/">1. 作品を開き、拡張機能を準備する</a></h3>
+<p>新規作成とSB3の読み込み、読み込みの経過、拡張機能の追加と実行前の確認、診断。</p>
 <ol>
 <li><a href="open/#start">作品を新しく作る・SB3を開く</a></li>
 <li><a href="open/#loading">読み込みの経過を確かめる</a></li>
-<li><a href="open/#extensions">カタログから拡張を追加する</a></li>
-<li><a href="open/#review">作品を開く前に拡張の実行条件を確認する</a></li>
-<li><a href="open/#retry">拡張の取得に失敗したとき</a></li>
+<li><a href="open/#extensions">カタログから拡張機能を追加する</a></li>
+<li><a href="open/#review">作品を開く前に拡張機能の実行条件を確認する</a></li>
+<li><a href="open/#retry">拡張機能の取得に失敗したとき</a></li>
 <li><a href="open/#project-diagnostics">作品が開けないときに診断を読む</a></li>
 <li><a href="open/#project-catalog">プロジェクト一覧で作品を管理する</a></li>
 </ol>
 </section>
 <section class="topic-card" id="topic-screen">
 <h3><a href="screen/">2. 画面の構成とメニュー</a></h3>
-<p>メニューバーと左端のアクティビティバー、TurboWarp Plusメニュー、ファイル・編集メニュー、右上の拡張ボタン、配置。</p>
+<p>メニューバーと左端のアクティビティバー、TurboWarp Plusメニュー、ファイル・編集メニュー、右上の拡張機能のボタン、配置。</p>
 <ol>
 <li><a href="screen/#menu-bar">最上段のメニューバー</a></li>
 <li><a href="screen/#plus-menu">TurboWarp Plusメニュー</a></li>
 <li><a href="screen/#file-menu">ファイルメニュー</a></li>
 <li><a href="screen/#edit-menu">編集メニューとショートカット</a></li>
-<li><a href="screen/#extension-controls">右上の拡張ボタンとデバッガー</a></li>
+<li><a href="screen/#extension-controls">右上の拡張機能のボタンとデバッガー</a></li>
 <li><a href="screen/#layout">Plus標準配置とScratch配置を使い分ける</a></li>
 <li><a href="screen/#target-undo">対象ごとの取り消し履歴</a></li>
 <li><a href="screen/#sprite-restore">複数の削除済みスプライトを復元する</a></li>
@@ -186,7 +195,7 @@
 <li><a href="blocks/#script-selection">複数スクリプトをまとめて操作する</a></li>
 <li><a href="blocks/#argument-text">長文・複数行の引数を編集する</a></li>
 <li><a href="blocks/#clean-up-comments">コメントを含めて整理する</a></li>
-<li><a href="blocks/#palette-add-extension">パレットから拡張を追加する</a></li>
+<li><a href="blocks/#palette-add-extension">パレットから拡張機能を追加する</a></li>
 <li><a href="blocks/#copy-palette-groups">コピー先で使うブロックグループを表示する</a></li>
 </ol>
 </section>
@@ -200,14 +209,14 @@
 </ol>
 </section>
 <section class="topic-card" id="topic-documents">
-<h3><a href="documents/">8. 拡張のデータと文書を編集する</a></h3>
+<h3><a href="documents/">8. 拡張機能のデータと文書を編集する</a></h3>
 <p>フォーム編集、外部YAMLと作品内文書、YAMLタブ、素材と場面のプレビュー。</p>
 <ol>
-<li><a href="documents/#forms">ブロックの値をフォームで編集する</a> <span class="badge">一部の拡張で利用可能</span></li>
-<li><a href="documents/#documents">外部YAMLと作品内の文書・ブロックを使い分ける</a> <span class="badge">一部の拡張で利用可能</span></li>
-<li><a href="documents/#yaml-tabs">作品内YAMLをタブに開いてコードと並べる</a> <span class="badge">一部の拡張で利用可能</span></li>
-<li><a href="documents/#asset-preview">素材を見たり再生したりして選ぶ</a> <span class="badge">一部の拡張で利用可能</span></li>
-<li><a href="documents/#runtime">場面や動作をプレビューしてから反映する</a> <span class="badge">一部の拡張で利用可能</span></li>
+<li><a href="documents/#forms">ブロックの値をフォームで編集する</a> <span class="badge">一部の拡張機能で利用可能</span></li>
+<li><a href="documents/#documents">外部YAMLと作品内の文書・ブロックを使い分ける</a> <span class="badge">一部の拡張機能で利用可能</span></li>
+<li><a href="documents/#yaml-tabs">作品内YAMLをタブに開いてコードと並べる</a> <span class="badge">一部の拡張機能で利用可能</span></li>
+<li><a href="documents/#asset-preview">素材を見たり再生したりして選ぶ</a> <span class="badge">一部の拡張機能で利用可能</span></li>
+<li><a href="documents/#runtime">場面や動作をプレビューしてから反映する</a> <span class="badge">一部の拡張機能で利用可能</span></li>
 </ol>
 </section>
 <section class="topic-card" id="topic-reuse">
@@ -220,13 +229,13 @@
 </section>
 <section class="topic-card" id="topic-save">
 <h3><a href="save/">10. 保存して配布する</a></h3>
-<p>プロジェクトの保存とコピーの保存、復元ポイント、作品情報、URI、拡張と素材の格納方式、書き出し。</p>
+<p>作品の保存とコピーの保存、復元ポイント、作品情報、URI、拡張機能と素材の格納方式、書き出し。</p>
 <ol>
-<li><a href="save/#save">プロジェクトの保存とコピーの保存を使い分ける</a></li>
+<li><a href="save/#save">作品の保存とコピーの保存を使い分ける</a></li>
 <li><a href="save/#restore-points">復元ポイントから作品を戻す</a></li>
 <li><a href="save/#project-properties">作品情報を記入してSB3に保存する</a></li>
 <li><a href="save/#project-uri">作品のURIを指定してキャッシュを分ける</a></li>
-<li><a href="save/#storage">拡張コードの格納方式を選ぶ</a></li>
+<li><a href="save/#storage">拡張機能のコードの格納方式を選ぶ</a></li>
 <li><a href="save/#payload-formats">ソースデータと素材の格納方式を選ぶ</a></li>
 <li><a href="save/#packager">作品を書き出して単一HTMLで配布する</a></li>
 </ol>
@@ -235,7 +244,7 @@
 <h3><a href="git/">11. 作品フォルダとGitで管理する</a></h3>
 <p>作品フォルダのファイルとGitの状態、コミットとブランチ、ブロックの差分、GitHubとの同期とPRのレビュー。</p>
 <ol>
-<li><a href="git/#sb3-toolchain">sb3-toolchainで作品と拡張を管理する</a></li>
+<li><a href="git/#sb3-toolchain">sb3-toolchainで作品と拡張機能を管理する</a></li>
 <li><a href="git/#project-folder">作品フォルダを開いて保存する</a></li>
 <li><a href="git/#local-git">ローカルGitで変更と履歴を確かめる</a></li>
 <li><a href="git/#block-diff">作品の変更をブロックで比べる</a></li>
@@ -257,7 +266,7 @@
 <li><a href="github/#pull-request">プルリクエストを作る</a></li>
 <li><a href="github/#merge">確かめてマージする</a></li>
 <li><a href="github/#release">リリースして配る</a></li>
-<li><a href="github/#trouble">ぶつかったとき・困ったとき</a></li>
+<li><a href="github/#trouble">競合したとき・困ったとき</a></li>
 </ol>
 </section>
 <section class="topic-card" id="topic-testing"><h3><a href="testing/">13. テストを書いて作品の動作を確かめる</a></h3><p>テストハット、専用の実行、失敗した値とブロック、編集・Gitとの併用。</p><ol>
@@ -265,7 +274,7 @@
 <li><a href="testing/#run">専用のテスト実行画面で動かす</a></li>
 <li><a href="testing/#results">失敗した値とブロックを確認する</a></li>
 <li><a href="testing/#isolation">編集中の作品とテストの関係</a></li>
-<li><a href="testing/#workflow">編集・Git・拡張づくりに組み込む</a></li>
+<li><a href="testing/#workflow">編集・Git・拡張機能づくりに組み込む</a></li>
 </ol></section>
 <section class="topic-card" id="topic-editor-guide"><h3><a href="editor-guide/">14. スプライトでエディターの操作を案内する</a></h3><p>ステージ外のマスコット、場所の論理名、実操作待ち、編集中の保存・Git・デバッグ。</p><ol>
 <li><a href="editor-guide/#try">ガイド付き作品を開いて試す</a></li>
@@ -278,15 +287,15 @@
 <h2 id="comparison">標準のTurboWarpに加わる機能</h2>
 <div class="table-scroll" role="region" aria-label="標準TurboWarpとPlusの機能比較" tabindex="0" data-glossary-skip>
 <table><thead><tr><th scope="col">作業</th><th scope="col">標準のTurboWarp</th><th scope="col">Plusで加わる操作</th></tr></thead><tbody>
-<tr><th scope="row">作品を開く</th><td>SB3の読み込みと拡張の実行確認</td><td><a href="open/#loading">読み込みの経過表示</a>、<a href="open/#extensions">公式カタログ</a>、<a href="open/#review">実行条件の確認</a>、<a href="open/#project-diagnostics">読み込みの診断</a></td></tr>
-<tr><th scope="row">画面とメニュー</th><td>メニューバーと実行画面の横の操作</td><td><a href="screen/#menu-bar">Git・録画・デバッグを並べたメニューバー</a>、<a href="screen/#edit-menu">編集メニューとショートカット</a>、<a href="screen/#extension-controls">右上の拡張ボタン</a></td></tr>
+<tr><th scope="row">作品を開く</th><td>SB3の読み込みと拡張機能の実行確認</td><td><a href="open/#loading">読み込みの経過表示</a>、<a href="open/#extensions">公式カタログ</a>、<a href="open/#review">実行条件の確認</a>、<a href="open/#project-diagnostics">読み込みの診断</a></td></tr>
+<tr><th scope="row">画面とメニュー</th><td>メニューバーと実行画面の横の操作</td><td><a href="screen/#menu-bar">Git・録画・デバッグを並べたメニューバー</a>、<a href="screen/#edit-menu">編集メニューとショートカット</a>、<a href="screen/#extension-controls">右上の拡張機能のボタン</a></td></tr>
 <tr><th scope="row">スプライトとステージ</th><td>実行画面の下の一覧と固定の実行画面</td><td><a href="sprites/#sprite-drawer">固定できるスプライト一覧</a>、<a href="sprites/#variable-pane">プロパティ・変数・リストの管理</a>、<a href="sprites/#messages">メッセージの送受信と関係図</a>、<a href="stage/#stage-open">別ウィンドウ・タブ・引出しから選ぶ実行画面の開き方</a></td></tr>
 <tr><th scope="row">作業画面を整える</th><td>コード・実行画面・スプライトの基本配置</td><td><a href="workspace/#split-panes">パネルの分割</a>、<a href="workspace/#panel-popout">パネルの別ウィンドウ</a>、<a href="workspace/#workspace-restore">作品ごとの配置の復元</a></td></tr>
 <tr><th scope="row">編集する</th><td>縦のブロックパレット</td><td><a href="blocks/#palette-search">検索付きの横型パレット</a>、<a href="blocks/#minimap">ミニマップ</a>、<a href="blocks/#context-menu">アイコン付きの右クリックメニュー</a></td></tr>
 <tr><th scope="row">検索と置換</th><td>なし</td><td><a href="search/#project-search">作品全体からのキーワード検索</a>、<a href="search/#search-scope">作品内YAMLの検索</a>、<a href="search/#replace">選択箇所の置換</a></td></tr>
-<tr><th scope="row">拡張のデータ</th><td>ブロックの入力欄</td><td>対応する<a href="documents/#forms">フォーム</a>、<a href="documents/#yaml-tabs">YAMLタブ</a>、<a href="documents/#runtime">プレビュー</a></td></tr>
+<tr><th scope="row">拡張機能のデータ</th><td>ブロックの入力欄</td><td>対応する<a href="documents/#forms">フォーム</a>、<a href="documents/#yaml-tabs">YAMLタブ</a>、<a href="documents/#runtime">プレビュー</a></td></tr>
 <tr><th scope="row">再利用する</th><td>バックパック</td><td><a href="reuse/#transfer">スクリプトやステージのファイル転送</a>、<a href="reuse/#bundle-assets">バンドル素材の追加</a></td></tr>
-<tr><th scope="row">保存して渡す</th><td>SB3の保存と標準Packager</td><td><a href="save/#save">プロジェクトの保存とコピーの保存</a>、<a href="save/#payload-formats">組み込みデータの格納方式</a>、<a href="save/#storage">拡張コードの保存形式</a>、<a href="save/#packager">Plus拡張を同梱したHTML</a></td></tr>
+<tr><th scope="row">保存して渡す</th><td>SB3の保存と標準Packager</td><td><a href="save/#save">作品の保存とコピーの保存</a>、<a href="save/#payload-formats">組み込みデータの格納方式</a>、<a href="save/#storage">拡張機能のコードの保存形式</a>、<a href="save/#packager">Plus拡張機能を同梱したHTML</a></td></tr>
 <tr><th scope="row">管理する</th><td>SB3ファイル単位の保存</td><td><a href="git/#project-folder">作品フォルダの読み書き</a>、<a href="git/#local-git">ローカルGit</a>、<a href="git/#github-sync">GitHubとの同期</a>、<a href="git/#pull-request-review">PRのブロック単位のレビュー</a></td></tr>
 <tr><th scope="row">テスト</th><td>なし</td><td><a href="testing/">テストハット・専用実行・失敗ブロックへの移動</a></td></tr>
 <tr><th scope="row">操作を学ぶ教材</th><td>なし</td><td><a href="editor-guide/">ステージ外のマスコットとエディターの実操作待ち</a></td></tr>

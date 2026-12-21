@@ -16,7 +16,7 @@ presentation:
     Moko: {name: モコ, side: right}
 variables:
   title: 作品一覧を整理する
-  summary: プロジェクト一覧で、作品の並び順・表示名・保存先を確認できます。
+  summary: 「プロジェクト一覧」で、作品の並び順・表示名・保存先を確認できます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -55,7 +55,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: プロジェクト一覧で、作品の並び順・表示名・保存先を確かめられるよ。
+        text: 「プロジェクト一覧」で、作品の並び順・表示名・保存先を確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -78,7 +78,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: この単元では、「ファイル」→「プロジェクト一覧…」で作品の並び順を変えてみるよ。並び順を変えても、作品のデータは変わらないよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]

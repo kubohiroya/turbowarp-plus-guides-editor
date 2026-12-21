@@ -32,17 +32,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: 拡張が増えたら、使いたい道具が埋もれちゃった。
+        text: 拡張機能が増えたら、使いたい道具が埋もれちゃった。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: 拡張を作品から外したい？ 使わないグループをパレットで隠したい？
+        text: 拡張機能を作品から外したい？ 使わないグループをパレットで隠したい？
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: 作品の拡張は残して、パレットに出すグループだけ整理したい。
+        text: 作品の拡張機能は残して、パレットに出すグループだけ整理したい。
         waitFor: advance
     - goto: feature
   feature:
@@ -55,7 +55,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 編集する対象ごとに、パレットに表示するブロックグループ（拡張やカテゴリごとのブロックのまとまり）を選べるよ。
+        text: 編集する対象ごとに、パレットに表示するブロックグループ（拡張機能やカテゴリごとのブロックのまとまり）を選べるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -78,7 +78,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: この章では、練習用スプライト「関数練習」を選んで、パレットに出すブロックグループの設定を開くよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -101,7 +101,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 非表示にしても、作品に置いたブロックや追加済みの拡張は残るよ。
+        text: 非表示にしても、作品に置いたブロックや追加済みの拡張機能は残るよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

@@ -55,12 +55,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 変数やリストを、作品全体で使うか、スプライト専用にするか使い分けられるよ。
+        text: 変数やリストを、作品全体で使うグローバル変数にするか、そのスプライト専用にするか使い分けられるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 他の対象から使われている項目は、専用にはできないんだ。クローンの値の持ち方も変わるよ。
+        text: ほかのスプライトやステージで使っている項目は、スプライト専用にはできないよ。スプライト専用にすると、クローンはそれぞれ自分の値を持つようになるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -78,12 +78,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: この単元では、練習用スプライト「関数練習」の変数「残り時間」で、共有する範囲を切り替えてみるよ。確認画面で「変更」を押すまでは、何も変わらないよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 変数・リストのパレットメニューで、グローバルかスプライト専用への変更を選ぼう。
+        text: スプライトを選んで、パレットの変数を右クリックし、「グローバル変数にする」か「スプライト変数にする」を選ぼう。確認画面を読んで、「変更」で確定だよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -101,7 +101,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 得点は全体、個体差のある残り時間は星専用にするのが自然だよ。変更する前に、参照とクローンの挙動を確認しよう。
+        text: 得点は作品全体、星ごとに違う残り時間はスプライト専用にするのが自然だよ。変更する前に、その変数を使っているブロックと、クローンごとの値の変わり方を確かめよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

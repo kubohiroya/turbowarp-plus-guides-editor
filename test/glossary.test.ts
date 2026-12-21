@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {readCourse} from '../scripts/lesson-dsl.ts';
-import {analyse, lineAnchor, readGlossary, readGuidePages} from '../scripts/glossary.ts';
+import {analyse, findTerms, lineAnchor, readGlossary, readGuidePages} from '../scripts/glossary.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
@@ -41,4 +41,22 @@ test('索引のリンク先が会話・台本・機能ガイドにある', async
         const page = await readFile(path.join(root, 'docs/features', href[1], 'index.html'), 'utf8');
         assert.ok(page.includes(`id="${href[2]}"`), href[0]);
     }
+});
+
+test('単元の題名と要約は、その単元かそれより前で説明する用語だけを使う', async () => {
+    const {lessons} = await readCourse(root);
+    const glossary = await readGlossary(root);
+    const guide = await readGuidePages(root, glossary.scope.guidePages ?? []);
+    const analysis = analyse(glossary, lessons, guide);
+    const units = lessons.map((l: any) => l.manifest.id).filter((id: string) => !glossary.scope.units || glossary.scope.units.includes(id));
+    const late: string[] = [];
+    for (const lesson of lessons) {
+        const at = units.indexOf(lesson.manifest.id);
+        if (at < 0) continue;
+        for (const hit of findTerms(`${lesson.manifest.title}\n${lesson.manifest.summary}`, glossary.terms)) {
+            const first = analysis.explanations.get(hit.term)!.find(p => p.doc === 'course');
+            if (!first || units.indexOf(first.unit) > at) late.push(`${lesson.manifest.id}: 「${hit.term.term}」（説明は ${first ? first.unit : 'なし'}）`);
+        }
+    }
+    assert.deepEqual(late, []);
 });

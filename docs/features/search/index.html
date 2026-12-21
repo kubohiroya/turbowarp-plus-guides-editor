@@ -13,7 +13,7 @@
 <p class="breadcrumb"><a href="../">機能ガイド</a> › 7. 作品全体を検索・置換する · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
 <p class="eyebrow">機能ガイド 7/14 · 2026年12月13日更新</p>
 <h1>作品全体を検索・置換する</h1>
-<p class="lead"><a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>の検索欄から、すべての<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>と<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>、作品に埋め込んだ<a class="term" data-glossary href="../../glossary.html#term-yaml" title="索引：YAML">YAML</a>文書までをまとめて検索し、見つけた箇所を1か所ずつ置換できます。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
+<p class="lead"><a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>の検索欄から、すべての<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>と<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>、作品に埋め込んだ<a class="term" data-glossary href="../../glossary.html#term-yaml" title="索引：YAML">YAML</a>文書までをまとめて検索し、見つけた箇所を1か所ずつ<a class="term" data-glossary href="../../glossary.html#term-replace" title="索引：置換">置換</a>できます。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
 <nav class="topic-nav" aria-label="機能ガイドの分野">
 <ul>
 <li><a href="../open/">作品を開く</a></li>
@@ -23,7 +23,7 @@
 <li><a href="../workspace/">作業領域</a></li>
 <li><a href="../blocks/">ブロック</a></li>
 <li><a href="../search/" aria-current="page">検索と置換</a></li>
-<li><a href="../documents/">文書と拡張データ</a></li>
+<li><a href="../documents/">文書と拡張機能のデータ</a></li>
 <li><a href="../reuse/">再利用</a></li>
 <li><a href="../save/">保存と配布</a></li>
 <li><a href="../git/">Gitと作品フォルダ</a></li>
@@ -46,7 +46,7 @@
 <h2>7.1 作品全体からのキーワード検索</h2>
 
 <p>作品全体の中で、ユーザが指定したキーワードが使われている場所を探せます。<a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>の「検索」欄にキーワードを入力すると、エディタがすべての<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>と<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>を横断して検索し、使用箇所を種類ごとに表示します。</p><p>検索欄が見当たらない場合は、Plusメニューで新しいレイアウトを有効にしてください。「<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>内の検索」は現在開いているコードの検索なので、検索範囲を区別して使います。</p>
-<p>検索と置換は1つのパネルにまとまっています。⌘F（WindowsはCtrl+F）で検索欄にカーソルが移ります。Escキーでパネルを閉じます。置換のショートカットは<a href="#replace">7.3</a>で説明します。</p>
+<p>検索と<a class="term" data-glossary href="../../glossary.html#term-replace" title="索引：置換">置換</a>は1つのパネルにまとまっています。⌘F（WindowsはCtrl+F）で検索欄にカーソルが移ります。Escキーでパネルを閉じます。置換のショートカットは<a href="#replace">7.3</a>で説明します。</p>
 <figure><a href="../images/project-search.png"><img src="../images/project-search.png" width="1100" height="560" alt="検索欄に「開始」と入力した結果。「置換後の文字列」の欄と「検索対象」のチェックボックスの下に、「メッセージの送受信」3件が、ネコの送るブロック、ネコとボールの受け取るブロックとして表示されている。" loading="lazy"></a><figcaption>「開始」で検索した例。各結果の右に、スプライト名とブロックが表示されます。</figcaption></figure>
 <p>結果を選ぶと、該当するスプライトのコードや<a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a>、<a class="term" data-glossary href="../../glossary.html#term-yaml" title="索引：YAML">YAML</a>文書が開き、該当箇所が表示されます。パネルは開いたままなので、続けて置換できます。Enterキーで選んだ場合は、移動と同時にパネルを閉じます。結果が多いときは、一覧を下までスクロールすると続きを読み込みます。</p>
 <h3>変数を読み取る・変更するブロックを探す</h3>
@@ -65,12 +65,12 @@
 <tr><th scope="row"><a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>・<a class="term" data-glossary href="../../glossary.html#term-list" title="索引：リスト">リスト</a>名</th><td>変数の使用箇所、リストの使用箇所</td></tr>
 <tr><th scope="row"><a class="term" data-glossary href="../../glossary.html#term-message" title="索引：メッセージ（送る・受け取る）">メッセージ</a>名</th><td>メッセージの送受信</td></tr>
 <tr><th scope="row"><a class="term" data-glossary href="../../glossary.html#term-argument" title="索引：引数">引数</a>の値</th><td>ブロックの引数値</td></tr>
-<tr><th scope="row"><a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：拡張（拡張機能）">機能拡張</a>名</th><td>機能拡張の使用箇所</td></tr>
+<tr><th scope="row"><a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：拡張機能">機能拡張</a>名</th><td>機能拡張の使用箇所</td></tr>
 <tr><th scope="row">コメント文</th><td>コメント</td></tr>
 <tr><th scope="row"><a class="term" data-glossary href="../../glossary.html#term-yaml" title="索引：YAML">YAML</a> 本文</th><td>YAML 本文</td></tr>
 <tr><th scope="row"><a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a>名</th><td><a class="term" data-glossary href="../../glossary.html#term-costume" title="索引：コスチューム">コスチューム</a>、<a class="term" data-glossary href="../../glossary.html#term-backdrop" title="索引：背景">背景</a>、音</td></tr>
 </tbody></table></div>
-<p>「メッセージ名」の送信・受信の判定には、<a href="../sprites/#messages">メッセージ</a>の一覧と同じ基準を使います。「YAML 本文」では、<a class="term" data-glossary href="../../glossary.html#term-kamishibai" title="索引：紙芝居拡張">紙芝居</a>の<a class="term" data-glossary href="../../glossary.html#term-lesson-script" title="索引：台本">台本</a>など、対応する拡張が作品に埋め込んだYAML文書の本文を検索します。そうした文書がない作品では、この範囲の結果は表示されません。</p>
+<p>「メッセージ名」の送信・受信の判定には、<a href="../sprites/#messages">メッセージ</a>の一覧と同じ基準を使います。「YAML 本文」では、<a class="term" data-glossary href="../../glossary.html#term-kamishibai" title="索引：紙芝居拡張機能">紙芝居</a>の<a class="term" data-glossary href="../../glossary.html#term-lesson-script" title="索引：台本">台本</a>など、対応する拡張機能が作品に埋め込んだYAML文書の本文を検索します。そうした文書がない作品では、この範囲の結果は表示されません。</p>
 
 </section>
 
@@ -78,14 +78,14 @@
 
 <h2>7.3 選択箇所を置換する</h2>
 
-<p>「置換後の文字列」の欄は、通常の検索ではパネルの上部に常に表示されています。検索欄に語句が入っているときに⇧⌘F（WindowsはCtrl+Shift+F）を押すか、「編集」メニューの<a href="../screen/#edit-menu">「検索と置換」</a>を選ぶと、この欄にカーソルが移ります。検索欄が空のときに⇧⌘Fを押すと、検索欄にカーソルが移ります。結果を1つ選んで「選択箇所を置換」を押すと、その1か所だけを置き換えます。作品全体を一括で置き換える操作はありません。置き換えられない結果には「閲覧専用」と表示されます。</p>
+<p>「<a class="term" data-glossary href="../../glossary.html#term-replace" title="索引：置換">置換</a>後の<a class="term" data-glossary href="../../glossary.html#term-string" title="索引：文字列">文字列</a>」の欄は、通常の検索ではパネルの上部に常に表示されています。検索欄に語句が入っているときに⇧⌘F（WindowsはCtrl+Shift+F）を押すか、「編集」メニューの<a href="../screen/#edit-menu">「検索と置換」</a>を選ぶと、この欄にカーソルが移ります。検索欄が空のときに⇧⌘Fを押すと、検索欄にカーソルが移ります。結果を1つ選んで「選択箇所を置換」を押すと、その1か所だけを置き換えます。作品全体を一括で置き換える操作はありません。置き換えられない結果には「閲覧専用」と表示されます。</p>
 <p>「<a class="term" data-glossary href="../../glossary.html#term-yaml" title="索引：YAML">YAML</a> 本文」の結果では、ボタンが「プレビューで置換」になります。該当する位置を示したプレビューで置換後の内容を確かめ、文書の検証に通った場合に保存されます。</p>
 <p><a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>の置換は、<a class="term" data-glossary href="../../glossary.html#term-code-area" title="索引：コード領域">コード画面</a>の「<a class="term" data-glossary href="../../glossary.html#term-undo" title="索引：元に戻す（Undo）">元に戻す</a>」で戻せます。置換した内容を作品ファイルに残すには、最後に作品を保存します。</p>
 
 <!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fwork%2Fchapter_25-4.0.sb3">プラとモコの講座「直す場所だけ置換する」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-25">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_25.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_25-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Ftalk-lessons%2Fchapter_25.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 <nav class="pager" aria-label="前後のページ">
 <a class="prev" href="../blocks/"><small>前のページ</small>6. ブロックを探して置く・整理する</a>
-<a class="next" href="../documents/"><small>次のページ</small>8. 拡張のデータと文書を編集する</a>
+<a class="next" href="../documents/"><small>次のページ</small>8. 拡張機能のデータと文書を編集する</a>
 </nav>
 </main>
 <footer><a href="../../">トップへ</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja">エディターを開く</a><p>独立したTurboWarpフォーク。画面・仕様は撮影時点のものです。現在の配信元は<a href="https://kubohiroya.github.io/turbowarp-plus-editor/build-info.json">配信バージョン</a>で確認できます。</p></footer>

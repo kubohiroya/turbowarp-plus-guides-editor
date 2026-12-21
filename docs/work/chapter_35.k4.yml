@@ -78,7 +78,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: この単元では、この教材の作品にテストを書いてみるよ。まだTurboWarp-Testを追加していなければ、第29単元のやり方で先に追加しよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -101,7 +101,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 得点0から2回呼んで、20と比べよう。テスト用の実行では、緑の旗（作品の実行を始めるボタン）の初期化は自動では動かないから気をつけてね。
+        text: 得点0から2回呼んで、20と比べよう。テストでは緑の旗（作品の実行を始めるボタン）を押さないから、旗で動く準備も動かないよ。得点を0にするブロックは、テストの中に入れてね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

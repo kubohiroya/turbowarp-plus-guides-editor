@@ -55,12 +55,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 検索結果を確かめて、選んだ1か所の文字列を置換できるよ。
+        text: 検索結果を確かめて、選んだ1か所の文字列（ブロックなどに書かれた文字の並び）を、別の文字に置き換え（置換）られるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 変更前の結果を読んで、必要な箇所だけ置換しよう。よく分からない範囲は、いったん選択から外してね。
+        text: 置換する前に検索結果を読んで、直したい箇所だけを選ぼう。作品全体を一度に置き換える操作はないから、1か所ずつ確かめられるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -78,12 +78,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: この単元では、セリフの文字を置き換えるよ。練習用スプライト「関数練習」に「星を集めよう」と言うブロックを置いてから試そう。置換は、元に戻す操作で戻せるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 「編集」→「検索と置換」で語句を探して、対象の種類と変える結果を選ぶんだ。
+        text: 「編集」→「検索と置換」で「星」を探して、置き換えたい結果を1つ選ぶよ。「置換後の文字列」に「宝石」と入れて、「選択箇所を置換」を押すんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]

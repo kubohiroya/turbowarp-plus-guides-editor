@@ -58,7 +58,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "星が6個出る変更と、その後クローンが消える動きを確認してほしい。",
+          "text": "星が6個出る変更と、その後で星のクローン（Scratchの分身）が消える動きを確認してほしい。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -79,7 +79,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "PRで変更内容と確認結果を示して、差分についてレビューしてもらえるよ。",
+          "text": "PR（プルリクエスト：自分の変更を取り込んでほしいと頼むこと）で変更内容と確認結果を示して、差分のレビュー（ほかの人に確かめてもらうこと）を受けられるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -94,7 +94,22 @@
         {
           "id": "example",
           "actor": "pura",
-          "text": "レビューする人は、差分とチェック結果を読んで、必要ならSB3を開いて動作を確かめるんだ。レビュー内容を送信する操作と、変更をマージする（ブランチの変更を別のブランチに取り込む）操作は別だよ。",
+          "text": "レビューする人は、差分とチェック結果（GitHubで自動で動く確認の結果）を読んで、必要ならSB3を開いて動作を確かめるんだ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example-merge",
+          "actor": "pura",
+          "text": "レビュー内容を送信する操作と、変更をマージする（ブランチの変更を別のブランチに取り込む）操作は別だよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -130,7 +145,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。",
+          "text": "この章では、PRに書く内容を考えるよ。星の数を変えたブランチを、もうGitHubへ送ってある場面を思い浮かべてね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -199,7 +214,7 @@
         {
           "id": "check",
           "actor": "pura",
-          "text": "たとえば「1回に6個出て、最後にクローンが消えること」と書くと、確認しやすい依頼になるよ。",
+          "text": "たとえば「1回に6個出て、最後に星のクローンが消えること」と書くと、確認しやすい依頼になるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",

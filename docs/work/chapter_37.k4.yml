@@ -60,7 +60,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 未保存の印と、ショートカットが作品全体とアクティブなファイルのどちらに付くかを、メニューで確かめよう。
+        text: まだ保存していない変更があると、メニューバーの作品名やタブ名の後ろに「*」が付くよ。保存すると消えるから、保存したかどうかの目印になるんだ。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: example-shortcut
+        text: 保存のショートカット（Ctrl+S、Macでは⌘S）は、左端のパネルによって、作品全体の保存か、いま選んでいるタブのファイルだけの保存かが変わるよ。メニューの項目の横で確かめよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -78,7 +83,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: この単元では、「ファイル」メニューの保存の項目を見比べるよ。メニューを開いて見るだけなら、作品は変わらないよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]

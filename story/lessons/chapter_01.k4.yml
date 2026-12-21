@@ -16,7 +16,7 @@ presentation:
     Moko: {name: モコ, side: right}
 variables:
   title: プラとモコと講座の進め方
-  summary: 案内役のプラとモコを紹介し、この講座の進め方と会話の操作方法を説明します。
+  summary: この講座を案内するプラとモコを紹介し、この講座の進め方と会話の操作方法を説明します。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -111,7 +111,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 各章の作品には、練習用のスプライト（ステージの上で動くキャラクターや物）とプラ・モコが入っているよ。自分の作品で試すときは、先に自分の作品を保存してね。
+        text: 各章の作品には、練習用のスプライト（ステージの上で動くキャラクターや物）とプラ・モコが入っているよ。練習用スプライトの名前は「関数練習」だよ。自分の作品で試すときは、先に自分の作品を保存してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]

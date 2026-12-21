@@ -16,14 +16,14 @@ presentation:
     Moko: {name: モコ, side: right}
 variables:
   title: 作品全体からのキーワード検索
-  summary: 作品全体の中で、ユーザが指定したキーワードが使われている場所を探せます。
-  motivation_title: どの処理を直したい？
-  feature_title: キーワードで場所を探す
-  practice_title: 「点数」を入力して検索する
-  more_title: 検索範囲と処理を確かめる
+  summary: 作品全体の中で、指定したキーワードが使われている場所を探せます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
 scenes:
   motivation:
-    # 1 どの処理を直したい？
+    # 1 動機
     - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
@@ -41,7 +41,7 @@ scenes:
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: scope
+        stableId: answer
         text: 変数「点数」を変えるブロックがある場所を探したい！ そのブロックがどのスプライトにあるかも分からないんだ。
         waitFor: advance
     - Pura.say:
@@ -51,7 +51,7 @@ scenes:
         waitFor: advance
     - goto: feature
   feature:
-    # 2 キーワードで場所を探す
+    # 2 機能
     - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
@@ -60,7 +60,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 「作品全体からのキーワード検索」では、ユーザが入力したキーワードが使われている場所を、作品全体からまとめて探せるよ。
+        text: 「作品全体からのキーワード検索」では、入力したキーワードが使われている場所を、作品全体からまとめて探せるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -70,7 +70,7 @@ scenes:
         waitFor: advance
     - goto: practice
   practice:
-    # 3 「点数」を入力して検索する
+    # 3 使い方
     - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
@@ -79,18 +79,18 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: open-search
-        text: エディター上部の作品全体からのキーワード検索欄をクリックしよう。この講座で使うスプライトには、変数「点数」を変える練習用のブロックが入っているよ。
+        text: この単元では、練習用スプライト「講座：作品全体からのキーワード検索」の、変数「点数」を変えるブロックを探すよ。まず、エディター上部の「作品全体を検索」の欄をクリックしよう。
         waitFor: advance
     - broadcastMessageAndWait: 検索欄のクリックを待つ
     - Moko.say:
         styles: [moko]
         stableId: enter-keyword
-        text: 検索するキーワードとして「点数」と入力しよう。わたしも、講座用スプライトの中で「点数」が使われている場所を探してみるね。
+        text: 検索欄に「点数」と入力してみるね。練習用スプライトの中で「点数」が使われている場所が、結果に並ぶんだね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: read-results
-        text: 検索結果に表示されたスプライト名とブロックを確認しよう。講座用スプライトの「点数」を変えるブロックが見つかったら、その検索結果を選んでコードを表示してみて。
+        text: 検索結果に表示されたスプライト名とブロックを確認しよう。練習用スプライトの「点数」を変えるブロックが見つかったら、その検索結果を選んでコードを表示してみて。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -99,7 +99,7 @@ scenes:
         waitFor: advance
     - goto: more
   more:
-    # 4 検索範囲と処理を確かめる
+    # 4 補足
     - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
@@ -107,7 +107,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: caution
+        stableId: check
         text: 同じキーワードが、複数のスプライトやブロックで使われている場合もあるよ。検索結果の名前だけで判断せず、ブロックが行う処理も確認しよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
@@ -123,7 +123,7 @@ scenes:
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: recap
+        stableId: review
         text: 作品全体を調べるか、今のコードだけを調べるかを選んでから、検索結果の処理を確かめればいいんだね。
         waitFor: advance
 bubbleStyles:

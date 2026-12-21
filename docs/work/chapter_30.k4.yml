@@ -15,8 +15,8 @@ presentation:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
 variables:
-  title: 拡張の確認と診断を読む
-  summary: 作品を開く際に、拡張の出所・読み込み状況・実行条件を確認できます。
+  title: 拡張機能の確認と診断を読む
+  summary: 作品を開くときに、拡張機能の出所・読み込み状況・実行条件を確認できます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -32,12 +32,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: もらった作品で、拡張の確認やエラーが出た。全部押していけばいい？
+        text: もらった作品で、拡張機能の確認やエラーが出た。全部押していけばいい？
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: 全部押すのはだめだよ。知らない拡張に「すべて有効にして実行」は選ばないで。今出ているのは取得の失敗かな、実行前の確認かな？
+        text: 全部押すのはだめだよ。知らない拡張機能に「すべて有効にして実行」は選ばないで。今出ているのは取得の失敗かな、実行前の確認かな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -55,7 +55,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 作品を開くときに、拡張の出所・読み込み状況・実行条件を確かめられるよ。
+        text: 作品を開くときに、拡張機能の出所・読み込み状況・実行条件を確かめられるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -65,7 +65,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「拡張の確認と診断を読む」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 「拡張機能の確認と診断を読む」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -78,12 +78,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: この単元では、拡張機能を使う作品を開いたときに出る画面を読むよ。別の作品を開くことになるから、今の作品を変えていたら先に保存してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 確認画面で、拡張の取得元や製作者を読もう。分からない拡張は「機能拡張を個別に確認」で「動かさない」を選べるよ。
+        text: 確認画面で、拡張機能の取得元や製作者を読もう。分からない拡張機能は「機能拡張を個別に確認」で「動かさない」を選べるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]

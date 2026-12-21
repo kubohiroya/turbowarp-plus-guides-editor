@@ -78,17 +78,22 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: この章では、AIに作品の修正を頼む前の準備をするよ。AIが変えたところを見比べられるように、作品フォルダに保存した作品を使おう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: AIサービスを使う前に、学校や家のルールを確かめよう。作品を止めて保存して、AIに触らせてよいファイルを決めておくんだ。左上のロゴから開く「TurboWarp Plus」メニューの「AI エージェント設定…」でサービスを選んで、左端の「AI エージェント」から開くよ。
+        text: AIサービスを使う前に、学校や家のルールを確かめよう。作品を止めて保存して、AIに触らせてよいファイルを決めておくんだ。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: entry-open
+        text: 左上のロゴから開く「TurboWarp Plus」メニューの「AI エージェント設定…」でサービスを選んで、左端の「AI エージェント」から開くよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 修正後にGキーを1回押して、星が6個出て、間隔と消える動きが変わらないか確かめてみるね。テストがある作品なら、テストも再実行してみる。
+        text: 修正後にGキーを1回押して、星が6個出て、間隔と消える動きが変わらないか確かめてみるね。動きを自動で確かめるテストがある作品なら、テストも再実行してみる。
         waitFor: advance
     - goto: more
   more:

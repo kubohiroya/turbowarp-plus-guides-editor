@@ -60,7 +60,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 操作しているペイン（分割した画面の1つ1つの区画）が編集画面になって、もう片方にはプレビューが残るんだ。
+        text: 操作しているペイン（分割した画面の1つ1つの区画）が編集画面になって、もう片方は見るだけの表示になるよ。見るだけの側を操作すると、そちらが編集画面に切り替わるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -78,17 +78,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: この単元では、コスチュームと音を左右に並べて開くよ。練習用スプライト「関数練習」にはまだ音がないから、先に音を1つ追加しておこう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 分割した片方で「コスチューム」、もう片方で「音」を開こう。
+        text: 「編集パネルのレイアウト」→「パネルを横に分割」で2つに分けてから、片方で「コスチューム」、もう片方で「音」を開こう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 練習スプライトのコスチュームと音を左右で開いて、ペインを押し比べてみるね。
+        text: 「関数練習」のコスチュームと音を左右で開いて、両方のペインを順に操作してみるね。操作した側が編集画面になるんだね。
         waitFor: advance
     - goto: more
   more:

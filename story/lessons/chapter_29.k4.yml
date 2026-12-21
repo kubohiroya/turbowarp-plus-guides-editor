@@ -15,8 +15,8 @@ presentation:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
 variables:
-  title: カタログから拡張を追加
-  summary: 拡張ライブラリで機能を探し、そのブロックを作品へ追加できます。
+  title: カタログから拡張機能を追加
+  summary: 拡張機能ライブラリで機能を探し、そのブロックを作品へ追加できます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -42,7 +42,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: そう。テストを書くための拡張を、説明を読んで選びたい。
+        text: そう。テストを書くための拡張機能を、説明を読んで選びたい。
         waitFor: advance
     - goto: feature
   feature:
@@ -55,17 +55,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 拡張ライブラリ（追加できる拡張を説明付きで並べたカタログ）で機能を探して、そのブロックを作品に追加できるよ。
+        text: 拡張機能ライブラリ（追加できる拡張機能を説明付きで並べた画面）で機能を探して、作品に追加できるよ。その中には、公式のカタログ（信頼できる拡張機能の一覧）に載ったものも並ぶんだ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 追加すると、対応するブロックのカテゴリが使えるようになるよ。使う用途から探すと、依存用の項目と見分けやすいんだ。
+        text: 追加すると、その拡張機能のブロックのカテゴリがパレットに出るよ。選んだ拡張機能が動くのに必要な別の拡張機能も、自動で一緒に選ばれることがあるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「カタログから拡張を追加」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
+        text: 「カタログから拡張機能を追加」の操作方法を教えて。自分でもエディターを操作して確かめたいな。
         waitFor: advance
     - goto: practice
   practice:
@@ -78,17 +78,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: この単元では、この教材の作品に拡張機能を追加してみるよ。練習用の作品だから、追加しても大丈夫。自分の作品で試すときは、先に保存してね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 拡張の追加ボタンか、パレットの追加操作から拡張ライブラリを開こう。カタログでは、拡張の名前・説明・利用条件を確かめてね。
+        text: パレットの▼から「拡張機能を追加」を選んで、拡張機能ライブラリを開こう。「TurboWarp Plus」タブに、カタログの拡張機能が並ぶよ。名前・説明・利用条件を確かめてね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 「テスト」を書くための拡張を、索引かカタログで探してみるね。
+        text: 「テスト」を書くための拡張機能を、「TurboWarp Plus」タブの説明を読んで探してみるね。
         waitFor: advance
     - goto: more
   more:
@@ -101,7 +101,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 探していたのはTurboWarp-Testだよ。版は、ソフトや作品のある時点での状態のことなんだ。必要条件と対応版を読んでから、練習用の作品に追加しよう。
+        text: 探していたのはTurboWarp-Testだよ。版は、ソフトや作品のある時点での状態のことなんだ。必要条件と対応版を読んでから追加しよう。パレットに「テスト」のカテゴリが出たら成功だよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

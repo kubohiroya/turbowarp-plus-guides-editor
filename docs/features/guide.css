@@ -77,3 +77,8 @@ pre { overflow-x:auto; background:var(--panel); border:1px solid var(--line); bo
 /* 用語索引へのリンク（npm run build:talk が付け直す） */
 a.term[data-glossary] { color:inherit; text-decoration:underline dotted #7051b5 2px; text-underline-offset:3px; }
 dfn[data-glossary] { font-style:normal; font-weight:bold; }
+
+/* 目次の小見出しと、本文の補足（運用者向けの設定など） */
+.page-toc ol ol { columns:1; margin:2px 0 4px 1.2em; padding:0; font-size:.95em; }
+main section details:not(.alt-use) { border:1px solid #d8dce7; border-radius:8px; padding:6px 12px; margin:10px 0; background:#fafbfd; }
+main section details:not(.alt-use) > summary { cursor:pointer; font-weight:bold; }

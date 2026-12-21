@@ -78,17 +78,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: この章では、練習用スプライト「関数練習」のコードを、分割した編集パネルに並べるよ。分割は表示の変更だけだから、コードは変わらないよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 編集パネルのレイアウトから、横または縦に分割しよう。同じスプライトも並べて見られるよ。
+        text: 編集パネル右上の「編集パネルのレイアウト」から、「パネルを横に分割」か「パネルを縦に分割」を選ぼう。同じスプライトの編集画面が、右か下にもう1つ開くよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: try
-        text: 練習スプライトのパネルを横に分けて、左右のタブを見比べてみるね。
+        text: 「関数練習」のコードを開いたまま横に分割して、左右のタブを見比べてみるね。
         waitFor: advance
     - goto: more
   more:
@@ -101,7 +101,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 大きな作業では、編集パネルや一覧の別ウィンドウも選べるよ。利用できる配置は、ホストによって異なるんだ。
+        text: 大きな作業では、編集パネルや一覧を別ウィンドウに出すこともできるよ。使える配置はホスト（Web版のブラウザーやパソコンに入れて使うアプリなど、エディターを動かしている環境）によって違うんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

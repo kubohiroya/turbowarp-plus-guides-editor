@@ -78,12 +78,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: この章では、練習用スプライト「関数練習」のスクリプトを、まとめて選んで動かすよ。動かしても、スクリプトの中身は変わらないよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 自由配置（スクリプトを好きな位置に置ける表示のしかた）で、Ctrl、Macなら⌘を押しながらクリックしよう。Shiftで背景をドラッグすると、範囲を選べるよ。
+        text: 編集パネルの左端で「自由配置」（スクリプトを好きな位置に置ける表示のしかた）を選んで、Ctrl、Macなら⌘を押しながらスクリプトをクリックしよう。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: entry-range
+        text: Shiftを押しながら空白部分（ブロックのない所）をドラッグすると、囲んだ範囲のスクリプトをまとめて選べるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]

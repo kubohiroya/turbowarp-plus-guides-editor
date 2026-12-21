@@ -16,7 +16,7 @@ presentation:
     Moko: {name: モコ, side: right}
 variables:
   title: フォームで複雑な値を編集
-  summary: 対応する拡張のフォームで、項目名と型を確認しながら値を編集できます。
+  summary: 対応する拡張機能のフォームで、項目名と型を確認しながら値を編集できます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -55,12 +55,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 対応する拡張のフォームで、項目名と型（数値か文字列かといった値の種類）を確かめながら値を編集できるよ。
+        text: 対応する拡張機能のフォームで、項目名と型（数値か文字列かといった値の種類）を確かめながら値を編集できるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 必須項目や型に誤りがあれば、その場で分かるよ。入れ子（項目の中にさらに項目が入っている形）の編集を用意している拡張もあるんだ。
+        text: 必須項目や型に誤りがあれば、その場で分かるよ。入れ子（項目の中にさらに項目が入っている形）の編集を用意している拡張機能もあるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -78,12 +78,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: この単元では、紙芝居のブロックのように設定が多いブロックを、フォームで開いて書き直してみるよ。練習用の作品だから、試して変えても大丈夫だよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: entry
-        text: 対応する拡張のブロックからフォームを開いて、項目名を見ながら入力しよう。
+        text: 対応する拡張機能のブロックからフォームを開いて、項目名を見ながら入力しよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -101,7 +101,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: check
-        text: 項目が指定する型に合わせて、回数を数字で入れよう。フォームは、対応している拡張で使えるよ。
+        text: 項目が指定する型に合わせて、回数を数字で入れよう。フォームは、対応している拡張機能で使えるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

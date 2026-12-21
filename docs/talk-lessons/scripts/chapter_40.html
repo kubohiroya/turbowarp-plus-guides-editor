@@ -16,7 +16,7 @@
 <span class="ln" id="L16">16</span>    Moko: {name: モコ, side: right}
 <span class="ln" id="L17">17</span>variables:
 <span class="ln" id="L18">18</span>  title: 作品に入れるデータを選ぶ
-<span class="ln" id="L19">19</span>  summary: 拡張や素材を作品に含めるか参照するかを選び、必要な環境を確認できます。
+<span class="ln" id="L19">19</span>  summary: 拡張機能や素材を作品に含めるか参照するかを選び、必要な環境を確認できます。
 <span class="ln" id="L20">20</span>  motivation_title: 動機
 <span class="ln" id="L21">21</span>  feature_title: 機能
 <span class="ln" id="L22">22</span>  practice_title: 使い方
@@ -32,7 +32,7 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_40--want">会話で読む</a><span class="ln" id="L32">32</span>    - Moko.say:
 <span class="ln" id="L33">33</span>        styles: [moko]
 <span class="ln" id="L34">34</span>        stableId: want
-<span class="ln" id="L35">35</span>        text: 渡したファイルだけで開ける？ 別の素材や拡張も必要？
+<span class="ln" id="L35">35</span>        text: 渡したファイルだけで開ける？ 別の素材や拡張機能も必要？
 <span class="ln" id="L36">36</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_40--clarify">会話で読む</a><span class="ln" id="L37">37</span>    - Pura.say:
 <span class="ln" id="L38">38</span>        styles: [pura]
@@ -42,7 +42,7 @@
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_40--answer">会話で読む</a><span class="ln" id="L42">42</span>    - Moko.say:
 <span class="ln" id="L43">43</span>        styles: [moko]
 <span class="ln" id="L44">44</span>        stableId: answer
-<span class="ln" id="L45">45</span>        text: ネットのない場所でも開く予定だよ。必要な素材や拡張を確認したい。
+<span class="ln" id="L45">45</span>        text: ネットのない場所でも開く予定だよ。必要な素材や拡張機能を確認したい。
 <span class="ln" id="L46">46</span>        waitFor: advance
 </div><span class="ln" id="L47">47</span>    - goto: feature
 <span class="ln" id="L48">48</span><span id="scene-feature"></span>  feature:
@@ -55,12 +55,12 @@
 <div class="action" id="capability"><a class="say" href="../index.html#chapter_40--capability">会話で読む</a><span class="ln" id="L55">55</span>    - Pura.say:
 <span class="ln" id="L56">56</span>        styles: [pura]
 <span class="ln" id="L57">57</span>        stableId: capability
-<span class="ln" id="L58">58</span>        text: 拡張や素材を作品に含めるか参照するかを選んで、必要な環境を確かめられるよ。
+<span class="ln" id="L58">58</span>        text: 拡張機能や素材を、作品に含める（作品のファイルに同梱する）か、参照する（ネット上から読み込む）かを選んで、開くのに必要な環境を確かめられるよ。
 <span class="ln" id="L59">59</span>        waitFor: advance
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_40--example">会話で読む</a><span class="ln" id="L60">60</span>    - Pura.say:
 <span class="ln" id="L61">61</span>        styles: [pura]
 <span class="ln" id="L62">62</span>        stableId: example
-<span class="ln" id="L63">63</span>        text: 拡張を参照する方式だと、開く人にもネット接続が必要になることがあるよ。コードを同梱しても、外部のサービスを使う拡張は通信が必要なんだ。
+<span class="ln" id="L63">63</span>        text: 拡張機能を参照する方式だと、開く人にもネット接続が必要になることがあるよ。コードを同梱しても、外部のサービスを使う拡張機能は通信が必要なんだ。
 <span class="ln" id="L64">64</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_40--how">会話で読む</a><span class="ln" id="L65">65</span>    - Moko.say:
 <span class="ln" id="L66">66</span>        styles: [moko]
@@ -78,12 +78,12 @@
 <div class="action" id="prepare"><a class="say" href="../index.html#chapter_40--prepare">会話で読む</a><span class="ln" id="L78">78</span>    - Pura.say:
 <span class="ln" id="L79">79</span>        styles: [pura]
 <span class="ln" id="L80">80</span>        stableId: prepare
-<span class="ln" id="L81">81</span>        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+<span class="ln" id="L81">81</span>        text: この単元では、この教材の作品に入っている拡張機能や素材の置き方を確かめるよ。画面を開いて見るだけなら、作品は変わらないよ。
 <span class="ln" id="L82">82</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_40--entry">会話で読む</a><span class="ln" id="L83">83</span>    - Pura.say:
 <span class="ln" id="L84">84</span>        styles: [pura]
 <span class="ln" id="L85">85</span>        stableId: entry
-<span class="ln" id="L86">86</span>        text: 拡張コードや素材、ソースデータ（作品を作り直すもとになるデータ）の格納方式を確かめよう。格納方式は、作品の中に入れるか、ネット上に置いたものを読みに行くかの決め方で、それによって条件が変わるんだ。
+<span class="ln" id="L86">86</span>        text: 「ファイル」→「機能拡張…」と「組み込みデータ…」で、拡張機能のコード・素材・ソースデータ（作品の中のYAMLなど、もとの文書）の格納方式を見よう。格納方式は、作品の中に入れるか、ネット上から読みに行くかの置き方だよ。
 <span class="ln" id="L87">87</span>        waitFor: advance
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_40--try">会話で読む</a><span class="ln" id="L88">88</span>    - Moko.say:
 <span class="ln" id="L89">89</span>        styles: [moko]
@@ -101,7 +101,7 @@
 <div class="action" id="check"><a class="say" href="../index.html#chapter_40--check">会話で読む</a><span class="ln" id="L101">101</span>    - Pura.say:
 <span class="ln" id="L102">102</span>        styles: [pura]
 <span class="ln" id="L103">103</span>        stableId: check
-<span class="ln" id="L104">104</span>        text: 拡張のコードと素材が作品に入っているか確かめよう。外部のサービスを使う拡張は、同梱してもHTMLにしてもネットが必要だよ。保存したファイルは、ネットのない状態で開き直して試してね。
+<span class="ln" id="L104">104</span>        text: 拡張機能のコードと素材が作品に入っているか確かめよう。外部のサービスを使う拡張機能は、同梱してもHTMLにしてもネットが必要だよ。保存したファイルは、ネットのない状態で開き直して試してね。
 <span class="ln" id="L105">105</span>        waitFor: advance
 </div><span class="ln" id="L106">106</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_40--review">会話で読む</a><span class="ln" id="L107">107</span>    - Moko.say:

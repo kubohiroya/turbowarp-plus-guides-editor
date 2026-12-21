@@ -252,6 +252,8 @@ terms:
     explained:
       - unit: chapter_04
         line: capability
+      - page: ""
+        anchor: words
       - page: screen
         anchor: menu-bar
       - page: sprites
@@ -273,7 +275,6 @@ terms:
     reading: ぐろーばるへんすう
     match:
       - グローバル変数
-      - グローバル(?:変数)?
       - グローバルリスト
     definition: ステージが持ち、すべてのスプライトから使える変数です。
     explained:
@@ -308,21 +309,16 @@ terms:
       - page: stage
         anchor: ""
   - id: drawer
-    term: 引出し（ドロワー）
-    reading: ひきだし
+    term: ドロワー
+    reading: どろわー
     match:
-      - 引き?出し
       - ドロワー
-    definition: 画面の横に引き出して表示する領域です。実行画面やスプライト一覧を引出しに表示でき、境界をドラッグして幅を変えられます。
+    definition: 画面の左側に引き出して、スプライト一覧などを表示する領域です。表示するかどうかは「ドロワーの表示」で切り替えます。
     explained:
-      - unit: chapter_05
-        line: example
+      - page: ""
+        anchor: words
       - page: screen
         anchor: menu-bar
-      - page: stage
-        anchor: stage-open
-      - page: stage
-        anchor: stage-controls
       - page: workspace
         anchor: splitter
   - id: ime
@@ -409,11 +405,11 @@ terms:
       - page: screen
         anchor: edit-menu
   - id: extension
-    term: 拡張（拡張機能）
-    reading: かくちょう
+    term: 拡張機能
+    reading: かくちょうきのう
     match:
       - (?:機能)?拡張(?:機能)?(?!子)
-    definition: 作品に追加して使える、追加のブロックのまとまりです（ペンや音楽など）。
+    definition: ペンや音楽のように、作品に追加して使うブロックのまとまりです。Scratch配置では「拡張機能を追加」ボタン、Plus標準配置では横型パレット末尾の ▼ の「機能拡張を追加」から追加します。
     explained:
       - unit: chapter_08
         line: example
@@ -449,7 +445,7 @@ terms:
     match:
       - コード領域
       - コード(?:領域|画面)
-    definition: スクリプトを置いて組み立てる、編集パネルの広い作業スペースです。
+    definition: 編集パネルの「コード」タブで、ブロックを置いてスクリプトを組み立てる場所です。何もないところを空白部分と呼びます。
     explained:
       - unit: chapter_13
         line: example
@@ -765,10 +761,10 @@ terms:
       - page: screen
         anchor: extension-controls
   - id: extension-library
-    term: 拡張ライブラリ
-    reading: かくちょうらいぶらり
+    term: 拡張機能ライブラリ
+    reading: かくちょうきのうらいぶらり
     match:
-      - 拡張ライブラリ
+      - 拡張(?:機能)?ライブラリ
     definition: 追加できる拡張を探して選ぶための画面です。拡張を選ぶと、そのブロックを作品で使えるようになります。
     explained:
       - unit: chapter_29
@@ -877,6 +873,8 @@ terms:
         anchor: extension-controls
       - page: screen
         anchor: debugger
+      - page: testing
+        anchor: isolation
   - id: thread
     term: スレッド
     reading: すれっど
@@ -888,6 +886,8 @@ terms:
         line: example
       - page: screen
         anchor: debugger
+      - page: editor-guide
+        anchor: results
       - page: editor-guide
         anchor: editing
   - id: step-execution
@@ -1168,7 +1168,7 @@ terms:
       - page: screen
         anchor: ai-project-edit
   - id: conflict
-    term: 競合（conflict）
+    term: 競合（コンフリクト）
     reading: きょうごう
     match:
       - 競合
@@ -1219,6 +1219,8 @@ terms:
         line: capability
       - page: ""
         anchor: words
+      - page: git
+        anchor: external-changes
   - id: main
     term: main
     reading: めいん
@@ -1318,6 +1320,8 @@ terms:
       - page: ""
         anchor: words
       - page: git
+        anchor: external-changes
+      - page: git
         anchor: github-sync
   - id: visibility
     term: 公開範囲
@@ -1383,6 +1387,8 @@ terms:
     definition: ほかの人の変更内容を読んで確かめ、意見を伝えることです。
     explained:
       - unit: chapter_50
+        line: capability
+      - unit: chapter_50
         line: example
       - page: git
         anchor: github-sync
@@ -1395,7 +1401,7 @@ terms:
     definition: あるブランチの変更を別のブランチに取り込むことです。
     explained:
       - unit: chapter_50
-        line: example
+        line: example-merge
       - page: ""
         anchor: words
   - id: merge-target
@@ -1480,7 +1486,7 @@ terms:
       - page: git
         anchor: sb3-toolchain
   - id: custom-extension
-    term: カスタム拡張
+    term: カスタム拡張機能
     reading: かすたむかくちょう
     match:
       - カスタム拡張(?:機能)?
@@ -1638,6 +1644,8 @@ terms:
       - メニューバー
     definition: 画面の最上段に並ぶ、ファイル・編集メニューや検索欄、実行画面のボタンなどの帯です。
     explained:
+      - unit: chapter_05
+        line: entry
       - page: ""
         anchor: words
       - page: screen
@@ -1677,6 +1685,8 @@ terms:
         anchor: menu-bar
       - page: screen
         anchor: plus-menu
+      - page: git
+        anchor: external-changes
       - page: github
         anchor: agent
   - id: compiler
@@ -1688,6 +1698,8 @@ terms:
     explained:
       - page: screen
         anchor: debugger
+      - page: testing
+        anchor: isolation
   - id: interpreter
     term: インタープリター
     reading: いんたーぷりたー
@@ -1732,7 +1744,7 @@ terms:
     reading: さぎょうりょういき
     match:
       - 作業領域
-    definition: エディターの中央で、編集パネルや実行画面のタブを並べて作業する場所です。
+    definition: メニューバーの下で、編集パネルや実行画面を並べて作業する部分全体です。境界を動かしたり、分割したり、別ウィンドウに移したりできます。
     explained:
       - page: ""
         anchor: words
@@ -1799,7 +1811,7 @@ terms:
       - page: documents
         anchor: vscode
   - id: kamishibai
-    term: 紙芝居拡張
+    term: 紙芝居拡張機能
     reading: かみしばいかくちょう
     match:
       - 紙芝居
@@ -1942,10 +1954,6 @@ terms:
         anchor: extensions
       - page: git
         anchor: sb3-toolchain
-    except:
-      - unit: chapter_27
-        line: example
-        reason: ここのカタログは Webフォントの候補一覧（フォントのカタログ）で、拡張の信頼済みカタログではない。文を「フォントのカタログは…」としてわかりやすくした。次の拡張カタログの使用は c29/how（担当外、c29/entry に説明あり）。
   - id: embedded-extension
     term: 埋め込み拡張
     reading: うめこみかくちょう
@@ -2187,7 +2195,7 @@ terms:
     definition: 作品やエディターの、配布する版を決めて公開することです。GitHub Releasesでは、タグを付けた版にSB3を添付して配ります。
     explained:
       - unit: chapter_52
-        line: entry
+        line: prepare
       - unit: chapter_52
         line: check
       - page: open
@@ -2233,6 +2241,8 @@ terms:
       - page: screen
         anchor: debugger
       - page: testing
+        anchor: results
+      - page: testing
         anchor: isolation
   - id: vm
     term: VM
@@ -2243,6 +2253,8 @@ terms:
     explained:
       - page: testing
         anchor: isolation
+      - page: editor-guide
+        anchor: results
   - id: logical-name
     term: 論理名
     reading: ろんりめい
@@ -2270,3 +2282,86 @@ terms:
     explained:
       - page: editor-guide
         anchor: results
+  - id: focus
+    term: フォーカス
+    reading: ふぉーかす
+    match:
+      - フォーカス
+    definition: キーボードからの入力を受け付ける状態になっていることです。文字の入力欄にフォーカスがあると、キー操作は文字の入力として扱われます。
+    explained:
+      - unit: chapter_05
+        line: check
+      - page: ""
+        anchor: words
+  - id: host
+    term: ホスト
+    reading: ほすと
+    match:
+      - ホスト
+    definition: エディターを動かしている環境（Web版のブラウザーやDesktopアプリなど）です。
+    explained:
+      - unit: chapter_06
+        line: check
+      - page: ""
+        anchor: words
+      - page: editor-guide
+        anchor: targets
+  - id: tile
+    term: タイル
+    reading: たいる
+    match:
+      - タイル
+    definition: 一覧でスプライトやステージを1つずつ表す四角です。
+    explained:
+      - unit: chapter_12
+        line: entry
+      - page: ""
+        anchor: words
+  - id: string
+    term: 文字列
+    reading: もじれつ
+    match:
+      - 文字列
+    definition: 文字を並べたひとまとまりのデータです。数ではなく文字として扱われます。
+    explained:
+      - unit: chapter_25
+        line: capability
+      - page: ""
+        anchor: words
+  - id: replace
+    term: 置換
+    reading: ちかん
+    match:
+      - 置換
+    definition: 見つけた文字や値を、別の文字や値に置き換えることです。
+    explained:
+      - unit: chapter_25
+        line: capability
+      - page: ""
+        anchor: words
+  - id: readme
+    term: README
+    reading: りーどみー
+    match:
+      - (?<![\w.-])README(?![\w-])
+    definition: 作品やリポジトリの説明を書いたファイルです。GitHubではリポジトリの最初のページに表示されます。
+    explained:
+      - unit: chapter_44
+        line: try
+      - page: ""
+        anchor: words
+  - id: stage-drawer
+    term: 引出し（実行画面）
+    reading: ひきだし
+    match:
+      - 引き?出し
+    definition: 実行画面を、編集パネルの横に引き出して表示する領域です（「引出しで表示」）。
+    explained:
+      - unit: chapter_05
+        line: example
+      - page: ""
+        anchor: words
+      - page: stage
+        anchor: stage-open
+      - page: stage
+        anchor: stage-controls

@@ -60,7 +60,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: example
-        text: 拡張（ペンや音楽など、あとから追加できるブロックのまとまり）の子グループは、ピンで広げられるよ。パレットを別ウィンドウに出せる配置もあるんだ。
+        text: 拡張機能（ペンや音楽など、あとから追加できるブロックのまとまり）には、中がさらにグループに分かれているものがあるよ。グループのピンを押すと、その中身をパレットに広げたままにできるんだ。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: example-window
+        text: パレットを別ウィンドウに出せる配置もあるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -78,7 +83,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材には、練習用の「関数練習」とプラ・モコが入っているよ。台本の隣にあるスプライトのタブでブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。
+        text: この章では、パレットのカテゴリを並べ替えたり、小窓を広げたりするよ。どちらも見た目の整理で、ブロック自体は変わらないよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
