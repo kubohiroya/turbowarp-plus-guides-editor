@@ -150,6 +150,11 @@ test('the whole course preserves every scene and connects units in order', () =>
     }
     const heading = document.scenes[lessons[0].entry.id + '__feature'].find((a: any) => a['Heading.setText'])['Heading.setText'];
     assert.equal(heading.text, `${lessons[0].document.variables.title}\n2 ${lessons[0].document.variables.feature_title}`);
+    for (const lesson of lessons) {
+        const prefix = lesson.entry.id + '__';
+        assert.equal(document.variables[prefix + 'title'], lesson.document.variables.title);
+        for (const id of sectionIds) assert.equal(document.variables[prefix + id + '_title'], lesson.document.variables[id + '_title']);
+    }
     assert.equal(Object.keys(waits).length, lessons.reduce((sum, l) => sum + Object.keys(l.presentation.operationWaits).length, 0));
 });
 

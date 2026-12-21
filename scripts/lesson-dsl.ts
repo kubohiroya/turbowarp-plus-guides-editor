@@ -141,6 +141,10 @@ export function combineCourse(course: any, lessons: any[]) {
         assert.deepEqual(lesson.document.stage, first.stage, `${lesson.entry.id}: stage differs from the first unit`);
         assert.deepEqual(lesson.document.presentation, first.presentation, `${lesson.entry.id}: presentation differs from the first unit`);
         const prefix = lesson.entry.id + '__';
+        // The chat view reads `<unit>__title` and `<scene>_title` to name units and sections.
+        for (const [name, value] of Object.entries(lesson.document.variables ?? {})) {
+            if (typeof value === 'string' && name !== 'summary') variables[prefix + name] = value;
+        }
         // All units share the cast, the heading style and the single board backdrop.
         assert.deepEqual(sharedAssets(lesson.document), sharedAssets(first), `${lesson.entry.id}: shared assets differ from the first unit`);
         for (const [id, value] of Object.entries(lesson.document.inlineStyles ?? {})) {
