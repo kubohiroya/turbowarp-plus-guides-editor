@@ -23,7 +23,13 @@ for (const {id} of courses) {
     assert.ok(catalog.includes(`href="https://kubohiroya.github.io/turbowarp-plus-guides-${id}/talk-lessons/"`), id);
 }
 for (const file of ['../index.html', 'index.html', 'specialists.html']) {
-    assert.ok((await readFile(path.join(output, file), 'utf8')).includes(label), file);
+    const page = await readFile(path.join(output, file), 'utf8');
+    assert.ok(page.includes(label), file);
+    const nav = page.match(/data-guide-up[^>]*>(.*?)<\/div>/s)?.[1];
+    assert.ok(nav, file);
+    const allCourses = file === 'index.html' ? '全講座一覧' : '↑ 全講座一覧';
+    assert.ok(nav.includes('href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">' + allCourses + '</a>'), file);
+    if (file === 'index.html') assert.ok(nav.includes('href="../index.html">↑ 入門講座トップ</a>'), file);
 }
 const referenceFiles = new Map<string, string>();
 const sprites = new Set<string>();

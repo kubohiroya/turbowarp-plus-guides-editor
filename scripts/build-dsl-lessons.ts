@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 import assert from 'node:assert/strict';
+import {bindRuntime, runtimeReference} from './kamishibai-loader.ts';
 import {createHash} from 'node:crypto';
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import path from 'node:path';
@@ -94,7 +95,8 @@ export async function buildDslLessons() {
     const release = await readAppRelease(root), base = await readFile(appBasePath(release.version, root));
     assert.equal(sha(base), release.artifact.sha256); assert.equal(base.length, release.artifact.size);
     assert.equal(JSON.parse(await readFile(path.join(appRoot, 'package.json'), 'utf8')).version, release.version);
-    const runtime = await readFile(path.join(appRoot, 'dist/builder/generated/dsl4-narrative-playback-runtime-extension.js'), 'utf8');
+    const runtime = await readFile(path.join(appRoot, 'dist/builder/generated/dsl4-playback-runtime-extension.js'), 'utf8');
+    const playback = runtimeReference(release.version, 'playback', sha(runtime));
     assert.ok(runtime.includes('Kamishibai capabilities: direct-story-start-v1'),
         'The pinned Kamishibai App must provide direct-story-start-v1.');
     const {buildDsl4RuntimeComponent, createDsl4ProductionSourceFrontend, dsl4CliDefaultLimits} =
@@ -113,7 +115,6 @@ export async function buildDslLessons() {
     for (const job of jobs) {
         const files: Record<string, Uint8Array> = unzipSync(base);
         const project = JSON.parse(strFromU8(files['project.json'])), stage = project.targets[0];
-        project.extensionURLs.kubohiroyakamishibai4 = 'data:text/javascript;base64,' + Buffer.from(runtime).toString('base64');
         stage.blocks.titleFlagShow.opcode = 'kubohiroyakamishibai4_kubohiroyakamishibairuntime4__startStory';
         delete stage.blocks.titleStageClick; delete stage.blocks.titleStageClickClose;
         const addAsset = (name: string, data: Uint8Array, format: string, center: number[]) => {
@@ -194,6 +195,7 @@ export async function buildDslLessons() {
             }).join('\n');
         }
         builtProject.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4.application.startup = 'story';
+        bindRuntime(builtProject, playback);
         built['project.json'] = strToU8(JSON.stringify(builtProject));
         const hat = Object.values(builtProject.targets[0].blocks).find((b: any) => b.opcode.endsWith('__embeddedYamlRoot')) as any;
         assert.ok(hat, 'Missing editable source root');
@@ -210,7 +212,7 @@ export async function buildDslLessons() {
         console.log(`${course.id}: ${filename} (${bytes.length} bytes)`);
     }
     const manifest = {version: 1, course: course.id,
-        app: {version: release.version, baseSha256: release.artifact.sha256, runtimeSha256: sha(runtime), requiredCapability: 'direct-story-start-v1'},
+        app: {version: release.version, baseSha256: release.artifact.sha256, runtimeSha256: playback.sha256, runtimeUrl: playback.source.url, requiredCapability: 'direct-story-start-v1'},
         artifacts: records};
     await writeFile(path.join(output, 'dsl-build-manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
     await recordCourseBuild(root, course, manifest);
@@ -219,7 +221,7 @@ export async function buildDslLessons() {
 
 /** Keep the original release manifest location in sync with the DSL artifacts. */
 export async function recordCourseBuild(root: string, course: any, manifest: any) {
-    const scripts = ['scripts/build.ts', 'scripts/build-dsl-lessons.ts', 'scripts/lesson-dsl.ts'];
+    const scripts = ['scripts/build.ts', 'scripts/kamishibai-loader.ts', 'scripts/build-dsl-lessons.ts', 'scripts/lesson-dsl.ts'];
     const sources = Object.fromEntries(await Promise.all([...scripts, 'story/course.json'].map(async file =>
         [file, sha(await readFile(path.join(root, file)))])));
     for (const artifact of manifest.artifacts) sources[artifact.source] = artifact.sourceSha256;
