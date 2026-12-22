@@ -102,6 +102,10 @@ scenes:
         anchor: try
         point: {block: call, input: gap}
         text: 星の個数が5→6になって、間隔は60のまま変わっていない。この変更を一言で説明してみるね。間違い探しの名人、モコの出番だね。
+        figure:
+          asset: blocks_block_chapter_45_count
+          alt: "「gキーが押されたとき」の台本。「星を並べる 5 60」が赤い枠で囲まれています。この個数5が6に変わり、間隔60はそのままです。"
+          caption: "差分で変わるのは「星を並べる」の個数の欄（赤い枠）"
         waitFor: advance
     - goto: more
   more:
@@ -130,6 +134,13 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_block_chapter_45_count:
+    kind: image
+    file: figures/block-chapter-45-count.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_chapter_45:
     kind: image
     file: figures/chapter-45.svg

@@ -97,6 +97,10 @@ scenes:
         anchor: try
         point: {block: call, input: count}
         text: 「〇〇と言う」のブロックを練習用コピーに置いて、長い文章を入力してみるね。「星を並べる」の個数も変えて、入力した値と表示を見比べよう。『ぼくの好きな食べもの一覧』を全部入れたら、日が暮れそう。
+        figure:
+          asset: blocks_block_chapter_10_inputs
+          alt: "「gキーが押されたとき」の台本。x座標を-160、y座標を0にした後の「星を並べる 5 60」が赤い枠で囲まれています。5が個数、60が間隔の数値欄です。"
+          caption: "「星を並べる」の個数と間隔は数値の欄（赤い枠）"
         waitFor: advance
     - goto: more
   more:
@@ -126,6 +130,13 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_block_chapter_10_inputs:
+    kind: image
+    file: figures/block-chapter-10-inputs.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

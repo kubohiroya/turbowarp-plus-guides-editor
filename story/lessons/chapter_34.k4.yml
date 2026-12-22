@@ -102,6 +102,10 @@ scenes:
         anchor: try
         point: {block: repeat}
         text: 止まった！ ……あれ、ぼくまで止まってた。「星を並べる」の「繰り返す」ブロックで止まったよ。1つ目の星から値を見るには、次に何を押せばいい？
+        figure:
+          asset: blocks_block_chapter_34_repeat
+          alt: "「星を並べる」の定義の台本。個数回繰り返す中で、クローンを作り、x座標を間隔ずつ変え、0.3秒待ちます。「繰り返す」ブロックが赤い枠で囲まれています。"
+          caption: "止まった「繰り返す」ブロック（赤い枠）"
         waitFor: advance
     - goto: more
   more:
@@ -130,6 +134,13 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_block_chapter_34_repeat:
+    kind: image
+    file: figures/block-chapter-34-repeat.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_chapter_34:
     kind: image
     file: figures/chapter-34.svg

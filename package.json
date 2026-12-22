@@ -24,7 +24,8 @@
     "audit:upstream": "node scripts/audit/upstream.ts",
     "audit:browser": "node test/guide-browser.mjs",
     "audit:test": "node --test test/guide-audit.test.ts",
-    "audit:all": "npm run audit:test && npm run audit:links && npm run matrix:check"
+    "audit:all": "npm run audit:test && npm run audit:links && npm run matrix:check",
+    "figures:blocks": "node scripts/render-block-figures.mjs"
   },
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "4.0.115",

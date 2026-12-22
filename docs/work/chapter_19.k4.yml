@@ -91,6 +91,10 @@ scenes:
         anchor: prepare
         point: {block: call}
         text: 「関数練習」のコードを開こう。「星を並べる」の呼び出しと定義を探してね。
+        figure:
+          asset: blocks_block_chapter_19_call
+          alt: "上は「gキーが押されたとき」の台本で「星を並べる 5 60」の呼び出しが赤い枠、下は「星を並べる」の定義で定義ブロックが赤い枠です。"
+          caption: "呼び出し（上の赤い枠）と定義（下の赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -102,6 +106,10 @@ scenes:
         styles: [moko]
         anchor: try
         text: 「gキーが押されたとき」の入口から、「星を並べる」の定義まで矢印をたどってみるね。図で選ぶと、そのコードが開くんだね。
+        figure:
+          asset: blocks_block_chapter_19_call
+          alt: "上は「gキーが押されたとき」の台本で「星を並べる 5 60」の呼び出しが赤い枠、下は「星を並べる」の定義で定義ブロックが赤い枠です。"
+          caption: "呼び出し（上の赤い枠）と定義（下の赤い枠）"
         waitFor: advance
     - goto: more
   more:
@@ -130,6 +138,13 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_block_chapter_19_call:
+    kind: image
+    file: figures/block-chapter-19-call.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_chapter_19:
     kind: image
     file: figures/chapter-19.svg
