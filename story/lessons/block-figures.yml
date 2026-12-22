@@ -1,0 +1,55 @@
+# 会話に添えるブロック図の定義です。npm run figures:blocks で figures/block-*.svg を作ります
+# （Playwright が要ります）。図は「関数練習」スプライトのブロックを Plus Editor で描き、
+# そのまま静的な SVG に写したものです。PNG は使いません。
+#
+# anchors: 図を添えるセリフ。project: ブロックを読む作品。target: スプライト名。
+# parts: 上から並べる台本。script は帽子ブロックから下まで、block はそのブロックだけ。
+# highlight: 赤い枠で囲むブロック。opcode（カテゴリなしの名前でもよい）・hat（所属する台本の
+#            帽子ブロック）・label（値の一致）・has（値の一部）・nth（何番目か、0から）で選びます。
+output: figures
+figures:
+  chapter_10:
+    - anchors: [try]
+      file: block-chapter-10-inputs.svg
+      project: docs/work/chapter_10-4.0.sb3
+      target: 関数練習
+      parts: [{script: {opcode: whenkeypressed, label: g}}]
+      highlight: [{opcode: procedures_call}]
+      caption: 「星を並べる」の個数と間隔は数値の欄（赤い枠）
+      alt: 「gキーが押されたとき」の台本。x座標を-160、y座標を0にした後の「星を並べる 5 60」が赤い枠で囲まれています。5が個数、60が間隔の数値欄です。
+  chapter_17:
+    - anchors: [try]
+      file: block-chapter-17-hats.svg
+      project: docs/work/chapter_17-4.0.sb3
+      target: 関数練習
+      parts: [{script: {opcode: whenkeypressed, label: g}}, {script: {opcode: procedures_definition}}]
+      highlight: [{opcode: whenkeypressed, label: g}, {opcode: procedures_definition}]
+      caption: 一覧から探す二つの入口（赤い枠：gキーのハットと「星を並べる」の定義）
+      alt: 上は「gキーが押されたとき」の台本、下は「星を並べる」の定義の台本です。ハットブロックと定義ブロックが赤い枠で囲まれています。
+  chapter_19:
+    - anchors: [prepare, try]
+      file: block-chapter-19-call.svg
+      project: docs/work/chapter_19-4.0.sb3
+      target: 関数練習
+      parts: [{script: {opcode: whenkeypressed, label: g}}, {script: {opcode: procedures_definition}}]
+      highlight: [{opcode: procedures_call}, {opcode: procedures_definition}]
+      caption: 呼び出し（上の赤い枠）と定義（下の赤い枠）
+      alt: 上は「gキーが押されたとき」の台本で「星を並べる 5 60」の呼び出しが赤い枠、下は「星を並べる」の定義で定義ブロックが赤い枠です。
+  chapter_34:
+    - anchors: [try]
+      file: block-chapter-34-repeat.svg
+      project: docs/work/chapter_34-4.0.sb3
+      target: 関数練習
+      parts: [{script: {opcode: procedures_definition}}]
+      highlight: [{opcode: repeat}]
+      caption: 止まった「繰り返す」ブロック（赤い枠）
+      alt: 「星を並べる」の定義の台本。個数回繰り返す中で、クローンを作り、x座標を間隔ずつ変え、0.3秒待ちます。「繰り返す」ブロックが赤い枠で囲まれています。
+  chapter_45:
+    - anchors: [try]
+      file: block-chapter-45-count.svg
+      project: docs/work/chapter_45-4.0.sb3
+      target: 関数練習
+      parts: [{script: {opcode: whenkeypressed, label: g}}]
+      highlight: [{opcode: procedures_call}]
+      caption: 差分で変わるのは「星を並べる」の個数の欄（赤い枠）
+      alt: 「gキーが押されたとき」の台本。「星を並べる 5 60」が赤い枠で囲まれています。この個数5が6に変わり、間隔60はそのままです。

@@ -379,6 +379,39 @@ test('inline figures and emphasis preserve all 56 editorially reviewed source do
         }
         assert.equal(sha(JSON.stringify(plain)), baseline.hashes[entry.id], entry.id + ': editorial text or operation changed');
     }
-    assert.equal(figures, 28);
+    assert.equal(figures, 34);
     assert.equal(spans, 91);
+});
+
+test('block figures show the practice scripts as static SVG beside the lines that read or edit them', async () => {
+    // Drawn from the real Plus Editor by npm run figures:blocks; no raster screenshots.
+    const dir = path.join(root, 'story/lessons');
+    const spec = YAML.parse(await readFile(path.join(dir, 'block-figures.yml'), 'utf8'));
+    const {readdir} = await import('node:fs/promises');
+    const sources = (await readdir(dir)).filter(name => name.endsWith('.k4.yml'));
+    const listed = new Set<string>();
+    for (const [unit, figures] of Object.entries<any[]>(spec.figures)) {
+        const source = sources.find(name => name.endsWith('-' + unit + '.k4.yml') || name === unit + '.k4.yml');
+        assert.ok(source, unit);
+        const document = YAML.parse(await readFile(path.join(dir, source!), 'utf8'));
+        const says = Object.values<any[]>(document.scenes).flat().map(action => Object.values(action)[0] as any);
+        for (const figure of figures) {
+            const asset = 'blocks_' + figure.file.replace(/\.svg$/, '').replaceAll('-', '_');
+            assert.deepEqual(document.assets[asset], {kind: 'image', file: `${spec.output}/${figure.file}`,
+                delivery: 'embedded', loading: 'eager', retention: 'story'}, asset);
+            for (const anchor of figure.anchors) {
+                const say = says.find(item => item?.anchor === anchor);
+                assert.deepEqual(say?.figure, {asset, alt: figure.alt, caption: figure.caption}, `${unit} ${anchor}`);
+            }
+            assert.ok(figure.alt && figure.caption && figure.highlight.length, figure.file);
+            const svg = await readFile(path.join(dir, spec.output, figure.file), 'utf8');
+            listed.add(figure.file);
+            assert.ok(svg.length < 1_000_000, figure.file);
+            assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="\d+" height="\d+" viewBox="[^"]+" role="img">/);
+            // The App's figure viewer refuses these.
+            assert.doesNotMatch(svg, /<!DOCTYPE|<!ENTITY|<\?xml-stylesheet|<(script|style|image|foreignObject|iframe|object|embed|link|animate|set)\b|\son\w+=|href="(?!#)|url\(\s*['"]?(?!#)/i, figure.file);
+            assert.equal(svg.match(/stroke="#e5243b"/g)?.length ?? 0, figure.highlight.length, figure.file);
+        }
+    }
+    assert.deepEqual((await readdir(path.join(dir, spec.output))).filter(name => name.startsWith('block-')).sort(), [...listed].sort());
 });

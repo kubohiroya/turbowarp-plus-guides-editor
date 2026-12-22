@@ -96,6 +96,10 @@ scenes:
         styles: [moko]
         anchor: try
         text: 「関数練習」で、「gキーが押されたとき」と「星を並べる」の定義を一覧から探してみるね。
+        figure:
+          asset: blocks_block_chapter_17_hats
+          alt: "上は「gキーが押されたとき」の台本、下は「星を並べる」の定義の台本です。ハットブロックと定義ブロックが赤い枠で囲まれています。"
+          caption: "一覧から探す二つの入口（赤い枠：gキーのハットと「星を並べる」の定義）"
         waitFor: advance
     - goto: more
   more:
@@ -124,6 +128,13 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_block_chapter_17_hats:
+    kind: image
+    file: figures/block-chapter-17-hats.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }
