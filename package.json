@@ -13,7 +13,7 @@
     "preview": "node scripts/preview.mjs",
     "build:dsl": "node scripts/build-dsl-lessons.ts",
     "check:dsl": "node --test test/lesson-dsl.test.ts",
-    "check:glossary": "node --test test/glossary.test.ts",
+    "check:glossary": "node scripts/sync-glossary.mjs && node --test test/glossary.test.ts",
     "build:diagrams": "node scripts/diagrams/render.mjs",
     "check:diagrams": "node scripts/diagrams/check.mjs",
     "sync:diagrams": "node scripts/diagrams/sync.mjs",
