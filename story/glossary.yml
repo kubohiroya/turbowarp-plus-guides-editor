@@ -353,7 +353,7 @@ terms:
     reading: ひきすう
     match:
       - 引数
-    definition: ブロックや関数に渡す値を入れる欄です。
+    definition: 関数やブロックに渡す値のことです。定義側の受け取り口を仮引数、呼び出すときに渡す値を実引数といいます。
     explained:
       - unit: chapter_06
         line: answer
@@ -936,7 +936,7 @@ terms:
     reading: てすと
     match:
       - テスト
-    definition: 期待する操作と結果を書いておき、作品が期待どおりに動くかを自動で検査するしくみです。
+    definition: 作品が期待どおりに動くかを確かめることです。この講座では操作と期待する結果を書いて自動で検査します。
     explained:
       - unit: chapter_29
         line: clarify
@@ -1232,7 +1232,7 @@ terms:
     reading: めいん
     match:
       - (?<![\w.-])main(?![\w-])
-    definition: リポジトリの基本となるブランチの名前です。
+    definition: この講座で基本のブランチに使う名前です。リポジトリによっては別の名前を使います。
     explained:
       - unit: chapter_45
         line: entry
@@ -1355,7 +1355,7 @@ terms:
     match:
       - 認証
       - 認可
-    definition: 使っている人が本人であることを確かめ、エディターがGitHubを使えるように許可する手続きです。
+    definition: サービスを使う人が本人かどうかを確かめることです。エディターに操作を許可する手続きは「認可」と呼びます。
     explained:
       - unit: chapter_48
         line: entry
@@ -1683,7 +1683,7 @@ terms:
       - AI ?サービス
       - AI ?エージェント
       - コーディングエージェント
-    definition: ChatGPTやClaudeのように、質問や依頼に応えて作業を手伝うAIのサービスです。
+    definition: 指示を受け、許可された範囲で道具を使い、ファイルの編集やテストなどの作業を進めるAIです。
     explained:
       - unit: chapter_55
         line: capability
@@ -2001,7 +2001,7 @@ terms:
     reading: へっど
     match:
       - HEAD
-    definition: 現在のブランチの最新コミットのことです。
+    definition: Gitで今の作業位置を示す目印です。通常は現在のブランチを指し、その先のコミットが比較の基準になります。コミットを直接指す場合もあります。
     explained:
       - page: git
         anchor: folder-files
@@ -2091,7 +2091,7 @@ terms:
     reading: おりじん
     match:
       - (?<![\w.-])origin(?![\w-])(?!/)
-    definition: 手元のリポジトリから見た、GitHub上の元のリポジトリの呼び名です。
+    definition: Gitでリポジトリをクローンしたとき、取得元のリモートに通常付く名前です。
     explained:
       - page: git
         anchor: github-sync
