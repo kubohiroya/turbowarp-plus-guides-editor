@@ -1,0 +1,28 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はじめてのプログラミング｜星を1個取ったのに？</title><link rel="stylesheet" href="lesson.css">
+<body><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../index.html">入門講座トップ</a></div><header><a href="../learning-path.html">← 入門の道しるべ</a>　<a href="https://kubohiroya.github.io/turbowarp-plus-packages/curriculum/">全学習経路</a>
+<h1>星を1個取ったのに、もう2点？</h1>プラとモコのプログラミング基礎編　｜　40分・アカウント不要
+<p>プラ「星を3個集めたいんだ。1回押すと何点になるかな？」<br>モコ「先に予想を書いてね。画面の得点と記録が手がかりだよ」</p>
+<a class="go" target="_blank" rel="noopener" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fprogramming%2Fstars.sb3">練習作品を開く ↗</a>　<a href="stars.sb3" download>SB3を保存</a></header>
+<article><h2>1　緑の旗で始めよう　5分</h2>
+<p>作品が開いたら、星の絵を動かす命令の集まりを探そう。緑の旗を押すと、その印の下にあるブロックが上から順に動くよ。得点と目標は、数を覚える「変数」。旗を押す直前と直後の数を書こう。</p>
+<details><summary>困ったら</summary>星の絵が見えないときは実行画面を開こう。星のスプライトを選ぶと命令が見えるよ。旗で得点は0、目標は3になり、記録のリストは空になるよ。</details></article>
+<article><h2>2　キーを押したら何が起きた？　7分</h2>
+<p>プラ「1回押すたびに1点なら、3回目は3点だね」<br>モコ「じゃあ、旗を押してからスペースキーを短く3回、星の回転が終わるたびに押してみて」</p>
+<label>予想と実測を別々に記録しよう<textarea rows="3" placeholder="予想　1 → 2 → 3&#10;実測　…&#10;記録リスト　…"></textarea></label>
+<p>スペースキーを押したことがイベント。得点が目標より小さいときだけ「もし」の中が動くよ。記録リストは、そのときの得点を順に覚えている。得点と記録の件数は同じかな？</p>
+<details><summary>確かめ方</summary>実測は2、4、4。記録は2と4の2件。3回目には4が3より小さくないから、処理に入らないよ。</details></article>
+<article><h2>3　星が回るたびに点が入る？　6分</h2>
+<p>モコ「12回繰り返すのは何かな？」<br>プラ「30度ずつ12回なら、ちょうど一周だね。回数を6にしたら得点も減る？」</p>
+<p>数字の12をクリックして6に書き換え、旗からやり直そう。1回押して向きと点数を比べたら12に戻そう。</p>
+<details><summary>説明例</summary>変わるのは回転角度。加点は繰り返しの外で終わっているから、1回押すとやはり2点。</details></article>
+<article><h2>4　加点する場所を一つにしよう　12分</h2>
+<p>プラ「『星を1個取る』は1回しか呼んでいないのに！」<br>モコ「命令のまとまりに名前を付けたものが関数だよ。この作品では『定義』の下を見てみよう」</p>
+<p>「得点を1ずつ変える」がいくつあるかな。下の一つだけをつかんで左のブロック一覧へ戻そう。旗を押して同じ手順で試し、得点と記録を比べよう。直した作品は別名で保存しよう。</p>
+<details><summary>自分の修正と完成例を比べる</summary>定義には加点を一つだけ残す。キー側の呼び出しは残そう。<a target="_blank" rel="noopener" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-intro%2Fprogramming%2Fstars-fixed.sb3">完成例を開く ↗</a>　<a href="stars-fixed.sb3" download>保存</a></details></article>
+<article><h2>5　別の目標でも直っている？　10分</h2>
+<p>目標を設定する数字を5、次に0へ変えて、毎回旗から6回試そう。目標ぴったりで止まるか、旗で記録が消えるかも確認しよう。</p>
+<label>結果と原因<textarea rows="3" placeholder="目標5で…　目標0で…　直した場所と理由は…"></textarea></label>
+<details><summary>評価例と次の実習</summary>目標5なら得点5で記録1〜5、0なら得点0で記録なし。修正前後を同じ条件で説明できたら合格。自分で別の目標を決めて境界を試せたら発展。
+<p>得点と履歴の違いが分かったら<a href="https://kubohiroya.github.io/turbowarp-plus-guides-state-design/talk-lessons/">変数・リスト</a>、定義と呼び出しを指せたら<a href="https://kubohiroya.github.io/turbowarp-plus-guides-functions/talk-lessons/">関数</a>、修正を再現できたら<a href="https://kubohiroya.github.io/turbowarp-plus-guides-debugging/talk-lessons/">デバッグ・テスト</a>へ。</p></details>
+<button onclick="print()">記録を印刷・PDFに保存</button> 入力内容はページを閉じると消えます。</article></html>
