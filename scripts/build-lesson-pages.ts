@@ -56,7 +56,14 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         (i + 1 < index.length ? '<a href="' + chapterHref(i + 1) + '">次の単元 →</a>' : '<a href="../index.html">講座トップへ →</a>') + '</nav>';
     const assessments: Record<string, string> = JSON.parse(await readFile(path.join(root, 'story/assessment-checks.json'), 'utf8'));
     if (Object.keys(assessments).length !== index.length || index.some(item => !assessments[item.id]?.trim())) throw new Error('Each unit must have a specific assessment check');
-    const conditions = (item: any, manifest: any) => '<dl><dt>開始条件</dt><dd>単元専用の作品を開く。自分の作品で試すときは先に保存し、コピーで練習する。</dd><dt>終了条件</dt><dd>' + escape(item.summary) + ' 下の実習の確認ポイントを、自分の作品で実際に確かめられたら完了。</dd><dt>実習の確認ポイント（会話より）</dt><dd>' + escape(manifest.sections.find((section: any) => section.id === 'practice').steps.at(-1).text) + '</dd><dt>自分で確かめる課題</dt><dd>' + escape(assessments[item.id]) + '</dd></dl>';
+    const transfer: Record<string, {task:string, record:string}> = JSON.parse(await readFile(path.join(root, 'story/transfer-checks.json'), 'utf8'));
+    for (const [id, check] of Object.entries(transfer)) {
+        if (!Object.hasOwn(assessments,id) || !check.task?.trim() || !check.record?.trim()) throw new Error('Invalid transfer task: '+id);
+    }
+    const practice = (id: string) => transfer[id] ?
+        '<dt id="transfer-' + escape(id) + '">応用課題（練習用コピーで試そう）</dt><dd>' + escape(transfer[id].task) +
+        '</dd><dt>記録すること</dt><dd>' + escape(transfer[id].record) + '</dd>' : '';
+    const conditions = (item: any, manifest: any) => '<dl><dt>開始条件</dt><dd>単元専用の作品を開く。自分の作品で試すときは先に保存し、コピーで練習する。</dd><dt>終了条件</dt><dd>' + escape(item.summary) + ' 下の実習の確認ポイントを、自分の作品で実際に確かめられたら完了。</dd><dt>実習の確認ポイント（会話より）</dt><dd>' + escape(manifest.sections.find((section: any) => section.id === 'practice').steps.at(-1).text) + '</dd><dt>自分で確かめる課題</dt><dd>' + escape(assessments[item.id]) + '</dd>' + practice(item.id) + '</dl>';
     const cards = index.map((item: any, i: number) => `<article id="chapter-${String(i + 1).padStart(2, '0')}"><h2>${i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}${conditions(item, lessons[i].manifest)}<details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="${escape(item.script)}">DSL台本</a></li><li><a href="${escape(item.project)}" download>作品を保存</a></li><li><a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a></li></ul></details><details><summary>会話と操作手順を読む</summary>${transcript(lessons[i].manifest.sections, true, item.id, terms)}</details>${flow(i)}</article>`).join('\n');
     const courses = JSON.parse(await readFile(path.join(root, 'story/specialist-courses.json'), 'utf8'));
     const catalog = `専門${courses.reduce((sum: number, item: any) => sum + (item.routes?.length ?? 1), 0)}講座・${courses.reduce((sum: number, item: any) => sum + item.units + (item.blockUnits ?? 0), 0)}単元`;
@@ -119,7 +126,7 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
     await addGuideNavigation(root, course.id);
     const output = path.join(root, 'docs/talk-lessons');
     const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
-    const sources = ['story/assessment-checks.json', 'scripts/guide-navigation.mjs', 'story/diagrams.tsv', 'story/diagram-frames.json', 'scripts/diagram-index.mjs', 'scripts/diagram-index-view.mjs',
+    const sources = ['story/assessment-checks.json', 'story/transfer-checks.json', 'scripts/guide-navigation.mjs', 'story/diagrams.tsv', 'story/diagram-frames.json', 'scripts/diagram-index.mjs', 'scripts/diagram-index-view.mjs',
         ...['inputs.mjs', 'render.mjs', 'frames.js', 'illustrations.js', 'sync.mjs', 'check.mjs'].map(s => 'scripts/diagrams/' + s),
         'story/course.json', 'story/glossary.yml', 'scripts/glossary.ts', ...lessons.flatMap(({entry, document}: any) => ['story/' + entry.source, 'story/' + entry.presentation,
             ...Object.values(document.assets).filter((asset: any) => asset.kind === 'image').map((asset: any) =>

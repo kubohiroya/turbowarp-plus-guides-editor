@@ -415,3 +415,16 @@ test('block figures show the practice scripts as static SVG beside the lines tha
     }
     assert.deepEqual((await readdir(path.join(dir, spec.output))).filter(name => name.startsWith('block-')).sort(), [...listed].sort());
 });
+
+test('transfer tasks and observations belong to the intended lesson', async () => {
+    const tasks = await readJSON('story/transfer-checks.json');
+    const html = await readFile(path.join(root,'docs/talk-lessons/index.html'),'utf8');
+    assert.equal(Object.keys(tasks).length,26);
+    assert.equal(html.split('id="transfer-').length-1,26);
+    for (const [i, lesson] of lessons.entries()) {
+        const id = lesson.entry.id;
+        if (!tasks[id]) continue;
+        const card = html.split('<article id="chapter-'+String(i+1).padStart(2,'0')+'">')[1].split('</article>')[0];
+        assert.ok(card.includes('id="transfer-'+id+'"') && card.includes(tasks[id].task) && card.includes(tasks[id].record),id);
+    }
+});
