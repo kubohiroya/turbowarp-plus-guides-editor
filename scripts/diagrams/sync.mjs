@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Copy the standalone player and the build helper to explicitly named sibling courses.
+// Copy the standalone player and its documentation to explicitly named sibling courses.
 import {readFile, copyFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
@@ -14,9 +14,8 @@ for (const folder of process.argv.slice(2)) {
         throw Error('Unsupported course: ' + course.id);
     // Vibe Coding builds docs/ from scratch and authors its figures in exercises/units.
     const generated = course.id === 'vibe-coding';
-    const shared = generated ? ['scripts/diagram-index-view.mjs'] :
-        ['scripts/diagram-index-view.mjs', 'scripts/diagram-index.mjs', 'story/diagrams.md'];
-    for (const file of shared) await copyFile(path.join(intro, file), path.join(root, file));
+    // Each course owns its imports of the template's diagram helpers.
+    if (!generated) await copyFile(path.join(intro, 'story/diagrams.md'), path.join(root, 'story/diagrams.md'));
     for (const file of player) {
         const target = generated ? path.join('scripts', path.basename(file)) : file;
         await copyFile(path.join(intro, file), path.join(root, target));

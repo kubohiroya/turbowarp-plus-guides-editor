@@ -17,8 +17,8 @@
 
 - 入門のGIFを作るには、入門のルートで `npm run build:diagrams` を実行します。
 - 専門講座の例として、入門のルートで `npm run build:diagrams -- ../turbowarp-plus-guides-functions` を実行します。複数の講座ディレクトリを列挙できます。
-- 共通の目次生成処理やプレイヤーを更新したときは、入門で `npm run sync:diagrams -- ../turbowarp-plus-guides-functions` のように対象を明示して同期します。専門講座は単独でも通常の教材生成と検査ができます。
-- バイブコーディング講座は `npm run sync:diagrams -- ../turbowarp-plus-guides-vibe-coding` で目次のテンプレート、CSS、JavaScriptだけを同期します。図解の原稿は同講座の `exercises/units/` にあります。GIFと配布ページは同講座で生成します。
+- 目次の生成処理は各講座で `@kubohiroya/turbowarp-plus-guides-template` を更新して反映します。プレイヤーやこの手順書を更新したときは、入門で `npm run sync:diagrams -- ../turbowarp-plus-guides-functions` のように対象を明示して同期します。専門講座は単独でも通常の教材生成と検査ができます。
+- バイブコーディング講座は `npm run sync:diagrams -- ../turbowarp-plus-guides-vibe-coding` でCSS、JavaScriptだけを同期します。図解の原稿は同講座の `exercises/units/` にあります。GIFと配布ページは同講座で生成します。
 
 図解は画面内で自動的に動きます。再生や保存用の操作ボタンはありません。画像が読み込めないときや動きを減らす設定では、3場面の字幕を順に表示します。
 
