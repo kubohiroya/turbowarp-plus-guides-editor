@@ -11,30 +11,19 @@ const output = path.join(root, 'docs/talk-lessons');
 const read = async (file: string) => JSON.parse(await readFile(file, 'utf8'));
 const index = await read(path.join(output, 'index.json'));
 assert.equal(index.lessons.length, 56);
-const courses = await read(path.join(root, 'story/specialist-courses.json'));
-const units = courses.reduce((total: number, item: {units: number, blockUnits?: number}) => total + item.units + (item.blockUnits ?? 0), 0);
-const label = `専門${courses.reduce((sum: number,item: any)=>sum+(item.routes?.length??1),0)}講座・${units}単元`;
 const catalog = await readFile(path.join(output, 'specialists.html'), 'utf8');
-assert.equal(new Set(courses.map((item: {id: string}) => item.id)).size, courses.length);
-assert.equal(courses.find((item: {id: string}) => item.id === 'vibe-coding')?.units, 15);
-assert.equal(catalog.match(/data-course="/g)?.length, courses.reduce((sum:number,item:any)=>sum+(item.routes?.length??1),0));
-assert.ok(catalog.includes('href="https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/blocks/">第7〜25単元　ブロック台本編</a>'));
-for (const {id, routes, units} of courses) {
-    if (routes) {
-        assert.equal(routes.reduce((sum:number,r:any)=>sum+r.units,0),units);
-        for (const route of routes) assert.ok(catalog.includes(`href="https://kubohiroya.github.io/turbowarp-plus-guides-${id}/talk-lessons/${route.file}"`), id + route.file);
-    } else assert.ok(catalog.includes(`href="https://kubohiroya.github.io/turbowarp-plus-guides-${id}/talk-lessons/"`), id);
-}
-for (const file of ['../index.html', 'index.html', 'specialists.html']) {
+const coursesUrl = 'https://kubohiroya.github.io/turbowarp-plus-packages/courses.html';
+assert.ok(catalog.includes('http-equiv="refresh" content="0;url='+coursesUrl+'"'));
+assert.ok(catalog.includes('href="'+coursesUrl+'"'));
+assert.doesNotMatch(catalog,/data-course=|data-guide-up/);
+for (const file of ['../index.html', 'index.html', '../programming/index.html', '../learning-path.html']) {
     const page = await readFile(path.join(output, file), 'utf8');
-    assert.ok(page.includes(label), file);
+    assert.doesNotMatch(page,/href="[^"]*specialists\.html"/,file);
     const nav = page.match(/data-guide-up[^>]*>(.*?)<\/div>/s)?.[1];
-    assert.ok(nav, file);
-    // The breadcrumb runs from the list of courses down to this page's parent.
-    const order = ['href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a>',
-        ...(file === 'index.html' ? ['href="../index.html">入門講座トップ</a>'] : [])];
-    const at = order.map(link => nav.indexOf(link));
-    assert.ok(at.every((n, i) => n >= 0 && (i === 0 || n > at[i - 1])), file);
+    assert.ok(nav,file);
+    assert.ok(nav.startsWith('<a href="'),file);
+    assert.ok(nav.includes('href="'+coursesUrl+'">全講座一覧</a>'),file);
+    if(file==='index.html')assert.ok(nav.includes('href="../index.html">Plusエディター案内トップ</a>'));
 }
 const referenceFiles = new Map<string, string>();
 const sprites = new Set<string>();
