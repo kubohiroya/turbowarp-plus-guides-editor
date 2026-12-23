@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 import {drawingSize} from './cast-art.ts';
 import assert from 'node:assert/strict';
+import {installPopout} from '@kubohiroya/turbowarp-plus-guides-template/src/popout.mjs';
 import {bindRuntime, runtimeReference} from './kamishibai-loader.ts';
 import {createHash} from 'node:crypto';
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
@@ -143,17 +144,7 @@ export async function buildDslLessons() {
                 for (const [file, data] of Object.entries(archive)) if (file !== 'sprite.json') files[file] = data;
                 project.targets.push(sprite);
             }
-            const binding = spriteFiles.get(filename)!;
-            for (const section of lesson.manifest.sections) for (const {point} of section.steps) {
-                if (point === undefined) continue;
-                if (typeof point !== 'string') {
-                    const target = project.targets.find(t => t.name === binding.name);
-                    const block = target.blocks[binding.prefix + point.block];
-                    assert.ok(block && (!point.input || Object.hasOwn(block.inputs, point.input)),
-                        lesson.entry.id + ': missing practice block or input ' + JSON.stringify(point));
-                }
-                guides.set(lesson.entry.id, binding);
-            }
+            guides.set(lesson.entry.id, spriteFiles.get(filename)!);
         }
         const practiceName = project.targets[1].name;
         for (const [actor, costume, filename] of [['Pura', 'PuraExplain', 'pura-explain.svg'], ['Moko', 'MokoThink', 'moko-think.svg']]) {
@@ -186,24 +177,8 @@ export async function buildDslLessons() {
                 dsl4NarrativeControl: true, dsl4TurboWarpActionSurface: true, dsl4SpeechAdvanceTypewriter: true},
             replaceExisting: true, distributionProfile: 'source', embeddedSourceDocuments: true});
         const built = unzipSync(result.bytes), builtProject = JSON.parse(strFromU8(built['project.json']));
-        // The short launch project uses the same successor as its last included unit.
         const lastUnit = lessons.indexOf(job.lessons.at(-1)!);
-        if (guides.size || course.id === 'intro') {
-            const comments = Object.values(builtProject.targets[0].comments) as {text: string}[];
-            const marker = ' // _twconfig_';
-            const comment = comments.find(c => c.text.split('\n').some(line => line.endsWith(marker)));
-            assert.ok(comment, 'Missing chat configuration');
-            comment.text = comment.text.split('\n').map(line => {
-                if (!line.endsWith(marker)) return line;
-                const config = JSON.parse(line.slice(0, -marker.length));
-                if (guides.size) config.plusPresentation.guidePractices = Object.fromEntries(guides);
-                if (course.id === 'intro') {
-                    if (guides.size) config.plusPresentation.guideAutoPopout = true;
-                    config.plusPresentation.lessonNavigation = {course: course.id, next: lessons[lastUnit + 1]?.entry.id ?? null};
-                }
-                return JSON.stringify(config) + marker;
-            }).join('\n');
-        }
+        installPopout(builtProject, job.lessons, guides, {course: course.id, next: lessons[lastUnit + 1]?.entry.id ?? null});
         builtProject.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4.application.startup = 'story';
         bindRuntime(builtProject, playback);
         built['project.json'] = strToU8(JSON.stringify(builtProject));
