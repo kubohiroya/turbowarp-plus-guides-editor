@@ -5,7 +5,7 @@
 - [機械可読の対応表](matrix.json) ・ [固定入力と更新手順](https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/main/docs/guide-audit.md)
 - Plus Editor 固定版 83029e5735c53a6d55008cc2daed8663aa1338cb ・ 公開版 83029e5735c53a6d55008cc2daed8663aa1338cb
 - 固定 GUI 4d0ddbdf91c833a1a3d622340ab6ceed8942e7a7 ・ アドオン 81 件 ・ カタログ 46 件（2026-12-19T14:35:54.346Z）
-- 入門 56 単元から 130 節中 122 節に直接参照あり。専門 15 講座 136 単元を収録。
+- 入門 56 単元から 130 節中 122 節に直接参照あり。専門 16 講座 151 単元を収録。
 - 旧ガイド参照 15 単元。章全体へのリンクと旧ガイドへのリンクは個別の節への参照に数えません。
 - 本編の掲載画像 135 件中、公開版と撮影時のハッシュを照合できた画像 4 件、版不明 0 件。ほかの画像は撮影版の再確認が必要です。
 
@@ -225,6 +225,7 @@ site の直接参照と別パッケージからの参照が見つからなかっ
 - [extension-authoring](https://github.com/kubohiroya/turbowarp-plus-guides-extension-authoring/tree/041311884a9febb1951482076aede03e16276a8b) ・ 6 単元
 - [pair-programming](https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/tree/5a329c2856561e1f4f29f12ce473fd19f99b3b08) ・ 6 単元
 - [debugging](https://github.com/kubohiroya/turbowarp-plus-guides-debugging/tree/29316a2b4275a8ac77d54eb731d87466d2bdb2c0) ・ 6 単元
+- [component-design](https://github.com/kubohiroya/turbowarp-plus-guides-component-design/tree/65298055021b38c88456df9983f7f84edc18d539) ・ 15 単元
 - [refactoring](https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/tree/65c6c8cc76fa9a5d98bb89bf2fac545ac474ddaf) ・ 6 単元
 - [state-design](https://github.com/kubohiroya/turbowarp-plus-guides-state-design/tree/afc47807d4e243bc6b3c7ef2078597a5b0b06539) ・ 6 単元
 - [events](https://github.com/kubohiroya/turbowarp-plus-guides-events/tree/6c24598dd314fb9e3e101e1d46b099f653263b14) ・ 6 単元
