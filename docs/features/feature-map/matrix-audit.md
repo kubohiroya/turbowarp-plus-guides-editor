@@ -5,7 +5,7 @@
 - [機械可読の対応表](matrix.json) ・ [固定入力と更新手順](https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/main/docs/guide-audit.md)
 - Plus Editor 固定版 83029e5735c53a6d55008cc2daed8663aa1338cb ・ 公開版 83029e5735c53a6d55008cc2daed8663aa1338cb
 - 固定 GUI 4d0ddbdf91c833a1a3d622340ab6ceed8942e7a7 ・ アドオン 81 件 ・ カタログ 46 件（2026-12-19T14:35:54.346Z）
-- 入門 56 単元から 130 節中 122 節に直接参照あり。専門 13 講座 96 単元を収録。
+- 入門 56 単元から 130 節中 122 節に直接参照あり。専門 14 講座 111 単元を収録。
 - 旧ガイド参照 15 単元。章全体へのリンクと旧ガイドへのリンクは個別の節への参照に数えません。
 - 本編の掲載画像 135 件中、公開版と撮影時のハッシュを照合できた画像 4 件、版不明 0 件。ほかの画像は撮影版の再確認が必要です。
 
@@ -220,6 +220,7 @@ site の直接参照と別パッケージからの参照が見つからなかっ
 - [functions](https://github.com/kubohiroya/turbowarp-plus-guides-functions/tree/a511373fea6d19e026e74b7291db9a823d8bb8ab) ・ 6 単元
 - [git](https://github.com/kubohiroya/turbowarp-plus-guides-git/tree/f514e1e3166eae1c4bdb0bee815cff7049f0a465) ・ 15 単元
 - [vibe-coding](https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/tree/0b692cf56393cb9465f2dfdb31e0ff53c7593d07) ・ 15 単元
+- [parallel](https://github.com/kubohiroya/turbowarp-plus-guides-parallel/tree/b353b040930fd3fcd2b10cca87a1e54b57aeacdf) ・ 15 単元
 - [extension-authoring](https://github.com/kubohiroya/turbowarp-plus-guides-extension-authoring/tree/041311884a9febb1951482076aede03e16276a8b) ・ 6 単元
 - [pair-programming](https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/tree/5a329c2856561e1f4f29f12ce473fd19f99b3b08) ・ 6 単元
 - [debugging](https://github.com/kubohiroya/turbowarp-plus-guides-debugging/tree/29316a2b4275a8ac77d54eb731d87466d2bdb2c0) ・ 6 単元
