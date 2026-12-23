@@ -3,11 +3,11 @@
 // (1) 順に読んだとき、用語が説明より前に使われていないかを検査し、
 // (2) 会話ページ・機能ガイドの用語に索引へのリンクを付け、
 // (3) 索引ページと、セリフのアクションへ飛べる台本ページを生成する。
-// このファイルは turbowarp-plus-guides-git と turbowarp-plus-guides-intro で同じ内容です。
+// 共通実装の正本は turbowarp-plus-guides-git。各講座の更新は sync-glossary.mjs で行う。
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import path from 'node:path';
-import YAML from 'yaml';
+
 
 export const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 /** 説明のセリフより前でも、同じ場面の直前この行数以内なら「導入中」（「〜って何？」の問いかけなど）とみなす。 */
@@ -48,6 +48,7 @@ const refLabel = (ref: any) => 'page' in ref ? `機能ガイド ${ref.page}#${re
 
 /** 正本のYAMLを読み、項目の形を確かめてから返す。書き間違いはここで止める。 */
 export async function readGlossary(root: string): Promise<Glossary> {
+    const {default: YAML} = await import("yaml");
     const data = YAML.parse(await readFile(path.join(root, glossarySource), 'utf8'), {uniqueKeys: true});
     const fail = (where: string, message: string): never => { throw new Error(`${glossarySource}: ${where}: ${message}`); };
     const keys = (value: any, where: string, required: string[], optional: string[] = []) => {
@@ -380,11 +381,12 @@ export function scriptPage(entry: any, manifest: any, source: string, editorHref
         if (/^\S/.test(lines[i])) inScenes = lines[i].startsWith('scenes:');
         const scene = inScenes && /^  ([\w-]+):\s*$/.exec(lines[i]);
         if (scene) scenes.set(i, scene[1]);
-        const say = /^( +)- (Pura|Moko)\.say:/.exec(lines[i]);
+        const say = /^( +)(?:- (?:Pura|Moko)\.say:|"(?:Pura|Moko)\.say": \{)/.exec(lines[i]);
         if (!say) continue;
         let end = i + 1;
         while (end < lines.length && /^ +\S/.test(lines[end]) && lines[end].search(/\S/) > say[1].length) end++;
-        const id = lines.slice(i, end).map(l => /^\s+anchor:\s*(\S+)/.exec(l)?.[1]).find(Boolean);
+        if (lines[i].trim().endsWith('": {')) end++;
+        const id = lines.slice(i, end).map(l => /^\s+"?anchor"?:\s*"?([\w-]+)"?,?\s*$/.exec(l)?.[1]).find(Boolean);
         if (id) blocks.push({start: i, end, id});
     }
     const sceneTitle = (id: string) => manifest.sections.find((s: any) => s.id === id)?.title ?? id;
