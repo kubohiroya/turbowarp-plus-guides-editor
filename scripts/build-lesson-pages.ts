@@ -65,9 +65,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         '</dd><dt>記録すること</dt><dd>' + escape(transfer[id].record) + '</dd>' : '';
     const conditions = (item: any, manifest: any) => '<dl><dt>開始条件</dt><dd>単元専用の作品を開く。自分の作品で試すときは先に保存し、コピーで練習する。</dd><dt>終了条件</dt><dd>' + escape(item.summary) + ' 下の実習の確認ポイントを、自分の作品で実際に確かめられたら完了。</dd><dt>実習の確認ポイント（会話より）</dt><dd>' + escape(manifest.sections.find((section: any) => section.id === 'practice').steps.at(-1).text) + '</dd><dt>自分で確かめる課題</dt><dd>' + escape(assessments[item.id]) + '</dd>' + practice(item.id) + '</dl>';
     const cards = index.map((item: any, i: number) => `<article id="chapter-${String(i + 1).padStart(2, '0')}"><h2>${i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}${conditions(item, lessons[i].manifest)}<details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="${escape(item.script)}">DSL台本</a></li><li><a href="${escape(item.project)}" download>作品を保存</a></li><li><a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a></li></ul></details><details><summary>会話と操作手順を読む</summary>${transcript(lessons[i].manifest.sections, true, item.id, terms)}</details>${flow(i)}</article>`).join('\n');
-    const courses = JSON.parse(await readFile(path.join(root, 'story/specialist-courses.json'), 'utf8'));
-    const catalog = `専門${courses.reduce((sum: number, item: any) => sum + (item.routes?.length ?? 1), 0)}講座・${courses.reduce((sum: number, item: any) => sum + item.units + (item.blockUnits ?? 0), 0)}単元`;
-    const nav = course.id === 'intro' ? `<nav><a data-catalog href="specialists.html">${catalog}</a> <a href="../features/">機能ガイド</a> <a href="../glossary.html">用語索引</a></nav>` : '<nav><a href="../index.html">講座の補足資料</a></nav>';
+    const nav = course.id === 'intro' ? '<nav><a href="../features/">機能ガイド</a> <a href="../glossary.html">用語索引</a></nav>' : '<nav><a href="../index.html">講座の補足資料</a></nav>';
     // The page opens with the course's table of contents, grouped by topic; each unit's work and
     // conversation follow below under the same #chapter-NN anchors that other pages link to.
     const topics: {topic: string, items: {item: any, number: number}[]}[] = [];
@@ -93,12 +91,12 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     await writeFile(path.join(root, 'docs/learning-path.html'), page(course.title + '｜学習の道しるべ',
         '<header><h1>学習の道しるべ</h1><p><a href="programming/">はじめてのプログラミング　星を1個取ったのに、もう2点？（40分）</a></p><p>' + escape(course.summary) + '</p></header><article><h2>まずは基礎から</h2>' +
         unitLinks(index.slice(0, half)) + '<h2>さらに理解を深める</h2>' + unitLinks(index.slice(half), half) +
-        '<h2>作品制作に生かす</h2><p>別の小さな作品を使い、同じ考え方を適用する。変更前と変更後を比較し、結果と理由を説明する。</p><p><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/">Plus Editorの機能ガイド</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">他の専門講座</a></p><p>この教材の学習効果は学習者による評価で継続して確認する。</p></article>'));
+        '<h2>作品制作に生かす</h2><p>別の小さな作品を使い、同じ考え方を適用する。変更前と変更後を比較し、結果と理由を説明する。</p><p><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/">Plus Editorの機能ガイド</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a></p><p>この教材の学習効果は学習者による評価で継続して確認する。</p></article>'));
     const workLinks = index.map(item => `<li>${native({...item, project: item.id + '-4.0.sb3'})}</li>`).join('');
     await writeFile(path.join(root, 'docs/index.html'), page(course.title,
         `<header><h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p></header>
         <nav><a href="features/">機能ガイドを開く</a> <a href="features/index.en.html" lang="en" hreflang="en">Read the feature guide in English</a>
-        <a data-catalog href="talk-lessons/index.html">入門56単元の会話と操作手順</a> <a data-catalog href="talk-lessons/specialists.html">${catalog}</a> <a href="glossary.html">用語索引</a></nav>
+        <a data-catalog href="talk-lessons/index.html">56単元の会話と操作手順</a> <a href="glossary.html">用語索引</a></nav>
         ${diagrams.html('talk-lessons/')}<p><a href="practice-guide.html">練習環境・短縮コース・確認票</a> · <a href="learning-path.html">学習の道しるべ</a></p>`));
     if (course.id === 'intro') await linkFeatureGuide(root, lessons, index, publicRoot);
     // 用語索引：台本ページ、索引ページ、機能ガイドの用語リンク。
@@ -111,7 +109,8 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     await writeFile(path.join(root, 'docs/work', course.legacyName + '-index.html'), page(course.title,
         `<h1>${escape(course.title)}</h1>${instructions}<a data-catalog href="../talk-lessons/">単元ごとの会話と操作手順</a><ol>${workLinks}</ol><a data-project="${course.legacyName}-4.0.sb3" href="${editorHref(publicRoot + '/work/' + course.legacyName + '-4.0.sb3')}">${course.id === 'intro' ? '講座の進め方を開く（第1単元のみ）' : '全単元を続けて開く'}</a>`));
     if (course.id === 'intro') {
-        await writeFile(path.join(output, 'specialists.html'), page('プラとモコの専門講座', `<h1>${catalog}</h1><p>すべての単元を、プラとモコの会話と練習で学べます。</p><p><a href="https://kubohiroya.github.io/turbowarp-plus-packages/curriculum/#paths">学校段階別の学習経路</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-packages/curriculum/#items">学習指導要領・J17-CSから探す</a></p><a data-catalog href="index.html">入門56単元へ</a>` + courses.flatMap((c: any) => c.routes ? c.routes.map((route: any) => `<article><h2>${escape(route.title)}</h2><p>${escape(route.summary)}</p><a data-course="${escape(c.id)}" data-course-path="${escape(route.file)}" href="https://kubohiroya.github.io/turbowarp-plus-guides-${c.id}/talk-lessons/${escape(route.file)}">${route.units}単元の会話を選ぶ</a></article>`) : [`<article><h2>${escape(c.title)}</h2><p>${escape(c.summary)}</p><a data-course="${escape(c.id)}" href="https://kubohiroya.github.io/turbowarp-plus-guides-${c.id}/talk-lessons/">${c.blockUnits ? '第1〜' + c.units + '単元　入門編' : c.units + '単元の会話を選ぶ'}</a>${c.blockUnits ? '　<a href="https://kubohiroya.github.io/turbowarp-plus-guides-' + escape(c.id) + '/blocks/">第' + (c.units + 1) + '〜' + (c.units + c.blockUnits) + '単元　ブロック台本編</a>' : ''}</article>`]).join('')));
+        const url = 'https://kubohiroya.github.io/turbowarp-plus-packages/courses.html';
+        await writeFile(path.join(output, 'specialists.html'), `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>講座一覧へ移動</title><link rel="canonical" href="${url}"><meta http-equiv="refresh" content="0;url=${url}"><body><p>講座一覧を統合しました。<a href="${url}">全講座一覧へ</a></p></body></html>\n`);
     } else {
         const file = path.join(root, 'docs/index.html');
         let doc = (await readFile(file, 'utf8')).replace(/<!-- talk-lessons:start -->[\s\S]*?<!-- talk-lessons:end -->\s*/g, '');
@@ -134,7 +133,7 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
         ...['build-talk-lessons.ts', 'build-talk-assets.ts', 'cast-art.ts', 'build-lesson-pages.ts', 'guide-structure.ts', 'lesson-dsl.ts'].map(s => 'scripts/' + s),
         ...['pura', 'moko'].flatMap(actor => ['explain', 'idle', 'think', 'celebrate', 'surprise']
             .map(pose => 'story/assets/' + actor + '-' + pose + '.svg')),
-        ...(course.id === 'intro' ? ['story/assets/editor-screen-annotated.svg', 'story/specialist-courses.json', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
+        ...(course.id === 'intro' ? ['story/assets/editor-screen-annotated.svg', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
             ['scripts/talk-sprite-builder.ts', 'scripts/talk-star-practice.ts', 'exercises/talk/practice.ts', ...course.extraSources])];
     const glossary = await readGlossary(root);
     const files = ['../practice-guide.html', '../learning-path.html', 'diagram-index.js', 'diagram-index.css', 'index.json', 'index.html', '../glossary.html', ...lessons.filter(({entry}: any) => !glossary.scope.units || glossary.scope.units.includes(entry.id)).map(({entry}: any) => 'scripts/' + entry.id + '.html'),
