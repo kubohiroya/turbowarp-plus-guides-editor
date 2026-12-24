@@ -30,7 +30,7 @@ test('both indexes present the same GIFs and captions as the help dialog', async
         assert.doesNotMatch(html, /di-play|di-bar|di-cycle|data-frame=|GIF保存/);
         const launches = Array.from(html.matchAll(/class="di-unit" href="([^"]+)"/g), m => m[1].replaceAll('&amp;', '&'));
         for (const [i, unit] of units.entries()) {
-            const anchor = '#chapter-' + String(i + 1).padStart(2, '0');
+            const anchor = '#chapter-' + String(items[i].number ?? i + 1).padStart(2, '0');
             assert.ok(html.includes('class="di-details" href="' + (prefix ? prefix + 'index.html' : '') + anchor + '"'));
             const url = new URL(launches[i]);
             assert.equal(url.pathname, '/turbowarp-plus-editor/editor.html');
@@ -90,7 +90,7 @@ test('each utterance restores the speaking, listening and explicit costume choic
 });
 
 test('all unit conversations are generated from the editable DSL', async () => {
-    assert.equal(lessons.length, course.id === 'intro' ? 56 : 6);
+    assert.equal(lessons.length, course.id === 'intro' ? 60 : 6);
     const page = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
     assert.doesNotMatch(page, /twPlusStandardLayout/);
     assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length * 2);
@@ -320,11 +320,11 @@ test('intro dialogue uses specific questions and takeaways rather than template 
     assert.ok(explanation.links.some(link => link.url === explanation.stamp.src));
 });
 
-test('inline figures and emphasis preserve all 56 editorially reviewed source documents', async () => {
+test('inline figures and emphasis preserve all 60 lesson sources against the recorded baseline', async () => {
     if (course.id !== 'intro') return;
     const baseline = await readJSON('verification/editorial-baseline-glossary.json');
     const {document: combined} = combineCourse(course, lessons);
-    assert.equal(Object.keys(baseline.hashes).length, 56);
+    assert.equal(Object.keys(baseline.hashes).length, 60);
     let figures = 0, spans = 0;
     for (const {entry, document, manifest} of lessons) {
         const plain = structuredClone(document);
@@ -379,8 +379,8 @@ test('inline figures and emphasis preserve all 56 editorially reviewed source do
         }
         assert.equal(sha(JSON.stringify(plain)), baseline.hashes[entry.id], entry.id + ': editorial text or operation changed');
     }
-    assert.equal(figures, 34);
-    assert.equal(spans, 91);
+    assert.equal(figures, 38);
+    assert.equal(spans, 99);
 });
 
 test('block figures show the practice scripts as static SVG beside the lines that read or edit them', async () => {
@@ -419,12 +419,59 @@ test('block figures show the practice scripts as static SVG beside the lines tha
 test('transfer tasks and observations belong to the intended lesson', async () => {
     const tasks = await readJSON('story/transfer-checks.json');
     const html = await readFile(path.join(root,'docs/talk-lessons/index.html'),'utf8');
-    assert.equal(Object.keys(tasks).length,26);
-    assert.equal(html.split('id="transfer-').length-1,26);
+    assert.equal(Object.keys(tasks).length,30);
+    assert.equal(html.split('id="transfer-').length-1,30);
     for (const [i, lesson] of lessons.entries()) {
         const id = lesson.entry.id;
         if (!tasks[id]) continue;
-        const card = html.split('<article id="chapter-'+String(i+1).padStart(2,'0')+'">')[1].split('</article>')[0];
+        const card = html.split('<article id="chapter-'+String(lesson.entry.number ?? i+1).padStart(2,'0')+'">')[1].split('</article>')[0];
         assert.ok(card.includes('id="transfer-'+id+'"') && card.includes(tasks[id].task) && card.includes(tasks[id].record),id);
+    }
+});
+
+test('free layout practice preserves existing chapter links and the four scripts used in the demos', async () => {
+    if (course.id !== 'intro') return;
+    const index = (await readJSON('docs/talk-lessons/index.json')).lessons;
+    const numbers = index.map((item: any, i: number) => String(item.number ?? i + 1));
+    assert.equal(new Set(numbers).size, numbers.length);
+    assert.deepEqual(numbers.slice(10, 16), ['11', '11-2', '11-3', '11-4', '11-5', '12']);
+    assert.equal(index[numbers.indexOf('16')].id, 'chapter_16');
+    const guide = await readFile(path.join(root, 'docs/features/blocks/index.html'), 'utf8');
+    const clips = ['select', 'move', 'jump', 'related', 'arrange'];
+    for (const [i, clip] of clips.entries()) {
+        const number = numbers[10 + i];
+        const id = index[10 + i].id;
+        assert.equal(id, 'chapter_' + number.replace('-', '_'));
+        const caption = guide.split('id="demo-' + clip + '">')[1].split('</figcaption>')[0];
+        assert.ok(caption.includes('href="../../talk-lessons/index.html#chapter-' + number + '"'));
+        const files = unzipSync(await readFile(path.join(root, 'docs/work', id + '-4.0.sb3')));
+        const {blocks} = JSON.parse(strFromU8(files['project.json'])).targets[1];
+        assert.deepEqual(Object.keys(blocks).filter(key => blocks[key].topLevel).sort(), ['cloned', 'def', 'key', 'receiver']);
+        assert.equal(blocks.key.next, 'position');
+        assert.equal(blocks.position.next, 'call');
+        assert.equal(blocks.call.next, 'send');
+        assert.equal(blocks.call.mutation.proccode, blocks.prototype.mutation.proccode);
+        assert.deepEqual(blocks.send.inputs.BROADCAST_INPUT[1].slice(1), blocks.receiver.fields.BROADCAST_OPTION);
+        assert.ok(blocks.key.x < blocks.def.x && blocks.key.y < blocks.cloned.y && blocks.def.y < blocks.receiver.y);
+    }
+    for (const lang of ['', 'en']) {
+        const file = lang ? 'index.en.html' : 'index.html';
+        const html = await readFile(path.join(root, 'docs/features/blocks', file), 'utf8');
+        const videos = [...html.matchAll(/<video\b[^>]*>/g)].map(match => match[0]);
+        assert.equal(videos.length, clips.length);
+        for (const [i, tag] of videos.entries()) {
+            assert.match(tag, /\bcontrols\b/);
+            assert.doesNotMatch(tag, /\bautoplay\b/);
+            for (const [attr, ext] of [['src', 'mp4'], ['poster', 'jpg']]) {
+                const asset = path.posix.join('../images', lang, 'free-layout-' + clips[i] + '.' + ext);
+                assert.ok(tag.includes(attr + '="' + asset + '"'));
+                assert.ok((await readFile(path.join(root, 'docs/features/blocks', asset))).length > 0);
+            }
+        }
+    }
+    const text = await readFile(path.join(root, 'story/lessons/chapter_16.k4.yml'), 'utf8');
+    assert.doesNotMatch(text, /きれいにする|コードブロックの再配置|スクリプトを意味に応じて再配置/);
+    for (const label of ['スクリプトを列にそろえる', 'スクリプトを一列に並べる…', '呼び出しやメッセージに沿って並べる…']) {
+        assert.ok(text.includes(label), label);
     }
 });

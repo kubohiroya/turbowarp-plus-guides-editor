@@ -18,8 +18,8 @@ inlineStyles:
   keyword: {color: "#1d4ed8", fontWeight: bold}
   important: {fontWeight: bold}
 variables:
-  title: スクリプトを複数選択して移動する
-  summary: 複数のスクリプトを選び、位置関係を保って移動できます。
+  title: 自由配置で選ぶ・外す
+  summary: 離れた二つを選び、範囲を指定して追加や解除ができます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 3つのスクリプト（つながったブロックのかたまり）を動かすのに、3往復するの？
+        text: スクリプト（つながったブロックのかたまり）が四つ。左の二つだけ選びたいな。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 3つのスクリプトは、並び方を保ったまま一緒に動かしたい？
+        text: 一つずつ選ぶのと、四角でまとめて選ぶのを試してみようか？
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: うん。スクリプト同士の距離を変えずに、まとめて移動したい。
+        text: うん。うっかり選びすぎたときの戻し方も知りたい！
         waitFor: advance
     - goto: feature
   feature:
@@ -59,24 +59,24 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
-          - span: {text: "複数のスクリプト", style: keyword}
-          - "を選んで、"
-          - span: {text: "位置関係", style: keyword}
-          - "を保ったまま移動できるよ。"
+          - {span: {text: "Ctrl＋クリック", style: keyword}}
+          - "で一つずつ、"
+          - {span: {text: "Shift＋ドラッグ", style: keyword}}
+          - "でまとめて選べるよ。"
         figure:
           asset: figure_chapter_11
-          alt: "スクリプトを複数選択して移動する：複数のスクリプトを選ぶ → 一緒にドラッグ → 相対位置を保って移動"
-          caption: "スクリプトを複数選択して移動する"
+          alt: "二つを選び、一方だけを範囲で外してから、背景をクリックして青い輪郭をすべて消す。"
+          caption: "自由配置で選ぶ・外す"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: Ctrl、Macなら⌘を押しながらクリックで選ぶよ。Shift+Altで囲めば選択から外せる。選んだものをドラッグすると、位置関係を保って一緒に動くよ。
+        text: MacではCtrlの代わりに⌘を使おう。選んだものには青い輪郭が付くよ。同じ操作でもう一度クリックすると外れるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 離れたスクリプトを二つ選ぶには、どのキーを使うの？
+        text: 青い線を消したいときは、消しゴムの出番？
         waitFor: advance
     - goto: practice
   practice:
@@ -90,19 +90,19 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: panel.code
-        text: 「関数練習」のコードを自由配置で開こう。移動前の位置を覚えておこうね。
+        text: 「配置練習」のコードを開こう。背景を一度クリックして、選択を空にしてね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
-        point: panel.code
-        text: 編集パネルの左端で「自由配置」（スクリプトを好きな位置に置ける表示のしかた）を選んで、Ctrl、Macなら⌘を押しながらスクリプトをクリックしよう。Shiftを押しながら空白部分（ブロックのない所）をドラッグすると、囲んだ範囲のスクリプトをまとめて選べるよ。
+        point: code.workspace
+        text: 自由配置は好きな位置に置ける画面だよ。Ctrlか⌘を押しながら、離れた二つのスクリプトを順にクリックしよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: try
-        point: {block: key}
-        text: 自由配置で2つのスクリプトを選んで、少し動かしてから元に戻してみるね。部屋の片づけも、これでまとめて動かせたらいいのに。
+        point: code.workspace
+        text: 背景をクリックしてやり直すね。今度はShiftを押して、左の二つに四角が重なるように空白からドラッグするよ。
         waitFor: advance
     - goto: more
   more:
@@ -115,13 +115,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: パレットへ落とすと、選んだ分がまとめて削除される。使われている関数の定義が含まれていたら、警告が出て削除は中止されるよ。
+        text: Shift＋Alt（MacはShift＋Option）を押して、片方だけに重なるように空白からドラッグすると、その一つだけ外せるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: まとめて選ぶと、スクリプト同士の位置関係を保ったまま動かせるんだね。
+        text: 青い輪郭が一つ残った！　最後に背景をクリックすると全部消えるね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

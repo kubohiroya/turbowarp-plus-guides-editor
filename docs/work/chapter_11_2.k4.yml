@@ -1,0 +1,155 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ステージをクリックして進みます。Space で一時停止・再生します。操作の指示が出たら、その操作を行ってください。
+
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
+variables:
+  title: スクリプトをまとめて動かす
+  summary: 途中のブロックから、つながりと間隔を保って移動できます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        anchor: want
+        text: 長いスクリプトの真ん中を引っぱったら、下だけ外れちゃった！
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: clarify
+        text: 先頭まで戻らずに、隣のスクリプトも一緒に動かしたいのかな？
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: answer
+        text: うん。二つの間隔もこのままにしたい。
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: capability
+        text:
+          - "Shiftを押して"
+          - {span: {text: "どこからドラッグするか", style: keyword}}
+          - "で操作が変わるよ。空白は範囲選択、ブロックは"
+          - {span: {text: "全体移動", style: keyword}}
+          - "だよ。"
+        figure:
+          asset: figure_chapter_11_2
+          alt: "選択した一つと別のスクリプトを途中から一緒に動かし、接続を保ったまま一度で元の位置に戻す。"
+          caption: "スクリプトをまとめて動かす"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: example
+        text: 先頭の帽子形のブロックをハットブロックというよ。表示倍率が75%以下なら、Shiftを押して重ねたスクリプトのハットだけが等倍で見えるよ。
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: how
+        text: 小さくしても、帽子の持ち主がわかるね。どれを動かそう？
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: prepare
+        point: code.zoom
+        text: 「配置練習」の自由配置で、右下の縮小ボタンを使って75%以下にしよう。Shiftを押してブロックにポインターを重ねてね。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: entry
+        point: {block: position}
+        text: Ctrlか⌘を押して左下のスクリプトをクリック。キーを離してから、今度はShiftを押して左上の青いブロックを横へドラッグしよう。
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: try
+        point: {block: key}
+        text: まだ選んでいなかった左上も、左下と一緒に動いたよ。途中のブロックも外れていないね。
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: check
+        text: 「編集」の「元に戻す」で、二つが一度で元の位置に戻るか確かめよう。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles: [moko]
+        anchor: review
+        text: 二つの間隔はそのまま！　Shiftを押したままでも、背景から始めると選択になるんだね。
+        waitFor: advance
+bubbleStyles:
+  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+  pura: { fillColor: '#cfe2ff' }
+  moko: { fillColor: '#d3f1c8' }
+textStyles:
+  # 上部の見出し。単元名と場面名は variables から表示します。
+  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+assets:
+  figure_chapter_11_2:
+    kind: image
+    file: figures/chapter-11-2.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  board: { kind: backdrop, name: board }
+  Heading: { kind: costume, target: Heading, name: Heading }
+actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+cover: { backdrop: board }
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

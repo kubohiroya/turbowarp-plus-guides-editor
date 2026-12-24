@@ -41,7 +41,7 @@ export async function buildTalkAssets(root: string, course: any, lessons: any[])
     }
     if (course.id === 'intro') {
         await copyFile(path.join(root, 'story/assets/editor-screen-annotated.svg'), path.join(assets, 'editor-screen-annotated.svg'));
-        for (const file of ['functions-practice.sprite3', 'keyword-search.sprite3']) {
+        for (const file of ['functions-practice.sprite3', 'layout-practice.sprite3', 'keyword-search.sprite3']) {
             await copyFile(path.join(root, 'exercises/talk', file), path.join(assets, file));
         }
         return;

@@ -116,8 +116,8 @@
 
 <h2>2.4 The Edit menu and shortcuts</h2>
 
-<p>The "Edit" menu lists "Restore", "Undo", "Redo", "Cut", "Copy", "Paste", "Find and Replace" and "Rearrange Code Blocks". Each item shows an icon and its keyboard shortcut.</p>
-<figure class="guide-detail"><a href="../images/en/edit-menu.png"><img src="../images/en/edit-menu.png" width="720" height="420" alt="The Edit menu, listing Restore, Undo ⌘Z, Redo ⇧⌘Z, Cut ⌘X, Copy ⌘C, Paste ⌘V, Find and Replace ⇧⌘F and Rearrange Code Blocks." loading="lazy"></a><figcaption>The Edit menu opened on macOS. Items that cannot be used right now are dimmed.</figcaption></figure>
+<p>The "Edit" menu contains "Restore", "Undo", "Redo", "Cut", "Copy", "Paste" and "Find and Replace". Use the <a href="#code-menu">"Code" menu</a> to rearrange scripts.</p>
+<figure class="guide-detail"><a href="../images/en/edit-menu.png"><img src="../images/en/edit-menu.png" width="727" height="335" alt="Edit menu with commands from Restore through Find and Replace." loading="lazy"></a><figcaption>The Edit menu on macOS. Unavailable commands are dimmed.</figcaption></figure>
 <div class="table-scroll" role="region" aria-label="Editing shortcuts" tabindex="0">
 <table><caption>Keyboard shortcuts</caption><thead><tr><th scope="col">Action</th><th scope="col">Windows and Linux</th><th scope="col">macOS</th></tr></thead><tbody>
 <tr><th scope="row">Undo</th><td>Ctrl+Z</td><td>⌘Z</td></tr>
@@ -127,7 +127,7 @@
 <tr><th scope="row">Find and replace</th><td>Ctrl+Shift+F</td><td>⇧⌘F</td></tr>
 <tr><th scope="row">Save (depending on what the left drawer shows)</th><td>Ctrl+S</td><td>⌘S</td></tr>
 </tbody></table></div>
-<ul><li>"Undo" and "Redo" work on the history of the code view you are working in.</li><li>"Cut" and "Copy" work on blocks selected in the code view. "Paste" can be chosen when there are copied blocks.</li><li>"Find and Replace" opens the <a href="../search/index.en.html#project-search">project-wide search</a> panel. It is the same panel as the search field in the top row: if the search field contains text, the cursor moves to the "Replace with" field; if it is empty, the cursor moves to the search field.</li><li>"Rearrange Code Blocks" opens a dialog that rearranges the scripts in the code view (<a href="../blocks/index.en.html#arrange">Rearrange code and copy it to another sprite</a>).</li></ul>
+<ul><li>"Undo" and "Redo" work on the history of the code view you are working in.</li><li>"Cut" and "Copy" work on blocks selected in the code view. "Paste" can be chosen when there are copied blocks.</li><li>"Find and Replace" opens the <a href="../search/index.en.html#project-search">project-wide search</a> panel. It is the same panel as the search field in the top row: if the search field contains text, the cursor moves to the "Replace with" field; if it is empty, the cursor moves to the search field.</li></ul>
 <p>When the left drawer shows the sprite list, ⌘S (Ctrl+S on Windows) saves the whole project. When it shows the project folder, it saves the file in the active tab. You can see which one it is assigned to by checking which "File" menu item shows the shortcut (<a href="../save/index.en.html#save">Choose between Save and Save a Copy</a>).</p>
 <figure>
 <a href="../images/en/current-save-active-tab.png"><img src="../images/en/current-save-active-tab.png" width="1440" height="960" alt="The project folder in the left drawer and a project.source.json tab in the middle. In the File menu, Save Active Tab shows ⌘S." loading="lazy"></a>
@@ -190,7 +190,8 @@
 </section>
 <section id="code-menu">
 <h2>2.9 Use the Code menu</h2>
-<p>Use Code in the top bar to try normal, Z or N views or fold long scripts. To move blocks, check the result of <a href="../blocks/index.en.html#arrange">rearranging them</a>. Use <a href="../blocks/index.en.html#duplicate-code">duplicate code search</a> to find repeated logic. Check the counts before removing loose blocks or unused variables. You may still need them.</p>
+<p>Choose “Show actual positions” to <a href="../blocks/index.en.html#script-selection">select and move scripts in Free layout</a>. Z and N change the view. <a href="../blocks/index.en.html#arrange">Arranging scripts</a> changes saved positions. “Align scripts in columns” takes effect immediately. Review a single row or column, a layout by calls and messages, or an interactive arrangement before applying it. Use <a href="../blocks/index.en.html#duplicate-code">duplicate code search</a> to find repeated scripts. Check the counts before removing unused blocks or variables.</p>
+<figure class="guide-detail"><a href="../images/en/code-menu.png"><img src="../images/en/code-menu.png" width="727" height="525" alt="The Code menu showing four ways to arrange scripts, view options, folding, cleanup, and duplicate search commands." loading="lazy"></a><figcaption>Open Code from the menu bar.</figcaption></figure>
 </section>
 <nav class="pager" aria-label="Previous and next pages">
 <a class="prev" href="../open/index.en.html"><small>Previous</small>1. Open projects and prepare extensions</a>
