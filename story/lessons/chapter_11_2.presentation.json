@@ -88,6 +88,26 @@
       "target": "code.layout",
       "action": "event:restore.key.cloned",
       "message": "「編集」→「元に戻す」で、二つを移動前の場所に戻そう。"
+    },
+    "コピー前の選択解除を待つ": {
+      "target": "code.layout",
+      "action": "event:clear",
+      "message": "コードの空白をクリックして、いったん選択を解除しよう。"
+    },
+    "コピーする左下の選択を待つ": {
+      "target": "code.layout",
+      "action": "event:toggle.cloned",
+      "message": "Ctrl（Macは⌘）を押しながら左下の「クローンされたとき」をクリックしよう。"
+    },
+    "コピーする右下の追加を待つ": {
+      "target": "code.layout",
+      "action": "event:toggle.cloned.receiver",
+      "message": "Ctrl（Macは⌘）を押しながら右下もクリックして、下の二本を選ぼう。"
+    },
+    "二本のコピーを待つ": {
+      "target": "code.layout",
+      "action": "event:copy.練習相手.cloned.receiver",
+      "message": "キーを離そう。下の二本を選んだまま、左下のスクリプトを左の一覧の「練習相手」の星までドラッグしよう。"
     }
   }
 }

@@ -94,15 +94,35 @@
       "action": "event:add.def.key",
       "message": "右上の定義を右クリック。「関数の呼び出し元一覧」→1番の項目→「この呼び出し元を選択に追加」を選ぼう。"
     },
+    "呼び出し元の一括追加前の解除を待つ": {
+      "target": "code.layout",
+      "action": "event:clear",
+      "message": "Ｇキーだけが青くなったら、空白をクリックして解除しよう。"
+    },
+    "呼び出し元の一括追加を待つ": {
+      "target": "code.layout",
+      "action": "event:addAll.def.key.second",
+      "message": "右上の定義を右クリック。「関数の呼び出し元一覧」の最後から、呼び出し元をすべて選択に追加しよう。"
+    },
+    "送信元の個別追加前の解除を待つ": {
+      "target": "code.layout",
+      "action": "event:clear",
+      "message": "青い輪郭が二つ付いたね。空白をクリックして解除しよう。"
+    },
+    "送信元の個別追加を待つ": {
+      "target": "code.layout",
+      "action": "event:add.receiver.second",
+      "message": "右下の受信ブロックを右クリック。「メッセージの送信元一覧」→Ｈキーの項目→「この送信元を選択に追加」を選ぼう。"
+    },
     "送信元を探す前の解除を待つ": {
       "target": "code.layout",
       "action": "event:clear",
-      "message": "左上に青い輪郭が付いたね。空白をクリックして、いったん選択を解除しよう。"
+      "message": "Ｈキーだけが青くなったら、空白をクリックして解除しよう。"
     },
     "送信元の一括追加を待つ": {
       "target": "code.layout",
-      "action": "event:addAll.receiver.key",
-      "message": "右下の受信ブロックを右クリック。「メッセージの送信元一覧」→「このメッセージの送信元をすべて選択に追加」を選ぼう。今回は送信元が一つだよ。"
+      "action": "event:addAll.receiver.key.second",
+      "message": "右下の受信ブロックを右クリック。「メッセージの送信元一覧」の最後から、送信元をすべて選択に追加しよう。"
     }
   }
 }

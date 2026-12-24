@@ -19,11 +19,11 @@ inlineStyles:
   important: {fontWeight: bold}
 variables:
   title: 関連するスクリプトを集める
-  summary: 呼び出し先と受信する側を今の選択に追加できます。
+  summary: 呼び出し先と受信先を選び、逆に呼び出し元と送信元を一つずつ、またはまとめて選べます。
   motivation_title: 動機
   feature_title: 機能
-  practice_title: 使い方
-  more_title: 補足
+  practice_title: 基本練習
+  more_title: 応用練習
 scenes:
   motivation:
     # 1 動機
@@ -81,7 +81,7 @@ scenes:
         waitFor: advance
     - goto: practice
   practice:
-    # 3 使い方
+    # 3 基本練習
     - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
@@ -110,7 +110,7 @@ scenes:
     - broadcastMessageAndWait: 受信先の一括追加を待つ
     - goto: more
   more:
-    # 4 補足
+    # 4 応用練習
     - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
@@ -119,17 +119,21 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 三つを選べたね。今度は逆に、右上の定義から呼び出し元を、右下の受信側から送信元を探してみよう。
+        text: 左上のＧキーと左下のＨキー、どちらも同じ関数を呼び、同じメッセージを送るよ。一つずつ選ぶときと、まとめて選ぶときの違いを見よう。
         waitFor: advance
     - broadcastMessageAndWait: 呼び出し元を探す前の解除を待つ
     - broadcastMessageAndWait: 呼び出し元の個別追加を待つ
+    - broadcastMessageAndWait: 呼び出し元の一括追加前の解除を待つ
+    - broadcastMessageAndWait: 呼び出し元の一括追加を待つ
+    - broadcastMessageAndWait: 送信元の個別追加前の解除を待つ
+    - broadcastMessageAndWait: 送信元の個別追加を待つ
     - broadcastMessageAndWait: 送信元を探す前の解除を待つ
     - broadcastMessageAndWait: 送信元の一括追加を待つ
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: どちらからたどっても左上に青い輪郭が付いた！　関数を呼んだのも、メッセージを送ったのも、同じスクリプトなんだね。
+        text: 一つを指定すると青い輪郭は一本。「すべて」を選ぶと、ＧキーとＨキーの両方に付いたね！
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

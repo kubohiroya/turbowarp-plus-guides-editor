@@ -87,12 +87,17 @@
     "受信先への移動を待つ": {
       "target": "code.layout",
       "action": "event:jump.send.receiver",
-      "message": "「星の準備を送る」を右クリック→「メッセージの受信先へジャンプ」を選ぼう。"
+      "message": "「星の準備を送る」を右クリック。「メッセージの受信先へジャンプ」から、まず「配置練習」を選ぼう。"
     },
     "送信元への移動を待つ": {
       "target": "code.layout",
       "action": "event:jump.receiver.send",
       "message": "「星の準備を受け取ったとき」を右クリック→「メッセージの送信元へジャンプ」を選ぼう。"
+    },
+    "別のスプライトへの移動を待つ": {
+      "target": "code.layout",
+      "action": "event:jumpAcross.send.partner",
+      "message": "「星の準備を送る」を右クリック。「メッセージの受信先へジャンプ」から「練習相手」を選ぼう。移動したらすぐEscで戻り、「実行画面」タブを開いてね。"
     }
   }
 }

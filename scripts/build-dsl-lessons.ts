@@ -89,6 +89,27 @@ export function isolatePractice(target: any, prefix: string) {
     return rewrite(target);
 }
 
+// The basic exercises keep their four familiar stacks. Only the reverse lookup
+// lesson needs a second caller of the same procedure and sender of the same message.
+function addSecondCaller(sprite: any) {
+    const {key, call, send} = sprite.blocks;
+    Object.assign(sprite.blocks, {
+        second: {...key, fields: {KEY_OPTION: ['h', null]}, y: 590, next: 'second-call'},
+        'second-call': {...structuredClone(call), parent: 'second', next: 'second-send'},
+        'second-send': {...structuredClone(send), parent: 'second-call'}
+    });
+}
+
+function practicePartner(sprite: any, receives: boolean) {
+    const {receiver, 'hide-star': hide} = sprite.blocks;
+    const blocks = receives ? {
+        partner: {...structuredClone(receiver), next: 'partner-hide', x: 60, y: 80},
+        'partner-hide': {...structuredClone(hide), parent: 'partner'}
+    } : {};
+    return {...structuredClone(sprite), name: '練習相手', blocks, comments: {}, variables: {}, lists: {},
+        broadcasts: {}, layerOrder: sprite.layerOrder + 1};
+}
+
 export async function buildDslLessons() {
     const {course, lessons} = await readCourse(root);
     const storyRoot = path.join(root, 'story'), output = path.join(root, 'docs/work');
@@ -147,6 +168,12 @@ export async function buildDslLessons() {
             guides.set(lesson.entry.id, spriteFiles.get(filename)!);
         }
         const practiceName = project.targets[1].name;
+        if (course.id === 'intro') {
+            if (job.name === 'chapter_11_4') addSecondCaller(project.targets[1]);
+            if (job.name === 'chapter_11_2' || job.name === 'chapter_11_3') {
+                project.targets.push(practicePartner(project.targets[1], job.name === 'chapter_11_3'));
+            }
+        }
         for (const [actor, costume, filename] of [['Pura', 'PuraExplain', 'pura-explain.svg'], ['Moko', 'MokoThink', 'moko-think.svg']]) {
             const archive = unzipSync(await readFile(path.join(root, 'docs/talk-lessons/assets', actor.toLowerCase() + '.sprite3')));
             const sprite = JSON.parse(strFromU8(archive['sprite.json']));

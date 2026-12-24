@@ -114,10 +114,30 @@
       "action": "event:restore.key.def.receiver",
       "message": "「編集」→「元に戻す」で三つを元の位置に戻そう。"
     },
+    "全スクリプトの配置開始を待つ": {
+      "target": "code.layout",
+      "action": "event:start.key.def.cloned.receiver",
+      "message": "「配置練習」タブをクリック。「コード」→「スクリプトを動かしながら配置する…」を開き、「すべて選択」→「自動配置を開始」を押そう。"
+    },
+    "キーの固定を待つ": {
+      "target": "code.layout",
+      "action": "event:pin.key",
+      "message": "Ｇキーで始まるスクリプトをドラッグして固定しよう。"
+    },
+    "二本目の固定を待つ": {
+      "target": "code.layout",
+      "action": "event:pin.def",
+      "message": "Ｇキーの固定は残したまま、赤い定義もドラッグして固定しよう。"
+    },
+    "二本の固定の一括解除を待つ": {
+      "target": "code.layout",
+      "action": "event:unpinAll.key.def",
+      "message": "Ｇキーと定義の二本に「固定」が付いたら「すべての固定を解除」を押そう。先に外したときは、二本をドラッグして固定し直そう。"
+    },
     "配置のキャンセルを待つ": {
       "target": "code.layout",
       "action": "event:cancel",
-      "message": "上の「配置練習」タブをクリック。「コード」→「スクリプトを動かしながら配置する…」をもう一度開き、「キャンセル」で閉じよう。"
+      "message": "二本とも固定が外れたね。「キャンセル」で閉じ、位置が変わっていないか確認しよう。"
     }
   }
 }
