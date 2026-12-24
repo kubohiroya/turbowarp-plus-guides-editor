@@ -16,6 +16,9 @@ const {course, lessons} = await readCourse(root);
 // Omit Space to inherit play/pause from the App. A null binding disables the shortcut.
 const navigation = {ArrowLeft: 'history.previousAction', ArrowRight: 'navigation.nextAction',
             ArrowUp: 'history.previousScene', ArrowDown: 'navigation.nextScene'};
+// Fast-forward skips broadcasts, including the actual exercises.
+const layoutUnit = (id: string) => /^chapter_11(_[2-5])?$/.test(id);
+const shortcuts = (id: string) => layoutUnit(id) ? {...navigation, ArrowRight: null, ArrowDown: null} : navigation;
 const sha = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
 const readJSON = async (file: string) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
 
@@ -103,7 +106,7 @@ test('all unit conversations are generated from the editable DSL', async () => {
             assert.equal(diagram.captions.length, 3);
             assert.ok(diagram.title && diagram.description && diagram.captions.every((line: string) => line.trim()));
         }
-        assert.deepEqual(document.controls.keymaps.tutorial, navigation);
+        assert.deepEqual(document.controls.keymaps.tutorial, shortcuts(entry.id));
         assert.deepEqual(Object.keys(document.actors), ['Pura', 'Moko', 'Heading']);
         for (const id of sectionIds) {
             const actions = document.scenes[id];
@@ -147,6 +150,25 @@ test('broken transitions, duplicate speech IDs and removed operation waits are r
         for (const id of sectionIds) document.scenes[id] = document.scenes[id].filter((a: any) => !a.broadcastMessageAndWait);
         assert.throws(() => lessonManifest(document, lesson.presentation), /Lost real operation wait/);
     }
+});
+
+test('all five free layout units wait for the expected gestures in script order', () => {
+    const units = lessons.filter(l => layoutUnit(l.entry.id));
+    const gestures = units.map(({document, presentation}) => sectionIds.flatMap(section =>
+        document.scenes[section].flatMap((step: any) => {
+            if (!step.broadcastMessageAndWait) return [];
+            const wait = presentation.operationWaits[step.broadcastMessageAndWait];
+            assert.equal(wait.target, 'code.layout');
+            assert.ok(wait.message.trim());
+            return [wait.action.split('.')[0].slice('event:'.length)];
+        })).join(' '));
+    assert.deepEqual(gestures, [
+        'toggle toggle clear marquee exclude',
+        'hover toggle move restore',
+        'back jump jump jump jump',
+        'toggle add addAll',
+        'toggle neighbors start pin unpin pause resume apply restore'
+    ]);
 });
 
 test('the whole course preserves every scene and connects units in order', () => {
@@ -213,8 +235,9 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
         assert.equal(component.application.startup, 'story');
         assert.equal(component.artifact.controlProfile, 'tutorial');
         assert.equal(component.artifact.historyNavigationEnabled, true);
-        assert.deepEqual(component.artifact.resolvedKeymap, navigation);
-        assert.deepEqual(YAML.parse(component.source.text).controls.keymaps.tutorial, navigation);
+        const keys = shortcuts(sourceName.replace('.k4.yml', ''));
+        assert.deepEqual(component.artifact.resolvedKeymap, Object.fromEntries(Object.entries(keys).filter(([, v]) => v !== null)));
+        assert.deepEqual(YAML.parse(component.source.text).controls.keymaps.tutorial, keys);
         const board = project.targets[0].costumes.find((costume: any) => costume.name === 'board');
         assert.match(strFromU8(files[board.md5ext]), /ステージをクリックして進む　Space で一時停止・再生/);
         assert.equal(component.sourceDocuments.entryPath, sourceName);
@@ -286,7 +309,18 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
         assert.equal(stage.blocks.titleFlagShow.opcode, 'kubohiroyakamishibai4_kubohiroyakamishibairuntime4__startStory');
         const waits = Object.values(stage.blocks).filter((b: any) => b.opcode === 'kubohiroyaeditorguide_showAndWait');
         assert.equal(waits.length, artifact.operationWaits);
-        for (const wait of waits as any[]) assert.ok(['click', 'event:workspace.changed'].includes(wait.inputs.ACTION[1][1]));
+        const specs = included.flatMap(l => Object.values(l.presentation.operationWaits));
+        assert.deepEqual(waits.map((w: any) => ({target: w.inputs.TARGET[1][1], action: w.inputs.ACTION[1][1],
+            message: w.inputs.MESSAGE[1][1]})), specs);
+        for (const {action, target} of specs as any[]) {
+            if (target !== 'code.layout') {
+                assert.ok(['click', 'event:workspace.changed'].includes(action));
+                continue;
+            }
+            const [operation, ...ids] = action.split('.');
+            assert.match(operation, /^event:(toggle|clear|marquee|exclude|hover|move|restore|back|jump|add|addAll|neighbors|start|pin|unpin|pause|resume|apply)$/);
+            for (const id of ids) assert.ok(project.targets[1].blocks[id], action);
+        }
         assert.equal(project.extensionURLs?.kubohiroyakamishibai4, undefined);
         const url = `https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@${build.app.version}/dist/builder/generated/dsl4-playback-runtime-extension.js`;
         assert.equal(build.app.runtimeUrl, url);

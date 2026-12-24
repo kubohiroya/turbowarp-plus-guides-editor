@@ -91,14 +91,17 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: code.zoom
-        text: 「配置練習」の自由配置で、右下の縮小ボタンを使って75%以下にしよう。Shiftを押してブロックにポインターを重ねてね。
+        text: ステージをクリックして会話を一つ進めてから、「配置練習」で左上のスクリプトの先頭を大きく表示してみよう。
         waitFor: advance
+    - broadcastMessageAndWait: 先頭の拡大を待つ
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: {block: position}
-        text: Ctrlか⌘を押して左下のスクリプトをクリック。キーを離してから、今度はShiftを押して左上の青いブロックを横へドラッグしよう。
+        text: 先頭だけ大きくなったね。左下を選んでから、左上の青いブロックをつかんで二つ一緒に動かしてみよう。
         waitFor: advance
+    - broadcastMessageAndWait: 左下の選択を待つ
+    - broadcastMessageAndWait: まとめて移動を待つ
     - Moko.say:
         styles: [moko]
         anchor: try
@@ -118,6 +121,7 @@ scenes:
         anchor: check
         text: 「編集」の「元に戻す」で、二つが一度で元の位置に戻るか確かめよう。
         waitFor: advance
+    - broadcastMessageAndWait: 二つの移動の取り消しを待つ
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
@@ -150,6 +154,6 @@ controls:
   keymaps:
     tutorial:
       ArrowLeft: history.previousAction
-      ArrowRight: navigation.nextAction
+      ArrowRight: null
       ArrowUp: history.previousScene
-      ArrowDown: navigation.nextScene
+      ArrowDown: null

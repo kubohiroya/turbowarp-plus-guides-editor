@@ -91,20 +91,25 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: {block: call}
-        text: 「配置練習」で赤い「星を並べる」を右クリックして「関数の定義へジャンプ」。移動中か到着直後にEscを押してね。
+        text: ステージをクリックして会話を一つ進めたら、「配置練習」で赤い「星を並べる」から定義へ飛び、すぐにEscで戻ろう。
         waitFor: advance
+    - broadcastMessageAndWait: 定義からの復帰を待つ
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: {block: def}
         text: 関数を呼んだ場所を呼び出し元というよ。もう一度飛んで、定義の先頭を右クリック。「関数の呼び出し元へジャンプ」で呼んだ場所に移ろう。
         waitFor: advance
+    - broadcastMessageAndWait: 定義への移動を待つ
+    - broadcastMessageAndWait: 呼び出し元への移動を待つ
     - Moko.say:
         styles: [moko]
         anchor: try
         point: {block: send}
         text: 今度は黄色い「星の準備を送る」から「メッセージの受信先へジャンプ」。受け取る側の先頭から「メッセージの送信元へジャンプ」を試すね。
         waitFor: advance
+    - broadcastMessageAndWait: 受信先への移動を待つ
+    - broadcastMessageAndWait: 送信元への移動を待つ
     - goto: more
   more:
     # 4 補足
@@ -150,6 +155,6 @@ controls:
   keymaps:
     tutorial:
       ArrowLeft: history.previousAction
-      ArrowRight: navigation.nextAction
+      ArrowRight: null
       ArrowUp: history.previousScene
-      ArrowDown: navigation.nextScene
+      ArrowDown: null

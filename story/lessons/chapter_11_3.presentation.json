@@ -68,5 +68,31 @@
       ]
     }
   },
-  "operationWaits": {}
+  "operationWaits": {
+    "定義からの復帰を待つ": {
+      "target": "code.layout",
+      "action": "event:back.call.def",
+      "message": "左上の赤い「星を並べる」を右クリック→「関数の定義へジャンプ」。移動中か到着直後にEscを押そう。"
+    },
+    "定義への移動を待つ": {
+      "target": "code.layout",
+      "action": "event:jump.call.def",
+      "message": "赤い「星を並べる」を右クリック→「関数の定義へジャンプ」。今度は到着まで待とう。"
+    },
+    "呼び出し元への移動を待つ": {
+      "target": "code.layout",
+      "action": "event:jump.def.call",
+      "message": "定義の先頭を右クリック→「関数の呼び出し元へジャンプ」を選ぼう。"
+    },
+    "受信先への移動を待つ": {
+      "target": "code.layout",
+      "action": "event:jump.send.receiver",
+      "message": "「星の準備を送る」を右クリック→「メッセージの受信先へジャンプ」を選ぼう。"
+    },
+    "送信元への移動を待つ": {
+      "target": "code.layout",
+      "action": "event:jump.receiver.send",
+      "message": "「星の準備を受け取ったとき」を右クリック→「メッセージの送信元へジャンプ」を選ぼう。"
+    }
+  }
 }

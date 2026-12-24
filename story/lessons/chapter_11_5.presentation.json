@@ -68,5 +68,51 @@
       ]
     }
   },
-  "operationWaits": {}
+  "operationWaits": {
+    "配置の起点の選択を待つ": {
+      "target": "code.layout",
+      "action": "event:toggle.key",
+      "message": "Ctrl（Macは⌘）を押しながら左上だけをクリックしよう。"
+    },
+    "つながる相手の追加を待つ": {
+      "target": "code.layout",
+      "action": "event:neighbors.key.def.receiver",
+      "message": "上の「配置練習」タブをクリック。「コード」→「スクリプトを動かしながら配置する…」を開き、「つながる相手を追加」を押そう。"
+    },
+    "配置開始を待つ": {
+      "target": "code.layout",
+      "action": "event:start.key.def.receiver",
+      "message": "「自動配置を開始」を押して三つを動かそう。"
+    },
+    "定義の固定を待つ": {
+      "target": "code.layout",
+      "action": "event:pin.def",
+      "message": "「星を並べる」の定義をドラッグして、好きな場所に固定しよう。"
+    },
+    "固定解除を待つ": {
+      "target": "code.layout",
+      "action": "event:unpin.def",
+      "message": "固定した定義をもう一度クリックして、固定を外そう。"
+    },
+    "配置の一時停止を待つ": {
+      "target": "code.layout",
+      "action": "event:pause.key.def.receiver",
+      "message": "「一時停止」を押そう。すでに止まっていたら再開してから止めよう。"
+    },
+    "配置の再開を待つ": {
+      "target": "code.layout",
+      "action": "event:resume.key.def.receiver",
+      "message": "左下が動いていないことを確かめて「再開」を押そう。"
+    },
+    "配置の確定を待つ": {
+      "target": "code.layout",
+      "action": "event:apply.key.def.receiver",
+      "message": "三つが見やすく並んだら「再配置する」で確定しよう。"
+    },
+    "配置の取り消しを待つ": {
+      "target": "code.layout",
+      "action": "event:restore.key.def.receiver",
+      "message": "「編集」→「元に戻す」で三つを元の位置に戻そう。"
+    }
+  }
 }
