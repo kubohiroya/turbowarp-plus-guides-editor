@@ -11,7 +11,7 @@
 <header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../index.en.html">Feature guide</a> › 11. Manage projects with project folders and Git · <a href="index.html" hreflang="ja" lang="ja">日本語</a></p>
-<p class="eyebrow">Feature guide 11/15 · Updated November 27, 2026</p>
+<p class="eyebrow">Feature guide 11/15 · Updated December 25, 2026</p>
 <h1>Manage projects with project folders and Git</h1>
 <p class="lead">Open and save a project folder unpacked with sb3-toolchain directly, without repacking it into an SB3, and check Git changes, diffs, and history inside the editor. You can compare public PRs without a connection. In an editor with a GitHub connection (a web build with a connection target set up, or a supported Desktop app), you can also sync and review private PRs.</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">Choose a Pura and Moko lesson (Japanese)</a></p>
 <nav class="topic-nav" aria-label="Feature guide topics">
@@ -50,7 +50,7 @@
 </ol>
 </nav>
 
-<p class="guide-note">The figures show the full screen of the public editor (GitHub Pages) as of November 14, 2026, in English mode. The projects and repositories are made up for illustration. Select an image to open it at full size.</p>
+<p class="guide-note">The figures show the full screen of the editor, in English mode. The figures of "Save files", "Commit", and "Git history" are as of December 25, 2026, and the others as of November 14, 2026. In the figures in 11.5 and 11.6, "Commit" appears under its earlier name, "Commit saved changes". The projects and repositories are made up for illustration. Select an image to open it at full size.</p>
 <section id="sb3-toolchain">
 
 <h2>11.1 Manage projects and extensions with sb3-toolchain</h2>
@@ -157,30 +157,30 @@
 <p>Choose "File" → "Open from Another Location" → "Open Folder…" and select the root of a repository that has <code>.git</code>. Opening the folder binds Git automatically. In an editor with a GitHub connection, you can also open a GitHub repository with "File" → "Open from Another Location" → "Open Remote Git Repository…" (see <a href="#open-remote">Open a remote Git repository</a>). When you open a folder without <code>.git</code>, the Git panel says "The open folder is not a Git repository."</p>
 <p>Set up Git in "Git history" in the left drawer. Before a repository is bound, it shows "Set up Git" with these steps:</p>
 <ol><li>"Connection Mode…": Chooses the default way to connect to GitHub. It appears only in an editor with a GitHub connection (see <a href="#github-sync">Sync with GitHub</a>).</li><li>"Open Folder…" or "Open Folder Saved in This Browser…": Opens the repository folder, the same commands as in the File menu.</li></ol>
-<p>Once a repository is bound, a button showing the current branch name (for example "main ▾") appears to the left of "Open run view" on the right of the menu bar. From it you can switch branches, choose "New Branch…", or choose "Open Local Git". The button does not appear before a repository is bound.</p>
+<p>Once a repository is bound, a button showing the current branch name (for example "main ▾") appears to the left of "Open run view" on the right of the menu bar. From it you can switch branches, or choose "New Branch…". The "Local Git" tab opens in the work area; if you close it, reopen it with "Open Local Git" from this button. The button does not appear before a repository is bound.</p>
 <p>How to use "File" → "Export and Publish" → "Releases…" is explained in <a href="../github/index.en.html#release">Release and distribute</a>.</p>
 <p>A repository holds <strong>one project</strong>. The project files (<code>project.source.json</code>, <code>sb3-source.json</code>, <code>embedded-extensions.json</code>, <code>assets/</code>, <code>extensions/</code>, and so on) are at the root of the repository. For a repository in the older layout with the project in <code>project/</code>, move the contents of <code>project/</code> to the repository root before opening it (for repositories made with Project Folder Starter, <a href="https://github.com/kubohiroya/turbowarp-plus-project-folder-starter/blob/main/README.md">its README</a> explains the steps). Once the project is open, you can check changes for the stage and each sprite. <a href="../github/index.en.html#migrate">Repository layout</a></p>
-<p>The first line of Local Git shows "Repository: <var>name</var>". "Refresh local status" next to it reads the Git status again; click it after using Git outside the editor. In an editor with a GitHub connection, "Connect to GitHub…" also appears here. When you switch branches or pull in the editor, "Reload Project" appears in the result; click it to reopen that version of the project. While the "Project folder" panel is shown on the left, the "Local Git" tab with a folder icon is pinned to the left end of the tab row.</p>
-<p>Below it, switch views with "Save files", "Commit saved changes", "Create PR", and "Merge". "Save files" and "Commit saved changes" show how many files they cover.</p>
+<p>The first line of Local Git shows "Repository: <var>name</var>". "Refresh local status" next to it reads the Git status again; click it after using Git outside the editor. In an editor with a GitHub connection, "Connect to GitHub…" also appears here. When you switch branches or pull in the editor, "Reload Project" appears in the result; click it to reopen that version of the project.</p>
+<p>Below it, switch views with "Save files", "Commit", "Send to GitHub", "Create PR", and "Merge". Working from left to right takes a saved change all the way into the project. "Save files" and "Commit" show how many items they cover. From "Commit" onward, the commits of the current branch are lined up at the top, with the "Unsent" and "Available to pull" counts beside them.</p>
 <ul>
 <li>In <strong>Save files</strong>, select a file name in the list on the left to see, on the right, the diff between the latest commit on the current branch (HEAD) and your unsaved edits. Project code can be compared as blocks. Click "Save unsaved files" to write your edits to the project folder.</li>
-<li>In <strong>Commit saved changes</strong>, the saved content is compared with HEAD. Added and deleted files are shown too. The stage and sprites that changed are listed at the top of the list on the left, and README and similar files appear under "Other files". Saving the project also adds <code>.tw-plus/workspace.json</code> there, which records the screen as it was saved; include it in a commit only if you want to share the screen layout too (see <a href="../workspace/index.en.html#workspace-restore">Restore the layout the next time you open a project</a>). Changes other than code are split into items such as "Other settings". Click an item or file name to see its diff on the right. To select project data and assets file by file, open "List by file". The commit box at the lower left stays visible while you scroll the list, so you can check how many files are selected and enter a commit message (see <a href="../github/index.en.html#commit">From saving to committing</a>).</li>
+<li>In <strong>Commit</strong>, the saved content is compared with HEAD. Added and deleted files are shown too. The stage and sprites that changed are listed at the top of the list on the left, and README and similar files appear under "Other files". Saving the project also adds <code>.tw-plus/workspace.json</code> there, which records the screen as it was saved; include it in a commit only if you want to share the screen layout too (see <a href="../workspace/index.en.html#workspace-restore">Restore the layout the next time you open a project</a>). Changes other than code are split into items such as "Other settings". Click an item or file name to see its diff on the right. To select project data and assets file by file, open "List by file". In the commit box on the right, check how many files are selected and enter a commit message (see <a href="../github/index.en.html#commit">From saving to committing</a>).</li>
 </ul>
-<p>In "Create PR", you can check "Records (commits)" and "Local branches", and select a commit to see its changes. You also switch and create branches here. If your GitHub connection allows creating PRs, you can choose a base branch and create a PR. In "Merge", select a PR from "Pull requests" and check its diff and merge status.</p>
-<p>The "Git history" button at the top left lists the commits in the selected repository. Selecting a commit opens "Create PR" in "Local Git" and lists that commit's changes. Select the stage, a sprite, or a file to see the diff.</p>
+<p>In "Send to GitHub", check the commits not yet on GitHub and push the current branch. In "Create PR", choose the "Base branch", check the commits that go into the PR, and create it. Both need a GitHub connection with "Allow sending to GitHub (push)" checked. In "Merge", select a PR from "Pull requests" and check its diff and merge status.</p>
+<p>The "Git history" button at the top left lists the commits in the selected repository. Selecting a commit shows its log and changes in "Commit" in "Local Git". To return, click "Back to working changes". Select the stage, a sprite, or a file to see the diff.</p>
 <p>From a commit's "⋯" menu, you can choose "Open This Version", "Create branch here…", or "Copy commit ID". If a project folder is open, "Open This Version" runs the selected version in a separate player. The project you are editing stays as it is, and closing the player takes you back.</p>
 <p>Choose "Restore This Version…" from the "⋯" menu. Stop the project, resolve unsaved and uncommitted changes, and check the affected files and additions, changes and deletions. "Restore and Record" creates a new local commit on the current branch without rewriting past history, changing other branches or pushing to a remote. Follow the on-screen instructions if the project needs reloading. If an older Editor does not offer this menu, use the current Plus Editor. To explicitly disable the feature, set <code>twPlusGitRestoreVersion=0</code> in the launch URL.</p>
 <figure>
 <a href="../images/en/current-git-unsaved.png"><img src="../images/en/current-git-unsaved.png" width="1440" height="960" alt="In the project folder on the left, README.md is followed by an asterisk. README.md is selected in Save files in Local Git, and the diff between HEAD and the unsaved edits is shown on the right." loading="lazy"></a>
-<figcaption>The unsaved README.md is selected to check its diff against HEAD. Clicking "Save unsaved files" removes the <code>*</code> and moves README.md to the "Commit saved changes" list.</figcaption>
+<figcaption>The unsaved README.md is selected to check its diff against HEAD. Clicking "Save unsaved files" removes the <code>*</code> and moves README.md to the "Commit" list.</figcaption>
 </figure>
 <figure>
-<a href="../images/en/current-git-file.png"><img src="../images/en/current-git-file.png" width="1440" height="960" alt="Commit saved changes in Local Git. The Cat's code and other settings are at the upper left, Other files below them, the fixed commit box at the lower left, and the diff of README.md on the right." loading="lazy"></a>
-<figcaption>README.md selected in "Commit saved changes", with its diff open on the right.</figcaption>
+<a href="../images/en/current-git-file.png"><img src="../images/en/current-git-file.png" width="1440" height="960" alt="Commit in Local Git. The commits are lined up at the top, the Cat&#39;s code and other settings are on the left with Other files below them, the diff of README.md is in the center, and the commit message box is on the right." loading="lazy"></a>
+<figcaption>README.md selected in "Commit", with its diff open in the center.</figcaption>
 </figure>
 <figure>
-<a href="../images/en/current-git-history.png"><img src="../images/en/current-git-history.png" width="1440" height="960" alt="Git history in the drawer on the left. Create PR in Local Git shows Records (commits) and Local branches, and the before and after values of "Other settings: X position" in the selected commit are on the right." loading="lazy"></a>
-<figcaption>Selecting "Change how far the cat walks (#12)" in "Git history" on the left opens "Create PR". Here the Cat's code is selected to show that commit's changes.</figcaption>
+<a href="../images/en/current-git-history.png"><img src="../images/en/current-git-history.png" width="1440" height="960" alt="Git history in the drawer on the left. Commit in Local Git shows the log and changes of the selected commit, and the X position before (0) and after (-120) is on the right."Other settings: X position" in the selected commit are on the right." loading="lazy"></a>
+<figcaption>Selecting "Change how far the cat walks (#12)" in "Git history" on the left shows the log and changes of that commit in "Commit". Here "Other settings" is selected to show the change of the X position.</figcaption>
 </figure>
 <p>Working trees added with git worktree, submodules, and symbolic links are not supported. Changes to execute permissions in the working tree cannot be detected from the browser. If you do not use local Git, add <code>twPlusLocalGit=0</code> to the launch URL. The branch button in the menu bar and the "Git history" button are then hidden too.</p>
 
@@ -191,11 +191,11 @@
 <h2>11.4 Compare project changes as blocks</h2>
 <p>For a story, compare the characters and their lines. If the project data cannot be interpreted, review the text diff.</p>
 
-<p>In "Commit saved changes", select "Code" for a stage or sprite to show the diff of the project data (<code>project.source.json</code>) script by script. Switch to "Text" to see the line-by-line diff of the JSON.</p>
+<p>In "Commit", select "Code" for a stage or sprite to show the diff of the project data (<code>project.source.json</code>) script by script. Switch to "Text" to see the line-by-line diff of the JSON.</p>
 <ul><li>Only scripts that changed become comparison items, and the before and after blocks are shown side by side. Additions, deletions, changed input values, and so on are annotated, and changed inputs and fields are outlined in orange.</li><li>Click "Highlight in Editor" to see where the change is in the script in the editor.</li><li>Scripts that were split or joined are grouped into one item, using the blocks the two versions have in common.</li><li>Changes outside scripts, such as variables, lists, costumes and backdrops, sounds, and monitors, are shown separately.</li></ul>
 <p>Yellow horizontal and vertical bands and markers on the scroll bars show where the changes are. Hovering at a band's horizontal position or height darkens the matching band.</p>
 <figure>
-<a href="../images/en/current-git-blocks.png"><img src="../images/en/current-git-blocks.png" width="1440" height="960" alt="On the right of Commit saved changes, the before and after blocks are side by side, and the changed input is outlined." loading="lazy"></a>
+<a href="../images/en/current-git-blocks.png"><img src="../images/en/current-git-blocks.png" width="1440" height="960" alt="In the center of Commit, the before and after blocks are side by side and yellow bands mark the changed row. The minimap and zoom buttons are at the lower right of the After frame." loading="lazy"></a>
 <figcaption>The Cat's steps changed from 10 to 25. Hovering over a comparison frame shows a minimap and zoom buttons at its lower right. Check "Move both versions together" below the comparison frames to scroll and zoom the before and after views together.</figcaption>
 </figure>
 <p>Extension blocks that the editor has no definition for are shown as placeholder blocks that keep their names and connections. The editor does not fetch or run the extension code.</p>
@@ -207,26 +207,26 @@
 <h2>11.5 Sync with GitHub (fetch, pull, push)</h2>
 
 <p>Open "Connection Mode…" under "Set up Git" in "Git history" in the left drawer and choose the default connection method. The setting is stored in the browser, and you can change it even before opening a project or repository. A change applies from the next connection; the current session continues.</p>
-<p>Authentication for each repository is done with "Connect to GitHub…". Once a repository is bound, it appears above the history graph in "Git history" and on the first line of Local Git. Confirm the target (the GitHub HTTPS remote <code>origin</code> of the selected repository), authenticate, and allow push or sending PR reviews if needed. You also check and end the connection here. Once connected, "Create PR" and "Merge" show a "Sync with GitHub" section that lists the current local branch used for pull and push, and the sync status the editor could confirm.</p>
+<p>Authentication for each repository is done with "Connect to GitHub…". Once a repository is bound, it appears above the history graph in "Git history" and on the first line of Local Git. Confirm the target (the GitHub HTTPS remote <code>origin</code> of the selected repository), authenticate, and allow push or sending PR reviews if needed. You also check and end the connection here. Once connected, you can use "Get latest information (fetch)" and "Apply incoming changes (pull)" at the upper right of the views from "Commit" to "Merge". Push from "Send to GitHub".</p>
 <div class="table-scroll" role="region" aria-label="GitHub connection needed for each task" tabindex="0">
-<table><caption>GitHub connection needed for each task</caption><thead><tr><th scope="col">Task</th><th scope="col">The public editor (GitHub Pages)</th><th scope="col">An editor with a GitHub connection</th></tr></thead><tbody>
+<table><caption>GitHub connection needed for each task</caption><thead><tr><th scope="col">Task</th>Without a GitHub connection</th><th scope="col">Connected to GitHub</tr></thead><tbody>
 <tr><th scope="row">Local diffs and commits</th><td>Works without a connection</td><td>Works without a connection</td></tr>
 <tr><th scope="row">Fetch, pull, push</th><td>Use GitHub Desktop or Git</td><td>Connect to the selected repository. Allow push when connecting</td></tr>
 <tr><th scope="row">Compare and run PRs</th><td>Shows diffs of public PRs. Open private PRs on GitHub. To test, use the SB3 built by the GitHub Actions "Check project" workflow (<a href="../github/index.en.html#check-project">12.8</a>)</td><td>Shows diffs of public and private PRs in the connected repository, and runs the compared version locally</td></tr>
 <tr><th scope="row">Create and merge PRs</th><td>Use GitHub</td><td>Use a connection with "Allow sending to GitHub (push)" checked (if the connection target supports creating and merging PRs)</td></tr>
 <tr><th scope="row">Send reviews</th><td>Send from the PR page on GitHub</td><td>Use a connection that allows sending reviews and has the matching GitHub API enabled</td></tr>
 </tbody></table></div>
-<p>The public editor (GitHub Pages) has no GitHub connection, so "Connection Mode…" and "Connect to GitHub…" do not appear. Even where you cannot connect, you can keep syncing and reviewing with Git and the GitHub website. <a href="../github/index.en.html#push-without-connection">Steps without a connection</a></p>
+<p>In an editor with no connection target configured, "Connection Mode…" and "Connect to GitHub…" do not appear. Even where you cannot connect, you can keep syncing and reviewing with Git and the GitHub website. <a href="../github/index.en.html#push-without-connection">Steps without a connection</a></p>
 
 <figure>
 <a href="../images/en/current-git-remote.png"><img src="../images/en/current-git-remote.png" width="1440" height="960" alt="Merge in Local Git. The left pane lists public pull requests." loading="lazy"></a>
-<figcaption>"Merge" just after opening it in the public editor without a GitHub connection. Select a public PR from "Pull requests" on the left.</figcaption>
+<figcaption>"Merge" just after opening it without connecting to GitHub (the screen as of November 2026). Select a public PR from "Pull requests" on the left.</figcaption>
 </figure>
 <div class="table-scroll" role="region" aria-label="Which update command to use" tabindex="0">
 <table><caption>Which update command to use</caption><thead><tr><th scope="col">Command</th><th scope="col">Where</th><th scope="col">What it updates</th></tr></thead><tbody>
 <tr><th scope="row">Refresh local status</th><td>Next to the repository name</td><td>Reads the state of local files, commits, and branches again.</td></tr>
-<tr><th scope="row">Update remote refs (fetch)</th><td>The "Sync with GitHub" section</td><td>Gets branch information and commits from GitHub. Your local branches and files stay as they are.</td></tr>
-<tr><th scope="row">Update local branch and files (pull)</th><td>The "Sync with GitHub" section</td><td>Applies changes from GitHub to your local branch and files. If needed, reopen the project with "Reload Project".</td></tr>
+<tr><th scope="row">Get latest information (fetch)</th><td>The upper right of the views from "Commit" to "Merge"</td><td>Gets branch information and commits from GitHub. Your local branches and files stay as they are.</td></tr>
+<tr><th scope="row">Apply incoming changes (pull)</th><td>The upper right of the views from "Commit" to "Merge"</td><td>Applies changes from GitHub to your local branch and files. If needed, reopen the project with "Reload Project".</td></tr>
 <tr><th scope="row">Reload PR information from GitHub</th><td>Next to the title of the selected PR</td><td>Gets the PR list and the diff of the selected PR again. If the connection supports it, CI and mergeability are updated too.</td></tr>
 </tbody></table></div>
 <h3 id="connection-methods">Choose a connection method</h3>
@@ -250,9 +250,9 @@
 
 <h3>Sync a connected repository</h3>
 <ul>
-<li><strong>Fetch.</strong> "Update remote refs (fetch)" gets the remote branches and commits.</li>
-<li><strong>Pull.</strong> Stop the project, deal with unsaved edits and working tree changes, then click "Update local branch and files (pull)". Changes are brought in when a fast-forward is possible, and you can reopen the project with "Reload Project".</li>
-<li><strong>Push.</strong> Allow push when connecting, then click "Send current branch (push)". If the result is unclear, fetch to check the remote branch before sending again.</li>
+<li><strong>Fetch.</strong> "Get latest information (fetch)" gets the remote branches and commits.</li>
+<li><strong>Pull.</strong> Stop the project, deal with unsaved edits and working tree changes, then click "Apply incoming changes (pull)". Changes are brought in when a fast-forward is possible, and you can reopen the project with "Reload Project".</li>
+<li><strong>Push.</strong> Allow push when connecting, open "Send to GitHub", check "Unsent commits", and click "Send to GitHub (push)". If the result is unclear, fetch to check the remote branch before sending again.</li>
 </ul>
 
 <p><a href="../github/index.en.html#push">Steps to send to GitHub</a></p>
@@ -293,7 +293,7 @@
 <a href="../images/en/current-git-file-window.png"><img src="../images/en/current-git-file-window.png" width="1200" height="860" alt="The block diff of app/project.source.json opened in another window. Before and After are side by side, and Reviewed is at the lower right." loading="lazy"></a>
 <figcaption>"Open in another window" at the top right of a changed-file card shows that file's comparison on a larger screen.</figcaption>
 </figure>
-<p>When you finish reading a comparison, record your progress with the green "Reviewed" at the lower right of the script's comparison frame. The mark is stored in the browser and stays after you close the panel or reload the editor. When the PR is updated, only the marks on scripts whose content changed are removed. The marks are not written to project files or to Git. To go back to your local diff, select "Commit saved changes".</p>
+<p>When you finish reading a comparison, record your progress with the green "Reviewed" at the lower right of the script's comparison frame. The mark is stored in the browser and stays after you close the panel or reload the editor. When the PR is updated, only the marks on scripts whose content changed are removed. The marks are not written to project files or to Git. To go back to your local diff, select "Commit".</p>
 
 <p><strong>How the comparison works.</strong> The comparison uses the PR's merge base and head. Without a connection, public PRs are compared through the public API. While connected, you can also select PRs in private repositories you are allowed to access. The PR's head and base branches are fetched over Git Smart HTTP and compared. If the PR's base cannot be determined, GitHub's default branch is used. If there are several candidates, you can choose the "Comparison branch". How the blocks are displayed is explained in <a href="#block-diff">Compare project changes as blocks</a>.</p>
 <p><strong>Related actions.</strong> The PR number and title in the right pane open the PR on GitHub. Click the "Open diff in editor tabs" icon at the top right of the PR heading to open the project diff in separate editor tabs. Click "Open in another window" at the top right of a changed-file card to check that file's block diff in another window. "Reviewed" marks you set in editor tabs or another window also appear in "Files changed" in Local Git. The branch button in the menu bar switches the branch you edit locally.</p>
