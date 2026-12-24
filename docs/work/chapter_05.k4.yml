@@ -92,11 +92,19 @@ scenes:
         anchor: entry
         point: editor.runMenu
         text: メニューバー（画面のいちばん上の横長の帯）の「実行画面を開く」から、引出し・タブ・別ウィンドウを選んで開けるよ。引出しなら、境界をドラッグして幅を変えられるよ。
+        figure:
+          asset: result_chapter_05_entry
+          alt: "「実行画面を開く」の下に「別ウィンドウで表示」「タブで表示」「引出しで表示」が並ぶ。"
+          caption: "「実行画面を開く」の右の▼を押すと、開き方を選べる"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: try
         text: 引出しの左側の境界を少し動かして、コードとステージの見える広さを比べてみるね。ステージを広げすぎて、コードがかくれんぼしないようにしなきゃ。
+        figure:
+          asset: result_chapter_05_try
+          alt: "左にコード、右に実行画面が並ぶ。実行画面の左の境が赤い枠で示されている。"
+          caption: "「引出しで表示」を選んだ後：コードの右に、作品が動く画面が出る"
         waitFor: advance
     - goto: more
   more:
@@ -125,6 +133,14 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_05_try:
+    kind: image
+    file: figures/results/chapter_05-try.svg
+    delivery: embedded
+  result_chapter_05_entry:
+    kind: image
+    file: figures/results/chapter_05-entry.svg
+    delivery: embedded
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

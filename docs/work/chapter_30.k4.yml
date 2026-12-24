@@ -92,6 +92,10 @@ scenes:
         styles: [pura]
         anchor: entry
         text: 確認画面で、機能拡張の取得元や製作者を読もう。分からない機能拡張は「機能拡張を個別に確認」で「動かさない」を選べるよ。
+        figure:
+          asset: result_chapter_30_entry
+          alt: "「この作品は機能拡張を使います」の画面。取得元の行と製作者の行、「機能拡張を個別に確認」が赤い枠で囲まれている。"
+          caption: "確認画面の例：機能拡張の名前・取得元・製作者を読んでから選ぶ"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -125,6 +129,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_30_entry:
+    kind: image
+    file: figures/results/chapter_30-entry.svg
+    delivery: embedded
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

@@ -95,7 +95,11 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: entry
-        text: コミットは、変更をGitの履歴に1つの記録として残すことだよ。ブランチは今の版を保ったまま別の変更を試すための作業の流れで、mainは基本になるブランチの名前。「ローカル Git」は、手元の変更と履歴を確かめてコミットするパネルなんだ。右上のブランチのボタン「main ▾」から「ローカル Git を開く」を選び、「保存のコミット」でスプライトの「コード」を選ぼう。ブロックの差分が見られるよ。
+        text: コミットは、変更をGitの履歴に1つの記録として残すことだよ。ブランチは今の版を保ったまま別の変更を試すための作業の流れで、mainは基本になるブランチの名前。「ローカル Git」は、手元の変更と履歴を確かめてコミットするパネルなんだ。「ローカル Git」のタブを開き、「コミット」を押して、一覧でスプライトの「コード」を選ぼう。ブロックの差分が見られるよ。
+        figure:
+          asset: result_chapter_45_entry
+          alt: "左の一覧で「関数練習」の「コード」が選ばれ、中央に直した所の差分がブロックで出ている。"
+          caption: "「コミット」で「コード」を選んだ画面：直した所がブロックの形で見える"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -134,6 +138,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_45_entry:
+    kind: image
+    file: figures/results/chapter_45-entry.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_block_chapter_45_count:
     kind: image

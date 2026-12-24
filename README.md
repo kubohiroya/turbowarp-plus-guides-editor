@@ -54,6 +54,18 @@
 
 会話ガイドと SB3 の両方に同じ指定が反映されます。対象が画面外にあるときは、練習用スプライトを選んで該当するブロックを画面内に戻してください。強調を取り消す場合は該当する `point` を削除して再生成します。
 
+### 操作した後の画面の図を作る
+
+重要な操作の行には、操作した後の画面の図を付けています。図は手で描かず、実際の Plus Editor を操作して写します。定義は [scripts/screen-figures.mjs](scripts/screen-figures.mjs)、出力は [story/lessons/figures/results/](story/lessons/figures/results/) です。
+
+```sh
+npm i --no-save playwright
+npm run figures:screens -- chapter_06   # 単元IDを省くと全部
+npm run build
+```
+
+`PLUS_EDITOR_URL` で写すエディターを、`CHROMIUM` で使うブラウザーを変えられます。画面に出るはずの文字がないと、図を作らずに止まります。エディターのメニュー名が変わったら、台本の文と一緒に作り直してください。
+
 ## 用語索引
 
 [用語索引](docs/glossary.html)は、用語から「講座でその用語を説明しているセリフ」「作品の台本でそのセリフを表示するアクション」「機能ガイドで説明している節」へ移動できます。正本は [story/glossary.yml](story/glossary.yml) で、各用語について、説明している箇所（`explained`：講座は単元IDと `anchor`、機能ガイドはページと節のアンカー。複数可。講座・機能ガイドそれぞれ読む順に書き、最初が初めての説明）と、一致しても別の意味の箇所（`except`）を書きます。用語が出てくる箇所は本文から自動で探し、索引にすべて並べます。

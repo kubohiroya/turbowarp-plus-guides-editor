@@ -92,6 +92,10 @@ scenes:
         anchor: entry
         point: {block: key}
         text: ブロックを右クリックして「スクリプト全体」→「ファイルに保存…」を選ぼう。移す先のコード領域の空白を右クリックして「ファイルから読み込み…」を選ぶよ。ステージならタイルの右クリックから「ステージを書き出し」を使うんだ。
+        figure:
+          asset: result_chapter_13_entry
+          alt: "上は「スクリプト全体」の中の「ファイルに保存…」、下はコード領域の空白で出る「ファイルから読み込み…」が、赤い枠で囲まれている。"
+          caption: "書き出すときと読み込むときの右クリックメニュー"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -125,6 +129,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_13_entry:
+    kind: image
+    file: figures/results/chapter_13-entry.svg
+    delivery: embedded
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

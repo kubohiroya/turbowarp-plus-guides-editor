@@ -93,6 +93,10 @@ scenes:
         anchor: entry
         point: editor.editMenu
         text: 「編集」→「検索と置換」で「星」を探して、置き換えたい結果を1つ選ぶよ。「置換後の文字列」に「宝石」と入れて、「選択箇所を置換」を押すんだ。
+        figure:
+          asset: result_chapter_25_entry
+          alt: "「置換後の文字列」に「宝石」と入り、下の結果から1つが選ばれ、「選択箇所を置換」が赤い枠で囲まれている。"
+          caption: "置き換える結果を1つ選んだ後：「選択箇所を置換」が押せるようになる"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -126,6 +130,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_25_entry:
+    kind: image
+    file: figures/results/chapter_25-entry.svg
+    delivery: embedded
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

@@ -91,65 +91,73 @@
 <span class="ln" id="L91">91</span>        styles: [pura]
 <span class="ln" id="L92">92</span>        anchor: entry
 <span class="ln" id="L93">93</span>        text: 長文の引数をクリックすると「テキストを編集」が開くよ。短い文字欄からでも、Shift+Enterで改行して続けられる。
-<span class="ln" id="L94">94</span>        waitFor: advance
-</div><div class="action" id="try"><a class="say" href="../index.html#chapter_10--try">会話で読む</a><span class="ln" id="L95">95</span>    - Moko.say:
-<span class="ln" id="L96">96</span>        styles: [moko]
-<span class="ln" id="L97">97</span>        anchor: try
-<span class="ln" id="L98">98</span>        point: {block: call, input: count}
-<span class="ln" id="L99">99</span>        text: 「〇〇と言う」のブロックを練習用コピーに置いて、長い文章を入力してみるね。「星を並べる」の個数も変えて、入力した値と表示を見比べよう。『ぼくの好きな食べもの一覧』を全部入れたら、日が暮れそう。
-<span class="ln" id="L100">100</span>        figure:
-<span class="ln" id="L101">101</span>          asset: blocks_block_chapter_10_inputs
-<span class="ln" id="L102">102</span>          alt: &quot;「gキーが押されたとき」の台本。x座標を-160、y座標を0にした後の「星を並べる 5 60」が赤い枠で囲まれています。5が個数、60が間隔の数値欄です。&quot;
-<span class="ln" id="L103">103</span>          caption: &quot;「星を並べる」の個数と間隔は数値の欄（赤い枠）&quot;
-<span class="ln" id="L104">104</span>        waitFor: advance
-</div><span class="ln" id="L105">105</span>    - goto: more
-<span class="ln" id="L106">106</span><span id="scene-more"></span>  more:
-<span class="ln" id="L107">107</span>    # 4 補足
-<span class="ln" id="L108">108</span>    - stage: board
-<span class="ln" id="L109">109</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-<span class="ln" id="L110">110</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-<span class="ln" id="L111">111</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-<span class="ln" id="L112">112</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
-<div class="action" id="check"><a class="say" href="../index.html#chapter_10--check">会話で読む</a><span class="ln" id="L113">113</span>    - Pura.say:
-<span class="ln" id="L114">114</span>        styles: [pura]
-<span class="ln" id="L115">115</span>        anchor: check
-<span class="ln" id="L116">116</span>        point: {block: call, input: count}
-<span class="ln" id="L117">117</span>        text: 数値の補正は数値欄の機能だよ。練習用ブロックを変更したら、入力した個数がコードに残っているか確認しよう。会話を先へ進める操作は、入力内容の正誤を判定しない。
-<span class="ln" id="L118">118</span>        waitFor: advance
-</div><span class="ln" id="L119">119</span>    - Moko.setSkin: MokoCelebrate
-<div class="action" id="review"><a class="say" href="../index.html#chapter_10--review">会話で読む</a><span class="ln" id="L120">120</span>    - Moko.say:
-<span class="ln" id="L121">121</span>        styles: [moko]
-<span class="ln" id="L122">122</span>        anchor: review
-<span class="ln" id="L123">123</span>        text: 長い文字列は表示が省略されても値が残るし、数値欄では数字を確かめればいいんだね。
-<span class="ln" id="L124">124</span>        waitFor: advance
-</div><span class="ln" id="L125">125</span>bubbleStyles:
-<span class="ln" id="L126">126</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
-<span class="ln" id="L127">127</span>  pura: { fillColor: '#cfe2ff' }
-<span class="ln" id="L128">128</span>  moko: { fillColor: '#d3f1c8' }
-<span class="ln" id="L129">129</span>textStyles:
-<span class="ln" id="L130">130</span>  # 上部の見出し。単元名と場面名は variables から表示します。
-<span class="ln" id="L131">131</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
-<span class="ln" id="L132">132</span>assets:
-<span class="ln" id="L133">133</span>  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
-<span class="ln" id="L134">134</span>  blocks_block_chapter_10_inputs:
-<span class="ln" id="L135">135</span>    kind: image
-<span class="ln" id="L136">136</span>    file: figures/block-chapter-10-inputs.svg
-<span class="ln" id="L137">137</span>    delivery: embedded
-<span class="ln" id="L138">138</span>    loading: eager
-<span class="ln" id="L139">139</span>    retention: story
-<span class="ln" id="L140">140</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
-<span class="ln" id="L141">141</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
-<span class="ln" id="L142">142</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
-<span class="ln" id="L143">143</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-<span class="ln" id="L144">144</span>  board: { kind: backdrop, name: board }
-<span class="ln" id="L145">145</span>  Heading: { kind: costume, target: Heading, name: Heading }
-<span class="ln" id="L146">146</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
-<span class="ln" id="L147">147</span>cover: { backdrop: board }
-<span class="ln" id="L148">148</span>controls:
-<span class="ln" id="L149">149</span>  keymaps:
-<span class="ln" id="L150">150</span>    tutorial:
-<span class="ln" id="L151">151</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L152">152</span>      ArrowRight: navigation.nextAction
-<span class="ln" id="L153">153</span>      ArrowUp: history.previousScene
-<span class="ln" id="L154">154</span>      ArrowDown: navigation.nextScene
+<span class="ln" id="L94">94</span>        figure:
+<span class="ln" id="L95">95</span>          asset: result_chapter_10_entry
+<span class="ln" id="L96">96</span>          alt: &quot;「テキストを編集」の画面の欄に「ぼくの好きな食べもの」と「カレー」が二行で入っている。&quot;
+<span class="ln" id="L97">97</span>          caption: &quot;文字の欄で Shift+Enter を押した後：「テキストを編集」の広い欄で続きを書ける&quot;
+<span class="ln" id="L98">98</span>        waitFor: advance
+</div><div class="action" id="try"><a class="say" href="../index.html#chapter_10--try">会話で読む</a><span class="ln" id="L99">99</span>    - Moko.say:
+<span class="ln" id="L100">100</span>        styles: [moko]
+<span class="ln" id="L101">101</span>        anchor: try
+<span class="ln" id="L102">102</span>        point: {block: call, input: count}
+<span class="ln" id="L103">103</span>        text: 「〇〇と言う」のブロックを練習用コピーに置いて、長い文章を入力してみるね。「星を並べる」の個数も変えて、入力した値と表示を見比べよう。『ぼくの好きな食べもの一覧』を全部入れたら、日が暮れそう。
+<span class="ln" id="L104">104</span>        figure:
+<span class="ln" id="L105">105</span>          asset: blocks_block_chapter_10_inputs
+<span class="ln" id="L106">106</span>          alt: &quot;「gキーが押されたとき」の台本。x座標を-160、y座標を0にした後の「星を並べる 5 60」が赤い枠で囲まれています。5が個数、60が間隔の数値欄です。&quot;
+<span class="ln" id="L107">107</span>          caption: &quot;「星を並べる」の個数と間隔は数値の欄（赤い枠）&quot;
+<span class="ln" id="L108">108</span>        waitFor: advance
+</div><span class="ln" id="L109">109</span>    - goto: more
+<span class="ln" id="L110">110</span><span id="scene-more"></span>  more:
+<span class="ln" id="L111">111</span>    # 4 補足
+<span class="ln" id="L112">112</span>    - stage: board
+<span class="ln" id="L113">113</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+<span class="ln" id="L114">114</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+<span class="ln" id="L115">115</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+<span class="ln" id="L116">116</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
+<div class="action" id="check"><a class="say" href="../index.html#chapter_10--check">会話で読む</a><span class="ln" id="L117">117</span>    - Pura.say:
+<span class="ln" id="L118">118</span>        styles: [pura]
+<span class="ln" id="L119">119</span>        anchor: check
+<span class="ln" id="L120">120</span>        point: {block: call, input: count}
+<span class="ln" id="L121">121</span>        text: 数値の補正は数値欄の機能だよ。練習用ブロックを変更したら、入力した個数がコードに残っているか確認しよう。会話を先へ進める操作は、入力内容の正誤を判定しない。
+<span class="ln" id="L122">122</span>        waitFor: advance
+</div><span class="ln" id="L123">123</span>    - Moko.setSkin: MokoCelebrate
+<div class="action" id="review"><a class="say" href="../index.html#chapter_10--review">会話で読む</a><span class="ln" id="L124">124</span>    - Moko.say:
+<span class="ln" id="L125">125</span>        styles: [moko]
+<span class="ln" id="L126">126</span>        anchor: review
+<span class="ln" id="L127">127</span>        text: 長い文字列は表示が省略されても値が残るし、数値欄では数字を確かめればいいんだね。
+<span class="ln" id="L128">128</span>        waitFor: advance
+</div><span class="ln" id="L129">129</span>bubbleStyles:
+<span class="ln" id="L130">130</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+<span class="ln" id="L131">131</span>  pura: { fillColor: '#cfe2ff' }
+<span class="ln" id="L132">132</span>  moko: { fillColor: '#d3f1c8' }
+<span class="ln" id="L133">133</span>textStyles:
+<span class="ln" id="L134">134</span>  # 上部の見出し。単元名と場面名は variables から表示します。
+<span class="ln" id="L135">135</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+<span class="ln" id="L136">136</span>assets:
+<span class="ln" id="L137">137</span>  result_chapter_10_entry:
+<span class="ln" id="L138">138</span>    kind: image
+<span class="ln" id="L139">139</span>    file: figures/results/chapter_10-entry.svg
+<span class="ln" id="L140">140</span>    delivery: embedded
+<span class="ln" id="L141">141</span>  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+<span class="ln" id="L142">142</span>  blocks_block_chapter_10_inputs:
+<span class="ln" id="L143">143</span>    kind: image
+<span class="ln" id="L144">144</span>    file: figures/block-chapter-10-inputs.svg
+<span class="ln" id="L145">145</span>    delivery: embedded
+<span class="ln" id="L146">146</span>    loading: eager
+<span class="ln" id="L147">147</span>    retention: story
+<span class="ln" id="L148">148</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+<span class="ln" id="L149">149</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+<span class="ln" id="L150">150</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+<span class="ln" id="L151">151</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+<span class="ln" id="L152">152</span>  board: { kind: backdrop, name: board }
+<span class="ln" id="L153">153</span>  Heading: { kind: costume, target: Heading, name: Heading }
+<span class="ln" id="L154">154</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+<span class="ln" id="L155">155</span>cover: { backdrop: board }
+<span class="ln" id="L156">156</span>controls:
+<span class="ln" id="L157">157</span>  keymaps:
+<span class="ln" id="L158">158</span>    tutorial:
+<span class="ln" id="L159">159</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L160">160</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L161">161</span>      ArrowUp: history.previousScene
+<span class="ln" id="L162">162</span>      ArrowDown: navigation.nextScene
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

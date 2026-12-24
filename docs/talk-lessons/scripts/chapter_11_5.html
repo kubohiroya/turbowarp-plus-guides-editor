@@ -92,79 +92,87 @@
 <span class="ln" id="L92">92</span>        anchor: prepare
 <span class="ln" id="L93">93</span>        point: {block: key}
 <span class="ln" id="L94">94</span>        text: ステージをクリックして会話を一つ進めて、「配置練習」の左上だけを選ぼう。「コード」から「スクリプトを動かしながら配置する…」を開き、つながる相手も加えてね。
-<span class="ln" id="L95">95</span>        waitFor: advance
-</div><span class="ln" id="L96">96</span>    - broadcastMessageAndWait: 配置の起点の選択を待つ
-<span class="ln" id="L97">97</span>    - broadcastMessageAndWait: つながる相手の追加を待つ
-<div class="action" id="entry"><a class="say" href="../index.html#chapter_11_5--entry">会話で読む</a><span class="ln" id="L98">98</span>    - Pura.say:
-<span class="ln" id="L99">99</span>        styles: [pura]
-<span class="ln" id="L100">100</span>        anchor: entry
-<span class="ln" id="L101">101</span>        point: code.workspace
-<span class="ln" id="L102">102</span>        text: 左下を残して三つを動かそう。定義をドラッグして固定し、もう一度クリックして固定を外してね。
-<span class="ln" id="L103">103</span>        waitFor: advance
-</div><span class="ln" id="L104">104</span>    - broadcastMessageAndWait: 配置開始を待つ
-<span class="ln" id="L105">105</span>    - broadcastMessageAndWait: 定義の固定を待つ
-<span class="ln" id="L106">106</span>    - broadcastMessageAndWait: 固定解除を待つ
-<div class="action" id="try"><a class="say" href="../index.html#chapter_11_5--try">会話で読む</a><span class="ln" id="L107">107</span>    - Moko.say:
-<span class="ln" id="L108">108</span>        styles: [moko]
-<span class="ln" id="L109">109</span>        anchor: try
-<span class="ln" id="L110">110</span>        point: code.workspace
-<span class="ln" id="L111">111</span>        text: 一時停止して左下が動いていないか確かめるよ。再開して、重なりがなくなったら「再配置する」を押すね。
-<span class="ln" id="L112">112</span>        waitFor: advance
-</div><span class="ln" id="L113">113</span>    - broadcastMessageAndWait: 配置の一時停止を待つ
-<span class="ln" id="L114">114</span>    - broadcastMessageAndWait: 配置の再開を待つ
-<span class="ln" id="L115">115</span>    - broadcastMessageAndWait: 配置の確定を待つ
-<span class="ln" id="L116">116</span>    - goto: more
-<span class="ln" id="L117">117</span><span id="scene-more"></span>  more:
-<span class="ln" id="L118">118</span>    # 4 応用練習
-<span class="ln" id="L119">119</span>    - stage: board
-<span class="ln" id="L120">120</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-<span class="ln" id="L121">121</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-<span class="ln" id="L122">122</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-<span class="ln" id="L123">123</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
-<div class="action" id="check"><a class="say" href="../index.html#chapter_11_5--check">会話で読む</a><span class="ln" id="L124">124</span>    - Pura.say:
-<span class="ln" id="L125">125</span>        styles: [pura]
-<span class="ln" id="L126">126</span>        anchor: check
-<span class="ln" id="L127">127</span>        text: 「編集」の「元に戻す」で確定前の位置に戻そう。今度は四本全部を動かし、二本を固定した後でまとめて解除しよう。
-<span class="ln" id="L128">128</span>        waitFor: advance
-</div><span class="ln" id="L129">129</span>    - broadcastMessageAndWait: 配置の取り消しを待つ
-<span class="ln" id="L130">130</span>    - broadcastMessageAndWait: 全スクリプトの配置開始を待つ
-<span class="ln" id="L131">131</span>    - broadcastMessageAndWait: キーの固定を待つ
-<span class="ln" id="L132">132</span>    - broadcastMessageAndWait: 二本目の固定を待つ
-<span class="ln" id="L133">133</span>    - broadcastMessageAndWait: 二本の固定の一括解除を待つ
-<span class="ln" id="L134">134</span>    - broadcastMessageAndWait: 配置のキャンセルを待つ
-<span class="ln" id="L135">135</span>    - Moko.setSkin: MokoCelebrate
-<div class="action" id="review"><a class="say" href="../index.html#chapter_11_5--review">会話で読む</a><span class="ln" id="L136">136</span>    - Moko.say:
-<span class="ln" id="L137">137</span>        styles: [moko]
-<span class="ln" id="L138">138</span>        anchor: review
-<span class="ln" id="L139">139</span>        text: 「再配置する」は作品を変えるけれど、「キャンセル」なら元のまま。試しに並べてから決められるね！
-<span class="ln" id="L140">140</span>        waitFor: advance
-</div><span class="ln" id="L141">141</span>bubbleStyles:
-<span class="ln" id="L142">142</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
-<span class="ln" id="L143">143</span>  pura: { fillColor: '#cfe2ff' }
-<span class="ln" id="L144">144</span>  moko: { fillColor: '#d3f1c8' }
-<span class="ln" id="L145">145</span>textStyles:
-<span class="ln" id="L146">146</span>  # 上部の見出し。単元名と場面名は variables から表示します。
-<span class="ln" id="L147">147</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
-<span class="ln" id="L148">148</span>assets:
-<span class="ln" id="L149">149</span>  figure_chapter_11_5:
-<span class="ln" id="L150">150</span>    kind: image
-<span class="ln" id="L151">151</span>    file: figures/chapter-11-5.svg
-<span class="ln" id="L152">152</span>    delivery: embedded
-<span class="ln" id="L153">153</span>    loading: eager
-<span class="ln" id="L154">154</span>    retention: story
-<span class="ln" id="L155">155</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
-<span class="ln" id="L156">156</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
-<span class="ln" id="L157">157</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
-<span class="ln" id="L158">158</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-<span class="ln" id="L159">159</span>  board: { kind: backdrop, name: board }
-<span class="ln" id="L160">160</span>  Heading: { kind: costume, target: Heading, name: Heading }
-<span class="ln" id="L161">161</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
-<span class="ln" id="L162">162</span>cover: { backdrop: board }
-<span class="ln" id="L163">163</span>controls:
-<span class="ln" id="L164">164</span>  keymaps:
-<span class="ln" id="L165">165</span>    tutorial:
-<span class="ln" id="L166">166</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L167">167</span>      ArrowRight: null
-<span class="ln" id="L168">168</span>      ArrowUp: history.previousScene
-<span class="ln" id="L169">169</span>      ArrowDown: null
+<span class="ln" id="L95">95</span>        figure:
+<span class="ln" id="L96">96</span>          asset: result_chapter_11_5_prepare
+<span class="ln" id="L97">97</span>          alt: &quot;コードの上に「自動配置を開始」「すべて選択」「つながる相手を追加」のボタンが並び、左下に選んだ数が出ている。&quot;
+<span class="ln" id="L98">98</span>          caption: &quot;「スクリプトを動かしながら配置する…」を開いた画面：上に「つながる相手を追加」、右下に「再配置する」&quot;
+<span class="ln" id="L99">99</span>        waitFor: advance
+</div><span class="ln" id="L100">100</span>    - broadcastMessageAndWait: 配置の起点の選択を待つ
+<span class="ln" id="L101">101</span>    - broadcastMessageAndWait: つながる相手の追加を待つ
+<div class="action" id="entry"><a class="say" href="../index.html#chapter_11_5--entry">会話で読む</a><span class="ln" id="L102">102</span>    - Pura.say:
+<span class="ln" id="L103">103</span>        styles: [pura]
+<span class="ln" id="L104">104</span>        anchor: entry
+<span class="ln" id="L105">105</span>        point: code.workspace
+<span class="ln" id="L106">106</span>        text: 左下を残して三つを動かそう。定義をドラッグして固定し、もう一度クリックして固定を外してね。
+<span class="ln" id="L107">107</span>        waitFor: advance
+</div><span class="ln" id="L108">108</span>    - broadcastMessageAndWait: 配置開始を待つ
+<span class="ln" id="L109">109</span>    - broadcastMessageAndWait: 定義の固定を待つ
+<span class="ln" id="L110">110</span>    - broadcastMessageAndWait: 固定解除を待つ
+<div class="action" id="try"><a class="say" href="../index.html#chapter_11_5--try">会話で読む</a><span class="ln" id="L111">111</span>    - Moko.say:
+<span class="ln" id="L112">112</span>        styles: [moko]
+<span class="ln" id="L113">113</span>        anchor: try
+<span class="ln" id="L114">114</span>        point: code.workspace
+<span class="ln" id="L115">115</span>        text: 一時停止して左下が動いていないか確かめるよ。再開して、重なりがなくなったら「再配置する」を押すね。
+<span class="ln" id="L116">116</span>        waitFor: advance
+</div><span class="ln" id="L117">117</span>    - broadcastMessageAndWait: 配置の一時停止を待つ
+<span class="ln" id="L118">118</span>    - broadcastMessageAndWait: 配置の再開を待つ
+<span class="ln" id="L119">119</span>    - broadcastMessageAndWait: 配置の確定を待つ
+<span class="ln" id="L120">120</span>    - goto: more
+<span class="ln" id="L121">121</span><span id="scene-more"></span>  more:
+<span class="ln" id="L122">122</span>    # 4 応用練習
+<span class="ln" id="L123">123</span>    - stage: board
+<span class="ln" id="L124">124</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+<span class="ln" id="L125">125</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+<span class="ln" id="L126">126</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+<span class="ln" id="L127">127</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
+<div class="action" id="check"><a class="say" href="../index.html#chapter_11_5--check">会話で読む</a><span class="ln" id="L128">128</span>    - Pura.say:
+<span class="ln" id="L129">129</span>        styles: [pura]
+<span class="ln" id="L130">130</span>        anchor: check
+<span class="ln" id="L131">131</span>        text: 「編集」の「元に戻す」で確定前の位置に戻そう。今度は四本全部を動かし、二本を固定した後でまとめて解除しよう。
+<span class="ln" id="L132">132</span>        waitFor: advance
+</div><span class="ln" id="L133">133</span>    - broadcastMessageAndWait: 配置の取り消しを待つ
+<span class="ln" id="L134">134</span>    - broadcastMessageAndWait: 全スクリプトの配置開始を待つ
+<span class="ln" id="L135">135</span>    - broadcastMessageAndWait: キーの固定を待つ
+<span class="ln" id="L136">136</span>    - broadcastMessageAndWait: 二本目の固定を待つ
+<span class="ln" id="L137">137</span>    - broadcastMessageAndWait: 二本の固定の一括解除を待つ
+<span class="ln" id="L138">138</span>    - broadcastMessageAndWait: 配置のキャンセルを待つ
+<span class="ln" id="L139">139</span>    - Moko.setSkin: MokoCelebrate
+<div class="action" id="review"><a class="say" href="../index.html#chapter_11_5--review">会話で読む</a><span class="ln" id="L140">140</span>    - Moko.say:
+<span class="ln" id="L141">141</span>        styles: [moko]
+<span class="ln" id="L142">142</span>        anchor: review
+<span class="ln" id="L143">143</span>        text: 「再配置する」は作品を変えるけれど、「キャンセル」なら元のまま。試しに並べてから決められるね！
+<span class="ln" id="L144">144</span>        waitFor: advance
+</div><span class="ln" id="L145">145</span>bubbleStyles:
+<span class="ln" id="L146">146</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+<span class="ln" id="L147">147</span>  pura: { fillColor: '#cfe2ff' }
+<span class="ln" id="L148">148</span>  moko: { fillColor: '#d3f1c8' }
+<span class="ln" id="L149">149</span>textStyles:
+<span class="ln" id="L150">150</span>  # 上部の見出し。単元名と場面名は variables から表示します。
+<span class="ln" id="L151">151</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+<span class="ln" id="L152">152</span>assets:
+<span class="ln" id="L153">153</span>  result_chapter_11_5_prepare:
+<span class="ln" id="L154">154</span>    kind: image
+<span class="ln" id="L155">155</span>    file: figures/results/chapter_11_5-prepare.svg
+<span class="ln" id="L156">156</span>    delivery: embedded
+<span class="ln" id="L157">157</span>  figure_chapter_11_5:
+<span class="ln" id="L158">158</span>    kind: image
+<span class="ln" id="L159">159</span>    file: figures/chapter-11-5.svg
+<span class="ln" id="L160">160</span>    delivery: embedded
+<span class="ln" id="L161">161</span>    loading: eager
+<span class="ln" id="L162">162</span>    retention: story
+<span class="ln" id="L163">163</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+<span class="ln" id="L164">164</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+<span class="ln" id="L165">165</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+<span class="ln" id="L166">166</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+<span class="ln" id="L167">167</span>  board: { kind: backdrop, name: board }
+<span class="ln" id="L168">168</span>  Heading: { kind: costume, target: Heading, name: Heading }
+<span class="ln" id="L169">169</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+<span class="ln" id="L170">170</span>cover: { backdrop: board }
+<span class="ln" id="L171">171</span>controls:
+<span class="ln" id="L172">172</span>  keymaps:
+<span class="ln" id="L173">173</span>    tutorial:
+<span class="ln" id="L174">174</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L175">175</span>      ArrowRight: null
+<span class="ln" id="L176">176</span>      ArrowUp: history.previousScene
+<span class="ln" id="L177">177</span>      ArrowDown: null
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

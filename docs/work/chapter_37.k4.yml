@@ -98,6 +98,10 @@ scenes:
         anchor: entry
         point: editor.fileMenu
         text: 元の版を残すなら、まず「プロジェクトのコピーを保存…」を選ぼう。この操作では元の作品は上書きされないよ。コピーを保存しても、編集しているのは元の作品のままだから、「プロジェクトを保存」を押すと元の作品が上書きされる点に注意してね。
+        figure:
+          asset: result_chapter_37_entry
+          alt: "上はファイルメニューの「プロジェクトのコピーを保存…」、下は名前と保存先を選ぶ画面。名前に「星集め 試作」と入っている。"
+          caption: "「プロジェクトのコピーを保存…」を開いた画面：名前と保存先を決める"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -131,6 +135,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_37_entry:
+    kind: image
+    file: figures/results/chapter_37-entry.svg
+    delivery: embedded
   figure_chapter_37:
     kind: image
     file: figures/chapter-37.svg

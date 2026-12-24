@@ -97,6 +97,10 @@ scenes:
         anchor: entry
         point: palette.variables
         text: スプライトを選んで、パレットの変数を右クリックし、「グローバル変数にする」か「スプライト変数にする」を選ぼう。確認画面を読んで、「変更」で確定だよ。
+        figure:
+          asset: result_chapter_23_entry
+          alt: "上は変数の右クリックメニュー、下は「グローバル変数にする」の確認画面。クローンが1つの値を共有するようになる、という注意がある。"
+          caption: "変数を右クリックして「グローバル変数にする」を選ぶと、確認画面が出る"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -130,6 +134,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_23_entry:
+    kind: image
+    file: figures/results/chapter_23-entry.svg
+    delivery: embedded
   figure_chapter_23:
     kind: image
     file: figures/chapter-23.svg

@@ -97,6 +97,10 @@ scenes:
         styles: [pura]
         anchor: entry
         text: ペイントの「フォント…」から「Web フォントを追加」を開いて、フォントと代替フォントを選ぼう。追加したフォントは、文字ツールのフォント選択で使えるよ。
+        figure:
+          asset: result_chapter_27_entry
+          alt: "「フォント」の画面に「フォントを追加」と「Web フォントを追加」があり、右が赤い枠で囲まれている。"
+          caption: "コスチュームの「フォント…」を押した画面：右の「Web フォントを追加」を選ぶ"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -130,6 +134,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_27_entry:
+    kind: image
+    file: figures/results/chapter_27-entry.svg
+    delivery: embedded
   figure_chapter_27:
     kind: image
     file: figures/chapter-27.svg

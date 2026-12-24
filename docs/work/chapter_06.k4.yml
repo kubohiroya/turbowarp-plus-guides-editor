@@ -95,12 +95,20 @@ scenes:
         anchor: entry
         point: panel.layout
         text: 編集パネル右上の「編集パネルのレイアウト」から、「パネルを横に分割」か「パネルを縦に分割」を選ぼう。同じスプライトの編集画面が、右か下にもう1つ開くよ。
+        figure:
+          asset: result_chapter_06_entry
+          alt: "「パネルを横に分割」と「パネルを縦に分割」が赤い枠で囲まれている。"
+          caption: "右上の「編集パネルのレイアウト」のメニュー"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: try
         point: {block: call}
         text: 横に分割して、一方に「星を並べる」の呼び出し、もう一方に定義を表示してみるね。二つの場所を読み比べよう。
+        figure:
+          asset: result_chapter_06_try
+          alt: "同じスプライトの画面が左右に二つ並び、左の「星を並べる」の呼び出しと右の定義が赤い枠で囲まれている。"
+          caption: "横に分割した後：左に呼び出し、右に定義を出して見比べる"
         waitFor: advance
     - goto: more
   more:
@@ -129,6 +137,14 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_06_try:
+    kind: image
+    file: figures/results/chapter_06-try.svg
+    delivery: embedded
+  result_chapter_06_entry:
+    kind: image
+    file: figures/results/chapter_06-entry.svg
+    delivery: embedded
   figure_chapter_06:
     kind: image
     file: figures/chapter-06.svg

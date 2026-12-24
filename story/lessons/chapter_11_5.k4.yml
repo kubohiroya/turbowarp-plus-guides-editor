@@ -92,6 +92,10 @@ scenes:
         anchor: prepare
         point: {block: key}
         text: ステージをクリックして会話を一つ進めて、「配置練習」の左上だけを選ぼう。「コード」から「スクリプトを動かしながら配置する…」を開き、つながる相手も加えてね。
+        figure:
+          asset: result_chapter_11_5_prepare
+          alt: "コードの上に「自動配置を開始」「すべて選択」「つながる相手を追加」のボタンが並び、左下に選んだ数が出ている。"
+          caption: "「スクリプトを動かしながら配置する…」を開いた画面：上に「つながる相手を追加」、右下に「再配置する」"
         waitFor: advance
     - broadcastMessageAndWait: 配置の起点の選択を待つ
     - broadcastMessageAndWait: つながる相手の追加を待つ
@@ -146,6 +150,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_11_5_prepare:
+    kind: image
+    file: figures/results/chapter_11_5-prepare.svg
+    delivery: embedded
   figure_chapter_11_5:
     kind: image
     file: figures/chapter-11-5.svg

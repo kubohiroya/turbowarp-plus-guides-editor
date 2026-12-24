@@ -92,6 +92,10 @@ scenes:
         anchor: entry
         point: sprite.list
         text: 自由配置でスクリプトを選んで、スプライト一覧にあるコピー先のタイルへドラッグしよう。タイルは、一覧でスプライトやステージを1つずつ表す四角だよ。
+        figure:
+          asset: result_chapter_12_entry
+          alt: "画面の下に「ステージにスクリプトをコピーしました。」と出て、左の一覧でステージのタイルに枠が付いている。"
+          caption: "ステージのタイルへドラッグした後：コピーした先の名前と「元に戻す」が出る"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -125,6 +129,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_12_entry:
+    kind: image
+    file: figures/results/chapter_12-entry.svg
+    delivery: embedded
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

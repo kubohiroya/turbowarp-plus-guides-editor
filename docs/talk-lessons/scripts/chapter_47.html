@@ -95,58 +95,66 @@
 <span class="ln" id="L95">95</span>        anchor: entry
 <span class="ln" id="L96">96</span>        point: drawer.projectFolder
 <span class="ln" id="L97">97</span>        text: Gitの作品フォルダを開くと、右上にブランチのボタン「main ▾」が出るよ。押して「新しいブランチ…」を選ぼう。名前には試す内容を短く書いてね。
-<span class="ln" id="L98">98</span>        waitFor: advance
-</div><div class="action" id="try"><a class="say" href="../index.html#chapter_47--try">会話で読む</a><span class="ln" id="L99">99</span>    - Moko.say:
-<span class="ln" id="L100">100</span>        styles: [moko]
-<span class="ln" id="L101">101</span>        anchor: try
-<span class="ln" id="L102">102</span>        text: 「月を追加」にはどんな完了条件を1つ書けば、あとで確認できる？
-<span class="ln" id="L103">103</span>        waitFor: advance
-</div><span class="ln" id="L104">104</span>    - goto: more
-<span class="ln" id="L105">105</span><span id="scene-more"></span>  more:
-<span class="ln" id="L106">106</span>    # 4 補足
-<span class="ln" id="L107">107</span>    - stage: board
-<span class="ln" id="L108">108</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-<span class="ln" id="L109">109</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-<span class="ln" id="L110">110</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-<span class="ln" id="L111">111</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
-<div class="action" id="check"><a class="say" href="../index.html#chapter_47--check">会話で読む</a><span class="ln" id="L112">112</span>    - Pura.say:
-<span class="ln" id="L113">113</span>        styles: [pura]
-<span class="ln" id="L114">114</span>        anchor: check
-<span class="ln" id="L115">115</span>        text: たとえば「星の出現を維持し、月を取ると得点が2増える」と書けるよ。未保存の編集や未コミットの変更があるとブランチを切り替えられないから、先に保存してコミットしておこう。
-<span class="ln" id="L116">116</span>        waitFor: advance
-</div><span class="ln" id="L117">117</span>    - Moko.setSkin: MokoCelebrate
-<div class="action" id="review"><a class="say" href="../index.html#chapter_47--review">会話で読む</a><span class="ln" id="L118">118</span>    - Moko.say:
-<span class="ln" id="L119">119</span>        styles: [moko]
-<span class="ln" id="L120">120</span>        anchor: review
-<span class="ln" id="L121">121</span>        text: 基準の版を残し、別のブランチで試して、取り込む前に条件を確かめるんだね。本流をこわさずに寄り道できる道。ぼくの帰り道みたい。
-<span class="ln" id="L122">122</span>        waitFor: advance
-</div><span class="ln" id="L123">123</span>bubbleStyles:
-<span class="ln" id="L124">124</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
-<span class="ln" id="L125">125</span>  pura: { fillColor: '#cfe2ff' }
-<span class="ln" id="L126">126</span>  moko: { fillColor: '#d3f1c8' }
-<span class="ln" id="L127">127</span>textStyles:
-<span class="ln" id="L128">128</span>  # 上部の見出し。単元名と場面名は variables から表示します。
-<span class="ln" id="L129">129</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
-<span class="ln" id="L130">130</span>assets:
-<span class="ln" id="L131">131</span>  figure_chapter_47:
-<span class="ln" id="L132">132</span>    kind: image
-<span class="ln" id="L133">133</span>    file: figures/chapter-47.svg
-<span class="ln" id="L134">134</span>    delivery: embedded
-<span class="ln" id="L135">135</span>    loading: eager
-<span class="ln" id="L136">136</span>    retention: story
-<span class="ln" id="L137">137</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
-<span class="ln" id="L138">138</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
-<span class="ln" id="L139">139</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
-<span class="ln" id="L140">140</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-<span class="ln" id="L141">141</span>  board: { kind: backdrop, name: board }
-<span class="ln" id="L142">142</span>  Heading: { kind: costume, target: Heading, name: Heading }
-<span class="ln" id="L143">143</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
-<span class="ln" id="L144">144</span>cover: { backdrop: board }
-<span class="ln" id="L145">145</span>controls:
-<span class="ln" id="L146">146</span>  keymaps:
-<span class="ln" id="L147">147</span>    tutorial:
-<span class="ln" id="L148">148</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L149">149</span>      ArrowRight: navigation.nextAction
-<span class="ln" id="L150">150</span>      ArrowUp: history.previousScene
-<span class="ln" id="L151">151</span>      ArrowDown: navigation.nextScene
+<span class="ln" id="L98">98</span>        figure:
+<span class="ln" id="L99">99</span>          asset: result_chapter_47_entry
+<span class="ln" id="L100">100</span>          alt: &quot;上は右上の「main ▾」から開いたメニューで「新しいブランチ…」が赤い枠で囲まれている。下は名前を入れる画面。&quot;
+<span class="ln" id="L101">101</span>          caption: &quot;「main ▾」のメニューと、新しいブランチの名前を入れる画面&quot;
+<span class="ln" id="L102">102</span>        waitFor: advance
+</div><div class="action" id="try"><a class="say" href="../index.html#chapter_47--try">会話で読む</a><span class="ln" id="L103">103</span>    - Moko.say:
+<span class="ln" id="L104">104</span>        styles: [moko]
+<span class="ln" id="L105">105</span>        anchor: try
+<span class="ln" id="L106">106</span>        text: 「月を追加」にはどんな完了条件を1つ書けば、あとで確認できる？
+<span class="ln" id="L107">107</span>        waitFor: advance
+</div><span class="ln" id="L108">108</span>    - goto: more
+<span class="ln" id="L109">109</span><span id="scene-more"></span>  more:
+<span class="ln" id="L110">110</span>    # 4 補足
+<span class="ln" id="L111">111</span>    - stage: board
+<span class="ln" id="L112">112</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+<span class="ln" id="L113">113</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+<span class="ln" id="L114">114</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+<span class="ln" id="L115">115</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
+<div class="action" id="check"><a class="say" href="../index.html#chapter_47--check">会話で読む</a><span class="ln" id="L116">116</span>    - Pura.say:
+<span class="ln" id="L117">117</span>        styles: [pura]
+<span class="ln" id="L118">118</span>        anchor: check
+<span class="ln" id="L119">119</span>        text: たとえば「星の出現を維持し、月を取ると得点が2増える」と書けるよ。未保存の編集や未コミットの変更があるとブランチを切り替えられないから、先に保存してコミットしておこう。
+<span class="ln" id="L120">120</span>        waitFor: advance
+</div><span class="ln" id="L121">121</span>    - Moko.setSkin: MokoCelebrate
+<div class="action" id="review"><a class="say" href="../index.html#chapter_47--review">会話で読む</a><span class="ln" id="L122">122</span>    - Moko.say:
+<span class="ln" id="L123">123</span>        styles: [moko]
+<span class="ln" id="L124">124</span>        anchor: review
+<span class="ln" id="L125">125</span>        text: 基準の版を残し、別のブランチで試して、取り込む前に条件を確かめるんだね。本流をこわさずに寄り道できる道。ぼくの帰り道みたい。
+<span class="ln" id="L126">126</span>        waitFor: advance
+</div><span class="ln" id="L127">127</span>bubbleStyles:
+<span class="ln" id="L128">128</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+<span class="ln" id="L129">129</span>  pura: { fillColor: '#cfe2ff' }
+<span class="ln" id="L130">130</span>  moko: { fillColor: '#d3f1c8' }
+<span class="ln" id="L131">131</span>textStyles:
+<span class="ln" id="L132">132</span>  # 上部の見出し。単元名と場面名は variables から表示します。
+<span class="ln" id="L133">133</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+<span class="ln" id="L134">134</span>assets:
+<span class="ln" id="L135">135</span>  result_chapter_47_entry:
+<span class="ln" id="L136">136</span>    kind: image
+<span class="ln" id="L137">137</span>    file: figures/results/chapter_47-entry.svg
+<span class="ln" id="L138">138</span>    delivery: embedded
+<span class="ln" id="L139">139</span>  figure_chapter_47:
+<span class="ln" id="L140">140</span>    kind: image
+<span class="ln" id="L141">141</span>    file: figures/chapter-47.svg
+<span class="ln" id="L142">142</span>    delivery: embedded
+<span class="ln" id="L143">143</span>    loading: eager
+<span class="ln" id="L144">144</span>    retention: story
+<span class="ln" id="L145">145</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+<span class="ln" id="L146">146</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+<span class="ln" id="L147">147</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+<span class="ln" id="L148">148</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+<span class="ln" id="L149">149</span>  board: { kind: backdrop, name: board }
+<span class="ln" id="L150">150</span>  Heading: { kind: costume, target: Heading, name: Heading }
+<span class="ln" id="L151">151</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+<span class="ln" id="L152">152</span>cover: { backdrop: board }
+<span class="ln" id="L153">153</span>controls:
+<span class="ln" id="L154">154</span>  keymaps:
+<span class="ln" id="L155">155</span>    tutorial:
+<span class="ln" id="L156">156</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L157">157</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L158">158</span>      ArrowUp: history.previousScene
+<span class="ln" id="L159">159</span>      ArrowDown: navigation.nextScene
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

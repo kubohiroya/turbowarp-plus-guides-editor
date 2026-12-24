@@ -437,7 +437,7 @@ test('inline figures and emphasis preserve all 61 lesson sources against the rec
                         }
                         nodes.push(...(node.childNodes ?? []));
                     }
-                    if (entry.id === 'chapter_03') {
+                    if (say.figure.asset === 'figure_chapter_03') {
                         assert.match(svg, /Plus標準配置の模式図/);
                         assert.equal(step.stamp.src, 'assets/editor-screen-annotated.svg');
                     }
@@ -447,7 +447,7 @@ test('inline figures and emphasis preserve all 61 lesson sources against the rec
         }
         assert.equal(sha(JSON.stringify(plain)), baseline.hashes[entry.id], entry.id + ': editorial text or operation changed');
     }
-    assert.equal(figures, 38);
+    assert.equal(figures, 91); // 図解38枚と、操作した後の画面
     assert.equal(spans, 100);
 });
 

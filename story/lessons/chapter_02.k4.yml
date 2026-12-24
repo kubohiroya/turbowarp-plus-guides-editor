@@ -97,6 +97,10 @@ scenes:
         anchor: entry
         point: editor.fileMenu
         text: Scratchで保存したSB3を「ファイル」→「SB3ファイルを開く…」で開くよ。
+        figure:
+          asset: result_chapter_02_entry
+          alt: "ファイルメニューが開き、「SB3ファイルを開く…」が赤い枠で囲まれている。"
+          caption: "「ファイル」を押すと出るメニュー：「SB3ファイルを開く…」は上から三つ目"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -136,6 +140,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_02_entry:
+    kind: image
+    file: figures/results/chapter_02-entry.svg
+    delivery: embedded
   figure_chapter_02:
     kind: image
     file: figures/chapter-02.svg

@@ -93,6 +93,10 @@ scenes:
         anchor: entry
         point: code.zoom
         text: コード領域の右下にあるミニマップで表示範囲を動かして、拡大・縮小のボタンで表示倍率を切り替えるんだ。
+        figure:
+          asset: result_chapter_15_entry
+          alt: "コード領域の右下に、全体を小さく写したミニマップと三つの丸いボタンがある。"
+          caption: "右下のミニマップと、その下の縮小・拡大・等倍のボタン"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -112,6 +116,10 @@ scenes:
         anchor: check
         point: code.workspace
         text: コード領域の空白を右クリックして「コードの表示方法」を開こう。「行順で縦に表示（Z）」で順番に読めて、「配置どおりに表示」で元に戻せるよ。作品に保存される位置を変える「再配置」とは別の操作だよ。
+        figure:
+          asset: result_chapter_15_check
+          alt: "「配置どおりに表示」に印が付き、下に「行順で縦に表示（Z）」「列順で縦に表示（N）」が並ぶ。"
+          caption: "空白を右クリックして「コードの表示方法」を開いた画面"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -127,6 +135,14 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_15_check:
+    kind: image
+    file: figures/results/chapter_15-check.svg
+    delivery: embedded
+  result_chapter_15_entry:
+    kind: image
+    file: figures/results/chapter_15-entry.svg
+    delivery: embedded
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }
