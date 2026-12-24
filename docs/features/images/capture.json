@@ -216,39 +216,28 @@
     },
     "workspace-context-menu.png": {
       "english": "en/workspace-context-menu.png",
-      "date": "2026-11-19",
-      "siteRevision": "dbf1ba3f4a2ef316dd321090d32e411bec24c449",
-      "guiRevision": "e9d05e0f6f931693f95eaf40245b3bde2d76d283",
-      "codeViewsVersion": "0.21.2",
-      "workbenchVersion": "0.27.0",
+      "date": "2026-12-25",
+      "siteRevision": "27e2be8f73ed96ff47f2e16dca944e2c0a04f8b9",
+      "guiRevision": "75951713153b7f1015a39b171413e43f9b53c017",
+      "codeViewsVersion": "0.43.6",
+      "workbenchVersion": "0.80.3",
       "sourceType": "local production build",
       "viewport": {
-        "width": 1440,
-        "height": 1000
+        "width": 1520,
+        "height": 900
       },
       "deviceScaleFactor": 1,
       "imageSize": {
-        "width": 575,
-        "height": 311
+        "width": 577,
+        "height": 278
       },
       "englishImageSize": {
-        "width": 533,
-        "height": 261
+        "width": 532,
+        "height": 249
       },
       "description": "Native workspace context menu with its Normal/Z/N layout submenu open. Cropped directly by Playwright around both menus.",
-      "method": "Exact npm pins, production build, headless Playwright Chromium. Native screenshots and viewport clips only; no UI text or image pixels were edited. Fictional sample project; no project execution or OS input.",
-      "clip": {
-        "x": 692,
-        "y": 662,
-        "width": 575.1875,
-        "height": 311
-      },
-      "englishClip": {
-        "x": 692,
-        "y": 662,
-        "width": 533.546875,
-        "height": 261.546875
-      }
+      "method": "Local build with Script Transfer #20 and Code Views #138. Headless Chromium viewport clips from the Japanese and English menus.",
+      "scriptTransferVersion": "0.4.4"
     },
     "editor-guide-search.png": {
       "date": "2026-11-27",
@@ -606,8 +595,8 @@
       "description": "Same form with Scene label cleared."
     },
     "workspace-context-menu.png": {
-      "size": "600x340",
-      "description": "Workspace context menu with コードの並びの見え方を変更する expanded (clip x680 y540)."
+      "size": "577x278",
+      "description": "Workspace context menu with コードの表示方法 expanded. See the retake for Code Views #137."
     },
     "new-project-dialog.png": {
       "size": "512x290",
@@ -1200,6 +1189,32 @@
         "../ball-demo/images/en-list-table.png"
       ],
       "method": "Local preview with Guide #32, Workbench #318 and #320, and Sprite Panes #68. Headless Chromium. Not a published build. Japanese and English, 1440 \u00d7 900. Variables, list edit on hover, and split with code."
+    },
+    {
+      "date": "2026-12-25",
+      "source": "relations-demo.sb3 in local Plus Editor",
+      "siteRevision": "27e2be8f73ed96ff47f2e16dca944e2c0a04f8b9",
+      "images": [
+        "workspace-context-menu.png",
+        "block-context-menu.png",
+        "en/workspace-context-menu.png",
+        "en/block-context-menu.png"
+      ],
+      "method": "Local build for Code Views #137 with Script Transfer #20. Headless Chromium, 1520 x 900, deviceScaleFactor 1, Japanese and English. Open Code layout on the background and Entire Script on a definition."
+    },
+    {
+      "date": "2026-12-25",
+      "source": "Ball Demo Plus.sb3 in local Plus Editor",
+      "siteRevision": "27e2be8f73ed96ff47f2e16dca944e2c0a04f8b9",
+      "images": [
+        "../ball-demo/images/ja-layout-menu.png",
+        "../ball-demo/images/ja-copy.png",
+        "../ball-demo/images/ja-paste.png",
+        "../ball-demo/images/en-layout-menu.png",
+        "../ball-demo/images/en-copy.png",
+        "../ball-demo/images/en-paste.png"
+      ],
+      "method": "Local build with Code Views #138 and Script Transfer #20, headless Chromium, 1520 x 900. Code layout, Entire Script > Copy and Paste in the duplicated sprite, Japanese and English."
     }
   ]
 }
