@@ -94,11 +94,13 @@ scenes:
         waitFor: advance
     - broadcastMessageAndWait: 左上の選択を待つ
     - broadcastMessageAndWait: 対角の選択を待つ
+    - broadcastMessageAndWait: 右下の選択解除を待つ
+    - broadcastMessageAndWait: 右下の再選択を待つ
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: code.workspace
-        text: 自由配置は、スクリプトを好きな位置に置ける画面だよ。離れた二つを選べたね。次はキーを離して、コードの背景を一度クリックしよう。
+        text: 自由配置は、スクリプトを好きな位置に置ける画面だよ。右下だけ外して、もう一度選べたね。次はキーを離して、コードの背景を一度クリックしよう。
         waitFor: advance
     - broadcastMessageAndWait: 全解除を待つ
     - Moko.say:

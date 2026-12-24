@@ -124,9 +124,10 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 確定前なら「キャンセル」で戻れるよ。今回は確定したので「編集」の「元に戻す」でまとめて戻そう。
+        text: 確定した配置は「編集」の「元に戻す」で戻そう。もう一度配置画面を開いて、確定する前の「キャンセル」も試そう。
         waitFor: advance
     - broadcastMessageAndWait: 配置の取り消しを待つ
+    - broadcastMessageAndWait: 配置のキャンセルを待つ
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
