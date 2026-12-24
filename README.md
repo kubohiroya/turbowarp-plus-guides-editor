@@ -8,6 +8,12 @@
 
 [機能ガイド](docs/features/)と[40分のプログラミング体験](docs/programming/)と[全講座一覧](https://kubohiroya.github.io/turbowarp-plus-packages/courses.html)も参照できます。
 
+## 公開URLと互換性
+
+[Plus Editor 案内](https://kubohiroya.github.io/turbowarp-plus-guides-editor/) の公開先とパッケージ名は `turbowarp-plus-guides-editor` です。用語索引や履修記録のキーに使う講座IDは `intro` のままです。新しい作品の単元移動には公開先の `editor` を使います。
+
+旧パス `/turbowarp-plus-guides-intro/` は [互換サイト](https://github.com/kubohiroya/kubohiroya.github.io) で維持します。HTMLは新しいページに移動し、保存済みの作品が読み込むSB3やJSONは改名前の内容を直接返します。GitとIssueの転送を維持するため、旧名のリポジトリは作り直さないでください。
+
 ## 自由配置を練習する
 
 [操作一覧と10本の動画](docs/features/blocks/index.html#script-selection)では、押すキーとドラッグを始める場所を確認できます。[第11単元](docs/talk-lessons/index.html#chapter-11)から、選択と除外、まとめて移動、関係をたどる操作、関連するスクリプトの追加、自動配置の順に練習します。各作品には同じ「配置練習」スプライトがあり、途中の単元からでも始められます。
@@ -90,7 +96,7 @@ npm run check:dsl
 
 切り戻しは、このリポジトリの台本・生成処理・生成物を移行前の同じコミットへ戻します。保存済みの学習者の作品は変更しません。自動開始だけを解除する場合は、SB3のApp設定 `application.startup: story` を外すと従来のタイトル画面から開始します。
 
-作業範囲は [Intro #5](https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/5) の講座整備に対応します。[素材とライセンス](NOTICE.md)も参照してください。
+作業範囲は [Plus Editor 案内 #5](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/5) の講座整備に対応します。[素材とライセンス](NOTICE.md)も参照してください。
 
 [DSL移行の検証記録](verification/dsl-20261213.json)と[画面構成に合わせた文言変更](verification/dsl-wording-changes-20261213.json)を参照できます。
 

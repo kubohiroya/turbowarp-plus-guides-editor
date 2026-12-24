@@ -25,10 +25,15 @@ test('only actual local links count and a legacy reference stays separate', () =
     const links = [
         {url:'../features/git/#local-git'}, {url:'../features/git/#local-git'},
         {url:'https://kubohiroya.github.io/turbowarp-plus-editor/features/git/#legacy'},
-        {url:'https://elsewhere.invalid/turbowarp-plus-guides-intro/features/git/#other'}
+        {url:'https://elsewhere.invalid/turbowarp-plus-guides-editor/features/git/#other'}
     ];
     assert.deepEqual(guideRefs({links}, 'intro'), ['git/#local-git']);
     assert.deepEqual(guideRefs(links, 'intro', '/turbowarp-plus-editor/features/'), ['git/#legacy']);
+});
+test('old and current specialist references identify the same feature', () => {
+    const links = ['intro', 'editor'].map(id => ({url: 'https://kubohiroya.github.io/turbowarp-plus-guides-' + id + '/features/git/#local-git'}));
+    for (const link of links) assert.deepEqual(guideRefs(link, 'git'), ['git/#local-git']);
+    assert.deepEqual(guideRefs(links, 'git'), ['git/#local-git']);
 });
 test('the DSL and presentation must describe the same unit', () => {
     const source = path => ({

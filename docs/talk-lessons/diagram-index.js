@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Shared source: turbowarp-plus-guides-intro. See story/diagrams.md.
+// Shared source: turbowarp-plus-guides-editor. See story/diagrams.md.
 (() => {
     const root = document.getElementById('diagram-index');
     const units = JSON.parse(root.querySelector('script').textContent);

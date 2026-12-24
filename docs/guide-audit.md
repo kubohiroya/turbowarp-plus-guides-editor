@@ -1,6 +1,6 @@
 # 機能ガイドと講座の照合方法
 
-[親 Issue #5](https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/5) と [監査の子 Issue #6](https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/6) のための手順です。[対応表](features/feature-map/matrix-audit.md)から日英の説明、関連パッケージとテストを開けます。[JSON](features/feature-map/matrix.json) には単元からの逆引きと画像の撮影版もあります。
+[親 Issue #5](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/5) と [監査の子 Issue #6](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/6) のための手順です。[対応表](features/feature-map/matrix-audit.md)から日英の説明、関連パッケージとテストを開けます。[JSON](features/feature-map/matrix.json) には単元からの逆引きと画像の撮影版もあります。
 
 ## 通常の変更を調べる
 

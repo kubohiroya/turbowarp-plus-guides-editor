@@ -39,7 +39,7 @@ test('both indexes present the same GIFs and captions as the help dialog', async
             assert.equal(url.pathname, '/turbowarp-plus-editor/editor.html');
             assert.equal(url.searchParams.get('autoplay'), '1');
             assert.equal(url.searchParams.get('project_url'),
-                'https://kubohiroya.github.io/turbowarp-plus-guides-' + course.id + '/work/' + items[i].id + '-4.0.sb3');
+                'https://kubohiroya.github.io/turbowarp-plus-guides-editor/work/' + items[i].id + '-4.0.sb3');
             assert.deepEqual(data[i], unit.diagrams.map((d: any) => ({
                 ...d, src: prefix + d.src
             })));
@@ -280,7 +280,7 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
             const index = combined ? 0 : course.lessons.findIndex(item => item.source === artifact.source.slice('story/'.length));
             assert.ok(index >= 0);
             const next = course.lessons[index + 1]?.id ?? null;
-            assert.deepEqual(lessonNavigation, {course: 'intro', next}, artifact.filename);
+            assert.deepEqual(lessonNavigation, {course: 'editor', next}, artifact.filename);
             if (next) assert.ok(build.artifacts.some(item => item.filename === next + '-4.0.sb3'));
         }
         const expected = {};

@@ -167,7 +167,7 @@ const matrix = {summary, sourcesDigest: digest(snapshot), editorRevision: editor
 const report = [
     '# 機能ガイドと教材の監査', '',
     'この表は npm の固定版、接続コード、テスト名、教材からの直接参照を照合したものです。各機能の動作、翻訳の意味、公開完了は別に確認します。',
-    '', '- [機械可読の対応表](matrix.json) ・ [固定入力と更新手順](https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/main/docs/guide-audit.md)',
+    '', '- [機械可読の対応表](matrix.json) ・ [固定入力と更新手順](https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/main/docs/guide-audit.md)',
     '- Plus Editor 固定版 ' + editor.revision + ' ・ 公開版 ' + published.siteRevision,
     '- 固定 GUI ' + editor.guiRevision + ' ・ アドオン ' + summary.addons + ' 件 ・ カタログ ' + summary.extensions + ' 件（' + catalog.generatedAt + '）',
     '- 入門 ' + summary.introduction + ' 単元から ' + summary.sections + ' 節中 ' + summary.introLinked + ' 節に直接参照あり。専門 ' + summary.specialists + ' 講座 ' + summary.specialistUnits + ' 単元を収録。',

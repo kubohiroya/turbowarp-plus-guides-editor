@@ -13,7 +13,7 @@
 
 ## GIFを再生成する
 
-入門講座のリポジトリ `turbowarp-plus-guides-intro` が共通の描画処理と図形集を管理します。Node.js 24 以降、Chromium、日本語フォントを使います。入門講座で `npm ci` と `npx playwright install chromium` を実行しておきます。
+入門講座のリポジトリ `turbowarp-plus-guides-editor` が共通の描画処理と図形集を管理します。Node.js 24 以降、Chromium、日本語フォントを使います。入門講座で `npm ci` と `npx playwright install chromium` を実行しておきます。
 
 - 入門のGIFを作るには、入門のルートで `npm run build:diagrams` を実行します。
 - 専門講座の例として、入門のルートで `npm run build:diagrams -- ../turbowarp-plus-guides-functions` を実行します。複数の講座ディレクトリを列挙できます。
