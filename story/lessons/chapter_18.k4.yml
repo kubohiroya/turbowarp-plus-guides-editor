@@ -84,13 +84,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: {block: key}
-        text: 「関数練習」を自由配置で開いて、Gキーの処理を見つけよう。
+        text: 「関数練習」でGキーの処理を探そう。「行順で縦に表示（Z）」と「列順で縦に表示（N）」では個別に編集できないよ。空白を右クリックして「コードの表示方法」→「配置どおりに表示」を選んでね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: panel.code
-        text: 「コード」で「配置どおりに表示」を選んでから、スクリプトを右クリックし、「このスクリプトを個別の画面で編集する」を選んでね。「行順で縦に表示（Z）」と「列順で縦に表示（N）」では、この項目は出ないよ。
+        text: ブロックを右クリックして「スクリプト全体」→「分割ペインで編集」を選ぼう。画面を分けた一つひとつの区画をペインと呼ぶよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
