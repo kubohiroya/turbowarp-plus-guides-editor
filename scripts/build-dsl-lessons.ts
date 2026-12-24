@@ -205,7 +205,7 @@ export async function buildDslLessons() {
             replaceExisting: true, distributionProfile: 'source', embeddedSourceDocuments: true});
         const built = unzipSync(result.bytes), builtProject = JSON.parse(strFromU8(built['project.json']));
         const lastUnit = lessons.indexOf(job.lessons.at(-1)!);
-        installPopout(builtProject, job.lessons, guides, {course: course.id, next: lessons[lastUnit + 1]?.entry.id ?? null});
+        installPopout(builtProject, job.lessons, guides, {course: 'editor', next: lessons[lastUnit + 1]?.entry.id ?? null});
         builtProject.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4.application.startup = 'story';
         bindRuntime(builtProject, playback);
         built['project.json'] = strToU8(JSON.stringify(builtProject));
@@ -237,7 +237,7 @@ export async function recordCourseBuild(root: string, course: any, manifest: any
     const sources = Object.fromEntries(await Promise.all([...scripts, 'story/course.json'].map(async file =>
         [file, sha(await readFile(path.join(root, file)))])));
     for (const artifact of manifest.artifacts) sources[artifact.source] = artifact.sourceSha256;
-    const record = {formatVersion: 1, title: course.title, issue: 'kubohiroya/turbowarp-plus-guides-intro#5',
+    const record = {formatVersion: 1, title: course.title, issue: 'kubohiroya/turbowarp-plus-guides-editor#5',
         app: await readAppRelease(root), runtime: manifest.app, sources,
         artifact: manifest.artifacts.at(-1), artifacts: manifest.artifacts};
     await writeFile(path.join(root, 'docs/work/build-manifest.json'), JSON.stringify(record, null, 2) + '\n');

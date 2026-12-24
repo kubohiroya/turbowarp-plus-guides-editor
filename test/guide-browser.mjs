@@ -6,7 +6,7 @@ import {json, matrixDir} from '../scripts/audit/lib.ts';
 for (const key of ['E2E_NATIVE', 'E2E_HEADED', 'TW_PLUS_NATIVE_INPUT']) assert.notEqual(process.env[key], '1');
 const sources = json(matrixDir + 'matrix.json');
 const topics = new Set(sources.sections.map(s => s.key.split('/')[0]));
-const published = 'https://kubohiroya.github.io/turbowarp-plus-guides-intro/';
+const published = 'https://kubohiroya.github.io/turbowarp-plus-guides-editor/';
 const course = json('story/course.json');
 const expectedLinks = course.lessons.map(unit => {
     const {annotations} = json('story/' + unit.presentation);

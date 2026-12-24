@@ -18,12 +18,15 @@ export function requireIds(values: string[], label: string) {
         throw new Error('Invalid or duplicate IDs: ' + label);
 }
 export const prefix = 'turbowarp-plus-guides-';
-const docs = '/' + prefix + 'intro/features/';
+const docs = '/' + prefix + 'editor/features/';
 export function guideRefs(value: unknown, course: string, base = docs): string[] {
     if (!value || typeof value !== 'object') return [];
     return unique(Object.entries(value).flatMap(([key, entry]) => {
         if (key !== 'url' || typeof entry !== 'string') return guideRefs(entry, course, base);
         const url = new URL(entry, 'https://kubohiroya.github.io/' + prefix + course + '/talk-lessons/');
+        // Older specialist snapshots still link to the original project path.
+        const legacy = '/' + prefix + 'intro/features/';
+        if (base === docs && url.pathname.startsWith(legacy)) url.pathname = docs + url.pathname.slice(legacy.length);
         if (url.hostname !== 'kubohiroya.github.io' || !url.pathname.startsWith(base)) return [];
         const path = url.pathname.slice(base.length).replace(/index(?:\.en)?\.html$/, '').replace(/\/$/, '');
         return [path + '/' + decodeURIComponent(url.hash)];

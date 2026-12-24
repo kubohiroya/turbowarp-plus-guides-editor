@@ -99,7 +99,7 @@ const results = {
     packages, addons, defaultAddons,
     catalog: {url: catalogUrl, sha256: digest(catalogFile), dashboardRevision: catalogRevision,
         generatedAt: catalog.generatedAt, extensions},
-    dashboardCourses: [...repos].filter(id => id.startsWith(prefix) && id !== prefix + 'intro').sort(),
+    dashboardCourses: [...repos].filter(id => id.startsWith(prefix) && !['intro', 'editor'].includes(id.slice(prefix.length))).sort(),
     courses
 };
 save(output, format(results));

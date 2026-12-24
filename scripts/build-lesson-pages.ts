@@ -33,7 +33,7 @@ const transcript = (sections: any[], withLinks = true, unit = '', terms?: {gloss
 
 export async function buildLessonPages(root: string, course: any, lessons: any[]) {
     const output = path.join(root, 'docs/talk-lessons');
-    const publicRoot = 'https://kubohiroya.github.io/turbowarp-plus-guides-' + course.id;
+    const publicRoot = 'https://kubohiroya.github.io/turbowarp-plus-guides-editor';
     const index = lessons.map(({entry, manifest}: any) => ({...entry, title: manifest.title, summary: manifest.summary,
         project: '../work/' + entry.id + '-4.0.sb3', script: '../work/' + entry.id + '.k4.yml'}));
     await writeFile(path.join(output, 'index.json'), JSON.stringify({version: 1, course: course.id, title: course.title, lessons: index}, null, 2) + '\n');
@@ -104,7 +104,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     await writeFile(path.join(root, 'docs/learning-path.html'), page(course.title + '｜学習の道しるべ',
         '<header><h1>学習の道しるべ</h1><p><a href="programming/">はじめてのプログラミング　星を1個取ったのに、もう2点？（40分）</a></p><p>' + escape(course.summary) + '</p></header><article><h2>まずは基礎から</h2>' +
         unitLinks(index.slice(0, half)) + '<h2>さらに理解を深める</h2>' + unitLinks(index.slice(half), half) +
-        '<h2>作品制作に生かす</h2><p>別の小さな作品を使い、同じ考え方を適用する。変更前と変更後を比較し、結果と理由を説明する。</p><p><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/">Plus Editorの機能ガイド</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a></p><p>この教材の学習効果は学習者による評価で継続して確認する。</p></article>'));
+        '<h2>作品制作に生かす</h2><p>別の小さな作品を使い、同じ考え方を適用する。変更前と変更後を比較し、結果と理由を説明する。</p><p><a href="https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/">Plus Editorの機能ガイド</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a></p><p>この教材の学習効果は学習者による評価で継続して確認する。</p></article>'));
     const workLinks = index.map(item => `<li>${native({...item, project: item.id + '-4.0.sb3'})}</li>`).join('');
     await writeFile(path.join(root, 'docs/index.html'), page(course.title,
         `<header><h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p></header>
@@ -155,7 +155,7 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
     const files = ['../practice-guide.html', '../learning-path.html', 'diagram-index.js', 'diagram-index.css', 'index.json', 'index.html', '../glossary.html', ...lessons.filter(({entry}: any) => !glossary.scope.units || glossary.scope.units.includes(entry.id)).map(({entry}: any) => 'scripts/' + entry.id + '.html'),
         ...(glossary.scope.guidePages ?? []).map(page => '../features/' + page + '/index.html'), ...(course.id === 'intro' ? ['specialists.html', '../index.html'] : ['../index.html', 'practice-checks.json']),
         ...lessons.map(({entry}: any) => entry.file), ...(await readdir(path.join(output, 'assets'))).map(file => 'assets/' + file)];
-    await writeFile(path.join(output, 'build-manifest.json'), JSON.stringify({version: 1, issue: 'kubohiroya/turbowarp-plus-guides-intro#5',
+    await writeFile(path.join(output, 'build-manifest.json'), JSON.stringify({version: 1, issue: 'kubohiroya/turbowarp-plus-guides-editor#5',
         course: course.id, lessons: lessons.length,
         sources: Object.fromEntries(await Promise.all(sources.map(async file => [file, sha(await readFile(path.join(root, file)))]))),
         files: Object.fromEntries(await Promise.all(files.map(async file => [file, sha(await readFile(path.join(output, file)))])))}, null, 2) + '\n');

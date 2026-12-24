@@ -2,7 +2,7 @@
 
 この表は npm の固定版、接続コード、テスト名、教材からの直接参照を照合したものです。各機能の動作、翻訳の意味、公開完了は別に確認します。
 
-- [機械可読の対応表](matrix.json) ・ [固定入力と更新手順](https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/main/docs/guide-audit.md)
+- [機械可読の対応表](matrix.json) ・ [固定入力と更新手順](https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/main/docs/guide-audit.md)
 - Plus Editor 固定版 83029e5735c53a6d55008cc2daed8663aa1338cb ・ 公開版 83029e5735c53a6d55008cc2daed8663aa1338cb
 - 固定 GUI 4d0ddbdf91c833a1a3d622340ab6ceed8942e7a7 ・ アドオン 81 件 ・ カタログ 46 件（2026-12-19T14:35:54.346Z）
 - 入門 60 単元から 130 節中 122 節に直接参照あり。専門 16 講座 151 単元を収録。
