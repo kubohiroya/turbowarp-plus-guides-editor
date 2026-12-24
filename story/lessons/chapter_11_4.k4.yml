@@ -1,0 +1,155 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ステージをクリックして進みます。Space で一時停止・再生します。操作の指示が出たら、その操作を行ってください。
+
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
+variables:
+  title: 関連するスクリプトを集める
+  summary: 呼び出し先と受信する側を今の選択に追加できます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        anchor: want
+        text: 星を並べるコードをまとめたいけど、どれが仲間かな？
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: clarify
+        text: 左上から呼ぶ関数と、合図を受け取るスクリプトを集めようか。
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: answer
+        text: うん。関係のないものはそのままにしたいな。
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: capability
+        text:
+          - "右クリックの一覧では、行き先を"
+          - {span: {text: "一つずつ", style: keyword}}
+          - "選ぶことも、一覧の最後から"
+          - {span: {text: "まとめて追加", style: keyword}}
+          - "することもできるよ。"
+        figure:
+          asset: figure_chapter_11_4
+          alt: "左上から定義と受信側を追加して計三つを選び、左下が選択に含まれないことを確かめる。"
+          caption: "関連するスクリプトを集める"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: example
+        text: 選択に加えられるのは今のスプライトの中だけだよ。ジャンプと違って、選んでも表示位置は変わらないよ。
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: how
+        text: 仲間を増やしても、最初の一つは選んだまま？
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: prepare
+        point: {block: key}
+        text: 「配置練習」の左上をCtrlか⌘を押しながらクリック。キーを離して、そのスクリプトを右クリックしよう。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: entry
+        point: {block: call}
+        text: 「関数呼び出し一覧」で「星を並べる」を開いて「この関数を選択に追加」。定義にも青い輪郭が付くよ。
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: try
+        point: {block: send}
+        text: 左上をもう一度右クリック。「メッセージ送信一覧」の最後で受信スクリプトをすべて選択に追加するね。
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: check
+        text: 左上と定義と受信側で三つだね。今度は受信側の「メッセージの送信元一覧」から、送った側も選べるよ。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles: [moko]
+        anchor: review
+        text: 同じ相手をもう一度追加しても、青い輪郭は三つのまま。仲間が分身しなくてよかった！
+        waitFor: advance
+bubbleStyles:
+  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+  pura: { fillColor: '#cfe2ff' }
+  moko: { fillColor: '#d3f1c8' }
+textStyles:
+  # 上部の見出し。単元名と場面名は variables から表示します。
+  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+assets:
+  figure_chapter_11_4:
+    kind: image
+    file: figures/chapter-11-4.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  board: { kind: backdrop, name: board }
+  Heading: { kind: costume, target: Heading, name: Heading }
+actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+cover: { backdrop: board }
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

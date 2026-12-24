@@ -1,7 +1,7 @@
 {
   "summary": {
     "sections": 130,
-    "introduction": 56,
+    "introduction": 60,
     "specialists": 16,
     "specialistUnits": 151,
     "introLinked": 122,
@@ -10,12 +10,12 @@
     "integrations": 27,
     "addons": 81,
     "extensions": 46,
-    "images": 135,
+    "images": 137,
     "currentImages": 4,
     "unknownImages": 0,
     "build": {
       "app": "4.0.126",
-      "artifacts": 57
+      "artifacts": 61
     },
     "warnings": [
       "save/#save links",
@@ -2457,7 +2457,10 @@
       "key": "screen/#code-menu",
       "ja": "2.9 「コード」メニューで見え方を変える",
       "en": "2.9 Use the Code menu",
-      "images": [],
+      "images": [
+        "code-menu.png",
+        "en/code-menu.png"
+      ],
       "lessons": [
         "intro/chapter_16"
       ],
@@ -3187,6 +3190,7 @@
         "minimap-current.png"
       ],
       "lessons": [
+        "intro/chapter_11_2",
         "intro/chapter_15"
       ],
       "evidence": [
@@ -3220,6 +3224,8 @@
         "workspace-context-menu.png"
       ],
       "lessons": [
+        "intro/chapter_11_3",
+        "intro/chapter_11_4",
         "intro/chapter_18",
         "intro/chapter_19"
       ],
@@ -3236,8 +3242,8 @@
     },
     {
       "key": "blocks/#clean-up-comments",
-      "ja": "コメントを含めて「きれいにする」",
-      "en": "Keep comments with scripts during cleanup",
+      "ja": "コメントを含めて列にそろえる",
+      "en": "Align scripts and comments in columns",
       "images": [],
       "lessons": [
         "intro/chapter_16"
@@ -3263,6 +3269,7 @@
         "zn-layout.png"
       ],
       "lessons": [
+        "intro/chapter_11_5",
         "intro/chapter_12",
         "intro/chapter_15",
         "intro/chapter_16"
@@ -3300,11 +3307,15 @@
     },
     {
       "key": "blocks/#script-selection",
-      "ja": "6.10 複数のスクリプトをまとめて選択・移動・コピーする",
-      "en": "6.10 Select, move and copy several scripts together",
+      "ja": "6.10 自由配置の操作一覧",
+      "en": "6.10 Free layout controls",
       "images": [],
       "lessons": [
         "intro/chapter_11",
+        "intro/chapter_11_2",
+        "intro/chapter_11_3",
+        "intro/chapter_11_4",
+        "intro/chapter_11_5",
         "intro/chapter_12"
       ],
       "evidence": [
@@ -5163,9 +5174,41 @@
     },
     {
       "key": "intro/chapter_11",
-      "title": "スクリプトを複数選択して移動する",
+      "title": "自由配置で選ぶ・外す",
       "references": [
         "blocks/#delete-preview",
+        "blocks/#script-selection"
+      ]
+    },
+    {
+      "key": "intro/chapter_11_2",
+      "title": "スクリプトをまとめて動かす",
+      "references": [
+        "blocks/#minimap",
+        "blocks/#script-selection"
+      ]
+    },
+    {
+      "key": "intro/chapter_11_3",
+      "title": "関数とメッセージのつながりをたどる",
+      "references": [
+        "blocks/#context-menu",
+        "blocks/#script-selection"
+      ]
+    },
+    {
+      "key": "intro/chapter_11_4",
+      "title": "関連するスクリプトを集める",
+      "references": [
+        "blocks/#context-menu",
+        "blocks/#script-selection"
+      ]
+    },
+    {
+      "key": "intro/chapter_11_5",
+      "title": "動かしながら配置する",
+      "references": [
+        "blocks/#arrange",
         "blocks/#script-selection"
       ]
     },
@@ -6658,6 +6701,12 @@
       "status": "review"
     },
     {
+      "file": "code-menu.png",
+      "sha256": "7e8ea0ac8bb3c98854dfdbff6610be196007f45b058ae63cae2e7dc691640610",
+      "revision": "8309fc843e2921597d3f3b87eb44bfe792b5ee20",
+      "status": "review"
+    },
+    {
       "file": "current-git-blocks.png",
       "sha256": "1e5c93bce5ff0de77f6a61d0622b2e37a730115b6fd4ef3165cdac64925fefb6",
       "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
@@ -6791,8 +6840,8 @@
     },
     {
       "file": "edit-menu.png",
-      "sha256": "b765d9b9a34dc0f64675165481e8ba93083aeb88e100b5d0f315cec04d2f7bd7",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "sha256": "9741e900f64724e6c1395cad0517f29146e97e25d3e3c25b2c659fb13f49d989",
+      "revision": "f904c8746a0a91dea0f669c0c0c2eaa8958ac6c3",
       "status": "review"
     },
     {
@@ -6823,6 +6872,12 @@
       "file": "en/catalog-current.png",
       "sha256": "8bbb1ca1370d88af3996e9428459306aa8c50508fb92802db3e12993a0171258",
       "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "en/code-menu.png",
+      "sha256": "e773b872bb00e17007ba965d5a64d3f73ce41ca9168fecfccef9a59c6915664a",
+      "revision": "8309fc843e2921597d3f3b87eb44bfe792b5ee20",
       "status": "review"
     },
     {
@@ -6953,8 +7008,8 @@
     },
     {
       "file": "en/edit-menu.png",
-      "sha256": "c3acc7d345d0739cc89f010d7d75bb9cf53bd048a49257ebd22fafd3bc4337f0",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "sha256": "9f79a19ec9da1f7d78e2876f48d3d695247b38421f64f9eb7b34e6eff45a04f0",
+      "revision": "f904c8746a0a91dea0f669c0c0c2eaa8958ac6c3",
       "status": "review"
     },
     {

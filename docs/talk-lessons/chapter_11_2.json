@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "id": "chapter_11_2",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "スクリプトをまとめて動かす",
+  "summary": "途中のブロックから、つながりと間隔を保って移動できます。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "長いスクリプトの真ん中を引っぱったら、下だけ外れちゃった！",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "先頭まで戻らずに、隣のスクリプトも一緒に動かしたいのかな？",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "うん。二つの間隔もこのままにしたい。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Shiftを押してどこからドラッグするかで操作が変わるよ。空白は範囲選択、ブロックは全体移動だよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "Shiftを押して",
+            {
+              "span": {
+                "text": "どこからドラッグするか",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "で操作が変わるよ。空白は範囲選択、ブロックは",
+            {
+              "span": {
+                "text": "全体移動",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "だよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_11_2",
+            "alt": "選択した一つと別のスクリプトを途中から一緒に動かし、接続を保ったまま一度で元の位置に戻す。",
+            "caption": "スクリプトをまとめて動かす",
+            "src": "assets/figure_chapter_11_2.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "先頭の帽子形のブロックをハットブロックというよ。表示倍率が75%以下なら、Shiftを押して重ねたスクリプトのハットだけが等倍で見えるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "小さくしても、帽子の持ち主がわかるね。どれを動かそう？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "「配置練習」の自由配置で、右下の縮小ボタンを使って75%以下にしよう。Shiftを押してブロックにポインターを重ねてね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "code.zoom",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Ctrlか⌘を押して左下のスクリプトをクリック。キーを離してから、今度はShiftを押して左上の青いブロックを横へドラッグしよう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "表示倍率を変える",
+              "url": "../features/blocks/#minimap"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "まだ選んでいなかった左上も、左下と一緒に動いたよ。途中のブロックも外れていないね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "「編集」の「元に戻す」で、二つが一度で元の位置に戻るか確かめよう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "二つの間隔はそのまま！　Shiftを押したままでも、背景から始めると選択になるんだね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "表示倍率を変える",
+              "url": "../features/blocks/#minimap"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "スクリプトをまとめて動かす",
+      "description": "途中のブロックから、つながりと間隔を保って移動できます。",
+      "src": "assets/diagram-chapter_11_2-0.gif",
+      "captions": [
+        "途中のブロックに重ねる",
+        "Shiftを押してつかむ",
+        "選択した仲間も一緒に動く"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "全体移動",
+      "description": "つながりを保って移動する操作。ほかの選択も一緒に動く。",
+      "src": "assets/diagram-chapter_11_2-1.gif",
+      "captions": [
+        "全体移動とは？",
+        "つながりを保って移動する操作",
+        "ほかの選択も一緒に動く"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "スクリプトをまとめて動かす（操作手順）",
+      "description": "左下をCtrlか⌘で選択 → 左上の途中からShiftでドラッグ → 一度で元に戻す",
+      "src": "assets/diagram-chapter_11_2-2.gif",
+      "captions": [
+        "左下をCtrlか⌘で選択",
+        "左上の途中からShiftでドラッグ",
+        "一度で元に戻す"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "先頭が小さくて読めない？",
+      "description": "倍率が75%以下なら。Shiftを押して重ねよう。",
+      "src": "assets/diagram-chapter_11_2-3.gif",
+      "captions": [
+        "先頭が小さくて読めない？",
+        "倍率が75%以下なら",
+        "Shiftを押して重ねよう"
+      ]
+    }
+  ]
+}

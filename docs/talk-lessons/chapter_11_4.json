@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "id": "chapter_11_4",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "関連するスクリプトを集める",
+  "summary": "呼び出し先と受信する側を今の選択に追加できます。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "星を並べるコードをまとめたいけど、どれが仲間かな？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "左上から呼ぶ関数と、合図を受け取るスクリプトを集めようか。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "うん。関係のないものはそのままにしたいな。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "右クリックの一覧では、行き先を一つずつ選ぶことも、一覧の最後からまとめて追加することもできるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "右クリックの一覧では、行き先を",
+            {
+              "span": {
+                "text": "一つずつ",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "選ぶことも、一覧の最後から",
+            {
+              "span": {
+                "text": "まとめて追加",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "することもできるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_11_4",
+            "alt": "左上から定義と受信側を追加して計三つを選び、左下が選択に含まれないことを確かめる。",
+            "caption": "関連するスクリプトを集める",
+            "src": "assets/figure_chapter_11_4.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "選択に加えられるのは今のスプライトの中だけだよ。ジャンプと違って、選んでも表示位置は変わらないよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "仲間を増やしても、最初の一つは選んだまま？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "「配置練習」の左上をCtrlか⌘を押しながらクリック。キーを離して、そのスクリプトを右クリックしよう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "「関数呼び出し一覧」で「星を並べる」を開いて「この関数を選択に追加」。定義にも青い輪郭が付くよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "右クリックの一覧",
+              "url": "../features/blocks/#context-menu"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "左上をもう一度右クリック。「メッセージ送信一覧」の最後で受信スクリプトをすべて選択に追加するね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "send"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "左上と定義と受信側で三つだね。今度は受信側の「メッセージの送信元一覧」から、送った側も選べるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "同じ相手をもう一度追加しても、青い輪郭は三つのまま。仲間が分身しなくてよかった！",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "右クリックの一覧",
+              "url": "../features/blocks/#context-menu"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "関連するスクリプトを集める",
+      "description": "呼び出し先と受信する側を今の選択に追加できます。",
+      "src": "assets/diagram-chapter_11_4-0.gif",
+      "captions": [
+        "送る側を一つ選ぶ",
+        "一覧から受け取る側を追加",
+        "最初の選択も残る"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "一括追加",
+      "description": "一覧の相手をまとめて選ぶ操作。同じ相手は一度だけ数える。",
+      "src": "assets/diagram-chapter_11_4-1.gif",
+      "captions": [
+        "一括追加とは？",
+        "一覧の相手をまとめて選ぶ操作",
+        "同じ相手は一度だけ数える"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "関連するスクリプトを集める（操作手順）",
+      "description": "左上を選んで右クリック → 関数の定義を追加 → 受け取る側も追加する",
+      "src": "assets/diagram-chapter_11_4-2.gif",
+      "captions": [
+        "左上を選んで右クリック",
+        "関数の定義を追加",
+        "受け取る側も追加する"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "ほかのスプライトも選べる？",
+      "description": "別の相手へはジャンプできる。選べるのは今の画面の仲間だけ。",
+      "src": "assets/diagram-chapter_11_4-3.gif",
+      "captions": [
+        "ほかのスプライトも選べる？",
+        "別の相手へはジャンプできる",
+        "選べるのは今の画面の仲間だけ"
+      ]
+    }
+  ]
+}

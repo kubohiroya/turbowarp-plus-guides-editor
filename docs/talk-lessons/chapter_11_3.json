@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "id": "chapter_11_3",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "関数とメッセージのつながりをたどる",
+  "summary": "矢印の両端に移動し、Escで出発した位置に戻れます。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "「星を並べる」の中身を見たいけど、どこにあるの？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "処理に名前を付けて呼び出せるのが関数だよ。中身を書いた場所を定義というんだ。そこへ行ってみる？",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "帰り道も教えて。コードの中で迷子になりそう！",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "右クリックでジャンプすると、矢印をたどって表示が移るよ。すぐにEscを押すと元の位置へ戻れるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "右クリックで",
+            {
+              "span": {
+                "text": "ジャンプ",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "すると、矢印をたどって表示が移るよ。すぐに",
+            {
+              "span": {
+                "text": "Esc",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を押すと元の位置へ戻れるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_11_3",
+            "alt": "関数とメッセージをそれぞれ往復し、ジャンプ直後のEscでも元の表示に戻る。",
+            "caption": "関数とメッセージのつながりをたどる",
+            "src": "assets/figure_chapter_11_3.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "メッセージは、別のスクリプトに送る合図だよ。黄色い「星の準備を送る」から受け取る場所へも移動できるんだ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "行った先から、逆にたどることもできるの？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "「配置練習」で赤い「星を並べる」を右クリックして「関数の定義へジャンプ」。移動中か到着直後にEscを押してね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "関数を呼んだ場所を呼び出し元というよ。もう一度飛んで、定義の先頭を右クリック。「関数の呼び出し元へジャンプ」で呼んだ場所に移ろう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "def"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "右クリックでたどる",
+              "url": "../features/blocks/#context-menu"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "今度は黄色い「星の準備を送る」から「メッセージの受信先へジャンプ」。受け取る側の先頭から「メッセージの送信元へジャンプ」を試すね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "send"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Escで戻るのは次の操作がEscのときだけだよ。クリックやスクロールの後は戻れないよ。矢印がないときや描画が遅いときは直接移動するよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "往復しても、ブロックの場所は変わっていないね。動いたのは画面のほうだ！",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "右クリックでたどる",
+              "url": "../features/blocks/#context-menu"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "関数とメッセージのつながりをたどる",
+      "description": "矢印の両端に移動し、Escで出発した位置に戻れます。",
+      "src": "assets/diagram-chapter_11_3-0.gif",
+      "captions": [
+        "関数を呼ぶ場所から出発",
+        "矢印の先へ移動",
+        "定義から呼び出し元へ戻る"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "ジャンプ",
+      "description": "目的の場所へ表示を移す操作。ブロックの位置は変わらない。",
+      "src": "assets/diagram-chapter_11_3-1.gif",
+      "captions": [
+        "ジャンプとは？",
+        "目的の場所へ表示を移す操作",
+        "ブロックの位置は変わらない"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "関数とメッセージのつながりをたどる（操作手順）",
+      "description": "赤い呼び出しを右クリック → 定義へジャンプ → すぐにEscを押す",
+      "src": "assets/diagram-chapter_11_3-2.gif",
+      "captions": [
+        "赤い呼び出しを右クリック",
+        "定義へジャンプ",
+        "すぐにEscを押す"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "合図も逆にたどれる？",
+      "description": "受け取る側の先頭を右クリック。送信元へジャンプしよう。",
+      "src": "assets/diagram-chapter_11_3-3.gif",
+      "captions": [
+        "合図も逆にたどれる？",
+        "受け取る側の先頭を右クリック",
+        "送信元へジャンプしよう"
+      ]
+    }
+  ]
+}

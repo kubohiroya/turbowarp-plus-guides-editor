@@ -83,3 +83,26 @@ dfn[data-glossary] { font-style:normal; font-weight:bold; }
 .page-toc ol ol { columns:1; margin:2px 0 4px 1.2em; padding:0; font-size:.95em; }
 main section details:not(.alt-use) { border:1px solid #d8dce7; border-radius:8px; padding:6px 12px; margin:10px 0; background:#fafbfd; }
 main section details:not(.alt-use) > summary { cursor:pointer; font-weight:bold; }
+
+.layout-demos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1.25rem;
+}
+.layout-demos figure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-width: 0;
+}
+.layout-demos figcaption { text-align: start; margin: 0 0 .6rem; }
+.layout-demos strong { display: block; }
+.layout-demos video {
+  width: 100%;
+  height: auto;
+  margin-top: auto;
+  border-radius: .5rem;
+  border: 1px solid #8886;
+  box-sizing: border-box;
+}
+.layout-demos figure:last-child { grid-column: 1 / -1; max-width: 38rem; justify-self: center; }

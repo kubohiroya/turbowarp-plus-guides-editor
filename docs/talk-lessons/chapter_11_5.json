@@ -1,0 +1,364 @@
+{
+  "version": 1,
+  "id": "chapter_11_5",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "動かしながら配置する",
+  "summary": "自動配置に手を加え、結果を確かめてから作品に反映できます。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "星の合図を送る側と受け取る側を、見やすく並べたいな。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "つながりを見ながら、自分で場所を決めたいものだけ動かしてみる？",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "うん。左下のコードは今の場所に置いておきたいよ。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "自動配置の途中でドラッグすると固定できるよ。再配置するを押すと、新しい位置が作品に反映されるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "自動配置の途中でドラッグすると",
+            {
+              "span": {
+                "text": "固定",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "できるよ。",
+            {
+              "span": {
+                "text": "再配置する",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "を押すと、新しい位置が作品に反映されるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_11_5",
+            "alt": "左下を対象外にして固定と解除、一時停止と再開を試し、配置の確定後に一度で元に戻す。",
+            "caption": "動かしながら配置する",
+            "src": "assets/figure_chapter_11_5.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "「つながる相手を追加」を押すと、選んだスクリプトから矢印一本でつながる相手が加わるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "動く星をつかまえるの？　止めて考えてもいい？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "「配置練習」でCtrlか⌘を押しながら左上だけをクリックしよう。「コード」から「スクリプトを動かしながら配置する…」を開いてね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "「つながる相手を追加」から「自動配置を開始」へ進もう。右の一つをドラッグして固定し、もう一度クリックして固定を外してね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "スクリプトの配置",
+              "url": "../features/blocks/#arrange"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "一時停止して左下が動いていないか確かめるよ。再開して、重なりがなくなったら「再配置する」を押すね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "確定前なら「キャンセル」で戻れるよ。確定した後は「編集」の「元に戻す」でまとめて戻せるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "左下はずっと同じ場所だね。今度は固定する相手を変えて、並び方を比べてみよう！",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "スクリプトの配置",
+              "url": "../features/blocks/#arrange"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "動かしながら配置する",
+      "description": "自動配置に手を加え、結果を確かめてから作品に反映できます。",
+      "src": "assets/diagram-chapter_11_5-0.gif",
+      "captions": [
+        "選んだ相手が動き始める",
+        "ドラッグした一つが固定される",
+        "残りはその位置に合わせて動く"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "固定",
+      "description": "指定した位置にとどめる操作。クリックすると固定が外れる。",
+      "src": "assets/diagram-chapter_11_5-1.gif",
+      "captions": [
+        "固定とは？",
+        "指定した位置にとどめる操作",
+        "クリックすると固定が外れる"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "動かしながら配置する（操作手順）",
+      "description": "コードから動かしながら配置 → 相手を追加して自動配置を開始 → 位置を調整して再配置する",
+      "src": "assets/diagram-chapter_11_5-2.gif",
+      "captions": [
+        "コードから動かしながら配置",
+        "相手を追加して自動配置を開始",
+        "位置を調整して再配置する"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "やり直したいときは？",
+      "description": "確定前はキャンセル。確定した後は元に戻す。",
+      "src": "assets/diagram-chapter_11_5-3.gif",
+      "captions": [
+        "やり直したいときは？",
+        "確定前はキャンセル",
+        "確定した後は元に戻す"
+      ]
+    }
+  ]
+}

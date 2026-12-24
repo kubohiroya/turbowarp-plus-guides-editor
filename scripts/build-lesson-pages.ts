@@ -49,7 +49,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     if (analysis.problems.length) console.warn('用語索引の検査：\n  ' + analysis.problems.join('\n  '));
     const terms = {glossary, analysis};
     const native = (item: any) => `<a data-project="${escape(item.project)}" href="${editorHref(publicRoot + '/work/' + item.id + '-4.0.sb3')}">${escape(item.title)}を開いて始める</a>`;
-    const chapterHref = (i: number) => '#chapter-' + String(i + 1).padStart(2, '0');
+    const chapterHref = (i: number) => '#chapter-' + String(index[i].number ?? i + 1).padStart(2, '0');
     const flow = (i: number) => '<nav class="unit-flow" aria-label="単元間の移動">' +
         (i > 0 ? '<a href="' + chapterHref(i - 1) + '">← 前の単元</a>' : '') +
         '<a href="#diagram-index">図解目次に戻る</a>' +
@@ -64,30 +64,30 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         '<dt id="transfer-' + escape(id) + '">応用課題（練習用コピーで試そう）</dt><dd>' + escape(transfer[id].task) +
         '</dd><dt>記録すること</dt><dd>' + escape(transfer[id].record) + '</dd>' : '';
     const conditions = (item: any, manifest: any) => '<dl><dt>開始条件</dt><dd>単元専用の作品を開く。自分の作品で試すときは先に保存し、コピーで練習する。</dd><dt>終了条件</dt><dd>' + escape(item.summary) + ' 下の実習の確認ポイントを、自分の作品で実際に確かめられたら完了。</dd><dt>実習の確認ポイント（会話より）</dt><dd>' + escape(manifest.sections.find((section: any) => section.id === 'practice').steps.at(-1).text) + '</dd><dt>自分で確かめる課題</dt><dd>' + escape(assessments[item.id]) + '</dd>' + practice(item.id) + '</dl>';
-    const cards = index.map((item: any, i: number) => `<article id="chapter-${String(i + 1).padStart(2, '0')}"><h2>${i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}${conditions(item, lessons[i].manifest)}<details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="${escape(item.script)}">DSL台本</a></li><li><a href="${escape(item.project)}" download>作品を保存</a></li><li><a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a></li></ul></details><details><summary>会話と操作手順を読む</summary>${transcript(lessons[i].manifest.sections, true, item.id, terms)}</details>${flow(i)}</article>`).join('\n');
+    const cards = index.map((item: any, i: number) => `<article id="chapter-${String(index[i].number ?? i + 1).padStart(2, '0')}"><h2>${item.number ?? i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}${conditions(item, lessons[i].manifest)}<details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="${escape(item.script)}">DSL台本</a></li><li><a href="${escape(item.project)}" download>作品を保存</a></li><li><a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a></li></ul></details><details><summary>会話と操作手順を読む</summary>${transcript(lessons[i].manifest.sections, true, item.id, terms)}</details>${flow(i)}</article>`).join('\n');
     const nav = course.id === 'intro' ? '<nav><a href="../features/">機能ガイド</a> <a href="../glossary.html">用語索引</a></nav>' : '<nav><a href="../index.html">講座の補足資料</a></nav>';
     // The page opens with the course's table of contents, grouped by topic; each unit's work and
     // conversation follow below under the same #chapter-NN anchors that other pages link to.
-    const topics: {topic: string, items: {item: any, number: number}[]}[] = [];
+    const topics: {topic: string, items: {item: any, number: string | number}[]}[] = [];
     index.forEach((item: any, i: number) => {
         const last = topics.at(-1);
-        if (last && last.topic === item.topic) last.items.push({item, number: i + 1});
-        else topics.push({topic: item.topic, items: [{item, number: i + 1}]});
+        if (last && last.topic === item.topic) last.items.push({item, number: item.number ?? i + 1});
+        else topics.push({topic: item.topic, items: [{item, number: item.number ?? i + 1}]});
     });
-    const chapter = (number: number) => 'chapter-' + String(number).padStart(2, '0');
+    const chapter = (number: string | number) => 'chapter-' + String(number).padStart(2, '0');
     const toc = `<section id="contents" aria-labelledby="contents-heading"><h2 id="contents-heading">目次</h2>${topics.map(({topic, items}) =>
-        `<h3>${escape(topic)}</h3><ol start="${items[0].number}">${items.map(({item, number}) =>
-            `<li><a href="#${chapter(number)}">${escape(item.title)}</a>：${escape(item.summary)}</li>`).join('')}</ol>`).join('')}` +
+        `<h3>${escape(topic)}</h3><ol style="list-style:none;padding:0">${items.map(({item, number}) =>
+            `<li><a href="#${chapter(number)}">${number}　${escape(item.title)}</a>：${escape(item.summary)}</li>`).join('')}</ol>`).join('')}` +
         '</section>';
     const back = '<a href="#diagram-index">目次に戻る</a>';
     await writeFile(path.join(output, 'index.html'), page(course.title, `<header><h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p></header>${nav}${diagrams.html()}<p><a href="../practice-guide.html">練習環境・短縮コース・確認票</a> · <a href="../learning-path.html">学習の道しるべ</a></p><details><summary>文字の目次</summary>${toc}</details><h2>使い方</h2>${instructions}<p>「動機 → 機能 → 使い方 → 補足」の4場面で学びます。会話ガイドではスクロールして会話を読み返せます。</p>${cards}${course.id === 'intro' ? figureDialog : ''}`));
-    const unitLinks = (items: any[], offset = 0) => '<ol start="' + (offset + 1) + '">' + items.map((item, n) =>
-        '<li><a href="talk-lessons/index.html' + chapterHref(offset + n) + '">' + escape(item.title) + '</a>：' + escape(item.summary) + '</li>').join('') + '</ol>';
+    const unitLinks = (items: any[], offset = 0) => '<ol style="list-style:none;padding:0">' + items.map((item, n) =>
+        '<li><a href="talk-lessons/index.html' + chapterHref(offset + n) + '">' + (item.number ?? offset+n+1) + '　' + escape(item.title) + '</a>：' + escape(item.summary) + '</li>').join('') + '</ol>';
     const half = Math.ceil(index.length / 2);
     await writeFile(path.join(root, 'docs/practice-guide.html'), page(course.title + '｜練習環境・確認票',
         '<header><h1>練習環境・短縮コース・確認票</h1><p>' + escape(course.title) + '</p></header>' +
         '<article><h2>練習前の準備</h2><ol><li>Plus Editorを開けるか確認する。</li><li>単元別SB3を開き、自分の作品と分けて作業する。</li><li>認証や権限を必要とする操作は許可された環境だけで行う。できない場合は図解で結果を予測する。</li></ol><h2>短縮コース</h2><p>まず最初の3単元を順に進め、その後は図解目次で興味のある分野を選ぶ。</p>' + unitLinks(index.slice(0, 3)) + '</article>' +
-        '<article><h2>確認票</h2><p>各単元の終了条件に対して、操作・観察結果・理由を記録する。未実施・図解のみ・実機確認済みを区別し、会話の閲覧だけで実技完了にしない。</p>' + '<table style="width:100%;border-collapse:collapse"><thead><tr><th scope="col">単元・終了条件</th><th scope="col">確認状況・結果・理由</th></tr></thead><tbody>' + index.map((item, i) => '<tr><th scope="row" style="border:1px solid var(--line);text-align:left;padding:.5rem"><a href="talk-lessons/index.html' + chapterHref(i) + '">' + escape(item.title) + '</a><p>' + escape(assessments[item.id]) + '</p></th><td style="border:1px solid var(--line);padding:.5rem;min-width:8em"><label><input type="checkbox">未実施</label><br><label><input type="checkbox">図解のみ</label><br><label><input type="checkbox">実機確認済み</label><p><textarea aria-label="単元' + (i+1) + 'の記録" rows="3" style="width:100%;box-sizing:border-box"></textarea></p></td></tr>').join('') + '</tbody></table><p>入力内容は自動保存されません。必要に応じて印刷または別の記録に転記してください。</p><p><a href="learning-path.html">次の学びへ</a></p></article>' ));
+        '<article><h2>確認票</h2><p>各単元の終了条件に対して、操作・観察結果・理由を記録する。未実施・図解のみ・実機確認済みを区別し、会話の閲覧だけで実技完了にしない。</p>' + '<table style="width:100%;border-collapse:collapse"><thead><tr><th scope="col">単元・終了条件</th><th scope="col">確認状況・結果・理由</th></tr></thead><tbody>' + index.map((item, i) => '<tr><th scope="row" style="border:1px solid var(--line);text-align:left;padding:.5rem"><a href="talk-lessons/index.html' + chapterHref(i) + '">' + escape(item.title) + '</a><p>' + escape(assessments[item.id]) + '</p></th><td style="border:1px solid var(--line);padding:.5rem;min-width:8em"><label><input type="checkbox">未実施</label><br><label><input type="checkbox">図解のみ</label><br><label><input type="checkbox">実機確認済み</label><p><textarea aria-label="単元' + (item.number ?? i+1) + 'の記録" rows="3" style="width:100%;box-sizing:border-box"></textarea></p></td></tr>').join('') + '</tbody></table><p>入力内容は自動保存されません。必要に応じて印刷または別の記録に転記してください。</p><p><a href="learning-path.html">次の学びへ</a></p></article>' ));
     await writeFile(path.join(root, 'docs/learning-path.html'), page(course.title + '｜学習の道しるべ',
         '<header><h1>学習の道しるべ</h1><p><a href="programming/">はじめてのプログラミング　星を1個取ったのに、もう2点？（40分）</a></p><p>' + escape(course.summary) + '</p></header><article><h2>まずは基礎から</h2>' +
         unitLinks(index.slice(0, half)) + '<h2>さらに理解を深める</h2>' + unitLinks(index.slice(half), half) +
@@ -96,12 +96,15 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     await writeFile(path.join(root, 'docs/index.html'), page(course.title,
         `<header><h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p></header>
         <nav><a href="features/">機能ガイドを開く</a> <a href="features/index.en.html" lang="en" hreflang="en">Read the feature guide in English</a>
-        <a data-catalog href="talk-lessons/index.html">56単元の会話と操作手順</a> <a href="glossary.html">用語索引</a></nav>
+        <a data-catalog href="talk-lessons/index.html">${index.length}単元の会話と操作手順</a> <a href="glossary.html">用語索引</a></nav>
         ${diagrams.html('talk-lessons/')}<p><a href="practice-guide.html">練習環境・短縮コース・確認票</a> · <a href="learning-path.html">学習の道しるべ</a></p>`));
     if (course.id === 'intro') await linkFeatureGuide(root, lessons, index, publicRoot);
     // 用語索引：台本ページ、索引ページ、機能ガイドの用語リンク。
     const unitHref = (unit: string) => editorHref(publicRoot + '/work/' + unit + '-4.0.sb3').replaceAll('&amp;', '&');
-    const chapterOf = (unit: string) => index.findIndex((item: any) => item.id === unit) + 1;
+    const chapterOf = (unit: string) => {
+        const i = index.findIndex((item: any) => item.id === unit);
+        return index[i]?.number ?? i + 1;
+    };
     await writeScriptPages(root, lessons, glossary, unitHref, style);
     const guide = await readGuidePages(root, guidePages);
     await writeFile(path.join(root, 'docs/glossary.html'), glossaryPage(glossary, analysis, unitHref, chapterOf, style, guide));
@@ -133,7 +136,7 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
         ...['build-talk-lessons.ts', 'build-talk-assets.ts', 'cast-art.ts', 'build-lesson-pages.ts', 'guide-structure.ts', 'lesson-dsl.ts'].map(s => 'scripts/' + s),
         ...['pura', 'moko'].flatMap(actor => ['explain', 'idle', 'think', 'celebrate', 'surprise']
             .map(pose => 'story/assets/' + actor + '-' + pose + '.svg')),
-        ...(course.id === 'intro' ? ['story/assets/editor-screen-annotated.svg', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
+        ...(course.id === 'intro' ? ['story/assets/editor-screen-annotated.svg', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/layout-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
             ['scripts/talk-sprite-builder.ts', 'scripts/talk-star-practice.ts', 'exercises/talk/practice.ts', ...course.extraSources])];
     const glossary = await readGlossary(root);
     const files = ['../practice-guide.html', '../learning-path.html', 'diagram-index.js', 'diagram-index.css', 'index.json', 'index.html', '../glossary.html', ...lessons.filter(({entry}: any) => !glossary.scope.units || glossary.scope.units.includes(entry.id)).map(({entry}: any) => 'scripts/' + entry.id + '.html'),
@@ -171,7 +174,7 @@ async function linkFeatureGuide(root: string, lessons: any[], index: any[], publ
         const at = outlines.get(name)?.entries.find(section => section.id === anchor)?.end;
         if (at === undefined) throw new Error(`${entry.id}: missing feature anchor ${first}`);
         const item = index[i];
-        const chapter = '../../talk-lessons/index.html#chapter-' + String(i + 1).padStart(2, '0');
+        const chapter = '../../talk-lessons/index.html#chapter-' + String(index[i].number ?? i + 1).padStart(2, '0');
         const block = '<!-- lesson-block:start --><div class="guide-lesson">' +
             `<p><a class="guide-lesson-open" href="${editorHref(publicRoot + '/work/' + item.id + '-4.0.sb3')}">プラとモコの講座「${escape(item.title)}」を開いて始める</a>` +
             ` · <a href="${chapter}">会話と解説</a></p>` +

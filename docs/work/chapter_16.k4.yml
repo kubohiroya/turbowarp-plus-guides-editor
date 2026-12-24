@@ -87,18 +87,18 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: panel.code
-        text: 「関数練習」の自由配置を開いて、整列前のスクリプトやコメントを見ておこう。
+        text: 「関数練習」で赤い「星を並べる」を右クリック。「このブロックにコメントを追加」で「星を作る」と書いておこう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: code.workspace
-        text: コード領域の空白部分を右クリックして「きれいにする」を選ぶと、コメントも一緒に整うよ。つながる順に並べるときは、「編集」→「コードブロックの再配置」を選ぼう。
+        text: 「コード」→「スクリプトを列にそろえる」を押すと、すぐに整列するよ。コメントの位置を確かめて、いったん「編集」→「元に戻す」で戻してね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 「コードブロックの再配置」のプレビューで、読みたい順番になっているか見てから、「再配置する」か「キャンセル」を選んでみるね。
+        text: 「コード」→「呼び出しやメッセージに沿って並べる…」でプレビューを見て「キャンセル」。次は「スクリプトを一列に並べる…」で縦と横を比べてみるね。
         waitFor: advance
     - goto: more
   more:
@@ -111,7 +111,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 確定した再配置は、元に戻す（Undo）を1回すれば戻せるよ。図の配置は、実行順そのものを表しているわけじゃないんだ。
+        text: 「再配置する」で確定したら、「元に戻す」（Undo）を1回押せば直前の配置に戻せるよ。配置から実行順序は決まらないよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
