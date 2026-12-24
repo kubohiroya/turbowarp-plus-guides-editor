@@ -113,7 +113,11 @@ scenes:
         styles: [pura]
         anchor: check
         point: editor.fileMenu
-        text: たとえば版名は「v1.1.0」、説明は「星の数を5→6に変更」、遊び方は「gキーで星が並ぶ」にできるね。「ファイル」→「リリース…」からGitHub Releasesを開いて、遊ぶ人向けのHTMLや編集用のSB3を添えよう。
+        text: たとえば版名は「v1.1.0」、説明は「星の数を5→6に変更」、遊び方は「gキーで星が並ぶ」にできるね。「ファイル」→「書き出し・公開」→「リリース…」からGitHub Releasesを開いて、遊ぶ人向けのHTMLや編集用のSB3を添えよう。
+        figure:
+          asset: result_chapter_52_check
+          alt: "上はファイルメニューの「書き出し・公開」の中の「リリース…」、下は「リリース」の画面。"
+          caption: "「リリース…」を開いた画面"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -129,6 +133,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_52_check:
+    kind: image
+    file: figures/results/chapter_52-check.svg
+    delivery: embedded
   figure_chapter_52:
     kind: image
     file: figures/chapter-52.svg

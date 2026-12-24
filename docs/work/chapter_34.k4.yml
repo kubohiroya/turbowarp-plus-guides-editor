@@ -96,6 +96,10 @@ scenes:
         anchor: entry
         point: {block: repeat}
         text: アドオンは、エディターに機能を足すしくみで、設定で有効・無効を切り替えられるよ。ブレークポイントは、実行がそのブロックに来たら一時停止する印なんだ。「TurboWarp Plus」→「アドオン」で「デバッガー」を有効にしよう。調べたいブロックを右クリックして「ブレークポイントを設定」を選ぶんだ。止まったら変数パネルで値を見るよ。
+        figure:
+          asset: result_chapter_34_entry
+          alt: "上はアドオンの画面で「デバッガー」が有効になったところ。下は「回繰り返す」の右クリックメニューで、「このブロックにブレークポイントを設定」が赤い枠で囲まれている。"
+          caption: "「デバッガー」を有効にした後：右クリックメニューに「ブレークポイントを設定」が増える"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -134,6 +138,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_34_entry:
+    kind: image
+    file: figures/results/chapter_34-entry.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_block_chapter_34_repeat:
     kind: image

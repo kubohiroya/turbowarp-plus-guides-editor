@@ -91,6 +91,10 @@ scenes:
         anchor: entry
         point: panel.functions
         text: 編集パネル（コードを編集する画面）の左端に並ぶボタンから、「ハット・関数一覧」を開くよ。項目をクリックすると、そのスクリプトが右側に開くよ。
+        figure:
+          asset: result_chapter_17_entry
+          alt: "左端の二つ目のアイコンが赤い枠で囲まれ、一覧に「gキーが押されたとき」「クローンされたとき」「星を並べる」がある。"
+          caption: "「ハット・関数一覧」を開いた画面：ハットと関数が分かれて並ぶ"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -128,6 +132,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_17_entry:
+    kind: image
+    file: figures/results/chapter_17-entry.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_block_chapter_17_hats:
     kind: image

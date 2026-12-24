@@ -99,6 +99,10 @@ scenes:
         anchor: entry
         point: {block: call}
         text: キーを離して左上を右クリック。「関数呼び出し一覧」から「星を並べる」の定義を選択に加えよう。
+        figure:
+          asset: result_chapter_11_4_entry
+          alt: "「関数呼び出し一覧」の右に「星を並べる」の項目が出ている。"
+          caption: "左上を右クリックし、「関数呼び出し一覧」を開いた画面"
         waitFor: advance
     - broadcastMessageAndWait: 関数の個別追加を待つ
     - Moko.say:
@@ -143,6 +147,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_11_4_entry:
+    kind: image
+    file: figures/results/chapter_11_4-entry.svg
+    delivery: embedded
   figure_chapter_11_4:
     kind: image
     file: figures/chapter-11-4.svg

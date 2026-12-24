@@ -100,6 +100,10 @@ scenes:
         anchor: try
         point: editor.editMenu
         text: コード修正を戻す操作と、消したスプライトを戻す操作を、編集メニューで探してみるね。
+        figure:
+          asset: result_chapter_14_try
+          alt: "編集メニューが開き、「削除の取り消し」と「元に戻す」が赤い枠で囲まれている。"
+          caption: "編集メニュー：上の「削除の取り消し」は消したスプライト、下の「元に戻す」はコード"
         waitFor: advance
     - goto: more
   more:
@@ -128,6 +132,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_14_try:
+    kind: image
+    file: figures/results/chapter_14-try.svg
+    delivery: embedded
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

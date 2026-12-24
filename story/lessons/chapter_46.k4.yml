@@ -94,7 +94,11 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: entry
-        text: 右上のブランチのボタン「main ▾」から「ローカル Git を開く」→「保存のコミット」を開くよ。記録する変更にチェックを付けて、「コミットメッセージ」（何を変えたかの説明文）を書いたら「コミット」を押そう。
+        text: 「ローカル Git」のタブで「コミット」を開くよ。記録する変更にチェックを付けて、「コミットメッセージ」（何を変えたかの説明文）を書いたら「コミットの実行」を押そう。「コミットの作者」を聞かれたら、本名ではない名前を入れてね。
+        figure:
+          asset: result_chapter_46_entry
+          alt: "「コード」にチェックが付き、コミットメッセージに「Gで出す星の個数を5から6に変更」と入っている。「コミットの実行」が赤い枠で囲まれている。"
+          caption: "チェックと説明文を入れた画面：「コミットの実行」を押すと記録される"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -128,6 +132,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_46_entry:
+    kind: image
+    file: figures/results/chapter_46-entry.svg
+    delivery: embedded
   figure_chapter_46:
     kind: image
     file: figures/chapter-46.svg

@@ -108,6 +108,10 @@ scenes:
         anchor: try
         point: code.workspace
         text: 今度はShiftを押して、左の二つに四角が重なるように空白からドラッグするよ。
+        figure:
+          asset: result_chapter_11_try
+          alt: "左上と左下のスクリプトに青い枠が付き、右の二つには付いていない。"
+          caption: "Shift を押しながら空白からドラッグした後：左の二つだけに青い枠が付く"
         waitFor: advance
     - broadcastMessageAndWait: 左列の範囲選択を待つ
     - goto: more
@@ -140,6 +144,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_11_try:
+    kind: image
+    file: figures/results/chapter_11-try.svg
+    delivery: embedded
   figure_chapter_11:
     kind: image
     file: figures/chapter-11.svg

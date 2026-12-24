@@ -98,6 +98,10 @@ scenes:
         styles: [moko]
         anchor: try
         text: よく使うカテゴリを1つ開いて、小窓を横に広げてブロックの見え方を比べてみるね。広げすぎて、画面じゅう小窓にならないように気をつけよう。
+        figure:
+          asset: result_chapter_08_try
+          alt: "「制御」の小窓が横にも縦にも広がり、右下の角が赤い枠で囲まれている。"
+          caption: "小窓の右下をドラッグして広げた後"
         waitFor: advance
     - goto: more
   more:
@@ -126,6 +130,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_08_try:
+    kind: image
+    file: figures/results/chapter_08-try.svg
+    delivery: embedded
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

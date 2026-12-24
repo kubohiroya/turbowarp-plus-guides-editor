@@ -93,6 +93,10 @@ scenes:
         anchor: entry
         point: panel.layout
         text: 「編集パネルのレイアウト」→「パネルを横に分割」で2つに分けてから、片方で「コスチューム」、もう片方で「音」を開こう。
+        figure:
+          asset: result_chapter_26_entry
+          alt: "左のペインに星のコスチュームの絵、右のペインに音の一覧が出ている。まだ音はない。"
+          caption: "二つに分けて、左で「コスチューム」、右で「音」を開いた画面"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -127,6 +131,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_26_entry:
+    kind: image
+    file: figures/results/chapter_26-entry.svg
+    delivery: embedded
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

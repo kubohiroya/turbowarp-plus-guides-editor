@@ -96,6 +96,10 @@ scenes:
         anchor: entry
         point: editor.fileMenu
         text: 「ファイル」→「復元ポイント」を開いて、残っている記録を確かめよう。
+        figure:
+          asset: result_chapter_38_entry
+          alt: "「5分ごと」の選択欄が赤い枠で囲まれ、下に「復元ポイントはありません。」とある。"
+          caption: "「復元ポイント」の画面：何分ごとに記録するかと、残っている記録が出る"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -129,6 +133,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_38_entry:
+    kind: image
+    file: figures/results/chapter_38-entry.svg
+    delivery: embedded
   figure_chapter_38:
     kind: image
     file: figures/chapter-38.svg

@@ -91,6 +91,10 @@ scenes:
         anchor: entry
         point: editor.fileMenu
         text: 「ファイル」→「プロジェクト一覧…」を開くと、「並び順」で最終利用日時・名前・保存場所を選べるよ。昇順と降順も切り替えられるね。
+        figure:
+          asset: result_chapter_42_entry
+          alt: "「並び順」に「最終利用日時・降順」が選ばれ、赤い枠で囲まれている。下に「hoshi-v1」と「hoshi-v2」が並ぶ。"
+          caption: "「プロジェクト一覧」の画面：「並び順」を変えられる"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -124,6 +128,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_42_entry:
+    kind: image
+    file: figures/results/chapter_42-entry.svg
+    delivery: embedded
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

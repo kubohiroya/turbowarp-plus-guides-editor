@@ -91,6 +91,10 @@ scenes:
         anchor: entry
         point: panel.code
         text: ブロックを右クリックして「スクリプト全体」→「分割ペインで編集」を選ぼう。画面を分けた一つひとつの区画をペインと呼ぶよ。
+        figure:
+          asset: result_chapter_18_entry
+          alt: "左の一覧で「gキーが押されたとき」に色が付き、右のペインにそのスクリプトだけが大きく出ている。"
+          caption: "「分割ペインで編集」を選んだ後：左に一覧、右に選んだスクリプトだけが出る"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -125,6 +129,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_18_entry:
+    kind: image
+    file: figures/results/chapter_18-entry.svg
+    delivery: embedded
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

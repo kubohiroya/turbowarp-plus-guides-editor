@@ -87,7 +87,11 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: panel.code
-        text: 「関数練習」で赤い「星を並べる」を右クリック。「このブロックにコメントを追加」で「星を作る」と書いておこう。
+        text: 「関数練習」で赤い「星を並べる」を右クリック。「コメントを追加」で「星を作る」と書いておこう。
+        figure:
+          asset: result_chapter_16_prepare
+          alt: "「星を並べる」の横の黄色いメモに「星を作る」と書かれている。"
+          caption: "コメントを書いた後：「星を並べる」に「星を作る」のメモが付く"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -99,6 +103,10 @@ scenes:
         styles: [moko]
         anchor: try
         text: 「コード」→「呼び出しやメッセージに沿って並べる…」でプレビューを見て「キャンセル」。次は「スクリプトを一列に並べる…」で縦と横を比べてみるね。
+        figure:
+          asset: result_chapter_16_try
+          alt: "プレビューの上に「今の配置を読む順序」と「並べる方向」、下に「キャンセル」と「再配置する」がある。"
+          caption: "「スクリプトを一列に並べる…」のプレビュー：「並べる方向」で縦と横を選べる"
         waitFor: advance
     - goto: more
   more:
@@ -127,6 +135,14 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_16_try:
+    kind: image
+    file: figures/results/chapter_16-try.svg
+    delivery: embedded
+  result_chapter_16_prepare:
+    kind: image
+    file: figures/results/chapter_16-prepare.svg
+    delivery: embedded
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

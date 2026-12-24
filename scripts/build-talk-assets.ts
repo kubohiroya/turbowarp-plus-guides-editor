@@ -36,7 +36,7 @@ export async function buildTalkAssets(root: string, course: any, lessons: any[])
     for (const {entry, document} of lessons) {
         for (const [id, asset] of Object.entries(document.assets) as [string, any][]) {
             if (asset.kind !== 'image') continue;
-            if (!/^[A-Za-z0-9_-]+$/.test(id) || !/^figures\/[A-Za-z0-9_-]+\.svg$/.test(asset.file)) throw new Error('Invalid figure path');
+            if (!/^[A-Za-z0-9_-]+$/.test(id) || !/^figures\/(?:results\/)?[A-Za-z0-9_-]+\.svg$/.test(asset.file)) throw new Error('Invalid figure path');
             await copyFile(path.join(root, 'story', path.dirname(entry.source), asset.file), path.join(assets, id + '.svg'));
         }
     }

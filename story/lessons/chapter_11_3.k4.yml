@@ -99,6 +99,10 @@ scenes:
         anchor: entry
         point: {block: def}
         text: 関数を呼んだ場所を呼び出し元というよ。もう一度飛んで、定義の先頭を右クリック。「関数の呼び出し元へジャンプ」で呼んだ場所に移ろう。
+        figure:
+          asset: result_chapter_11_3_entry
+          alt: "「関数の呼び出し元へジャンプ」が赤い枠で囲まれている。"
+          caption: "定義を右クリックしたメニュー：「関数の呼び出し元へジャンプ」"
         waitFor: advance
     - broadcastMessageAndWait: 定義への移動を待つ
     - broadcastMessageAndWait: 呼び出し元への移動を待つ
@@ -138,6 +142,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_11_3_entry:
+    kind: image
+    file: figures/results/chapter_11_3-entry.svg
+    delivery: embedded
   figure_chapter_11_3:
     kind: image
     file: figures/chapter-11-3.svg

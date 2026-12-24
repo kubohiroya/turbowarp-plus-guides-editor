@@ -91,6 +91,10 @@ scenes:
         styles: [pura]
         anchor: entry
         text: 長文の引数をクリックすると「テキストを編集」が開くよ。短い文字欄からでも、Shift+Enterで改行して続けられる。
+        figure:
+          asset: result_chapter_10_entry
+          alt: "「テキストを編集」の画面の欄に「ぼくの好きな食べもの」と「カレー」が二行で入っている。"
+          caption: "文字の欄で Shift+Enter を押した後：「テキストを編集」の広い欄で続きを書ける"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -130,6 +134,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_10_entry:
+    kind: image
+    file: figures/results/chapter_10-entry.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_block_chapter_10_inputs:
     kind: image

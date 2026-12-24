@@ -99,12 +99,20 @@ scenes:
         styles: [pura]
         anchor: read-results
         text: 検索結果に表示されたスプライト名とブロックを確認しよう。練習用スプライトの「点数」を変えるブロックが見つかったら、その検索結果を選んでコードを表示してみて。
+        figure:
+          asset: result_keyword_search_read_results
+          alt: "検索欄に「点数」と入り、「変数の使用箇所」が2件出ている。"
+          caption: "「点数」で検索した結果：使われている場所が二つ並ぶ"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: verify-code
         point: {block: change}
         text: 検索結果から開いたブロックと、その前後のブロックを見て、直したい処理かどうかを確認するんだね。検索結果を読むだけでも、使われている場所を確かめられるね。
+        figure:
+          asset: result_keyword_search_verify_code
+          alt: "コードの中の「点数を1ずつ変える」のブロックが、黄色い帯で示されている。"
+          caption: "検索結果を選んだ後：コードが開き、そのブロックに色が付いて示される"
         waitFor: advance
     - goto: more
   more:
@@ -144,6 +152,14 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_keyword_search_verify_code:
+    kind: image
+    file: figures/results/keyword-search-verify-code.svg
+    delivery: embedded
+  result_keyword_search_read_results:
+    kind: image
+    file: figures/results/keyword-search-read-results.svg
+    delivery: embedded
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

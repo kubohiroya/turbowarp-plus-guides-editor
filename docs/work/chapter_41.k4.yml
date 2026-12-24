@@ -96,7 +96,11 @@ scenes:
         styles: [pura]
         anchor: entry
         point: editor.fileMenu
-        text: 改造してもらうならSB3で渡そう。遊ぶだけなら「ファイル」→「書き出し…」→「プロジェクトをパッケージ化する」でHTMLにできるよ。
+        text: 改造してもらうならSB3で渡そう。遊ぶだけなら「ファイル」→「書き出し・公開」→「書き出し…」→「プロジェクトをパッケージ化する」でHTMLにできるよ。
+        figure:
+          asset: result_chapter_41_entry
+          alt: "上はファイルメニューの「書き出し・公開」の中の「書き出し…」、下は「プロジェクトをパッケージ化する」のボタンがある画面。"
+          caption: "「書き出し…」を開いた画面：「プロジェクトをパッケージ化する」でHTMLを作る"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -130,6 +134,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_41_entry:
+    kind: image
+    file: figures/results/chapter_41-entry.svg
+    delivery: embedded
   figure_chapter_41:
     kind: image
     file: figures/chapter-41.svg

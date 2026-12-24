@@ -99,6 +99,10 @@ scenes:
         anchor: entry
         point: {block: call, input: count}
         text: AIに頼むときは作品を止め、練習用のコピーをAIが読める場所に保存しよう。ここでは自分で「星を並べる」の最初の5だけを6に直してもいいよ。隣の60は星の間隔だよ。
+        figure:
+          asset: result_chapter_55_entry
+          alt: "上は直す前の「星を並べる 5 60」、下は直した後の「星を並べる 6 60」。"
+          caption: "最初の5だけを6に直した後のブロック"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -133,6 +137,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_55_entry:
+    kind: image
+    file: figures/results/chapter_55-entry.svg
+    delivery: embedded
   figure_chapter_55:
     kind: image
     file: figures/chapter-55.svg

@@ -96,6 +96,10 @@ scenes:
         anchor: entry
         point: palette.variables
         text: 「点数」を右クリックして「変数名を変更」を選び、すでにある「得点」に変えよう。すでにある名前にすると「変数を統合」が開くから、残る値を確かめて「統合」を押そう。
+        figure:
+          asset: result_chapter_22_entry
+          alt: "「得点」の値10を残し、「点数」の値3を捨てる、という説明が赤い枠で囲まれている。"
+          caption: "「変数を統合」の確認画面：残る値と、捨てる値が書いてある"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -129,6 +133,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_22_entry:
+    kind: image
+    file: figures/results/chapter_22-entry.svg
+    delivery: embedded
   figure_chapter_22:
     kind: image
     file: figures/chapter-22.svg

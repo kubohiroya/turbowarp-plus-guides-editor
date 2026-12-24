@@ -66,7 +66,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 編集中の対象に出すグループを選んで、「確定」を押そう。新規スプライトでは、別の対象の設定もコピーできるよ。
+        text: 「標準」のパレットは変えられないから、タブの右の「＋」で新しいパレットを作ろう。上から使うグループだけをドラッグして入れ、「保存して閉じる」を押すと、パレットが入れ替わるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -91,12 +91,16 @@ scenes:
         styles: [pura]
         anchor: entry
         point: palette.menu
-        text: カテゴリの末尾の▼を押して、「パレット内のブロックグループの表示・非表示の設定」画面を開こう。
+        text: カテゴリの末尾の▼を押して、「ブロックパレットエディタ」を開こう。下のプレビューが、実際に並ぶカテゴリだよ。
+        figure:
+          asset: result_chapter_09_entry
+          alt: "「ブロックパレットエディタ」の画面。上に「ブロックグループ」、中央に「標準」のパレット、下にプレビューがある。"
+          caption: "▼を押すと出る「ブロックパレットエディタ」：下の「プレビュー」が、実際に並ぶカテゴリ"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 対象を1つ選んで、表示設定でどのグループが有効か確かめてみるね。
+        text: プレビューを見て、どのグループが並んでいるか確かめてみるね。
         waitFor: advance
     - goto: more
   more:
@@ -125,6 +129,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_09_entry:
+    kind: image
+    file: figures/results/chapter_09-entry.svg
+    delivery: embedded
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

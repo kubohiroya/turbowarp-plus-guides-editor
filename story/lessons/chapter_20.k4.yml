@@ -97,6 +97,10 @@ scenes:
         anchor: entry
         point: panel.messages
         text: 編集パネル左端の「メッセージ」を開いて、送信と受信を切り替えよう。関係図の名前やブロックを押すと、そのコードへ移動するよ。
+        figure:
+          asset: result_chapter_20_entry
+          alt: "「送信」と「受信」の切り替えの下で、「配置練習」の送るブロックから「星の準備」を通って、受け取る「配置練習」へ矢印が伸びている。"
+          caption: "メッセージの画面の例：左の送信元から、右の受信先へ線がつながる"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -130,6 +134,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_20_entry:
+    kind: image
+    file: figures/results/chapter_20-entry.svg
+    delivery: embedded
   figure_chapter_20:
     kind: image
     file: figures/chapter-20.svg

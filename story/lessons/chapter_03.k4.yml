@@ -107,6 +107,10 @@ scenes:
         anchor: try
         point: editor.logo
         text: 左上のロゴから設定を見てみるね。閉じたら「関数練習」を選んで、中央のタブと右上の実行画面ボタンも探してみよう。
+        figure:
+          asset: result_chapter_03_try
+          alt: "左上のロゴから出たメニューで「表示設定」が開き、右に「言語」「ダークモードに切り替える」「ブロックの色」「アクセント」が並ぶ。"
+          caption: "ロゴを押し、「表示設定」を開いた画面"
         waitFor: advance
     - goto: more
   more:
@@ -135,6 +139,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_03_try:
+    kind: image
+    file: figures/results/chapter_03-try.svg
+    delivery: embedded
   figure_chapter_03:
     kind: image
     file: figures/chapter-03.svg

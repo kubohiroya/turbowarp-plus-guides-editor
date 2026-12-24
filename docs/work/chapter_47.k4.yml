@@ -95,6 +95,10 @@ scenes:
         anchor: entry
         point: drawer.projectFolder
         text: Gitの作品フォルダを開くと、右上にブランチのボタン「main ▾」が出るよ。押して「新しいブランチ…」を選ぼう。名前には試す内容を短く書いてね。
+        figure:
+          asset: result_chapter_47_entry
+          alt: "上は右上の「main ▾」から開いたメニューで「新しいブランチ…」が赤い枠で囲まれている。下は名前を入れる画面。"
+          caption: "「main ▾」のメニューと、新しいブランチの名前を入れる画面"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -128,6 +132,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_47_entry:
+    kind: image
+    file: figures/results/chapter_47-entry.svg
+    delivery: embedded
   figure_chapter_47:
     kind: image
     file: figures/chapter-47.svg

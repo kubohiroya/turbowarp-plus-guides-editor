@@ -101,6 +101,10 @@ scenes:
         anchor: entry
         point: panel.calls
         text: 編集パネル左端の「呼び出し関係」で関係図を開こう。呼び出し関係は、関数がどこから呼ばれるかのつながりだよ。図の定義や呼び出し元を選ぶと、そのコードを表示できるよ。
+        figure:
+          asset: result_chapter_19_entry
+          alt: "「gキーが押されたとき」の四角から「星を並べる」の四角へ矢印が伸びている。"
+          caption: "「呼び出し関係」を開いた画面：矢印は、呼び出す側から定義へ向かう"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -138,6 +142,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_19_entry:
+    kind: image
+    file: figures/results/chapter_19-entry.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_block_chapter_19_call:
     kind: image
