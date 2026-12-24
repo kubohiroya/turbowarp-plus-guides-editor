@@ -1,0 +1,212 @@
+// SPDX-License-Identifier: MPL-2.0
+// Use the checked-in SB3s even when testing against the public Plus Editor.
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {chromium} from 'playwright';
+
+const editor = new URL(process.env.E2E_EDITOR_URL || 'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html');
+const root = new URL('../', import.meta.url);
+const project = id => new URL('__layout_test__/' + id + '-4.0.sb3', editor).href;
+const browser = await chromium.launch({headless: true,
+    ...(process.env.CHROMIUM_PATH && {executablePath: process.env.CHROMIUM_PATH}),
+    ...(process.env.E2E_PROXY && {proxy: {server: process.env.E2E_PROXY}})});
+
+async function exercise(unit, interrupt = '') {
+    const id = unit === 1 ? 'chapter_11' : 'chapter_11_' + unit;
+    const {operationWaits} = JSON.parse(await readFile(new URL('story/lessons/' + id + '.presentation.json', root)));
+    const prompts = Object.values(operationWaits);
+    const page = await browser.newPage({viewport: {width: 1440, height: 900}, locale: 'ja-JP',
+        serviceWorkers: 'block', ignoreHTTPSErrors: process.env.E2E_IGNORE_CERT === '1'});
+    page.setDefaultTimeout(15000);
+    const {mouse, keyboard} = page;
+    const aside = page.locator('[data-layout-practice]');
+    const pane = page.locator('[data-tw-layout-practice]');
+    const result = index => 'guide' + index + 'Result';
+    let index = 0;
+
+    async function prompt() {
+        await aside.getByText(prompts[index].message, {exact: false}).waitFor();
+    }
+    async function perform(action, gesture) {
+        assert.equal(prompts[index].action, 'event:' + action);
+        await prompt();
+        await gesture();
+        await page.waitForFunction(key => window.vm.runtime.getTargetForStage()
+            .lookupVariableById(key)?.value === 'completed', result(index));
+        index++;
+    }
+    async function advance(line) {
+        await page.waitForFunction(n => !document.querySelector('[data-layout-practice]') &&
+            document.body.innerText.includes('(' + n + '/11)'), line, {timeout: 60000});
+        // Leave the speech figures and playback controls clickable.
+        const stage = await page.locator('[data-gui-stage] canvas').first().boundingBox();
+        await mouse.click(stage.x + 16, stage.y + stage.height * .43);
+    }
+    const block = name => page.locator('.blocklyBlockCanvas [data-id="' + name + '"] > .blocklyPath').first().boundingBox();
+    const click = async (name, button = 'left') => {
+        const b = await block(name);
+        await mouse.click(b.x + 13, b.y + b.height / 2, {button});
+    };
+    async function modified(keys, task) {
+        for (const key of keys) await keyboard.down(key);
+        try {await task();}
+        finally {for (const key of [...keys].reverse()) await keyboard.up(key);}
+    }
+    const toggle = name => modified(['ControlOrMeta'], () => click(name));
+    async function drag(x, y, toX, toY) {
+        await mouse.move(x, y);
+        await mouse.down();
+        await mouse.move(toX, toY, {steps: 16});
+        await mouse.up();
+    }
+    const clear = () => mouse.click(452, 570);
+    const undo = () => keyboard.press('ControlOrMeta+z');
+    const item = name => page.getByRole('menuitem', {name, exact: true});
+    async function jump(name, destination) {
+        await click(name, 'right');
+        await item(destination + 'へジャンプ').click();
+    }
+    async function submenu(name, list, command, individual = false) {
+        await click(name, 'right');
+        async function open(entry) {
+            await entry.hover();
+            const b = await entry.boundingBox();
+            await mouse.move(b.x + b.width - 6, b.y + b.height / 2);
+        }
+        await open(item(list));
+        if (individual) await open(page.getByRole('menuitem', {name: /^1\. /}).first());
+        await item(command).click();
+    }
+    const panel = page.locator('.tw-live-layout');
+    const button = name => panel.getByRole('button', {name, exact: true});
+    async function layout() {
+        await page.locator('.dv-tab').filter({hasText: '配置練習'}).first().click();
+        await page.locator('[class*="menu-bar_menu-bar-item"]').filter({has: page.locator('.tw-code-menu__icon')}).click();
+        await page.getByRole('button', {name: 'スクリプトを動かしながら配置する…', exact: true}).click();
+    }
+    try {
+        for (const file of interrupt === 'switch' ? [id, 'chapter_11_2'] : [id]) {
+            const body = await readFile(new URL('docs/work/' + file + '-4.0.sb3', root));
+            await page.route(project(file), route => route.fulfill({body, contentType: 'application/octet-stream'}));
+        }
+        const url = new URL(editor);
+        url.search = new URLSearchParams({lang: 'ja', autoplay: '1', screen: 'editor', project_url: project(id)});
+        await page.goto(url.href, {waitUntil: 'domcontentloaded', timeout: 90000});
+        for (let line = 1; line <= 7; line++) await advance(line);
+        await prompt();
+        if (interrupt) {
+            if (interrupt === 'close') {
+                await aside.getByRole('button', {name: '練習を終了'}).click();
+                await page.waitForFunction(key => window.vm.runtime.getTargetForStage().lookupVariableById(key).value === 'cancelled'
+                    && !window.vm.runtime.threads.length, result(0));
+            } else {
+                await page.evaluate(async src => window.vm.loadProject(await (await fetch(src)).arrayBuffer()), project('chapter_11_2'));
+            }
+            await pane.waitFor({state: 'detached'});
+            await aside.waitFor({state: 'detached'});
+            console.log(id, interrupt, 'released the wait');
+            return;
+        }
+        if (unit === 1) {
+            await toggle('cloned');
+            await aside.getByText('もう一度試そう').waitFor();
+            await keyboard.press('ArrowRight');
+            await keyboard.press('ArrowDown');
+            await mouse.click(1160, 455);
+            await prompt();
+            assert.equal(await page.evaluate(key => window.vm.runtime.getTargetForStage().lookupVariableById(key).value, result(0)), '');
+            await toggle('cloned');
+            await perform('toggle.key', () => toggle('key'));
+            await perform('toggle.key.receiver', () => toggle('receiver'));
+            await perform('toggle.key', () => toggle('receiver'));
+            await perform('toggle.key.receiver', () => toggle('receiver'));
+            await advance(8);
+            await perform('clear', clear);
+            await advance(9);
+            await perform('marquee.key.cloned', () => modified(['Shift'], () => drag(440, 570, 215, 165)));
+            await advance(10);
+            await perform('exclude.key', () => modified(['Shift', 'Alt'], () => drag(440, 570, 215, 393)));
+        } else if (unit === 2) {
+            await perform('hover.key', () => modified(['Shift'], async () => {
+                const b = await block('position');
+                await mouse.move(b.x + 13, b.y + b.height / 2);
+                await page.locator('[data-tw-plus-placement="hat"]').first().waitFor();
+            }));
+            await advance(8);
+            await perform('toggle.cloned', () => toggle('cloned'));
+            await perform('move.key.cloned', () => modified(['Shift'], async () => {
+                const b = await block('position');
+                await drag(b.x + 13, b.y + 12, b.x + 68, b.y + 34);
+            }));
+            await advance(9);
+            await advance(10);
+            await perform('restore.key.cloned', undo);
+        } else if (unit === 3) {
+            await perform('back.call.def', async () => {
+                await jump('call', '関数の定義');
+                await keyboard.press('Escape');
+            });
+            await advance(8);
+            await perform('jump.call.def', () => jump('call', '関数の定義'));
+            await perform('jump.def.call', () => jump('def', '関数の呼び出し元'));
+            await advance(9);
+            await perform('jump.send.receiver', () => jump('send', 'メッセージの受信先'));
+            await perform('jump.receiver.send', () => jump('receiver', 'メッセージの送信元'));
+            await advance(10);
+        } else if (unit === 4) {
+            await perform('toggle.key', () => toggle('key'));
+            await advance(8);
+            await perform('add.key.key.def', () => submenu('key', '関数呼び出し一覧', 'この関数を選択に追加', true));
+            await advance(9);
+            await perform('addAll.key.key.def.receiver', () => submenu('key', 'メッセージ送信一覧',
+                'このスクリプトが送信するメッセージ受信スクリプトをすべて選択に追加'));
+            await advance(10);
+            await perform('clear', clear);
+            await perform('add.def.key', () => submenu('def', '関数の呼び出し元一覧', 'この呼び出し元を選択に追加', true));
+            await perform('clear', clear);
+            await perform('addAll.receiver.key', () => submenu('receiver', 'メッセージの送信元一覧',
+                'このメッセージの送信元をすべて選択に追加'));
+        } else {
+            await perform('toggle.key', () => toggle('key'));
+            await perform('neighbors.key.def.receiver', async () => {
+                await layout();
+                await button('つながる相手を追加').click();
+            });
+            await advance(8);
+            await perform('start.key.def.receiver', () => button('自動配置を開始').click());
+            const card = panel.locator('[data-live-script="def"]');
+            await perform('pin.def', async () => {
+                const b = await card.boundingBox();
+                await drag(b.x + 35, b.y + 26, b.x + 85, b.y + 63);
+            });
+            await perform('unpin.def', () => card.click({position: {x: 34, y: 26}}));
+            await advance(9);
+            await perform('pause.key.def.receiver', async () => {
+                if (await button('再開').isVisible()) await button('再開').click();
+                await button('一時停止').click();
+            });
+            await perform('resume.key.def.receiver', () => button('再開').click());
+            await perform('apply.key.def.receiver', () => button('再配置する').click());
+            await advance(10);
+            await perform('restore.key.def.receiver', undo);
+            await perform('cancel', async () => {
+                await layout();
+                await button('キャンセル').click();
+                await panel.waitFor({state: 'detached'});
+            });
+        }
+        assert.equal(index, prompts.length);
+        await advance(11);
+        await page.getByText('次の単元を開く', {exact: true}).waitFor();
+        console.log(id, index, 'completed');
+    } catch (error) {
+        console.error(id, index, prompts[index]?.action, await aside.allTextContents());
+        throw error;
+    } finally {await page.close();}
+}
+
+try {
+    for (let unit = 1; unit <= 5; unit++) await exercise(unit);
+    await exercise(1, 'close');
+    await exercise(1, 'switch');
+} finally {await browser.close();}

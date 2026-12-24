@@ -7,6 +7,10 @@ on:
       - 'app-release.json'
       - 'docs/work/**'
       - 'test/chat-figures.browser.mjs'
+      - 'test/free-layout.browser.mjs'
+      - 'story/lessons/chapter_11*'
+      - 'package.json'
+      - 'package-lock.json'
       - '.github/workflows/published-editor-integration.yml'
   workflow_dispatch:
 
@@ -15,7 +19,7 @@ permissions:
 
 jobs:
   figure-regression:
-    name: Verify Intro figures in the published Plus Editor
+    name: Verify Intro figures and free layout practice in the published Plus Editor
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -30,3 +34,5 @@ jobs:
       - run: npx --no-install playwright install --with-deps chromium
       - name: Test normal speech and conversation history
         run: node test/chat-figures.browser.mjs
+      - name: Test free layout practice, retry and cancellation
+        run: npm run test:free-layout

@@ -163,12 +163,32 @@ test('all five free layout units wait for the expected gestures in script order'
             return [wait.action.split('.')[0].slice('event:'.length)];
         })).join(' '));
     assert.deepEqual(gestures, [
-        'toggle toggle clear marquee exclude',
+        'toggle toggle toggle toggle clear marquee exclude',
         'hover toggle move restore',
         'back jump jump jump jump',
-        'toggle add addAll',
-        'toggle neighbors start pin unpin pause resume apply restore'
+        'toggle add addAll clear add clear addAll',
+        'toggle neighbors start pin unpin pause resume apply restore cancel'
     ]);
+});
+
+test('free layout help explains the navigation exception, retries and restart at each entry point', async () => {
+    if (course.id !== 'intro') return;
+    const html = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
+    const help = html.split('<section id="layout-practice">')[1].split('</section>')[0];
+    for (const text of ['右矢印', '下矢印', 'やってみよう', 'もう一度試そう', '×', 'もう一度開いて']) {
+        assert.ok(help.includes(text), text);
+    }
+    assert.equal(html.match(/href="#layout-practice"/g)?.length, 5);
+    for (const [i, {entry}] of lessons.entries()) {
+        const number = String(entry.number ?? i + 1).padStart(2, '0');
+        const article = html.split('<article id="chapter-' + number + '">')[1].split('</article>')[0];
+        assert.equal(article.includes('href="#layout-practice"'), layoutUnit(entry.id));
+    }
+    for (const file of ['practice-guide.html', 'features/blocks/index.html', 'features/blocks/index.en.html']) {
+        assert.match(await readFile(path.join(root, 'docs', file), 'utf8'), /talk-lessons\/index\.html#layout-practice/);
+    }
+    const lesson = await readFile(path.join(root, 'docs/work/chapter_18.k4.yml'), 'utf8');
+    assert.match(lesson, /「行順で縦に表示（Z）」と「列順で縦に表示（N）」/);
 });
 
 test('the whole course preserves every scene and connects units in order', () => {
@@ -318,7 +338,7 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
                 continue;
             }
             const [operation, ...ids] = action.split('.');
-            assert.match(operation, /^event:(toggle|clear|marquee|exclude|hover|move|restore|back|jump|add|addAll|neighbors|start|pin|unpin|pause|resume|apply)$/);
+            assert.match(operation, /^event:(toggle|clear|marquee|exclude|hover|move|restore|back|jump|add|addAll|neighbors|start|pin|unpin|pause|resume|apply|cancel)$/);
             for (const id of ids) assert.ok(project.targets[1].blocks[id], action);
         }
         assert.equal(project.extensionURLs?.kubohiroyakamishibai4, undefined);

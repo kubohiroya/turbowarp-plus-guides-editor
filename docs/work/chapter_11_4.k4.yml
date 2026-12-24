@@ -119,13 +119,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 左上と定義と受信側で三つだね。今度は受信側の「メッセージの送信元一覧」から、送った側も選べるよ。
+        text: 三つを選べたね。今度は逆に、右上の定義から呼び出し元を、右下の受信側から送信元を探してみよう。
         waitFor: advance
+    - broadcastMessageAndWait: 呼び出し元を探す前の解除を待つ
+    - broadcastMessageAndWait: 呼び出し元の個別追加を待つ
+    - broadcastMessageAndWait: 送信元を探す前の解除を待つ
+    - broadcastMessageAndWait: 送信元の一括追加を待つ
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 同じ相手をもう一度追加しても、青い輪郭は三つのまま。仲間が分身しなくてよかった！
+        text: どちらからたどっても左上に青い輪郭が付いた！　関数を呼んだのも、メッセージを送ったのも、同じスクリプトなんだね。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
