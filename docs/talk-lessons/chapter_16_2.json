@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "id": "chapter_16_2",
+  "sprite": "assets/inspector-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "データ構造の観察で配列の変化を追う",
+  "summary": "数を並べた配列の変化を記録し、一手前と最後の値を見比べます。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "3、1の後ろに2を足したら、なぜか2が先頭にいるよ。2が列に割り込んだの？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "割り込んだ瞬間を探そう。順番に並べた数の集まりを「配列」と呼ぶよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "最初と最後だけ見ても、途中で何をしたか分からないね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "「コード」の「データ構造の観察」で、一つずつ変化を記録できるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "「コード」の",
+            {
+              "span": {
+                "text": "「データ構造の観察」",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "で、一つずつ変化を記録できるよ。"
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "Labのブロックを読んでみよう。3、1の後ろに2を追加して、そのあと先頭と末尾を交換するんだ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "追加した直後なら、まだ2は最後にいるのかな？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "基本練習",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "このセリフをクリックしてから「コード」→「データ構造の観察」→「タブで表示」を選ぼう。記録を始めると、この練習のブロックが自動で動くよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "最後は2、1、3だね。追加した直後の並びを見たいな。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "コードメニューからデータ構造の観察を開く",
+              "url": "../features/screen/#data-inspector"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "一手前は3、1、2。配列の位置は0から数えるから、0番と2番の交換で先頭の数が変わったんだ。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "応用練習",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "「最新」で最後に戻ろう。「履歴」には操作の順番、「計測」には操作の回数が出るよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "2は割り込んでいなかった！　最後の交換で先頭に来たんだね。何度見返しても、作品の中の数は変わらなかったよ。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "コードメニューからデータ構造の観察を開く",
+              "url": "../features/screen/#data-inspector"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "データ構造の観察で配列の変化を追う",
+      "description": "数を並べた配列の変化を記録し、一手前と最後の値を見比べます。",
+      "src": "assets/diagram-chapter_16_2-0.gif",
+      "captions": [
+        "最初は3と1",
+        "末尾に2を追加する",
+        "先頭と末尾を交換すると2、1、3"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "配列",
+      "description": "値を順番に並べたもの。先頭の位置を0と数える。",
+      "src": "assets/diagram-chapter_16_2-1.gif",
+      "captions": [
+        "配列とは？",
+        "値を順番に並べたもの",
+        "先頭の位置を0と数える"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "データ構造の観察で配列の変化を追う（操作手順）",
+      "description": "コードからデータ構造の観察 → 対象とデータ名を確かめて記録開始 → 記録終了後に一手戻す",
+      "src": "assets/diagram-chapter_16_2-2.gif",
+      "captions": [
+        "コードからデータ構造の観察",
+        "対象とデータ名を確かめて記録開始",
+        "記録終了後に一手戻す"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "記録を見ると作品も戻る？",
+      "description": "履歴は前の値を表示するだけ。最新で最後の値に戻れる。",
+      "src": "assets/diagram-chapter_16_2-3.gif",
+      "captions": [
+        "記録を見ると作品も戻る？",
+        "履歴は前の値を表示するだけ",
+        "最新で最後の値に戻れる"
+      ]
+    }
+  ]
+}

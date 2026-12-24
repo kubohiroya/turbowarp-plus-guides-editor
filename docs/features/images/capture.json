@@ -14,6 +14,12 @@
   },
   "note": "Images outside \"retained\" and \"additionalCaptures\" were captured in one scripted run from the public Editor at siteRevision f98acb6, which pinned every family package at its latest npm version; the site revision was checked before and after the run. No feature-flag queries; no UI text was altered. Sample projects are fictional and built as SB3 files: ネコ/ボール (variable 速さ, messages 開始 and ゲームオーバー, sound ポーン), Ball Demo.sb3 and Ball Demo Plus.sb3 from the tutorial, and the ネコのさんぽ repository (sb3-toolchain import, Git with branch 12-neko-walk, origin kubohiroya/turbowarp-kamishibai-app) handed to the real directory picker through a CDP drop. Projects with extensions are opened with project_url from a routed test host. PR images read public PR #219 without signing in. Headless Chromium does not show the 「…」 debug button or the アドオン palette category.",
   "additionalCaptures": {
+    "data-inspector.png": {
+      "source": "Local Plus Editor with the lesson 16-2 project, after ending the recording at step 3 of 3.",
+      "siteRevision": "9a14a0e5bcffc1a8b450df137fb906cffedc5355",
+      "sha256": "dc5cab04a8b329f8311ffbb52da027e7b51b83e04d04ad1cb5b5f2cdc7a7614d",
+      "note": "Local preview with Guide #32, Workbench #318 and #320, and Sprite Panes #68 changes on top of the pinned editor. Playwright Chromium, headless, ja-JP, 1366 × 768. Not a published build."
+    },
     "call-graph-detail.png": {
       "english": "en/call-graph-detail.png",
       "date": "2026-11-18",
@@ -1180,6 +1186,20 @@
       ],
       "method": "Same as the 2026-11-23 asset preview retake, with the Kamishibai extension 4.0.13 from npm: an authoring SB3 made with turbowarp-kamishibai author-block-dsl on the v4.0.13 release kamishibai-4.0.13.sb3, holding one remote image asset served by a routed test response; clip of the asset preview opened from the asset block's icon, 374x319.",
       "note": "Retaken after the guide moved from Kamishibai rc.87 to 4.0.13, where scene and behavior previews are on by default and twPlusBlockPreview=0 turns all previews off."
+    },
+    {
+      "date": "2026-12-24",
+      "source": "Ball Demo Plus.sb3 in local Plus Editor",
+      "siteRevision": "9a14a0e5bcffc1a8b450df137fb906cffedc5355",
+      "images": [
+        "properties-variables.png",
+        "en/properties-variables.png",
+        "../ball-demo/images/ja-variables.png",
+        "../ball-demo/images/ja-list-table.png",
+        "../ball-demo/images/en-variables.png",
+        "../ball-demo/images/en-list-table.png"
+      ],
+      "method": "Local preview with Guide #32, Workbench #318 and #320, and Sprite Panes #68. Headless Chromium. Not a published build. Japanese and English, 1440 \u00d7 900. Variables, list edit on hover, and split with code."
     }
   ]
 }

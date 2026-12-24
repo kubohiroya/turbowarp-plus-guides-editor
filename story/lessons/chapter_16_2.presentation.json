@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "id": "chapter_16_2",
+  "sprite": "assets/inspector-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "placement": {
+    "pura": {
+      "target": "code.workspace",
+      "side": "bottom"
+    },
+    "moko": {
+      "target": "code.workspace",
+      "side": "bottom"
+    }
+  },
+  "annotations": {
+    "want": {
+      "stamp": {
+        "src": "assets/moko-think.svg",
+        "alt": "やりたいことを考えるモコ"
+      }
+    },
+    "clarify": {},
+    "answer": {},
+    "capability": {},
+    "example": {},
+    "how": {},
+    "prepare": {},
+    "entry": {
+      "links": [
+        {
+          "label": "コードメニューからデータ構造の観察を開く",
+          "url": "../features/screen/#data-inspector"
+        }
+      ]
+    },
+    "try": {},
+    "check": {},
+    "review": {
+      "stamp": {
+        "src": "assets/moko-celebrate.svg",
+        "alt": "確認するポイントを整理したモコ"
+      },
+      "links": [
+        {
+          "label": "コードメニューからデータ構造の観察を開く",
+          "url": "../features/screen/#data-inspector"
+        }
+      ]
+    }
+  },
+  "operationWaits": {
+    "観察の記録開始": {
+      "target": "data.inspector",
+      "action": "event:record.Lab.numbers",
+      "message": "「コード」→「データ構造の観察」→「タブで表示」。対象を Lab、データ名を numbers、履歴を1,000件にして「記録開始」を押そう。違う対象で始めたら「記録終了」でやり直せるよ。"
+    },
+    "交換後に記録を終了": {
+      "target": "data.inspector",
+      "action": "event:stop.Lab.numbers.2-1-3",
+      "message": "2、1、3の順に並んだら「記録終了」を押そう。「データ」で配列を見られるよ。"
+    },
+    "交換の一手前": {
+      "target": "data.inspector",
+      "action": "event:previous.Lab.numbers.3-1-2",
+      "message": "「データ」を開き、◀（前の操作）で最後から一手戻そう。戻りすぎたら「最新」からもう一度。"
+    },
+    "最新の並び": {
+      "target": "data.inspector",
+      "action": "event:latest.Lab.numbers.2-1-3",
+      "message": "「最新」を押して、最後の並びに戻そう。"
+    },
+    "履歴の一覧": {
+      "target": "data.inspector",
+      "action": "event:history.Lab.numbers.2-1-3",
+      "message": "「履歴」を押して、追加と交換の順を確かめよう。"
+    },
+    "回数を確認": {
+      "target": "data.inspector",
+      "action": "event:metrics.Lab.numbers.2-1-3",
+      "message": "「計測」を押して、挿入と交換が何回ずつあったか見よう。"
+    },
+    "配列を表示": {
+      "target": "data.inspector",
+      "action": "event:data.Lab.numbers.2-1-3",
+      "message": "「データ」に戻って、2が先頭にあることを確かめよう。"
+    }
+  }
+}

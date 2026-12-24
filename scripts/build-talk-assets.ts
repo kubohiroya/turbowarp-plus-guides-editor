@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
+import {inspectorSprite} from './inspector-practice.ts';
 import {drawingSize} from './cast-art.ts';
 import {createHash} from 'node:crypto';
 import {mkdir, readFile, writeFile, copyFile} from 'node:fs/promises';
@@ -40,6 +41,7 @@ export async function buildTalkAssets(root: string, course: any, lessons: any[])
         }
     }
     if (course.id === 'intro') {
+        await writeFile(path.join(assets, 'inspector-practice.sprite3'), inspectorSprite());
         await copyFile(path.join(root, 'story/assets/editor-screen-annotated.svg'), path.join(assets, 'editor-screen-annotated.svg'));
         for (const file of ['functions-practice.sprite3', 'layout-practice.sprite3', 'keyword-search.sprite3']) {
             await copyFile(path.join(root, 'exercises/talk', file), path.join(assets, file));

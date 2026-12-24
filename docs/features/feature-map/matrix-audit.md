@@ -5,9 +5,9 @@
 - [機械可読の対応表](matrix.json) ・ [固定入力と更新手順](https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/main/docs/guide-audit.md)
 - Plus Editor 固定版 83029e5735c53a6d55008cc2daed8663aa1338cb ・ 公開版 83029e5735c53a6d55008cc2daed8663aa1338cb
 - 固定 GUI 4d0ddbdf91c833a1a3d622340ab6ceed8942e7a7 ・ アドオン 81 件 ・ カタログ 46 件（2026-12-19T14:35:54.346Z）
-- 入門 60 単元から 130 節中 122 節に直接参照あり。専門 16 講座 151 単元を収録。
+- 入門 61 単元から 131 節中 123 節に直接参照あり。専門 16 講座 151 単元を収録。
 - 旧ガイド参照 15 単元。章全体へのリンクと旧ガイドへのリンクは個別の節への参照に数えません。
-- 本編の掲載画像 137 件中、公開版と撮影時のハッシュを照合できた画像 4 件、版不明 0 件。ほかの画像は撮影版の再確認が必要です。
+- 本編の掲載画像 138 件中、公開版と撮影時のハッシュを照合できた画像 4 件、版不明 0 件。ほかの画像は撮影版の再確認が必要です。
 
 ## 再確認する箇所
 
@@ -49,7 +49,7 @@
 | [plus-project-folder-starter 0.4.10](https://github.com/kubohiroya/turbowarp-plus-project-folder-starter/tree/0423c02fdcb52344fbaf06abb40d744d047fc096) | 2 | 0 | 0 | 1 | 2 | 4 |
 | [sb3-save-format 0.8.6](https://github.com/kubohiroya/turbowarp-sb3-save-format/tree/28506708a60d026f90022c26278679bf295647a4) | 2 | 3 | 3 | 2 | 3 | 9 |
 | [script-transfer 0.4.2](https://github.com/kubohiroya/turbowarp-script-transfer/tree/eee58bc767e15113f3183fe1c88ceb64aed44c40) | 2 | 1 | 0 | 1 | 0 | 7 |
-| [structured-data 0.13.0](https://github.com/kubohiroya/turbowarp-structured-data/tree/2bf89d35a384e20891e6c66ad1adba57fc8a1f0e) | 1 | 0 | 0 | 0 | 4 | 14 |
+| [structured-data 0.13.0](https://github.com/kubohiroya/turbowarp-structured-data/tree/2bf89d35a384e20891e6c66ad1adba57fc8a1f0e) | 2 | 0 | 0 | 0 | 4 | 14 |
 | [title-menu 0.11.2](https://github.com/kubohiroya/turbowarp-title-menu/tree/a1326c0f57dec7bbb5275af5e2031ea772e107bb) | 1 | 0 | 1 | 1 | 2 | 11 |
 | [yaml-json 0.12.5](https://github.com/kubohiroya/turbowarp-yaml-json/tree/8957be2e0deab335e4ac6ae2e0b5c7371d83eb62) | 1 | 0 | 6 | 1 | 3 | 10 |
 
@@ -103,6 +103,7 @@ site の直接参照と別パッケージからの参照が見つからなかっ
 | [2.7 二人で作業し、アカウントを選ぶ](../screen/#pair-programming) ・ [EN](../screen/index.en.html#pair-programming) | pair-programming [toolbar](https://github.com/kubohiroya/turbowarp-plus-editor-pair-programming/blob/7695660a0b50d35c8943344b0b112d11d711a243/test/toolbar.browser.js), [accounts](https://github.com/kubohiroya/turbowarp-plus-editor-pair-programming/blob/7695660a0b50d35c8943344b0b112d11d711a243/test/accounts.browser.js) | 7 |
 | [2.8 AIに作品の修正を依頼し、変更を確認する](../screen/#ai-project-edit) ・ [EN](../screen/index.en.html#ai-project-edit) | workbench [ai-agents](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/30aea1bfa7930da3e0628f6e05fb377156200470/test/ai-agents.test.ts) / project-folder [external-changes](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/dcfd684ec1b8bf85b29cb884bbec5638a0933204/test/external-changes.test.js), [script-reload](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/dcfd684ec1b8bf85b29cb884bbec5638a0933204/test/script-reload.test.js), [asset-reload](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/dcfd684ec1b8bf85b29cb884bbec5638a0933204/test/asset-reload.test.js) | 1 |
 | [2.9 「コード」メニューで見え方を変える](../screen/#code-menu) ・ [EN](../screen/index.en.html#code-menu) | workbench [code-menu](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/30aea1bfa7930da3e0628f6e05fb377156200470/test/code-menu.test.ts) | 1 |
+| [2.10 データ構造の観察で配列の変化を追う](../screen/#data-inspector) ・ [EN](../screen/index.en.html#data-inspector) | structured-data [extension](https://github.com/kubohiroya/turbowarp-structured-data/blob/2bf89d35a384e20891e6c66ad1adba57fc8a1f0e/tests/extension.test.ts), [core](https://github.com/kubohiroya/turbowarp-structured-data/blob/2bf89d35a384e20891e6c66ad1adba57fc8a1f0e/tests/core.test.ts) | 1 |
 | [3.1 スプライト一覧で探す・固定する](../sprites/#sprite-drawer) ・ [EN](../sprites/index.en.html#sprite-drawer) | workbench [drawer-views](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/30aea1bfa7930da3e0628f6e05fb377156200470/test/drawer-views.test.ts), [sprite-tabs](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/30aea1bfa7930da3e0628f6e05fb377156200470/test/sprite-tabs.test.ts) | 1 |
 | [3.2 スプライトのタブと編集パネルのアイコン](../sprites/#sprite-tabs) ・ [EN](../sprites/index.en.html#sprite-tabs) | workbench [drawer-views](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/30aea1bfa7930da3e0628f6e05fb377156200470/test/drawer-views.test.ts), [sprite-tabs](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/30aea1bfa7930da3e0628f6e05fb377156200470/test/sprite-tabs.test.ts) | 1 |
 | [3.3 ハットと関数を一覧する・呼び出し関係を見る](../sprites/#functions) ・ [EN](../sprites/index.en.html#functions) | sprite-panes [sprite-function-pane](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/5c5974a332570ae5aa46e49516b5c3a922a81ddf/test/sprite-function-pane.browser.ts), [sprite-function-pane](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/5c5974a332570ae5aa46e49516b5c3a922a81ddf/test/sprite-function-pane.test.ts) / named-functions [composition](https://github.com/kubohiroya/turbowarp-named-functions/blob/dcab06741aad6afd431001dbdb79945592120efc/tests/composition.test.ts) | 11 |

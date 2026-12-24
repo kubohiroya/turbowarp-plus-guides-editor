@@ -71,16 +71,17 @@
 ├── extensions/              code of embedded extensions
 ├── README.md
 └── .github/workflows/       checks and releases for this project</code></pre>
-<p>To start from a project repository that is already on GitHub, choose "File" → "Open Remote Git Repository…" in an editor with a GitHub connection. Even in the browser version, the editor downloads the repository without a local clone, opens it, and binds Git (see <a href="../git/index.en.html#open-remote">Open a remote Git repository</a>). In the public build without a connection, clone it with GitHub Desktop or Git, then choose "File" → "Open Folder…" and select the repository root.</p>
+<p>To start from a project repository that is already on GitHub, choose "File" → "Open from Another Location" → "Open Remote Git Repository…" in an editor with a GitHub connection. Even in the browser version, the editor downloads the repository without a local clone, opens it, and binds Git (see <a href="../git/index.en.html#open-remote">Open a remote Git repository</a>). In the public build without a connection, clone it with GitHub Desktop or Git, then choose "File" → "Open from Another Location" → "Open Folder…" and select the repository root.</p>
 
 <h3 id="starter">Move a Scratch project with Project Folder Starter</h3>
+<p>These examples use Project Starter 0.5.0. It keeps the screen layout saved in the SB3 in <code>.tw-plus/workspace.json</code> in the project folder.</p>
 
 <p>You can move a project you have been making on scratch.mit.edu into a GitHub repository with <code>turbowarp-plus-project-folder-starter</code>. It unpacks the project into an sb3-toolchain project folder and creates a repository with GitHub Actions for checks and releases, plus forms for issues and pull requests. You need Node.js 24 or later, Git, and the GitHub CLI (<code>gh</code>).</p>
 <p>The following example assumes <code>cat.sb3</code> is in your working folder. <code>--lang en</code> makes the README and the forms English; without it, they are in Japanese.</p>
-<pre><code>npx @kubohiroya/turbowarp-plus-project-folder-starter@0.4.0 init ./cat.sb3 --dir cat-adventure --lang en</code></pre>
+<pre><code>npx @kubohiroya/turbowarp-plus-project-folder-starter@0.5.0 init ./cat.sb3 --dir cat-adventure --lang en</code></pre>
 <p><code>init</code> creates the repository locally and, if Git author information is set, makes the first commit. If author information is not set, <a href="#commit-author">set the author in the repository</a> and run <code>git -C cat-adventure commit -m "Import cat"</code>. For a Scratch project you have shared, you can pass the project page URL instead of the SB3 path.</p>
-<p>In the editor, choose "File" → "Open Folder…" and select the generated repository root <code>cat-adventure</code>; the project opens and Git is bound too. When you are ready to put it on GitHub, authenticate with <code>gh auth login</code> and then run <code>publish</code>. By default it creates a private repository and pushes <code>main</code>.</p>
-<pre><code>npx @kubohiroya/turbowarp-plus-project-folder-starter@0.4.0 publish cat-adventure</code></pre>
+<p>In the editor, choose "File" → "Open from Another Location" → "Open Folder…" and select the generated repository root <code>cat-adventure</code>; the project opens and Git is bound too. When you are ready to put it on GitHub, authenticate with <code>gh auth login</code> and then run <code>publish</code>. By default it creates a private repository and pushes <code>main</code>.</p>
+<pre><code>npx @kubohiroya/turbowarp-plus-project-folder-starter@0.5.0 publish cat-adventure</code></pre>
 <div class="table-scroll" role="region" aria-label="The repository that is created" tabindex="0">
 <table><caption>The repository that is created</caption><thead><tr><th scope="col">Location</th><th scope="col">Contents</th></tr></thead><tbody>
 <tr><th scope="row"><code>project.source.json</code>, <code>assets/</code>, and others</th><td>The project files. Open the repository root in the editor as the project folder, then edit and save</td></tr>
@@ -110,7 +111,7 @@
 <tr><th scope="row">Commit</th><td>Select what to commit in "Commit saved changes", enter a message, and commit</td><td>GitHub Desktop, <code>git commit</code></td></tr>
 <tr><th scope="row">Push and pull</th><td>In an editor with a GitHub connection, authenticate with "Connect to GitHub…" in Local Git and use the buttons in "Sync with GitHub"</td><td>GitHub Desktop, <code>git push</code> and <code>git pull</code></td></tr>
 <tr><th scope="row">Pull request</th><td>Compare block by block in "Merge". Depending on the connection and permissions, you can also create PRs, run the compared version, and send reviews</td><td>"Pull requests" on GitHub, <code>gh pr</code></td></tr>
-<tr><th scope="row">Release</th><td>"File" → "Releases…" copies npm commands, creates tags, and sends HTML for Pages (sending tags and HTML needs a connection with "Allow sending to GitHub (push)" checked)</td><td>"Releases" on GitHub, <code>gh release create</code></td></tr>
+<tr><th scope="row">Release</th><td>"File" → "Export and Publish" → "Releases…" copies npm commands, creates tags, and sends HTML for Pages (sending tags and HTML needs a connection with "Allow sending to GitHub (push)" checked)</td><td>"Releases" on GitHub, <code>gh release create</code></td></tr>
 </tbody></table></div>
 <p>To read and write project folders in the browser, you need Chrome or Edge with File System Access support. You can check the connection and permissions each task needs in the table. <a href="../git/index.en.html#github-sync">Tasks and connections</a></p>
 <h3 id="agent">Leave Git and GitHub to a coding agent</h3>
@@ -139,13 +140,13 @@
 <h2>12.4 Create a working branch</h2>
 
 <p>Before you create a branch, bring your local <code>main</code> up to date with GitHub (pull in <a href="#push">12.7</a>). Then create a branch in the editor.</p>
-<ol><li>Choose "File" → "Open Folder…" and select the root folder of the repository. The project opens and Git is bound.</li><li>Stop the project, save all edits, and commit the changes you need. You cannot switch branches while there are unsaved edits or uncommitted changes.</li><li>Open "Create PR" in Local Git, and in "New branch name" under "Local branches", enter a name that shows the issue number and what it is about (for example <code>12-cat-walk</code>). Check "Switch to it" and click "Create Branch". You can also create one with "New Branch…" from the branch button in the menu bar.</li></ol>
+<ol><li>Choose "File" → "Open from Another Location" → "Open Folder…" and select the root folder of the repository. The project opens and Git is bound.</li><li>Stop the project, save all edits, and commit the changes you need. You cannot switch branches while there are unsaved edits or uncommitted changes.</li><li>Open "Create PR" in Local Git, and in "New branch name" under "Local branches", enter a name that shows the issue number and what it is about (for example <code>12-cat-walk</code>). Check "Switch to it" and click "Create Branch". You can also create one with "New Branch…" from the branch button in the menu bar.</li></ol>
 <figure>
 <a href="../images/en/git-branch-workspace.png"><img src="../images/en/git-branch-workspace.png" width="1440" height="960" alt="The branch menu at the top right of the editor. The current branch 12-cat-walk with a check mark, main to switch to, New Branch…, and Open Local Git are shown." loading="lazy"></a>
 <figcaption>Clicking the branch name in the menu bar lists the current branch (checked) and the branches you can switch to. Create a branch with "New Branch…".</figcaption>
 </figure>
 <p>To branch off from an earlier commit, choose "⋯" → "Create branch here…" on the commit in "Git history".</p>
-<p>If you created the branch with "Development" → "Create a branch" on a GitHub issue, fetch locally and then click "Create and Switch" in the "Branches on GitHub (origin)" list. If you created it with "New branch" in GitHub Desktop or with <code>git switch -c 12-cat-walk</code>, click "Refresh local status" in Local Git. If needed, reopen the same folder with "File" → "Open Folder…".</p>
+<p>If you created the branch with "Development" → "Create a branch" on a GitHub issue, fetch locally and then click "Create and Switch" in the "Branches on GitHub (origin)" list. If you created it with "New branch" in GitHub Desktop or with <code>git switch -c 12-cat-walk</code>, click "Refresh local status" in Local Git. If needed, reopen the same folder with "File" → "Open from Another Location" → "Open Folder…".</p>
 
 </section>
 
@@ -194,7 +195,7 @@ git config --local user.email "you@example.com"</code></pre>
 <h3 id="push-without-connection">Without a connection</h3>
 <p>If, as in the public editor (GitHub Pages), "Set up Git" has no "Connection Mode…" and "Connect to GitHub…" does not appear after opening a repository, push and pull in one of these ways.</p>
 <ul><li><strong>GitHub Desktop.</strong> Add the repository folder with "File" → "Add local repository", and send with "Push origin" ("Publish branch" for a new branch). To bring in changes, use "Fetch origin" → "Pull origin".</li><li><strong>Commands.</strong> To send a new branch for the first time, run <code>git push -u origin 12-cat-walk</code>; to bring in changes, run <code>git pull --ff-only</code>.</li></ul>
-<p>After working outside the editor, click "Refresh local status" next to the repository name. To reopen the project, choose the same folder with "File" → "Open Folder…". Before reopening, the editor checks for unsaved edits.</p>
+<p>After working outside the editor, click "Refresh local status" next to the repository name. To reopen the project, choose the same folder with "File" → "Open from Another Location" → "Open Folder…". Before reopening, the editor checks for unsaved edits.</p>
 <p><a href="../git/index.en.html#github-sync">Sync with GitHub</a></p>
 
 </section>
@@ -256,7 +257,7 @@ git config --local user.email "you@example.com"</code></pre>
 
 <h2>12.10 Release and distribute</h2>
 
-<p>From "File" → "Releases…", go on to one of the following depending on what you publish.</p>
+<p>From "File" → "Export and Publish" → "Releases…", go on to one of the following depending on what you publish.</p>
 <ul>
 <li><strong>npm package.</strong> Click "Copy dry-run command" and run <code>npm publish --dry-run</code> in the package directory. After checking the files to publish, click "Copy publish command" and run <code>npm publish</code> in an authenticated terminal.</li>
 <li><strong>GitHub revision tag.</strong> Check the "Target commit" and enter a "Tag name" (for example <code>v1.0.0</code>). If you are connected to GitHub with push allowed, click "Send tag to GitHub". If push is not allowed, a <code>git push origin …</code> command that sends the tag is shown; run it in a terminal in the repository.</li>
@@ -267,7 +268,7 @@ git config --local user.email "you@example.com"</code></pre>
 <figcaption>"Releases…" opened in the public editor without a GitHub connection, with a tag name entered. Because push is not allowed, the command to send the tag and the "Add files on GitHub" link are shown.</figcaption>
 </figure>
 <h3>Distribute the project with GitHub Releases</h3>
-<ol><li>In the editor, choose "Open GitHub Releases" in "File" → "Releases…" to open the list of releases on GitHub. Click "Draft a new release".</li><li>In "Choose a tag", select the tag on the commit to publish (for example <code>v1.0.0</code>). To create the tag here, enter a name, choose "Create new tag on publish", and specify the target branch.</li><li>Click "Generate release notes" to fill in the list of merged pull requests. Add notes for players.</li><li>Click "Publish release". From the command line, you can create it with <code>gh release create v1.0.0 --generate-notes</code>.</li></ol>
+<ol><li>In the editor, choose "Open GitHub Releases" in "File" → "Export and Publish" → "Releases…" to open the list of releases on GitHub. Click "Draft a new release".</li><li>In "Choose a tag", select the tag on the commit to publish (for example <code>v1.0.0</code>). To create the tag here, enter a name, choose "Create new tag on publish", and specify the target branch.</li><li>Click "Generate release notes" to fill in the list of merged pull requests. Add notes for players.</li><li>Click "Publish release". From the command line, you can create it with <code>gh release create v1.0.0 --generate-notes</code>.</li></ol>
 <p>When you publish the release, the "Release" action builds an SB3 from the project folder at that tag and attaches <code>&lt;name&gt;-v1.0.0.sb3</code> (the name is <code>sb3Name</code> in <code>scratch-project.json</code>) and <code>SHA256SUMS.txt</code> to the release. The attached SB3 opens in TurboWarp and Scratch. To update the project page on Scratch as well, load the SB3 in the Scratch editor and overwrite it with "Save now".</p>
 <p>For version names, raise the last number (<code>v1.0.1</code>) for bug fixes only, and the middle number (<code>v1.1.0</code>) when there is more to play, so players can tell how big the change is.</p>
 <p><a href="../save/index.en.html">Save and distribute</a></p>

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
+import {structuredData} from '../scripts/inspector-practice.ts';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFile} from 'node:fs/promises';
@@ -18,7 +19,7 @@ const navigation = {ArrowLeft: 'history.previousAction', ArrowRight: 'navigation
             ArrowUp: 'history.previousScene', ArrowDown: 'navigation.nextScene'};
 // Fast-forward skips broadcasts, including the actual exercises.
 const layoutUnit = (id: string) => /^chapter_11(_[2-5])?$/.test(id);
-const shortcuts = (id: string) => layoutUnit(id) ? {...navigation, ArrowRight: null, ArrowDown: null} : navigation;
+const shortcuts = (id: string) => layoutUnit(id) || id === 'chapter_16_2' ? {...navigation, ArrowRight: null, ArrowDown: null} : navigation;
 const sha = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
 const readJSON = async (file: string) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
 
@@ -93,7 +94,7 @@ test('each utterance restores the speaking, listening and explicit costume choic
 });
 
 test('all unit conversations are generated from the editable DSL', async () => {
-    assert.equal(lessons.length, course.id === 'intro' ? 60 : 6);
+    assert.equal(lessons.length, course.id === 'intro' ? 61 : 6);
     const page = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
     assert.doesNotMatch(page, /twPlusStandardLayout/);
     assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length * 2);
@@ -333,6 +334,11 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
         assert.deepEqual(waits.map((w: any) => ({target: w.inputs.TARGET[1][1], action: w.inputs.ACTION[1][1],
             message: w.inputs.MESSAGE[1][1]})), specs);
         for (const {action, target} of specs as any[]) {
+            if (target === 'data.inspector') {
+                assert.match(action, /^event:(record|stop|previous|latest|history|metrics|data)\.Lab\.numbers(\.[0-9-]+)?$/);
+                assert.equal(sourceName, 'chapter_16_2.k4.yml');
+                continue;
+            }
             if (target !== 'code.layout') {
                 assert.ok(['click', 'event:workspace.changed'].includes(action));
                 continue;
@@ -353,7 +359,7 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
         const url = `https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@${build.app.version}/dist/builder/generated/dsl4-playback-runtime-extension.js`;
         assert.equal(build.app.runtimeUrl, url);
         assert.deepEqual(project.turboWarpPlus.extensions, [{id: 'kubohiroyakamishibai4',
-            source: {type: 'remote-cacheable', url}, execution: 'unsandboxed', sha256: build.app.runtimeSha256}]);
+            source: {type: 'remote-cacheable', url}, execution: 'unsandboxed', sha256: build.app.runtimeSha256}, ...(sourceName === 'chapter_16_2.k4.yml' ? [structuredData] : [])]);
         for (const target of project.targets) for (const asset of [...target.costumes, ...target.sounds]) assert.ok(files[asset.md5ext]);
     }
 });
@@ -382,11 +388,11 @@ test('intro dialogue uses specific questions and takeaways rather than template 
     assert.ok(explanation.links.some(link => link.url === explanation.stamp.src));
 });
 
-test('inline figures and emphasis preserve all 60 lesson sources against the recorded baseline', async () => {
+test('inline figures and emphasis preserve all 61 lesson sources against the recorded baseline', async () => {
     if (course.id !== 'intro') return;
     const baseline = await readJSON('verification/editorial-baseline-glossary.json');
     const {document: combined} = combineCourse(course, lessons);
-    assert.equal(Object.keys(baseline.hashes).length, 60);
+    assert.equal(Object.keys(baseline.hashes).length, 61);
     let figures = 0, spans = 0;
     for (const {entry, document, manifest} of lessons) {
         const plain = structuredClone(document);
@@ -442,7 +448,7 @@ test('inline figures and emphasis preserve all 60 lesson sources against the rec
         assert.equal(sha(JSON.stringify(plain)), baseline.hashes[entry.id], entry.id + ': editorial text or operation changed');
     }
     assert.equal(figures, 38);
-    assert.equal(spans, 99);
+    assert.equal(spans, 100);
 });
 
 test('block figures show the practice scripts as static SVG beside the lines that read or edit them', async () => {
@@ -481,8 +487,8 @@ test('block figures show the practice scripts as static SVG beside the lines tha
 test('transfer tasks and observations belong to the intended lesson', async () => {
     const tasks = await readJSON('story/transfer-checks.json');
     const html = await readFile(path.join(root,'docs/talk-lessons/index.html'),'utf8');
-    assert.equal(Object.keys(tasks).length,30);
-    assert.equal(html.split('id="transfer-').length-1,30);
+    assert.equal(Object.keys(tasks).length,31);
+    assert.equal(html.split('id="transfer-').length-1,31);
     for (const [i, lesson] of lessons.entries()) {
         const id = lesson.entry.id;
         if (!tasks[id]) continue;

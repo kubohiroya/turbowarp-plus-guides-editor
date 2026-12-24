@@ -37,10 +37,10 @@ try {
             ]);
             await page.waitForFunction(()=>window.vm?.runtime?.kamishibaiChatPresentation?.getSnapshot(),{}, {timeout:60000});
             assert.equal(await allow.isVisible(), false, 'Official course must start without extension authorization');
-            const original = page.locator('.plus-tutorial-chat:not([hidden])');
-            let chat = original;
+            const chat = page.locator('.plus-tutorial-chat:not([hidden])');
+            const controls = page.locator('.plus-tutorial-toolbar:visible, .plus-tutorial-chat:visible > header');
             if (mode === 'native') {
-                await original.getByRole('button',{name:'ステージ',exact:true}).click();
+                await controls.getByRole('button',{name:'ステージ',exact:true}).click();
                 await page.evaluate(()=>document.activeElement.blur());
             }
             for (let i=0;i<3;i++) {
@@ -77,10 +77,10 @@ try {
             console.log(chapter+' '+mode+' figure controls: PASS');
             if (mode==='chat') {
                 // Also exercise the previously failing history navigation after a view switch.
-                await chat.getByRole('button', {name:'ステージ',exact:true}).click();
+                await controls.getByRole('button', {name:'ステージ',exact:true}).click();
                 const stageFigure = page.locator('[data-bubble-surface][visibility="visible"] [data-bubble-layer="figure"][visibility="visible"]');
                 await stageFigure.waitFor({timeout:20000});
-                await chat.getByRole('button', {name:'会話に戻る',exact:true}).click();
+                await controls.getByRole('button', {name:'会話に戻る',exact:true}).click();
                 await thumb.waitFor({timeout:20000});
                 await page.evaluate(()=>document.activeElement.blur());
                 const report = () => page.evaluate(() => {
