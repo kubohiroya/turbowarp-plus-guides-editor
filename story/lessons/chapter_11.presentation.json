@@ -68,5 +68,31 @@
       ]
     }
   },
-  "operationWaits": {}
+  "operationWaits": {
+    "左上の選択を待つ": {
+      "target": "code.layout",
+      "action": "event:toggle.key",
+      "message": "Ctrl（Macは⌘）を押しながら、左上の「9キー」のスクリプトだけをクリックしよう。"
+    },
+    "対角の選択を待つ": {
+      "target": "code.layout",
+      "action": "event:toggle.key.receiver",
+      "message": "Ctrl（Macは⌘）を押しながら右下もクリック。左上と右下だけに青い輪郭を付けよう。"
+    },
+    "全解除を待つ": {
+      "target": "code.layout",
+      "action": "event:clear",
+      "message": "何も押さずにコード領域の空白をクリックして、青い輪郭を全部消そう。"
+    },
+    "左列の範囲選択を待つ": {
+      "target": "code.layout",
+      "action": "event:marquee.key.cloned",
+      "message": "Shiftを押し、空白から左の二つだけに重なるようにドラッグ。選びすぎたら背景をクリックしてやり直そう。"
+    },
+    "左下の除外を待つ": {
+      "target": "code.layout",
+      "action": "event:exclude.key",
+      "message": "Shift＋Alt（MacはShift＋Option）で空白から左下だけに重ねてドラッグ。外しすぎたらShiftで左の二つを選び直そう。"
+    }
+  }
 }

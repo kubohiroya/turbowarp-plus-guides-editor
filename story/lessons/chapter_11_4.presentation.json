@@ -68,5 +68,21 @@
       ]
     }
   },
-  "operationWaits": {}
+  "operationWaits": {
+    "呼び出し側の選択を待つ": {
+      "target": "code.layout",
+      "action": "event:toggle.key",
+      "message": "Ctrl（Macは⌘）を押しながら左上のスクリプトだけをクリックしよう。"
+    },
+    "関数の個別追加を待つ": {
+      "target": "code.layout",
+      "action": "event:add.key.key.def",
+      "message": "左上を右クリック→「関数呼び出し一覧」→「星を並べる」→「この関数を選択に追加」。"
+    },
+    "受信先の一括追加を待つ": {
+      "target": "code.layout",
+      "action": "event:addAll.key.key.def.receiver",
+      "message": "左上を右クリック→「メッセージ送信一覧」の最後で受信スクリプトをすべて選択に追加しよう。"
+    }
+  }
 }

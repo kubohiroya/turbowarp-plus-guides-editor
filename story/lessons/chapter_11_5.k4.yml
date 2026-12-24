@@ -91,20 +91,28 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: {block: key}
-        text: 「配置練習」でCtrlか⌘を押しながら左上だけをクリックしよう。「コード」から「スクリプトを動かしながら配置する…」を開いてね。
+        text: ステージをクリックして会話を一つ進めて、「配置練習」の左上だけを選ぼう。「コード」から「スクリプトを動かしながら配置する…」を開き、つながる相手も加えてね。
         waitFor: advance
+    - broadcastMessageAndWait: 配置の起点の選択を待つ
+    - broadcastMessageAndWait: つながる相手の追加を待つ
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: code.workspace
-        text: 「つながる相手を追加」から「自動配置を開始」へ進もう。右の一つをドラッグして固定し、もう一度クリックして固定を外してね。
+        text: 左下を残して三つを動かそう。定義をドラッグして固定し、もう一度クリックして固定を外してね。
         waitFor: advance
+    - broadcastMessageAndWait: 配置開始を待つ
+    - broadcastMessageAndWait: 定義の固定を待つ
+    - broadcastMessageAndWait: 固定解除を待つ
     - Moko.say:
         styles: [moko]
         anchor: try
         point: code.workspace
         text: 一時停止して左下が動いていないか確かめるよ。再開して、重なりがなくなったら「再配置する」を押すね。
         waitFor: advance
+    - broadcastMessageAndWait: 配置の一時停止を待つ
+    - broadcastMessageAndWait: 配置の再開を待つ
+    - broadcastMessageAndWait: 配置の確定を待つ
     - goto: more
   more:
     # 4 補足
@@ -116,8 +124,9 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 確定前なら「キャンセル」で戻れるよ。確定した後は「編集」の「元に戻す」でまとめて戻せるよ。
+        text: 確定前なら「キャンセル」で戻れるよ。今回は確定したので「編集」の「元に戻す」でまとめて戻そう。
         waitFor: advance
+    - broadcastMessageAndWait: 配置の取り消しを待つ
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
@@ -150,6 +159,6 @@ controls:
   keymaps:
     tutorial:
       ArrowLeft: history.previousAction
-      ArrowRight: navigation.nextAction
+      ArrowRight: null
       ArrowUp: history.previousScene
-      ArrowDown: navigation.nextScene
+      ArrowDown: null

@@ -68,5 +68,26 @@
       ]
     }
   },
-  "operationWaits": {}
+  "operationWaits": {
+    "先頭の拡大を待つ": {
+      "target": "code.layout",
+      "action": "event:hover.key",
+      "message": "縮小ボタンで75%以下にして、Shiftを押しながら左上の青いブロックにポインターを重ねよう。"
+    },
+    "左下の選択を待つ": {
+      "target": "code.layout",
+      "action": "event:toggle.cloned",
+      "message": "Ctrl（Macは⌘）を押しながら左下だけをクリックしよう。"
+    },
+    "まとめて移動を待つ": {
+      "target": "code.layout",
+      "action": "event:move.key.cloned",
+      "message": "左下を選んだまま、Shiftを押して左上の青いブロックを少し右へドラッグしよう。"
+    },
+    "二つの移動の取り消しを待つ": {
+      "target": "code.layout",
+      "action": "event:restore.key.cloned",
+      "message": "「編集」→「元に戻す」で、二つを移動前の場所に戻そう。"
+    }
+  }
 }
