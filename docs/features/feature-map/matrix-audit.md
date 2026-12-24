@@ -11,9 +11,7 @@
 
 ## 再確認する箇所
 
-- save/#save links
-- save/#packager links
-- testing/#results links
+構造上の警告はありません。
 
 ## 固定パッケージからの逆引き
 
