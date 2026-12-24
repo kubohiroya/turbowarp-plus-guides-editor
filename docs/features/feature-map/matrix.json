@@ -1,21 +1,21 @@
 {
   "summary": {
-    "sections": 130,
-    "introduction": 60,
+    "sections": 131,
+    "introduction": 61,
     "specialists": 16,
     "specialistUnits": 151,
-    "introLinked": 122,
+    "introLinked": 123,
     "legacyUnits": 15,
     "packages": 33,
     "integrations": 27,
     "addons": 81,
     "extensions": 46,
-    "images": 137,
+    "images": 138,
     "currentImages": 4,
     "unknownImages": 0,
     "build": {
       "app": "4.0.126",
-      "artifacts": 61
+      "artifacts": 62
     },
     "warnings": []
   },
@@ -1827,6 +1827,7 @@
       "version": "0.13.0",
       "listedInBuild": true,
       "sections": [
+        "screen/#data-inspector",
         "documents/#documents"
       ],
       "imports": [],
@@ -2465,6 +2466,27 @@
           "package": "turbowarp-plus-editor-workbench",
           "tests": [
             "test/code-menu.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "screen/#data-inspector",
+      "ja": "2.10 データ構造の観察で配列の変化を追う",
+      "en": "2.10 Trace an array in the Data Structure Inspector",
+      "images": [
+        "data-inspector.png"
+      ],
+      "lessons": [
+        "intro/chapter_16_2"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-structured-data",
+          "tests": [
+            "tests/extension.test.ts",
+            "tests/core.test.ts"
           ]
         }
       ],
@@ -5253,6 +5275,13 @@
       ]
     },
     {
+      "key": "intro/chapter_16_2",
+      "title": "データ構造の観察で配列の変化を追う",
+      "references": [
+        "screen/#data-inspector"
+      ]
+    },
+    {
       "key": "intro/chapter_17",
       "title": "ハットと関数の一覧からコードを開く",
       "references": [
@@ -6829,6 +6858,12 @@
       "status": "review"
     },
     {
+      "file": "data-inspector.png",
+      "sha256": "dc5cab04a8b329f8311ffbb52da027e7b51b83e04d04ad1cb5b5f2cdc7a7614d",
+      "revision": "9a14a0e5bcffc1a8b450df137fb906cffedc5355",
+      "status": "review"
+    },
+    {
       "file": "debugger-tab-046.png",
       "sha256": "a8913f371bb9c15474429b383dea2028fffd3c493035b3690e1343ae4f7b45a2",
       "revision": "25655d487b20630f77f61cc2397991e25f9bbe55",
@@ -7166,8 +7201,8 @@
     },
     {
       "file": "en/properties-variables.png",
-      "sha256": "222ba0015dbd5faa0b92c65d7961d70a397117c026a3acfbee7b54aee2704ccf",
-      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
+      "sha256": "3d636331ca0c2899be03d0bb3cab8e622fd1412002ea7e79e1d57312593020d0",
+      "revision": "9a14a0e5bcffc1a8b450df137fb906cffedc5355",
       "status": "review"
     },
     {
@@ -7418,8 +7453,8 @@
     },
     {
       "file": "properties-variables.png",
-      "sha256": "58b0851ee61ae2ee7247ce1df5be9346aa8c237f8ee3c306eb2f9fdead4784c8",
-      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
+      "sha256": "b9694bc41d8218d4373b5ca26aa2ae2a396e3ce4dc05b407da7ee3c52e2b5fec",
+      "revision": "9a14a0e5bcffc1a8b450df137fb906cffedc5355",
       "status": "review"
     },
     {

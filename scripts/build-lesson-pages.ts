@@ -73,7 +73,8 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         '<dt id="transfer-' + escape(id) + '">応用課題（練習用コピーで試そう）</dt><dd>' + escape(transfer[id].task) +
         '</dd><dt>記録すること</dt><dd>' + escape(transfer[id].record) + '</dd>' : '';
     const conditions = (item: any, manifest: any) => '<dl><dt>開始条件</dt><dd>単元専用の作品を開く。自分の作品で試すときは先に保存し、コピーで練習する。</dd><dt>終了条件</dt><dd>' + escape(item.summary) + ' 下の実習の確認ポイントを、自分の作品で実際に確かめられたら完了。</dd><dt>実習の確認ポイント（会話より）</dt><dd>' + escape(manifest.sections.find((section: any) => section.id === 'practice').steps.at(-1).text) + '</dd><dt>自分で確かめる課題</dt><dd>' + escape(assessments[item.id]) + '</dd>' + practice(item.id) + '</dl>';
-    const practiceHint = (i: number) => layoutHelp && Object.values(lessons[i].presentation.operationWaits).some(
+    const practiceHint = (i: number) => index[i].id === 'chapter_16_2' ?
+        '<p>単元専用の作品で練習します。会話をクリックして進み、案内が出たら実際に操作します。<a href="../features/screen/#data-inspector">配列の例とやり直し方</a></p>' : layoutHelp && Object.values(lessons[i].presentation.operationWaits).some(
         (wait: any) => wait.target === 'code.layout') ?
         '<p>ステージをクリックして「やってみよう」が出たら操作します。<a href="#layout-practice">進め方・やり直し方</a></p>' : '';
     const cards = index.map((item: any, i: number) => `<article id="chapter-${String(index[i].number ?? i + 1).padStart(2, '0')}"><h2>${item.number ?? i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${practiceHint(i)}${native(item)}${conditions(item, lessons[i].manifest)}<details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="${escape(item.script)}">DSL台本</a></li><li><a href="${escape(item.project)}" download>作品を保存</a></li><li><a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a></li></ul></details><details><summary>会話と操作手順を読む</summary>${transcript(lessons[i].manifest.sections, true, item.id, terms)}</details>${flow(i)}</article>`).join('\n');
@@ -149,7 +150,7 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
         ...['build-talk-lessons.ts', 'build-talk-assets.ts', 'cast-art.ts', 'build-lesson-pages.ts', 'guide-structure.ts', 'lesson-dsl.ts'].map(s => 'scripts/' + s),
         ...['pura', 'moko'].flatMap(actor => ['explain', 'idle', 'think', 'celebrate', 'surprise']
             .map(pose => 'story/assets/' + actor + '-' + pose + '.svg')),
-        ...(course.id === 'intro' ? ['story/assets/editor-screen-annotated.svg', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/layout-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
+        ...(course.id === 'intro' ? ['story/assets/editor-screen-annotated.svg', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/layout-practice.sprite3', 'scripts/inspector-practice.ts', 'exercises/talk/keyword-search.sprite3'] :
             ['scripts/talk-sprite-builder.ts', 'scripts/talk-star-practice.ts', 'exercises/talk/practice.ts', ...course.extraSources])];
     const glossary = await readGlossary(root);
     const files = ['../practice-guide.html', '../learning-path.html', 'diagram-index.js', 'diagram-index.css', 'index.json', 'index.html', '../glossary.html', ...lessons.filter(({entry}: any) => !glossary.scope.units || glossary.scope.units.includes(entry.id)).map(({entry}: any) => 'scripts/' + entry.id + '.html'),

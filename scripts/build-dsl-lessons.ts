@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
+import {structuredData, triggerSample} from './inspector-practice.ts';
 import {drawingSize} from './cast-art.ts';
 import assert from 'node:assert/strict';
 import {installPopout} from '@kubohiroya/turbowarp-plus-guides-template/src/popout.mjs';
@@ -150,6 +151,11 @@ export async function buildDslLessons() {
         stage.costumes.push(addAsset('board', board(), 'svg', [240, 180]));
         stage.currentCostume = stage.costumes.length - 1;
         Object.entries(job.waits).forEach(([message, spec], i) => installWait(stage, message, spec, i));
+        if (job.name === 'chapter_16_2') {
+            const start = Object.values(job.waits).findIndex((w: any) => w.action === 'event:record.Lab.numbers');
+            assert.ok(start >= 0);
+            triggerSample(stage, start);
+        }
         // The same sprite can serve several units. Bind cues to its actual isolated block IDs.
         const spriteFiles = new Map<string, {name: string; prefix: string}>();
         const guides = new Map<string, {name: string; prefix: string}>();
@@ -208,6 +214,10 @@ export async function buildDslLessons() {
         installPopout(builtProject, job.lessons, guides, {course: 'editor', next: lessons[lastUnit + 1]?.entry.id ?? null});
         builtProject.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4.application.startup = 'story';
         bindRuntime(builtProject, playback);
+        if (job.name === 'chapter_16_2') {
+            builtProject.extensions = [...new Set([...builtProject.extensions, structuredData.id])];
+            builtProject.turboWarpPlus.extensions.push(structuredData);
+        }
         built['project.json'] = strToU8(JSON.stringify(builtProject));
         const hat = Object.values(builtProject.targets[0].blocks).find((b: any) => b.opcode.endsWith('__embeddedYamlRoot')) as any;
         assert.ok(hat, 'Missing editable source root');
@@ -234,6 +244,7 @@ export async function buildDslLessons() {
 /** Keep the original release manifest location in sync with the DSL artifacts. */
 export async function recordCourseBuild(root: string, course: any, manifest: any) {
     const scripts = ['scripts/build.ts', 'scripts/kamishibai-loader.ts', 'scripts/build-dsl-lessons.ts', 'scripts/lesson-dsl.ts'];
+    if (course.id === 'intro') scripts.push('scripts/inspector-practice.ts');
     const sources = Object.fromEntries(await Promise.all([...scripts, 'story/course.json'].map(async file =>
         [file, sha(await readFile(path.join(root, file)))])));
     for (const artifact of manifest.artifacts) sources[artifact.source] = artifact.sourceSha256;

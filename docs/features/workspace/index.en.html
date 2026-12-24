@@ -103,6 +103,7 @@
 <section id="workspace-restore">
 
 <h2>5.6 Restore the layout the next time you open a project</h2>
+<p>When browser tabs share edits to the same project, only one tab can edit at a time. Bring the tab you want to edit to the front. Undo and redo are shared too.</p>
 
 <p>In the Plus layout, the order of tabs, how panes are split and sized, and which tabs were selected are recorded in the browser for each project. Which project a layout belongs to is decided by the project folder or SB3 file you opened (in the Desktop version, the file's location); if there is neither, the project name is used. When you reopen the project in the same browser, the layout is restored after it is matched against the loaded sprites and the documents in the project. If the record cannot be read or does not match the project's contents, the project opens in the default layout.</p>
 <p>Saving a project also saves its screen: the view selected in the left drawer, the tab layout, the sprite and section each tab showed, the selected costume and sound, and the zoom and scroll position of the code area. For a project folder, the folders open in its tree and the selected entry are saved too. An SB3 keeps them in <code>tw-plus/workspace.json</code>, a project folder in <code>.tw-plus/workspace.json</code>. When the project is opened in another browser or by someone else, it opens the way it was saved. If the record in the same browser is newer, for example after you changed the layout and reopened the project without saving, the browser's record is used. Scratch and TurboWarp ignore this entry, so the project still opens there.</p>
@@ -114,7 +115,7 @@
 <tr><th scope="row">Blocks, assets and confirmed documents in the project</th><td>The project's SB3 or project folder</td><td>Apply your edits and save from the File menu</td></tr>
 </tbody></table></div>
 <p>The browser keeps only the most recent layout for each project. Tabs for external YAML files opened directly in the Desktop development build are not restored.</p>
-<p>Screen state also includes the <a href="../blocks/index.en.html#palette-groups">visible block groups</a> for each sprite and the Stage, the order of categories and items within groups, and which groups are pinned open. Function-call and message-arrow visibility in Free layout is saved per pane. Opening another project switches to that project's settings.</p>
+<p>Screen state also includes the <a href="../blocks/index.en.html#palette-groups">visible block groups</a> for each sprite and the Stage, the order of categories and items within groups, and which groups are pinned open. Each pane saves which arrows it shows in Free layout for function calls, messages, and extension block references. Opening another project switches to that project's settings.</p>
 
 </section>
 <nav class="pager" aria-label="Previous and next pages">
