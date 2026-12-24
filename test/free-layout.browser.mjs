@@ -62,11 +62,15 @@ async function exercise(unit, interrupt = '') {
     const clear = () => mouse.click(452, 570);
     const undo = () => keyboard.press('ControlOrMeta+z');
     const item = name => page.getByRole('menuitem', {name, exact: true});
-    async function jump(name, destination) {
+    async function jump(name, destination, sprite = '') {
         await click(name, 'right');
-        await item(destination + 'へジャンプ').click();
+        const command = item(destination + 'へジャンプ');
+        if (sprite) {
+            await command.hover();
+            await page.getByRole('menuitem', {name: new RegExp('^\\d+\\. ' + sprite + ' ')}).click();
+        } else await command.click();
     }
-    async function submenu(name, list, command, individual = false) {
+    async function submenu(name, list, command, choice = 0) {
         await click(name, 'right');
         async function open(entry) {
             await entry.hover();
@@ -74,7 +78,7 @@ async function exercise(unit, interrupt = '') {
             await mouse.move(b.x + b.width - 6, b.y + b.height / 2);
         }
         await open(item(list));
-        if (individual) await open(page.getByRole('menuitem', {name: /^1\. /}).first());
+        if (choice) await open(page.getByRole('menuitem', {name: new RegExp('^' + choice + '\\. ')}).first());
         await item(command).click();
     }
     const panel = page.locator('.tw-live-layout');
@@ -126,6 +130,16 @@ async function exercise(unit, interrupt = '') {
             await perform('marquee.key.cloned', () => modified(['Shift'], () => drag(440, 570, 215, 165)));
             await advance(10);
             await perform('exclude.key', () => modified(['Shift', 'Alt'], () => drag(440, 570, 215, 393)));
+            await prompt();
+            await clear();
+            await aside.getByText('もう一度試そう').waitFor();
+            await toggle('key');
+            await perform('escape.key', async () => {
+                await keyboard.press('Escape');
+                assert.equal(await page.locator('.tw-plus-script-selected').count(), 0);
+                assert.equal(await page.locator('[data-dsl4-settings-close]').isVisible(), false);
+            });
+            await perform('toggle.receiver', () => toggle('receiver'));
         } else if (unit === 2) {
             await perform('hover.key', () => modified(['Shift'], async () => {
                 const b = await block('position');
@@ -141,6 +155,22 @@ async function exercise(unit, interrupt = '') {
             await advance(9);
             await advance(10);
             await perform('restore.key.cloned', undo);
+            await perform('clear', clear);
+            await perform('toggle.cloned', () => toggle('cloned'));
+            await perform('toggle.cloned.receiver', () => toggle('receiver'));
+            const dest = await page.getByText('練習相手', {exact: true}).first().boundingBox();
+            const source = await block('cloned');
+            await perform('copy.練習相手.cloned.receiver', () =>
+                drag(source.x + 20, source.y + 14, dest.x + dest.width / 2, dest.y - 20));
+            await page.waitForFunction(() => window.vm.runtime.targets.find(t =>
+                t.getName() === '練習相手').blocks.getScripts().length === 2);
+            assert.deepEqual(await page.evaluate(() => {
+                const roots = name => {
+                    const {blocks} = window.vm.runtime.targets.find(t => t.getName() === name);
+                    return blocks.getScripts().map(id => blocks.getBlock(id).opcode).sort();
+                };
+                return [roots('配置練習').length, roots('練習相手')];
+            }), [4, ['control_start_as_clone', 'event_whenbroadcastreceived']]);
         } else if (unit === 3) {
             await perform('back.call.def', async () => {
                 await jump('call', '関数の定義');
@@ -150,21 +180,37 @@ async function exercise(unit, interrupt = '') {
             await perform('jump.call.def', () => jump('call', '関数の定義'));
             await perform('jump.def.call', () => jump('def', '関数の呼び出し元'));
             await advance(9);
-            await perform('jump.send.receiver', () => jump('send', 'メッセージの受信先'));
+            await perform('jump.send.receiver', () => jump('send', 'メッセージの受信先', '配置練習'));
             await perform('jump.receiver.send', () => jump('receiver', 'メッセージの送信元'));
             await advance(10);
+            await perform('jumpAcross.send.partner', async () => {
+                await jump('send', 'メッセージの受信先', '練習相手');
+                await page.waitForFunction(() => window.vm.editingTarget.blocks.getBlock('partner') &&
+                    document.querySelector('.blocklyBlockCanvas [data-id="partner"]'));
+            });
+            // Returning still works after the lesson dismissed its prompt and reflowed the stage.
+            await aside.waitFor({state: 'detached'});
+            await keyboard.press('Escape');
+            await page.waitForFunction(() => window.vm.editingTarget.blocks.getBlock('send'));
+            await page.locator('.dv-tab').filter({hasText: '実行画面'}).first().click();
         } else if (unit === 4) {
             await perform('toggle.key', () => toggle('key'));
             await advance(8);
-            await perform('add.key.key.def', () => submenu('key', '関数呼び出し一覧', 'この関数を選択に追加', true));
+            await perform('add.key.key.def', () => submenu('key', '関数呼び出し一覧', 'この関数を選択に追加', 1));
             await advance(9);
             await perform('addAll.key.key.def.receiver', () => submenu('key', 'メッセージ送信一覧',
                 'このスクリプトが送信するメッセージ受信スクリプトをすべて選択に追加'));
             await advance(10);
             await perform('clear', clear);
-            await perform('add.def.key', () => submenu('def', '関数の呼び出し元一覧', 'この呼び出し元を選択に追加', true));
+            await perform('add.def.key', () => submenu('def', '関数の呼び出し元一覧', 'この呼び出し元を選択に追加', 1));
             await perform('clear', clear);
-            await perform('addAll.receiver.key', () => submenu('receiver', 'メッセージの送信元一覧',
+            await perform('addAll.def.key.second', () => submenu('def', '関数の呼び出し元一覧',
+                'この関数の呼び出し元をすべて選択に追加'));
+            await perform('clear', clear);
+            await perform('add.receiver.second', () => submenu('receiver', 'メッセージの送信元一覧',
+                'この送信元を選択に追加', 2));
+            await perform('clear', clear);
+            await perform('addAll.receiver.key.second', () => submenu('receiver', 'メッセージの送信元一覧',
                 'このメッセージの送信元をすべて選択に追加'));
         } else {
             await perform('toggle.key', () => toggle('key'));
@@ -189,8 +235,23 @@ async function exercise(unit, interrupt = '') {
             await perform('apply.key.def.receiver', () => button('再配置する').click());
             await advance(10);
             await perform('restore.key.def.receiver', undo);
-            await perform('cancel', async () => {
+            await perform('start.key.def.cloned.receiver', async () => {
                 await layout();
+                await button('すべて選択').click();
+                await button('自動配置を開始').click();
+            });
+            for (const id of ['key', 'def']) {
+                await perform('pin.' + id, async () => {
+                    const b = await panel.locator('[data-live-script="' + id + '"]').boundingBox();
+                    await drag(b.x + 35, b.y + 26, b.x + 78, b.y + 71);
+                });
+            }
+            await perform('unpinAll.key.def', async () => {
+                assert.equal(await panel.locator('[data-pinned]').count(), 2);
+                await button('すべての固定を解除').click();
+                await panel.locator('[data-pinned]').first().waitFor({state: 'detached'});
+            });
+            await perform('cancel', async () => {
                 await button('キャンセル').click();
                 await panel.waitFor({state: 'detached'});
             });

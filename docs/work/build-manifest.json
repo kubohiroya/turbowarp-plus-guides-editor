@@ -27,7 +27,7 @@
   "sources": {
     "scripts/build.ts": "92ae4af63b1ffe125769102d963d3d8cec7906764039a995106958503ae815af",
     "scripts/kamishibai-loader.ts": "8adab786314cb0a186ddaf8ba9c84138942380859516f6890626ef94c29d9949",
-    "scripts/build-dsl-lessons.ts": "8c966be8a12e65dd5d0389f3963cd84289ae67901de43de37a1dda060ae7ca58",
+    "scripts/build-dsl-lessons.ts": "8c7bc748b38edb1b64574eb14b82d53a19538cf6baa2caf33a438f2353d1009c",
     "scripts/lesson-dsl.ts": "1c7a422657a502bf8da380e79f7fc08f63dbdaca9429293c8df0496c2fbe813f",
     "story/course.json": "a5f429a838f77f4b08b20b685db69b927cca213dab76756b2c96d038b564e1b1",
     "story/lessons/chapter_01.k4.yml": "8b62d05f185fc68c8fb3b107fc52d9954e3fe3bf3f5b18a94db92df879e72044",
@@ -40,15 +40,15 @@
     "story/lessons/chapter_08.k4.yml": "07ee2c9bdf06e3e0ce1b16b10d4b45f57abf0f112d663feeccad16e3a7459069",
     "story/lessons/chapter_09.k4.yml": "83a30c2e1554c2ba312c35745dc76392d8b8cf4fb3b7a86409464a182fc69756",
     "story/lessons/chapter_10.k4.yml": "25a2127231d07b7f01935ae8927efd71c9e9f0487c4201635d23181c7aec5da9",
-    "story/lessons/chapter_11.k4.yml": "300aeaf2d7190d511f358e1a13b90ca9d9c0bc52545d8db4c11b59f72037a795",
-    "story/lessons/chapter_11_2.k4.yml": "798847bb6b110b2d1eb0350c082d8edbdda3d3ab1b345c006a97deb6918ce2d3",
-    "story/lessons/chapter_11_3.k4.yml": "1d619d77647bbff0918c6447b709c654f26cd9fde64c85db345507e567768e25",
-    "story/lessons/chapter_11_4.k4.yml": "18323a59aeb9f08e0cf061ccb77cc78b44b84ed482379e804ca70b31d33861fd",
-    "story/lessons/chapter_11_5.k4.yml": "e58afb9d5c37ce8822d23b21617ec65a73ca9106f7c40b562ba547597a78822a",
+    "story/lessons/chapter_11.k4.yml": "efea02c3e0370fb4c630fff9cf870a468c6e0ebfd1db08aded82be99e2271376",
+    "story/lessons/chapter_11_2.k4.yml": "48f5b4ef7445e9d36de391aff32e76fdc79a8e516a3b05b1559994f79c3b9e88",
+    "story/lessons/chapter_11_3.k4.yml": "e4a9676b70b854946dc175b106619520fbb350ad0367dfba4ec36eec1e8ac472",
+    "story/lessons/chapter_11_4.k4.yml": "eb75c94365a825b9641dae7ddd294a56ef8c26e41ccbe9d745ae29fd90602849",
+    "story/lessons/chapter_11_5.k4.yml": "d503ac4773992aa4aafea930ac92cbafd5d47d52edb5276d6e51b4e146727621",
     "story/lessons/chapter_12.k4.yml": "eb906bcf01bb366bea8b4c8169342f507c1a4434ef5f58612fa841771b636c03",
     "story/lessons/chapter_13.k4.yml": "128b1fec13f82fb0970660e828bd0a846b4e0b1c008ad28e72db8633b1e745b4",
     "story/lessons/chapter_14.k4.yml": "553649c29eb83508285350cb5fd766aa0990929fe9978ee89134b1322175889d",
-    "story/lessons/chapter_15.k4.yml": "0b7b931bfb9f4994cbb3091fd7b3acbb48cbd8784122564ea3cf66013e7ea09a",
+    "story/lessons/chapter_15.k4.yml": "662df1bb519595acb9aa2a84e5b62b6b4122d7f1eaca143750d4a1ca5d386ff6",
     "story/lessons/chapter_16.k4.yml": "9bd66fedd4d8dd48b1179cbef68d1dce924a69297e0735b6b944dcb5a2bf485c",
     "story/lessons/chapter_17.k4.yml": "22421bede4b92f536400e669ed4ca3b414efac7e92497967ca10130f98cf2b98",
     "story/lessons/chapter_18.k4.yml": "5fbd82674ca448af25811950d5a8d796a074c40d32b4d8d26afe1a4bcb9d959f",
@@ -282,10 +282,10 @@
     },
     {
       "filename": "chapter_11-4.0.sb3",
-      "bytes": 86365,
-      "sha256": "86bf09c9d52d9eeb3886355ff39cea65996eb6ffe5861c3e9e04102b01499aa6",
+      "bytes": 86970,
+      "sha256": "806be99b89c0e626cba99980dae0c316106f68a05c64055e84f7a8ede546ff01",
       "source": "story/lessons/chapter_11.k4.yml",
-      "sourceSha256": "300aeaf2d7190d511f358e1a13b90ca9d9c0bc52545d8db4c11b59f72037a795",
+      "sourceSha256": "efea02c3e0370fb4c630fff9cf870a468c6e0ebfd1db08aded82be99e2271376",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -295,48 +295,50 @@
         "Moko",
         "Heading"
       ],
-      "operationWaits": 7
+      "operationWaits": 9
     },
     {
       "filename": "chapter_11_2-4.0.sb3",
-      "bytes": 85677,
-      "sha256": "2b5ceb073a0595d12b8821a9f28a94c871ebf12238c89c6e24ce90af204dfb28",
+      "bytes": 86820,
+      "sha256": "704cd80975c866bb9e176590cf18302aa9d1d0f7e1d7bdb90fd14946de73e96d",
       "source": "story/lessons/chapter_11_2.k4.yml",
-      "sourceSha256": "798847bb6b110b2d1eb0350c082d8edbdda3d3ab1b345c006a97deb6918ce2d3",
+      "sourceSha256": "48f5b4ef7445e9d36de391aff32e76fdc79a8e516a3b05b1559994f79c3b9e88",
       "sections": 4,
       "speeches": 11,
       "targets": [
         "Stage",
         "配置練習",
+        "練習相手",
         "Pura",
         "Moko",
         "Heading"
       ],
-      "operationWaits": 4
+      "operationWaits": 8
     },
     {
       "filename": "chapter_11_3-4.0.sb3",
-      "bytes": 86047,
-      "sha256": "a26db5f3154ec34c774986b0eb8835669e05116e1301b71a77a38aeaf4117f45",
+      "bytes": 86422,
+      "sha256": "e896c690a63da4414bfc589bb076c70e624352eccef8f741f0e86434945a43c1",
       "source": "story/lessons/chapter_11_3.k4.yml",
-      "sourceSha256": "1d619d77647bbff0918c6447b709c654f26cd9fde64c85db345507e567768e25",
+      "sourceSha256": "e4a9676b70b854946dc175b106619520fbb350ad0367dfba4ec36eec1e8ac472",
       "sections": 4,
       "speeches": 11,
       "targets": [
         "Stage",
         "配置練習",
+        "練習相手",
         "Pura",
         "Moko",
         "Heading"
       ],
-      "operationWaits": 5
+      "operationWaits": 6
     },
     {
       "filename": "chapter_11_4-4.0.sb3",
-      "bytes": 86298,
-      "sha256": "3285326a6e38b9cd1e3fd257bda3c0af331cfe33430606e90122af5dfffce738",
+      "bytes": 87172,
+      "sha256": "bed5d3071194f66f626f7c6b8eb32e20a2957f8637a16cd09550f39e73f94f4e",
       "source": "story/lessons/chapter_11_4.k4.yml",
-      "sourceSha256": "18323a59aeb9f08e0cf061ccb77cc78b44b84ed482379e804ca70b31d33861fd",
+      "sourceSha256": "eb75c94365a825b9641dae7ddd294a56ef8c26e41ccbe9d745ae29fd90602849",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -346,14 +348,14 @@
         "Moko",
         "Heading"
       ],
-      "operationWaits": 7
+      "operationWaits": 11
     },
     {
       "filename": "chapter_11_5-4.0.sb3",
-      "bytes": 87043,
-      "sha256": "bbecf622b644391e8df0ca20264b72a75dcc80e157dfa1bdaa1ba765978470e1",
+      "bytes": 88089,
+      "sha256": "ac4b121a443f37db38d8526cb57da203fe6a1d453ea06d40f5d2035fb700a428",
       "source": "story/lessons/chapter_11_5.k4.yml",
-      "sourceSha256": "e58afb9d5c37ce8822d23b21617ec65a73ca9106f7c40b562ba547597a78822a",
+      "sourceSha256": "d503ac4773992aa4aafea930ac92cbafd5d47d52edb5276d6e51b4e146727621",
       "sections": 4,
       "speeches": 11,
       "targets": [
@@ -363,7 +365,7 @@
         "Moko",
         "Heading"
       ],
-      "operationWaits": 10
+      "operationWaits": 14
     },
     {
       "filename": "chapter_12-4.0.sb3",
@@ -418,10 +420,10 @@
     },
     {
       "filename": "chapter_15-4.0.sb3",
-      "bytes": 83299,
-      "sha256": "9c041695ccd803361ef541d018e135180db794183a7a2b6a8a786ef391781064",
+      "bytes": 83265,
+      "sha256": "a5758496817dcbbf66c05938680c465946a6be704801d37329924dc1278854ca",
       "source": "story/lessons/chapter_15.k4.yml",
-      "sourceSha256": "0b7b931bfb9f4994cbb3091fd7b3acbb48cbd8784122564ea3cf66013e7ea09a",
+      "sourceSha256": "662df1bb519595acb9aa2a84e5b62b6b4122d7f1eaca143750d4a1ca5d386ff6",
       "sections": 4,
       "speeches": 11,
       "targets": [

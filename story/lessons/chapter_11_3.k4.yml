@@ -22,8 +22,8 @@ variables:
   summary: 矢印の両端に移動し、Escで出発した位置に戻れます。
   motivation_title: 動機
   feature_title: 機能
-  practice_title: 使い方
-  more_title: 補足
+  practice_title: 基本練習
+  more_title: 応用練習
 scenes:
   motivation:
     # 1 動機
@@ -81,7 +81,7 @@ scenes:
         waitFor: advance
     - goto: practice
   practice:
-    # 3 使い方
+    # 3 基本練習
     - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
@@ -106,13 +106,13 @@ scenes:
         styles: [moko]
         anchor: try
         point: {block: send}
-        text: 今度は黄色い「星の準備を送る」から「メッセージの受信先へジャンプ」。受け取る側の先頭から「メッセージの送信元へジャンプ」を試すね。
+        text: 今度は黄色い「星の準備を送る」から「メッセージの受信先へジャンプ」。まず「配置練習」を選んで、受け取る側の先頭から「メッセージの送信元へジャンプ」を試すね。
         waitFor: advance
     - broadcastMessageAndWait: 受信先への移動を待つ
     - broadcastMessageAndWait: 送信元への移動を待つ
     - goto: more
   more:
-    # 4 補足
+    # 4 応用練習
     - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
@@ -121,13 +121,14 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: Escで戻るのは次の操作がEscのときだけだよ。クリックやスクロールの後は戻れないよ。矢印がないときや描画が遅いときは直接移動するよ。
+        text: 同じ送信ブロックから今度は「練習相手」へジャンプ。すぐEscで戻ったら、右上の「実行画面」タブを開いて続けよう。
         waitFor: advance
+    - broadcastMessageAndWait: 別のスプライトへの移動を待つ
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 往復しても、ブロックの場所は変わっていないね。動いたのは画面のほうだ！
+        text: 同じ「星の準備」でも、受信するスプライトを選べるね。矢印が見えないときも、移動先のスプライト名で確かめられるよ。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -22,8 +22,8 @@ variables:
   summary: 離れた二つを選び、範囲を指定して追加や解除ができます。
   motivation_title: 動機
   feature_title: 機能
-  practice_title: 使い方
-  more_title: 補足
+  practice_title: 基本練習
+  more_title: 応用練習
 scenes:
   motivation:
     # 1 動機
@@ -80,7 +80,7 @@ scenes:
         waitFor: advance
     - goto: practice
   practice:
-    # 3 使い方
+    # 3 基本練習
     - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
@@ -112,7 +112,7 @@ scenes:
     - broadcastMessageAndWait: 左列の範囲選択を待つ
     - goto: more
   more:
-    # 4 補足
+    # 4 応用練習
     - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
@@ -121,14 +121,16 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 二つをまとめて選べたね。次は左下だけを外してみよう。
+        text: 二本のうち左下だけを外そう。次はEscで残りを解除して、右下の一本だけを選んでみよう。
         waitFor: advance
     - broadcastMessageAndWait: 左下の除外を待つ
+    - broadcastMessageAndWait: Escによる選択解除を待つ
+    - broadcastMessageAndWait: 解除後の受信スクリプトの選択を待つ
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 青い輪郭が一つ残った！　最後に背景をクリックすると全部消えるね。
+        text: 青い輪郭が右下だけに付いたね。一本だけ外すときはもう一度クリック、全部外すときはEscだ！
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -163,11 +163,11 @@ test('all five free layout units wait for the expected gestures in script order'
             return [wait.action.split('.')[0].slice('event:'.length)];
         })).join(' '));
     assert.deepEqual(gestures, [
-        'toggle toggle toggle toggle clear marquee exclude',
-        'hover toggle move restore',
-        'back jump jump jump jump',
-        'toggle add addAll clear add clear addAll',
-        'toggle neighbors start pin unpin pause resume apply restore cancel'
+        'toggle toggle toggle toggle clear marquee exclude escape toggle',
+        'hover toggle move restore clear toggle toggle copy',
+        'back jump jump jump jump jumpAcross',
+        'toggle add addAll clear add clear addAll clear add clear addAll',
+        'toggle neighbors start pin unpin pause resume apply restore start pin pin unpinAll cancel'
     ]);
 });
 
@@ -175,7 +175,7 @@ test('free layout help explains the navigation exception, retries and restart at
     if (course.id !== 'intro') return;
     const html = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
     const help = html.split('<section id="layout-practice">')[1].split('</section>')[0];
-    for (const text of ['右矢印', '下矢印', 'やってみよう', 'もう一度試そう', '×', 'もう一度開いて']) {
+    for (const text of ['基本練習', '応用練習', '練習相手', '右矢印', '下矢印', 'やってみよう', 'もう一度試そう', '×', 'もう一度開いて']) {
         assert.ok(help.includes(text), text);
     }
     assert.equal(html.match(/href="#layout-practice"/g)?.length, 5);
@@ -338,7 +338,15 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
                 continue;
             }
             const [operation, ...ids] = action.split('.');
-            assert.match(operation, /^event:(toggle|clear|marquee|exclude|hover|move|restore|back|jump|add|addAll|neighbors|start|pin|unpin|pause|resume|apply|cancel)$/);
+            assert.match(operation, /^event:(toggle|clear|marquee|exclude|hover|move|restore|back|jump|add|addAll|neighbors|start|pin|unpin|pause|resume|apply|cancel|escape|copy|jumpAcross|unpinAll)$/);
+            if (operation === 'event:copy') {
+                const sprite = ids.shift();
+                assert.ok(project.targets.slice(2).some((t: any) => t.name === sprite), action);
+            }
+            if (operation === 'event:jumpAcross') {
+                const receiver = ids.pop();
+                assert.ok(project.targets.slice(2).some((t: any) => t.blocks[receiver]?.topLevel), action);
+            }
             for (const id of ids) assert.ok(project.targets[1].blocks[id], action);
         }
         assert.equal(project.extensionURLs?.kubohiroyakamishibai4, undefined);
@@ -483,7 +491,7 @@ test('transfer tasks and observations belong to the intended lesson', async () =
     }
 });
 
-test('free layout practice preserves existing chapter links and the four scripts used in the demos', async () => {
+test('free layout practice preserves existing chapter links and the scripts used in the demos', async () => {
     if (course.id !== 'intro') return;
     const index = (await readJSON('docs/talk-lessons/index.json')).lessons;
     const numbers = index.map((item: any, i: number) => String(item.number ?? i + 1));
@@ -499,8 +507,24 @@ test('free layout practice preserves existing chapter links and the four scripts
         const caption = guide.split('id="demo-' + clip + '">')[1].split('</figcaption>')[0];
         assert.ok(caption.includes('href="../../talk-lessons/index.html#chapter-' + number + '"'));
         const files = unzipSync(await readFile(path.join(root, 'docs/work', id + '-4.0.sb3')));
-        const {blocks} = JSON.parse(strFromU8(files['project.json'])).targets[1];
-        assert.deepEqual(Object.keys(blocks).filter(key => blocks[key].topLevel).sort(), ['cloned', 'def', 'key', 'receiver']);
+        const {targets} = JSON.parse(strFromU8(files['project.json']));
+        const {blocks} = targets[1];
+        const partner = targets.find((sprite: any) => sprite.name === '練習相手');
+        if (number === '11-2') assert.deepEqual(partner.blocks, {});
+        else if (number === '11-3') {
+            assert.deepEqual(partner.blocks.partner.fields, blocks.receiver.fields);
+            assert.equal(partner.blocks['partner-hide'].parent, 'partner');
+        } else assert.equal(partner, undefined);
+        const roots = ['cloned', 'def', 'key', 'receiver'];
+        if (number === '11-4') {
+            roots.push('second');
+            assert.equal(blocks.second.next, 'second-call');
+            assert.notEqual(blocks.second.fields.KEY_OPTION[0], blocks.key.fields.KEY_OPTION[0]);
+            assert.equal(blocks['second-call'].mutation.proccode, blocks.call.mutation.proccode);
+            assert.equal(blocks['second-call'].next, 'second-send');
+            assert.deepEqual(blocks['second-send'].inputs, blocks.send.inputs);
+        }
+        assert.deepEqual(Object.keys(blocks).filter(key => blocks[key].topLevel).sort(), roots);
         assert.equal(blocks.key.next, 'position');
         assert.equal(blocks.position.next, 'call');
         assert.equal(blocks.call.next, 'send');
@@ -508,6 +532,7 @@ test('free layout practice preserves existing chapter links and the four scripts
         assert.deepEqual(blocks.send.inputs.BROADCAST_INPUT[1].slice(1), blocks.receiver.fields.BROADCAST_OPTION);
         assert.ok(blocks.key.x < blocks.def.x && blocks.key.y < blocks.cloned.y && blocks.def.y < blocks.receiver.y);
     }
+    clips.push('hat', 'copy', 'reverse', 'sources', 'unlock');
     for (const lang of ['', 'en']) {
         const file = lang ? 'index.en.html' : 'index.html';
         const html = await readFile(path.join(root, 'docs/features/blocks', file), 'utf8');

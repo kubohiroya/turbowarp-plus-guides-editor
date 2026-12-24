@@ -22,8 +22,8 @@ variables:
   summary: 途中のブロックから、つながりと間隔を保って移動できます。
   motivation_title: 動機
   feature_title: 機能
-  practice_title: 使い方
-  more_title: 補足
+  practice_title: 基本練習
+  more_title: 応用練習
 scenes:
   motivation:
     # 1 動機
@@ -81,7 +81,7 @@ scenes:
         waitFor: advance
     - goto: practice
   practice:
-    # 3 使い方
+    # 3 基本練習
     - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
@@ -110,7 +110,7 @@ scenes:
         waitFor: advance
     - goto: more
   more:
-    # 4 補足
+    # 4 応用練習
     - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
@@ -119,14 +119,18 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 「編集」の「元に戻す」で、二つが一度で元の位置に戻るか確かめよう。
+        text: 「編集」の「元に戻す」で二本を戻そう。今度は下の二本を選んで、左の「練習相手」にコピーしてみよう。
         waitFor: advance
     - broadcastMessageAndWait: 二つの移動の取り消しを待つ
+    - broadcastMessageAndWait: コピー前の選択解除を待つ
+    - broadcastMessageAndWait: コピーする左下の選択を待つ
+    - broadcastMessageAndWait: コピーする右下の追加を待つ
+    - broadcastMessageAndWait: 二本のコピーを待つ
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 二つの間隔はそのまま！　Shiftを押したままでも、背景から始めると選択になるんだね。
+        text: 「練習相手」に二本増えたね！　元の「配置練習」には四本が残っているよ。コピー先を開いたら「実行画面」タブから戻れるよ。
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
