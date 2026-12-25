@@ -41,6 +41,9 @@
 <li><a href="#stage-menu">4.3 実行画面の表示メニュー</a></li>
 <li><a href="#dock">4.4 実行画面を作業領域や別ウィンドウに移す</a></li>
 <li><a href="#ime-keys">4.5 日本語入力を有効にしたままキーで操作する</a></li>
+<li><a href="#stage-settings">4.6 ステージの大きさを設定し、端末で見え方を確かめる</a></li>
+<li class="subsection"><a href="#device-preview">端末プレビューで見え方を確かめる</a></li>
+<li class="subsection"><a href="#stage-size-blocks">「ステージサイズ」のブロックで配置を合わせる</a></li>
 </ol>
 </nav>
 
@@ -86,6 +89,7 @@
 
 <p>表示メニューの「<a href="../testing/#run">テスト実行画面を開く</a>」から、作品の<a class="term" data-glossary href="../../glossary.html#term-test" title="索引：テスト">テスト</a>を専用の画面で実行できます。</p>
 
+<p>「<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>設定…」と「端末プレビュー…」は<a href="#stage-settings">4.6</a>で説明しています。</p>
 </section>
 
 <section id="dock">
@@ -104,6 +108,19 @@
 
 <p><a class="term" data-glossary href="../../glossary.html#term-run-screen" title="索引：実行画面">実行画面</a>でキーを使う作品では、日本語<dfn data-glossary id="dfn-ime"><a class="term" data-glossary href="../../glossary.html#term-ime" title="索引：IME">IME</a></dfn>が有効でも、ブラウザーが物理キーの情報を渡せる場合は、英字・数字・スペース・矢印などを<a class="term" data-glossary href="../../glossary.html#term-scratch" title="索引：Scratch">Scratch</a>のキー入力として扱います。「aキーが押されたとき」や「スペースキーが押された」のために、毎回IMEを切り替える手間を減らせます。</p>
 <p>検索欄、<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>の<a class="term" data-glossary href="../../glossary.html#term-argument" title="索引：引数">引数</a>、文書などの文字入力中は、その入力を優先します。入力欄から<a class="term" data-glossary href="../../glossary.html#term-focus" title="索引：フォーカス">フォーカス</a>を外して作品を操作してください。物理キーの情報がない環境や、OS・ブラウザーが先に処理するキーまで補う機能ではありません。ブロックの数値欄で全角数字を半角にする処理とは別です（<a href="../blocks/#palette">文字・数値の引数</a>）。</p>
+</section>
+
+<section id="stage-settings">
+
+<h2>4.6 ステージの大きさを設定し、端末で見え方を確かめる</h2>
+
+<p>「<a class="term" data-glossary href="../../glossary.html#term-run-screen" title="索引：実行画面">実行画面</a>の開き方」または「実行画面の表示」のメニューから「<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>設定…」を選びます。設定は「適用」を押すと作品に記録されます。座標の原点は、大きさを変えても中央です。</p>
+<table><thead><tr><th>項目</th><th>選べる内容</th></tr></thead><tbody><tr><td>ステージ</td><td>4:3、16:9、16:10、1:1、3:4、9:16の決まった大きさと、「カスタム」「レスポンシブ」</td></tr><tr><td>基準（レスポンシブのとき）</td><td>画面の形に合わせてステージの大きさを変えるときの決め方。「短辺を固定」「高さを固定」「幅を固定」「基準領域を保証」</td></tr><tr><td>画面への表示（レスポンシブ以外）</td><td>「全体を表示」「画面を埋める」「引き伸ばす」</td></tr><tr><td><a class="term" data-glossary href="../../glossary.html#term-backdrop" title="索引：背景">背景</a></td><td>「元の大きさ」「全体を表示」「画面を埋める」「繰り返し」</td></tr></tbody></table>
+<figure class="guide-detail"><a href="../images/stage-settings-current.png"><img src="../images/stage-settings-current.png" width="442" height="438" alt="ステージ設定。ステージはレスポンシブ、基準は短辺を固定、基準の幅は480、高さは360、背景は元の大きさ。" loading="lazy"></a><figcaption>「レスポンシブ」を選んだところ。</figcaption></figure>
+<h3 id="device-preview">端末プレビューで見え方を確かめる</h3>
+<p>同じメニューの「端末プレビュー…」では、PC、タブレット、スマートフォンの縦横比を選べます。「↻ 縦横を回転」で向きを変え、「基準領域を表示」で基準の範囲を示します。プレビューは作品に保存されません。「自動」を選ぶと元の表示に戻ります。</p>
+<h3 id="stage-size-blocks">「ステージサイズ」のブロックで配置を合わせる</h3>
+<p><a class="term" data-glossary href="../../glossary.html#term-palette" title="索引：パレット（ブロックパレット）">パレット</a>の「<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>サイズ」には、大きさや向きが変わったときに始まる<a class="term" data-glossary href="../../glossary.html#term-hat-block" title="索引：ハット（ハットブロック）">ハットブロック</a>、ステージの幅・高さ・縦横比・端の位置を返す<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>、向きを調べるブロックがあります。「ステージの右上からx -20 y -20の位置へ行く」のように使うと、大きさが変わっても<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>を端に合わせられます。</p>
 </section>
 <nav class="pager" aria-label="前後のページ">
 <a class="prev" href="../sprites/"><small>前のページ</small>3. スプライトとステージを編集する</a>

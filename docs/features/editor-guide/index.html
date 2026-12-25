@@ -32,11 +32,16 @@
 </ul>
 <p><a href="../feature-map/">機能索引と利用条件</a></p>
 </nav>
-<nav class="page-toc" aria-label="このページの目次"><ol><li><a href="#try">14.1 ガイド付き作品を開いて試す</a></li>
+<nav class="page-toc" aria-label="このページの目次"><ol>
+<li><a href="#try">14.1 ガイド付き作品を開いて試す</a></li>
 <li><a href="#targets">14.2 座標の代わりに場所の名前を選ぶ</a></li>
 <li><a href="#blocks">14.3 案内を表示し、操作を待つ</a></li>
 <li><a href="#results">14.4 完了・中断・利用不可を分けて場面を進める</a></li>
-<li><a href="#editing">14.5 編集・デバッガー・保存・Gitと併用する</a></li><li><a href="#next-lesson">14.6 次の教材へのボタンを表示する</a></li><li><a href="#talk-lesson">14.7 会話を読み、とびだすガイドを使う</a></li></ol></nav>
+<li><a href="#editing">14.5 編集・デバッガー・保存・Gitと併用する</a></li>
+<li><a href="#next-lesson">14.6 次の教材へのボタンを表示する</a></li>
+<li><a href="#talk-lesson">14.7 会話を読み、とびだすガイドを使う</a></li>
+<li><a href="#tour-link">14.8 操作の案内をリンクで再生する</a></li>
+</ol></nav>
 <section id="try"><h2>14.1 ガイド付き作品を開いて試す</h2>
 
 <p>組み込みの<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>「Plus Editor 案内」は、作品からエディターの操作場所を示す機能です。ガイド付き作品を開くと、その作品が案内を呼び出したときに表示します。エディターを開いただけで、ツアーが自動的に始まる機能ではありません。</p>
@@ -90,6 +95,17 @@
 <section id="talk-lesson"><h2>14.7 会話を読み、とびだすガイドを使う</h2>
 <p>単元専用の作品を開くと、<a class="term" data-glossary href="../../glossary.html#term-run-screen" title="索引：実行画面">実行画面</a>にプラとモコの会話が表示されます。<a class="term" data-glossary href="../../glossary.html#term-green-flag" title="索引：緑の旗">緑の旗</a>と同じ行の右端にある「<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>」で作品を表示し、同じ位置の「会話に戻る」でチャットを読み返せます。操作待ちの間も切り替えられます。表示を変えても課題は完了しません。</p>
 <p>操作練習のある単元では、プラとモコが自動で操作場所へ移動することがあります。「やってみよう」が出たら、指定した操作を終えるまで会話は待ちます。案内を閉じて練習を中断したときは、単元を最初から開き直せます。</p><p>「今の作品で会話ガイドを開く」を選んだ場合の講座画面は、タイトルと「<dfn data-glossary id="dfn-popout-guide"><a class="term" data-glossary href="../../glossary.html#term-popout-guide" title="索引：とびだすガイド">とびだすガイド</a></dfn>」のチェックボックス、概要、四つのセクション、スクロールできる会話、前・次ボタンで構成します。セクションは「動機→機能→使い方→補足」です。講座の移動ボタンに<a class="term" data-glossary href="../../glossary.html#term-focus" title="索引：フォーカス">フォーカス</a>があるとき、左右キーでアクション、上下キーでセクションを移動できます。入力欄と会話のスクロールは通常どおり操作します。</p><p>とびだすガイドをオンにすると、現在の Plus Editor に実際の練習用<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>を追加・選択し、その後にプラとモコが実際の操作場所の近くへ現れます。オフにするとエディタ上の案内を消し、会話・練習用<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>・編集内容は残します。作品全体を置き換える操作ではありません。同じ講座を開いている間は、オン・オフでスプライトを重複追加しません。</p><p>必要なパネルがない場合や追加に失敗した場合は、会話欄に理由を表示します。説明を読んだだけで実操作が成功したとは判定しません。過去の会話を読んでいる間は、新しい発話が増えても閲覧位置を保ちます。「会話の末尾へ」で最後に戻れます。会話<a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>は講座画面を開いている間の記録で、<a class="term" data-glossary href="../../glossary.html#term-sb3" title="索引：SB3">SB3</a>には保存しません。</p><p><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p><p><a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a>やバイブコーディングなどの専門講座も同じ<dfn data-glossary id="dfn-conversation-view"><a class="term" data-glossary href="../../glossary.html#term-conversation-view" title="索引：会話画面">会話画面</a></dfn>で開きます。各単元の初期コードは独立しています。練習用の<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>と<a class="term" data-glossary href="../../glossary.html#term-list" title="索引：リスト">リスト</a>は<a class="term" data-glossary href="../../glossary.html#term-sprite-variable" title="索引：スプライト変数（スプライト専用の変数）">スプライト専用</a>とし、<a class="term" data-glossary href="../../glossary.html#term-message" title="索引：メッセージ（送る・受け取る）">メッセージ</a>を使う教材には講座ごとの<dfn data-glossary id="dfn-identifier"><a class="term" data-glossary href="../../glossary.html#term-identifier" title="索引：識別子">識別子</a></dfn>を付けて、既存作品の同名の送受信と混ざらないようにします。実際のGit操作やアカウント接続、JavaScript<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>の読み込みには、それぞれの準備と確認が必要です。</p><p><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a></p><!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Fwork%2Fchapter_01-4.0.sb3">プラとモコの講座「プラとモコと講座の進め方」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-01">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_01.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_01-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Ftalk-lessons%2Fchapter_01.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
+
+<section id="tour-link">
+
+<h2>14.8 操作の案内をリンクで再生する</h2>
+
+<p>会話と操作の順番を<a class="term" data-glossary href="../../glossary.html#term-lesson-script" title="索引：台本">台本</a>に書き、エディターのURLに付けると、作品を開いた人に操作の案内を見せられます。案内の台本を自分で作る人向けの内容です。</p>
+<table><thead><tr><th>URLの指定</th><th>内容</th></tr></thead><tbody><tr><td><code>tour_url</code></td><td>台本のテキストファイルのURL</td></tr><tr><td><code>tour</code></td><td>圧縮した台本そのもの。<code>tour_url</code> と両方あるときは、こちらを使います。</td></tr><tr><td><code>tour_mode=together</code></td><td>入力とクリックを、見ている人が行います。指定しなければ自動で進みます。</td></tr><tr><td><code>tour_from</code></td><td>台本に付けた印の名前。そこまでの操作を済ませてから始めます。</td></tr></tbody></table>
+<p>自動で再生したあとは、「自分でやってみる」で同じ操作を試せます。途中でやめるときは「案内を終える」を押します。<a class="term" data-glossary href="../../glossary.html#term-green-flag" title="索引：緑の旗">緑の旗</a>は自動では押されません。</p>
+<p>リンクは誰でも作れます。エディターと同じサイトにある台本と作品でなければ、「公式ではない案内です」と<a class="term" data-glossary href="../../glossary.html#term-distribution-origin" title="索引：配信元">配信元</a>が表示され、「案内を始める」を押すまで始まりません。知らない人のリンクでは、配信元を確かめてください。</p>
+<p>台本の書き方は<a href="https://github.com/kubohiroya/turbowarp-plus-editor-guide/blob/main/README.ja.md">エディター案内パッケージの説明</a>を参照してください。</p>
+</section>
 <nav class="pager" aria-label="前後のページ"><a class="prev" href="../testing/"><small>前のページ</small>13. テストを書いて作品の動作を確かめる</a>
 <a class="next" href="../pair/"><small>次のページ</small>15. 二人で作業し、アカウントを管理する</a>
 </nav>

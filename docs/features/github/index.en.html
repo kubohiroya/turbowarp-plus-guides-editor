@@ -45,6 +45,7 @@
 <li><a href="#edit">12.5 Edit and save the project</a></li>
 <li><a href="#commit">12.6 Review changes and commit locally</a></li>
 <li class="subsection"><a href="#commit-author">Set the commit author</a></li>
+<li class="subsection"><a href="#save-and-commit">Save and commit in one go</a></li>
 <li><a href="#push">12.7 Send to GitHub (push)</a></li>
 <li class="subsection"><a href="#push-without-connection">Push and pull when Plus Editor cannot connect to GitHub</a></li>
 <li><a href="#pull-request">12.8 Create a pull request</a></li>
@@ -182,6 +183,11 @@
 git config --local user.email "you@example.com"</code></pre>
 <p><a href="../git/index.en.html#local-git">Check changes and history with local Git</a> · <a href="../git/index.en.html#block-diff">Compare project changes as blocks</a></p>
 
+<h3 id="save-and-commit">Save and commit in one go</h3>
+<p>To commit only the project, choose “File” → “Save and Commit…”. This is available when you have opened a project folder with a repository.</p>
+<ol><li>Press “Save and review changes” to save the project and list the files to commit.</li><li>Enter a “Commit message” and press “Commit”.</li></ol>
+<p>Results remain at the bottom of the dialog. Use “Retry” if a commit fails. Files outside the project, such as a README, are not included; commit those in Local Git.</p>
+<p>After committing, you can choose “Create or view PR”. If your GitHub connection supports it, set the pull request text, a related issue, a parent pull request and whether to “Merge after CI and review”. See <a href="#pull-request">12.8</a> for the usual steps.</p>
 </section>
 
 <section id="push">
@@ -284,7 +290,7 @@ git config --local user.email "you@example.com"</code></pre>
 <h2>12.11 When you hit a conflict or get stuck</h2>
 
 <p>A project's blocks and sprite settings are all in one <code>project.source.json</code>. If two branches change nearby parts of the same sprite, the pull request may show "This branch has conflicts". While a Git merge is in progress, the editor does not commit or switch branches.</p>
-<ul><li><strong>Avoid conflicts.</strong> Keep pull requests small and merge them early. When working at the same time, split up which sprites each person works on.</li><li><strong>Redo the change if they conflict.</strong> Create a new branch from the latest <code>main</code> and make the same change again in the editor. You can carry scripts over to the new branch's project by copying and pasting them or exporting them as .blocks3 (see <a href="../reuse/index.en.html#transfer">9.1</a>). Create a new pull request and close the old one.</li><li><strong>Fix the JSON directly.</strong> If you are used to Git, bring in <code>main</code> from the command line, resolve the conflicts in <code>project.source.json</code>, and then check it with <code>sb3-toolchain check project</code>.</li></ul>
+<ul><li><strong>Avoid conflicts.</strong> Keep pull requests small and merge them early. When working at the same time, split up which sprites each person works on.</li><li><strong>Use a merge plan.</strong> Open the branch you want to merge into, choose “Merge plans” in Local Git and select which version to keep for each conflict. You can try the result before merging (<a href="../git/index.en.html#merge-plan">Resolve conflicts with a merge plan</a>).</li><li><strong>Or redo the change.</strong> Create a new branch from the latest <code>main</code> and make the same change again in the editor. You can carry scripts over to the new branch's project by copying and pasting them or exporting them as .blocks3 (see <a href="../reuse/index.en.html#transfer">9.1</a>). Create a new pull request and close the old one.</li><li><strong>Fix the JSON directly.</strong> If you are used to Git, bring in <code>main</code> from the command line, resolve the conflicts in <code>project.source.json</code>, and then check it with <code>sb3-toolchain check project</code>.</li></ul>
 <div class="table-scroll" role="region" aria-label="Common messages and what to do" tabindex="0">
 <table><caption>Common messages and what to do</caption><thead><tr><th scope="col">Message or situation</th><th scope="col">What to do</th></tr></thead><tbody>
 <tr><th scope="row">You cannot switch branches</th><td>Stop the project, save your edits, and commit them (or undo them), then switch</td></tr>

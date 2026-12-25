@@ -40,8 +40,10 @@
 <li><a href="#sprite-tabs">3.2 Sprite tabs and the editor panel icons</a></li>
 <li><a href="#functions">3.3 List hats and functions and see their calls</a></li>
 <li class="subsection"><a href="#call-graph">See which function calls which</a></li>
+<li class="subsection"><a href="#pure-functions">Recognize pure functions</a></li>
 <li><a href="#media-panes">3.4 Edit costumes and sounds</a></li>
 <li><a href="#variable-pane">3.5 Edit properties, variables and lists</a></li>
+<li class="subsection"><a href="#actor-switch">Choose a clone by actor name</a></li>
 <li><a href="#messages">3.6 Check who sends and receives messages</a></li>
 <li><a href="#backdrop">3.7 Edit the Stage</a></li>
 <li><a href="#variable-merge">3.8 Merge variables and lists and change their scope</a></li>
@@ -89,6 +91,9 @@
 <figure><a href="../images/en/call-graph-current.png"><img src="../images/en/call-graph-current.png" width="1440" height="1000" alt="Calls. A solid arrow links the flag script to prepare scene. Two dashed arrows link it to the script receiving ready: an ordinary broadcast and a broadcast that waits." loading="lazy"></a><figcaption>Calls. A solid arrow links the flag script to prepare scene. Two dashed arrows link it to the script receiving ready: an ordinary broadcast and a broadcast that waits.</figcaption></figure>
 <p>Point at a box to highlight the arrows connected to it. Click the box of a function or hat of the open sprite or the Stage to open that function or script in the code area on the right. The buttons at the bottom of the toolbar on the left switch the flow between "Left to right (LR)" and "Top to bottom (TD)", and the buttons at the bottom right zoom in and out. You can also add a function with "+ Add a new function" at the bottom left.</p>
 
+<h3 id="pure-functions">Recognize pure functions</h3>
+<p>A green check may appear on a function definition and its calls. It means the editor has confirmed a “pure function”: the same arguments give the same result, and the function does not change things such as variables or appearance.</p>
+<p>The check appears when the function uses only calculations, conditions, counted loops, return blocks and other pure functions. Functions that read or write variables or use motion, looks or random numbers do not get one. A missing check does not mean something is wrong.</p>
 </section>
 
 <section id="media-panes">
@@ -130,6 +135,8 @@
 <p>When the Temporary Variables extension is loaded or its blocks are used, a "Thread Variables" table is added below the variable list. The Stage's "Global Variables" also gets a "Runtime Variables" table. The tables list the variables whose names are written as fixed text in the code, with the functions that set them ("Defined in"). For runtime variables, the functions that read them ("Read in") and that change them ("Changed in") are also listed, with counts.</p>
 <p>Values appear in the "Value" column while the project is paused with the debugger. Each thread variable value shows which sprite (or clone) and which thread it belongs to. Click a function name or a hat picture to show that function or script in the middle of the code.</p>
 
+<h3 id="actor-switch">Choose a clone by actor name</h3>
+<p>If clones store a name in the sprite's own <code>actorName</code> variable, a “Choose an actor…” list replaces the clone numbers. Use it to inspect a role by name in projects, such as kamishibai stories, that play several roles with clones of one sprite. Clones with the same name also show their numbers.</p>
 </section>
 
 <section id="messages">

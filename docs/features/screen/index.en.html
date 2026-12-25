@@ -49,6 +49,7 @@
 <li><a href="#pair-programming">2.7 Work in a pair and choose an account</a></li>
 <li><a href="#ai-project-edit">2.8 Ask AI to edit a project and check the changes</a></li>
 <li><a href="#code-menu">2.9 Use the Code menu</a></li>
+<li class="subsection"><a href="#delete-unused">Remove unattached blocks and unused variables</a></li>
 <li><a href="#data-inspector">2.10 Trace an array in the Data Structure Inspector</a></li>
 </ol>
 </nav>
@@ -105,6 +106,7 @@
 <tr><th scope="row">Open from Another Location → Open Remote Git Repository…</th><td>Downloads a project repository from GitHub, saves it to a folder on this device or in the browser, and opens it. Git is bound to that repository. Appears only in an editor with a GitHub connection</td><td><a href="../git/index.en.html#open-remote">"Open a remote Git repository"</a></td></tr>
 <tr><th scope="row">Save Project</th><td>Saves the whole current project over the SB3 or project folder you opened. Without one, asks where to save and keeps saving there</td><td><a href="../save/index.en.html#save">"Choose between Save and Save a Copy"</a></td></tr>
 <tr><th scope="row">Save a Copy of the Project…</th><td>Makes a copy of the project with the name, location and storage format you choose. The project you are editing and where it is saved stay the same</td><td><a href="../save/index.en.html#save">"Choose between Save and Save a Copy"</a></td></tr>
+<tr><th scope="row">Save and Commit…</th><td>Saves the project, lets you review the changes and commits them. Available when a project folder with a repository is open</td><td><a href="../github/index.en.html#save-and-commit">"Save and commit in one go"</a></td></tr>
 <tr><th scope="row">Export and Publish → Export…</th><td>Makes files for running and distributing the project</td><td><a href="../save/index.en.html#packager">"Export a project as a single HTML file"</a></td></tr>
 <tr><th scope="row">Export and Publish → Releases…</th><td>Opens a dialog that combines publishing an npm package, creating a GitHub revision tag and publishing HTML to GitHub Pages</td><td><a href="../github/index.en.html#release">"Release and distribute"</a>, <a href="../save/index.en.html#packager">"Export a project as a single HTML file"</a></td></tr>
 <tr><th scope="row">Project Settings → Project Properties</th><td>Fills in the title, URI, author, save name and so on, and opens the project diagnostics</td><td><a href="../save/index.en.html#project-properties">"Record project information in the SB3"</a>, <a href="../save/index.en.html#project-uri">"Set the project URI to keep caches separate"</a>, <a href="../open/index.en.html#project-diagnostics">"Read the diagnostics when a project will not open"</a></td></tr>
@@ -198,6 +200,10 @@
 <h2>2.9 Use the Code menu</h2>
 <p>Choose “Show actual positions” to <a href="../blocks/index.en.html#script-selection">select and move scripts in Free layout</a>. Z and N change the view. <a href="../blocks/index.en.html#arrange">Arranging scripts</a> changes saved positions. “Align scripts in columns” takes effect immediately. Review a single row or column, a layout by calls and messages, or an interactive arrangement before applying it. Use <a href="../blocks/index.en.html#duplicate-code">duplicate code search</a> to find repeated scripts. Check the counts before removing unused blocks or variables.</p>
 <figure class="guide-detail"><a href="../images/en/code-menu.png"><img src="../images/en/code-menu.png" width="727" height="525" alt="The Code menu showing four ways to arrange scripts, view options, folding, cleanup, and duplicate search commands." loading="lazy"></a><figcaption>Open Code from the menu bar.</figcaption></figure>
+<h3 id="delete-unused">Remove unattached blocks and unused variables</h3>
+<p>The Code menu has two commands for cleaning up the current sprite. The number in each command shows how many items will be deleted.</p>
+<ul><li>“Delete blocks not under a hat” removes blocks that do not start with a hat such as the green flag.</li><li>“Delete unused variables and lists” removes this sprite's own variables and lists that no block uses. Variables for all sprites are not affected.</li></ul>
+<p>These commands delete without asking. Undo once immediately if you make a mistake.</p>
 </section>
 <section id="data-inspector">
 <h2>2.10 Trace an array in the Data Structure Inspector</h2>

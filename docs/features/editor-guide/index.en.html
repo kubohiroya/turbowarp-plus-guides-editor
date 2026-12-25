@@ -32,11 +32,16 @@
 </ul>
 <p><a href="../feature-map/index.en.html">Feature directory and availability</a></p>
 </nav>
-<nav class="page-toc" aria-label="On this page"><ol><li><a href="#try">14.1 Open a guided project</a></li>
+<nav class="page-toc" aria-label="On this page"><ol>
+<li><a href="#try">14.1 Open a guided project</a></li>
 <li><a href="#targets">14.2 Choose a named place instead of coordinates</a></li>
 <li><a href="#blocks">14.3 Show a guide and wait for an action</a></li>
 <li><a href="#results">14.4 Separate completion, cancellation and unavailability</a></li>
-<li><a href="#editing">14.5 Combine guides with editing, debugging, saving and Git</a></li><li><a href="#next-lesson">14.6 Open the next lesson</a></li><li><a href="#talk-lesson">14.7 Read the conversation and enable the pop-out guide</a></li></ol></nav>
+<li><a href="#editing">14.5 Combine guides with editing, debugging, saving and Git</a></li>
+<li><a href="#next-lesson">14.6 Open the next lesson</a></li>
+<li><a href="#talk-lesson">14.7 Read the conversation and enable the pop-out guide</a></li>
+<li><a href="#tour-link">14.8 Play a guided tour from a link</a></li>
+</ol></nav>
 <section id="try"><h2>14.1 Open a guided project</h2>
 
 <p>The built-in Editor Guide extension lets a project point to controls in the editor. A guide appears when the project calls it, rather than automatically starting a tour when the editor opens.</p>
@@ -89,6 +94,17 @@
 <section id="talk-lesson"><h2>14.7 Read the conversation and enable the pop-out guide</h2>
 <p>Open the lesson project to see Pura and Moko’s conversation in the run view. Choose “Stage” at the right end of the row with the green flag to see the project, then “Show chat” in the same place to reread the conversation. You can switch while waiting for an action. Switching views does not complete the exercise.</p>
 <p>Some units bring Pura and Moko to the controls automatically. When a practice prompt appears, the conversation waits for the requested action. If you close the prompt, reopen the unit to start again.</p><p>When you open the conversation guide in your current project, the lesson window contains the title and pop-out checkbox, a summary, four sections, the scrollable conversation, and Previous/Next buttons. The sections follow motivation, feature, usage, and additional notes. Left/Right moves through actions and Up/Down through sections while a lesson navigation button has focus. Text input and conversation scrolling keep their normal keys.</p><p>Enabling the guide imports and selects the lesson's actual practice sprite in the current Editor, then displays Pura and Moko near the real controls. Switching it off removes their overlay while keeping the conversation, practice code and edits. It does not replace the current project. Repeated toggling reuses the sprites within that lesson session.</p><p>Missing panels or failed imports are reported in the conversation. Reading a step does not certify that its operation succeeded. Scrolling back keeps your reading position as new messages arrive. Use the latest-messages button to return to the end. Conversation history lasts for the current lesson window; it is not included in an SB3 save.</p><p><a href="../../talk-lessons/index.html">Open the lesson index (Japanese)</a></p><p>The specialist courses in Japanese, including Git and Vibe Coding, use the same talk view. Each unit has its own initial practice code. Practice variables and lists belong to the practice sprite. Authored broadcasts receive a lesson identifier to avoid triggering an existing project's same-named messages. Git operations, account connections and JavaScript extension loading each require their own preparation and confirmation.</p><p><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">Browse all courses</a></p></section>
+
+<section id="tour-link">
+
+<h2>14.8 Play a guided tour from a link</h2>
+
+<p>Write a script of dialogue and actions and add it to an editor URL to show people how to use a project. This section is for people who write their own tours.</p>
+<table><thead><tr><th>URL setting</th><th>Meaning</th></tr></thead><tbody><tr><td><code>tour_url</code></td><td>The URL of a text file containing the script</td></tr><tr><td><code>tour</code></td><td>The compressed script itself. It takes precedence over <code>tour_url</code>.</td></tr><tr><td><code>tour_mode=together</code></td><td>The viewer types and clicks. Without this setting, the tour plays automatically.</td></tr><tr><td><code>tour_from</code></td><td>The name of a mark in the script. Earlier actions are completed before the tour starts there.</td></tr></tbody></table>
+<p>After automatic playback, the viewer can try the same actions, and can end the tour at any time. The tour never clicks the green flag by itself.</p>
+<p>Anyone can make a link. Unless the script and project are on the same site as the editor, the tour is marked as unofficial, shows its source and waits for the viewer to start it. Check the source of links from people you do not know.</p>
+<p>See the <a href="https://github.com/kubohiroya/turbowarp-plus-editor-guide/blob/main/README.md">editor guide package documentation</a> for the script format.</p>
+</section>
 <nav class="pager" aria-label="Previous and next pages"><a class="prev" href="../testing/index.en.html"><small>Previous</small>13. Write tests and check project behavior</a>
 <a class="next" href="../pair/index.en.html"><small>Next</small>15. Work in pairs and manage accounts</a>
 </nav>

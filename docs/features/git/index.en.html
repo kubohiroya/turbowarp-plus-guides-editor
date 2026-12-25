@@ -41,12 +41,15 @@
 <li class="subsection"><a href="#open-remote">Open a remote Git repository</a></li>
 <li class="subsection"><a href="#external-changes">Load project files changed outside Plus Editor</a></li>
 <li class="subsection"><a href="#folder-files">See project folder files and their Git status</a></li>
+<li class="subsection"><a href="#browser-folder-backup">Back up or delete a folder saved in the browser</a></li>
 <li><a href="#local-git">11.3 Check changes and history with local Git</a></li>
 <li><a href="#block-diff">11.4 Compare project changes as blocks</a></li>
 <li><a href="#github-sync">11.5 Sync with GitHub (fetch, pull, push)</a></li>
 <li class="subsection"><a href="#connection-methods">Choose how to connect to GitHub</a></li>
 <li><a href="#pull-request-review">11.6 Review pull requests script by script</a></li>
 <li class="subsection"><a href="#send-review">Send a review to GitHub</a></li>
+<li><a href="#merge-plan">11.7 Resolve conflicts with a merge plan</a></li>
+<li class="subsection"><a href="#merge-plan-share">Revise a candidate with a coding agent</a></li>
 </ol>
 </nav>
 
@@ -146,6 +149,10 @@
 </figure>
 <p>You can also use Project Folder Starter, a command that unpacks an SB3 into a project folder (see <a href="../github/index.en.html#starter">Move a Scratch project with Project Folder Starter</a>).</p>
 
+<h3 id="browser-folder-backup">Back up or delete a folder saved in the browser</h3>
+<p>The browser may delete these folders when you clear site data or do not use the site for a long time. Back up important projects.</p>
+<ol><li>Choose “File” → “Open from Another Location” → “Open Folder Saved in This Browser…”, then choose the saved folder in the new tab.</li><li>Click the project name in the list, then the down-arrow button, “Export ZIP”. The ZIP includes the Git history.</li></ol>
+<p>Use the trash button, “Delete…”, to remove a folder. This cannot be undone, so export a ZIP or push the project to GitHub first.</p>
 </section>
 
 <section id="local-git">
@@ -303,6 +310,20 @@
 <p>In "Send a review", check the overall comment and the comments on code, choose "Comment", "Approve", or "Request changes" as the result, and click "Send Review". Before sending, the screen shows whether code comments can become threads or go into the review body. If you cannot use the review form, open the PR on GitHub and review it from "Files changed". <a href="../github/index.en.html#merge">Steps for checks, review, and merge</a></p>
 <p>Connection operators enable API groups with <code>GIT_GITHUB_API</code> on Cloudflare and <code>TW_PLUS_DESKTOP_GIT_GITHUB_API</code> on Desktop. <code>review-threads</code> handles comments attached to positions in the diff, and <code>reviews-body</code> can be used to send reviews with a body only. The Desktop API is off by default. <a href="https://github.com/kubohiroya/hierarchidb/blob/main/packages/backend/bff/docs/git-smart-http.md#github-api-routes">API settings</a></p>
 
+</section>
+
+<section id="merge-plan">
+
+<h2>11.7 Resolve conflicts with a merge plan</h2>
+
+<p>If two branches change the same script differently, a merge plan lets you choose which version to keep and try the result before merging. Your working project does not change until you finalize the plan.</p>
+<p>Save and commit your project first. If the branch you want is on GitHub, fetch the latest information.</p>
+<ol><li>Press “Merge plans” in the first row of the “Local Git” tab. “Merge into” is the current branch.</li><li>Choose a branch under “Bring in from” and press “Create candidate”. Changes that do not conflict are included in the candidate.</li><li>Open “Choose versions for conflicting changes”. Press “Open comparison sources” to compare them, then choose “Common base”, “Current” or “Incoming” for each conflict.</li><li>Press “Save as new generation”. A generation records one state of the candidate. Earlier generations remain, so you can choose again.</li><li>Press “Playtest” to try it in a separate view. If the project contains <a href="../testing/index.en.html">tests</a>, you can also use “Run tests for this generation”.</li><li>Press “Finalize this generation…”, check the branches, changed files and commit message, then press “Create merge commit”.</li><li>Reload the project from Local Git to open the merged version.</li></ol>
+<figure class="guide-detail"><a href="../images/en/merge-plan-current.png"><img src="../images/en/merge-plan-current.png" width="960" height="698" alt="Merge plans showing generation 2 of candidate 1, from feature into main, with the incoming version chosen for the sprite conflict." loading="lazy"></a><figcaption>The incoming version is chosen and saved as generation 2. You can finalize when there are no unconfirmed changes.</figcaption></figure>
+<p>If choosing a version is not enough, use “Edit blocks” to change the candidate directly. Use “Duplicate” to compare another candidate. You cannot finalize while conflicts are unconfirmed, changes are unsaved or uncommitted, or a branch has moved.</p>
+<p>This creates a local merge commit. <a href="#github-sync">Push</a> it to update GitHub.</p>
+<h3 id="merge-plan-share">Revise a candidate with a coding agent</h3>
+<p>The playtest view can write selected variables, logs and notes to a shared folder. Use “Import a revised candidate” to turn an agent's candidate JSON into a new generation. Supported Desktop versions also offer “Share via MCP”, which lets an agent read saved generations. See the <a href="https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/main/README.md">Git package documentation</a> for the JSON format.</p>
 </section>
 <nav class="pager" aria-label="Previous and next pages">
 <a class="prev" href="../save/index.en.html"><small>Previous</small>10. Save and distribute</a>

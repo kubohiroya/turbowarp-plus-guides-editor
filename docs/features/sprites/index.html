@@ -40,8 +40,10 @@
 <li><a href="#sprite-tabs">3.2 スプライトのタブと編集パネルのアイコン</a></li>
 <li><a href="#functions">3.3 ハットと関数を一覧する・呼び出し関係を見る</a></li>
 <li class="subsection"><a href="#call-graph">関数の呼び出し関係を図で見る</a></li>
+<li class="subsection"><a href="#pure-functions">純粋関数の印を見る</a></li>
 <li><a href="#media-panes">3.4 コスチュームと音を編集する</a></li>
 <li><a href="#variable-pane">3.5 プロパティ・変数・リストを編集する</a></li>
+<li class="subsection"><a href="#actor-switch">クローンをアクター名で選ぶ</a></li>
 <li><a href="#messages">3.6 メッセージの送受信を確かめる</a></li>
 <li><a href="#backdrop">3.7 ステージを編集する</a></li>
 <li><a href="#variable-merge">3.8 変数・リストを統合し、使える範囲を変える</a></li>
@@ -90,6 +92,9 @@
 <figure><a href="../images/call-graph-current.png"><img src="../images/call-graph-current.png" width="1440" height="1000" alt="「呼び出し関係」。旗のスクリプトから「準備する」へ実線が伸び、readyを受け取るスクリプトへは「送る」と「送って待つ」の2本の破線が伸びています。" loading="lazy"></a><figcaption>「呼び出し関係」。旗のスクリプトから「準備する」へ実線が伸び、readyを受け取るスクリプトへは「送る」と「送って待つ」の2本の破線が伸びています。</figcaption></figure>
 <p>箱にポインターを重ねると、つながる矢印が強調されます。開いているスプライトやステージの関数やハットの箱を押すと、その関数やスクリプトが右側の領域で開きます。左のツールバーの下にあるボタンで流れを「左から右 (LR)」と「上から下 (TD)」に切り替え、右下のボタンで拡大・縮小します。左下の「＋ 新しい関数を追加」からも関数を作れます。</p>
 
+<h3 id="pure-functions">純粋関数の印を見る</h3>
+<p><a class="term" data-glossary href="../../glossary.html#term-function" title="索引：関数">関数</a>の<a class="term" data-glossary href="../../glossary.html#term-definition" title="索引：定義（関数の定義）">定義</a>と、その関数を呼ぶ<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>に、緑のチェックが付くことがあります。同じ<a class="term" data-glossary href="../../glossary.html#term-argument" title="索引：引数">引数</a>なら同じ結果になり、<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>や見た目などを変えない「純粋関数」とエディターが確かめた印です。</p>
+<p>計算、条件分岐、回数の決まった繰り返し、値を返すブロックと、ほかの純粋関数の呼び出しだけでできている場合に付きます。変数の読み書き、動き、見た目、乱数などを使う関数には付きません。印がなくても、間違いではありません。</p>
 </section>
 
 <section id="media-panes">
@@ -132,7 +137,9 @@
 <p>一時変数機能拡張（Temporary Variables）を読み込んでいるか、そのブロックを使っているときは、変数の一覧の下に「<a class="term" data-glossary href="../../glossary.html#term-thread" title="索引：スレッド">スレッド</a>変数」の表が加わります。スレッド変数は、その<a class="term" data-glossary href="../../glossary.html#term-script" title="索引：スクリプト">スクリプト</a>が動いている間だけ使える変数です。ステージの「グローバル変数」には「ランタイム変数」の表も加わります。ランタイム変数は、作品の実行中だけ使え、作品には保存されない変数です。表には、コード中で名前を固定テキストで書いた変数と、その変数に値を入れる<a class="term" data-glossary href="../../glossary.html#term-function" title="索引：関数">関数</a>（「<a class="term" data-glossary href="../../glossary.html#term-definition" title="索引：定義（関数の定義）">定義</a>した関数」）が並びます。ランタイム変数では、読み取る関数（「参照している関数」）と書き換える関数（「書き換えている関数」）も件数付きで並びます。</p>
 <p>値は、<a class="term" data-glossary href="../../glossary.html#term-debugger" title="索引：デバッガー">デバッガー</a>で作品を一時停止したときに「値」の列に表示されます。スレッド変数の値には、どのスプライト（クローン）のどのスレッドの値かが添えられます。関数名や<a class="term" data-glossary href="../../glossary.html#term-hat-block" title="索引：ハット（ハットブロック）">ハット</a>の絵を押すと、その関数やスクリプトがコードの中央に表示されます。</p>
 
-<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Fwork%2Fchapter_21-4.0.sb3">プラとモコの講座「変数とリストの値を見る」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-21">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_21.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_21-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Ftalk-lessons%2Fchapter_21.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
+<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Fwork%2Fchapter_21-4.0.sb3">プラとモコの講座「変数とリストの値を見る」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-21">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_21.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_21-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Ftalk-lessons%2Fchapter_21.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --><h3 id="actor-switch">クローンをアクター名で選ぶ</h3>
+<p><a class="term" data-glossary href="../../glossary.html#term-sprite-clone" title="索引：クローン（スプライトの分身）">クローン</a>が、<a class="term" data-glossary href="../../glossary.html#term-sprite-variable" title="索引：スプライト変数（スプライト専用の変数）">スプライト専用</a>の<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a> <code>actorName</code> に名前を持っていると、番号の代わりに「アクターを選ぶ…」の一覧が出ます。1つの<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>のクローンで何人もの役を動かす<a class="term" data-glossary href="../../glossary.html#term-kamishibai" title="索引：紙芝居機能拡張">紙芝居</a>などで、役の名前から値を確かめられます。同じ名前のクローンには番号も付きます。</p>
+</section>
 
 <section id="messages">
 

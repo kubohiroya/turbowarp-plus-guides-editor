@@ -40,9 +40,11 @@
 <li><a href="#restore-points">10.2 復元ポイントから作品を戻す</a></li>
 <li><a href="#project-properties">10.3 作品情報を記入してSB3に保存する</a></li>
 <li class="subsection"><a href="#rename">作品タイトルと保存先の名前を変更する</a></li>
+<li class="subsection"><a href="#running-stage-options">再生中のスプライトのドラッグと選択を許可する</a></li>
 <li><a href="#project-uri">10.4 作品のURIを指定してキャッシュを分ける</a></li>
 <li><a href="#storage">10.5 機能拡張のコードの格納方式を選ぶ</a></li>
 <li><a href="#payload-formats">10.6 ソースデータと素材の格納方式を選ぶ</a></li>
+<li class="subsection"><a href="#publish-assets">素材をGitHub Pagesに公開して参照にする</a></li>
 <li><a href="#packager">10.7 作品を書き出して単一HTMLで配布する</a></li>
 </ol>
 </nav>
@@ -99,6 +101,9 @@
 <div class="flow" role="img" aria-label="作品情報を入力して適用すると現在の作品へ反映。続けてSB3を保存すると情報と更新日時を作品ファイルに記録し、TurboWarp Plus Editorで開き直すと復元する。"><div>作品情報を入力<br><small>履歴選択・新規入力</small></div><span>→</span><div>適用<br><small>現在の作品へ反映</small></div><span>→</span><div>SB3を保存<br><small>情報・更新日時を記録</small></div><span>→</span><div>Plusで開き直す<br><small>タイトル・情報を復元</small></div></div>
 <p>これらはPlus独自の作品情報としてSB3に保存されます。作者名と連絡先は、SB3を受け取った人にも見えます。標準の<a class="term" data-glossary href="../../glossary.html#term-scratch" title="索引：Scratch">Scratch</a>やTurboWarp、作品情報を無効にしたエディターで保存し直すと、独自の情報が消えることがあるので、元のSB3を残しておいてください。保存仕様は<a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/docs/project-tools.md">作品情報と診断の仕様</a>を参照してください。</p>
 
+<h3 id="running-stage-options">再生中のスプライトのドラッグと選択を許可する</h3>
+<p>「<a class="term" data-glossary href="../../glossary.html#term-project-properties" title="索引：作品情報">作品のプロパティ</a>」の下のほうに、「再生中に<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>のドラッグを許可する」と「再生中に<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>からのスプライト選択を許可する」があります。<a class="term" data-glossary href="../../glossary.html#term-screen-layout" title="索引：画面配置（Plus標準配置・Scratch配置）">Plus標準配置</a>では、チェックを付けたときだけ、作品の実行中にエディターのステージでスプライトを動かしたり選んだりできます。遊んでいる途中の誤操作を防ぐには、外したままにします。</p>
+<p>Scratch配置では、同じ操作を禁止する項目として表示されます。</p>
 </section>
 
 <section id="project-uri">
@@ -147,6 +152,10 @@
 </tbody></table></div>
 <p>「適用」を押し、SB3を保存します。設定した格納方式は次の保存から使われます。HTTPS参照に設定した項目を、その時だけ<a class="term" data-glossary href="../../glossary.html#term-bundle" title="索引：バンドル素材（同梱）">同梱</a>したSB3が必要なときは、「<a href="#save">プロジェクトのコピーを保存…</a>」で「SB3（設定対象の<a class="term" data-glossary href="../../glossary.html#term-lesson-script" title="索引：台本">台本</a>・素材を同梱）」を選びます。設定した格納方式のデータを読み戻すには、Plusの機能拡張ローダーが有効なエディターを使います。HTTPS参照がある作品を開くと、取得先の一覧が表示され、取得を許可するかどうかを選べます。機能拡張のプログラム自体の格納方式は、<a href="#storage">10.5</a>で説明しています。</p>
 
+<h3 id="publish-assets">素材をGitHub Pagesに公開して参照にする</h3>
+<p><a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a>を作品に入れず、<a class="term" data-glossary href="../../glossary.html#term-github-pages" title="索引：GitHub Pages">GitHub Pages</a>から読み込む形にできます。<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>の<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>にある<a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">作品フォルダ</a>を開き、<a class="term" data-glossary href="../../glossary.html#term-push" title="索引：プッシュ（push）">push</a>を許可して接続し、GitHub Pagesを設定しておきます。公開した素材は、URLを知る人なら誰でも取得できます。</p>
+<ol><li>「組み込みデータ…」で「GitHub Pages に公開して参照にする…」を押し、公開する素材を選びます。</li><li>「公開先の<a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>を取得」を押し、Pagesの設定と同じブランチとフォルダ、公開サイトのURL、<a class="term" data-glossary href="../../glossary.html#term-cache" title="索引：キャッシュ">キャッシュ</a>を許可するかを選びます。</li><li>「公開内容を確認」で送るファイルを確かめ、「この内容で公開」を押します。</li><li>公開された内容が元のデータと一致したら、「確認した参照を作品へ適用」を押し、作品を保存します。</li></ol>
+<p>一致を確認して適用するまで、作品の<a class="term" data-glossary href="../../glossary.html#term-storage-method" title="索引：格納方式">格納方式</a>は変わりません。まだ公開が終わっていないときは、少し待って「公開を再確認」を押します。</p>
 </section>
 
 <section id="packager">
