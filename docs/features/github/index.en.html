@@ -185,6 +185,7 @@ git config --local user.email "you@example.com"</code></pre>
 
 <h3 id="save-and-commit">Save and commit in one go</h3>
 <p>To commit only the project, choose “File” → “Save and Commit…”. This is available when you have opened a project folder with a repository.</p>
+<p>First set the <a href="#commit-author">commit author</a>, either with an account at the top right or in the repository's Git settings. The name you type in the Local Git commit form is not used here. Without an author, the commit fails and asks you to set a Git author name and email.</p>
 <ol><li>Press “Save and review changes” to save the project and list the files to commit.</li><li>Enter a “Commit message” and press “Commit”.</li></ol>
 <p>Results remain at the bottom of the dialog. Use “Retry” if a commit fails. Files outside the project, such as a README, are not included; commit those in Local Git.</p>
 <p>After committing, you can choose “Create or view PR”. If your GitHub connection supports it, set the pull request text, a related issue, a parent pull request and whether to “Merge after CI and review”. See <a href="#pull-request">12.8</a> for the usual steps.</p>
