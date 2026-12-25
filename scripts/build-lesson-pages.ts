@@ -44,10 +44,10 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         JSON.stringify({...manifest, diagrams: diagrams.byId.get(entry.id)}, null, 2) + '\n');
     const instructions = '<p>作品を開くと、練習用スプライトのコードと実行画面が並び、プラとモコの会話が始まります。ステージをクリックして次のセリフへ進みます。ステージにポインターを置いて Space キーを押すと、一時停止と再生を切り替えられます。会話の指示に沿って、練習用スプライトのコードで操作を試してください。プラとモコはPlus Editorの新レイアウトで案内します。旧レイアウトで開いたときは「切り替えて続ける」を選びます。通常は左右の矢印キーで説明を、上下の矢印キーで場面を移動できます。コードの編集中は、ステージをクリックして会話を進めてください。説明を飛ばしても、練習の操作は完了になりません。</p>';
     const layoutHelp = course.id === 'intro' ?
-        '<section id="layout-practice"><h3>第11〜11-5単元の進め方</h3>' +
-        '<p>各単元の「基本練習」で手順を覚え、「応用練習」で別の相手や複数のスクリプトを扱います。第11-2・11-3単元には、星のスプライト「練習相手」が入っています。第11-4単元では、GキーとHキーの二本を使います。</p>' +
+        '<section id="layout-practice"><h3>第11〜11-8単元の進め方</h3>' +
+        '<p>各単元の「基本練習」で手順を覚え、「応用練習」で別の相手や複数のスクリプトを扱います。第11-2・11-3単元には、星のスプライト「練習相手」が入っています。第11-4単元では、GキーとHキーの二本を使います。第11-6単元では矢印の表示を戻します。第11-7単元ではコピーの内容が置き換わります。第11-8単元では練習作品の下の二本だけを削除して戻します。</p>' +
         '<p>第11単元で選択を解除するときは、青い輪郭が見える状態でEscを押します。第11-3単元で別のスプライトに移動して会話が隠れたら、「実行画面」タブを開きます。</p>' +
-        '<p>右矢印（→）と下矢印（↓）は、この5単元では使えません。ステージをクリックして進めましょう。</p>' +
+        '<p>右矢印（→）と下矢印（↓）は、この8単元では使えません。ステージをクリックして進めましょう。</p>' +
         '<ol><li>右下に「やってみよう」が出たら、案内に沿って「配置練習」のコードを操作します。成功すると次の指示か会話が出ます。</li>' +
         '<li>「もう一度試そう」が出たら、対象と操作を確認し、同じ課題をやり直します。選びすぎたら、空白をクリックして選び直せます。</li>' +
         '<li>案内の「×」で練習を終了します。途中の状態は保存されません。やり直すときは、同じ単元をもう一度開いてください。</li></ol>' +
@@ -57,7 +57,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     const analysis = analyse(glossary, lessons, await readGuidePages(root, guidePages));
     if (analysis.problems.length) console.warn('用語索引の検査：\n  ' + analysis.problems.join('\n  '));
     const terms = {glossary, analysis};
-    const native = (item: any) => `<a data-project="${escape(item.project)}" href="${editorHref(publicRoot + '/work/' + item.id + '-4.0.sb3')}">${escape(item.title)}を開いて始める</a>`;
+    const native = (item: any) => `<a data-project="${escape(item.project)}" href="${editorHref(publicRoot + '/work/' + item.id + '-4.0.sb3')}">「${escape(item.title)}」を開いて始める</a>`;
     const chapterHref = (i: number) => '#chapter-' + String(index[i].number ?? i + 1).padStart(2, '0');
     const flow = (i: number) => '<nav class="unit-flow" aria-label="単元間の移動">' +
         (i > 0 ? '<a href="' + chapterHref(i - 1) + '">← 前の単元</a>' : '') +

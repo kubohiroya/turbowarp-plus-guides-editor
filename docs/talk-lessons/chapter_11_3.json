@@ -202,6 +202,12 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "figure": {
+            "asset": "result_chapter_11_3_prepare",
+            "alt": "呼び出すブロックのメニューで「関数の定義へジャンプ」を赤枠で示す。",
+            "caption": "出発前　赤い「星を並べる」を右クリック",
+            "src": "assets/result_chapter_11_3_prepare.svg"
           }
         },
         {
@@ -237,8 +243,8 @@
           ],
           "figure": {
             "asset": "result_chapter_11_3_entry",
-            "alt": "「関数の呼び出し元へジャンプ」が赤い枠で囲まれている。",
-            "caption": "定義を右クリックしたメニュー：「関数の呼び出し元へジャンプ」",
+            "alt": "定義の先頭を右クリックしたメニューで「関数の呼び出し元へジャンプ」を赤枠で示す。",
+            "caption": "移動先　定義から呼び出した場所へ",
             "src": "assets/result_chapter_11_3_entry.svg"
           }
         },
@@ -262,6 +268,12 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "figure": {
+            "asset": "result_chapter_11_3_try",
+            "alt": "送信ブロックの「メッセージの受信先へジャンプ」に二つの受信先が並ぶ。上の「配置練習」を選ぶ。",
+            "caption": "送信側に戻ったら　まず「配置練習」へ",
+            "src": "assets/result_chapter_11_3_try.svg"
           }
         }
       ]
@@ -278,6 +290,9 @@
             "pura": "PuraExplain",
             "moko": "MokoIdle"
           },
+          "point": {
+            "block": "send"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -287,6 +302,12 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "figure": {
+            "asset": "result_chapter_11_3_check",
+            "alt": "同じ二つの受信先のうち、別のスプライト「練習相手」を赤枠で示す。",
+            "caption": "同じ送信ブロックから　今度は「練習相手」へ",
+            "src": "assets/result_chapter_11_3_check.svg"
           }
         },
         {
@@ -297,6 +318,7 @@
             "pura": "PuraIdle",
             "moko": "MokoCelebrate"
           },
+          "point": "sprite.list",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -320,7 +342,13 @@
               "label": "右クリックでたどる",
               "url": "../features/blocks/#context-menu"
             }
-          ]
+          ],
+          "figure": {
+            "asset": "result_chapter_11_3_review",
+            "alt": "「練習相手」で合図を受け取るブロックと、戻った先の「配置練習」の送信ブロック。",
+            "caption": "別のスプライトに移動した後　Esc で出発点へ",
+            "src": "assets/result_chapter_11_3_review.svg"
+          }
         }
       ]
     }

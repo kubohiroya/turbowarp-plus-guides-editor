@@ -1,0 +1,186 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ステージをクリックして進みます。Space で一時停止・再生します。操作の指示が出たら、その操作を行ってください。
+
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
+variables:
+  title: 矢印の表示を切り替える
+  summary: 関数とメッセージの矢印を別々に隠し、再び表示できます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 基本練習
+  more_title: 応用練習
+scenes:
+  motivation:
+    # 1 動機
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        anchor: want
+        text: "矢印が交差して、星を消す合図がどこに届くのか見失っちゃう。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: clarify
+        text: "合図の線だけ残して、関数の線をちょっと隠してみる？"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: answer
+        text: "うん。でも、線を消したら星を並べる関数も動かなくなるの？"
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: capability
+        text: "「矢印の表示」で変わるのは線の見え方だけ。ブロックはそのまま動くよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: example
+        text: "関数の呼び出し、メッセージの送受信、拡張ブロックの参照。チェックの付いた種類だけが見えるんだ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: how
+        text: "ブロックの上で右クリックするのかな？"
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 基本練習
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: prepare
+        point: code.workspace
+        text: "「配置練習」のコードの空白を右クリックしよう。「矢印の表示」で「関数の呼び出し」のチェックを外してね。"
+        figure:
+          asset: result_chapter_11_6_prepare
+          alt: "コードの空白を右クリック。矢印の表示の中で関数の呼び出しにチェックが付いている。"
+          caption: "表示中の種類を確認"
+        waitFor: advance
+    - broadcastMessageAndWait: 関数の線を隠す
+    - Pura.say:
+        styles: [pura]
+        anchor: entry
+        point: {block: send}
+        text: "合図の行き先が右下だと分かるね。同じメニューでもう一度「関数の呼び出し」を選んで線を戻そう。"
+        figure:
+          asset: result_chapter_11_6_entry
+          alt: "左上の送信から右下の受信へ向かう線が残る。"
+          caption: "関数の線を隠した後"
+        waitFor: advance
+    - broadcastMessageAndWait: 関数の線を戻す
+    - Moko.say:
+        styles: [moko]
+        anchor: try
+        point: code.workspace
+        text: "今度は関数の行き先だけを見たいな。「メッセージの送受信」のチェックを外すよ。"
+        figure:
+          asset: result_chapter_11_6_try
+          alt: "矢印の表示でメッセージの送受信を選ぶ。"
+          caption: "関数の線を戻し、次は合図の線へ"
+        waitFor: advance
+    - broadcastMessageAndWait: 合図の線を隠す
+    - goto: more
+  more:
+    # 4 応用練習
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: check
+        point: {block: call}
+        text: "赤いブロックから右上の定義までたどれたね。「メッセージの送受信」にもチェックを戻そう。"
+        figure:
+          asset: result_chapter_11_6_check
+          alt: "赤い呼び出しから右上の定義への線が残る。"
+          caption: "合図の線を隠した後"
+        waitFor: advance
+    - broadcastMessageAndWait: 合図の線を戻す
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles: [moko]
+        anchor: review
+        point: code.workspace
+        text: "両方の線が戻った！　線が重なったら、追いかけたい種類だけに絞ればいいね。"
+        figure:
+          asset: result_chapter_11_6_review
+          alt: "呼び出しから定義へ、送信から受信へ。二本とも見える。"
+          caption: "二種類の線を戻した後"
+        waitFor: advance
+bubbleStyles:
+  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+  pura: { fillColor: '#cfe2ff' }
+  moko: { fillColor: '#d3f1c8' }
+textStyles:
+  # 上部の見出し。単元名と場面名は variables から表示します。
+  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+assets:
+  result_chapter_11_6_review:
+    kind: image
+    file: figures/results/chapter_11_6-review.svg
+    delivery: embedded
+  result_chapter_11_6_check:
+    kind: image
+    file: figures/results/chapter_11_6-check.svg
+    delivery: embedded
+  result_chapter_11_6_try:
+    kind: image
+    file: figures/results/chapter_11_6-try.svg
+    delivery: embedded
+  result_chapter_11_6_entry:
+    kind: image
+    file: figures/results/chapter_11_6-entry.svg
+    delivery: embedded
+  result_chapter_11_6_prepare:
+    kind: image
+    file: figures/results/chapter_11_6-prepare.svg
+    delivery: embedded
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  board: { kind: backdrop, name: board }
+  Heading: { kind: costume, target: Heading, name: Heading }
+actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+cover: { backdrop: board }
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: null
+      ArrowUp: history.previousScene
+      ArrowDown: null

@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "id": "chapter_11_6",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "placement": {
+    "pura": {
+      "target": "code.workspace",
+      "side": "bottom"
+    },
+    "moko": {
+      "target": "code.workspace",
+      "side": "bottom"
+    }
+  },
+  "annotations": {
+    "want": {
+      "stamp": {
+        "src": "assets/moko-think.svg",
+        "alt": "やりたいことを考えるモコ"
+      }
+    },
+    "clarify": {},
+    "answer": {},
+    "capability": {},
+    "example": {},
+    "how": {},
+    "prepare": {},
+    "entry": {
+      "links": [
+        {
+          "label": "自由配置の操作一覧と動画",
+          "url": "../features/blocks/#script-selection"
+        },
+        {
+          "label": "矢印の表示を切り替えるの動画",
+          "url": "../features/blocks/#demo-arrows"
+        }
+      ]
+    },
+    "try": {},
+    "check": {},
+    "review": {
+      "stamp": {
+        "src": "assets/moko-celebrate.svg",
+        "alt": "確認するポイントを整理したモコ"
+      },
+      "links": [
+        {
+          "label": "自由配置の操作一覧と動画",
+          "url": "../features/blocks/#script-selection"
+        },
+        {
+          "label": "矢印の表示を切り替えるの動画",
+          "url": "../features/blocks/#demo-arrows"
+        }
+      ]
+    }
+  },
+  "operationWaits": {
+    "関数の線を隠す": {
+      "target": "code.layout",
+      "action": "event:arrowsOff.function",
+      "message": "空白を右クリック →「矢印の表示」→「関数の呼び出し」。チェックを外そう。すでに外れていたら付けてから外してね。"
+    },
+    "関数の線を戻す": {
+      "target": "code.layout",
+      "action": "event:arrowsOn.function",
+      "message": "空白を右クリック →「矢印の表示」→「関数の呼び出し」にチェックを付けよう。"
+    },
+    "合図の線を隠す": {
+      "target": "code.layout",
+      "action": "event:arrowsOff.message",
+      "message": "空白を右クリック →「矢印の表示」→「メッセージの送受信」。チェックを外そう。外れていたら付けてから外してね。"
+    },
+    "合図の線を戻す": {
+      "target": "code.layout",
+      "action": "event:arrowsOn.message",
+      "message": "空白を右クリック →「矢印の表示」→「メッセージの送受信」にチェックを付けよう。"
+    }
+  }
+}

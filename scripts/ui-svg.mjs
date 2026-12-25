@@ -43,7 +43,13 @@ export async function screen({clip,marks=[]}){
   const own={};
   if(style){
    for(const p of PROPS){const v=style.getPropertyValue(p);own[p]=v;if(v&&/url\(/.test(v)){if(p==='fill'||p==='stroke')e.setAttribute(p,flat(v,node))}else if(v&&inherited[p]!==v)e.setAttribute(p,v)}
-   if(style.transform!=='none'&&!node.getAttribute('transform')){const m=new DOMMatrix(style.transform);e.setAttribute('transform',`matrix(${[m.a,m.b,m.c,m.d,m.e,m.f].map(n=>Math.round(n*1000)/1000).join(' ')})`)}
+   // The hat uses the independent CSS scale property around the connection notch.
+   // Preserve that scale and any local Blockly translation without scaling the body.
+   const scaled=style.scale!=='none'&&node.parentElement?.matches('[data-tw-plus-placement="hat"]');
+   if(scaled||(style.transform!=='none'&&!node.getAttribute('transform'))){
+    const m=scaled?node.parentElement.getScreenCTM().inverse().multiply(node.getScreenCTM()):new DOMMatrix(style.transform);
+    e.setAttribute('transform',`matrix(${[m.a,m.b,m.c,m.d,m.e,m.f].map(n=>Math.round(n*1000)/1000).join(' ')})`);
+   }
   }
   for(const c of node.childNodes){const k=await copy(c,live,own);if(k)e.append(k)}
   if(live&&node.localName==='path'&&style.markerEnd!=='none'&&node.getTotalLength()){ // 線の先の矢印。

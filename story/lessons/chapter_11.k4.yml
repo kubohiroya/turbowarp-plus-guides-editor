@@ -89,8 +89,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        point: panel.code
+        point: {block: key}
         text: 消しゴムはいらないよ。「配置練習」を開こう。ステージをクリックして会話を進めてね。「やってみよう」が出たら、まず左上を選んでね。
+        figure:
+          asset: result_chapter_11_prepare
+          alt: "四つとも青い輪郭はない。最初に押す左上の先頭を赤枠で示す。"
+          caption: "選ぶ前　左上の「g キー」から始めよう"
         waitFor: advance
     - broadcastMessageAndWait: 左上の選択を待つ
     - broadcastMessageAndWait: 対角の選択を待つ
@@ -101,6 +105,10 @@ scenes:
         anchor: entry
         point: code.workspace
         text: 自由配置は、スクリプトを好きな位置に置ける画面だよ。右下だけ外して、もう一度選べたね。次はキーを離して、コードの背景を一度クリックしよう。
+        figure:
+          asset: result_chapter_11_entry
+          alt: "左上と右下だけが青く縁取られ、間には空白がある。"
+          caption: "選び直した後　左上と右下の二本"
         waitFor: advance
     - broadcastMessageAndWait: 全解除を待つ
     - Moko.say:
@@ -110,8 +118,8 @@ scenes:
         text: 今度はShiftを押して、左の二つに四角が重なるように空白からドラッグするよ。
         figure:
           asset: result_chapter_11_try
-          alt: "左上と左下のスクリプトに青い枠が付き、右の二つには付いていない。"
-          caption: "Shift を押しながら空白からドラッグした後：左の二つだけに青い枠が付く"
+          alt: "青い輪郭が消えた画面。次に囲む左上と左下の先頭を赤枠で示す。"
+          caption: "全解除の後　左の二本に四角を重ねよう"
         waitFor: advance
     - broadcastMessageAndWait: 左列の範囲選択を待つ
     - goto: more
@@ -125,7 +133,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
+        point: {block: cloned}
         text: 二本のうち左下だけを外そう。次はEscで残りを解除して、右下の一本だけを選んでみよう。
+        figure:
+          asset: result_chapter_11_check
+          alt: "左の二本が選ばれ、右の二本は選ばれていない。次は左下だけを外す。"
+          caption: "範囲選択の後　左の二本だけに青い輪郭"
         waitFor: advance
     - broadcastMessageAndWait: 左下の除外を待つ
     - broadcastMessageAndWait: Escによる選択解除を待つ
@@ -134,7 +147,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: review
+        point: {block: receiver}
         text: 青い輪郭が右下だけに付いたね。一本だけ外すときはもう一度クリック、全部外すときはEscだ！
+        figure:
+          asset: result_chapter_11_review
+          alt: "左の二本の輪郭は消え、右下の「星の準備を受け取ったとき」だけが青い。"
+          caption: "選び直した後　青い輪郭は右下だけ"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
@@ -144,6 +162,22 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_11_review:
+    kind: image
+    file: figures/results/chapter_11-review.svg
+    delivery: embedded
+  result_chapter_11_check:
+    kind: image
+    file: figures/results/chapter_11-check.svg
+    delivery: embedded
+  result_chapter_11_entry:
+    kind: image
+    file: figures/results/chapter_11-entry.svg
+    delivery: embedded
+  result_chapter_11_prepare:
+    kind: image
+    file: figures/results/chapter_11-prepare.svg
+    delivery: embedded
   result_chapter_11_try:
     kind: image
     file: figures/results/chapter_11-try.svg

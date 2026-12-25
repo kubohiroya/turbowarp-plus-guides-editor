@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "id": "chapter_11_8",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "placement": {
+    "pura": {
+      "target": "code.workspace",
+      "side": "bottom"
+    },
+    "moko": {
+      "target": "code.workspace",
+      "side": "bottom"
+    }
+  },
+  "annotations": {
+    "want": {
+      "stamp": {
+        "src": "assets/moko-think.svg",
+        "alt": "やりたいことを考えるモコ"
+      }
+    },
+    "clarify": {},
+    "answer": {},
+    "capability": {},
+    "example": {},
+    "how": {},
+    "prepare": {},
+    "entry": {
+      "links": [
+        {
+          "label": "自由配置の操作一覧と動画",
+          "url": "../features/blocks/#script-selection"
+        },
+        {
+          "label": "二本まとめて削除して戻すの動画",
+          "url": "../features/blocks/#demo-delete"
+        }
+      ]
+    },
+    "try": {},
+    "check": {},
+    "review": {
+      "stamp": {
+        "src": "assets/moko-celebrate.svg",
+        "alt": "確認するポイントを整理したモコ"
+      },
+      "links": [
+        {
+          "label": "自由配置の操作一覧と動画",
+          "url": "../features/blocks/#script-selection"
+        },
+        {
+          "label": "二本まとめて削除して戻すの動画",
+          "url": "../features/blocks/#demo-delete"
+        }
+      ]
+    }
+  },
+  "operationWaits": {
+    "左下だけ選ぶ": {
+      "target": "code.layout",
+      "action": "event:toggle.cloned",
+      "message": "Ctrl（Macは⌘）＋クリックで左下のオレンジ色で始まる一本だけを選ぼう。選びすぎたら空白をクリックしてやり直そう。"
+    },
+    "右下も選ぶ": {
+      "target": "code.layout",
+      "action": "event:toggle.cloned.receiver",
+      "message": "Ctrl（Macは⌘）＋クリックで右下も追加。下の二本だけに青い輪郭を付けよう。"
+    },
+    "下の二本を削除": {
+      "target": "code.layout",
+      "action": "event:delete.cloned.receiver",
+      "message": "左下を右クリック →「選択した2本を削除」。違う本数なら、下の二本だけを選び直そう。"
+    },
+    "二本を復元": {
+      "target": "code.layout",
+      "action": "event:restore.cloned.receiver",
+      "message": "Ctrl＋Z（Macは⌘＋Z）を一回押して、下の二本を元の位置に戻そう。"
+    },
+    "再び左下を選ぶ": {
+      "target": "code.layout",
+      "action": "event:toggle.cloned",
+      "message": "Ctrl（Macは⌘）＋クリックで左下だけを選ぼう。選び直すときは空白をクリックしてね。"
+    },
+    "再び右下を追加": {
+      "target": "code.layout",
+      "action": "event:toggle.cloned.receiver",
+      "message": "Ctrl（Macは⌘）＋クリックで右下も追加。下の二本だけを選ぼう。"
+    },
+    "キーで削除": {
+      "target": "code.layout",
+      "action": "event:delete.cloned.receiver",
+      "message": "下の二本だけに青い輪郭が付いたら、Ctrl（Macは⌘）を離してDeleteかBackspaceを押そう。"
+    },
+    "もう一度復元": {
+      "target": "code.layout",
+      "action": "event:restore.cloned.receiver",
+      "message": "Ctrl＋Z（Macは⌘＋Z）を一回押して、下の二本を戻そう。"
+    }
+  }
+}

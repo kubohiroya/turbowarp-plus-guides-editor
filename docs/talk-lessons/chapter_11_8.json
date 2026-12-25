@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "id": "chapter_11_8",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "二本まとめて削除して戻す",
+  "summary": "選んだ二本だけを一度に削除し、一回の「元に戻す」で両方を復元できます。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "下の二本を一緒に消してみたいけど、後で必要になったら困るなあ。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "練習作品で、一緒に消した二本が何回で戻るか試してみようか。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "一本ずつなら二回かな。まとめて消したら一回で戻るの？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "選んだスクリプトをまとめて削除すると、一回の操作として記録されるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "削除する前に、青い輪郭の位置とメニューの本数を両方確かめよう。違ったら背景をクリックして選び直せるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "練習用の「配置練習」で、下の二本だけ選べばいいの？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "基本練習",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Ctrl（Macは⌘）を押しながら、左下のオレンジ色の先頭、次に右下の黄色い先頭をクリックしよう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "cloned"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_8_prepare",
+            "alt": "左下のクローンと右下の受信が今回の対象。",
+            "caption": "選ぶ前　下の二本を探す",
+            "src": "assets/result_chapter_11_8_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "青い輪郭が下の二本だけに付いたね。キーを離し、左下を右クリックして「選択した2本を削除」を選ぼう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "cloned"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "二本まとめて削除して戻すの動画",
+              "url": "../features/blocks/#demo-delete"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_8_entry",
+            "alt": "下の二本が選ばれている。左下の右クリックメニューで選択した2本を削除を確認。",
+            "caption": "削除前　青い輪郭と本数を照合",
+            "src": "assets/result_chapter_11_8_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "上の二本は残った！　ほかの編集をする前に、Ctrl＋Z（Macは⌘＋Z）を一回押してみるよ。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_8_try",
+            "alt": "下の二本の位置が空いた。ほかの編集をせずに元に戻す。",
+            "caption": "削除後　上の二本だけが残る",
+            "src": "assets/result_chapter_11_8_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "応用練習",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "二本とも戻ったね。もう一度左下、右下の順に選んで、今度はDeleteかBackspaceで削除。すぐに一回で戻そう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "receiver"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_8_check",
+            "alt": "一回で戻った左下と右下を再び選び、青い輪郭を確認する。",
+            "caption": "復元後　もう一度二本を選択",
+            "src": "assets/result_chapter_11_8_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "二本とも元の場所に戻ったよ。まとめて消したら、元に戻すのも一回なんだね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "cloned"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "二本まとめて削除して戻すの動画",
+              "url": "../features/blocks/#demo-delete"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_8_review",
+            "alt": "元の四本がそろい、左下と右下も元の位置に戻った。",
+            "caption": "キーで削除して一回で復元",
+            "src": "assets/result_chapter_11_8_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "二本まとめて削除して戻す",
+      "description": "選んだ二本だけを一度に削除し、一回の「元に戻す」で両方を復元できます。",
+      "src": "assets/diagram-chapter_11_8-0.gif",
+      "captions": [
+        "下の二本だけを選ぼう",
+        "まとめて削除したら",
+        "何回で戻せるかな"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "まとめて削除",
+      "description": "青い輪郭と本数を確認。一回の操作として記録される。",
+      "src": "assets/diagram-chapter_11_8-1.gif",
+      "captions": [
+        "まとめて削除とは？",
+        "青い輪郭と本数を確認",
+        "一回の操作として記録される"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "二本まとめて削除して戻す（操作手順）",
+      "description": "左下と右下を順番に選ぶ → 選択した二本を削除 → 元に戻すを一回",
+      "src": "assets/diagram-chapter_11_8-2.gif",
+      "captions": [
+        "左下と右下を順番に選ぶ",
+        "選択した二本を削除",
+        "元に戻すを一回"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "キーで削除しても同じ？",
+      "description": "二本を選んで削除しよう。一回で両方とも戻そう。",
+      "src": "assets/diagram-chapter_11_8-3.gif",
+      "captions": [
+        "キーで削除しても同じ？",
+        "二本を選んで削除しよう",
+        "一回で両方とも戻そう"
+      ]
+    }
+  ]
+}

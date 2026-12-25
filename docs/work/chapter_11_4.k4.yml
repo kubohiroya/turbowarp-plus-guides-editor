@@ -92,6 +92,10 @@ scenes:
         anchor: prepare
         point: {block: key}
         text: ステージをクリックして会話を一つ進めたら、「配置練習」の左上のスクリプトだけを選ぼう。
+        figure:
+          asset: result_chapter_11_4_prepare
+          alt: "上に G キー、下に H キーのスクリプト。最初に選ぶ G キーに赤枠。"
+          caption: "追加前　左上の G キーから始めよう"
         waitFor: advance
     - broadcastMessageAndWait: 呼び出し側の選択を待つ
     - Pura.say:
@@ -101,8 +105,8 @@ scenes:
         text: キーを離して左上を右クリック。「関数呼び出し一覧」から「星を並べる」の定義を選択に加えよう。
         figure:
           asset: result_chapter_11_4_entry
-          alt: "「関数呼び出し一覧」の右に「星を並べる」の項目が出ている。"
-          caption: "左上を右クリックし、「関数呼び出し一覧」を開いた画面"
+          alt: "左上の G キーを選択して右クリックすると、「関数呼び出し一覧」の右に「星を並べる」が出る。"
+          caption: "一本選んだ後　「関数呼び出し一覧」を開こう"
         waitFor: advance
     - broadcastMessageAndWait: 関数の個別追加を待つ
     - Moko.say:
@@ -110,6 +114,10 @@ scenes:
         anchor: try
         point: {block: send}
         text: 左上をもう一度右クリック。「メッセージ送信一覧」の最後で受信スクリプトをすべて選択に追加するね。
+        figure:
+          asset: result_chapter_11_4_try
+          alt: "左上の呼び出し元と右上の定義が選択されている。次は左上の送信ブロックから受信先を加える。"
+          caption: "定義を加えた後　上の二本に青い輪郭"
         waitFor: advance
     - broadcastMessageAndWait: 受信先の一括追加を待つ
     - goto: more
@@ -123,7 +131,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
+        point: {block: def}
         text: 左上のＧキーと左下のＨキー、どちらも同じ関数を呼び、同じメッセージを送るよ。一つずつ選ぶときと、まとめて選ぶときの違いを見よう。
+        figure:
+          asset: result_chapter_11_4_check
+          alt: "上の二本と右の受信側が青く縁取られ、左下の H キーには輪郭がない。"
+          caption: "受信先も加えた後　選んだのは三本"
         waitFor: advance
     - broadcastMessageAndWait: 呼び出し元を探す前の解除を待つ
     - broadcastMessageAndWait: 呼び出し元の個別追加を待つ
@@ -137,7 +150,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: review
+        point: {block: second}
         text: 一つを指定すると青い輪郭は一本。「すべて」を選ぶと、ＧキーとＨキーの両方に付いたね！
+        figure:
+          asset: result_chapter_11_4_review
+          alt: "送る側の G キーと H キーが青く縁取られ、受信スクリプトと定義には輪郭がない。"
+          caption: "送信元をすべて選んだ後　G キーと H キーの二本"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
@@ -147,6 +165,22 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_11_4_review:
+    kind: image
+    file: figures/results/chapter_11_4-review.svg
+    delivery: embedded
+  result_chapter_11_4_check:
+    kind: image
+    file: figures/results/chapter_11_4-check.svg
+    delivery: embedded
+  result_chapter_11_4_try:
+    kind: image
+    file: figures/results/chapter_11_4-try.svg
+    delivery: embedded
+  result_chapter_11_4_prepare:
+    kind: image
+    file: figures/results/chapter_11_4-prepare.svg
+    delivery: embedded
   result_chapter_11_4_entry:
     kind: image
     file: figures/results/chapter_11_4-entry.svg

@@ -1,0 +1,186 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ステージをクリックして進みます。Space で一時停止・再生します。操作の指示が出たら、その操作を行ってください。
+
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
+variables:
+  title: コピーする範囲を選ぶ
+  summary: 途中のブロックから末尾までと、先頭からのスクリプト全体をコピーし分けられます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 基本練習
+  more_title: 応用練習
+scenes:
+  motivation:
+    # 1 動機
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        anchor: want
+        text: "星を並べて合図を送るところを、別のキーでも使いたいな。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: clarify
+        text: "キーを押したときのブロックや、場所を決めるブロックもいる？"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: answer
+        text: "ううん。左上の一本のうち、最後の二つだけでいいよ。"
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: capability
+        text: "途中のブロックを右クリックして「ここから下」から「コピー」を選ぶと、そのブロックから末尾までを写せるよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: example
+        text: "「スクリプト全体」から「コピー」を選ぶと、どこを右クリックしても一本の先頭から入るよ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: how
+        text: "同じブロックからでも、写す範囲を変えられるの？　やってみたい！"
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 基本練習
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: prepare
+        point: {block: call}
+        text: "「配置練習」の左上を見て。赤い「星を並べる」を右クリックして「ここから下」→「コピー」。貼り付けはしなくていいよ。"
+        figure:
+          asset: result_chapter_11_7_prepare
+          alt: "左上の赤い呼び出しと黄色い送信を囲んだ図。ここから下のコピーを選ぶ。"
+          caption: "赤から下の二つ"
+        waitFor: advance
+    - broadcastMessageAndWait: 赤から末尾まで
+    - Pura.say:
+        styles: [pura]
+        anchor: entry
+        point: {block: call}
+        text: "赤と黄色の二つを写せたね。今度は同じ赤いブロックから「スクリプト全体」→「コピー」を選ぼう。"
+        figure:
+          asset: result_chapter_11_7_entry
+          alt: "同じ赤いブロックを右クリック。スクリプト全体のコピーを選ぶ。"
+          caption: "赤からでも先頭を含む四つ"
+        waitFor: advance
+    - broadcastMessageAndWait: 赤から一本全体
+    - Moko.say:
+        styles: [moko]
+        anchor: try
+        point: {block: position}
+        text: "キーから始まる四つが入った！　青い位置指定から「ここから下」でコピーしたら、三つになるかな？"
+        figure:
+          asset: result_chapter_11_7_try
+          alt: "青い位置指定から末尾の送信まで。ここから下のコピーを選ぶ。"
+          caption: "青から下の三つ"
+        waitFor: advance
+    - broadcastMessageAndWait: 青から末尾まで
+    - goto: more
+  more:
+    # 4 応用練習
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: check
+        point: {block: position}
+        text: "その通り。青、赤、黄色が入ったね。同じ青いブロックから、今度はキーを含む一本全体をコピーしてね。"
+        figure:
+          asset: result_chapter_11_7_check
+          alt: "青いブロックを右クリック。スクリプト全体のコピーを選ぶ。"
+          caption: "青からでも先頭を含む四つ"
+        waitFor: advance
+    - broadcastMessageAndWait: 青から一本全体
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles: [moko]
+        anchor: review
+        point: {block: key}
+        text: "今度も先頭から四つだね。続きだけ欲しいときは「ここから下」、始めるきっかけも欲しいときは「スクリプト全体」！"
+        figure:
+          asset: result_chapter_11_7_review
+          alt: "キーを押したときから送信までの四つ。右上の定義は別の一本。"
+          caption: "一本全体の範囲"
+        waitFor: advance
+bubbleStyles:
+  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+  pura: { fillColor: '#cfe2ff' }
+  moko: { fillColor: '#d3f1c8' }
+textStyles:
+  # 上部の見出し。単元名と場面名は variables から表示します。
+  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+assets:
+  result_chapter_11_7_review:
+    kind: image
+    file: figures/results/chapter_11_7-review.svg
+    delivery: embedded
+  result_chapter_11_7_check:
+    kind: image
+    file: figures/results/chapter_11_7-check.svg
+    delivery: embedded
+  result_chapter_11_7_try:
+    kind: image
+    file: figures/results/chapter_11_7-try.svg
+    delivery: embedded
+  result_chapter_11_7_entry:
+    kind: image
+    file: figures/results/chapter_11_7-entry.svg
+    delivery: embedded
+  result_chapter_11_7_prepare:
+    kind: image
+    file: figures/results/chapter_11_7-prepare.svg
+    delivery: embedded
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  board: { kind: backdrop, name: board }
+  Heading: { kind: costume, target: Heading, name: Heading }
+actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+cover: { backdrop: board }
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: null
+      ArrowUp: history.previousScene
+      ArrowDown: null

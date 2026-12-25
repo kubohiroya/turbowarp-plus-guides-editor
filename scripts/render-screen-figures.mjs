@@ -20,8 +20,13 @@ const browser=await chromium.launch({args:['--no-sandbox','--use-gl=angle','--us
 async function practice(id){
  const files=unzipSync(await fs.readFile(`docs/work/${id}-4.0.sb3`)),project=JSON.parse(strFromU8(files['project.json'])),[stage,...sprites]=project.targets,sprite=sprites.find(t=>Object.keys(t.blocks).length);
  Object.assign(stage,{blocks:{},comments:{},variables:{},lists:{},broadcasts:stage.broadcasts});Object.assign(sprite,{layerOrder:1,visible:true});
- const keep=new Set([stage,sprite].flatMap(t=>[...t.costumes,...t.sounds]).map(a=>a.md5ext));
- return Buffer.from(zipSync({...Object.fromEntries(Object.entries(files).filter(([n])=>keep.has(n))),'project.json':strToU8(JSON.stringify({targets:[stage,sprite],monitors:[],extensions:[],meta:{semver:'3.0.0',vm:'0.2.0',agent:'screen figure'}}))}));
+ const targets=[stage,sprite];
+ if(id==='chapter_11_2'||id==='chapter_11_3'){
+  const partner=sprites.find(t=>t.name==='練習相手');
+  targets.push({...partner,layerOrder:2});
+ }
+ const keep=new Set(targets.flatMap(t=>[...t.costumes,...t.sounds]).map(a=>a.md5ext));
+ return Buffer.from(zipSync({...Object.fromEntries(Object.entries(files).filter(([n])=>keep.has(n))),'project.json':strToU8(JSON.stringify({targets,monitors:[],extensions:[],meta:{semver:'3.0.0',vm:'0.2.0',agent:'screen figure'}}))}));
 }
 /** 部品（または四角）を全部含む範囲。 */
 async function around(list,pad=0){

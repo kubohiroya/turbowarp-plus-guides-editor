@@ -1,0 +1,190 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ステージをクリックして進みます。Space で一時停止・再生します。操作の指示が出たら、その操作を行ってください。
+
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
+variables:
+  title: 二本まとめて削除して戻す
+  summary: 選んだ二本だけを一度に削除し、一回の「元に戻す」で両方を復元できます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 基本練習
+  more_title: 応用練習
+scenes:
+  motivation:
+    # 1 動機
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        anchor: want
+        text: "下の二本を一緒に消してみたいけど、後で必要になったら困るなあ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: clarify
+        text: "練習作品で、一緒に消した二本が何回で戻るか試してみようか。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: answer
+        text: "一本ずつなら二回かな。まとめて消したら一回で戻るの？"
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: capability
+        text: "選んだスクリプトをまとめて削除すると、一回の操作として記録されるよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: example
+        text: "削除する前に、青い輪郭の位置とメニューの本数を両方確かめよう。違ったら背景をクリックして選び直せるよ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: how
+        text: "練習用の「配置練習」で、下の二本だけ選べばいいの？"
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 基本練習
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: prepare
+        point: {block: cloned}
+        text: "Ctrl（Macは⌘）を押しながら、左下のオレンジ色の先頭、次に右下の黄色い先頭をクリックしよう。"
+        figure:
+          asset: result_chapter_11_8_prepare
+          alt: "左下のクローンと右下の受信が今回の対象。"
+          caption: "選ぶ前　下の二本を探す"
+        waitFor: advance
+    - broadcastMessageAndWait: 左下だけ選ぶ
+    - broadcastMessageAndWait: 右下も選ぶ
+    - Pura.say:
+        styles: [pura]
+        anchor: entry
+        point: {block: cloned}
+        text: "青い輪郭が下の二本だけに付いたね。キーを離し、左下を右クリックして「選択した2本を削除」を選ぼう。"
+        figure:
+          asset: result_chapter_11_8_entry
+          alt: "下の二本が選ばれている。左下の右クリックメニューで選択した2本を削除を確認。"
+          caption: "削除前　青い輪郭と本数を照合"
+        waitFor: advance
+    - broadcastMessageAndWait: 下の二本を削除
+    - Moko.say:
+        styles: [moko]
+        anchor: try
+        point: code.workspace
+        text: "上の二本は残った！　ほかの編集をする前に、Ctrl＋Z（Macは⌘＋Z）を一回押してみるよ。"
+        figure:
+          asset: result_chapter_11_8_try
+          alt: "下の二本の位置が空いた。ほかの編集をせずに元に戻す。"
+          caption: "削除後　上の二本だけが残る"
+        waitFor: advance
+    - broadcastMessageAndWait: 二本を復元
+    - goto: more
+  more:
+    # 4 応用練習
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: check
+        point: {block: receiver}
+        text: "二本とも戻ったね。もう一度左下、右下の順に選んで、今度はDeleteかBackspaceで削除。すぐに一回で戻そう。"
+        figure:
+          asset: result_chapter_11_8_check
+          alt: "一回で戻った左下と右下を再び選び、青い輪郭を確認する。"
+          caption: "復元後　もう一度二本を選択"
+        waitFor: advance
+    - broadcastMessageAndWait: 再び左下を選ぶ
+    - broadcastMessageAndWait: 再び右下を追加
+    - broadcastMessageAndWait: キーで削除
+    - broadcastMessageAndWait: もう一度復元
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles: [moko]
+        anchor: review
+        point: {block: cloned}
+        text: "二本とも元の場所に戻ったよ。まとめて消したら、元に戻すのも一回なんだね。"
+        figure:
+          asset: result_chapter_11_8_review
+          alt: "元の四本がそろい、左下と右下も元の位置に戻った。"
+          caption: "キーで削除して一回で復元"
+        waitFor: advance
+bubbleStyles:
+  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+  pura: { fillColor: '#cfe2ff' }
+  moko: { fillColor: '#d3f1c8' }
+textStyles:
+  # 上部の見出し。単元名と場面名は variables から表示します。
+  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+assets:
+  result_chapter_11_8_review:
+    kind: image
+    file: figures/results/chapter_11_8-review.svg
+    delivery: embedded
+  result_chapter_11_8_check:
+    kind: image
+    file: figures/results/chapter_11_8-check.svg
+    delivery: embedded
+  result_chapter_11_8_try:
+    kind: image
+    file: figures/results/chapter_11_8-try.svg
+    delivery: embedded
+  result_chapter_11_8_entry:
+    kind: image
+    file: figures/results/chapter_11_8-entry.svg
+    delivery: embedded
+  result_chapter_11_8_prepare:
+    kind: image
+    file: figures/results/chapter_11_8-prepare.svg
+    delivery: embedded
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  board: { kind: backdrop, name: board }
+  Heading: { kind: costume, target: Heading, name: Heading }
+actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+cover: { backdrop: board }
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: null
+      ArrowUp: history.previousScene
+      ArrowDown: null

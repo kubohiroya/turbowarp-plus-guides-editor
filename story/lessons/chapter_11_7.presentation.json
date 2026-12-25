@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "id": "chapter_11_7",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "placement": {
+    "pura": {
+      "target": "code.workspace",
+      "side": "bottom"
+    },
+    "moko": {
+      "target": "code.workspace",
+      "side": "bottom"
+    }
+  },
+  "annotations": {
+    "want": {
+      "stamp": {
+        "src": "assets/moko-think.svg",
+        "alt": "やりたいことを考えるモコ"
+      }
+    },
+    "clarify": {},
+    "answer": {},
+    "capability": {},
+    "example": {},
+    "how": {},
+    "prepare": {},
+    "entry": {
+      "links": [
+        {
+          "label": "自由配置の操作一覧と動画",
+          "url": "../features/blocks/#script-selection"
+        },
+        {
+          "label": "コピーする範囲を選ぶの動画",
+          "url": "../features/blocks/#demo-scope"
+        }
+      ]
+    },
+    "try": {},
+    "check": {},
+    "review": {
+      "stamp": {
+        "src": "assets/moko-celebrate.svg",
+        "alt": "確認するポイントを整理したモコ"
+      },
+      "links": [
+        {
+          "label": "自由配置の操作一覧と動画",
+          "url": "../features/blocks/#script-selection"
+        },
+        {
+          "label": "コピーする範囲を選ぶの動画",
+          "url": "../features/blocks/#demo-scope"
+        }
+      ]
+    }
+  },
+  "operationWaits": {
+    "赤から末尾まで": {
+      "target": "code.layout",
+      "action": "event:copyBelow.call.send",
+      "message": "左上の赤い「星を並べる」を右クリック →「ここから下」→「コピー」。"
+    },
+    "赤から一本全体": {
+      "target": "code.layout",
+      "action": "event:copyWhole.call.key.position.call.send",
+      "message": "同じ赤い「星を並べる」を右クリック →「スクリプト全体」→「コピー」。"
+    },
+    "青から末尾まで": {
+      "target": "code.layout",
+      "action": "event:copyBelow.position.call.send",
+      "message": "左上の青い位置指定を右クリック →「ここから下」→「コピー」。"
+    },
+    "青から一本全体": {
+      "target": "code.layout",
+      "action": "event:copyWhole.position.key.position.call.send",
+      "message": "同じ青い位置指定を右クリック →「スクリプト全体」→「コピー」。"
+    }
+  }
+}
