@@ -1,6 +1,6 @@
 {
   "summary": {
-    "sections": 151,
+    "sections": 153,
     "introduction": 64,
     "specialists": 16,
     "specialistUnits": 151,
@@ -10,7 +10,7 @@
     "integrations": 28,
     "addons": 81,
     "extensions": 46,
-    "images": 145,
+    "images": 148,
     "currentImages": 0,
     "unknownImages": 0,
     "build": {
@@ -22,7 +22,11 @@
       "節への直接参照なし open/#compare-link",
       "節への直接参照なし open/#focus-link",
       "節への直接参照なし screen/#delete-unused",
+      "実装候補なし screen/#panel-menu",
+      "節への直接参照なし screen/#panel-menu",
       "節への直接参照なし sprites/#pure-functions",
+      "実装候補なし sprites/#variable-panel",
+      "節への直接参照なし sprites/#variable-panel",
       "節への直接参照なし sprites/#actor-switch",
       "節への直接参照なし stage/#stage-settings",
       "節への直接参照なし stage/#device-preview",
@@ -2733,6 +2737,18 @@
       "connections": []
     },
     {
+      "key": "screen/#panel-menu",
+      "ja": "2.11 「パネル」メニューで表示する場所を選ぶ",
+      "en": "2.11 Choose where panels appear",
+      "images": [
+        "en/panel-menu.png",
+        "panel-menu.png"
+      ],
+      "lessons": [],
+      "evidence": [],
+      "connections": []
+    },
+    {
       "key": "sprites/#sprite-drawer",
       "ja": "3.1 スプライト一覧で探す・固定する",
       "en": "3.1 Find and pin sprites in the sprite list",
@@ -2912,6 +2928,17 @@
       "connections": [
         "SpritePropertiesPanel"
       ]
+    },
+    {
+      "key": "sprites/#variable-panel",
+      "ja": "変数パネルで値を見る",
+      "en": "Watching values in the variable panel",
+      "images": [
+        "variable-panel.png"
+      ],
+      "lessons": [],
+      "evidence": [],
+      "connections": []
     },
     {
       "key": "sprites/#actor-switch",
@@ -7736,6 +7763,12 @@
       "status": "review"
     },
     {
+      "file": "en/panel-menu.png",
+      "sha256": "6b2e6f66b17eb1561890395169b348a51fbf94035ec1e04a0d6cc2beed8ca2e6",
+      "revision": "ae4df34b6c4a550195eebc59ebf4fd65372efbff",
+      "status": "review"
+    },
+    {
       "file": "en/plus-menu.png",
       "sha256": "7229ec60ee4ad0b3b08d6e47bc86a7fdc16879eb0cb456b833b288147a4b4175",
       "revision": "23174d523a82ebfc27d07a93f90b90643489858e",
@@ -7994,6 +8027,12 @@
       "status": "review"
     },
     {
+      "file": "panel-menu.png",
+      "sha256": "aaf23255474037428a95116b8b69ebc4140fc883e158a4264497a13dbd4452d3",
+      "revision": "7c638eb6e8216381236a3b79d7a66645c4774059",
+      "status": "review"
+    },
+    {
       "file": "plus-menu.png",
       "sha256": "ee54b63b311feaef3e7386df8b9d07c2bb761f344ff56a0ac5824249b6040b32",
       "revision": "23174d523a82ebfc27d07a93f90b90643489858e",
@@ -8117,6 +8156,12 @@
       "file": "validation-dialog.png",
       "sha256": "3c5645779d4eed008796cf38d665240ae3c883c524de513a0e1f71ce0fabd255",
       "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
+      "status": "review"
+    },
+    {
+      "file": "variable-panel.png",
+      "sha256": "ad6996fe7de766ebbf7c2f55e54a71aafd7d7f52ed1d213522e6c0b7f32d6684",
+      "revision": "7c638eb6e8216381236a3b79d7a66645c4774059",
       "status": "review"
     },
     {
