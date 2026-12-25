@@ -51,6 +51,7 @@
 <li><a href="#code-menu">2.9 「コード」メニューで見え方を変える</a></li>
 <li class="subsection"><a href="#delete-unused">使っていないブロックと変数を片付ける</a></li>
 <li><a href="#data-inspector">2.10 データ構造の観察で配列の変化を追う</a></li>
+<li><a href="#panel-menu">2.11 「パネル」メニューで表示する場所を選ぶ</a></li>
 </ol>
 </nav>
 
@@ -63,7 +64,7 @@
 <table><caption><dfn data-glossary id="dfn-menu-bar"><a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a></dfn>の構成</caption><thead><tr><th scope="col">位置</th><th scope="col">要素</th><th scope="col">できること</th></tr></thead><tbody>
 <tr><th scope="row">左端</th><td><a class="term" data-glossary href="../../glossary.html#term-turbowarp-plus" title="索引：TurboWarp Plus">TurboWarp Plus</a>のロゴ</td><td><a href="#plus-menu">TurboWarp Plusメニュー</a>を開く</td></tr>
 <tr><th scope="row">左</th><td>作品の名前の入力欄（初期表示は「プロジェクト」）</td><td>作品の名前を変える</td></tr>
-<tr><th scope="row">左</th><td>「ファイル ▾」「編集 ▾」</td><td><a href="#file-menu">作品の操作</a>と<a href="#edit-menu">編集の操作</a></td></tr>
+<tr><th scope="row">左</th><td>「ファイル ▾」「編集 ▾」「<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a> ▾」「パネル ▾」</td><td><a href="#file-menu">作品の操作</a>、<a href="#edit-menu">編集の操作</a>、<a href="#code-menu">コードの見え方と整理</a>、<a href="#panel-menu">パネルを表示する場所</a></td></tr>
 <tr><th scope="row">中央</th><td>検索欄「検索」</td><td><a href="../search/#project-search">作品全体を検索・置換する</a></td></tr>
 <tr><th scope="row">右</th><td>「<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a> ▾」（<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>のあるフォルダを開くと表示され、現在の<a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>名、例：「<a class="term" data-glossary href="../../glossary.html#term-main" title="索引：main">main</a> ▾」になる）</td><td>「<a class="term" data-glossary href="../../glossary.html#term-local-git" title="索引：ローカル Git（画面）">ローカル Git</a> を開く」、<a href="../git/#local-git">ブランチの切り替え</a></td></tr>
 <tr><th scope="row">右</th><td>「<a class="term" data-glossary href="../../glossary.html#term-run-screen" title="索引：実行画面">実行画面</a>を開く」と「▾」</td><td><a href="../stage/#stage-open">実行画面を開く・開き方を選ぶ</a></td></tr>
@@ -74,7 +75,7 @@
 </tbody></table></div>
 <p>メニューバーの下、画面の左端には、縦に並ぶ4つの切り替え（<dfn data-glossary id="dfn-activity-bar"><a class="term" data-glossary href="../../glossary.html#term-activity-bar" title="索引：アクティビティバー">アクティビティバー</a></dfn>）があります。左<dfn data-glossary id="dfn-drawer"><a class="term" data-glossary href="../../glossary.html#term-drawer" title="索引：ドロワー">ドロワー</a></dfn>（画面の左側の、<dfn data-glossary id="dfn-sprite-list"><a class="term" data-glossary href="../../glossary.html#term-sprite-list" title="索引：スプライト一覧">スプライト一覧</a></dfn>などを表示する領域）に出す内容を「スプライト一覧」「<a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">プロジェクトフォルダ</a>」「Git <a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>」「<dfn data-glossary id="dfn-ai-agent"><a class="term" data-glossary href="../../glossary.html#term-ai-agent" title="索引：AIエージェント">AI エージェント</a></dfn>」から選びます。AI エージェントは、ChatGPTやClaudeのように依頼に応えて作業を手伝うAIのサービスです。スプライト一覧（作品の<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>と<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>が並び、編集するものを選ぶ一覧）の上には「スプライトを検索」「スプライト一覧を固定表示」「<dfn data-glossary id="dfn-undock"><a class="term" data-glossary href="../../glossary.html#term-undock" title="索引：ドック・アンドック">アンドック</a></dfn>」（一覧を外して別ウィンドウに移す）のボタンが、下には「ステージ」とスプライトを追加するボタンが並びます（<a href="../sprites/">スプライトとステージを編集する</a>、<a href="../git/">作品フォルダとGitで管理する</a>）。</p>
 <figure><a href="../images/plus-workspace-current.png"><img src="../images/plus-workspace-current.png" width="1440" height="1000" alt="起動直後の画面。最上段にロゴ、作品タイトル「プロジェクト」、ファイル、編集、検索欄、右側にGit、実行画面を開く、録画のボタン。左端にアクティビティバーとスプライト一覧、中央にスプライト1のタブとコード領域、横型パレット、右下にミニマップとズームボタン。" loading="lazy"></a><figcaption>起動直後の画面。ミニマップは、コード領域にポインターを置くと右下に表示されます。</figcaption></figure>
-<p><dfn data-glossary id="dfn-minimap"><a class="term" data-glossary href="../../glossary.html#term-minimap" title="索引：ミニマップ">ミニマップ</a></dfn>は、<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>全体を縮小して示す小さな地図です。表示範囲を動かして、見たい場所へ移動できます。</p>
+<p><dfn data-glossary id="dfn-minimap"><a class="term" data-glossary href="../../glossary.html#term-minimap" title="索引：ミニマップ">ミニマップ</a></dfn>は、コード全体を縮小して示す小さな地図です。表示範囲を動かして、見たい場所へ移動できます。</p>
 <p>時間のかかる操作の間は、マウスポインターが待機中の表示に変わります。</p>
 
 <!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Fwork%2Fchapter_03-4.0.sb3">プラとモコの講座「エディターの画面構成を知る」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-03">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_03.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_03-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Ftalk-lessons%2Fchapter_03.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
@@ -237,6 +238,18 @@
 <p>対象の一覧は、同じボタンをもう一度押せば選び直さずに閉じられます。観察タブを閉じると記録と再生は止まります。同じ作品で開き直すと、前の記録を見返せます。別の対象を選ぶ、データ名を書き換える、「消去」を押す、次の実行や記録を始めると、前の記録は消えます。必要な結果は先に控えてください。</p>
 <p>違う名前で記録を始めたら「記録終了」を押し、対象と名前を直します。練習の途中で記録を消したときは第16-2単元を開き直します。「やってみよう」が出ている間は、会話を読み返しても練習は進みません。案内された操作をすると続きます。</p>
 <!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Fwork%2Fchapter_16_2-4.0.sb3">プラとモコの講座「データ構造の観察で配列の変化を追う」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-16-2">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_16_2.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_16_2-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Ftalk-lessons%2Fchapter_16_2.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
+<section id="panel-menu">
+<h2>2.11 「パネル」メニューで表示する場所を選ぶ</h2>
+<p><a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>の「パネル」では、次の4つをどこに表示するかを選びます。</p>
+<ul>
+<li>「<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>」：<a href="../stage/#stage-open">実行画面</a>です。全画面で表示している間は、場所を変えられません。</li>
+<li>「<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>」：選んだ変数の値を見る<a href="../sprites/#variable-panel">変数パネル</a>です。</li>
+<li>「デバッグ」：<a href="#debugger">デバッガー</a>です。<a class="term" data-glossary href="../../glossary.html#term-debugger" title="索引：デバッガー">デバッガー</a>が無効のときは、表示する場所を選ぶと有効になります。次に開いたときも有効のままです。</li>
+<li>「データ構造の観察」：<a href="#data-inspector">配列の変化を追う画面</a>です。</li>
+</ul>
+<p>表示する場所は「<a class="term" data-glossary href="../../glossary.html#term-stage-drawer" title="索引：引出し（実行画面）">引出し</a>で表示」「タブで表示」「別ウィンドウで表示」から選びます。閉じるときは「表示しない」を選びます。いまの場所にはチェックが付きます。</p>
+<figure class="guide-detail"><a href="../images/panel-menu.png"><img src="../images/panel-menu.png" width="660" height="240" alt="「パネル」メニューの「変数」を開き、引出し・タブ・別ウィンドウ・表示しないの4つから選ぶ。" loading="lazy"></a><figcaption>「パネル」→「変数」を開いたところ。</figcaption></figure>
+</section>
 <nav class="pager" aria-label="前後のページ">
 <a class="prev" href="../open/"><small>前のページ</small>1. 作品を開き、機能拡張を準備する</a>
 <a class="next" href="../sprites/"><small>次のページ</small>3. スプライトとステージを編集する</a>
