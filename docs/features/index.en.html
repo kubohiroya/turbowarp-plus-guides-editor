@@ -10,13 +10,13 @@
 <body>
 <header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main><p><a href="../talk-lessons/index.html">Pura and Moko: conversation lessons in the real Editor (Japanese)</a></p>
-<p class="eyebrow">Feature guide · Updated November 27, 2026 · <a href="index.html" hreflang="ja" lang="ja">日本語</a></p>
+<p class="eyebrow">Feature guide · Updated December 25, 2026 · <a href="index.html" hreflang="ja" lang="ja">日本語</a></p>
 <h1>Making projects with TurboWarp Plus Editor</h1>
 <p class="lead">Explore 15 topics, from opening projects, arranging the screen and editing blocks and documents to saving, Git, GitHub, tests and guided lessons.</p>
 <p><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en">Open the editor in English</a> · <a href="sb3-compatibility.en.md">SB3 compatibility with Scratch and TurboWarp, and feature list (Markdown)</a> · <a href="images/capture.json">How the screenshots were taken</a></p>
 <p>TurboWarp Plus Editor opens SB3 files saved by both Scratch 3 and standard TurboWarp. Some features that Plus builds into the editor require an extension that the project loads (a Scratch or TurboWarp extension), or data made for that extension.</p>
 <p class="guide-note">This guide calls the GitHub Pages web build the “public editor” and a configured web or supported Desktop build an “editor with a GitHub connection”. Availability depends on layout, browser and matching extensions. Entries marked “In development” or “Prototype” have the scope described in their sections. The November 27, 2026 additions were checked against the implementation and its connections. See the <a href="feature-map/index.en.html">feature directory and availability notes</a> for the source baseline, screenshot conditions, bundled add-ons and catalog entries.</p>
-<p><strong>Reference build: public web editor 0.4.6 (<code>25655d4</code>).</strong> Procedures use the Plus layout. Screenshots retain their own capture dates.</p>
+<p><strong>Reference build: public web editor 0.4.6 (<code>25655d4</code>).</strong> Screen recording (4.7) and the autoplay conditions (1.8) were checked in public web build <code>602ab2b</code> on December 25, 2026. Procedures use the Plus layout. Screenshots retain their own capture dates.</p>
 <nav class="page-toc" aria-label="Find an operation"><h2 id="quick-start">Find an operation</h2><ol>
 <li><a href="open/index.en.html#start">I have an SB3 and want to open it</a></li>
 <li><a href="blocks/index.en.html#palette-search">I cannot find a block to add</a></li>
@@ -91,6 +91,7 @@
 <li><a href="stage/index.en.html#dock">Move the Run view into the workspace or a separate window</a></li>
 <li><a href="stage/index.en.html#ime-keys">Use project keys while an IME is enabled</a></li>
 <li><a href="stage/index.en.html#stage-settings">Set the Stage size and preview devices</a></li>
+<li><a href="stage/index.en.html#screen-recording">Record part of the screen as a video or animated GIF</a></li>
 </ol>
 </section>
 <section class="topic-card" id="topic-workspace">
@@ -233,7 +234,7 @@
 <table><thead><tr><th scope="col">Task</th><th scope="col">Standard TurboWarp</th><th scope="col">Added in Plus</th></tr></thead><tbody>
 <tr><th scope="row">Opening projects</th><td>Loading SB3 files and confirming extensions</td><td><a href="open/index.en.html#loading">Loading progress</a>, <a href="open/index.en.html#extensions">Official catalog</a>, <a href="open/index.en.html#review">Reviewing how extensions run</a>, <a href="open/index.en.html#project-diagnostics">Loading diagnostics</a></td></tr>
 <tr><th scope="row">Screen and menus</th><td>Menu bar and controls beside the Run view</td><td><a href="screen/index.en.html#menu-bar">Menu bar with Git, recording and debugging</a>, <a href="screen/index.en.html#edit-menu">Edit menu and shortcuts</a>, <a href="screen/index.en.html#extension-controls">Extension buttons at the top right</a></td></tr>
-<tr><th scope="row">Sprites and Stage</th><td>Sprite list under the Run view and a fixed Run view</td><td><a href="sprites/index.en.html#sprite-drawer">Pinnable sprite list</a>, <a href="sprites/index.en.html#variable-pane">Managing properties, variables and lists</a>, <a href="sprites/index.en.html#messages">Message senders, receivers and relation diagram</a>, <a href="stage/index.en.html#stage-open">Opening the Run view in a window, a tab or a drawer</a></td></tr>
+<tr><th scope="row">Sprites and Stage</th><td>Sprite list under the Run view and a fixed Run view</td><td><a href="sprites/index.en.html#sprite-drawer">Pinnable sprite list</a>, <a href="sprites/index.en.html#variable-pane">Managing properties, variables and lists</a>, <a href="sprites/index.en.html#messages">Message senders, receivers and relation diagram</a>, <a href="stage/index.en.html#stage-open">Opening the Run view in a window, a tab or a drawer</a>, <a href="stage/index.en.html#screen-recording">Recording part of the screen</a></td></tr>
 <tr><th scope="row">Arranging the workspace</th><td>Fixed layout of code, Run view and sprites</td><td><a href="workspace/index.en.html#split-panes">Split panels</a>, <a href="workspace/index.en.html#panel-popout">Panels in separate windows</a>, <a href="workspace/index.en.html#workspace-restore">Per-project layout restore</a></td></tr>
 <tr><th scope="row">Editing</th><td>Vertical block palette</td><td><a href="blocks/index.en.html#palette-search">Horizontal palette with search</a>, <a href="blocks/index.en.html#minimap">Minimap</a>, <a href="blocks/index.en.html#context-menu">Context menus with icons</a></td></tr>
 <tr><th scope="row">Search and replace</th><td>None</td><td><a href="search/index.en.html#project-search">Project-wide search</a>, <a href="search/index.en.html#search-scope">Searching YAML in the project</a>, <a href="search/index.en.html#replace">Replacing a selected match</a></td></tr>

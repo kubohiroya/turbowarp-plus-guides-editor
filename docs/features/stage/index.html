@@ -11,7 +11,7 @@
 <header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../">機能ガイド</a> › 4. 実行画面を開いて作品を動かす · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
-<p class="eyebrow">機能ガイド 4/15 · 2026年11月27日更新</p>
+<p class="eyebrow">機能ガイド 4/15 · 2026年12月25日更新</p>
 <h1>実行画面（ステージ）を開いて作品を動かす</h1>
 <p class="lead">作品を映す<dfn data-glossary id="dfn-run-screen"><a class="term" data-glossary href="../../glossary.html#term-run-screen" title="索引：実行画面">実行画面</a></dfn>（<dfn data-glossary id="dfn-scratch-stage"><a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a></dfn>）は、<a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>右側の「実行画面を開く」から、別ウィンドウ・タブ・<a class="term" data-glossary href="../../glossary.html#term-stage-drawer" title="索引：引出し（実行画面）">引出し</a>のうち作業に合った場所に開きます。全画面表示や置き場所の変更は、実行画面の「実行画面の表示」メニューから行います。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
 <nav class="topic-nav" aria-label="機能ガイドの分野">
@@ -44,6 +44,8 @@
 <li><a href="#stage-settings">4.6 ステージの大きさを設定し、端末で見え方を確かめる</a></li>
 <li class="subsection"><a href="#device-preview">端末プレビューで見え方を確かめる</a></li>
 <li class="subsection"><a href="#stage-size-blocks">「ステージサイズ」のブロックで配置を合わせる</a></li>
+<li><a href="#screen-recording">4.7 画面の一部を動画やGIFアニメに録画する</a></li>
+<li class="subsection"><a href="#record-link">録画の設定をリンクで渡す</a></li>
 </ol>
 </nav>
 
@@ -122,6 +124,34 @@
 <h3 id="stage-size-blocks">「ステージサイズ」のブロックで配置を合わせる</h3>
 <p><a class="term" data-glossary href="../../glossary.html#term-palette" title="索引：パレット（ブロックパレット）">パレット</a>の「<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>サイズ」には、大きさや向きが変わったときに始まる<a class="term" data-glossary href="../../glossary.html#term-hat-block" title="索引：ハット（ハットブロック）">ハットブロック</a>、ステージの幅・高さ・縦横比・端の位置を返す<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>、向きを調べるブロックがあります。「ステージの右上からx -20 y -20の位置へ行く」のように使うと、大きさが変わっても<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>を端に合わせられます。</p>
 </section>
+
+<section id="screen-recording">
+
+<h2>4.7 画面の一部を動画やGIFアニメに録画する</h2>
+
+<p>操作の説明や作品の紹介に使う短い動画を、エディターの中で作れます。<a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>右側の🎬（画面の一部を録画）は、枠で囲んだ範囲だけを録画します。パソコンのChromeとEdgeで使えます。対応していないブラウザーには、ボタンが出ません。</p>
+<ol>
+<li>🎬を押します。赤い枠と設定の画面が出ます。</li>
+<li>「録画する範囲」で「<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>」「<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>」「画面全体」のどれかを選ぶか、枠をドラッグして位置と大きさを決めます。</li>
+<li>「保存する形式」で「動画」か「GIFアニメ」を選びます。</li>
+<li>「終わり」で、停止ボタンで止めるか、秒数で止めるかを選びます。</li>
+<li>「録画を始める」を押し、ブラウザーの確認で「このタブ」の共有を許可します。別のタブや画面を選ぶと、録画されません。</li>
+<li>終わったら内容を見て「保存」を押します。やり直すときは「録り直す」を押します。</li>
+</ol>
+<figure><a href="../images/screen-recording.png"><img src="../images/screen-recording.png" width="1024" height="768" alt="🎬を押した画面。コード領域を赤い破線の枠が囲み、右下の「画面の一部を録画」に、録画する範囲（ステージ、コード、画面全体）、保存する形式（動画、GIFアニメ）、終わり、音も録る、「録画を始める」が並ぶ。" loading="lazy"></a><figcaption>録画を始める前の設定。赤い枠の中だけが録画されます。</figcaption></figure>
+<div class="table-scroll" role="region" aria-label="録画の形式" tabindex="0">
+<table><caption>録画の形式</caption><thead><tr><th scope="col">形式</th><th scope="col">長さ</th><th scope="col">大きさ（長い辺）</th><th scope="col">音</th></tr></thead><tbody>
+<tr><th scope="row">動画</th><td>最長10分</td><td>1280ピクセルまで</td><td>「音も録る」を選ぶと入る</td></tr>
+<tr><th scope="row">GIFアニメ</th><td>最長60秒</td><td>640ピクセルまで</td><td>入らない</td></tr>
+</tbody></table></div>
+<p>動画は、ブラウザーが対応していればMP4、対応していなければWebMで保存します。録画はパソコンの中だけで処理し、どこにも送信しません。枠の中に名前やメールアドレスなどが写っていないか、共有する前に確かめてください。</p>
+<p>メニューバーには、🎥（録画）もあります。こちらは<a class="term" data-glossary href="../../glossary.html#term-run-screen" title="索引：実行画面">実行画面</a>だけを録画します。コードの操作も見せたいときや、GIFアニメにしたいときは🎬を使います。</p>
+<h3 id="record-link">録画の設定をリンクで渡す</h3>
+<p>エディターのURLに次の指定を加えると、設定を済ませた状態で録画の画面が開きます。リンクを開いただけでは録画は始まりません。「録画を始める」とブラウザーの許可が必要です。</p>
+<table><thead><tr><th>URLの指定</th><th>内容</th></tr></thead><tbody><tr><td><code>record=video</code>、<code>record=gif</code></td><td>録画の画面を開き、形式を選ぶ。ほかの指定を使うときも必要です。</td></tr><tr><td><code>record_seconds=8</code></td><td>始まりから8秒で終わる</td></tr><tr><td><code>record_from</code>、<code>record_until</code></td><td>案内の<a class="term" data-glossary href="../../glossary.html#term-lesson-script" title="索引：台本">台本</a>に付けた印の名前。その印から、またはその印まで録画する</td></tr><tr><td><code>record_area=左,上,幅,高さ</code></td><td>録画する範囲をピクセルで指定する</td></tr></tbody></table>
+<p><a href="../editor-guide/#tour-link">操作の案内のリンク</a>に <code>record</code> を加えると、録画の準備ができるまで案内が待ち、始まりから終わりまでを録画できます。録画の画面を閉じると、案内だけが始まります。</p>
+</section>
+
 <nav class="pager" aria-label="前後のページ">
 <a class="prev" href="../sprites/"><small>前のページ</small>3. スプライトとステージを編集する</a>
 <a class="next" href="../workspace/"><small>次のページ</small>5. 作業領域を分割・別ウィンドウにする</a>
