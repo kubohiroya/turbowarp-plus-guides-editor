@@ -99,7 +99,8 @@ const results = {
     packages, addons, defaultAddons,
     catalog: {url: catalogUrl, sha256: digest(catalogFile), dashboardRevision: catalogRevision,
         generatedAt: catalog.generatedAt, extensions},
-    dashboardCourses: [...repos].filter(id => id.startsWith(prefix) && !['intro', 'editor'].includes(id.slice(prefix.length))).sort(),
+    // The introductory courses are not specialist courses.
+    dashboardCourses: [...repos].filter(id => id.startsWith(prefix) && !['intro', 'editor', 'programming-basics'].includes(id.slice(prefix.length))).sort(),
     courses
 };
 save(output, format(results));

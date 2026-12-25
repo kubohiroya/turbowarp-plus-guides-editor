@@ -32,7 +32,6 @@
 - 節への直接参照なし github/#save-and-commit
 - 節への直接参照なし editor-guide/#tour-link
 - 節未対応 turbowarp-algorithm-trace
-- 専門講座一覧とダッシュボードに差分
 
 ## 固定パッケージからの逆引き
 
