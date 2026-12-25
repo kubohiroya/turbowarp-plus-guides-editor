@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "id": "chapter_11_10",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "拡張ブロックの参照をたどる",
+  "summary": "紙芝居のシーン名を手がかりに、参照の矢印を隠してから戻します。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "「星空」へ移るって書いてあるよ。星空のお話はどこから始まるのかな。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "行き先を指定するブロックと、そのシーンを作るブロックを見比べよう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "どっちにも「星空」って書いてある！　この二つがつながっているんだね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "紙芝居のように、名前で行き先を示す拡張ブロックがあるよ。このつながりを参照と呼ぶよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "「星空」へ移る命令から、「星空」のシーンへ矢印が伸びるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "この矢印を隠したら、行き先の名前も消えちゃうの？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "基本練習",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "まず、Ctrl（Macは⌘）を押しながら「星空」へ移るブロックをクリックしよう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "sceneGo"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_10_prepare",
+            "alt": "左上の命令と右下のシーンに同じ名前がある。",
+            "caption": "選ぶ前　星空へ移る命令を探そう",
+            "src": "assets/result_chapter_11_10_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "空白を右クリックして「矢印の表示」を開こう。「拡張ブロックの参照」のチェックを外してみて。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "sceneGo"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "矢印の表示を切り替える動画",
+              "url": "../features/blocks/#demo-arrows"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_10_entry",
+            "alt": "空白を右クリックし、矢印の表示の中の拡張ブロックの参照を選ぶ。",
+            "caption": "命令を選んだ後　矢印の表示を開こう",
+            "src": "assets/result_chapter_11_10_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "線が消えても「星空」のままだ！　同じメニューでもう一度チェックを付けるね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "sceneTarget"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_10_try",
+            "alt": "二つのブロックを結んでいた線だけが消えた。",
+            "caption": "参照を隠した後　名前はどちらも星空",
+            "src": "assets/result_chapter_11_10_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "応用練習",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "矢印の先が分かったね。Ctrl（Macは⌘）を押しながら、今度は行き先のシーンもクリックして追加しよう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "sceneTarget"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_10_check",
+            "alt": "左上から右下の紫色のシーンに矢印が伸びている。",
+            "caption": "表示を戻した後　矢印の先を探そう",
+            "src": "assets/result_chapter_11_10_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "両方に青い輪郭が付いたよ。矢印の表示を変えても、同じ名前のシーンに行けるんだね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "sceneGo"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "矢印の表示を切り替える動画",
+              "url": "../features/blocks/#demo-arrows"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_10_review",
+            "alt": "星空へ移る命令と星空のシーンに青い輪郭が付いている。",
+            "caption": "両端を選んだ後",
+            "src": "assets/result_chapter_11_10_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "拡張ブロックの参照をたどる",
+      "description": "紙芝居のシーン名を手がかりに、参照の矢印を隠してから戻します。",
+      "src": "assets/diagram-chapter_11_10-0.gif",
+      "captions": [
+        "星空へ移る命令がある",
+        "行き先はどこかな",
+        "同じ名前を探そう"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "拡張ブロックの参照",
+      "description": "移る命令から矢印が出る。矢印の先にシーンがある。",
+      "src": "assets/diagram-chapter_11_10-1.gif",
+      "captions": [
+        "拡張ブロックの参照とは？",
+        "移る命令から矢印が出る",
+        "矢印の先にシーンがある"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "拡張ブロックの参照をたどる（操作手順）",
+      "description": "移る命令を選ぼう → 矢印の表示から参照を隠す → 行き先の名前を見よう",
+      "src": "assets/diagram-chapter_11_10-2.gif",
+      "captions": [
+        "移る命令を選ぼう",
+        "矢印の表示から参照を隠す",
+        "行き先の名前を見よう"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "チェックを戻すとどうなる？",
+      "description": "矢印の先も選ぼう。両端の名前を比べよう。",
+      "src": "assets/diagram-chapter_11_10-3.gif",
+      "captions": [
+        "チェックを戻すとどうなる？",
+        "矢印の先も選ぼう",
+        "両端の名前を比べよう"
+      ]
+    }
+  ]
+}

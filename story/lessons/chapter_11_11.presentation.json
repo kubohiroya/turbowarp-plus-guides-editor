@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "id": "chapter_11_11",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "placement": {
+    "pura": {
+      "target": "code.workspace",
+      "side": "bottom"
+    },
+    "moko": {
+      "target": "code.workspace",
+      "side": "bottom"
+    }
+  },
+  "annotations": {
+    "want": {
+      "stamp": {
+        "src": "assets/moko-think.svg",
+        "alt": "やりたいことを考えるモコ"
+      }
+    },
+    "clarify": {},
+    "answer": {},
+    "capability": {},
+    "example": {},
+    "how": {},
+    "prepare": {},
+    "entry": {
+      "links": [
+        {
+          "label": "自由配置の操作一覧と動画",
+          "url": "../features/blocks/#script-selection"
+        },
+        {
+          "label": "二本を削除して元に戻す動画",
+          "url": "../features/blocks/#demo-delete"
+        }
+      ]
+    },
+    "try": {},
+    "check": {},
+    "review": {
+      "stamp": {
+        "src": "assets/moko-celebrate.svg",
+        "alt": "確認するポイントを整理したモコ"
+      },
+      "links": [
+        {
+          "label": "自由配置の操作一覧と動画",
+          "url": "../features/blocks/#script-selection"
+        },
+        {
+          "label": "二本を削除して元に戻す動画",
+          "url": "../features/blocks/#demo-delete"
+        }
+      ]
+    }
+  },
+  "operationWaits": {
+    "定義を選ぶ": {
+      "target": "code.layout",
+      "action": "event:toggle.def",
+      "message": "空白をクリックし、Ctrl（Macは⌘）＋クリックで右上の定義だけを選ぼう。"
+    },
+    "クローンを追加": {
+      "target": "code.layout",
+      "action": "event:toggle.def.cloned",
+      "message": "Ctrl（Macは⌘）＋クリックで左下も追加。右上と左下だけを選ぼう。"
+    },
+    "警告を読む": {
+      "target": "code.layout",
+      "action": "event:deleteBlocked.def.cloned",
+      "message": "右上と左下の二本だけを選んで左下を右クリック →「選択した2本を削除」。警告を読んでOKを押そう。"
+    },
+    "定義を選び直す": {
+      "target": "code.layout",
+      "action": "event:toggle.def",
+      "message": "空白をクリックしてから、Ctrl（Macは⌘）＋クリックで右上の定義だけを選ぼう。"
+    },
+    "呼び出し元を追加": {
+      "target": "code.layout",
+      "action": "event:toggle.def.key",
+      "message": "Ctrl（Macは⌘）＋クリックで左上のGキーも追加。上の二本だけを選ぼう。"
+    },
+    "上の二本を削除": {
+      "target": "code.layout",
+      "action": "event:delete.def.key",
+      "message": "上の二本だけに青い輪郭が付いたら、修飾キーを離してDeleteかBackspaceを押そう。"
+    },
+    "上の二本を戻す": {
+      "target": "code.layout",
+      "action": "event:restore.def.key",
+      "message": "Ctrl＋Z（Macは⌘＋Z）を一回押して、二本を元に戻そう。"
+    }
+  }
+}

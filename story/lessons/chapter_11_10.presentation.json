@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "id": "chapter_11_10",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "placement": {
+    "pura": {
+      "target": "code.workspace",
+      "side": "bottom"
+    },
+    "moko": {
+      "target": "code.workspace",
+      "side": "bottom"
+    }
+  },
+  "annotations": {
+    "want": {
+      "stamp": {
+        "src": "assets/moko-think.svg",
+        "alt": "やりたいことを考えるモコ"
+      }
+    },
+    "clarify": {},
+    "answer": {},
+    "capability": {},
+    "example": {},
+    "how": {},
+    "prepare": {},
+    "entry": {
+      "links": [
+        {
+          "label": "自由配置の操作一覧と動画",
+          "url": "../features/blocks/#script-selection"
+        },
+        {
+          "label": "矢印の表示を切り替える動画",
+          "url": "../features/blocks/#demo-arrows"
+        }
+      ]
+    },
+    "try": {},
+    "check": {},
+    "review": {
+      "stamp": {
+        "src": "assets/moko-celebrate.svg",
+        "alt": "確認するポイントを整理したモコ"
+      },
+      "links": [
+        {
+          "label": "自由配置の操作一覧と動画",
+          "url": "../features/blocks/#script-selection"
+        },
+        {
+          "label": "矢印の表示を切り替える動画",
+          "url": "../features/blocks/#demo-arrows"
+        }
+      ]
+    }
+  },
+  "operationWaits": {
+    "移る命令を選ぶ": {
+      "target": "code.layout",
+      "action": "event:toggle.sceneGo",
+      "message": "Ctrl（Macは⌘）＋クリックで「星空」へ移る命令だけを選ぼう。選び直すときは空白をクリック。"
+    },
+    "参照を隠す": {
+      "target": "code.layout",
+      "action": "event:arrowsOff.reference",
+      "message": "空白を右クリック →「矢印の表示」→「拡張ブロックの参照」のチェックを外そう。外れていたら、一度付けてから外そう。"
+    },
+    "参照を戻す": {
+      "target": "code.layout",
+      "action": "event:arrowsOn.reference",
+      "message": "空白を右クリック →「矢印の表示」→「拡張ブロックの参照」にチェックを付けよう。"
+    },
+    "シーンを追加": {
+      "target": "code.layout",
+      "action": "event:toggle.sceneGo.sceneTarget",
+      "message": "Ctrl（Macは⌘）＋クリックで矢印の両端を選ぼう。選び直すときは空白をクリックしてから二本を選んでね。"
+    }
+  }
+}

@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "id": "chapter_11_11",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "関数の削除が取り消される理由を調べる",
+  "summary": "呼び出し元が残る場合の警告を読み、呼び出し元と定義を一緒に削除して戻します。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "右上の赤い定義を消したら、Gキーを押したときの星はどうなるかな。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "左上からその関数を呼んでいるね。呼び出し先だけが消えると困るよね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "じゃあ、消そうとしたら何が起きるか練習作品で調べたいな。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "呼び出し元を残したまま定義をまとめて削除しようとすると、削除が取り消されるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "一緒に選んだほかの一本も戻るよ。練習用の「配置練習」で確かめよう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "同じ二本の削除でも、どの二本を選んだかで結果が変わるの？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "基本練習",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Ctrl（Macは⌘）を押しながら、右上の定義、左下のオレンジ色のハットの順にクリックしよう。左上は残してね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "def"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_11_prepare",
+            "alt": "右上の定義と左下のクローンが対象。左上に呼び出しが残る。",
+            "caption": "削除前　斜めの二本を探そう",
+            "src": "assets/result_chapter_11_11_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "左下を右クリックして「選択した2本を削除」を選ぼう。「削除を取り消しました」の理由を読んで、OKを押そう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "cloned"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "二本を削除して元に戻す動画",
+              "url": "../features/blocks/#demo-delete"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_11_entry",
+            "alt": "右上と左下だけが青い。左上の赤い呼び出しを赤枠で示す。",
+            "caption": "選択後　左上の呼び出し元は残る",
+            "src": "assets/result_chapter_11_11_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "二本とも戻ったよ！　空白をクリックしてから、今度は右上の定義と左上のGキーを順に選ぶね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_11_try",
+            "alt": "使用中の関数についての警告と、削除が取り消された後の四本。",
+            "caption": "警告を閉じると二本とも戻っている",
+            "src": "assets/result_chapter_11_11_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "応用練習",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "呼び出し元も選べたね。上の二本だけに青い輪郭があればDeleteかBackspaceで削除。すぐにCtrl＋Z（Macは⌘＋Z）で戻そう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_11_check",
+            "alt": "呼び出し元と定義を両方選んでいる。",
+            "caption": "選び直した後　上の二本だけが青い",
+            "src": "assets/result_chapter_11_11_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "定義を使う場所を残すと取り消されるんだね。次からは消す前に呼び出し元を確かめるよ。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "def"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "二本を削除して元に戻す動画",
+              "url": "../features/blocks/#demo-delete"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_11_review",
+            "alt": "削除後に下の二本だけが残り、一度戻すと四本そろう。",
+            "caption": "今度は自分で元に戻す",
+            "src": "assets/result_chapter_11_11_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "関数の削除が取り消される理由を調べる",
+      "description": "呼び出し元が残る場合の警告を読み、呼び出し元と定義を一緒に削除して戻します。",
+      "src": "assets/diagram-chapter_11_11-0.gif",
+      "captions": [
+        "呼び出し元を残したまま",
+        "使われている定義を消すと",
+        "何が起きるかな"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "削除の取り消し",
+      "description": "呼び出し先を残すために。一緒に消したものも戻る。",
+      "src": "assets/diagram-chapter_11_11-1.gif",
+      "captions": [
+        "削除の取り消しとは？",
+        "呼び出し先を残すために",
+        "一緒に消したものも戻る"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "関数の削除が取り消される理由を調べる（操作手順）",
+      "description": "右上と左下の二本を選ぶ → 削除して理由を読もう → 二本とも戻ったかな",
+      "src": "assets/diagram-chapter_11_11-2.gif",
+      "captions": [
+        "右上と左下の二本を選ぶ",
+        "削除して理由を読もう",
+        "二本とも戻ったかな"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "上の二本を選ぶとどうなる？",
+      "description": "呼び出し元と定義を削除。すぐに一回で戻そう。",
+      "src": "assets/diagram-chapter_11_11-3.gif",
+      "captions": [
+        "上の二本を選ぶとどうなる？",
+        "呼び出し元と定義を削除",
+        "すぐに一回で戻そう"
+      ]
+    }
+  ]
+}

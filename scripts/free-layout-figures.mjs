@@ -13,7 +13,7 @@ export function layoutScreens({lower, script, frame, item, over, choose, topMenu
     const block = (page, id) => page.locator(`.blocklyBlockCanvas [data-id="${id}"] > .blocklyPath`).first();
     const click = async (page, id, button = 'left') => {
         const b = await block(page, id).boundingBox();
-        await page.mouse.click(b.x + 13, b.y + b.height / 2, {button});
+        await page.mouse.click(b.x + (id === 'sceneTarget' ? 60 : 13), b.y + (id === 'sceneTarget' ? 18 : b.height / 2), {button});
     };
     const toggle = async (p, id) => {
         await p.keyboard.down('ControlOrMeta');
@@ -22,7 +22,7 @@ export function layoutScreens({lower, script, frame, item, over, choose, topMenu
     };
     async function board(p, count, marks = [], second = false) {
         await rest(p);
-        assert.equal(await p.locator('.tw-plus-script-selected').count(), count);
+        if (count !== null) assert.equal(await p.locator('.tw-plus-script-selected').count(), count);
         const names = ['gキー', 'クローンされたとき', '受け取ったとき', '定義'];
         if (second) names.push('hキー');
         return {clip: names.map(t => script(p, t)), marks: marks.map(id => block(p, id)),
@@ -323,8 +323,141 @@ export function layoutScreens({lower, script, frame, item, over, choose, topMenu
                 await p.keyboard.press('ControlOrMeta+z');
                 return board(p, 0, ['cloned', 'receiver']);
             })
+        }),
+        chapter_11_9: unit('chapter_11_9', {
+            prepare: shot('ロック前　左上のハットを右クリック', 'スクリプト全体の中にある変更をロックを選ぶ。', async p => {
+                await click(p, 'key', 'right');
+                await over(p, 'スクリプト全体');
+                return {clip: [frame(p, 'スクリプト全体'), frame(p, '変更をロック')], pad: 10,
+                    marks: [item(p, 'スクリプト全体'), item(p, '変更をロック')], text: ['変更をロック']};
+            }),
+            entry: shot('ロック後　左上に錠が付く', 'Gキーのハットの右に錠が見える。', async p => {
+                await choose(p, '変更をロック');
+                return lockView(p, 'key');
+            }),
+            try: shot('解除後　次は左下で試そう', '左上の錠が消えた。左下のハットが次の目標。', async p => {
+                await setLock(p, 'key', false);
+                return board(p, 0, ['cloned']);
+            }),
+            check: shot('左下だけをロックした後', '錠の印が付いたのはクローンのハットだけ。', async p => {
+                await setLock(p, 'cloned', true);
+                return lockView(p, 'cloned');
+            }),
+            review: shot('どちらも解除した後', '左上と左下のハットの右に錠がない。', async p => {
+                await setLock(p, 'cloned', false);
+                return board(p, 0, ['key', 'cloned']);
+            })
+        }),
+        chapter_11_10: unit('chapter_11_10', {
+            prepare: shot('選ぶ前　星空へ移る命令を探そう', '左上の命令と右下のシーンに同じ名前がある。', p => scenes(p, true, 'sceneGo')),
+            entry: shot('命令を選んだ後　矢印の表示を開こう', '空白を右クリックし、矢印の表示の中の拡張ブロックの参照を選ぶ。', async p => {
+                await toggle(p, 'sceneGo');
+                return arrowMenu(p, '拡張ブロックの参照');
+            }),
+            try: shot('参照を隠した後　名前はどちらも星空', '二つのブロックを結んでいた線だけが消えた。', async p => {
+                await choose(p, '拡張ブロックの参照');
+                return scenes(p, false);
+            }),
+            check: shot('表示を戻した後　矢印の先を探そう', '左上から右下の紫色のシーンに矢印が伸びている。', async p => {
+                await arrowMenu(p, '拡張ブロックの参照');
+                await choose(p, '拡張ブロックの参照');
+                return scenes(p, true, 'sceneTarget');
+            }),
+            review: shot('両端を選んだ後', '星空へ移る命令と星空のシーンに青い輪郭が付いている。', async p => {
+                await toggle(p, 'sceneTarget');
+                assert.equal(await p.locator('.tw-plus-script-selected').count(), 2);
+                return scenes(p, true);
+            })
+        }),
+        chapter_11_11: unit('chapter_11_11', {
+            prepare: shot('削除前　斜めの二本を探そう', '右上の定義と左下のクローンが対象。左上に呼び出しが残る。', p => board(p, 0, ['def', 'cloned'])),
+            entry: shot('選択後　左上の呼び出し元は残る', '右上と左下だけが青い。左上の赤い呼び出しを赤枠で示す。', async p => {
+                await toggle(p, 'def');
+                await toggle(p, 'cloned');
+                return board(p, 2, ['call']);
+            }),
+            try: shot('警告を閉じると二本とも戻っている', '使用中の関数についての警告と、削除が取り消された後の四本。', [async p => {
+                await click(p, 'cloned', 'right');
+                await choose(p, '選択した2本を削除');
+                const notice = p.locator('.tw-script-selection-notice');
+                await notice.waitFor();
+                return {clip: [notice], pad: 4, text: ['削除を取り消しました']};
+            }, async p => {
+                await p.locator('.tw-script-selection-notice').getByText('OK').click();
+                return {...await board(p, 0, ['def', 'cloned']), label: '取り消された後'};
+            }]),
+            check: shot('選び直した後　上の二本だけが青い', '呼び出し元と定義を両方選んでいる。', async p => {
+                await toggle(p, 'def');
+                await toggle(p, 'key');
+                const view = await board(p, 2);
+                deleteFrame = await Promise.all(view.clip);
+                return view;
+            }),
+            review: shot('今度は自分で元に戻す', '削除後に下の二本だけが残り、一度戻すと四本そろう。', [async p => {
+                await p.keyboard.press('Delete');
+                await rest(p);
+                assert.equal(await block(p, 'key').count() + await block(p, 'def').count(), 0);
+                return {clip: deleteFrame, pad: 15, label: '上の二本を削除した後'};
+            }, async p => {
+                await p.keyboard.press('ControlOrMeta+z');
+                return {...await board(p, 0, ['key', 'def']), label: '元に戻した後'};
+            }])
+        }),
+        chapter_11_12: unit('chapter_11_12', {
+            prepare: shot('配置前　左上の矢印をたどろう', 'Gキーから関数の定義と合図の受信先へ矢印が出る。', p => board(p, 0, ['key'])),
+            entry: shot('定義を追加した後　次は合図をたどろう', '上の二本が選ばれた。左上の送信ブロックが次の手がかり。', async p => {
+                await toggle(p, 'key');
+                await click(p, 'key', 'right');
+                await over(p, '関数呼び出し一覧');
+                await over(p, /^1\. 星を並べる/);
+                await choose(p, 'この関数を選択に追加');
+                return board(p, 2, ['send']);
+            }),
+            try: shot('受信先を追加した後　この三本で開始', '左下を除く三本に青い輪郭が付き、定義は右上にある。', async p => {
+                await click(p, 'key', 'right');
+                await over(p, 'メッセージ送信一覧');
+                await choose(p, 'このスクリプトが送信するメッセージ受信スクリプトをすべて選択に追加');
+                return board(p, 3, ['def']);
+            }),
+            check: shot('定義を固定した後　再配置するボタンで確定', '定義の固定と、位置を決めるボタン。', [async p => {
+                await openLayout(p);
+                await startPaused(p);
+                const card = await pin(p, 'def');
+                return {clip: [card], pad: 10, label: 'ドラッグして置いた定義'};
+            }, async p => {
+                await action(p, '再開').click();
+                const apply = action(p, '再配置する');
+                return {clip: [apply, action(p, 'キャンセル')], pad: 6, marks: [apply], text: ['再配置する']};
+            }]),
+            review: shot('一回で三本が元の配置に戻る', '位置を決めたときと、元に戻したとき。左下は同じ位置にある。', [async p => {
+                await action(p, '再配置する').click();
+                await panel(p).waitFor({state: 'detached'});
+                return {...await board(p, null, ['cloned']), label: '再配置した例'};
+            }, async p => {
+                await p.keyboard.press('ControlOrMeta+z');
+                return {...await board(p, null, ['cloned']), label: '元に戻した後'};
+            }])
         })
     };
+
+    async function setLock(p, id, value) {
+        await click(p, id, 'right');
+        await over(p, 'スクリプト全体');
+        await choose(p, value ? '変更をロック' : 'ロックを解除');
+        assert.equal(await p.locator('[data-tw-plus-locked-mark]').count(), Number(value));
+    }
+    async function lockView(p, id) {
+        const mark = p.locator(`[data-id="${id}"] > [data-tw-plus-locked-mark]`).first();
+        await mark.waitFor({timeout: 5000});
+        return {clip: [script(p, id === 'key' ? 'gキー' : 'クローンされたとき'), mark], pad: 12, marks: [mark]};
+    }
+    async function scenes(p, visible, mark) {
+        await block(p, 'sceneGo').waitFor({timeout: 8000});
+        await rest(p);
+        assert.equal(await p.locator('[data-script-relation-layer] [data-script-relation="reference"]').count(), Number(visible));
+        return {clip: [block(p, 'sceneGo'), block(p, 'sceneTarget')], pad: 18,
+            marks: mark ? [block(p, mark)] : [], text: ['星空']};
+    }
 
     async function arrowMenu(p, name) {
         await p.mouse.click(452, 570, {button: 'right'});
