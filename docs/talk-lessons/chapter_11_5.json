@@ -205,8 +205,8 @@
           },
           "figure": {
             "asset": "result_chapter_11_5_prepare",
-            "alt": "コードの上に「自動配置を開始」「すべて選択」「つながる相手を追加」のボタンが並び、左下に選んだ数が出ている。",
-            "caption": "「スクリプトを動かしながら配置する…」を開いた画面：上に「つながる相手を追加」、右下に「再配置する」",
+            "alt": "左上の G キーだけが選ばれ、上の操作バーに「つながる相手を追加」がある。",
+            "caption": "配置前　左上の一本から仲間を増やそう",
             "src": "assets/result_chapter_11_5_prepare.svg"
           }
         },
@@ -238,7 +238,13 @@
               "label": "スクリプトの配置",
               "url": "../features/blocks/#arrange"
             }
-          ]
+          ],
+          "figure": {
+            "asset": "result_chapter_11_5_entry",
+            "alt": "左下のクローンのスクリプトだけが薄くなり、残り三本が選ばれている。赤枠のボタンから自動配置を始める。",
+            "caption": "追加した後　三本が対象、左下はそのまま",
+            "src": "assets/result_chapter_11_5_entry.svg"
+          }
         },
         {
           "id": "try",
@@ -258,6 +264,12 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "figure": {
+            "asset": "result_chapter_11_5_try",
+            "alt": "定義の固定を外した後の例。上の「一時停止」で確認し、右下の「再配置する」で確定する。",
+            "caption": "動かしている途中　固定を外して一時停止",
+            "src": "assets/result_chapter_11_5_try.svg"
           }
         }
       ]
@@ -274,6 +286,7 @@
             "pura": "PuraExplain",
             "moko": "MokoIdle"
           },
+          "point": "editor.editMenu",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -283,6 +296,12 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "figure": {
+            "asset": "result_chapter_11_5_check",
+            "alt": "自動配置のバーが閉じ、関係のある三本の位置が変わった。左下のクローンの先頭を赤枠で示す。",
+            "caption": "確定後の例　左下は元の位置のまま",
+            "src": "assets/result_chapter_11_5_check.svg"
           }
         },
         {
@@ -292,6 +311,9 @@
           "costumes": {
             "pura": "PuraIdle",
             "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "cloned"
           },
           "placement": {
             "pura": {
@@ -316,7 +338,13 @@
               "label": "スクリプトの配置",
               "url": "../features/blocks/#arrange"
             }
-          ]
+          ],
+          "figure": {
+            "asset": "result_chapter_11_5_review",
+            "alt": "二本を固定した表示と、キャンセルして四本が元の位置に戻った画面。",
+            "caption": "固定をまとめて外してキャンセルした後",
+            "src": "assets/result_chapter_11_5_review.svg"
+          }
         }
       ]
     }

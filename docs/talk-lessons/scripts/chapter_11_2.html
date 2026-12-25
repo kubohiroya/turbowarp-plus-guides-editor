@@ -92,73 +92,115 @@
 <span class="ln" id="L92">92</span>        anchor: prepare
 <span class="ln" id="L93">93</span>        point: code.zoom
 <span class="ln" id="L94">94</span>        text: ステージをクリックして会話を一つ進めてから、「配置練習」で左上のスクリプトの先頭を大きく表示してみよう。
-<span class="ln" id="L95">95</span>        waitFor: advance
-</div><span class="ln" id="L96">96</span>    - broadcastMessageAndWait: 先頭の拡大を待つ
-<div class="action" id="entry"><a class="say" href="../index.html#chapter_11_2--entry">会話で読む</a><span class="ln" id="L97">97</span>    - Pura.say:
-<span class="ln" id="L98">98</span>        styles: [pura]
-<span class="ln" id="L99">99</span>        anchor: entry
-<span class="ln" id="L100">100</span>        point: {block: position}
-<span class="ln" id="L101">101</span>        text: 先頭だけ大きくなったね。左下を選んでから、左上の青いブロックをつかんで二つ一緒に動かしてみよう。
-<span class="ln" id="L102">102</span>        waitFor: advance
-</div><span class="ln" id="L103">103</span>    - broadcastMessageAndWait: 左下の選択を待つ
-<span class="ln" id="L104">104</span>    - broadcastMessageAndWait: まとめて移動を待つ
-<div class="action" id="try"><a class="say" href="../index.html#chapter_11_2--try">会話で読む</a><span class="ln" id="L105">105</span>    - Moko.say:
-<span class="ln" id="L106">106</span>        styles: [moko]
-<span class="ln" id="L107">107</span>        anchor: try
-<span class="ln" id="L108">108</span>        point: {block: key}
-<span class="ln" id="L109">109</span>        text: まだ選んでいなかった左上も、左下と一緒に動いたよ。途中のブロックも外れていないね。
+<span class="ln" id="L95">95</span>        figure:
+<span class="ln" id="L96">96</span>          asset: result_chapter_11_2_prepare
+<span class="ln" id="L97">97</span>          alt: &quot;上は縮小表示。下は青いブロックにポインターを重ねたとき。黄色いハットだけが等倍になり、下のブロックの大きさは変わらない。&quot;
+<span class="ln" id="L98">98</span>          caption: &quot;Shift を押して重ねると先頭だけが大きくなる&quot;
+<span class="ln" id="L99">99</span>        waitFor: advance
+</div><span class="ln" id="L100">100</span>    - broadcastMessageAndWait: 先頭の拡大を待つ
+<div class="action" id="entry"><a class="say" href="../index.html#chapter_11_2--entry">会話で読む</a><span class="ln" id="L101">101</span>    - Pura.say:
+<span class="ln" id="L102">102</span>        styles: [pura]
+<span class="ln" id="L103">103</span>        anchor: entry
+<span class="ln" id="L104">104</span>        point: {block: position}
+<span class="ln" id="L105">105</span>        text: 先頭だけ大きくなったね。左下を選んでから、左上の青いブロックをつかんで二つ一緒に動かしてみよう。
+<span class="ln" id="L106">106</span>        figure:
+<span class="ln" id="L107">107</span>          asset: result_chapter_11_2_entry
+<span class="ln" id="L108">108</span>          alt: &quot;左下が青く縁取られている。赤枠の青いブロックから Shift を押してドラッグする。&quot;
+<span class="ln" id="L109">109</span>          caption: &quot;移動前　左下を選んで、左上の途中をつかもう&quot;
 <span class="ln" id="L110">110</span>        waitFor: advance
-</div><span class="ln" id="L111">111</span>    - goto: more
-<span class="ln" id="L112">112</span><span id="scene-more"></span>  more:
-<span class="ln" id="L113">113</span>    # 4 応用練習
-<span class="ln" id="L114">114</span>    - stage: board
-<span class="ln" id="L115">115</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-<span class="ln" id="L116">116</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-<span class="ln" id="L117">117</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-<span class="ln" id="L118">118</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
-<div class="action" id="check"><a class="say" href="../index.html#chapter_11_2--check">会話で読む</a><span class="ln" id="L119">119</span>    - Pura.say:
-<span class="ln" id="L120">120</span>        styles: [pura]
-<span class="ln" id="L121">121</span>        anchor: check
-<span class="ln" id="L122">122</span>        text: 「編集」の「元に戻す」で二本を戻そう。今度は下の二本を選んで、左の「練習相手」にコピーしてみよう。
-<span class="ln" id="L123">123</span>        waitFor: advance
-</div><span class="ln" id="L124">124</span>    - broadcastMessageAndWait: 二つの移動の取り消しを待つ
-<span class="ln" id="L125">125</span>    - broadcastMessageAndWait: コピー前の選択解除を待つ
-<span class="ln" id="L126">126</span>    - broadcastMessageAndWait: コピーする左下の選択を待つ
-<span class="ln" id="L127">127</span>    - broadcastMessageAndWait: コピーする右下の追加を待つ
-<span class="ln" id="L128">128</span>    - broadcastMessageAndWait: 二本のコピーを待つ
-<span class="ln" id="L129">129</span>    - Moko.setSkin: MokoCelebrate
-<div class="action" id="review"><a class="say" href="../index.html#chapter_11_2--review">会話で読む</a><span class="ln" id="L130">130</span>    - Moko.say:
-<span class="ln" id="L131">131</span>        styles: [moko]
-<span class="ln" id="L132">132</span>        anchor: review
-<span class="ln" id="L133">133</span>        text: 「練習相手」に二本増えたね！　元の「配置練習」には四本が残っているよ。コピー先を開いたら「実行画面」タブから戻れるよ。
-<span class="ln" id="L134">134</span>        waitFor: advance
-</div><span class="ln" id="L135">135</span>bubbleStyles:
-<span class="ln" id="L136">136</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
-<span class="ln" id="L137">137</span>  pura: { fillColor: '#cfe2ff' }
-<span class="ln" id="L138">138</span>  moko: { fillColor: '#d3f1c8' }
-<span class="ln" id="L139">139</span>textStyles:
-<span class="ln" id="L140">140</span>  # 上部の見出し。単元名と場面名は variables から表示します。
-<span class="ln" id="L141">141</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
-<span class="ln" id="L142">142</span>assets:
-<span class="ln" id="L143">143</span>  figure_chapter_11_2:
-<span class="ln" id="L144">144</span>    kind: image
-<span class="ln" id="L145">145</span>    file: figures/chapter-11-2.svg
-<span class="ln" id="L146">146</span>    delivery: embedded
-<span class="ln" id="L147">147</span>    loading: eager
-<span class="ln" id="L148">148</span>    retention: story
-<span class="ln" id="L149">149</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
-<span class="ln" id="L150">150</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
-<span class="ln" id="L151">151</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
-<span class="ln" id="L152">152</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-<span class="ln" id="L153">153</span>  board: { kind: backdrop, name: board }
-<span class="ln" id="L154">154</span>  Heading: { kind: costume, target: Heading, name: Heading }
-<span class="ln" id="L155">155</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
-<span class="ln" id="L156">156</span>cover: { backdrop: board }
-<span class="ln" id="L157">157</span>controls:
-<span class="ln" id="L158">158</span>  keymaps:
-<span class="ln" id="L159">159</span>    tutorial:
-<span class="ln" id="L160">160</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L161">161</span>      ArrowRight: null
-<span class="ln" id="L162">162</span>      ArrowUp: history.previousScene
-<span class="ln" id="L163">163</span>      ArrowDown: null
+</div><span class="ln" id="L111">111</span>    - broadcastMessageAndWait: 左下の選択を待つ
+<span class="ln" id="L112">112</span>    - broadcastMessageAndWait: まとめて移動を待つ
+<div class="action" id="try"><a class="say" href="../index.html#chapter_11_2--try">会話で読む</a><span class="ln" id="L113">113</span>    - Moko.say:
+<span class="ln" id="L114">114</span>        styles: [moko]
+<span class="ln" id="L115">115</span>        anchor: try
+<span class="ln" id="L116">116</span>        point: {block: key}
+<span class="ln" id="L117">117</span>        text: まだ選んでいなかった左上も、左下と一緒に動いたよ。途中のブロックも外れていないね。
+<span class="ln" id="L118">118</span>        figure:
+<span class="ln" id="L119">119</span>          asset: result_chapter_11_2_try
+<span class="ln" id="L120">120</span>          alt: &quot;左の二本は間隔を保って移動し、左上の途中のブロックもつながったまま。&quot;
+<span class="ln" id="L121">121</span>          caption: &quot;移動後　左の二本が同じ距離だけ右へ&quot;
+<span class="ln" id="L122">122</span>        waitFor: advance
+</div><span class="ln" id="L123">123</span>    - goto: more
+<span class="ln" id="L124">124</span><span id="scene-more"></span>  more:
+<span class="ln" id="L125">125</span>    # 4 応用練習
+<span class="ln" id="L126">126</span>    - stage: board
+<span class="ln" id="L127">127</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+<span class="ln" id="L128">128</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+<span class="ln" id="L129">129</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+<span class="ln" id="L130">130</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
+<div class="action" id="check"><a class="say" href="../index.html#chapter_11_2--check">会話で読む</a><span class="ln" id="L131">131</span>    - Pura.say:
+<span class="ln" id="L132">132</span>        styles: [pura]
+<span class="ln" id="L133">133</span>        anchor: check
+<span class="ln" id="L134">134</span>        point: editor.editMenu
+<span class="ln" id="L135">135</span>        text: 「編集」の「元に戻す」で二本を戻そう。今度は下の二本を選んで、左の「練習相手」にコピーしてみよう。
+<span class="ln" id="L136">136</span>        figure:
+<span class="ln" id="L137">137</span>          asset: result_chapter_11_2_check
+<span class="ln" id="L138">138</span>          alt: &quot;下の二本だけが青く縁取られている。左の一覧のコピー先を赤枠で示す。&quot;
+<span class="ln" id="L139">139</span>          caption: &quot;コピー前　下の二本を「練習相手」へ&quot;
+<span class="ln" id="L140">140</span>        waitFor: advance
+</div><span class="ln" id="L141">141</span>    - broadcastMessageAndWait: 二つの移動の取り消しを待つ
+<span class="ln" id="L142">142</span>    - broadcastMessageAndWait: コピー前の選択解除を待つ
+<span class="ln" id="L143">143</span>    - broadcastMessageAndWait: コピーする左下の選択を待つ
+<span class="ln" id="L144">144</span>    - broadcastMessageAndWait: コピーする右下の追加を待つ
+<span class="ln" id="L145">145</span>    - broadcastMessageAndWait: 二本のコピーを待つ
+<span class="ln" id="L146">146</span>    - Moko.setSkin: MokoCelebrate
+<div class="action" id="review"><a class="say" href="../index.html#chapter_11_2--review">会話で読む</a><span class="ln" id="L147">147</span>    - Moko.say:
+<span class="ln" id="L148">148</span>        styles: [moko]
+<span class="ln" id="L149">149</span>        anchor: review
+<span class="ln" id="L150">150</span>        point: sprite.list
+<span class="ln" id="L151">151</span>        text: 「練習相手」に二本増えたね！　元の「配置練習」には四本が残っているよ。コピー先を開いたら「実行画面」タブから戻れるよ。
+<span class="ln" id="L152">152</span>        figure:
+<span class="ln" id="L153">153</span>          asset: result_chapter_11_2_review
+<span class="ln" id="L154">154</span>          alt: &quot;コピー先に「クローンされたとき」と「星の準備を受け取ったとき」が並ぶ。&quot;
+<span class="ln" id="L155">155</span>          caption: &quot;コピー後　「練習相手」に二本&quot;
+<span class="ln" id="L156">156</span>        waitFor: advance
+</div><span class="ln" id="L157">157</span>bubbleStyles:
+<span class="ln" id="L158">158</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+<span class="ln" id="L159">159</span>  pura: { fillColor: '#cfe2ff' }
+<span class="ln" id="L160">160</span>  moko: { fillColor: '#d3f1c8' }
+<span class="ln" id="L161">161</span>textStyles:
+<span class="ln" id="L162">162</span>  # 上部の見出し。単元名と場面名は variables から表示します。
+<span class="ln" id="L163">163</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+<span class="ln" id="L164">164</span>assets:
+<span class="ln" id="L165">165</span>  result_chapter_11_2_review:
+<span class="ln" id="L166">166</span>    kind: image
+<span class="ln" id="L167">167</span>    file: figures/results/chapter_11_2-review.svg
+<span class="ln" id="L168">168</span>    delivery: embedded
+<span class="ln" id="L169">169</span>  result_chapter_11_2_check:
+<span class="ln" id="L170">170</span>    kind: image
+<span class="ln" id="L171">171</span>    file: figures/results/chapter_11_2-check.svg
+<span class="ln" id="L172">172</span>    delivery: embedded
+<span class="ln" id="L173">173</span>  result_chapter_11_2_try:
+<span class="ln" id="L174">174</span>    kind: image
+<span class="ln" id="L175">175</span>    file: figures/results/chapter_11_2-try.svg
+<span class="ln" id="L176">176</span>    delivery: embedded
+<span class="ln" id="L177">177</span>  result_chapter_11_2_entry:
+<span class="ln" id="L178">178</span>    kind: image
+<span class="ln" id="L179">179</span>    file: figures/results/chapter_11_2-entry.svg
+<span class="ln" id="L180">180</span>    delivery: embedded
+<span class="ln" id="L181">181</span>  result_chapter_11_2_prepare:
+<span class="ln" id="L182">182</span>    kind: image
+<span class="ln" id="L183">183</span>    file: figures/results/chapter_11_2-prepare.svg
+<span class="ln" id="L184">184</span>    delivery: embedded
+<span class="ln" id="L185">185</span>  figure_chapter_11_2:
+<span class="ln" id="L186">186</span>    kind: image
+<span class="ln" id="L187">187</span>    file: figures/chapter-11-2.svg
+<span class="ln" id="L188">188</span>    delivery: embedded
+<span class="ln" id="L189">189</span>    loading: eager
+<span class="ln" id="L190">190</span>    retention: story
+<span class="ln" id="L191">191</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+<span class="ln" id="L192">192</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+<span class="ln" id="L193">193</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+<span class="ln" id="L194">194</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+<span class="ln" id="L195">195</span>  board: { kind: backdrop, name: board }
+<span class="ln" id="L196">196</span>  Heading: { kind: costume, target: Heading, name: Heading }
+<span class="ln" id="L197">197</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+<span class="ln" id="L198">198</span>cover: { backdrop: board }
+<span class="ln" id="L199">199</span>controls:
+<span class="ln" id="L200">200</span>  keymaps:
+<span class="ln" id="L201">201</span>    tutorial:
+<span class="ln" id="L202">202</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L203">203</span>      ArrowRight: null
+<span class="ln" id="L204">204</span>      ArrowUp: history.previousScene
+<span class="ln" id="L205">205</span>      ArrowDown: null
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

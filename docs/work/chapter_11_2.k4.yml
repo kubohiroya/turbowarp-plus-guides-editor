@@ -92,6 +92,10 @@ scenes:
         anchor: prepare
         point: code.zoom
         text: ステージをクリックして会話を一つ進めてから、「配置練習」で左上のスクリプトの先頭を大きく表示してみよう。
+        figure:
+          asset: result_chapter_11_2_prepare
+          alt: "上は縮小表示。下は青いブロックにポインターを重ねたとき。黄色いハットだけが等倍になり、下のブロックの大きさは変わらない。"
+          caption: "Shift を押して重ねると先頭だけが大きくなる"
         waitFor: advance
     - broadcastMessageAndWait: 先頭の拡大を待つ
     - Pura.say:
@@ -99,6 +103,10 @@ scenes:
         anchor: entry
         point: {block: position}
         text: 先頭だけ大きくなったね。左下を選んでから、左上の青いブロックをつかんで二つ一緒に動かしてみよう。
+        figure:
+          asset: result_chapter_11_2_entry
+          alt: "左下が青く縁取られている。赤枠の青いブロックから Shift を押してドラッグする。"
+          caption: "移動前　左下を選んで、左上の途中をつかもう"
         waitFor: advance
     - broadcastMessageAndWait: 左下の選択を待つ
     - broadcastMessageAndWait: まとめて移動を待つ
@@ -107,6 +115,10 @@ scenes:
         anchor: try
         point: {block: key}
         text: まだ選んでいなかった左上も、左下と一緒に動いたよ。途中のブロックも外れていないね。
+        figure:
+          asset: result_chapter_11_2_try
+          alt: "左の二本は間隔を保って移動し、左上の途中のブロックもつながったまま。"
+          caption: "移動後　左の二本が同じ距離だけ右へ"
         waitFor: advance
     - goto: more
   more:
@@ -119,7 +131,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
+        point: editor.editMenu
         text: 「編集」の「元に戻す」で二本を戻そう。今度は下の二本を選んで、左の「練習相手」にコピーしてみよう。
+        figure:
+          asset: result_chapter_11_2_check
+          alt: "下の二本だけが青く縁取られている。左の一覧のコピー先を赤枠で示す。"
+          caption: "コピー前　下の二本を「練習相手」へ"
         waitFor: advance
     - broadcastMessageAndWait: 二つの移動の取り消しを待つ
     - broadcastMessageAndWait: コピー前の選択解除を待つ
@@ -130,7 +147,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: review
+        point: sprite.list
         text: 「練習相手」に二本増えたね！　元の「配置練習」には四本が残っているよ。コピー先を開いたら「実行画面」タブから戻れるよ。
+        figure:
+          asset: result_chapter_11_2_review
+          alt: "コピー先に「クローンされたとき」と「星の準備を受け取ったとき」が並ぶ。"
+          caption: "コピー後　「練習相手」に二本"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
@@ -140,6 +162,26 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_11_2_review:
+    kind: image
+    file: figures/results/chapter_11_2-review.svg
+    delivery: embedded
+  result_chapter_11_2_check:
+    kind: image
+    file: figures/results/chapter_11_2-check.svg
+    delivery: embedded
+  result_chapter_11_2_try:
+    kind: image
+    file: figures/results/chapter_11_2-try.svg
+    delivery: embedded
+  result_chapter_11_2_entry:
+    kind: image
+    file: figures/results/chapter_11_2-entry.svg
+    delivery: embedded
+  result_chapter_11_2_prepare:
+    kind: image
+    file: figures/results/chapter_11_2-prepare.svg
+    delivery: embedded
   figure_chapter_11_2:
     kind: image
     file: figures/chapter-11-2.svg

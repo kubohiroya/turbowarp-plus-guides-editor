@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "id": "chapter_11_7",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "コピーする範囲を選ぶ",
+  "summary": "途中のブロックから末尾までと、先頭からのスクリプト全体をコピーし分けられます。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "星を並べて合図を送るところを、別のキーでも使いたいな。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "キーを押したときのブロックや、場所を決めるブロックもいる？",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "ううん。左上の一本のうち、最後の二つだけでいいよ。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "途中のブロックを右クリックして「ここから下」から「コピー」を選ぶと、そのブロックから末尾までを写せるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "「スクリプト全体」から「コピー」を選ぶと、どこを右クリックしても一本の先頭から入るよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "同じブロックからでも、写す範囲を変えられるの？　やってみたい！",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "基本練習",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "「配置練習」の左上を見て。赤い「星を並べる」を右クリックして「ここから下」→「コピー」。貼り付けはしなくていいよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_7_prepare",
+            "alt": "左上の赤い呼び出しと黄色い送信を囲んだ図。ここから下のコピーを選ぶ。",
+            "caption": "赤から下の二つ",
+            "src": "assets/result_chapter_11_7_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "赤と黄色の二つを写せたね。今度は同じ赤いブロックから「スクリプト全体」→「コピー」を選ぼう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "コピーする範囲を選ぶの動画",
+              "url": "../features/blocks/#demo-scope"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_7_entry",
+            "alt": "同じ赤いブロックを右クリック。スクリプト全体のコピーを選ぶ。",
+            "caption": "赤からでも先頭を含む四つ",
+            "src": "assets/result_chapter_11_7_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "キーから始まる四つが入った！　青い位置指定から「ここから下」でコピーしたら、三つになるかな？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_7_try",
+            "alt": "青い位置指定から末尾の送信まで。ここから下のコピーを選ぶ。",
+            "caption": "青から下の三つ",
+            "src": "assets/result_chapter_11_7_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "応用練習",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "その通り。青、赤、黄色が入ったね。同じ青いブロックから、今度はキーを含む一本全体をコピーしてね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_7_check",
+            "alt": "青いブロックを右クリック。スクリプト全体のコピーを選ぶ。",
+            "caption": "青からでも先頭を含む四つ",
+            "src": "assets/result_chapter_11_7_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "今度も先頭から四つだね。続きだけ欲しいときは「ここから下」、始めるきっかけも欲しいときは「スクリプト全体」！",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "コピーする範囲を選ぶの動画",
+              "url": "../features/blocks/#demo-scope"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_7_review",
+            "alt": "キーを押したときから送信までの四つ。右上の定義は別の一本。",
+            "caption": "一本全体の範囲",
+            "src": "assets/result_chapter_11_7_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "コピーする範囲を選ぶ",
+      "description": "途中のブロックから末尾までと、先頭からのスクリプト全体をコピーし分けられます。",
+      "src": "assets/diagram-chapter_11_7-0.gif",
+      "captions": [
+        "星を並べて合図を送りたい",
+        "前のブロックは使わない",
+        "最後の二つだけを写そう"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "ここから下",
+      "description": "選んだブロックから末尾まで。全体なら先頭から写せる。",
+      "src": "assets/diagram-chapter_11_7-1.gif",
+      "captions": [
+        "ここから下とは？",
+        "選んだブロックから末尾まで",
+        "全体なら先頭から写せる"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "コピーする範囲を選ぶ（操作手順）",
+      "description": "赤いブロックを右クリック → ここから下なら二つ → 全体なら四つ",
+      "src": "assets/diagram-chapter_11_7-2.gif",
+      "captions": [
+        "赤いブロックを右クリック",
+        "ここから下なら二つ",
+        "全体なら四つ"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "青い位置指定からなら？",
+      "description": "ここから下なら三つ。全体ならやはり四つ。",
+      "src": "assets/diagram-chapter_11_7-3.gif",
+      "captions": [
+        "青い位置指定からなら？",
+        "ここから下なら三つ",
+        "全体ならやはり四つ"
+      ]
+    }
+  ]
+}

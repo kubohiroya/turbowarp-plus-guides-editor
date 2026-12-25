@@ -92,6 +92,10 @@ scenes:
         anchor: prepare
         point: {block: call}
         text: ステージをクリックして会話を一つ進めたら、「配置練習」で赤い「星を並べる」から定義へ飛び、すぐにEscで戻ろう。
+        figure:
+          asset: result_chapter_11_3_prepare
+          alt: "呼び出すブロックのメニューで「関数の定義へジャンプ」を赤枠で示す。"
+          caption: "出発前　赤い「星を並べる」を右クリック"
         waitFor: advance
     - broadcastMessageAndWait: 定義からの復帰を待つ
     - Pura.say:
@@ -101,8 +105,8 @@ scenes:
         text: 関数を呼んだ場所を呼び出し元というよ。もう一度飛んで、定義の先頭を右クリック。「関数の呼び出し元へジャンプ」で呼んだ場所に移ろう。
         figure:
           asset: result_chapter_11_3_entry
-          alt: "「関数の呼び出し元へジャンプ」が赤い枠で囲まれている。"
-          caption: "定義を右クリックしたメニュー：「関数の呼び出し元へジャンプ」"
+          alt: "定義の先頭を右クリックしたメニューで「関数の呼び出し元へジャンプ」を赤枠で示す。"
+          caption: "移動先　定義から呼び出した場所へ"
         waitFor: advance
     - broadcastMessageAndWait: 定義への移動を待つ
     - broadcastMessageAndWait: 呼び出し元への移動を待つ
@@ -111,6 +115,10 @@ scenes:
         anchor: try
         point: {block: send}
         text: 今度は黄色い「星の準備を送る」から「メッセージの受信先へジャンプ」。まず「配置練習」を選んで、受け取る側の先頭から「メッセージの送信元へジャンプ」を試すね。
+        figure:
+          asset: result_chapter_11_3_try
+          alt: "送信ブロックの「メッセージの受信先へジャンプ」に二つの受信先が並ぶ。上の「配置練習」を選ぶ。"
+          caption: "送信側に戻ったら　まず「配置練習」へ"
         waitFor: advance
     - broadcastMessageAndWait: 受信先への移動を待つ
     - broadcastMessageAndWait: 送信元への移動を待つ
@@ -125,14 +133,24 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
+        point: {block: send}
         text: 同じ送信ブロックから今度は「練習相手」へジャンプ。すぐEscで戻ったら、右上の「実行画面」タブを開いて続けよう。
+        figure:
+          asset: result_chapter_11_3_check
+          alt: "同じ二つの受信先のうち、別のスプライト「練習相手」を赤枠で示す。"
+          caption: "同じ送信ブロックから　今度は「練習相手」へ"
         waitFor: advance
     - broadcastMessageAndWait: 別のスプライトへの移動を待つ
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
+        point: sprite.list
         text: 同じ「星の準備」でも、受信するスプライトを選べるね。矢印が見えないときも、移動先のスプライト名で確かめられるよ。
+        figure:
+          asset: result_chapter_11_3_review
+          alt: "「練習相手」で合図を受け取るブロックと、戻った先の「配置練習」の送信ブロック。"
+          caption: "別のスプライトに移動した後　Esc で出発点へ"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
@@ -142,6 +160,22 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_11_3_review:
+    kind: image
+    file: figures/results/chapter_11_3-review.svg
+    delivery: embedded
+  result_chapter_11_3_check:
+    kind: image
+    file: figures/results/chapter_11_3-check.svg
+    delivery: embedded
+  result_chapter_11_3_try:
+    kind: image
+    file: figures/results/chapter_11_3-try.svg
+    delivery: embedded
+  result_chapter_11_3_prepare:
+    kind: image
+    file: figures/results/chapter_11_3-prepare.svg
+    delivery: embedded
   result_chapter_11_3_entry:
     kind: image
     file: figures/results/chapter_11_3-entry.svg

@@ -18,7 +18,7 @@ const {course, lessons} = await readCourse(root);
 const navigation = {ArrowLeft: 'history.previousAction', ArrowRight: 'navigation.nextAction',
             ArrowUp: 'history.previousScene', ArrowDown: 'navigation.nextScene'};
 // Fast-forward skips broadcasts, including the actual exercises.
-const layoutUnit = (id: string) => /^chapter_11(_[2-5])?$/.test(id);
+const layoutUnit = (id: string) => /^chapter_11(_[2-8])?$/.test(id);
 const shortcuts = (id: string) => layoutUnit(id) || id === 'chapter_16_2' ? {...navigation, ArrowRight: null, ArrowDown: null} : navigation;
 const sha = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
 const readJSON = async (file: string) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
@@ -94,7 +94,7 @@ test('each utterance restores the speaking, listening and explicit costume choic
 });
 
 test('all unit conversations are generated from the editable DSL', async () => {
-    assert.equal(lessons.length, course.id === 'intro' ? 61 : 6);
+    assert.equal(lessons.length, course.id === 'intro' ? 64 : 6);
     const page = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
     assert.doesNotMatch(page, /twPlusStandardLayout/);
     assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length * 2);
@@ -153,7 +153,22 @@ test('broken transitions, duplicate speech IDs and removed operation waits are r
     }
 });
 
-test('all five free layout units wait for the expected gestures in script order', () => {
+test('free layout pairs each practice line with its own screen and guide target', () => {
+    const units = lessons.filter(l => layoutUnit(l.entry.id));
+    assert.equal(units.length, 8);
+    for (const {entry, manifest} of units) {
+        const lines = manifest.sections.filter(s => ['practice', 'more'].includes(s.id)).flatMap(s => s.steps);
+        assert.deepEqual(lines.map(l => l.id), ['prepare', 'entry', 'try', 'check', 'review']);
+        for (const line of lines) {
+            const key = entry.id + '_' + line.id;
+            assert.ok(line.point, key);
+            assert.equal(line.figure?.src, 'assets/result_' + key + '.svg');
+            assert.ok(line.figure.alt && line.figure.caption, key);
+        }
+    }
+});
+
+test('all eight free layout units wait for the expected gestures in script order', () => {
     const units = lessons.filter(l => layoutUnit(l.entry.id));
     const gestures = units.map(({document, presentation}) => sectionIds.flatMap(section =>
         document.scenes[section].flatMap((step: any) => {
@@ -168,7 +183,10 @@ test('all five free layout units wait for the expected gestures in script order'
         'hover toggle move restore clear toggle toggle copy',
         'back jump jump jump jump jumpAcross',
         'toggle add addAll clear add clear addAll clear add clear addAll',
-        'toggle neighbors start pin unpin pause resume apply restore start pin pin unpinAll cancel'
+        'toggle neighbors start pin unpin pause resume apply restore start pin pin unpinAll cancel',
+        'arrowsOff arrowsOn arrowsOff arrowsOn',
+        'copyBelow copyWhole copyBelow copyWhole',
+        'toggle toggle delete restore toggle toggle delete restore'
     ]);
 });
 
@@ -179,7 +197,7 @@ test('free layout help explains the navigation exception, retries and restart at
     for (const text of ['基本練習', '応用練習', '練習相手', '右矢印', '下矢印', 'やってみよう', 'もう一度試そう', '×', 'もう一度開いて']) {
         assert.ok(help.includes(text), text);
     }
-    assert.equal(html.match(/href="#layout-practice"/g)?.length, 5);
+    assert.equal(html.match(/href="#layout-practice"/g)?.length, 8);
     for (const [i, {entry}] of lessons.entries()) {
         const number = String(entry.number ?? i + 1).padStart(2, '0');
         const article = html.split('<article id="chapter-' + number + '">')[1].split('</article>')[0];
@@ -344,7 +362,20 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
                 continue;
             }
             const [operation, ...ids] = action.split('.');
-            assert.match(operation, /^event:(toggle|clear|marquee|exclude|hover|move|restore|back|jump|add|addAll|neighbors|start|pin|unpin|pause|resume|apply|cancel|escape|copy|jumpAcross|unpinAll)$/);
+            assert.match(operation, /^event:(toggle|clear|marquee|exclude|hover|move|restore|back|jump|add|addAll|neighbors|start|pin|unpin|pause|resume|apply|cancel|escape|copy|jumpAcross|unpinAll|arrowsOn|arrowsOff|copyBelow|copyWhole|delete)$/);
+            if (operation === 'event:arrowsOn' || operation === 'event:arrowsOff') {
+                assert.equal(ids.length, 1);
+                assert.ok(['function', 'message', 'reference'].includes(ids[0]));
+                continue;
+            }
+            if (operation === 'event:copyWhole' || operation === 'event:copyBelow') {
+                const blocks = project.targets[1].blocks;
+                const clicked = operation === 'event:copyWhole' ? ids.shift() : ids[0];
+                assert.ok(ids.includes(clicked) && blocks[clicked].parent && blocks[clicked].next, action);
+                if (operation === 'event:copyWhole') assert.ok(blocks[ids[0]].topLevel);
+                for (const [i, id] of ids.entries()) assert.equal(blocks[id].next, ids[i + 1] ?? null);
+                continue;
+            }
             if (operation === 'event:copy') {
                 const sprite = ids.shift();
                 assert.ok(project.targets.slice(2).some((t: any) => t.name === sprite), action);
@@ -388,11 +419,11 @@ test('intro dialogue uses specific questions and takeaways rather than template 
     assert.ok(explanation.links.some(link => link.url === explanation.stamp.src));
 });
 
-test('inline figures and emphasis preserve all 61 lesson sources against the recorded baseline', async () => {
+test('inline figures and emphasis preserve all 64 lesson sources against the recorded baseline', async () => {
     if (course.id !== 'intro') return;
     const baseline = await readJSON('verification/editorial-baseline-glossary.json');
     const {document: combined} = combineCourse(course, lessons);
-    assert.equal(Object.keys(baseline.hashes).length, 61);
+    assert.equal(Object.keys(baseline.hashes).length, 64);
     let figures = 0, spans = 0;
     for (const {entry, document, manifest} of lessons) {
         const plain = structuredClone(document);
@@ -447,7 +478,7 @@ test('inline figures and emphasis preserve all 61 lesson sources against the rec
         }
         assert.equal(sha(JSON.stringify(plain)), baseline.hashes[entry.id], entry.id + ': editorial text or operation changed');
     }
-    assert.equal(figures, 91); // 図解38枚と、操作した後の画面
+    assert.equal(figures, 127);
     assert.equal(spans, 100);
 });
 
@@ -487,8 +518,8 @@ test('block figures show the practice scripts as static SVG beside the lines tha
 test('transfer tasks and observations belong to the intended lesson', async () => {
     const tasks = await readJSON('story/transfer-checks.json');
     const html = await readFile(path.join(root,'docs/talk-lessons/index.html'),'utf8');
-    assert.equal(Object.keys(tasks).length,31);
-    assert.equal(html.split('id="transfer-').length-1,31);
+    assert.equal(Object.keys(tasks).length,34);
+    assert.equal(html.split('id="transfer-').length-1,34);
     for (const [i, lesson] of lessons.entries()) {
         const id = lesson.entry.id;
         if (!tasks[id]) continue;
@@ -502,11 +533,12 @@ test('free layout practice preserves existing chapter links and the scripts used
     const index = (await readJSON('docs/talk-lessons/index.json')).lessons;
     const numbers = index.map((item: any, i: number) => String(item.number ?? i + 1));
     assert.equal(new Set(numbers).size, numbers.length);
-    assert.deepEqual(numbers.slice(10, 16), ['11', '11-2', '11-3', '11-4', '11-5', '12']);
+    assert.deepEqual(numbers.slice(10, 19), ['11', '11-2', '11-3', '11-4', '11-5', '11-6', '11-7', '11-8', '12']);
     assert.equal(index[numbers.indexOf('16')].id, 'chapter_16');
     const guide = await readFile(path.join(root, 'docs/features/blocks/index.html'), 'utf8');
     const clips = ['select', 'move', 'jump', 'related', 'arrange'];
-    for (const [i, clip] of clips.entries()) {
+    const extra = ['arrows', 'scope', 'delete'];
+    for (const [i, clip] of [...clips, ...extra].entries()) {
         const number = numbers[10 + i];
         const id = index[10 + i].id;
         assert.equal(id, 'chapter_' + number.replace('-', '_'));
@@ -538,7 +570,7 @@ test('free layout practice preserves existing chapter links and the scripts used
         assert.deepEqual(blocks.send.inputs.BROADCAST_INPUT[1].slice(1), blocks.receiver.fields.BROADCAST_OPTION);
         assert.ok(blocks.key.x < blocks.def.x && blocks.key.y < blocks.cloned.y && blocks.def.y < blocks.receiver.y);
     }
-    clips.push('hat', 'copy', 'reverse', 'sources', 'unlock');
+    clips.push('hat', 'copy', 'reverse', 'sources', 'unlock', ...extra);
     for (const lang of ['', 'en']) {
         const file = lang ? 'index.en.html' : 'index.html';
         const html = await readFile(path.join(root, 'docs/features/blocks', file), 'utf8');

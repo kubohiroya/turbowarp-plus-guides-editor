@@ -1,0 +1,367 @@
+{
+  "version": 1,
+  "id": "chapter_11_6",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "矢印の表示を切り替える",
+  "summary": "関数とメッセージの矢印を別々に隠し、再び表示できます。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "矢印が交差して、星を消す合図がどこに届くのか見失っちゃう。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "合図の線だけ残して、関数の線をちょっと隠してみる？",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "うん。でも、線を消したら星を並べる関数も動かなくなるの？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "「矢印の表示」で変わるのは線の見え方だけ。ブロックはそのまま動くよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "関数の呼び出し、メッセージの送受信、拡張ブロックの参照。チェックの付いた種類だけが見えるんだ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "ブロックの上で右クリックするのかな？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "基本練習",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "「配置練習」のコードの空白を右クリックしよう。「矢印の表示」で「関数の呼び出し」のチェックを外してね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_6_prepare",
+            "alt": "コードの空白を右クリック。矢印の表示の中で関数の呼び出しにチェックが付いている。",
+            "caption": "表示中の種類を確認",
+            "src": "assets/result_chapter_11_6_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "合図の行き先が右下だと分かるね。同じメニューでもう一度「関数の呼び出し」を選んで線を戻そう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "send"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "矢印の表示を切り替えるの動画",
+              "url": "../features/blocks/#demo-arrows"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_6_entry",
+            "alt": "左上の送信から右下の受信へ向かう線が残る。",
+            "caption": "関数の線を隠した後",
+            "src": "assets/result_chapter_11_6_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "今度は関数の行き先だけを見たいな。「メッセージの送受信」のチェックを外すよ。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_6_try",
+            "alt": "矢印の表示でメッセージの送受信を選ぶ。",
+            "caption": "関数の線を戻し、次は合図の線へ",
+            "src": "assets/result_chapter_11_6_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "応用練習",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "赤いブロックから右上の定義までたどれたね。「メッセージの送受信」にもチェックを戻そう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_6_check",
+            "alt": "赤い呼び出しから右上の定義への線が残る。",
+            "caption": "合図の線を隠した後",
+            "src": "assets/result_chapter_11_6_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "両方の線が戻った！　線が重なったら、追いかけたい種類だけに絞ればいいね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "矢印の表示を切り替えるの動画",
+              "url": "../features/blocks/#demo-arrows"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_6_review",
+            "alt": "呼び出しから定義へ、送信から受信へ。二本とも見える。",
+            "caption": "二種類の線を戻した後",
+            "src": "assets/result_chapter_11_6_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "矢印の表示を切り替える",
+      "description": "関数とメッセージの矢印を別々に隠し、再び表示できます。",
+      "src": "assets/diagram-chapter_11_6-0.gif",
+      "captions": [
+        "二つの線が重なったら",
+        "追いたい種類だけ残そう",
+        "ブロックの動きは変わらない"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "矢印の表示",
+      "description": "種類ごとに線を切り替える。チェックが付いた種類が見える。",
+      "src": "assets/diagram-chapter_11_6-1.gif",
+      "captions": [
+        "矢印の表示とは？",
+        "種類ごとに線を切り替える",
+        "チェックが付いた種類が見える"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "矢印の表示を切り替える（操作手順）",
+      "description": "空白を右クリック → 関数の呼び出しを外す → 合図をたどって関数も戻す",
+      "src": "assets/diagram-chapter_11_6-2.gif",
+      "captions": [
+        "空白を右クリック",
+        "関数の呼び出しを外す",
+        "合図をたどって関数も戻す"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "関数の線だけ残すには？",
+      "description": "メッセージの送受信を外す。確認したら両方を表示しよう。",
+      "src": "assets/diagram-chapter_11_6-3.gif",
+      "captions": [
+        "関数の線だけ残すには？",
+        "メッセージの送受信を外す",
+        "確認したら両方を表示しよう"
+      ]
+    }
+  ]
+}

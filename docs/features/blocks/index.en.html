@@ -211,6 +211,9 @@
 <tr><th scope="row">Right-click a call or broadcast</th><td>Choose “Jump to function definition” or “Jump to message receiver”. If several destinations are listed, choose one.</td></tr>
 <tr><th scope="row">Right-click a definition or receiver hat</th><td>Follow the link back with “Jump to function caller” or “Jump to message sender”.</td></tr>
 <tr><th scope="row">Right-click a script and open a list</th><td>Use “Function calls” or “Message sends” to add a related script. In reverse, use “Function callers” or “Message senders”. The last command in each list adds all matches.</td></tr>
+<tr><th scope="row">Right-click empty space → Show arrows</th><td>Toggle Function calls, Message sends and receivers, or Extension block references independently. A check mark means that kind is visible. <a href="#demo-arrows">Video</a></td></tr>
+<tr><th scope="row">Right-click a middle block → choose a range</th><td>From Here Down starts at that block. Entire Script starts at the top. Both end at the last block. Choose Copy in the submenu. <a href="#demo-scope">Video</a></td></tr>
+<tr><th scope="row">Delete two selected scripts → Ctrl+Z (⌘+Z on Mac)</th><td>Check the blue outlines. Right-click a selected block and choose Delete 2 selected scripts. Undo once immediately to restore both. <a href="#demo-delete">Video</a></td></tr>
 </tbody></table></div>
 <p>A jump moves the view. Press Esc during the flight or immediately after landing, before clicking or scrolling, to return to your starting point. The view can switch instantly if arrows are hidden, reduced motion is on or rendering is slow.</p>
 <p>You can jump to senders and receivers on other sprites. Only scripts on the current target can join your selection. Selections are not saved in the project.</p>
@@ -220,7 +223,7 @@
 <p>Use the <a href="#arrange">rearrangement preview</a> for semantic organization, or <a href="../reuse/index.en.html#transfer">script transfer</a> to send code to another project.</p>
 
 <h3>Watch the gestures</h3>
-<p>In the Japanese lessons 11 through 11-5, click the stage until “やってみよう” (Your turn) appears, then follow the prompt in the code area. The right and down arrow keys are disabled for these lessons. <a href="../../talk-lessons/index.html#layout-practice" hreflang="ja">How to practise and retry (Japanese)</a></p>
+<p>In the Japanese lessons 11 through 11-8, click the stage until “やってみよう” (Your turn) appears, then follow the prompt in the code area. The right and down arrow keys are disabled for these lessons. <a href="../../talk-lessons/index.html#layout-practice" hreflang="ja">How to practise and retry (Japanese)</a></p>
 <div class="layout-demos">
 <figure><figcaption id="demo-select"><strong>1. Select and deselect</strong> Select the top left script, add the lower one with Shift, remove it with Shift-Alt, then click the background.</figcaption>
 <video controls playsinline preload="none" width="784" height="524" poster="../images/en/free-layout-select.jpg" aria-labelledby="demo-select" src="../images/en/free-layout-select.mp4"><a href="../images/en/free-layout-select.mp4">Select and deselect (MP4)</a></video></figure>
@@ -242,6 +245,12 @@
 <video controls playsinline preload="none" width="1160" height="900" poster="../images/en/free-layout-sources.jpg" aria-labelledby="demo-sources" src="../images/en/free-layout-sources.mp4"><a href="../images/en/free-layout-sources.mp4">Select all callers and senders (MP4)</a></video></figure>
 <figure><figcaption id="demo-unlock"><strong>10. Unpin both scripts and cancel</strong> Drag two scripts separately while layout runs. Choose “Unpin all” and watch the scripts move again. Choose “Cancel” to keep the original positions. <a href="../../talk-lessons/index.html#chapter-11-5">Practice in lesson 11-5 (Japanese)</a></figcaption>
 <video controls playsinline preload="none" width="988" height="900" poster="../images/en/free-layout-unlock.jpg" aria-labelledby="demo-unlock" src="../images/en/free-layout-unlock.mp4"><a href="../images/en/free-layout-unlock.mp4">Unpin both scripts and cancel (MP4)</a></video></figure>
+<figure><figcaption id="demo-arrows"><strong>11. Show one kind of arrow at a time</strong> Right-click empty space and open Show arrows. Uncheck Function calls to follow a message. Turn it back on, then try Message sends and receivers. Hiding a line leaves the program running the same way. <a href="../../talk-lessons/index.html#chapter-11-6">Practice in lesson 11-6 (Japanese)</a></figcaption>
+<video controls playsinline preload="none" width="930" height="748" poster="../images/en/free-layout-arrows.jpg" aria-labelledby="demo-arrows" src="../images/en/free-layout-arrows.mp4"><a href="../images/en/free-layout-arrows.mp4">Show one kind of arrow at a time (MP4)</a></video></figure>
+<figure><figcaption id="demo-scope"><strong>12. Copy two ranges from the same block</strong> Right-click the red call in the upper left. From Here Down → Copy starts with the red block and includes the yellow one. Entire Script → Copy includes all four blocks from the key event. The red outline illustrates the range in this stack. From Here Down is hidden at the top and bottom. <a href="../../talk-lessons/index.html#chapter-11-7">Practice in lesson 11-7 (Japanese)</a></figcaption>
+<video controls playsinline preload="none" width="914" height="700" poster="../images/en/free-layout-scope.jpg" aria-labelledby="demo-scope" src="../images/en/free-layout-scope.mp4"><a href="../images/en/free-layout-scope.mp4">Copy two ranges from the same block (MP4)</a></video></figure>
+<figure><figcaption id="demo-delete"><strong>13. Delete two scripts and undo once</strong> In the practice project, hold Ctrl (⌘ on Mac) and click both lower scripts. Release the key and check that the count in the delete command matches the blue outlines. Delete both, then press Ctrl+Z (⌘+Z on Mac) once before making any other edit. <a href="../../talk-lessons/index.html#chapter-11-8">Practice in lesson 11-8 (Japanese)</a></figcaption>
+<video controls playsinline preload="none" width="832" height="750" poster="../images/en/free-layout-delete.jpg" aria-labelledby="demo-delete" src="../images/en/free-layout-delete.mp4"><a href="../images/en/free-layout-delete.mp4">Delete two scripts and undo once (MP4)</a></video></figure>
 </div>
 </section>
 <section id="duplicate-code">

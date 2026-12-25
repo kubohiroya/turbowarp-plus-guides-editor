@@ -15,6 +15,8 @@ async function exercise(unit, interrupt = '') {
     const id = unit === 1 ? 'chapter_11' : 'chapter_11_' + unit;
     const {operationWaits} = JSON.parse(await readFile(new URL('story/lessons/' + id + '.presentation.json', root)));
     const prompts = Object.values(operationWaits);
+    const {sections} = JSON.parse(await readFile(new URL('docs/talk-lessons/' + id + '.json', root)));
+    const screens = sections.filter(s => ['practice', 'more'].includes(s.id)).flatMap(s => s.steps);
     const page = await browser.newPage({viewport: {width: 1440, height: 900}, locale: 'ja-JP',
         serviceWorkers: 'block', ignoreHTTPSErrors: process.env.E2E_IGNORE_CERT === '1'});
     page.setDefaultTimeout(15000);
@@ -38,6 +40,26 @@ async function exercise(unit, interrupt = '') {
     async function advance(line) {
         await page.waitForFunction(n => !document.querySelector('[data-layout-practice]') &&
             document.body.innerText.includes('(' + n + '/11)'), line, {timeout: 60000});
+        if (line >= 7 && !interrupt) {
+            const {figure} = screens[line - 7];
+            const chat = page.locator('.plus-tutorial-chat:not([hidden])');
+            const thumb = chat.locator('article:last-child .plus-tutorial-figure').getByAltText(figure.alt, {exact: true});
+            await thumb.waitFor();
+            await thumb.evaluate(img => img.decode());
+            await page.locator('[data-tw-guide-point]:visible').first().waitFor();
+            if (line === 7) {
+                const current = () => page.evaluate(() => window.vm.runtime.kamishibaiChatPresentation.getSnapshot().path);
+                const before = await current();
+                await thumb.click();
+                const viewer = page.locator('dialog[data-dsl4-figure-viewer][open]');
+                await viewer.waitFor();
+                await viewer.locator('img').first().evaluate(img => img.decode());
+                await keyboard.press('Escape');
+                await viewer.waitFor({state: 'hidden'});
+                assert.equal(await current(), before);
+                assert.equal(await aside.count(), 0);
+            }
+        }
         // Leave the speech figures and playback controls clickable.
         const stage = await page.locator('[data-gui-stage] canvas').first().boundingBox();
         await mouse.click(stage.x + 16, stage.y + stage.height * .43);
@@ -212,7 +234,7 @@ async function exercise(unit, interrupt = '') {
             await perform('clear', clear);
             await perform('addAll.receiver.key.second', () => submenu('receiver', 'メッセージの送信元一覧',
                 'このメッセージの送信元をすべて選択に追加'));
-        } else {
+        } else if (unit === 5) {
             await perform('toggle.key', () => toggle('key'));
             await perform('neighbors.key.def.receiver', async () => {
                 await layout();
@@ -255,6 +277,48 @@ async function exercise(unit, interrupt = '') {
                 await button('キャンセル').click();
                 await panel.waitFor({state: 'detached'});
             });
+        } else if (unit === 6) {
+            for (const [i, kind] of ['function', 'function', 'message', 'message'].entries()) {
+                if (i) await advance(7 + i);
+                const show = i % 2 === 1;
+                await perform((show ? 'arrowsOn.' : 'arrowsOff.') + kind, async () => {
+                    await mouse.click(452, 570, {button: 'right'});
+                    await item('矢印の表示').hover();
+                    const name = kind === 'function' ? '関数の呼び出し' : 'メッセージの送受信';
+                    const choice = page.getByRole('menuitemcheckbox', {name, exact: true});
+                    await choice.waitFor();
+                    assert.equal(await choice.getAttribute('aria-checked'), String(!show));
+                    await choice.click();
+                    await page.locator('[data-script-relation-layer] [data-script-relation="' + kind + '"]')
+                        .first().waitFor({state: show ? 'attached' : 'detached'});
+                });
+            }
+        } else if (unit === 7) {
+            await submenu('position', 'ここから下', 'コピー');
+            await aside.getByText('もう一度試そう').waitFor();
+            await perform('copyBelow.call.send', () => submenu('call', 'ここから下', 'コピー'));
+            await advance(8);
+            await perform('copyWhole.call.key.position.call.send', () => submenu('call', 'スクリプト全体', 'コピー'));
+            await advance(9);
+            await perform('copyBelow.position.call.send', () => submenu('position', 'ここから下', 'コピー'));
+            await advance(10);
+            await perform('copyWhole.position.key.position.call.send', () => submenu('position', 'スクリプト全体', 'コピー'));
+        } else {
+            for (const shortcut of [false, true]) {
+                await perform('toggle.cloned', () => toggle('cloned'));
+                await perform('toggle.cloned.receiver', () => toggle('receiver'));
+                if (!shortcut) await advance(8);
+                await perform('delete.cloned.receiver', async () => {
+                    if (shortcut) await keyboard.press('Delete');
+                    else {
+                        await click('cloned', 'right');
+                        await item('選択した2本を削除').click();
+                    }
+                });
+                if (!shortcut) await advance(9);
+                await perform('restore.cloned.receiver', undo);
+                if (!shortcut) await advance(10);
+            }
         }
         assert.equal(index, prompts.length);
         await advance(11);
@@ -267,7 +331,7 @@ async function exercise(unit, interrupt = '') {
 }
 
 try {
-    for (let unit = 1; unit <= 5; unit++) await exercise(unit);
+    for (let unit = 1; unit <= 8; unit++) await exercise(unit);
     await exercise(1, 'close');
     await exercise(1, 'switch');
 } finally {await browser.close();}

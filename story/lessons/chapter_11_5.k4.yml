@@ -94,8 +94,8 @@ scenes:
         text: ステージをクリックして会話を一つ進めて、「配置練習」の左上だけを選ぼう。「コード」から「スクリプトを動かしながら配置する…」を開き、つながる相手も加えてね。
         figure:
           asset: result_chapter_11_5_prepare
-          alt: "コードの上に「自動配置を開始」「すべて選択」「つながる相手を追加」のボタンが並び、左下に選んだ数が出ている。"
-          caption: "「スクリプトを動かしながら配置する…」を開いた画面：上に「つながる相手を追加」、右下に「再配置する」"
+          alt: "左上の G キーだけが選ばれ、上の操作バーに「つながる相手を追加」がある。"
+          caption: "配置前　左上の一本から仲間を増やそう"
         waitFor: advance
     - broadcastMessageAndWait: 配置の起点の選択を待つ
     - broadcastMessageAndWait: つながる相手の追加を待つ
@@ -104,6 +104,10 @@ scenes:
         anchor: entry
         point: code.workspace
         text: 左下を残して三つを動かそう。定義をドラッグして固定し、もう一度クリックして固定を外してね。
+        figure:
+          asset: result_chapter_11_5_entry
+          alt: "左下のクローンのスクリプトだけが薄くなり、残り三本が選ばれている。赤枠のボタンから自動配置を始める。"
+          caption: "追加した後　三本が対象、左下はそのまま"
         waitFor: advance
     - broadcastMessageAndWait: 配置開始を待つ
     - broadcastMessageAndWait: 定義の固定を待つ
@@ -113,6 +117,10 @@ scenes:
         anchor: try
         point: code.workspace
         text: 一時停止して左下が動いていないか確かめるよ。再開して、重なりがなくなったら「再配置する」を押すね。
+        figure:
+          asset: result_chapter_11_5_try
+          alt: "定義の固定を外した後の例。上の「一時停止」で確認し、右下の「再配置する」で確定する。"
+          caption: "動かしている途中　固定を外して一時停止"
         waitFor: advance
     - broadcastMessageAndWait: 配置の一時停止を待つ
     - broadcastMessageAndWait: 配置の再開を待つ
@@ -128,7 +136,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
+        point: editor.editMenu
         text: 「編集」の「元に戻す」で確定前の位置に戻そう。今度は四本全部を動かし、二本を固定した後でまとめて解除しよう。
+        figure:
+          asset: result_chapter_11_5_check
+          alt: "自動配置のバーが閉じ、関係のある三本の位置が変わった。左下のクローンの先頭を赤枠で示す。"
+          caption: "確定後の例　左下は元の位置のまま"
         waitFor: advance
     - broadcastMessageAndWait: 配置の取り消しを待つ
     - broadcastMessageAndWait: 全スクリプトの配置開始を待つ
@@ -140,7 +153,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: review
+        point: {block: cloned}
         text: 「再配置する」は作品を変えるけれど、「キャンセル」なら元のまま。試しに並べてから決められるね！
+        figure:
+          asset: result_chapter_11_5_review
+          alt: "二本を固定した表示と、キャンセルして四本が元の位置に戻った画面。"
+          caption: "固定をまとめて外してキャンセルした後"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
@@ -150,6 +168,22 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_11_5_review:
+    kind: image
+    file: figures/results/chapter_11_5-review.svg
+    delivery: embedded
+  result_chapter_11_5_check:
+    kind: image
+    file: figures/results/chapter_11_5-check.svg
+    delivery: embedded
+  result_chapter_11_5_try:
+    kind: image
+    file: figures/results/chapter_11_5-try.svg
+    delivery: embedded
+  result_chapter_11_5_entry:
+    kind: image
+    file: figures/results/chapter_11_5-entry.svg
+    delivery: embedded
   result_chapter_11_5_prepare:
     kind: image
     file: figures/results/chapter_11_5-prepare.svg

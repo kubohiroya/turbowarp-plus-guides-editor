@@ -189,7 +189,9 @@
             "pura": "PuraExplain",
             "moko": "MokoIdle"
           },
-          "point": "panel.code",
+          "point": {
+            "block": "key"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -199,6 +201,12 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "figure": {
+            "asset": "result_chapter_11_prepare",
+            "alt": "四つとも青い輪郭はない。最初に押す左上の先頭を赤枠で示す。",
+            "caption": "選ぶ前　左上の「g キー」から始めよう",
+            "src": "assets/result_chapter_11_prepare.svg"
           }
         },
         {
@@ -229,7 +237,13 @@
               "label": "取り消す前に確認する",
               "url": "../features/blocks/#delete-preview"
             }
-          ]
+          ],
+          "figure": {
+            "asset": "result_chapter_11_entry",
+            "alt": "左上と右下だけが青く縁取られ、間には空白がある。",
+            "caption": "選び直した後　左上と右下の二本",
+            "src": "assets/result_chapter_11_entry.svg"
+          }
         },
         {
           "id": "try",
@@ -252,8 +266,8 @@
           },
           "figure": {
             "asset": "result_chapter_11_try",
-            "alt": "左上と左下のスクリプトに青い枠が付き、右の二つには付いていない。",
-            "caption": "Shift を押しながら空白からドラッグした後：左の二つだけに青い枠が付く",
+            "alt": "青い輪郭が消えた画面。次に囲む左上と左下の先頭を赤枠で示す。",
+            "caption": "全解除の後　左の二本に四角を重ねよう",
             "src": "assets/result_chapter_11_try.svg"
           }
         }
@@ -271,6 +285,9 @@
             "pura": "PuraExplain",
             "moko": "MokoIdle"
           },
+          "point": {
+            "block": "cloned"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -280,6 +297,12 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "figure": {
+            "asset": "result_chapter_11_check",
+            "alt": "左の二本が選ばれ、右の二本は選ばれていない。次は左下だけを外す。",
+            "caption": "範囲選択の後　左の二本だけに青い輪郭",
+            "src": "assets/result_chapter_11_check.svg"
           }
         },
         {
@@ -289,6 +312,9 @@
           "costumes": {
             "pura": "PuraIdle",
             "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "receiver"
           },
           "placement": {
             "pura": {
@@ -313,7 +339,13 @@
               "label": "取り消す前に確認する",
               "url": "../features/blocks/#delete-preview"
             }
-          ]
+          ],
+          "figure": {
+            "asset": "result_chapter_11_review",
+            "alt": "左の二本の輪郭は消え、右下の「星の準備を受け取ったとき」だけが青い。",
+            "caption": "選び直した後　青い輪郭は右下だけ",
+            "src": "assets/result_chapter_11_review.svg"
+          }
         }
       ]
     }
