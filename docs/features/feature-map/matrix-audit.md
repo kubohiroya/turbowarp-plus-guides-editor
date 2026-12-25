@@ -12,7 +12,6 @@
 ## 再確認する箇所
 
 - 節への直接参照なし open/#published-extension
-- 実装候補なし open/#compare-link
 - 節への直接参照なし open/#compare-link
 - 節への直接参照なし open/#focus-link
 - 節への直接参照なし screen/#delete-unused
@@ -33,8 +32,6 @@
 - 節への直接参照なし github/#save-and-commit
 - 節への直接参照なし editor-guide/#tour-link
 - 節未対応 turbowarp-algorithm-trace
-- 節未対応 turbowarp-structured-data-visualizer
-- 専門講座一覧とダッシュボードに差分
 
 ## 固定パッケージからの逆引き
 
@@ -59,7 +56,7 @@
 | [code-views 0.43.7](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/tree/0d96ae58a826497fb27f1567cdfad7fb7f6b30e4) | 24 | 22 | 0 | 1 | 16 | 44 |
 | [document-editor 0.4.8](https://github.com/kubohiroya/turbowarp-plus-editor-document-editor/tree/a8d83f9c931156ac7f37e334bf3893b26b3d5374) | 3 | 1 | 0 | 2 | 15 | 11 |
 | [fonts 0.1.4](https://github.com/kubohiroya/turbowarp-plus-editor-fonts/tree/31a9832ae28b140990d6f1a2dd66a17a3851e1e8) | 1 | 3 | 0 | 1 | 2 | 3 |
-| [git 0.38.6](https://github.com/kubohiroya/turbowarp-plus-editor-git/tree/75967a3850236bb218cb9ad181c2a3c25e1e8477) | 28 | 4 | 9 | 0 | 9 | 56 |
+| [git 0.38.6](https://github.com/kubohiroya/turbowarp-plus-editor-git/tree/75967a3850236bb218cb9ad181c2a3c25e1e8477) | 29 | 4 | 9 | 0 | 9 | 56 |
 | [guide 0.15.0](https://github.com/kubohiroya/turbowarp-plus-editor-guide/tree/46e35bb34dc4b8b085326a46332a56c26405242e) | 8 | 2 | 0 | 0 | 1 | 17 |
 | [host 0.1.2](https://github.com/kubohiroya/turbowarp-plus-editor-host/tree/00e7f9cd0e4132e92423fd4effeac464bcece996) | 1 | 1 | 0 | 0 | 0 | 1 |
 | [pair-programming 0.1.6](https://github.com/kubohiroya/turbowarp-plus-editor-pair-programming/tree/7695660a0b50d35c8943344b0b112d11d711a243) | 15 | 2 | 0 | 0 | 0 | 8 |
@@ -75,7 +72,7 @@
 | [plus-project-folder-starter 0.5.0](https://github.com/kubohiroya/turbowarp-plus-project-folder-starter/tree/043674516045dd7c79ff55c91ed83386dd423be8) | 2 | 0 | 0 | 1 | 2 | 4 |
 | [sb3-save-format 0.8.6](https://github.com/kubohiroya/turbowarp-sb3-save-format/tree/28506708a60d026f90022c26278679bf295647a4) | 2 | 3 | 3 | 2 | 3 | 9 |
 | [structured-data 0.15.0](https://github.com/kubohiroya/turbowarp-structured-data/tree/91c2c487c7fe08e2e87d056bf99f697b3f9f8e80) | 2 | 0 | 0 | 0 | 4 | 15 |
-| [structured-data-visualizer 0.6.1](https://github.com/kubohiroya/turbowarp-structured-data-visualizer/tree/c7ddaa624455b0b61e39c3ef4f61139baaaec17d) | 0 | 0 | 0 | 0 | 4 | 6 |
+| [structured-data-visualizer 0.6.1](https://github.com/kubohiroya/turbowarp-structured-data-visualizer/tree/c7ddaa624455b0b61e39c3ef4f61139baaaec17d) | 1 | 0 | 0 | 0 | 4 | 6 |
 | [title-menu 0.11.2](https://github.com/kubohiroya/turbowarp-title-menu/tree/a1326c0f57dec7bbb5275af5e2031ea772e107bb) | 1 | 0 | 1 | 1 | 2 | 11 |
 | [yaml-json 0.12.5](https://github.com/kubohiroya/turbowarp-yaml-json/tree/8957be2e0deab335e4ac6ae2e0b5c7371d83eb62) | 1 | 0 | 6 | 1 | 3 | 10 |
 
@@ -120,7 +117,7 @@ site の直接参照と別パッケージからの参照が見つからなかっ
 | [1.6 作品が開けないときに診断を読む](../open/#project-diagnostics) ・ [EN](../open/index.en.html#project-diagnostics) | workbench [project-diagnostics](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/project-diagnostics.test.ts) | 1 |
 | [1.7 プロジェクト一覧で作品を管理する](../open/#project-catalog) ・ [EN](../open/index.en.html#project-catalog) | workbench [project-catalog](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/project-catalog.browser.ts), [project-catalog](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/project-catalog.test.ts) | 1 |
 | [1.8 指定した画面で開いて再生する](../open/#startup-playback) ・ [EN](../open/index.en.html#startup-playback) | workbench [stage-launcher](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/stage-launcher.test.ts), [tutorial-load](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/tutorial-load.test.ts) | 1 |
-| [変更前との差分を見せるリンク](../open/#compare-link) ・ [EN](../open/index.en.html#compare-link) |  | 0 |
+| [変更前との差分を見せるリンク](../open/#compare-link) ・ [EN](../open/index.en.html#compare-link) | git [project-comparison-link](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/75967a3850236bb218cb9ad181c2a3c25e1e8477/test/project-comparison-link.browser.js), [project-comparison-link](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/75967a3850236bb218cb9ad181c2a3c25e1e8477/test/project-comparison-link.test.js) | 0 |
 | [指定したブロックを表示するリンク](../open/#focus-link) ・ [EN](../open/index.en.html#focus-link) | project-model [project-focus](https://github.com/kubohiroya/turbowarp-plus-editor-project-model/blob/4e6c5935940ee582394c2352389c2292dc7ac89c/test/project-focus.test.ts) / workbench [project-focus](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/project-focus.test.ts) | 0 |
 | [2.1 最上段のメニューバー](../screen/#menu-bar) ・ [EN](../screen/index.en.html#menu-bar) | workbench [layout](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/layout.browser.ts), [layout](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/layout.test.ts), [layout-preference](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/layout-preference.browser.ts), [layout-preference](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/layout-preference.test.ts) | 1 |
 | [2.2 TurboWarp Plusメニュー](../screen/#plus-menu) ・ [EN](../screen/index.en.html#plus-menu) | workbench [layout](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/layout.browser.ts), [layout](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/layout.test.ts), [layout-preference](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/layout-preference.browser.ts), [layout-preference](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/layout-preference.test.ts) | 2 |
@@ -136,7 +133,7 @@ site の直接参照と別パッケージからの参照が見つからなかっ
 | [2.8 AIに作品の修正を依頼し、変更を確認する](../screen/#ai-project-edit) ・ [EN](../screen/index.en.html#ai-project-edit) | workbench [ai-agents](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/ai-agents.test.ts) / project-folder [external-changes](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/8e668d4eb4bc6b2dea6a1622de9e950c3814ea6c/test/external-changes.test.js), [script-reload](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/8e668d4eb4bc6b2dea6a1622de9e950c3814ea6c/test/script-reload.test.js), [asset-reload](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/8e668d4eb4bc6b2dea6a1622de9e950c3814ea6c/test/asset-reload.test.js) | 1 |
 | [2.9 「コード」メニューで見え方を変える](../screen/#code-menu) ・ [EN](../screen/index.en.html#code-menu) | workbench [code-menu](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/code-menu.test.ts) | 1 |
 | [使っていないブロックと変数を片付ける](../screen/#delete-unused) ・ [EN](../screen/index.en.html#delete-unused) | code-views [workspace-tidy](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/0d96ae58a826497fb27f1567cdfad7fb7f6b30e4/test/workspace-tidy.test.ts) | 0 |
-| [2.10 データ構造の観察で配列の変化を追う](../screen/#data-inspector) ・ [EN](../screen/index.en.html#data-inspector) | structured-data [extension](https://github.com/kubohiroya/turbowarp-structured-data/blob/91c2c487c7fe08e2e87d056bf99f697b3f9f8e80/tests/extension.test.ts), [core](https://github.com/kubohiroya/turbowarp-structured-data/blob/91c2c487c7fe08e2e87d056bf99f697b3f9f8e80/tests/core.test.ts) | 1 |
+| [2.10 データ構造の観察で配列の変化を追う](../screen/#data-inspector) ・ [EN](../screen/index.en.html#data-inspector) | structured-data [extension](https://github.com/kubohiroya/turbowarp-structured-data/blob/91c2c487c7fe08e2e87d056bf99f697b3f9f8e80/tests/extension.test.ts), [core](https://github.com/kubohiroya/turbowarp-structured-data/blob/91c2c487c7fe08e2e87d056bf99f697b3f9f8e80/tests/core.test.ts) / structured-data-visualizer [viz](https://github.com/kubohiroya/turbowarp-structured-data-visualizer/blob/c7ddaa624455b0b61e39c3ef4f61139baaaec17d/tests/viz.test.ts), [playback-status](https://github.com/kubohiroya/turbowarp-structured-data-visualizer/blob/c7ddaa624455b0b61e39c3ef4f61139baaaec17d/tests/playback-status.test.ts) | 1 |
 | [3.1 スプライト一覧で探す・固定する](../sprites/#sprite-drawer) ・ [EN](../sprites/index.en.html#sprite-drawer) | workbench [drawer-views](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/drawer-views.test.ts), [sprite-tabs](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/sprite-tabs.test.ts) | 1 |
 | [3.2 スプライトのタブと編集パネルのアイコン](../sprites/#sprite-tabs) ・ [EN](../sprites/index.en.html#sprite-tabs) | workbench [drawer-views](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/drawer-views.test.ts), [sprite-tabs](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/sprite-tabs.test.ts) | 1 |
 | [3.3 ハットと関数を一覧する・呼び出し関係を見る](../sprites/#functions) ・ [EN](../sprites/index.en.html#functions) | sprite-panes [sprite-function-pane](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/71a48caf0925edf46116b6500d33e79e11e269de/test/sprite-function-pane.browser.ts), [sprite-function-pane](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/71a48caf0925edf46116b6500d33e79e11e269de/test/sprite-function-pane.test.ts) / named-functions [composition](https://github.com/kubohiroya/turbowarp-named-functions/blob/dcab06741aad6afd431001dbdb79945592120efc/tests/composition.test.ts) | 11 |

@@ -19,7 +19,6 @@
     },
     "warnings": [
       "節への直接参照なし open/#published-extension",
-      "実装候補なし open/#compare-link",
       "節への直接参照なし open/#compare-link",
       "節への直接参照なし open/#focus-link",
       "節への直接参照なし screen/#delete-unused",
@@ -39,12 +38,10 @@
       "節への直接参照なし git/#merge-plan-share",
       "節への直接参照なし github/#save-and-commit",
       "節への直接参照なし editor-guide/#tour-link",
-      "節未対応 turbowarp-algorithm-trace",
-      "節未対応 turbowarp-structured-data-visualizer",
-      "専門講座一覧とダッシュボードに差分"
+      "節未対応 turbowarp-algorithm-trace"
     ]
   },
-  "sourcesDigest": "a3444e9df09789fbfc0d0cce782ada6e1cac0b1e8ac7e155dc7156403232140a",
+  "sourcesDigest": "964069b5ee0ad852ab012bc1dc66481217561197877deb895ac6ee414859b84e",
   "editorRevision": "424c38d77e82336fa0734fcf17a6e0892619d3de",
   "publishedRevision": "424c38d77e82336fa0734fcf17a6e0892619d3de",
   "specialistRevisions": [
@@ -1021,6 +1018,7 @@
       "version": "0.38.6",
       "listedInBuild": true,
       "sections": [
+        "open/#compare-link",
         "save/#rename",
         "save/#publish-assets",
         "git/#open-remote",
@@ -1988,7 +1986,9 @@
       "revision": "c7ddaa624455b0b61e39c3ef4f61139baaaec17d",
       "version": "0.6.1",
       "listedInBuild": true,
-      "sections": [],
+      "sections": [
+        "screen/#data-inspector"
+      ],
       "imports": [],
       "noDirectImport": [
         "./*",
@@ -2370,7 +2370,15 @@
       "en": "Link to a comparison with an earlier version",
       "images": [],
       "lessons": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/project-comparison-link.browser.js",
+            "test/project-comparison-link.test.js"
+          ]
+        }
+      ],
       "connections": []
     },
     {
@@ -2712,6 +2720,13 @@
           "tests": [
             "tests/extension.test.ts",
             "tests/core.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-structured-data-visualizer",
+          "tests": [
+            "tests/viz.test.ts",
+            "tests/playback-status.test.ts"
           ]
         }
       ],
