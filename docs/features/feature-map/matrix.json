@@ -7,7 +7,7 @@
     "introLinked": 123,
     "legacyUnits": 15,
     "packages": 36,
-    "integrations": 27,
+    "integrations": 28,
     "addons": 81,
     "extensions": 46,
     "images": 145,
@@ -42,7 +42,7 @@
       "専門講座一覧とダッシュボードに差分"
     ]
   },
-  "sourcesDigest": "9455730f4ba93bab13414c1a813d33e6d7ee8b2c8ff02158cc6b3d28de4ae601",
+  "sourcesDigest": "a3444e9df09789fbfc0d0cce782ada6e1cac0b1e8ac7e155dc7156403232140a",
   "editorRevision": "424c38d77e82336fa0734fcf17a6e0892619d3de",
   "publishedRevision": "424c38d77e82336fa0734fcf17a6e0892619d3de",
   "specialistRevisions": [
@@ -183,7 +183,7 @@
       "review": [
         {
           "entry": ".",
-          "destination": "library",
+          "destination": "screen/#data-inspector",
           "buildReferences": [
             "scripts/site/webpack.config.cts#L148",
             "scripts/site/webpack.config.cts#L150"
@@ -191,7 +191,7 @@
         },
         {
           "entry": "./contract",
-          "destination": "library"
+          "destination": "screen/#data-inspector"
         }
       ],
       "tests": 2
@@ -955,7 +955,7 @@
         },
         {
           "entry": "./sessions",
-          "destination": "documents/#documents"
+          "destination": "integration"
         },
         {
           "entry": "./vscode",
@@ -1752,7 +1752,7 @@
         },
         {
           "entry": "./panel-host",
-          "destination": "stage/#stage-open",
+          "destination": "integration",
           "buildReferences": [
             "scripts/site/webpack.config.cts#L213"
           ]
@@ -1794,7 +1794,7 @@
         },
         {
           "entry": "./project-view",
-          "destination": "open/#startup-playback",
+          "destination": "integration",
           "buildReferences": [
             "scripts/site/connect-editor-tab-title.cts#L5"
           ]
@@ -3204,11 +3204,14 @@
           "package": "turbowarp-plus-editor-recorder",
           "tests": [
             "test/recorder.browser.ts",
+            "test/options.test.ts",
             "test/gif.test.ts"
           ]
         }
       ],
-      "connections": []
+      "connections": [
+        "attachRecorder"
+      ]
     },
     {
       "key": "stage/#record-link",
@@ -3221,6 +3224,7 @@
           "package": "turbowarp-plus-editor-recorder",
           "tests": [
             "test/recorder.browser.ts",
+            "test/options.test.ts",
             "test/gif.test.ts"
           ]
         }
@@ -5338,8 +5342,8 @@
         {
           "package": "turbowarp-plus-editor-guide",
           "tests": [
-            "test/tour.browser.ts",
-            "test/tour-script.test.ts"
+            "test/tour-script.test.ts",
+            "test/tour.browser.ts"
           ]
         }
       ],
