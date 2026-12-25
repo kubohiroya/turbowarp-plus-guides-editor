@@ -18,6 +18,8 @@ const course=JSON.parse(await fs.readFile('story/course.json','utf8'));
 const browser=await chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],...(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{})});
 /** 会話用の作品から、練習用スプライトだけの作品を作る（open に practice:単元ID と書く）。 */
 async function practice(id){
+ // Scene references need the bundled extension and its relation metadata.
+ if(id==='chapter_11_10')return fs.readFile(`docs/work/${id}-4.0.sb3`);
  const files=unzipSync(await fs.readFile(`docs/work/${id}-4.0.sb3`)),project=JSON.parse(strFromU8(files['project.json'])),[stage,...sprites]=project.targets,sprite=sprites.find(t=>Object.keys(t.blocks).length);
  Object.assign(stage,{blocks:{},comments:{},variables:{},lists:{},broadcasts:stage.broadcasts});Object.assign(sprite,{layerOrder:1,visible:true});
  const targets=[stage,sprite];

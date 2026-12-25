@@ -175,6 +175,15 @@ export async function buildDslLessons() {
         }
         const practiceName = project.targets[1].name;
         if (course.id === 'intro') {
+            if (job.name === 'chapter_11_10') {
+                const prefix = 'kubohiroyakamishibai4_kubohiroyakamishibairuntime4__';
+                project.targets[1].blocks = {
+                    sceneGo: {...block(prefix + 'goto', null, null, {SCENE: literal('星空')}, {}, true), y: 80},
+                    sceneTarget: {...block(prefix + 'scene', null, null, {
+                        SCENE: literal('星空'), PROPERTIES: literal('{}')
+                    }, {}, true), x: 270}
+                };
+            }
             if (job.name === 'chapter_11_4') addSecondCaller(project.targets[1]);
             if (job.name === 'chapter_11_2' || job.name === 'chapter_11_3') {
                 project.targets.push(practicePartner(project.targets[1], job.name === 'chapter_11_3'));

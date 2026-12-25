@@ -1,10 +1,10 @@
 {
   "summary": {
     "sections": 153,
-    "introduction": 64,
+    "introduction": 68,
     "specialists": 16,
     "specialistUnits": 151,
-    "introLinked": 123,
+    "introLinked": 124,
     "legacyUnits": 15,
     "packages": 36,
     "integrations": 28,
@@ -15,7 +15,7 @@
     "unknownImages": 0,
     "build": {
       "app": "4.0.126",
-      "artifacts": 65
+      "artifacts": 69
     },
     "warnings": [
       "節への直接参照なし open/#published-extension",
@@ -34,7 +34,6 @@
       "節への直接参照なし stage/#screen-recording",
       "節への直接参照なし stage/#record-link",
       "節への直接参照なし blocks/#minimap-menu",
-      "節への直接参照なし blocks/#script-lock",
       "節への直接参照なし save/#running-stage-options",
       "節への直接参照なし save/#publish-assets",
       "節への直接参照なし git/#browser-folder-backup",
@@ -3677,7 +3676,9 @@
       "ja": "スクリプトの変更をロックする",
       "en": "Lock changes to a script",
       "images": [],
-      "lessons": [],
+      "lessons": [
+        "intro/chapter_11_9"
+      ],
       "evidence": [
         {
           "package": "turbowarp-plus-editor-code-views",
@@ -3767,6 +3768,10 @@
         "intro/chapter_11_6",
         "intro/chapter_11_7",
         "intro/chapter_11_8",
+        "intro/chapter_11_9",
+        "intro/chapter_11_10",
+        "intro/chapter_11_11",
+        "intro/chapter_11_12",
         "intro/chapter_12"
       ],
       "evidence": [
@@ -5814,6 +5819,38 @@
       "title": "二本まとめて削除して戻す",
       "references": [
         "blocks/#demo-delete",
+        "blocks/#script-selection"
+      ]
+    },
+    {
+      "key": "intro/chapter_11_9",
+      "title": "スクリプトの変更をロックする",
+      "references": [
+        "blocks/#script-lock",
+        "blocks/#script-selection"
+      ]
+    },
+    {
+      "key": "intro/chapter_11_10",
+      "title": "拡張ブロックの参照をたどる",
+      "references": [
+        "blocks/#demo-arrows",
+        "blocks/#script-selection"
+      ]
+    },
+    {
+      "key": "intro/chapter_11_11",
+      "title": "関数の削除が取り消される理由を調べる",
+      "references": [
+        "blocks/#demo-delete",
+        "blocks/#script-selection"
+      ]
+    },
+    {
+      "key": "intro/chapter_11_12",
+      "title": "つながりをたどって三本を配置する",
+      "references": [
+        "blocks/#demo-arrange",
         "blocks/#script-selection"
       ]
     },

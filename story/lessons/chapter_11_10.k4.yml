@@ -1,0 +1,186 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ステージをクリックして進みます。Space で一時停止・再生します。操作の指示が出たら、その操作を行ってください。
+
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
+variables:
+  title: 拡張ブロックの参照をたどる
+  summary: 紙芝居のシーン名を手がかりに、参照の矢印を隠してから戻します。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 基本練習
+  more_title: 応用練習
+scenes:
+  motivation:
+    # 1 動機
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        anchor: want
+        text: "「星空」へ移るって書いてあるよ。星空のお話はどこから始まるのかな。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: clarify
+        text: "行き先を指定するブロックと、そのシーンを作るブロックを見比べよう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: answer
+        text: "どっちにも「星空」って書いてある！　この二つがつながっているんだね。"
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: capability
+        text: "紙芝居のように、名前で行き先を示す拡張ブロックがあるよ。このつながりを参照と呼ぶよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: example
+        text: "「星空」へ移る命令から、「星空」のシーンへ矢印が伸びるよ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: how
+        text: "この矢印を隠したら、行き先の名前も消えちゃうの？"
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 基本練習
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: prepare
+        point: {block: sceneGo}
+        text: "まず、Ctrl（Macは⌘）を押しながら「星空」へ移るブロックをクリックしよう。"
+        figure:
+          asset: result_chapter_11_10_prepare
+          alt: "左上の命令と右下のシーンに同じ名前がある。"
+          caption: "選ぶ前　星空へ移る命令を探そう"
+        waitFor: advance
+    - broadcastMessageAndWait: 移る命令を選ぶ
+    - Pura.say:
+        styles: [pura]
+        anchor: entry
+        point: {block: sceneGo}
+        text: "空白を右クリックして「矢印の表示」を開こう。「拡張ブロックの参照」のチェックを外してみて。"
+        figure:
+          asset: result_chapter_11_10_entry
+          alt: "空白を右クリックし、矢印の表示の中の拡張ブロックの参照を選ぶ。"
+          caption: "命令を選んだ後　矢印の表示を開こう"
+        waitFor: advance
+    - broadcastMessageAndWait: 参照を隠す
+    - Moko.say:
+        styles: [moko]
+        anchor: try
+        point: {block: sceneTarget}
+        text: "線が消えても「星空」のままだ！　同じメニューでもう一度チェックを付けるね。"
+        figure:
+          asset: result_chapter_11_10_try
+          alt: "二つのブロックを結んでいた線だけが消えた。"
+          caption: "参照を隠した後　名前はどちらも星空"
+        waitFor: advance
+    - broadcastMessageAndWait: 参照を戻す
+    - goto: more
+  more:
+    # 4 応用練習
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: check
+        point: {block: sceneTarget}
+        text: "矢印の先が分かったね。Ctrl（Macは⌘）を押しながら、今度は行き先のシーンもクリックして追加しよう。"
+        figure:
+          asset: result_chapter_11_10_check
+          alt: "左上から右下の紫色のシーンに矢印が伸びている。"
+          caption: "表示を戻した後　矢印の先を探そう"
+        waitFor: advance
+    - broadcastMessageAndWait: シーンを追加
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles: [moko]
+        anchor: review
+        point: {block: sceneGo}
+        text: "両方に青い輪郭が付いたよ。矢印の表示を変えても、同じ名前のシーンに行けるんだね。"
+        figure:
+          asset: result_chapter_11_10_review
+          alt: "星空へ移る命令と星空のシーンに青い輪郭が付いている。"
+          caption: "両端を選んだ後"
+        waitFor: advance
+bubbleStyles:
+  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+  pura: { fillColor: '#cfe2ff' }
+  moko: { fillColor: '#d3f1c8' }
+textStyles:
+  # 上部の見出し。単元名と場面名は variables から表示します。
+  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+assets:
+  result_chapter_11_10_review:
+    kind: image
+    file: figures/results/chapter_11_10-review.svg
+    delivery: embedded
+  result_chapter_11_10_check:
+    kind: image
+    file: figures/results/chapter_11_10-check.svg
+    delivery: embedded
+  result_chapter_11_10_try:
+    kind: image
+    file: figures/results/chapter_11_10-try.svg
+    delivery: embedded
+  result_chapter_11_10_entry:
+    kind: image
+    file: figures/results/chapter_11_10-entry.svg
+    delivery: embedded
+  result_chapter_11_10_prepare:
+    kind: image
+    file: figures/results/chapter_11_10-prepare.svg
+    delivery: embedded
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  board: { kind: backdrop, name: board }
+  Heading: { kind: costume, target: Heading, name: Heading }
+actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+cover: { backdrop: board }
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: null
+      ArrowUp: history.previousScene
+      ArrowDown: null

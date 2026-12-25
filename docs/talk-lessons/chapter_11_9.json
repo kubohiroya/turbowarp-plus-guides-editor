@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "id": "chapter_11_9",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "スクリプトの変更をロックする",
+  "summary": "完成した一本の変更をロックし、錠の印を確かめてから解除します。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "星の並べ方が決まったよ。でも、となりを直すときに数字を変えちゃいそう。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "完成した一本はそのままにして、別のところを直したいんだね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "うん。あとで星の数を変えたくなったら、また直せるといいな。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "「変更をロック」を使おう。数の書き換えやブロックの取り外しを防げるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "ロック中でも実行や全体の移動はできるよ。「ブロックを切り取り」は使わないでね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "どこを見たら、どの一本をロックしたか分かるの？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "基本練習",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "左上のGキーのハットを右クリック。「スクリプト全体」から「変更をロック」を選ぼう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_9_prepare",
+            "alt": "スクリプト全体の中にある変更をロックを選ぶ。",
+            "caption": "ロック前　左上のハットを右クリック",
+            "src": "assets/result_chapter_11_9_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "ハットの右に錠の印が付いたね。同じハットを右クリックして「スクリプト全体」から「ロックを解除」を選ぼう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "変更のロックと解除の手順",
+              "url": "../features/blocks/#script-lock"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_9_entry",
+            "alt": "Gキーのハットの右に錠が見える。",
+            "caption": "ロック後　左上に錠が付く",
+            "src": "assets/result_chapter_11_9_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "錠が消えたよ。今度は左下のオレンジ色のハットを右クリックして、そっちだけロックしてみるね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "cloned"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_9_try",
+            "alt": "左上の錠が消えた。左下のハットが次の目標。",
+            "caption": "解除後　次は左下で試そう",
+            "src": "assets/result_chapter_11_9_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "応用練習",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "錠が付いたのは左下だけだね。左下のハットからロックを解除しよう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "cloned"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_9_check",
+            "alt": "錠の印が付いたのはクローンのハットだけ。",
+            "caption": "左下だけをロックした後",
+            "src": "assets/result_chapter_11_9_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "どちらにも錠がないね。次は直したい一本だけ、錠が消えたのを見てから編集するよ。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "変更のロックと解除の手順",
+              "url": "../features/blocks/#script-lock"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_9_review",
+            "alt": "左上と左下のハットの右に錠がない。",
+            "caption": "どちらも解除した後",
+            "src": "assets/result_chapter_11_9_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "スクリプトの変更をロックする",
+      "description": "完成した一本の変更をロックし、錠の印を確かめてから解除します。",
+      "src": "assets/diagram-chapter_11_9-0.gif",
+      "captions": [
+        "完成した一本を守ろう",
+        "数字を変えないように",
+        "錠の印を付けよう"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "変更をロック",
+      "description": "中身をうっかり変えずに。全体を動かせる。",
+      "src": "assets/diagram-chapter_11_9-1.gif",
+      "captions": [
+        "変更をロックとは？",
+        "中身をうっかり変えずに",
+        "全体を動かせる"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "スクリプトの変更をロックする（操作手順）",
+      "description": "左上のハットを右クリック → スクリプト全体からロック → 錠を見てから解除しよう",
+      "src": "assets/diagram-chapter_11_9-2.gif",
+      "captions": [
+        "左上のハットを右クリック",
+        "スクリプト全体からロック",
+        "錠を見てから解除しよう"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "今度は左下だけで試そう",
+      "description": "錠はどこに付いたかな。解除して印を確かめよう。",
+      "src": "assets/diagram-chapter_11_9-3.gif",
+      "captions": [
+        "今度は左下だけで試そう",
+        "錠はどこに付いたかな",
+        "解除して印を確かめよう"
+      ]
+    }
+  ]
+}
