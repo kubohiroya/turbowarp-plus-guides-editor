@@ -37,7 +37,7 @@
 <nav class="page-toc" aria-label="On this page">
 <ol>
 <li><a href="#palette">6.1 Place blocks from the horizontal palette</a></li>
-<li class="subsection"><a href="#palette-groups">Choose which block groups to show</a></li>
+<li class="subsection"><a href="#palette-groups">Choose groups in the block palette editor</a></li>
 <li class="subsection"><a href="#argument-text">Long and multiline arguments</a></li>
 <li class="subsection"><a href="#palette-add-extension">Add extensions from the palette</a></li>
 <li><a href="#palette-search">6.2 Search across the block palette</a></li>
@@ -46,7 +46,9 @@
 <li><a href="#palette-popout">6.5 Open the block palette in a separate window</a></li>
 <li><a href="#delete-preview">6.6 Delete blocks by dropping them on the palette</a></li>
 <li><a href="#minimap">6.7 Move around long code with the minimap and zoom</a></li>
+<li class="subsection"><a href="#minimap-menu">Change the minimap&#39;s size and position</a></li>
 <li><a href="#context-menu">6.8 Work with context menus</a></li>
+<li class="subsection"><a href="#script-lock">Lock changes to a script</a></li>
 <li class="subsection"><a href="#clean-up-comments">Align scripts and comments in columns</a></li>
 <li><a href="#arrange">6.9 Rearrange code and copy it to another sprite</a></li>
 <li class="subsection"><a href="#copy-palette-groups">Show groups used by a copied script</a></li>
@@ -61,10 +63,12 @@
 
 <p>In the <a href="../screen/index.en.html#layout">Plus layout</a>, the categories are lined up horizontally at the top of the code area, in this order: "Motion", "Looks", "Sound", "Events", "Control", "Sensing", "Operators", "Variables", "Lists", and "My Blocks". Adding an extension adds its category as well. Variable and list blocks are split into "Variables" and "Lists".</p>
 <p>Click a category to open a flyout of its blocks below it. Drag the block you want into the code area. To close the flyout, press Esc or click outside it. Each category remembers its flyout's scroll position.</p>
-<h3 id="palette-groups">Choose which block groups to show</h3>
-<p>Open the ▼ menu at the end of the category strip and choose the block-group visibility settings to select groups for the sprite or the Stage you are editing. Use a settings shortcut to choose a set, or change the individual checkboxes, then confirm. Hiding a group does not delete placed blocks or unload an extension. Adding an extension shows its groups for the target being edited.</p>
-<p>When you add a sprite, the settings dialog may also open, depending on the extensions and existing visibility settings. Select an existing sprite as the copy source and press Copy to transfer its selection to the checkboxes. Adjust the checkboxes before confirming.</p>
-<figure class="guide-detail"><a href="../images/en/palette-groups-current.png"><img src="../images/en/palette-groups-current.png" width="576" height="446" alt="Block-group visibility settings with shortcuts, checkboxes for standard groups, Cancel and Confirm." loading="lazy"></a><figcaption>Visibility settings opened from the palette’s ▼ menu. Select groups, then confirm.</figcaption></figure>
+<h3 id="palette-groups">Choose groups in the block palette editor</h3>
+<p>Press ▼ at the end of the category strip to open the “Block palette editor”. You can make several palettes, each with the block groups you choose in the order you want. The built-in “Standard” palette lists every group and cannot be changed or deleted.</p>
+<ol><li>Press “Add a palette” (+) at the right end of the tabs. To start with every group, right-click the “Standard” tab and choose “Duplicate”.</li><li>Press and hold a group under “Block groups”, then drag it to the palette. The number on a group shows how many times that palette uses it. Click a group to see its blocks.</li><li>Press, hold and drag a group to reorder it. The + at the bottom right adds a “Separator”, an “Always-open folder” or an “Auto-opening folder”.</li><li>Check “Preview”, then press “Save and close”. The palette whose tab is open appears in the code tab you are editing.</li></ol>
+<p>Right-click a placed group for “Edit label…”, “Display” (“Always open” or “Opens and closes automatically”) and “Remove”. Right-click a palette tab to rename, duplicate or remove it. To show every group again, select the “Standard” tab and press “Save and close”.</p>
+<p>Leaving a group out of a palette does not delete placed blocks or unload an extension. Adding a sprite does not open a visibility dialog.</p>
+<figure class="guide-detail"><a href="../images/en/block-palette-editor-current.png"><img src="../images/en/block-palette-editor-current.png" width="960" height="746" alt="The block palette editor: block groups at the top, Standard and Palette 2 tabs in the middle, and a preview below. Palette 2 contains Motion, Events and Control." loading="lazy"></a><figcaption>Palette 2 contains Motion, Events and Control. Press “Save and close” to use it.</figcaption></figure>
 <h3>Open a group or pin it open</h3>
 <p>If an extension groups its blocks, click a group icon to open a child palette containing its inner groups or categories. Press the pin at the top right to expand its contents immediately after the group in the parent palette. Press the pin on the expanded group's icon to fold it back into a child palette. Nested groups supplied by an extension can be opened in the same way.</p>
 <p>The visible groups, pin state and order are included in the <a href="../workspace/index.en.html#workspace-restore">screen state saved with the project</a>.</p>
@@ -74,8 +78,7 @@
 <p>Press Shift+Enter in a one-line text argument to continue in the text dialog with a line break at the caret. IME composition keys remain text-entry operations. Numeric fields, dropdowns and extension-specific field editors keep their own editing behavior.</p>
 <p>Number argument fields convert full-width digits and signs to half-width forms and remove characters the field does not accept, when you type, paste or finish IME composition. Text argument fields are unchanged. See the <a href="../scratch-numeric-input-spec/">number-input specification note (Japanese)</a> for the scope and limits.</p>
 
-<h3 id="palette-add-extension">Add extensions from the palette</h3><p>Use the ▼ at the end of the category row and choose “Add Extension”. Select “TurboWarp Plus” in the library and <a href="../open/index.en.html#extensions">choose the extensions to add</a>.</p>
-<figure class="guide-detail"><a href="../images/palette-add-detail-046.png"><img src="../images/palette-add-detail-046.png" width="475" height="165" alt="The ▼ at the end of the horizontal palette includes Add Extension (Japanese UI)." loading="lazy"></a><figcaption>The ▼ at the end of the horizontal palette includes Add Extension (Japanese UI).</figcaption></figure>
+<h3 id="palette-add-extension">Add extensions from the palette</h3><p>Press ▼ at the end of the category strip, then “Manage extension set” in the block palette editor to open the library. The palettes you are editing are saved at that point. Select “TurboWarp Plus” and <a href="../open/index.en.html#extensions">choose the extensions to add</a>.</p>
 </section>
 
 <section id="palette-search">
@@ -136,7 +139,10 @@
 <p>Free layout can zoom out to 2%. You can see scripts spread across a large area, then zoom in where you want to edit.</p>
 <p>In Free layout, right-click an empty part of the background and open <strong>Show arrows</strong>. Select Function calls, Message sends and receivers, or Extension block references to toggle that type of arrow. A check mark means the arrows are visible. Each pane keeps its own settings, which are also included in the screen state saved with the project. They do not change the scripts. An arrow is omitted when both endpoints are outside the viewport.</p>
 <p>To hide the minimap, specify <code>twPlusWorkspaceMinimap=0</code>.</p>
-
+<h3 id="minimap-menu">Change the minimap's size and position</h3>
+<p>Right-click the minimap to choose these settings.</p>
+<ul><li>“Show in code area”: choose “Whole map”, “All scripts” or “Top-left script” to move the code area's view.</li><li>“Minimap size”: five sizes from “Small (x1)” to “Largest (x4)”.</li><li>“Minimap position”: top left, top right, bottom right or bottom left.</li></ul>
+<p>The size and position are stored in the browser, not in the project.</p>
 </section>
 
 <section id="context-menu">
@@ -162,6 +168,9 @@
 <p>Switching the code layout view and copying code to another sprite are covered in <a href="#arrange">Rearrange code and copy it to another sprite</a>.</p>
 
 
+<h3 id="script-lock">Lock changes to a script</h3>
+<p>To protect a finished script from accidental edits, right-click its hat block and choose “Entire Script” → “Lock Changes”. A lock appears to the right of the hat. While locked, you cannot edit its values, delete or pull out its blocks, or attach other blocks. You can still drag the hat to move the whole script, collapse it and run it.</p>
+<p>Choose “Unlock” in the same menu to allow edits again.</p>
 <h3 id="clean-up-comments">Align scripts and comments in columns</h3><p>“Code” → “Align scripts in columns” takes effect immediately. Attached comments move with their blocks. Separate comments overlapping a script move to the right. Undo once to restore the previous positions.</p>
 </section>
 
@@ -196,7 +205,7 @@
 <h3>Copy blocks into another sprite's code</h3>
 <p>Split the panel or <a href="../workspace/index.en.html#panel-popout">open a code panel in a separate window</a> so that the code tabs of two sprites, the source and the destination, are side by side. Drag a block from one code area and drop it in the other to copy it into that sprite. Connected blocks are copied as a whole script, and the original blocks stay where they were, still connected. In the destination, "Undo" cancels the copy. Press Esc while dragging to stop without copying.</p>
 
-<h3 id="copy-palette-groups">Show groups used by a copied script</h3><p>After a successful copy, the destination palette shows the groups used by the copied blocks. For example, when you copy a script containing Looks blocks to a sprite that hid Looks, that group becomes visible on the destination sprite. Copying to the Stage follows the same rule. You can adjust the setting afterwards.</p>
+<h3 id="copy-palette-groups">Show groups used by a copied script</h3><p>Copying does not change the groups in the palette. If the palette lacks a group used by the copied blocks, switch to “Standard” in the <a href="#palette-groups">block palette editor</a> or choose a palette that contains the group.</p>
 </section>
 <section id="script-selection">
 <h2>6.10 Free layout controls</h2>

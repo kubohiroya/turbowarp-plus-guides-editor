@@ -39,11 +39,14 @@
 <li><a href="#start">1.1 Start a new project or open an SB3</a></li>
 <li><a href="#loading">1.2 Follow the loading progress</a></li>
 <li><a href="#extensions">1.3 Add extensions from the catalog</a></li>
+<li class="subsection"><a href="#published-extension">Add an extension published on npm or GitHub</a></li>
 <li><a href="#review">1.4 Review how extensions will run before opening a project</a></li>
 <li><a href="#retry">1.5 When an extension fails to load</a></li>
 <li><a href="#project-diagnostics">1.6 Read the diagnostics when a project will not open</a></li>
 <li><a href="#project-catalog">1.7 Manage projects in the project catalog</a></li>
 <li><a href="#startup-playback">1.8 Open and play in a chosen view</a></li>
+<li class="subsection"><a href="#compare-link">Link to a comparison with an earlier version</a></li>
+<li class="subsection"><a href="#focus-link">Link to a specific block</a></li>
 </ol>
 </nav>
 
@@ -95,12 +98,16 @@
 
 
 <p>Open "File" → "Project Settings" → "Extensions…" to see the extensions the project uses in the "Extensions" dialog. Press "Add Extension" to open the "Add Extensions to the Project" screen, then choose "TurboWarp Plus" at the top. In the <a href="../screen/index.en.html#layout">Scratch layout</a>, the extension button at the bottom left opens the same screen.</p>
-<p>In the Plus layout, you can also open the same extension library directly from the ▼ at the end of the horizontal palette. Choose “Add Extension” and select the TurboWarp Plus tab.</p>
+<p>In the Plus layout, you can also press ▼ at the end of the horizontal palette and choose “Manage extension set” in the <a href="../blocks/index.en.html#palette-groups">block palette editor</a> to open the same library. Select the TurboWarp Plus tab.</p>
 <ol><li>Check the extensions to add. Besides the checkbox, you can also press an extension's icon to select it. Extensions it needs are selected automatically.</li><li>With "How they all run" at the top, you can choose for all selected extensions at once whether they run "In the sandbox" or "Without the sandbox".</li><li>Choose where the extension code loads from with "Where it loads from" ("Keep a copy (default)", "Fetch each time", "In the project", "In the project, as a data address"), for all at once with "Where they all load from", or for each extension. The same choice also decides how the extension code is stored when you save the project, so the "Extensions" dialog calls it the storage setting (<a href="../save/index.en.html#storage">Choose the storage format for extension code</a>).</li><li>Press "Add".</li></ol>
 <figure class="guide-detail"><a href="../images/en/extensions-dialog.png"><img src="../images/en/extensions-dialog.png" width="640" height="184" alt="The Extensions dialog showing No extensions in use., with the buttons Add Extension, Close and Apply Storage Settings." loading="lazy"></a><figcaption>The "Extensions" dialog opened on a project that uses no extensions. For a project with extensions, each extension gets a field for choosing how it is stored.</figcaption></figure>
 <figure><a href="../images/en/catalog-current.png"><img src="../images/en/catalog-current.png" width="1440" height="1000" alt="The Add Extensions to the Project screen with TurboWarp Plus selected and TurboWarp-Markdown checked. Each row shows the extension's icon, name, ID, trust mark, version, source URL, description and creator, with the choices for where it loads from." loading="lazy"></a><figcaption>"TurboWarp-Markdown" selected on the add-extension screen. The mark next to the name, the TurboWarp Plus logo with a green check, shows that this editor trusts the extension. It does not guarantee that the extension is safe.</figcaption></figure>
 <p>An older release can also skip individual review if its code matches an official package and the release has not been withdrawn. A matching name or ID alone is insufficient. Extension descriptions follow the editor's display language, and you can open links to the provider's website, the release and the creator's contact. To add an extension from a URL that is not in the catalog, use the standard "Custom Extension" under "All" or "TurboWarp".</p>
 
+<h3 id="published-extension">Add an extension published on npm or GitHub</h3>
+<p>You can add an extension that is not in the catalog if it has been published for distribution on npm or GitHub.</p>
+<ol><li>In the “TurboWarp Plus” tab, enter a package and version such as <code>@scope/package@1.2.3</code>, or a GitHub repository or Release URL, under “npm package or GitHub repository / Release”. Press “Inspect”.</li><li>Check the name, version, license, sandbox setting and resources used. To choose another version, enter it and press “Inspect version”.</li><li>Press “Add published extension”.</li></ol>
+<p>Verifying the source does not prove that an extension is safe. Check its author and requirements before adding it.</p>
 </section>
 
 <section id="review">
@@ -159,7 +166,16 @@
 <table><thead><tr><th>URL setting</th><th>View</th></tr></thead><tbody><tr><td><code>screen=editor</code></td><td>The editor. Show the run view if the Stage is hidden.</td></tr><tr><td><code>screen=player</code></td><td>The player</td></tr><tr><td><code>screen=fullscreen</code></td><td>The Stage filling the browser viewport</td></tr></tbody></table>
 <p>Example: <code>editor.html?project_url=https%3A%2F%2Fexample.com%2Flesson.sb3&amp;autoplay=1&amp;screen=editor</code>. URL-encode the project URL. The view setting also works without autoplay.</p>
 <p>Pura and Moko's open-and-play tutorial links enable autoplay. Set <code>autoplay=0</code> to disable it. Failed or cancelled loads never start playback. Stopping or opening another project in the same tab does not restart playback automatically. If the browser restricts audio, interact with the page to enable it.</p>
-<p>Conversation lessons open at their first utterance. Required actions and Next buttons are not advanced automatically.</p></section>
+<p>Conversation lessons open at their first utterance. Required actions and Next buttons are not advanced automatically.</p>
+<h3 id="compare-link">Link to a comparison with an earlier version</h3>
+<p>Set <code>project_url</code> to the changed project and <code>compare_url</code> to the earlier one. “Compare Project Versions” opens with the changed blocks and settings. Press “View Project” to edit the changed project.</p>
+<pre><code>editor.html?project_url=https%3A%2F%2Fexample.com%2Fafter.sb3&amp;compare_url=https%3A%2F%2Fexample.com%2Fbefore.sb3</code></pre>
+<p>Use two saved versions of the same project. Blocks are matched by internal ID, so blocks in a rebuilt project count as different even if they look the same. Both files need HTTPS URLs that the browser can fetch.</p>
+<h3 id="focus-link">Link to a specific block</h3>
+<p>Add these settings to a project URL to move to a block and outline it after loading. Press anywhere to clear the outline.</p>
+<table><thead><tr><th>URL setting</th><th>Meaning</th></tr></thead><tbody><tr><td><code>focus_target</code></td><td>The sprite name, or <code>_stage_</code> for the Stage. Required.</td></tr><tr><td><code>focus_block</code></td><td>The block ID</td></tr><tr><td><code>focus_script</code></td><td>The script number, counted from 1, top to bottom and then left to right</td></tr><tr><td><code>focus_index</code></td><td>The block number within the script. The default is 1.</td></tr><tr><td><code>focus_opcode</code></td><td>The block type, used to check that the link still points to the intended block</td></tr></tbody></table>
+<p>Specify the block with <code>focus_block</code> or <code>focus_script</code>. For links that play a guided tour, see <a href="../editor-guide/index.en.html#tour-link">14.8</a>.</p>
+</section>
 <nav class="pager" aria-label="Previous and next pages">
 <a class="prev" href="../index.en.html"><small>Previous</small>Feature guide contents</a>
 <a class="next" href="../screen/index.en.html"><small>Next</small>2. Screen layout and menus</a>

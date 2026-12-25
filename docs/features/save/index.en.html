@@ -40,9 +40,11 @@
 <li><a href="#restore-points">10.2 Restore a project from a restore point</a></li>
 <li><a href="#project-properties">10.3 Record project information in the SB3</a></li>
 <li class="subsection"><a href="#rename">Rename the project and its saved location</a></li>
+<li class="subsection"><a href="#running-stage-options">Allow dragging and selecting sprites while running</a></li>
 <li><a href="#project-uri">10.4 Set the project URI to keep caches separate</a></li>
 <li><a href="#storage">10.5 Choose the storage format for extension code</a></li>
 <li><a href="#payload-formats">10.6 Choose the storage format for source data and assets</a></li>
+<li class="subsection"><a href="#publish-assets">Publish assets to GitHub Pages and reference them</a></li>
 <li><a href="#packager">10.7 Export a project as a single HTML file</a></li>
 </ol>
 </nav>
@@ -99,6 +101,9 @@
 <div class="flow" role="img" aria-label="Enter project information and apply it to the current project. Then save the SB3 to record the information and the update date in the project file; reopening it in TurboWarp Plus Editor restores them."><div>Enter project information<br><small>pick from history or enter new</small></div><span>→</span><div>Apply<br><small>to the current project</small></div><span>→</span><div>Save the SB3<br><small>record info and update date</small></div><span>→</span><div>Reopen in Plus<br><small>title and info restored</small></div></div>
 <p>This information is saved in the SB3 as Plus-specific project information. The author name and contact are visible to anyone who receives the SB3. Saving again in standard Scratch or TurboWarp, or in an editor with project information disabled, may remove the Plus-specific information, so keep the original SB3. For the storage details, see the <a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/docs/project-tools.md">project information and diagnostics specification</a>.</p>
 
+<h3 id="running-stage-options">Allow dragging and selecting sprites while running</h3>
+<p>Near the bottom of “Project Properties” are “Allow dragging sprites while the project is running” and “Allow selecting sprites on the stage while the project is running”. In the Plus layout, you can move or select sprites on the editor's Stage during a run only when these are checked. Leave them clear to avoid accidental changes while playing.</p>
+<p>In the Scratch layout, the options prevent these actions instead.</p>
 </section>
 
 <section id="project-uri">
@@ -146,6 +151,10 @@
 </tbody></table></div>
 <p>Click "Apply" and save the SB3. The chosen storage formats are used from the next save. If you need a one-off SB3 with the HTTPS-referenced items bundled in, choose "SB3 (embed configured scripts and assets)" in <a href="#save">Save a Copy of the Project</a>. To read back data stored in the chosen storage formats, use an editor with the Plus extension loader enabled. When you open a project with HTTPS references, a list of the sources is shown and you can choose whether to allow fetching. The storage format of the extension programs themselves is covered in <a href="#storage">Choose the storage format for extension code</a>.</p>
 
+<h3 id="publish-assets">Publish assets to GitHub Pages and reference them</h3>
+<p>You can load assets from GitHub Pages instead of storing them in the project. Open a project folder from a GitHub repository, connect with push access and set up GitHub Pages first. Anyone who knows the URLs can fetch the published assets.</p>
+<ol><li>In “Project Data…”, press “Publish to GitHub Pages and reference…” and choose the assets.</li><li>Press “Load destination branches”. Choose the same branch and folder as in the Pages settings, enter the public site URL and decide whether to allow caching.</li><li>Press “Review publication”, check the files, then press “Publish these files”.</li><li>When the published data matches the original, press “Apply verified references to the project” and save the project.</li></ol>
+<p>The storage format does not change until you apply the verified references. If publication is not finished, wait and press “Recheck published files”.</p>
 </section>
 
 <section id="packager">

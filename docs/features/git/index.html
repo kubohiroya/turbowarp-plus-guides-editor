@@ -41,12 +41,15 @@
 <li class="subsection"><a href="#open-remote">Gitのリモートリポジトリを開く</a></li>
 <li class="subsection"><a href="#external-changes">外部で変更された作品ファイルを読み込む</a></li>
 <li class="subsection"><a href="#folder-files">作品フォルダのファイルとGit状態を見る</a></li>
+<li class="subsection"><a href="#browser-folder-backup">ブラウザーに保存したフォルダの控えを取る・削除する</a></li>
 <li><a href="#local-git">11.3 ローカルGitで変更と履歴を確かめる</a></li>
 <li><a href="#block-diff">11.4 作品の変更をブロックで比べる</a></li>
 <li><a href="#github-sync">11.5 GitHubと同期する（fetch・pull・push）</a></li>
 <li class="subsection"><a href="#connection-methods">GitHubへの接続方式を選ぶ</a></li>
 <li><a href="#pull-request-review">11.6 プルリクエストをスクリプト単位でレビューする</a></li>
 <li class="subsection"><a href="#send-review">GitHubにレビューを送る</a></li>
+<li><a href="#merge-plan">11.7 マージプランで競合を解消する</a></li>
+<li class="subsection"><a href="#merge-plan-share">コーディングエージェントと候補を直す</a></li>
 </ol>
 </nav>
 
@@ -149,6 +152,10 @@
 </figure>
 <p><a class="term" data-glossary href="../../glossary.html#term-sb3" title="索引：SB3">SB3</a>を作品フォルダに展開するコマンドProject Folder Starterも使えます（<a href="../github/#starter">Project Folder StarterでScratch作品を移す</a>）。</p>
 
+<h3 id="browser-folder-backup">ブラウザーに保存したフォルダの控えを取る・削除する</h3>
+<p>ブラウザーに保存したフォルダは、サイトのデータを消したときや、長く使わなかったときに、ブラウザーが消すことがあります。大切な作品は、次の手順で控えを取ります。</p>
+<ol><li>「ファイル」→「別の場所から開く」→「ブラウザーに保存したフォルダを開く…」を選び、新しいタブで「ブラウザーに保存したフォルダを選ぶ」を押します。</li><li>一覧で作品名を押し、右に出る下向き矢印の「<a class="term" data-glossary href="../../glossary.html#term-zip" title="索引：ZIP">ZIP</a> で<a class="term" data-glossary href="../../glossary.html#term-export" title="索引：書き出し">書き出</a>す」を押します。<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a>の<a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>もZIPに入ります。</li></ol>
+<p>要らなくなったフォルダは、同じ場所のごみ箱「削除…」で消します。削除は元に戻せないので、先にZIPで書き出すか、<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>に送っておきます。</p>
 </section>
 
 <section id="local-git">
@@ -312,6 +319,20 @@
 <p>接続先の運用者はCloudflareの<code>GIT_GITHUB_API</code>、<a class="term" data-glossary href="../../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a>の<code>TW_PLUS_DESKTOP_GIT_GITHUB_API</code>で<a class="term" data-glossary href="../../glossary.html#term-api" title="索引：API">API</a>のグループを有効にします。<code>review-threads</code>は<a class="term" data-glossary href="../../glossary.html#term-diff" title="索引：差分">差分</a>の位置に付けるコメントを扱い、<code>reviews-body</code>は本文だけのレビュー送信に使えます。DesktopのAPIは既定で無効です。<a href="https://github.com/kubohiroya/hierarchidb/blob/main/packages/backend/bff/docs/git-smart-http.md#github-api-routes">APIの設定</a></p>
 </details>
 
+</section>
+
+<section id="merge-plan">
+
+<h2>11.7 マージプランで競合を解消する</h2>
+
+<p>同じ<a class="term" data-glossary href="../../glossary.html#term-script" title="索引：スクリプト">スクリプト</a>を2つの<a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>で別々に変えた場合でも、<a class="term" data-glossary href="../../glossary.html#term-merge" title="索引：マージ">マージ</a>プランを使うと、どちらを採用するかを選び、動かして確かめてからマージできます。作業中の作品は、確定するまで変わりません。</p>
+<p>始める前に作品を保存して<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>します。取り込むブランチが<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>にあるときは、先に「最新情報を取得（<a class="term" data-glossary href="../../glossary.html#term-fetch" title="索引：フェッチ（fetch）">fetch</a>）」を実行します。</p>
+<ol><li>「<a class="term" data-glossary href="../../glossary.html#term-local-git" title="索引：ローカル Git（画面）">ローカル Git</a>」のタブの先頭行で「マージプラン」を押します。「<a class="term" data-glossary href="../../glossary.html#term-merge-target" title="索引：取り込み先">取り込み先</a>」は現在のブランチです。</li><li>「取り込み元」のブランチを選び、「候補を作成」を押します。<a class="term" data-glossary href="../../glossary.html#term-conflict" title="索引：競合（コンフリクト）">競合</a>しない変更は、候補に取り込まれます。</li><li>「競合箇所の採用元を選ぶ」を開きます。「比較元を開く」で見比べ、箇所ごとに「共通の元」「取り込み先」「取り込み元」から選びます。</li><li>「新しい世代として保存」を押します。世代は、候補の途中の状態を残したものです。前の世代も残るので、選び直せます。</li><li>「試遊」を押し、別の画面で動作を確かめます。作品に<a href="../testing/">テスト</a>があれば「この世代の<a class="term" data-glossary href="../../glossary.html#term-test" title="索引：テスト">テスト</a>を実行」も使えます。</li><li>「この世代をマージとして確定…」を押し、取り込むブランチと変更ファイルを確かめます。<a class="term" data-glossary href="../../glossary.html#term-commit-message" title="索引：コミットメッセージ">コミットメッセージ</a>を確認し、「<dfn data-glossary id="dfn-merge-commit"><a class="term" data-glossary href="../../glossary.html#term-merge-commit" title="索引：マージコミット">マージコミット</a></dfn>を作成」を押します。マージコミットは、マージした結果を記録するコミットです。</li><li>「ローカル Git」の「作品を再読込」で、マージ後の作品を開きます。</li></ol>
+<figure class="guide-detail"><a href="../images/merge-plan-current.png"><img src="../images/merge-plan-current.png" width="960" height="728" alt="マージプラン。取り込み元にfeature、取り込み先にmainを選んだ候補1の世代2で、ネコの競合箇所に取り込み元を採用している。" loading="lazy"></a><figcaption>競合箇所で「取り込み元」を選び、世代2として保存したところ。「未確認の変更 0」になると確定できます。</figcaption></figure>
+<p>採用元を選ぶだけでは足りないときは、「<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>を編集」で候補を直接直します。別の候補と比べたいときは「複製」を使います。未確認の競合、未保存や未コミットの変更があるときと、ブランチの先端が変わったときは確定できません。</p>
+<p>作成されるのは手元のマージコミットです。GitHubに反映するには、続けて<a href="#github-sync">push</a>します。</p>
+<h3 id="merge-plan-share">コーディングエージェントと候補を直す</h3>
+<p>試遊画面の「この試遊状態を共有…」では、<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>やログ、メモを共有フォルダに<a class="term" data-glossary href="../../glossary.html#term-export" title="索引：書き出し">書き出</a>せます。エージェントが作った修正候補の<a class="term" data-glossary href="../../glossary.html#term-json" title="索引：JSON">JSON</a>は、「修正候補を取り込む」で新しい世代にできます。対応する<a class="term" data-glossary href="../../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a>版では「MCPで共有」も選べ、保存した世代をエージェントが読み取れます。JSONの形式は<a href="https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/main/README.ja.md">Gitパッケージの説明</a>を参照してください。</p>
 </section>
 <nav class="pager" aria-label="前後のページ">
 <a class="prev" href="../save/"><small>前のページ</small>10. 保存して配布する</a>

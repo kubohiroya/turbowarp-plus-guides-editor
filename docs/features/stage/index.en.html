@@ -41,6 +41,9 @@
 <li><a href="#stage-menu">4.3 The Run view display menu</a></li>
 <li><a href="#dock">4.4 Move the Run view into the workspace or a separate window</a></li>
 <li><a href="#ime-keys">4.5 Use project keys while an IME is enabled</a></li>
+<li><a href="#stage-settings">4.6 Set the Stage size and preview devices</a></li>
+<li class="subsection"><a href="#device-preview">Check the layout with Device preview</a></li>
+<li class="subsection"><a href="#stage-size-blocks">Position sprites with Stage size blocks</a></li>
 </ol>
 </nav>
 
@@ -86,6 +89,7 @@
 
 <p>The display menu also offers <a href="../testing/index.en.html#run">Open test run view</a>, which runs project tests in a separate view.</p>
 
+<p>See <a href="#stage-settings">4.6</a> for “Stage settings…” and “Device preview…”.</p>
 </section>
 
 <section id="dock">
@@ -104,6 +108,19 @@
 
 <p>When the browser supplies physical key information, stage input can recover Scratch letters, digits, space, arrows and other supported keys while a Japanese IME is enabled. This reduces the need to switch the IME off for “when a key pressed” or “key space pressed?”.</p>
 <p>Text entry in search fields, block arguments and documents takes priority. Leave the text field before controlling the project. This cannot recover missing physical key information or keys intercepted by the OS or browser. It is separate from converting full-width digits in <a href="../blocks/index.en.html#palette">numeric block fields</a>.</p>
+</section>
+
+<section id="stage-settings">
+
+<h2>4.6 Set the Stage size and preview devices</h2>
+
+<p>Choose “Stage settings…” from “Run view opening options” or the Run view display menu. Press “Apply” to record the settings in the project. The origin stays at the center when the size changes.</p>
+<table><thead><tr><th>Setting</th><th>Choices</th></tr></thead><tbody><tr><td>Stage</td><td>Fixed 4:3, 16:9, 16:10, 1:1, 3:4 and 9:16 sizes, “Custom” or “Responsive”</td></tr><tr><td>Sizing (Responsive only)</td><td>How the Stage adapts to the screen: “Keep short side”, “Keep height”, “Keep width” or “Preserve reference area”</td></tr><tr><td>Display (other than Responsive)</td><td>“Contain”, “Cover” or “Stretch”</td></tr><tr><td>Backdrop</td><td>“Original”, “Contain”, “Cover” or “Repeat”</td></tr></tbody></table>
+<figure class="guide-detail"><a href="../images/en/stage-settings-current.png"><img src="../images/en/stage-settings-current.png" width="442" height="438" alt="Stage settings with Responsive, Keep short side, base width 480, base height 360 and Original backdrop." loading="lazy"></a><figcaption>Responsive is selected.</figcaption></figure>
+<h3 id="device-preview">Check the layout with Device preview</h3>
+<p>“Device preview…” in the same menu offers PC, tablet and phone proportions. Use “↻ Rotate” to change the orientation and “Show reference area” to mark the base area. The preview is not saved in the project. Choose “Automatic” to return to the usual display.</p>
+<h3 id="stage-size-blocks">Position sprites with Stage size blocks</h3>
+<p>“Stage size” in the palette contains hats that run when the size or orientation changes, reporters for the Stage's width, height, aspect ratio and edges, and a block that checks the orientation. For example, “go to stage top right offset x -20 y -20” keeps a sprite at the corner when the size changes.</p>
 </section>
 <nav class="pager" aria-label="Previous and next pages">
 <a class="prev" href="../sprites/index.en.html"><small>Previous</small>3. Edit sprites and the Stage</a>

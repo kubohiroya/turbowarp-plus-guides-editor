@@ -1,6 +1,6 @@
 {
   "summary": {
-    "sections": 131,
+    "sections": 149,
     "introduction": 64,
     "specialists": 16,
     "specialistUnits": 151,
@@ -10,14 +10,35 @@
     "integrations": 27,
     "addons": 81,
     "extensions": 46,
-    "images": 140,
+    "images": 143,
     "currentImages": 4,
     "unknownImages": 0,
     "build": {
       "app": "4.0.126",
       "artifacts": 65
     },
-    "warnings": []
+    "warnings": [
+      "節への直接参照なし open/#published-extension",
+      "実装候補なし open/#compare-link",
+      "節への直接参照なし open/#compare-link",
+      "節への直接参照なし open/#focus-link",
+      "節への直接参照なし screen/#delete-unused",
+      "節への直接参照なし sprites/#pure-functions",
+      "節への直接参照なし sprites/#actor-switch",
+      "節への直接参照なし stage/#stage-settings",
+      "節への直接参照なし stage/#device-preview",
+      "節への直接参照なし stage/#stage-size-blocks",
+      "節への直接参照なし blocks/#minimap-menu",
+      "節への直接参照なし blocks/#script-lock",
+      "節への直接参照なし save/#running-stage-options",
+      "節への直接参照なし save/#publish-assets",
+      "節への直接参照なし git/#browser-folder-backup",
+      "節への直接参照なし git/#merge-plan",
+      "節への直接参照なし git/#merge-plan-share",
+      "節への直接参照なし github/#save-and-commit",
+      "実装候補なし editor-guide/#tour-link",
+      "節への直接参照なし editor-guide/#tour-link"
+    ]
   },
   "sourcesDigest": "a136c3e7fd2085f7d2d988b4cf20b06bd9409b074bc765555959b4cf0deb6663",
   "editorRevision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
@@ -583,6 +604,7 @@
       "listedInBuild": true,
       "sections": [
         "open/#extensions",
+        "open/#published-extension",
         "open/#review"
       ],
       "imports": [
@@ -773,6 +795,8 @@
         "screen/#edit-menu",
         "screen/#target-undo",
         "screen/#sprite-restore",
+        "screen/#delete-unused",
+        "sprites/#pure-functions",
         "sprites/#variable-merge",
         "workspace/#multi-edit-view",
         "blocks/#palette",
@@ -785,7 +809,9 @@
         "blocks/#palette-popout",
         "blocks/#delete-preview",
         "blocks/#minimap",
+        "blocks/#minimap-menu",
         "blocks/#context-menu",
+        "blocks/#script-lock",
         "blocks/#clean-up-comments",
         "blocks/#arrange",
         "blocks/#copy-palette-groups",
@@ -956,12 +982,15 @@
       "listedInBuild": true,
       "sections": [
         "save/#rename",
+        "save/#publish-assets",
         "git/#open-remote",
         "git/#local-git",
         "git/#block-diff",
         "git/#github-sync",
         "git/#pull-request-review",
         "git/#send-review",
+        "git/#merge-plan",
+        "git/#merge-plan-share",
         "github/#flow",
         "github/#agent",
         "github/#issue",
@@ -969,6 +998,7 @@
         "github/#edit",
         "github/#commit",
         "github/#commit-author",
+        "github/#save-and-commit",
         "github/#push",
         "github/#push-without-connection",
         "github/#pull-request",
@@ -1200,7 +1230,8 @@
         "save/#storage",
         "git/#project-folder",
         "git/#external-changes",
-        "git/#folder-files"
+        "git/#folder-files",
+        "git/#browser-folder-backup"
       ],
       "imports": [
         ".",
@@ -1227,6 +1258,7 @@
       "version": "0.4.1",
       "listedInBuild": true,
       "sections": [
+        "open/#focus-link",
         "sprites/#variable-pane",
         "sprites/#messages",
         "blocks/#duplicate-code",
@@ -1305,6 +1337,7 @@
         "sprites/#call-graph",
         "sprites/#media-panes",
         "sprites/#variable-pane",
+        "sprites/#actor-switch",
         "sprites/#messages",
         "sprites/#backdrop"
       ],
@@ -1485,6 +1518,7 @@
         "open/#project-diagnostics",
         "open/#project-catalog",
         "open/#startup-playback",
+        "open/#focus-link",
         "screen/#menu-bar",
         "screen/#plus-menu",
         "screen/#ai-agents",
@@ -1501,6 +1535,9 @@
         "stage/#stage-menu",
         "stage/#dock",
         "stage/#ime-keys",
+        "stage/#stage-settings",
+        "stage/#device-preview",
+        "stage/#stage-size-blocks",
         "workspace/#splitter",
         "workspace/#split-panes",
         "workspace/#panel-popout",
@@ -1510,7 +1547,9 @@
         "search/#project-search",
         "save/#project-properties",
         "save/#rename",
+        "save/#running-stage-options",
         "save/#payload-formats",
+        "save/#publish-assets",
         "git/#project-folder"
       ],
       "imports": [
@@ -2072,6 +2111,22 @@
       "connections": []
     },
     {
+      "key": "open/#published-extension",
+      "ja": "npmやGitHubで公開された機能拡張を追加する",
+      "en": "Add an extension published on npm or GitHub",
+      "images": [],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-extension-security-dialog",
+          "tests": [
+            "test/published-extension.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
       "key": "open/#review",
       "ja": "1.4 作品を開く前に機能拡張の実行条件を確認する",
       "en": "1.4 Review how extensions will run before opening a project",
@@ -2181,6 +2236,37 @@
           "tests": [
             "test/stage-launcher.test.ts",
             "test/tutorial-load.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "open/#compare-link",
+      "ja": "変更前との差分を見せるリンク",
+      "en": "Link to a comparison with an earlier version",
+      "images": [],
+      "lessons": [],
+      "evidence": [],
+      "connections": []
+    },
+    {
+      "key": "open/#focus-link",
+      "ja": "指定したブロックを表示するリンク",
+      "en": "Link to a specific block",
+      "images": [],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-project-model",
+          "tests": [
+            "test/project-focus.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/project-focus.test.ts"
           ]
         }
       ],
@@ -2472,6 +2558,22 @@
       "connections": []
     },
     {
+      "key": "screen/#delete-unused",
+      "ja": "使っていないブロックと変数を片付ける",
+      "en": "Remove unattached blocks and unused variables",
+      "images": [],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/workspace-tidy.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
       "key": "screen/#data-inspector",
       "ja": "2.10 データ構造の観察で配列の変化を追う",
       "en": "2.10 Trace an array in the Data Structure Inspector",
@@ -2597,6 +2699,23 @@
       "connections": []
     },
     {
+      "key": "sprites/#pure-functions",
+      "ja": "純粋関数の印を見る",
+      "en": "Recognize pure functions",
+      "images": [],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/function-purity.browser.ts",
+            "test/function-purity.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
       "key": "sprites/#media-panes",
       "ja": "3.4 コスチュームと音を編集する",
       "en": "3.4 Edit costumes and sounds",
@@ -2655,6 +2774,23 @@
       "connections": [
         "SpritePropertiesPanel"
       ]
+    },
+    {
+      "key": "sprites/#actor-switch",
+      "ja": "クローンをアクター名で選ぶ",
+      "en": "Choose a clone by actor name",
+      "images": [],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-sprite-panes",
+          "tests": [
+            "test/editor-clone-pagination.browser.ts",
+            "test/sprite-clone-inspector.test.ts"
+          ]
+        }
+      ],
+      "connections": []
     },
     {
       "key": "sprites/#messages",
@@ -2865,6 +3001,57 @@
       ]
     },
     {
+      "key": "stage/#stage-settings",
+      "ja": "4.6 ステージの大きさを設定し、端末で見え方を確かめる",
+      "en": "4.6 Set the Stage size and preview devices",
+      "images": [
+        "en/stage-settings-current.png",
+        "stage-settings-current.png"
+      ],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/stage-settings.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "stage/#device-preview",
+      "ja": "端末プレビューで見え方を確かめる",
+      "en": "Check the layout with Device preview",
+      "images": [],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/stage-settings.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "stage/#stage-size-blocks",
+      "ja": "「ステージサイズ」のブロックで配置を合わせる",
+      "en": "Position sprites with Stage size blocks",
+      "images": [],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/stage-settings.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
       "key": "workspace/#splitter",
       "ja": "5.1 境界を動かして作業領域を調整する",
       "en": "5.1 Resize the work areas by dragging the dividers",
@@ -3024,11 +3211,11 @@
     },
     {
       "key": "blocks/#palette-groups",
-      "ja": "表示するブロックグループを選ぶ",
-      "en": "Choose which block groups to show",
+      "ja": "ブロックパレットエディタで表示するグループを選ぶ",
+      "en": "Choose groups in the block palette editor",
       "images": [
-        "en/palette-groups-current.png",
-        "palette-groups-current.png"
+        "block-palette-editor-current.png",
+        "en/block-palette-editor-current.png"
       ],
       "lessons": [
         "intro/chapter_08",
@@ -3040,6 +3227,13 @@
           "tests": [
             "test/palette-category-groups.test.ts",
             "test/palette-groups.browser.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/block-palette-editor.browser.ts",
+            "test/palette-layout.test.ts"
           ]
         }
       ],
@@ -3072,9 +3266,7 @@
       "key": "blocks/#palette-add-extension",
       "ja": "パレットから機能拡張を追加する",
       "en": "Add extensions from the palette",
-      "images": [
-        "palette-add-detail-046.png"
-      ],
+      "images": [],
       "lessons": [
         "intro/chapter_29"
       ],
@@ -3230,6 +3422,22 @@
       ]
     },
     {
+      "key": "blocks/#minimap-menu",
+      "ja": "ミニマップの大きさと位置を変える",
+      "en": "Change the minimap's size and position",
+      "images": [],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/workspace-overview.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
       "key": "blocks/#context-menu",
       "ja": "6.8 右クリックメニューで操作する",
       "en": "6.8 Work with context menus",
@@ -3253,6 +3461,22 @@
           "tests": [
             "test/script-editor-menu.browser.ts",
             "test/context-menu-icons.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "blocks/#script-lock",
+      "ja": "スクリプトの変更をロックする",
+      "en": "Lock changes to a script",
+      "images": [],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/script-lock.browser.ts"
           ]
         }
       ],
@@ -3776,6 +4000,22 @@
       "connections": []
     },
     {
+      "key": "save/#running-stage-options",
+      "ja": "再生中のスプライトのドラッグと選択を許可する",
+      "en": "Allow dragging and selecting sprites while running",
+      "images": [],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/project-properties.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
       "key": "save/#project-uri",
       "ja": "10.4 作品のURIを指定してキャッシュを分ける",
       "en": "10.4 Set the project URI to keep caches separate",
@@ -3846,6 +4086,30 @@
           "package": "turbowarp-extension-manifest",
           "tests": [
             "tests/distribution.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "save/#publish-assets",
+      "ja": "素材をGitHub Pagesに公開して参照にする",
+      "en": "Publish assets to GitHub Pages and reference them",
+      "images": [],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/asset-publication.browser.ts",
+            "test/asset-publication.test.ts",
+            "test/editor-asset-publication.browser.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/pages-asset-publication.test.js"
           ]
         }
       ],
@@ -4003,6 +4267,23 @@
             "test/explorer.browser.js",
             "test/explorer.test.js",
             "test/selected-directory.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "git/#browser-folder-backup",
+      "ja": "ブラウザーに保存したフォルダの控えを取る・削除する",
+      "en": "Back up or delete a folder saved in the browser",
+      "images": [],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-project-folder",
+          "tests": [
+            "test/browser-projects.browser.js",
+            "test/browser-project-details.browser.js"
           ]
         }
       ],
@@ -4167,6 +4448,43 @@
           "package": "turbowarp-plus-editor-git",
           "tests": [
             "test/review-submit.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "git/#merge-plan",
+      "ja": "11.7 マージプランで競合を解消する",
+      "en": "11.7 Resolve conflicts with a merge plan",
+      "images": [
+        "en/merge-plan-current.png",
+        "merge-plan-current.png"
+      ],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/merge-plan.browser.js",
+            "test/merge-plan.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "git/#merge-plan-share",
+      "ja": "コーディングエージェントと候補を直す",
+      "en": "Revise a candidate with a coding agent",
+      "images": [],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/merge-plan.browser.js",
+            "test/merge-plan.test.js"
           ]
         }
       ],
@@ -4362,6 +4680,22 @@
           "tests": [
             "test/controller.test.js",
             "test/accounts.browser.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "github/#save-and-commit",
+      "ja": "保存とコミットを続けて行う",
+      "en": "Save and commit in one go",
+      "images": [],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/save-commit-workflows.test.ts"
           ]
         }
       ],
@@ -4816,6 +5150,15 @@
           ]
         }
       ],
+      "connections": []
+    },
+    {
+      "key": "editor-guide/#tour-link",
+      "ja": "14.8 操作の案内をリンクで再生する",
+      "en": "14.8 Play a guided tour from a link",
+      "images": [],
+      "lessons": [],
+      "evidence": [],
       "connections": []
     },
     {
@@ -6744,6 +7087,12 @@
       "status": "review"
     },
     {
+      "file": "block-palette-editor-current.png",
+      "sha256": "0783d74b5e199232f34da1b7363d379715b834805352830aafcfa058a0d0a4b2",
+      "revision": "593a749d4c2868ec58b8d9b4da142234552b9e73",
+      "status": "review"
+    },
+    {
       "file": "call-graph-current.png",
       "sha256": "a8bd03675561ff5a00126b60e92636663e2ce07367cbdcaf3ec83f86566ff45d",
       "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
@@ -6927,6 +7276,12 @@
       "file": "en/block-context-menu.png",
       "sha256": "5d76fb1e59136a731f38b0af308f4c0f478fcc82d888865a3fa1b8a9345179c3",
       "revision": "27e2be8f73ed96ff47f2e16dca944e2c0a04f8b9",
+      "status": "review"
+    },
+    {
+      "file": "en/block-palette-editor-current.png",
+      "sha256": "3c391b9af894b0359d3fd2768cd7548436eb9d046ee11e44e2e4093182cbb4eb",
+      "revision": "593a749d4c2868ec58b8d9b4da142234552b9e73",
       "status": "review"
     },
     {
@@ -7128,6 +7483,12 @@
       "status": "review"
     },
     {
+      "file": "en/merge-plan-current.png",
+      "sha256": "88948ef134a25e33f53e06a70e1f3a786016722c716062f9a7439c02ea746f10",
+      "revision": "593a749d4c2868ec58b8d9b4da142234552b9e73",
+      "status": "review"
+    },
+    {
       "file": "en/messages-sprite.png",
       "sha256": "735fd0ff9aae06839b9b0f9550d4dcb70f418b3533ca524acca9b7ce5bf92bce",
       "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
@@ -7162,12 +7523,6 @@
       "sha256": "aa3431363f8cb1d6b27fbafc523f58e91a8ecef2b8dfcfa0bab19146f4cc15ca",
       "revision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
       "status": "matched"
-    },
-    {
-      "file": "en/palette-groups-current.png",
-      "sha256": "cd8d377392be773cb223340ce999c32ae987985633b5c0410e1740f746e5b92a",
-      "revision": "fc9a8db6d61712f11d1129c0e6c9a321723fa18c",
-      "status": "review"
     },
     {
       "file": "en/palette-order-detail.png",
@@ -7296,6 +7651,12 @@
       "status": "review"
     },
     {
+      "file": "en/stage-settings-current.png",
+      "sha256": "a4649de072f7fe8144258ba37973f4d1b6459aa67d0a57268b1ea5a2d72df63f",
+      "revision": "593a749d4c2868ec58b8d9b4da142234552b9e73",
+      "status": "review"
+    },
+    {
       "file": "en/stage-tab.png",
       "sha256": "d89724696d5b499b217aceb359c60ba254d1c51aa578274eafa854ca7da25be9",
       "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
@@ -7374,6 +7735,12 @@
       "status": "review"
     },
     {
+      "file": "merge-plan-current.png",
+      "sha256": "ba55fe007f4c9433d47f20da4350ac8c8c685268fad22f4816105db371cdfa70",
+      "revision": "593a749d4c2868ec58b8d9b4da142234552b9e73",
+      "status": "review"
+    },
+    {
       "file": "messages-sprite.png",
       "sha256": "5c92dbfb48859fb890ce02525eb5d70930ededd84bf97248cebc128abe00eeab",
       "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
@@ -7408,18 +7775,6 @@
       "sha256": "f1331ade30b60c892c4d993afcc80291b49dddb4ce939b1b03ffc38f21c49bad",
       "revision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
       "status": "matched"
-    },
-    {
-      "file": "palette-add-detail-046.png",
-      "sha256": "a7b4f0553dff7afe013811b1e6d8ca9f1bd1bfe7bb4049485ed73d13ee8c3c08",
-      "revision": "25655d487b20630f77f61cc2397991e25f9bbe55",
-      "status": "review"
-    },
-    {
-      "file": "palette-groups-current.png",
-      "sha256": "ba84d50f808a87ebc8ef2e0eea88fd5eb68e6c80f44f5b70352c451cb83da9c5",
-      "revision": "fc9a8db6d61712f11d1129c0e6c9a321723fa18c",
-      "status": "review"
     },
     {
       "file": "palette-order-detail.png",
@@ -7545,6 +7900,12 @@
       "file": "stage-menu-current.png",
       "sha256": "f1a28e68ebd5ca5de4f4ca1a70a1ccaaa2e5f843672911fc6825807e46a24de3",
       "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
+      "status": "review"
+    },
+    {
+      "file": "stage-settings-current.png",
+      "sha256": "b33fc35968dd5fdd9dfb7d8be6ed84dd297ab91e05e48771fbe80dd8102ed7e3",
+      "revision": "593a749d4c2868ec58b8d9b4da142234552b9e73",
       "status": "review"
     },
     {
