@@ -107,6 +107,8 @@
 <h3 id="published-extension">Add an extension published on npm or GitHub</h3>
 <p>You can add an extension that is not in the catalog if it has been published for distribution on npm or GitHub.</p>
 <ol><li>In the “TurboWarp Plus” tab, enter a package and version such as <code>@scope/package@1.2.3</code>, or a GitHub repository or Release URL, under “npm package or GitHub repository / Release”. Press “Inspect”.</li><li>Check the name, version, license, sandbox setting and resources used. To choose another version, enter it and press “Inspect version”.</li><li>Press “Add published extension”.</li></ol>
+<p>Stop the project before you add an extension. Adding one during a run can end with “The extension was not added. (PROJECT_CHANGED)”.</p>
+<p>Only extensions published with distribution information (<code>dist/extension-package.json</code>) can be added this way. Without it, the editor reports “The published files could not be verified. (MISSING_ARTIFACT)”. For an extension in the catalog, choose it from the list below instead.</p>
 <p>Verifying the source does not prove that an extension is safe. Check its author and requirements before adding it.</p>
 </section>
 
