@@ -5,9 +5,9 @@
 - [機械可読の対応表](matrix.json) ・ [固定入力と更新手順](https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/main/docs/guide-audit.md)
 - Plus Editor 固定版 83029e5735c53a6d55008cc2daed8663aa1338cb ・ 公開版 83029e5735c53a6d55008cc2daed8663aa1338cb
 - 固定 GUI 4d0ddbdf91c833a1a3d622340ab6ceed8942e7a7 ・ アドオン 81 件 ・ カタログ 46 件（2026-12-19T14:35:54.346Z）
-- 入門 64 単元から 149 節中 123 節に直接参照あり。専門 16 講座 151 単元を収録。
+- 入門 64 単元から 151 節中 123 節に直接参照あり。専門 16 講座 151 単元を収録。
 - 旧ガイド参照 15 単元。章全体へのリンクと旧ガイドへのリンクは個別の節への参照に数えません。
-- 本編の掲載画像 143 件中、公開版と撮影時のハッシュを照合できた画像 4 件、版不明 0 件。ほかの画像は撮影版の再確認が必要です。
+- 本編の掲載画像 145 件中、公開版と撮影時のハッシュを照合できた画像 4 件、版不明 0 件。ほかの画像は撮影版の再確認が必要です。
 
 ## 再確認する箇所
 
@@ -21,6 +21,10 @@
 - 節への直接参照なし stage/#stage-settings
 - 節への直接参照なし stage/#device-preview
 - 節への直接参照なし stage/#stage-size-blocks
+- 実装候補なし stage/#screen-recording
+- 節への直接参照なし stage/#screen-recording
+- 実装候補なし stage/#record-link
+- 節への直接参照なし stage/#record-link
 - 節への直接参照なし blocks/#minimap-menu
 - 節への直接参照なし blocks/#script-lock
 - 節への直接参照なし save/#running-stage-options
@@ -147,6 +151,8 @@ site の直接参照と別パッケージからの参照が見つからなかっ
 | [4.6 ステージの大きさを設定し、端末で見え方を確かめる](../stage/#stage-settings) ・ [EN](../stage/index.en.html#stage-settings) | workbench [stage-settings](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/30aea1bfa7930da3e0628f6e05fb377156200470/test/stage-settings.test.ts) | 0 |
 | [端末プレビューで見え方を確かめる](../stage/#device-preview) ・ [EN](../stage/index.en.html#device-preview) | workbench [stage-settings](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/30aea1bfa7930da3e0628f6e05fb377156200470/test/stage-settings.test.ts) | 0 |
 | [「ステージサイズ」のブロックで配置を合わせる](../stage/#stage-size-blocks) ・ [EN](../stage/index.en.html#stage-size-blocks) | workbench [stage-settings](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/30aea1bfa7930da3e0628f6e05fb377156200470/test/stage-settings.test.ts) | 0 |
+| [4.7 画面の一部を動画やGIFアニメに録画する](../stage/#screen-recording) ・ [EN](../stage/index.en.html#screen-recording) |  | 0 |
+| [録画の設定をリンクで渡す](../stage/#record-link) ・ [EN](../stage/index.en.html#record-link) |  | 0 |
 | [5.1 境界を動かして作業領域を調整する](../workspace/#splitter) ・ [EN](../workspace/index.en.html#splitter) | workbench [editor-splitter-details](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/30aea1bfa7930da3e0628f6e05fb377156200470/test/editor-splitter-details.browser.ts), [workspace-layout](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/30aea1bfa7930da3e0628f6e05fb377156200470/test/workspace-layout.test.ts) | 1 |
 | [5.2 パネルを左右・上下に分割して並べる](../workspace/#split-panes) ・ [EN](../workspace/index.en.html#split-panes) | workbench [editor-splitter-details](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/30aea1bfa7930da3e0628f6e05fb377156200470/test/editor-splitter-details.browser.ts), [workspace-layout](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/30aea1bfa7930da3e0628f6e05fb377156200470/test/workspace-layout.test.ts) | 2 |
 | [5.3 同じスプライトのコードを2つのペインで見比べる](../workspace/#multi-edit-view) ・ [EN](../workspace/index.en.html#multi-edit-view) | code-views [multiview-sync](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/e0a66e26588713a0a2c012294480585395e6da0b/test/multiview-sync.browser.ts), [code-session](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/e0a66e26588713a0a2c012294480585395e6da0b/test/code-session.test.ts) | 1 |

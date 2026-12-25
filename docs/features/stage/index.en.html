@@ -11,7 +11,7 @@
 <header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../index.en.html">Feature guide</a> › 4. Open the Run view and run your project · <a href="index.html" hreflang="ja" lang="ja">日本語</a></p>
-<p class="eyebrow">Feature guide 4/15 · Updated November 27, 2026</p>
+<p class="eyebrow">Feature guide 4/15 · Updated December 25, 2026</p>
 <h1>Open the Run view (Stage) and run your project</h1>
 <p class="lead">Open the Run view (Stage), where your project is shown, with "Open run view" on the right of the menu bar, in whichever place suits your work: a separate window, a tab or the drawer. Full screen mode and moving the Run view are in the Run view's "Run view display" menu.</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">Choose a Pura and Moko lesson (Japanese)</a></p>
 <nav class="topic-nav" aria-label="Feature guide topics">
@@ -44,6 +44,8 @@
 <li><a href="#stage-settings">4.6 Set the Stage size and preview devices</a></li>
 <li class="subsection"><a href="#device-preview">Check the layout with Device preview</a></li>
 <li class="subsection"><a href="#stage-size-blocks">Position sprites with Stage size blocks</a></li>
+<li><a href="#screen-recording">4.7 Record part of the screen as a video or animated GIF</a></li>
+<li class="subsection"><a href="#record-link">Share recording settings in a link</a></li>
 </ol>
 </nav>
 
@@ -122,6 +124,34 @@
 <h3 id="stage-size-blocks">Position sprites with Stage size blocks</h3>
 <p>“Stage size” in the palette contains hats that run when the size or orientation changes, reporters for the Stage's width, height, aspect ratio and edges, and a block that checks the orientation. For example, “go to stage top right offset x -20 y -20” keeps a sprite at the corner when the size changes.</p>
 </section>
+
+<section id="screen-recording">
+
+<h2>4.7 Record part of the screen as a video or animated GIF</h2>
+
+<p>Make a short clip that explains an operation or shows off your project without leaving the editor. 🎬 (Record part of the screen) on the right of the menu bar records only what is inside a frame. It works in Chrome and Edge on a computer. Browsers that do not support it do not show the button.</p>
+<ol>
+<li>Press 🎬. A red frame and the settings appear.</li>
+<li>Under “Area to record”, choose “Stage”, “Code” or “Whole page”, or drag the frame to set its position and size.</li>
+<li>Under “Save as”, choose “Video” or “Animated GIF”.</li>
+<li>Under “End”, choose whether to stop with the Stop button or after some seconds.</li>
+<li>Press “Start recording” and allow the browser to share “This Tab”. Nothing is recorded if you choose another tab or screen.</li>
+<li>When it finishes, check the result and press “Save”. To try again, press “Record again”.</li>
+</ol>
+<figure><a href="../images/en/screen-recording.png"><img src="../images/en/screen-recording.png" width="1024" height="768" alt="The settings opened from a link with record=gif and record_seconds=8. “Record part of the screen” lists Area to record (Stage, Code, Whole page), Save as with Animated GIF selected, End after 8 seconds, and Start recording." loading="lazy"></a><figcaption>Settings before recording, opened from a link that chooses an 8-second GIF.</figcaption></figure>
+<div class="table-scroll" role="region" aria-label="Recording formats" tabindex="0">
+<table><caption>Recording formats</caption><thead><tr><th scope="col">Format</th><th scope="col">Length</th><th scope="col">Longest side</th><th scope="col">Sound</th></tr></thead><tbody>
+<tr><th scope="row">Video</th><td>Up to 10 minutes</td><td>Up to 1280 pixels</td><td>Included if you choose “Record sound”</td></tr>
+<tr><th scope="row">Animated GIF</th><td>Up to 60 seconds</td><td>Up to 640 pixels</td><td>None</td></tr>
+</tbody></table></div>
+<p>Videos are saved as MP4 if the browser supports it, and as WebM otherwise. Recording happens entirely on your computer and nothing is sent anywhere. Before sharing a clip, check that no names, email addresses or other private details are inside the frame.</p>
+<p>The menu bar also has 🎥 (Record), which records only the Run view. Use 🎬 to show work in the code area or to make a GIF.</p>
+<h3 id="record-link">Share recording settings in a link</h3>
+<p>Add these settings to an editor URL to open the recorder with its form filled in. Opening the link does not start recording: the viewer still has to press “Start recording” and give the browser permission.</p>
+<table><thead><tr><th>URL setting</th><th>Meaning</th></tr></thead><tbody><tr><td><code>record=video</code>, <code>record=gif</code></td><td>Opens the recorder and chooses the format. The other settings need it too.</td></tr><tr><td><code>record_seconds=8</code></td><td>Ends 8 seconds after the start</td></tr><tr><td><code>record_from</code>, <code>record_until</code></td><td>The name of a mark in a tour script. Records from, or up to, that mark.</td></tr><tr><td><code>record_area=left,top,width,height</code></td><td>The area to record, in pixels</td></tr></tbody></table>
+<p>If you add <code>record</code> to a <a href="../editor-guide/index.en.html#tour-link">guided tour link</a>, the tour waits until the recorder is ready, so you can record it from start to finish. If you close the recorder, the tour starts on its own.</p>
+</section>
+
 <nav class="pager" aria-label="Previous and next pages">
 <a class="prev" href="../sprites/index.en.html"><small>Previous</small>3. Edit sprites and the Stage</a>
 <a class="next" href="../workspace/index.en.html"><small>Next</small>5. Split the workspace and open panels separately</a>
