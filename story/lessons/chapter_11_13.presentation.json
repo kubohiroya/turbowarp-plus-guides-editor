@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "id": "chapter_11_13",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "placement": {
+    "pura": {
+      "target": "code.workspace",
+      "side": "bottom"
+    },
+    "moko": {
+      "target": "code.workspace",
+      "side": "bottom"
+    }
+  },
+  "annotations": {
+    "want": {
+      "stamp": {
+        "src": "assets/moko-think.svg",
+        "alt": "やりたいことを考えるモコ"
+      }
+    },
+    "clarify": {},
+    "answer": {},
+    "capability": {},
+    "example": {},
+    "how": {},
+    "prepare": {},
+    "entry": {
+      "links": [
+        {
+          "label": "自由配置の操作一覧と動画",
+          "url": "../features/blocks/#script-selection"
+        },
+        {
+          "label": "ロックと切り取りの手順",
+          "url": "../features/blocks/#script-lock"
+        }
+      ]
+    },
+    "try": {},
+    "check": {},
+    "review": {
+      "stamp": {
+        "src": "assets/moko-celebrate.svg",
+        "alt": "確認するポイントを整理したモコ"
+      },
+      "links": [
+        {
+          "label": "自由配置の操作一覧と動画",
+          "url": "../features/blocks/#script-selection"
+        },
+        {
+          "label": "ロックと切り取りの手順",
+          "url": "../features/blocks/#script-lock"
+        }
+      ]
+    }
+  },
+  "operationWaits": {
+    "途中を切る": {
+      "target": "code.layout",
+      "action": "event:cut.position",
+      "message": "左上の青いブロックを右クリック →「ブロックを切り取り」。違うものを切ったら先に元に戻そう。"
+    },
+    "途中を戻す": {
+      "target": "code.layout",
+      "action": "event:restoreCut.position",
+      "message": "赤の上に青を戻そう。Ctrl＋Z（Macは⌘＋Z）を一回。"
+    },
+    "先頭を切る": {
+      "target": "code.layout",
+      "action": "event:cut.key",
+      "message": "左上のGキーのハットを右クリック →「ブロックを切り取り」。"
+    },
+    "先頭を戻す": {
+      "target": "code.layout",
+      "action": "event:restoreCut.key",
+      "message": "Ctrl＋Z（Macは⌘＋Z）を一回。Gキーと青がつながるのを見よう。"
+    }
+  }
+}
