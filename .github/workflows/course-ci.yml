@@ -39,6 +39,8 @@ jobs:
         run: npm run prepare:app
       - if: steps.sources.outputs.rebuild == 'true'
         run: npm run build
+      - name: Check variable and list display in practice projects
+        run: npm run check:variable-panel
       - name: Verify DSL and conversation contracts
         run: |
           npm run check:talk
