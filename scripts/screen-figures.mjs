@@ -35,7 +35,7 @@ const paletteEditor=p=>p.locator('.tw-palette-in-place');
 const fig=(unit,caption,alt,steps,viewport=view)=>({open:'practice:'+unit,viewport,caption,alt,steps});
 
 /** 今の作品のコピーを、ブラウザー内のフォルダ（git なら Git 有効化）として保存する。 */
-const store=async(p,name,git=false)=>{await topMenu(p,'ファイル');await choose(p,/^プロジェクトのコピーを保存/);const d=dialog(p);await d.locator('input:not([type=radio])').first().fill(name);await d.getByRole('radio').nth(git?2:1).check();await pause(p);await d.getByRole('button').last().click();await pause(p,5000)};
+const store=async(p,name,git=false)=>{await topMenu(p,'ファイル');await choose(p,/^プロジェクトのコピーを保存/);const d=dialog(p);await d.locator('input:not([type=radio])').first().fill(name);await d.getByRole('radio').nth(git?2:1).check();await pause(p);await d.getByRole('button').last().click();await pause(p,5000);const keep=p.getByRole('button',{name:'元のプロジェクトで続ける',exact:true});if(await keep.isVisible())await keep.click()};
 const projects=async p=>{const next=p.context().waitForEvent('page');await topMenu(p,'ファイル');await choose(p,'プロジェクト一覧…');const q=await next;await q.waitForTimeout(6000);return q};
 /** Git の作品フォルダとして保存し、一覧から開く。 */
 const folder=async p=>{await store(p,'hoshi',true);const q=await projects(p);const before=q.context().pages().length;await dialog(q).getByRole('button',{name:'開く',exact:true}).click();await q.waitForTimeout(9000);const all=q.context().pages(),t=all.length>before?all.at(-1):q;await t.waitForFunction(()=>window.vm?.runtime.targets.length>1&&document.querySelector('.blocklyBlockCanvas')&&!document.querySelector('dialog[open]'),null,{timeout:60000});await pause(t,2500);return t};

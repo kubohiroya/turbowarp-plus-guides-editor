@@ -114,7 +114,7 @@ Section numbers match the [feature guide](index.en.html). The guide uses public 
 
 | Guide section | Scratch 3 SB3 | TurboWarp SB3 | Conditions and scope |
 | --- | --- | --- | --- |
-| [10.1 Choose between Save and Save a Copy](save/index.en.html#save) | Yes | Yes | For a project without a target, "Save Project" chooses the name, format and location, and the chosen place becomes the target of later overwrites. A download leaves nothing to overwrite. "Save a Copy of the Project…" makes a copy and keeps the project's target. Unsaved changes add `*` to the project title and tabs. |
+| [10.1 Choose between Save and Save a Copy](save/index.en.html#save) | Yes | Yes | For a project without a target, "Save Project" chooses the name, format and location, and the chosen place becomes the target of later overwrites. A download leaves nothing to overwrite. After "Save a Copy of the Project…", choose the original or the saved copy. Downloads leave the original open. Unsaved changes add `*` to the project title and tabs. |
 | [10.2 Restore a project from a restore point](save/index.en.html#restore-points) | Yes | Yes | A TurboWarp feature. Restores from restore points recorded in the browser at regular intervals. |
 | [10.3 Record project information in the SB3](save/index.en.html#project-properties) | Yes | Yes | Records the title, description, author and contact in the SB3. Resaving in the standard editor may drop the Plus-specific information. |
 | [10.4 Set the project URI to keep caches separate](save/index.en.html#project-uri) | Yes | Yes | Set an HTTPS URI in Project Properties and record it in the SB3. For extensions that keep a cache per project, later cache writes are kept separate under the new URI (the earlier cache is not deleted). |
