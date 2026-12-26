@@ -240,15 +240,18 @@
 <!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Fwork%2Fchapter_16_2-4.0.sb3">プラとモコの講座「データ構造の観察で配列の変化を追う」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-16-2">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_16_2.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_16_2-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Ftalk-lessons%2Fchapter_16_2.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 <section id="panel-menu">
 <h2>2.11 「パネル」メニューで表示する場所を選ぶ</h2>
-<p><a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>の「パネル」では、次の4つをどこに表示するかを選びます。</p>
+<p><a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>の「パネル」では、次の9つをどこに表示するかを選びます。</p>
 <ul>
-<li>「<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>」：<a href="../stage/#stage-open">実行画面</a>です。全画面で表示している間は、場所を変えられません。</li>
-<li>「<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>」：選んだ変数の値を見る<a href="../sprites/#variable-panel">変数パネル</a>です。</li>
-<li>「デバッグ」：<a href="#debugger">デバッガー</a>です。<a class="term" data-glossary href="../../glossary.html#term-debugger" title="索引：デバッガー">デバッガー</a>が無効のときは、表示する場所を選ぶと有効になります。次に開いたときも有効のままです。</li>
-<li>「データ構造の観察」：<a href="#data-inspector">配列の変化を追う画面</a>です。</li>
+<li>「<a href="../stage/#stage-open">実行画面</a>」：全画面で表示している間は、場所を変えられません。</li>
+<li>「<a href="../sprites/#variable-panel">変数一覧</a>」：選んだ<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>と<a class="term" data-glossary href="../../glossary.html#term-list" title="索引：リスト">リスト</a>の値が並びます。</li>
+<li>「<a href="#debugger">デバッガー</a>」：無効のときは、表示する場所を選ぶと有効になります。次に開いたときも有効のままです。</li>
+<li>「<a href="#data-inspector">データ構造の観察</a>」：配列の変化を追います。</li>
+<li>「<a href="../sprites/#sprite-drawer">スプライト一覧</a>」「<a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">プロジェクトフォルダ</a>」「<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a> <a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>」「<a class="term" data-glossary href="../../glossary.html#term-ai-agent" title="索引：AIエージェント">AI エージェント</a>」：ふだんは左の<a class="term" data-glossary href="../../glossary.html#term-stage-drawer" title="索引：引出し（実行画面）">引出し</a>にあります。</li>
+<li>「<a href="../blocks/#palette-groups">ブロックパレットエディタ</a>」：自分用の<a class="term" data-glossary href="../../glossary.html#term-palette" title="索引：パレット（ブロックパレット）">パレット</a>を作ります。</li>
 </ul>
-<p>表示する場所は「<a class="term" data-glossary href="../../glossary.html#term-stage-drawer" title="索引：引出し（実行画面）">引出し</a>で表示」「タブで表示」「別ウィンドウで表示」から選びます。閉じるときは「表示しない」を選びます。いまの場所にはチェックが付きます。</p>
-<figure class="guide-detail"><a href="../images/panel-menu.png"><img src="../images/panel-menu.png" width="660" height="240" alt="「パネル」メニューの「変数」を開き、引出し・タブ・別ウィンドウ・表示しないの4つから選ぶ。" loading="lazy"></a><figcaption>「パネル」→「変数」を開いたところ。</figcaption></figure>
+<p>表示する場所は「引出しで表示」「タブで表示」「別ウィンドウで表示」から選びます。閉じるときは「表示しない」を選びます。いまの場所にはチェックが付きます。</p>
+<p><a class="term" data-glossary href="../../glossary.html#term-sprite-list" title="索引：スプライト一覧">スプライト一覧</a>、プロジェクトフォルダ、Git 履歴、AI エージェントをタブで開いたときは、タブを閉じると左の引出しに戻ります。エディターを開き直したときも、左の引出しに戻ります。</p>
+<figure class="guide-detail"><a href="../images/panel-menu.png"><img src="../images/panel-menu.png" width="660" height="380" alt="「パネル」メニューの「ブロックパレットエディタ」を開き、引出し・タブ・別ウィンドウ・表示しないの4つから選ぶ。" loading="lazy"></a><figcaption>「パネル」→「ブロックパレットエディタ」を開いたところ。</figcaption></figure>
 </section>
 <nav class="pager" aria-label="前後のページ">
 <a class="prev" href="../open/"><small>前のページ</small>1. 作品を開き、機能拡張を準備する</a>

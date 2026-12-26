@@ -7,10 +7,11 @@
 - 固定 GUI 75951713153b7f1015a39b171413e43f9b53c017 ・ アドオン 81 件 ・ カタログ 48 件（2026-12-25T07:54:13.230Z）
 - 入門 70 単元から 153 節中 124 節に直接参照あり。専門 16 講座 151 単元を収録。
 - 旧ガイド参照 15 単元。章全体へのリンクと旧ガイドへのリンクは個別の節への参照に数えません。
-- 本編の掲載画像 148 件中、公開版と撮影時のハッシュを照合できた画像 0 件、版不明 0 件。ほかの画像は撮影版の再確認が必要です。
+- 本編の掲載画像 150 件中、公開版と撮影時のハッシュを照合できた画像 0 件、版不明 0 件。ほかの画像は撮影版の再確認が必要です。
 
 ## 再確認する箇所
 
+- blocks/#palette-groups links
 - 節への直接参照なし open/#published-extension
 - 節への直接参照なし open/#compare-link
 - 節への直接参照なし open/#focus-link
@@ -145,7 +146,7 @@ site の直接参照と別パッケージからの参照が見つからなかっ
 | [純粋関数の印を見る](../sprites/#pure-functions) ・ [EN](../sprites/index.en.html#pure-functions) | code-views [function-purity](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/0d96ae58a826497fb27f1567cdfad7fb7f6b30e4/test/function-purity.browser.ts), [function-purity](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/0d96ae58a826497fb27f1567cdfad7fb7f6b30e4/test/function-purity.test.ts) | 0 |
 | [3.4 コスチュームと音を編集する](../sprites/#media-panes) ・ [EN](../sprites/index.en.html#media-panes) | sprite-panes [sprite-asset-pane](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/71a48caf0925edf46116b6500d33e79e11e269de/test/sprite-asset-pane.browser.ts) | 1 |
 | [3.5 プロパティ・変数・リストを編集する](../sprites/#variable-pane) ・ [EN](../sprites/index.en.html#variable-pane) | sprite-panes [project-variable-matrix](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/71a48caf0925edf46116b6500d33e79e11e269de/test/project-variable-matrix.browser.ts), [editor-variable-details](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/71a48caf0925edf46116b6500d33e79e11e269de/test/editor-variable-details.browser.ts) / project-model [sprite-variable-edit](https://github.com/kubohiroya/turbowarp-plus-editor-project-model/blob/4e6c5935940ee582394c2352389c2292dc7ac89c/test/sprite-variable-edit.test.ts) | 9 |
-| [変数パネルで値を見る](../sprites/#variable-panel) ・ [EN](../sprites/index.en.html#variable-panel) |  | 0 |
+| [変数一覧で値を見る](../sprites/#variable-panel) ・ [EN](../sprites/index.en.html#variable-panel) |  | 0 |
 | [クローンをアクター名で選ぶ](../sprites/#actor-switch) ・ [EN](../sprites/index.en.html#actor-switch) | sprite-panes [editor-clone-pagination](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/71a48caf0925edf46116b6500d33e79e11e269de/test/editor-clone-pagination.browser.ts), [sprite-clone-inspector](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/71a48caf0925edf46116b6500d33e79e11e269de/test/sprite-clone-inspector.test.ts) | 0 |
 | [3.6 メッセージの送受信を確かめる](../sprites/#messages) ・ [EN](../sprites/index.en.html#messages) | sprite-panes [sprite-message-pane](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/71a48caf0925edf46116b6500d33e79e11e269de/test/sprite-message-pane.browser.ts), [sprite-message-pane](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/71a48caf0925edf46116b6500d33e79e11e269de/test/sprite-message-pane.test.ts) / project-model [project-messages](https://github.com/kubohiroya/turbowarp-plus-editor-project-model/blob/4e6c5935940ee582394c2352389c2292dc7ac89c/test/project-messages.test.ts) | 9 |
 | [3.7 ステージを編集する](../sprites/#backdrop) ・ [EN](../sprites/index.en.html#backdrop) | sprite-panes [sprite-asset-pane](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/71a48caf0925edf46116b6500d33e79e11e269de/test/sprite-asset-pane.browser.ts) | 3 |
