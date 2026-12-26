@@ -46,7 +46,7 @@ jobs:
           npm run check:glossary
       - run: npx --no-install playwright install --with-deps --only-shell chromium
       - name: Check headings after following expanded chapter links
-        run: node test/browser/chapter-scroll.mjs
+        run: npm run check:chapter-scroll
       - name: Verify the checked-in SB3 and generated sources
         run: |
           git diff --exit-code -- story docs NOTICE.md
