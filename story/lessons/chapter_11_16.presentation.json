@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "id": "chapter_11_16",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "placement": {
+    "pura": {
+      "target": "code.workspace",
+      "side": "bottom"
+    },
+    "moko": {
+      "target": "code.workspace",
+      "side": "bottom"
+    }
+  },
+  "annotations": {
+    "want": {
+      "stamp": {
+        "src": "assets/moko-think.svg",
+        "alt": "やりたいことを考えるモコ"
+      }
+    },
+    "clarify": {},
+    "answer": {},
+    "capability": {},
+    "example": {},
+    "how": {},
+    "prepare": {},
+    "entry": {
+      "links": [
+        {
+          "label": "自由配置の操作一覧と動画",
+          "url": "../features/blocks/#script-selection"
+        },
+        {
+          "label": "ロックと解除の手順",
+          "url": "../features/blocks/#script-lock"
+        }
+      ]
+    },
+    "try": {},
+    "check": {},
+    "review": {
+      "stamp": {
+        "src": "assets/moko-celebrate.svg",
+        "alt": "確認するポイントを整理したモコ"
+      },
+      "links": [
+        {
+          "label": "自由配置の操作一覧と動画",
+          "url": "../features/blocks/#script-selection"
+        },
+        {
+          "label": "ロックと解除の手順",
+          "url": "../features/blocks/#script-lock"
+        }
+      ]
+    }
+  },
+  "operationWaits": {
+    "上をロック": {
+      "target": "code.layout",
+      "action": "event:lock.key",
+      "message": "左上のGキーのハットを右クリック →「スクリプト全体」→「変更をロック」。"
+    },
+    "上を選ぶ": {
+      "target": "code.layout",
+      "action": "event:toggle.key",
+      "message": "Ctrl（Macは⌘）を押しながら、左上のGキーのハットをクリック。"
+    },
+    "下も選ぶ": {
+      "target": "code.layout",
+      "action": "event:toggle.key.cloned",
+      "message": "同じキーを押しながら左下の黄色いハットをクリック。選んだらキーを離そう。"
+    },
+    "下だけ削除": {
+      "target": "code.layout",
+      "action": "event:deleteUnlocked.key.cloned",
+      "message": "左下を右クリック。「選択した1本を削除」なら選ぼう。2本と出たら、左上の錠を確かめよう。"
+    },
+    "下を復元": {
+      "target": "code.layout",
+      "action": "event:restoreUnlocked.key.cloned",
+      "message": "Ctrl＋Z（Macは⌘＋Z）を一回押して、錠を残したまま左下の一本を戻そう。"
+    }
+  }
+}

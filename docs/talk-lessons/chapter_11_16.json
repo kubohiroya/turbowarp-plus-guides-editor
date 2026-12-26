@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "id": "chapter_11_16",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "ロックした一本を残そう",
+  "summary": "ロックした一本と変更できる一本を同時に選び、削除される本数を確かめてから元に戻します。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "二本を選んで、片方だけ残せるの？　上の一本は大事だから消したくないよ。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "それなら、先にGキーのハットに錠を付けよう。左下の一本はそのままにするよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "錠があるのに、青い輪郭は付くのかな？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "ロック中でも選べるよ。青い輪郭は選んだ印、錠は変更から守っている印なんだ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "右クリックすると、メニューの「削除」の前に本数が出るよ。ここには消せるものだけが数えられるんだ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "左の二本を選んだら、いくつって出るかな？　消す前に確かめたいな。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "基本練習",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "練習作品の左上にあるGキーのハットを右クリック。「スクリプト全体」から「変更をロック」を選んでね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_16_prepare",
+            "alt": "左上のGキーのハットから変更をロックする。下の一本はそのまま。",
+            "caption": "上の一本だけを守る",
+            "src": "assets/result_chapter_11_16_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "上にだけ錠が付いたよ。Ctrl（Macは⌘）を押しながら、左上と左下を順にクリックして二本とも選ぶね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "cloned"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "ロックと解除の手順",
+              "url": "../features/blocks/#script-lock"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_16_entry",
+            "alt": "上にだけ錠が付いている。青い輪郭は上下の二本に付く。",
+            "caption": "錠のある一本も選べる",
+            "src": "assets/result_chapter_11_16_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "青い輪郭は二本。キーを離して左下を右クリックしよう。「選択した1本を削除」と出ているのを確かめてから選んでね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "cloned"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_16_try",
+            "alt": "左下を右クリックすると「選択した1本を削除」と表示される。",
+            "caption": "選んだのは二本、削除できるのは一本",
+            "src": "assets/result_chapter_11_16_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "応用練習",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "錠のある上は残って、下だけ消えたよ！　Ctrl＋Z（Macは⌘＋Z）を一回押して左下を戻そう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_16_check",
+            "alt": "左下の一本だけが消え、上のハットに錠が残っている。",
+            "caption": "錠のある上の一本が残った",
+            "src": "assets/result_chapter_11_16_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "左下が戻ったね。上の錠はそのままだよ。消す前には、青い輪郭と錠、それからメニューの本数を見比べるよ！",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "cloned"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "ロックと解除の手順",
+              "url": "../features/blocks/#script-lock"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_16_review",
+            "alt": "取り消すと左下の一本が元の場所に戻る。上の錠は外れない。",
+            "caption": "下が戻り、上の錠も残る",
+            "src": "assets/result_chapter_11_16_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "ロックした一本を残そう",
+      "description": "ロックした一本と変更できる一本を同時に選び、削除される本数を確かめてから元に戻します。",
+      "src": "assets/diagram-chapter_11_16-0.gif",
+      "captions": [
+        "二本を選んだよ",
+        "上だけ残したいな",
+        "錠を付けてみよう"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "青い輪郭は選択",
+      "description": "錠は変更を防ぐ印。消せる本数を確認。",
+      "src": "assets/diagram-chapter_11_16-1.gif",
+      "captions": [
+        "青い輪郭は選択とは？",
+        "錠は変更を防ぐ印",
+        "消せる本数を確認"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "ロックした一本を残そう（操作手順）",
+      "description": "上の一本をロック → 左の二本を選ぶ → 一本だけを削除",
+      "src": "assets/diagram-chapter_11_16-2.gif",
+      "captions": [
+        "上の一本をロック",
+        "左の二本を選ぶ",
+        "一本だけを削除"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "上の一本は残ったよ",
+      "description": "下を元に戻そう。錠はどうなった？。",
+      "src": "assets/diagram-chapter_11_16-3.gif",
+      "captions": [
+        "上の一本は残ったよ",
+        "下を元に戻そう",
+        "錠はどうなった？"
+      ]
+    }
+  ]
+}

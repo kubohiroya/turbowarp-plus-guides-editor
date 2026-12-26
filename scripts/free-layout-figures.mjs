@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 
 export function layoutScreens({lower, script, frame, item, over, choose, topMenu, rest, pause}) {
+    const leftFrames = new WeakMap();
     let movementFrame, hatFrame, deleteFrame;
     const shot = (caption, alt, steps) => ({caption, alt, steps});
     const unit = (id, steps) => {
@@ -438,6 +439,59 @@ export function layoutScreens({lower, script, frame, item, over, choose, topMenu
                 return {...await board(p, null, ['cloned']), label: '元に戻した後'};
             }])
         }),
+        chapter_11_15: unit('chapter_11_15', {
+            prepare: shot('二本を選んでから青をつかむ', '左の二本が選択中。Gキーの下にある青いブロックがドラッグの始点。', async p => {
+                await frameLeft(p);
+                await selectLeft(p);
+                return leftView(p, 'position');
+            }),
+            entry: shot('通常のドラッグで青から下が外れた', 'ハットと左下の一本は動かず、青・赤・黄色だけが右下に移動した。', async p => {
+                await dragBlue(p, false);
+                return leftView(p, 'key', 'position');
+            }),
+            try: shot('つなぎ直したら同じ青からShiftで動かす', '青がGキーの下に戻り、左の二本をもう一度選んだところ。', async p => {
+                await p.keyboard.press('ControlOrMeta+z');
+                await pause(p);
+                await selectLeft(p);
+                return leftView(p, 'position');
+            }),
+            check: shot('Shiftで二本とも右下へ', '青はハットにつながったまま。下の一本も同じ距離だけ動いた。', async p => {
+                await dragBlue(p, true);
+                return leftView(p, 'key', 'cloned');
+            }),
+            review: shot('一回で二本とも元の位置へ', 'Gキーの下に青がつながり、左の二本が元の位置に並ぶ。', async p => {
+                await p.keyboard.press('ControlOrMeta+z');
+                await pause(p);
+                return leftView(p, 'key', 'cloned');
+            })
+        }),
+        chapter_11_16: unit('chapter_11_16', {
+            prepare: shot('上の一本だけを守る', '左上のGキーのハットから変更をロックする。下の一本はそのまま。', async p => {
+                await frameLeft(p);
+                return leftView(p, 'key');
+            }),
+            entry: shot('錠のある一本も選べる', '上にだけ錠が付いている。青い輪郭は上下の二本に付く。', async p => {
+                await setLock(p, 'key', true);
+                await selectLeft(p);
+                return leftView(p, 'lock');
+            }),
+            try: shot('選んだのは二本、削除できるのは一本', '左下を右クリックすると「選択した1本を削除」と表示される。', async p => {
+                await click(p, 'cloned', 'right');
+                const name = '選択した1本を削除';
+                await item(p, name).waitFor();
+                return {clip: [item(p, name), block(p, 'cloned')], pad: 14, marks: [item(p, name)], text: [name]};
+            }),
+            check: shot('錠のある上の一本が残った', '左下の一本だけが消え、上のハットに錠が残っている。', async p => {
+                await choose(p, '選択した1本を削除');
+                await block(p, 'cloned').waitFor({state: 'detached'});
+                return leftView(p, 'lock');
+            }),
+            review: shot('下が戻り、上の錠も残る', '取り消すと左下の一本が元の場所に戻る。上の錠は外れない。', async p => {
+                await p.keyboard.press('ControlOrMeta+z');
+                await block(p, 'cloned').waitFor();
+                return leftView(p, 'lock', 'cloned');
+            })
+        }),
         chapter_11_13: unit('chapter_11_13', {
             prepare: shot('切り取る前の四つ', 'Gキーと「星を並べる」の間の青いブロックを切り取る。',
                 p => stackView(p, 'position')),
@@ -491,6 +545,29 @@ export function layoutScreens({lower, script, frame, item, over, choose, topMenu
         })
     };
 
+    // Leave room for the selected outlines and the full displacement on both axes.
+    async function frameLeft(p) {
+        await drag(p, 440, 570, 483, 608);
+        const b = await block(p, 'key').boundingBox();
+        leftFrames.set(p, {x: b.x - 15, y: b.y - 14, width: 306, height: 395});
+    }
+    async function leftView(p, ...marks) {
+        await rest(p);
+        const box = leftFrames.get(p);
+        return {clip: [box], marks: marks.map(id => id === 'lock' ?
+            p.locator('[data-id="key"] > [data-tw-plus-locked-mark]').first() : block(p, id))};
+    }
+    async function selectLeft(p) {
+        await toggle(p, 'key');
+        await toggle(p, 'cloned');
+        await rest(p);
+        assert.equal(await p.locator('.tw-plus-script-selected').count(), 2);
+    }
+    async function dragBlue(p, shift) {
+        const b = await block(p, 'position').boundingBox();
+        await drag(p, b.x + 13, b.y + 12, b.x + 76, b.y + 34, shift);
+        assert.equal(await p.evaluate(() => window.vm.editingTarget.blocks.getBlock('position').parent), shift ? 'key' : null);
+    }
     async function stackView(p, ...ids) {
         await rest(p);
         const clip = ['key', 'position', 'call', 'send'].map(id => block(p, id));
