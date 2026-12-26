@@ -43,7 +43,7 @@
 <li class="subsection"><a href="#pure-functions">Recognize pure functions</a></li>
 <li><a href="#media-panes">3.4 Edit costumes and sounds</a></li>
 <li><a href="#variable-pane">3.5 Edit properties, variables and lists</a></li>
-<li class="subsection"><a href="#variable-panel">Watching values in the variable panel</a></li>
+<li class="subsection"><a href="#variable-panel">Watching values in the variable list</a></li>
 <li class="subsection"><a href="#actor-switch">Choose a clone by actor name</a></li>
 <li><a href="#messages">3.6 Check who sends and receives messages</a></li>
 <li><a href="#backdrop">3.7 Edit the Stage</a></li>
@@ -119,23 +119,25 @@
 <ul><li><strong>Properties</strong>: Edit the sprite name, x, y, visibility (eye icon to show, slashed eye to hide), size, direction, and rotation style (all around, left-right, or don't rotate).</li><li><strong>Variable list</strong>: Shows the variables and lists that belong to what is open. A sprite's "Variables" lists the sprite variables that only that sprite uses; the Stage's "Global Variables" lists the global variables shared by the whole project. Cloud variables have a cloud icon to the right of the name.</li><li><strong>Changing values</strong>: Type a value and press Enter, or move focus out of the field, to apply it. Press Esc before applying to cancel the edit.</li></ul>
 <p>You can type the direction as a number or drag the arrow on the edge of the dial. Switch the rotation style with the three icons under the direction field. With "All around" the dial lets you choose any direction; with "Left-right", only left or right. With "Don't rotate", the dial is locked and you change the movement direction by typing a number.</p>
 <h3>Reviewing variables and lists in the table</h3>
-<p>The table's columns are "Show", "Run view", "Type", "Variable name", "Value", "Read", "Write", and "Actions". The "Show" checkbox turns the value's display in the <a href="#variable-panel">variable panel</a> on or off. The "Run view" checkbox turns the value's display in the Run view (Stage) on or off. The "Type" column reads "Variable" or "List". Click a column heading to sort by it.</p>
+<p>The table's columns are the [x] icon, the green flag icon, "Type", "Variable name", "Value", "Read", "Write", and "Actions". The checkbox in the [x] column turns the value's display in the <a href="#variable-panel">"Variable list" panel</a> on or off. The checkbox in the green flag column turns the value's display in the Run view (Stage) on or off. The "Type" column reads "Variable" or "List". Click a column heading to sort by it.</p>
 <p>The "Read" and "Write" columns show how many blocks read and change the variable. Click a count to open the menu-bar search filtered by "Variable access", where you can jump to the matching blocks (<a href="../search/index.en.html#project-search">Search the whole project</a>).</p>
 <p>A list's "Value" shows its first five items, and the number of remaining items appears as, for example, "+1". Press "Edit", with the pencil icon in the "Value" column, to open the "Edit list" dialog, where you can change items, move them up or down, delete them, and use "Add item". Press "Save" to apply the changes.</p>
 <figure><a href="../images/en/properties-variables.png"><img src="../images/en/properties-variables.png" width="1440" height="900" alt="The left pane lists the variable speed and the list route. The right pane shows the blocks that use them." loading="lazy"></a><figcaption>Variables on the left and Free layout on the right. One block reads speed and one changes it.</figcaption></figure>
 <p>Split the panel and open "Variables" in one pane and "Free layout" in the other to edit code while watching the values (<a href="../workspace/index.en.html#split-panes">splitting panels</a>).</p>
 <p><a href="../ball-demo/index.en.html#section-2-3">Editing and saving a list from the table in the Ball Demo</a></p>
-<h3 id="variable-panel">Watching values in the variable panel</h3>
-<p>Use the variable panel to check values while the project runs. Check "Show" beside a variable or list in the table, and the panel opens with it. The Run view stays visible. You can list variables from several sprites and the Stage together.</p>
+<h3 id="variable-panel">Watching values in the variable list</h3>
+<p>Use the "Variable list" panel to check values while the project runs. In the variables of a sprite or the Stage, check the [x] column, and the panel opens with that variable or list. The Run view stays visible. You can list variables from several sprites and the Stage together.</p>
 <ul>
-<li>Choose where the panel appears with <a href="../screen/index.en.html#panel-menu">"Panels" → "Variables"</a> on the menu bar.</li>
+<li>Choose where the panel appears with <a href="../screen/index.en.html#panel-menu">"Panels" → "Variable list"</a> on the menu bar.</li>
+<li>Press "▼" in a heading to fold the variables of that sprite or the Stage. Press it again to show them.</li>
+<li>Drag the dotted handle at the left to change the order. You can also select the handle and press the up and down arrow keys.</li>
 <li>Press "×" to take a variable off the panel. The variable itself is not deleted.</li>
-<li>Your choice of variables is saved in the project and comes back when you reopen it.</li>
-<li>The panel only shows values. To change one, use the table.</li>
+<li>Your choice of variables, their order and the folded headings are saved in the project and come back when you reopen it.</li>
+<li>The panel only shows values. To change one, use the variables of the sprite or the Stage.</li>
 <li>Values for each clone are not shown. The panel shows the original sprite's value.</li>
 <li>On a narrow screen such as a phone, checking the box does not open the panel. Open it from the "Panels" menu.</li>
 </ul>
-<figure><a href="../images/variable-panel.png"><img src="../images/variable-panel.png" width="1280" height="480" alt="The table of variables on the left, the variable panel with their values in the middle, and the Run view on the right." loading="lazy"></a><figcaption>The variable panel and the Run view in tabs (Japanese).</figcaption></figure>
+<figure><a href="../images/variable-panel.png"><img src="../images/variable-panel.png" width="1280" height="480" alt="The Stage's variables with the [x] column checked on the left, the variable list with their values in the middle, and the Run view on the right." loading="lazy"></a><figcaption>The variable list and the Run view in tabs (Japanese).</figcaption></figure>
 <h3>Creating, renaming, and deleting variables and lists</h3>
 <p>Press "Add a new sprite variable" ("Add a new global variable" for the Stage) at the bottom left of the panel to open the creation dialog. Choose what to create with the "Variable" and "List" tabs at the top, enter a name, and press "Create". When creating a global variable, you can also choose "Cloud variable".</p>
 <p>Hover over a variable's row, or focus it with the keyboard, to show the "Rename variable" and "Delete variable" buttons in the "Actions" column.</p>
