@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "id": "chapter_11_15",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "つかむ場所で動きが変わる",
+  "summary": "選んだ二本の途中を、まず普通に、次はShiftを押してドラッグし、どこまで動くかを比べます。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "二本とも選んだのに、青から下だけ外れちゃった！　どうして？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "モコ、つかんだのは左上のGキーのハット？　それとも、その下の青いブロック？",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "青だよ。青い輪郭が二本に付いていたら、一緒に動くと思ったんだ。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "選んだ二本をまとめて動かすなら、先頭をつかもう。途中を普通に引くと、そこから下が外れるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "途中からでも、Shiftを押して引けば先頭も一緒に動くんだ。ほかに選んだ一本との間隔も変わらないよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "同じ青をつかんで、Shiftを押すときと押さないときで比べてみようか？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "基本練習",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Ctrl（Macは⌘）を押しながら左上、左下の順にクリック。キーを離したら、左上の青を右下の空白へ少し引こう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_15_prepare",
+            "alt": "左の二本が選択中。Gキーの下にある青いブロックがドラッグの始点。",
+            "caption": "二本を選んでから青をつかむ",
+            "src": "assets/result_chapter_11_15_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Gキーのハットは残って、青とその下の赤と黄色だけが動いたよ！　一回元に戻して、またつなげるね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "動画で見る二本のまとめ移動",
+              "url": "../features/blocks/#demo-move"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_15_entry",
+            "alt": "ハットと左下の一本は動かず、青・赤・黄色だけが右下に移動した。",
+            "caption": "通常のドラッグで青から下が外れた",
+            "src": "assets/result_chapter_11_15_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "もう一度、左上と左下の二本を選ぼう。選択に使ったキーを離し、今度はShiftを押しながら同じ青を右下へ引いてね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_15_try",
+            "alt": "青がGキーの下に戻り、左の二本をもう一度選んだところ。",
+            "caption": "つなぎ直したら同じ青からShiftで動かす",
+            "src": "assets/result_chapter_11_15_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "応用練習",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "今度はハットも左下の一本もついてきた！　間隔も同じだね。一回元に戻してみよう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_15_check",
+            "alt": "青はハットにつながったまま。下の一本も同じ距離だけ動いた。",
+            "caption": "Shiftで二本とも右下へ",
+            "src": "assets/result_chapter_11_15_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "二本とも元の場所だね。途中から下だけを動かすなら普通に、先頭ごと動かすならShiftを使えばいいんだね！",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "動画で見る二本のまとめ移動",
+              "url": "../features/blocks/#demo-move"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_15_review",
+            "alt": "Gキーの下に青がつながり、左の二本が元の位置に並ぶ。",
+            "caption": "一回で二本とも元の位置へ",
+            "src": "assets/result_chapter_11_15_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "つかむ場所で動きが変わる",
+      "description": "選んだ二本の途中を、まず普通に、次はShiftを押してドラッグし、どこまで動くかを比べます。",
+      "src": "assets/diagram-chapter_11_15-0.gif",
+      "captions": [
+        "二本を選んだよ",
+        "青から下が外れたよ",
+        "どうしてかな？"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "つかむ場所に注目",
+      "description": "先頭と途中で変わる。Shiftで先頭も一緒。",
+      "src": "assets/diagram-chapter_11_15-1.gif",
+      "captions": [
+        "つかむ場所に注目とは？",
+        "先頭と途中で変わる",
+        "Shiftで先頭も一緒"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "つかむ場所で動きが変わる（操作手順）",
+      "description": "途中の青を引こう → ハットが残ったね → 一回元に戻そう",
+      "src": "assets/diagram-chapter_11_15-2.gif",
+      "captions": [
+        "途中の青を引こう",
+        "ハットが残ったね",
+        "一回元に戻そう"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "同じ青からもう一度",
+      "description": "Shiftで二本を移動。一回で二本を戻そう。",
+      "src": "assets/diagram-chapter_11_15-3.gif",
+      "captions": [
+        "同じ青からもう一度",
+        "Shiftで二本を移動",
+        "一回で二本を戻そう"
+      ]
+    }
+  ]
+}

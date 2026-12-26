@@ -2,6 +2,7 @@
 // Use the checked-in SB3s even when testing against the public Plus Editor.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 import {chromium} from 'playwright';
 
 const editor = new URL(process.env.E2E_EDITOR_URL || 'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html');
@@ -11,7 +12,7 @@ const browser = await chromium.launch({headless: true,
     ...(process.env.CHROMIUM_PATH && {executablePath: process.env.CHROMIUM_PATH}),
     ...(process.env.E2E_PROXY && {proxy: {server: process.env.E2E_PROXY}})});
 
-async function exercise(unit, interrupt = '') {
+async function exercise(unit, interrupt = '', scale = 0) {
     const id = unit === 1 ? 'chapter_11' : 'chapter_11_' + unit;
     const {operationWaits} = JSON.parse(await readFile(new URL('story/lessons/' + id + '.presentation.json', root)));
     const prompts = Object.values(operationWaits);
@@ -121,6 +122,48 @@ async function exercise(unit, interrupt = '') {
         await undo();
         await stack(original);
     }
+    async function checkPaste() {
+        // Use the native block clipboard, then undo both edits without leaving a pasted script.
+        const roots = () => page.evaluate(() => window.vm.editingTarget.blocks.getScripts().slice().sort());
+        const before = await roots();
+        await cut('position');
+        await keyboard.press('ControlOrMeta+v');
+        await page.waitForFunction(n => window.vm.editingTarget.blocks.getScripts().length === n + 1, before.length);
+        const [copy] = (await roots()).filter(id => !before.includes(id));
+        assert.ok(copy);
+        const pasted = await page.evaluate(id => {
+            const blocks = window.vm.editingTarget.blocks;
+            const b = blocks.getBlock(id);
+            return [b.opcode, b.parent, b.next, ...['X', 'Y'].map(name =>
+                String(blocks.getBlock(b.inputs[name].block).fields.NUM.value))];
+        }, copy);
+        assert.deepEqual(pasted, ['motion_gotoxy', null, null, '-160', '0']);
+        await stack(['key', 'call', 'send']);
+        await undo();
+        await page.waitForFunction(id => !window.vm.editingTarget.blocks.getBlock(id), copy);
+        await undo();
+        await stack(original);
+        assert.deepEqual(await roots(), before);
+    }
+    async function checkHoverBoundary(scale) {
+        await page.waitForFunction(() => document.body.innerText.includes('(1/11)'));
+        const b = await block('position');
+        const preview = page.locator('[data-tw-plus-placement="hat"]').first();
+        const renderedScale = id => page.locator('.blocklyBlockCanvas [data-id="' + id + '"] > .blocklyPath')
+            .first().evaluate(path => path.getScreenCTM().a);
+        assert.ok(Math.abs(await renderedScale('key') - scale) < 0.001);
+        await modified(['Shift'], async () => {
+            await mouse.move(b.x + 13, b.y + b.height / 2);
+            if (scale === 0.75) await preview.waitFor();
+            await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+            assert.equal(await preview.count(), scale === 0.75 ? 1 : 0);
+            assert.ok(Math.abs(await renderedScale('key') - (scale === 0.75 ? 1 : scale)) < 0.001);
+            assert.ok(Math.abs(await renderedScale('position') - scale) < 0.001);
+        });
+        await preview.waitFor({state: 'detached'});
+        assert.ok(Math.abs(await renderedScale('key') - scale) < 0.001);
+        console.log('Shift hover', scale, 'passed');
+    }
     async function jump(name, destination, sprite = '') {
         await click(name, 'right');
         const command = item(destination + 'へジャンプ');
@@ -162,12 +205,21 @@ async function exercise(unit, interrupt = '') {
     }
     try {
         for (const file of interrupt === 'switch' ? [id, 'chapter_11_2'] : [id]) {
-            const body = await readFile(new URL('docs/work/' + file + '-4.0.sb3', root));
+            let body = await readFile(new URL('docs/work/' + file + '-4.0.sb3', root));
+            if (scale) {
+                const files = unzipSync(body);
+                const path = 'tw-plus/workspace.json';
+                const workspace = JSON.parse(strFromU8(files[path]));
+                workspace.slices.workspace.panels['lesson-practice'].pane.code.scale = scale;
+                files[path] = strToU8(JSON.stringify(workspace));
+                body = Buffer.from(zipSync(files));
+            }
             await page.route(project(file), route => route.fulfill({body, contentType: 'application/octet-stream'}));
         }
         const url = new URL(editor);
         url.search = new URLSearchParams({lang: 'ja', autoplay: '1', screen: 'editor', project_url: project(id)});
         await page.goto(url.href, {waitUntil: 'domcontentloaded', timeout: 90000});
+        if (scale) return await checkHoverBoundary(scale);
         for (let line = 1; line <= 7; line++) await advance(line);
         await prompt();
         if (unit >= 9) {
@@ -465,6 +517,77 @@ async function exercise(unit, interrupt = '') {
             await perform('cut.position', () => cut('position'));
             await perform('restoreCut.position', undo);
             await stack(original);
+        } else if (unit === 15) {
+            const pair = async () => {
+                await perform('toggle.key', () => toggle('key'));
+                await perform('toggle.key.cloned', () => toggle('cloned'));
+            };
+            const pull = async name => {
+                const b = await block(name);
+                await drag(b.x + 13, b.y + 12, b.x + 76, b.y + 34);
+            };
+            const roots = () => page.evaluate(() => ['key', 'cloned'].map(id => {
+                const {x, y} = window.vm.editingTarget.blocks.getBlock(id);
+                return [x, y];
+            }));
+            const checkGroup = async () => {
+                const after = await roots();
+                assert.notDeepEqual(after[0], before[0]);
+                for (let axis = 0; axis < 2; axis++) {
+                    assert.ok(Math.abs(after[0][axis] - after[1][axis] - before[0][axis] + before[1][axis]) < 1);
+                }
+            };
+            const before = await roots();
+            await pair();
+            await perform('detach.key.position.call.send.cloned', () => pull('position'));
+            await stack(['key']);
+            await stack(original.slice(1));
+            assert.deepEqual(await roots(), before);
+            await advance(8);
+            await perform('rejoin.key.position.call.send.cloned', undo);
+            await stack(original);
+            await advance(9);
+            await pair();
+            await perform('moveFrom.position.key.cloned', () => modified(['Shift'], () => pull('position')));
+            await stack(original);
+            await checkGroup();
+            await advance(10);
+            await perform('restore.key.cloned', undo);
+            assert.deepEqual(await roots(), before);
+            await stack(original);
+            // A plain drag on the selected hat also moves the whole group.
+            await clear();
+            await toggle('key');
+            await toggle('cloned');
+            const hat = await block('key');
+            await drag(hat.x + 13, hat.y + hat.height / 2, hat.x + 76, hat.y + hat.height / 2 + 22);
+            await page.waitForFunction(x => window.vm.editingTarget.blocks.getBlock('cloned').x !== x, before[1][0]);
+            await checkGroup();
+            await stack(original);
+            await undo();
+            await page.waitForFunction(x => window.vm.editingTarget.blocks.getBlock('cloned').x === x, before[1][0]);
+            assert.deepEqual(await roots(), before);
+        } else if (unit === 16) {
+            await perform('lock.key', () => submenu('key', 'スクリプト全体', '変更をロック'));
+            await advance(8);
+            await perform('toggle.key', () => toggle('key'));
+            await perform('toggle.key.cloned', () => toggle('cloned'));
+            await advance(9);
+            const lock = page.locator('[data-id="key"] > [data-tw-plus-locked-mark]').first();
+            await perform('deleteUnlocked.key.cloned', async () => {
+                assert.equal(await page.locator('.tw-plus-script-selected').count(), 2);
+                await click('cloned', 'right');
+                assert.equal(await item('選択した2本を削除').count(), 0);
+                await item('選択した1本を削除').click();
+            });
+            await page.waitForFunction(() => !window.vm.editingTarget.blocks.getBlock('cloned'));
+            await stack(original);
+            await lock.waitFor();
+            await advance(10);
+            await perform('restoreUnlocked.key.cloned', undo);
+            await page.waitForFunction(() => window.vm.editingTarget.blocks.getBlock('cloned')?.topLevel);
+            await lock.waitFor();
+            await stack(original);
         }
         assert.equal(index, prompts.length);
         await advance(11);
@@ -476,6 +599,16 @@ async function exercise(unit, interrupt = '') {
         if (unit === 9) {
             await checkCutAndUndo('position');
             await checkCutAndUndo('key');
+            await checkPaste();
+        }
+        if (unit === 16) {
+            await toggle('key');
+            await toggle('cloned');
+            await keyboard.press('Backspace');
+            await page.waitForFunction(() => !window.vm.editingTarget.blocks.getBlock('cloned'));
+            await stack(original);
+            await undo();
+            await page.waitForFunction(() => window.vm.editingTarget.blocks.getBlock('cloned')?.topLevel);
         }
         console.log(id, index, 'completed');
     } catch (error) {
@@ -485,7 +618,8 @@ async function exercise(unit, interrupt = '') {
 }
 
 try {
-    for (let unit = 1; unit <= 14; unit++) await exercise(unit);
+    for (let unit = 1; unit <= 16; unit++) await exercise(unit);
     await exercise(1, 'close');
     await exercise(1, 'switch');
+    for (const scale of [0.75, 0.76]) await exercise(2, '', scale);
 } finally {await browser.close();}
