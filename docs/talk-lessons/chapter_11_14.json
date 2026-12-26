@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "id": "chapter_11_14",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "ロック中と解除後の操作を比べる",
+  "summary": "同じブロックで、ロック中のコピーと解除後の切り取りを試します。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "できあがった星のプログラムから、場所を決める青いブロックを一つだけ借りたいな。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "元の一本を変えたくないんだね。ロックしたまま、コピーできるか試してみよう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "錠が付くと、右クリックのメニューも全部使えなくなるのかな？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "ロックしても「ブロックをコピー」は使えるよ。「ブロックを切り取り」は薄く表示されて選べないんだ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "コピーなら元のブロックは残るよ。切り取ると、元の一本の並びが変わるね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "同じ青を右クリックしたら、錠があるときとないときで何が違うの？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "基本練習",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "左上のGキーのハットを右クリックして、「スクリプト全体」から「変更をロック」を選ぼう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_14_prepare",
+            "alt": "Gキーのハットを右クリックする。",
+            "caption": "左上の一本をロックする",
+            "src": "assets/result_chapter_11_14_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "錠が付いたね。青を右クリックして、切り取りが薄いのを確かめたら「ブロックをコピー」を選ぼう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "ロックと切り取りの手順",
+              "url": "../features/blocks/#script-lock"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_14_entry",
+            "alt": "切り取りは薄い文字。すぐ下の「ブロックをコピー」を選ぶ。",
+            "caption": "ロック中はコピーを選べる",
+            "src": "assets/result_chapter_11_14_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "コピーしても青は残っているよ。Gキーのハットを右クリックして、「スクリプト全体」からロックを解除するね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_14_try",
+            "alt": "ハットの右の錠を確認し、同じ一本のロックを解除する。",
+            "caption": "コピー後も青と錠が残る",
+            "src": "assets/result_chapter_11_14_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "応用練習",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "同じ青を右クリック。今度は「ブロックを切り取り」を選べるよ。切り取ったら、元に戻すところまで試そう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_14_check",
+            "alt": "同じ青を右クリックすると「ブロックを切り取り」が有効になった。",
+            "caption": "解除後は切り取りも選べる",
+            "src": "assets/result_chapter_11_14_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "錠があるときはコピー、外すと切り取りもできたよ。青も元どおり。これなら元の一本を守れるね！",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "ロックと切り取りの手順",
+              "url": "../features/blocks/#script-lock"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_14_review",
+            "alt": "切り取ると赤がハットにつながり、元に戻すと青が間に入る。",
+            "caption": "切り取りと取り消しを比べる",
+            "src": "assets/result_chapter_11_14_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "ロック中と解除後の操作を比べる",
+      "description": "同じブロックで、ロック中のコピーと解除後の切り取りを試します。",
+      "src": "assets/diagram-chapter_11_14-0.gif",
+      "captions": [
+        "青をコピーしたい",
+        "錠があってもできるかな",
+        "二つのメニューを比べよう"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "変更のロック",
+      "description": "コピーは元の一本を保つ。切り取りは並びを変える。",
+      "src": "assets/diagram-chapter_11_14-1.gif",
+      "captions": [
+        "変更のロックとは？",
+        "コピーは元の一本を保つ",
+        "切り取りは並びを変える"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "ロック中と解除後の操作を比べる（操作手順）",
+      "description": "左上の一本に錠を付ける → 青を右クリック → コピーを選んでみよう",
+      "src": "assets/diagram-chapter_11_14-2.gif",
+      "captions": [
+        "左上の一本に錠を付ける",
+        "青を右クリック",
+        "コピーを選んでみよう"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "切り取りが薄いときは？",
+      "description": "錠を解除して切り取ろう。青を元に戻して確かめよう。",
+      "src": "assets/diagram-chapter_11_14-3.gif",
+      "captions": [
+        "切り取りが薄いときは？",
+        "錠を解除して切り取ろう",
+        "青を元に戻して確かめよう"
+      ]
+    }
+  ]
+}

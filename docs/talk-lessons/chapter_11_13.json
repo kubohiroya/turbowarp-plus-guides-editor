@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "id": "chapter_11_13",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "一つだけ切り取って元に戻す",
+  "summary": "途中と先頭から一つずつ切り取り、残ったブロックのつながりと、元に戻した結果を見比べます。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "星を並べる前に場所を決めている青いブロック。これだけ外したら、下の二つはどうなるの？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "左上の一本を見て。青のすぐ上はGキーのハット、下は赤い「星を並べる」だね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "上と下が離れるのかな？　それとも、青があったところを詰めてくれるのかな？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "「ブロックを切り取り」は、選んだ一つをコピーして取り除くよ。途中なら、残った上下がつながるんだ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "試したら、ほかの編集をする前にCtrl＋Z、Macなら⌘＋Zを一回。取り除いた一つが元の場所に戻るよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "じゃあ、一番上のハットを切り取ったときも、一回でつながりが戻るの？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "基本練習",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "まずは途中から。左上の青いブロックを右クリックして「ブロックを切り取り」を選ぼう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_13_prepare",
+            "alt": "Gキーと「星を並べる」の間の青いブロックを切り取る。",
+            "caption": "切り取る前の四つ",
+            "src": "assets/result_chapter_11_13_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Gキーのすぐ下が赤になったね。Ctrl＋Z（Macは⌘＋Z）を一回押して、青を元の位置に戻そう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "ロックと切り取りの手順",
+              "url": "../features/blocks/#script-lock"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_13_entry",
+            "alt": "青がなくなり、Gキーのすぐ下に「星を並べる」がつながった。",
+            "caption": "途中を切り取った後",
+            "src": "assets/result_chapter_11_13_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "青が間に戻った！　今度は、左上のGキーのハットだけを切り取ってみるね。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_13_try",
+            "alt": "元の四つに戻った。今度はGキーのハットを切り取る。",
+            "caption": "青が戻ったら、次は先頭",
+            "src": "assets/result_chapter_11_13_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "応用練習",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "青が先頭になって、下の三つはつながったままだね。もう一度、Ctrl＋Z（Macは⌘＋Z）を一回押そう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_13_check",
+            "alt": "青が先頭になり、赤と黄色がその下に残っている。",
+            "caption": "先頭を切り取った後",
+            "src": "assets/result_chapter_11_13_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "Gキーの下に青、赤、黄色。先頭を切り取ったときも、元の一本に戻ったよ！",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "自由配置の操作一覧と動画",
+              "url": "../features/blocks/#script-selection"
+            },
+            {
+              "label": "ロックと切り取りの手順",
+              "url": "../features/blocks/#script-lock"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_13_review",
+            "alt": "Gキー、青、赤、黄色が順につながった。",
+            "caption": "一回で元の一本に戻る",
+            "src": "assets/result_chapter_11_13_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "一つだけ切り取って元に戻す",
+      "description": "途中と先頭から一つずつ切り取り、残ったブロックのつながりと、元に戻した結果を見比べます。",
+      "src": "assets/diagram-chapter_11_13-0.gif",
+      "captions": [
+        "青だけを切り取ると",
+        "残った上下がつながるよ",
+        "元の一本に戻してみよう"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "ブロックを切り取り",
+      "description": "一つをコピーして外す。下のブロックは残る。",
+      "src": "assets/diagram-chapter_11_13-1.gif",
+      "captions": [
+        "ブロックを切り取りとは？",
+        "一つをコピーして外す",
+        "下のブロックは残る"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "一つだけ切り取って元に戻す（操作手順）",
+      "description": "青を右クリック → 切り取って順番を見よう → 元に戻すを一回",
+      "src": "assets/diagram-chapter_11_13-2.gif",
+      "captions": [
+        "青を右クリック",
+        "切り取って順番を見よう",
+        "元に戻すを一回"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "先頭を切り取ったら？",
+      "description": "下の三つはつながったまま。元に戻すと先頭も戻る。",
+      "src": "assets/diagram-chapter_11_13-3.gif",
+      "captions": [
+        "先頭を切り取ったら？",
+        "下の三つはつながったまま",
+        "元に戻すと先頭も戻る"
+      ]
+    }
+  ]
+}

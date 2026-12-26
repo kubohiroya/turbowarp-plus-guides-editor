@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "id": "chapter_11_14",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "placement": {
+    "pura": {
+      "target": "code.workspace",
+      "side": "bottom"
+    },
+    "moko": {
+      "target": "code.workspace",
+      "side": "bottom"
+    }
+  },
+  "annotations": {
+    "want": {
+      "stamp": {
+        "src": "assets/moko-think.svg",
+        "alt": "やりたいことを考えるモコ"
+      }
+    },
+    "clarify": {},
+    "answer": {},
+    "capability": {},
+    "example": {},
+    "how": {},
+    "prepare": {},
+    "entry": {
+      "links": [
+        {
+          "label": "自由配置の操作一覧と動画",
+          "url": "../features/blocks/#script-selection"
+        },
+        {
+          "label": "ロックと切り取りの手順",
+          "url": "../features/blocks/#script-lock"
+        }
+      ]
+    },
+    "try": {},
+    "check": {},
+    "review": {
+      "stamp": {
+        "src": "assets/moko-celebrate.svg",
+        "alt": "確認するポイントを整理したモコ"
+      },
+      "links": [
+        {
+          "label": "自由配置の操作一覧と動画",
+          "url": "../features/blocks/#script-selection"
+        },
+        {
+          "label": "ロックと切り取りの手順",
+          "url": "../features/blocks/#script-lock"
+        }
+      ]
+    }
+  },
+  "operationWaits": {
+    "変更を防ぐ": {
+      "target": "code.layout",
+      "action": "event:lock.key",
+      "message": "左上のGキーのハットを右クリック →「スクリプト全体」→「変更をロック」。"
+    },
+    "錠付きでコピー": {
+      "target": "code.layout",
+      "action": "event:copyLocked.position",
+      "message": "錠を付けたまま、左上の青を右クリック →「ブロックをコピー」。切り取りは選べないね。"
+    },
+    "変更を許す": {
+      "target": "code.layout",
+      "action": "event:unlock.key",
+      "message": "左上のGキーのハットを右クリック →「スクリプト全体」→「ロックを解除」。"
+    },
+    "解除して切る": {
+      "target": "code.layout",
+      "action": "event:cut.position",
+      "message": "左上の同じ青を右クリック →「ブロックを切り取り」。"
+    },
+    "最後に戻す": {
+      "target": "code.layout",
+      "action": "event:restoreCut.position",
+      "message": "青がなくなったね。Ctrl＋Z（Macは⌘＋Z）を一回押して元に戻そう。"
+    }
+  }
+}
