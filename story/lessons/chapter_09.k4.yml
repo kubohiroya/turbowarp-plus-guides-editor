@@ -66,7 +66,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 「標準」のパレットは変えられないから、タブの右の「＋」で新しいパレットを作ろう。上から使うグループだけをドラッグして入れ、「保存して閉じる」を押すと、パレットが入れ替わるよ。
+        text: 鍵の付いた「標準」のパレットは変えられないから、新しいパレットを作るよ。使うグループだけをドラッグして入れると、パレットがその場で入れ替わるんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -91,16 +91,30 @@ scenes:
         styles: [pura]
         anchor: entry
         point: palette.menu
-        text: カテゴリの末尾の▼を押して、「ブロックパレットエディタ」を開こう。下のプレビューが、実際に並ぶカテゴリだよ。
+        text: カテゴリの末尾の▼を押して、「編集」を選ぼう。パレットの上に「ブロックパレットを編集」が開くよ。
         figure:
           asset: result_chapter_09_entry
-          alt: "「ブロックパレットエディタ」の画面。上に「ブロックグループ」、中央に「標準」のパレット、下にプレビューがある。"
-          caption: "▼を押すと出る「ブロックパレットエディタ」：下の「プレビュー」が、実際に並ぶカテゴリ"
+          alt: "パレットの末尾の▼の下にメニューが開き、「編集」が赤い枠で囲まれている。"
+          caption: "▼を押すと出るメニュー：「編集」を選ぶ"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: build
+        text: 「使用するグループ」のタブの右の「＋」で新しいパレットを作ろう。「使用可能なグループ」から、使うグループをドラッグして入れてね。
+        figure:
+          asset: result_chapter_09_build
+          alt: "「ブロックパレットを編集」の画面。左の「使用可能なグループ」、中央の「使用するグループ」、右の「ブロックパレット」が並び、中央の「＋」と、入れた三つのグループが赤い枠で囲まれている。"
+          caption: "新しい「パレット 2」に「イベント」「動き」「制御」を入れた画面：右の「ブロックパレット」に同じグループが並ぶ"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: プレビューを見て、どのグループが並んでいるか確かめてみるね。
+        point: palette.categories
+        text: 「完了」を押したら、入れたグループだけがパレットに並んだ！
+        figure:
+          asset: result_chapter_09_try
+          alt: "コードの上のパレットに「イベント」「動き」「制御」だけが並んでいる。"
+          caption: "「完了」を押した後：パレットには、入れたグループだけが並ぶ"
         waitFor: advance
     - goto: more
   more:
@@ -113,7 +127,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 非表示にしても、作品に置いたブロックや追加済みの機能拡張は残るよ。
+        point: palette.menu
+        text: 全部のグループに戻すには、▼の「ブロックパレットを切り替える」で「標準」を選ぼう。非表示にしても、作品に置いたブロックや追加済みの機能拡張は残るよ。
+        figure:
+          asset: result_chapter_09_check
+          alt: "▼のメニューの「ブロックパレットを切り替える」の横に「標準」と「パレット 2」が並び、「標準」が赤い枠で囲まれている。"
+          caption: "▼の「ブロックパレットを切り替える」から「標準」を選ぶと、全部のグループに戻る"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -129,6 +148,18 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_09_check:
+    kind: image
+    file: figures/results/chapter_09-check.svg
+    delivery: embedded
+  result_chapter_09_try:
+    kind: image
+    file: figures/results/chapter_09-try.svg
+    delivery: embedded
+  result_chapter_09_build:
+    kind: image
+    file: figures/results/chapter_09-build.svg
+    delivery: embedded
   result_chapter_09_entry:
     kind: image
     file: figures/results/chapter_09-entry.svg

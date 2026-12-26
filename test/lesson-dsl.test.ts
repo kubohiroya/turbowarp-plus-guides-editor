@@ -501,7 +501,7 @@ test('inline figures and emphasis preserve all 70 lesson sources against the rec
         }
         assert.equal(sha(JSON.stringify(plain)), baseline.hashes[entry.id], entry.id + ': editorial text or operation changed');
     }
-    assert.equal(figures, 157);
+    assert.equal(figures, 160);
     assert.equal(spans, 100);
 });
 
