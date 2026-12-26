@@ -124,7 +124,7 @@
         {
           "id": "example",
           "actor": "pura",
-          "text": "「標準」のパレットは変えられないから、タブの右の「＋」で新しいパレットを作ろう。上から使うグループだけをドラッグして入れ、「保存して閉じる」を押すと、パレットが入れ替わるよ。",
+          "text": "鍵の付いた「標準」のパレットは変えられないから、新しいパレットを作るよ。使うグループだけをドラッグして入れると、パレットがその場で入れ替わるんだ。",
           "costumes": {
             "pura": "PuraExplain",
             "moko": "MokoIdle"
@@ -188,7 +188,7 @@
         {
           "id": "entry",
           "actor": "pura",
-          "text": "カテゴリの末尾の▼を押して、「ブロックパレットエディタ」を開こう。下のプレビューが、実際に並ぶカテゴリだよ。",
+          "text": "カテゴリの末尾の▼を押して、「編集」を選ぼう。パレットの上に「ブロックパレットを編集」が開くよ。",
           "costumes": {
             "pura": "PuraExplain",
             "moko": "MokoIdle"
@@ -212,40 +212,15 @@
           ],
           "figure": {
             "asset": "result_chapter_09_entry",
-            "alt": "「ブロックパレットエディタ」の画面。上に「ブロックグループ」、中央に「標準」のパレット、下にプレビューがある。",
-            "caption": "▼を押すと出る「ブロックパレットエディタ」：下の「プレビュー」が、実際に並ぶカテゴリ",
+            "alt": "パレットの末尾の▼の下にメニューが開き、「編集」が赤い枠で囲まれている。",
+            "caption": "▼を押すと出るメニュー：「編集」を選ぶ",
             "src": "assets/result_chapter_09_entry.svg"
           }
         },
         {
-          "id": "try",
-          "actor": "moko",
-          "text": "プレビューを見て、どのグループが並んでいるか確かめてみるね。",
-          "costumes": {
-            "pura": "PuraIdle",
-            "moko": "MokoThink"
-          },
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "more",
-      "title": "補足",
-      "steps": [
-        {
-          "id": "check",
+          "id": "build",
           "actor": "pura",
-          "text": "非表示にしても、作品に置いたブロックや追加済みの機能拡張は残るよ。",
+          "text": "「使用するグループ」のタブの右の「＋」で新しいパレットを作ろう。「使用可能なグループ」から、使うグループをドラッグして入れてね。",
           "costumes": {
             "pura": "PuraExplain",
             "moko": "MokoIdle"
@@ -259,6 +234,70 @@
               "target": "code.workspace",
               "side": "bottom"
             }
+          },
+          "figure": {
+            "asset": "result_chapter_09_build",
+            "alt": "「ブロックパレットを編集」の画面。左の「使用可能なグループ」、中央の「使用するグループ」、右の「ブロックパレット」が並び、中央の「＋」と、入れた三つのグループが赤い枠で囲まれている。",
+            "caption": "新しい「パレット 2」に「イベント」「動き」「制御」を入れた画面：右の「ブロックパレット」に同じグループが並ぶ",
+            "src": "assets/result_chapter_09_build.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "「完了」を押したら、入れたグループだけがパレットに並んだ！",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": "palette.categories",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_09_try",
+            "alt": "コードの上のパレットに「イベント」「動き」「制御」だけが並んでいる。",
+            "caption": "「完了」を押した後：パレットには、入れたグループだけが並ぶ",
+            "src": "assets/result_chapter_09_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "全部のグループに戻すには、▼の「ブロックパレットを切り替える」で「標準」を選ぼう。非表示にしても、作品に置いたブロックや追加済みの機能拡張は残るよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "palette.menu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_09_check",
+            "alt": "▼のメニューの「ブロックパレットを切り替える」の横に「標準」と「パレット 2」が並び、「標準」が赤い枠で囲まれている。",
+            "caption": "▼の「ブロックパレットを切り替える」から「標準」を選ぶと、全部のグループに戻る",
+            "src": "assets/result_chapter_09_check.svg"
           }
         },
         {
@@ -300,7 +339,7 @@
       "description": "編集する対象ごとに、パレットに表示するブロックグループを選べます。",
       "src": "assets/diagram-chapter_09-0.gif",
       "captions": [
-        "パレットの設定を開く",
+        "パレットの編集を開く",
         "グループ単位で表示を選ぶ",
         "必要な命令に絞って見られる"
       ]
@@ -319,23 +358,23 @@
     {
       "category": "Plus Editorの操作",
       "title": "表示するブロックグループを選ぶ（操作手順）",
-      "description": "カテゴリの末尾で▼を押す → 「ブロックグループの表示・非表示の設定」を開く → 使うグループに印を付ける",
+      "description": "カテゴリの末尾で▼を押し、「編集」を選ぶ → 「＋」で新しいパレットを作る → 使うグループをドラッグして入れる",
       "src": "assets/diagram-chapter_09-2.gif",
       "captions": [
-        "カテゴリの末尾で▼を押す",
-        "「ブロックグループの表示・非表示の設定」を開く",
-        "使うグループに印を付ける"
+        "カテゴリの末尾で▼を押し、「編集」を選ぶ",
+        "「＋」で新しいパレットを作る",
+        "使うグループをドラッグして入れる"
       ]
     },
     {
       "category": "FAQ",
       "title": "いつものブロックが見つからない？",
-      "description": "グループが非表示かもしれない。末尾の▼から表示設定を見直そう。",
+      "description": "グループが非表示かもしれない。▼でパレットを「標準」に切り替えよう。",
       "src": "assets/diagram-chapter_09-3.gif",
       "captions": [
         "いつものブロックが見つからない？",
         "グループが非表示かもしれない",
-        "末尾の▼から表示設定を見直そう"
+        "▼でパレットを「標準」に切り替えよう"
       ]
     }
   ]
