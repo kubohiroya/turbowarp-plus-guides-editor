@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'docs/talk-lessons');
 const read = async (file: string) => JSON.parse(await readFile(file, 'utf8'));
 const index = await read(path.join(output, 'index.json'));
-assert.equal(index.lessons.length, 68);
+assert.equal(index.lessons.length, 70);
 const catalog = await readFile(path.join(output, 'specialists.html'), 'utf8');
 const coursesUrl = 'https://kubohiroya.github.io/turbowarp-plus-packages/courses.html';
 assert.ok(catalog.includes('http-equiv="refresh" content="0;url='+coursesUrl+'"'));

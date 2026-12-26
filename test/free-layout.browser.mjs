@@ -84,6 +84,43 @@ async function exercise(unit, interrupt = '') {
     const clear = () => mouse.click(452, 570);
     const undo = () => keyboard.press('ControlOrMeta+z');
     const item = name => page.getByRole('menuitem', {name, exact: true});
+    const cutItem = item('ブロックを切り取り');
+    // Check VM connections as well as the menu: two visually adjacent blocks can be detached.
+    async function stack(ids) {
+        await page.waitForFunction(ids => {
+            const blocks = window.vm.editingTarget.blocks;
+            return ids.every((id, i) => {
+                const b = blocks.getBlock(id);
+                return b && b.parent === (ids[i - 1] ?? null) && b.next === (ids[i + 1] ?? null) &&
+                    blocks.getScripts().includes(id) === (i === 0);
+            });
+        }, ids);
+    }
+    const original = ['key', 'position', 'call', 'send'];
+    async function checkLocked() {
+        for (const id of ['key', 'position']) {
+            await click(id, 'right');
+            await cutItem.waitFor();
+            assert.ok(await cutItem.isDisabled());
+            assert.ok(await item('ブロックをコピー').isEnabled());
+            const box = await cutItem.boundingBox();
+            await mouse.click(box.x + 15, box.y + box.height / 2);
+            if (await cutItem.isVisible()) await mouse.click(452, 570);
+            await cutItem.waitFor({state: 'hidden'});
+            await stack(original);
+        }
+    }
+    async function cut(id) {
+        await click(id, 'right');
+        await cutItem.click();
+        await page.waitForFunction(id => !window.vm.editingTarget.blocks.getBlock(id), id);
+        await stack(original.filter(name => name !== id));
+    }
+    async function checkCutAndUndo(id) {
+        await cut(id);
+        await undo();
+        await stack(original);
+    }
     async function jump(name, destination, sprite = '') {
         await click(name, 'right');
         const command = item(destination + 'へジャンプ');
@@ -338,6 +375,7 @@ async function exercise(unit, interrupt = '') {
                     submenu(id, 'スクリプト全体', lock ? '変更をロック' : 'ロックを解除'));
                 await page.locator('[data-id="' + id + '"] > [data-tw-plus-locked-mark]').first()
                     .waitFor({state: lock ? 'visible' : 'detached'});
+                if (id === 'key' && lock) await checkLocked();
             }
         } else if (unit === 10) {
             await toggle('sceneTarget');
@@ -395,6 +433,38 @@ async function exercise(unit, interrupt = '') {
             await advance(10);
             await perform('apply.key.def.receiver', () => button('再配置する').click());
             await perform('restore.key.def.receiver', undo);
+        } else if (unit === 13) {
+            // A real cut on the wrong block must not advance the conversation.
+            await cut('call');
+            await aside.getByText('もう一度試そう').waitFor();
+            await undo();
+            await stack(original);
+            for (const [i, id] of ['position', 'key'].entries()) {
+                if (i) await advance(9);
+                await perform('cut.' + id, () => cut(id));
+                await advance(i ? 10 : 8);
+                await perform('restoreCut.' + id, undo);
+                await stack(original);
+            }
+        } else if (unit === 14) {
+            await perform('lock.key', () => submenu('key', 'スクリプト全体', '変更をロック'));
+            await advance(8);
+            await prompt();
+            await click('call', 'right');
+            await item('ブロックをコピー').click();
+            await aside.getByText('もう一度試そう').waitFor();
+            await perform('copyLocked.position', async () => {
+                await click('position', 'right');
+                assert.ok(await cutItem.isDisabled());
+                await item('ブロックをコピー').click();
+            });
+            await stack(original);
+            await advance(9);
+            await perform('unlock.key', () => submenu('key', 'スクリプト全体', 'ロックを解除'));
+            await advance(10);
+            await perform('cut.position', () => cut('position'));
+            await perform('restoreCut.position', undo);
+            await stack(original);
         }
         assert.equal(index, prompts.length);
         await advance(11);
@@ -403,6 +473,10 @@ async function exercise(unit, interrupt = '') {
             assert.equal(await log.evaluate(el => el.style.marginBottom), '');
         }
         await page.getByText('次の単元を開く', {exact: true}).waitFor();
+        if (unit === 9) {
+            await checkCutAndUndo('position');
+            await checkCutAndUndo('key');
+        }
         console.log(id, index, 'completed');
     } catch (error) {
         console.error(id, index, prompts[index]?.action, await aside.allTextContents());
@@ -411,7 +485,7 @@ async function exercise(unit, interrupt = '') {
 }
 
 try {
-    for (let unit = 1; unit <= 12; unit++) await exercise(unit);
+    for (let unit = 1; unit <= 14; unit++) await exercise(unit);
     await exercise(1, 'close');
     await exercise(1, 'switch');
 } finally {await browser.close();}

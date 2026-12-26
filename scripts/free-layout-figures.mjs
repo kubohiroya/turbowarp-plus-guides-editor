@@ -437,9 +437,75 @@ export function layoutScreens({lower, script, frame, item, over, choose, topMenu
                 await p.keyboard.press('ControlOrMeta+z');
                 return {...await board(p, null, ['cloned']), label: '元に戻した後'};
             }])
+        }),
+        chapter_11_13: unit('chapter_11_13', {
+            prepare: shot('切り取る前の四つ', 'Gキーと「星を並べる」の間の青いブロックを切り取る。',
+                p => stackView(p, 'position')),
+            entry: shot('途中を切り取った後', '青がなくなり、Gキーのすぐ下に「星を並べる」がつながった。', async p => {
+                await click(p, 'position', 'right');
+                await choose(p, 'ブロックを切り取り');
+                await block(p, 'position').waitFor({state: 'detached'});
+                return stackView(p, 'call');
+            }),
+            try: shot('青が戻ったら、次は先頭', '元の四つに戻った。今度はGキーのハットを切り取る。', async p => {
+                await p.keyboard.press('ControlOrMeta+z');
+                await block(p, 'position').waitFor();
+                return stackView(p, 'key');
+            }),
+            check: shot('先頭を切り取った後', '青が先頭になり、赤と黄色がその下に残っている。', async p => {
+                await click(p, 'key', 'right');
+                await choose(p, 'ブロックを切り取り');
+                await block(p, 'key').waitFor({state: 'detached'});
+                return stackView(p, 'position');
+            }),
+            review: shot('一回で元の一本に戻る', 'Gキー、青、赤、黄色が順につながった。', async p => {
+                await p.keyboard.press('ControlOrMeta+z');
+                await block(p, 'key').waitFor();
+                return stackView(p, 'key', 'position');
+            })
+        }),
+        chapter_11_14: unit('chapter_11_14', {
+            prepare: shot('左上の一本をロックする', 'Gキーのハットを右クリックする。', p => stackView(p, 'key')),
+            entry: shot('ロック中はコピーを選べる', '切り取りは薄い文字。すぐ下の「ブロックをコピー」を選ぶ。', async p => {
+                await setLock(p, 'key', true);
+                return cutMenu(p, true);
+            }),
+            try: shot('コピー後も青と錠が残る', 'ハットの右の錠を確認し、同じ一本のロックを解除する。', async p => {
+                await choose(p, 'ブロックをコピー');
+                await block(p, 'position').waitFor();
+                return lockView(p, 'key');
+            }),
+            check: shot('解除後は切り取りも選べる', '同じ青を右クリックすると「ブロックを切り取り」が有効になった。', async p => {
+                await setLock(p, 'key', false);
+                return cutMenu(p, false);
+            }),
+            review: shot('切り取りと取り消しを比べる', '切り取ると赤がハットにつながり、元に戻すと青が間に入る。', [async p => {
+                await choose(p, 'ブロックを切り取り');
+                await block(p, 'position').waitFor({state: 'detached'});
+                return {...await stackView(p, 'call'), label: '切り取った後'};
+            }, async p => {
+                await p.keyboard.press('ControlOrMeta+z');
+                await block(p, 'position').waitFor();
+                return {...await stackView(p, 'position'), label: '元に戻した後'};
+            }])
         })
     };
 
+    async function stackView(p, ...ids) {
+        await rest(p);
+        const clip = ['key', 'position', 'call', 'send'].map(id => block(p, id));
+        const visible = [];
+        for (const part of clip) if (await part.isVisible()) visible.push(part);
+        return {clip: visible, marks: ids.map(id => block(p, id)), pad: 7};
+    }
+    async function cutMenu(p, locked) {
+        await click(p, 'position', 'right');
+        const cut = 'ブロックを切り取り', copy = 'ブロックをコピー';
+        const command = p.getByRole('menuitem', {name: cut, exact: true});
+        await command.waitFor();
+        assert.equal(await command.isDisabled(), locked);
+        return {clip: [frame(p, cut)], marks: [item(p, locked ? copy : cut)], pad: 8, text: [cut, copy]};
+    }
     async function setLock(p, id, value) {
         await click(p, id, 'right');
         await over(p, 'スクリプト全体');
