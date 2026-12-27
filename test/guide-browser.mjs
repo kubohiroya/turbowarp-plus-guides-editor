@@ -81,6 +81,14 @@ try {
                 });
                 for (const [id, sb3, chat] of items) actualLinks.push([topic + '/#' + id, sb3, chat]);
             }
+            // A broken header can be missing from the same column in both languages.
+            const badTables = await page.locator('main table').evaluateAll(tables => tables.flatMap(table => {
+                if (!table.tHead || table.querySelector('[rowspan]')) return [];
+                const widths = Array.from(table.rows, row =>
+                    Array.from(row.cells).reduce((sum, cell) => sum + cell.colSpan, 0));
+                return widths.some(width => width !== widths[0]) ? [table.caption?.textContent ?? widths] : [];
+            }));
+            assert.deepEqual(badTables, [], lang + '/' + topic + ' table columns');
             if (topic === 'pair') {
                 await page.locator('#commit summary').press('Enter');
                 const message = page.locator('#commit pre');

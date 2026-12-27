@@ -58,13 +58,15 @@
 
 <h2>11.1 Manage projects and extensions with sb3-toolchain</h2>
 
-<p><code>sb3-toolchain</code> is a Node.js tool you run locally. <code>import</code> unpacks an SB3 into project data, assets, and embedded extensions so you can review changes with Git. <code>check</code> validates the unpacked data, and <code>build</code> generates an SB3 for distribution. You can also open and edit an unpacked project folder directly in the editor (see <a href="#project-folder">Open and save a project folder</a>).</p>
+<p><code>sb3-toolchain</code> is a command-line tool that runs on your computer using Node.js. <code>import</code> unpacks an SB3 into project data, assets and embedded extensions (extension code bundled with the project). Keeping them in separate files lets you see what changed in Git. <code>check</code> validates the unpacked data, and <code>build</code> generates an SB3 for distribution. You can also open and edit an unpacked project folder directly in the editor (see <a href="#project-folder">Open and save a project folder</a>).</p>
 <figure class="guide-flow"><div class="flow" role="img" aria-label="Local SB3: unpack the project. Next, unpacked source managed in Git: project data, assets, and individual extensions. Next, SB3 for distribution: bundle extensions into one when needed."><div>Local SB3<br><small>Unpack the project</small></div><span aria-hidden="true">→</span><div>Unpacked source in Git<br><small>Project data, assets, individual extensions</small></div><span aria-hidden="true">→</span><div>SB3 for distribution<br><small>Bundle extensions into one when needed</small></div></div><figcaption>Manage the unpacked source and generate the SB3 you distribute.</figcaption></figure>
+<details><summary>Notes for extension developers</summary>
 <ul>
 <li><strong>Manage extension metadata.</strong> When bundling, the tool reads the name, description, and sandbox requirements written in the extension code header. You can pin a GitHub commit or an npm version and verify the SHA-256 of the code to embed. When updating, you can also check compatibility with an API manifest.</li>
 <li><strong>Combine several extensions into one.</strong> While keeping the original code, you can embed several extensions in the distributed SB3 as a single composite extension. Permission to run is decided for the composite extension as a whole.</li>
 <li><strong>Check the trust conditions of the official catalog.</strong> The public editor treats extensions that meet the conditions of the official TurboWarp Plus family catalog as trusted. The editor checks the source and SHA-256 of the code against official releases, including older versions. Withdrawn code never receives automatic approval.</li>
 </ul>
+</details>
 <p><a href="https://github.com/kubohiroya/sb3-toolchain/blob/main/README.md">Unpacking and rebuilding SB3 files</a> · <a href="https://github.com/kubohiroya/sb3-toolchain/blob/main/docs/extension-bundles.md">Extension bundles</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json">Official catalog</a></p>
 
 </section>
@@ -151,14 +153,14 @@
 
 <h3 id="browser-folder-backup">Back up or delete a folder saved in the browser</h3>
 <p>The browser may delete these folders when you clear site data or do not use the site for a long time. Back up important projects.</p>
-<ol><li>Choose “File” → “Open from Another Location” → “Open Folder Saved in This Browser…”, then choose the saved folder in the new tab.</li><li>Click the project name in the list, then the down-arrow button, “Export ZIP”. The ZIP includes the Git history.</li></ol>
+<ol><li>Choose “File” → “Open from Another Location” → “Open Folder Saved in This Browser…”, then click “Choose a browser folder” in the new tab.</li><li>Click the project name in the list, then the down-arrow button, “Export ZIP”. The ZIP includes the Git history.</li></ol>
 <p>Use the trash button, “Delete…”, to remove a folder. This cannot be undone, so export a ZIP or push the project to GitHub first.</p>
 </section>
 
 <section id="local-git">
 
 <h2>11.3 Check changes and history with local Git</h2>
-<p>A <a href="../save/index.en.html#restore-points">save restore point</a> is a working copy. Restoring a Git version records earlier contents as a new commit on the current branch. Stop the project and safeguard both unsaved and uncommitted changes first. The current web build enables local Git and version restoration by default. Both must be enabled at startup and the host must allow writes.</p>
+<p>A <a href="../save/index.en.html#restore-points">restore point</a> keeps a backup of your work when you save. In Git, "Restore This Version…" records the earlier contents as a new commit on the current branch. Stop the project and safeguard both unsaved and uncommitted changes first. The current web build enables local Git and version restoration by default. Both must be enabled at startup and the host must allow writes.</p>
 
 
 <p>Choose "File" → "Open from Another Location" → "Open Folder…" and select the root of a repository that has <code>.git</code>. Opening the folder binds Git automatically. In an editor with a GitHub connection, you can also open a GitHub repository with "File" → "Open from Another Location" → "Open Remote Git Repository…" (see <a href="#open-remote">Open a remote Git repository</a>). When you open a folder without <code>.git</code>, the Git panel says "The open folder is not a Git repository."</p>
@@ -186,7 +188,7 @@
 <figcaption>The Commit view shows the changes to project.source.json after selecting it from the file list.</figcaption>
 </figure>
 <figure>
-<a href="../images/en/current-git-history.png"><img src="../images/en/current-git-history.png" width="1440" height="960" alt="Git history and the Commit view with the initial commit selected and its changes listed."Other settings: X position" in the selected commit are on the right." loading="lazy"></a>
+<a href="../images/en/current-git-history.png"><img src="../images/en/current-git-history.png" width="1440" height="960" alt="Git history and the Commit view with the initial commit selected. The files and changes recorded in that commit appear on the right." loading="lazy"></a>
 <figcaption>The initial commit selected in Git history, with the files recorded in that commit.</figcaption>
 </figure>
 <p>Working trees added with git worktree, submodules, and symbolic links are not supported. Changes to execute permissions in the working tree cannot be detected from the browser. If you do not use local Git, add <code>twPlusLocalGit=0</code> to the launch URL. The branch button in the menu bar and the "Git history" button are then hidden too.</p>
@@ -199,7 +201,7 @@
 <p>For a story, compare the characters and their lines. If the project data cannot be interpreted, review the text diff.</p>
 
 <p>In "Commit", select "Code" for a stage or sprite to show the diff of the project data (<code>project.source.json</code>) script by script. Switch to "Text" to see the line-by-line diff of the JSON.</p>
-<ul><li>Only scripts that changed become comparison items, and the before and after blocks are shown side by side. Additions, deletions, changed input values, and so on are annotated, and changed inputs and fields are outlined in orange.</li><li>Click "Highlight in Editor" to see where the change is in the script in the editor.</li><li>Scripts that were split or joined are grouped into one item, using the blocks the two versions have in common.</li><li>Changes outside scripts, such as variables, lists, costumes and backdrops, sounds, and monitors, are shown separately.</li></ul>
+<ul><li>Only scripts that changed become comparison items, and the before and after blocks are shown side by side. Additions, deletions, changed input values, and so on are annotated, and changed inputs and fields are outlined in orange.</li><li>Click "Highlight in Plus Editor" to locate the change in the script.</li><li>Scripts that were split or joined are grouped into one item, using the blocks the two versions have in common.</li><li>Changes outside scripts, such as variables, lists, costumes and backdrops, sounds, and monitors, are shown separately.</li></ul>
 <p>Yellow horizontal and vertical bands and markers on the scroll bars show where the changes are. Hovering at a band's horizontal position or height darkens the matching band.</p>
 <figure>
 <a href="../images/en/current-git-blocks.png"><img src="../images/en/current-git-blocks.png" width="1440" height="960" alt="The Commit view highlights the change from 10 to 20 steps in the Cat script." loading="lazy"></a>
@@ -214,15 +216,16 @@
 <h2>11.5 Sync with GitHub (fetch, pull, push)</h2>
 
 <p>Open "Connection Mode…" under "Set up Git" in "Git history" in the left drawer and choose the default connection method. The setting is stored in the browser, and you can change it even before opening a project or repository. A change applies from the next connection; the current session continues.</p>
-<p>Authentication for each repository is done with "Connect to GitHub…". Once a repository is bound, it appears above the history graph in "Git history" and on the first line of Local Git. Confirm the target (the GitHub HTTPS remote <code>origin</code> of the selected repository), and authenticate. The editor asks for permission to send PR reviews when you send one. You also check and end the connection here. Once connected, you can use "Get latest information (fetch)" and "Apply incoming changes (pull)" at the upper right of the views from "Commit" to "Merge". Push from "Send to GitHub".</p>
+<p>Use "Connect to GitHub…" to sign in for each repository. Once a repository is linked, this option appears above the graph in "Git history" and on the first line of Local Git. Check the GitHub HTTPS URL for the selected repository’s remote, usually named <code>origin</code>, then sign in. A pull request (PR) review lets you give feedback on someone else’s changes. The editor asks for permission to submit a review when you send one. You can also check the connection or disconnect here. Once connected, you can use "Get latest information (fetch)" and "Apply incoming changes (pull)" at the upper right of the views from "Commit" to "Merge". Push from "Send to GitHub".</p>
 <div class="table-scroll" role="region" aria-label="GitHub connection needed for each task" tabindex="0">
-<table><caption>GitHub connection needed for each task</caption><thead><tr><th scope="col">Task</th>Without a GitHub connection</th><th scope="col">Connected to GitHub</tr></thead><tbody>
+<table><caption>GitHub connection needed for each task</caption><thead><tr><th scope="col">Task</th><th scope="col">Without a GitHub connection</th><th scope="col">Connected to GitHub</th></tr></thead><tbody>
 <tr><th scope="row">Local diffs and commits</th><td>Works without a connection</td><td>Works without a connection</td></tr>
-<tr><th scope="row">Fetch, pull, push</th><td>Use GitHub Desktop or Git</td><td>Connect to the selected repository</td></tr>
+<tr><th scope="row">Fetch, pull, push</th><td>Use GitHub Desktop or Git</td><td>Connect to the selected repository. You need write access to push.</td></tr>
 <tr><th scope="row">Compare and run PRs</th><td>Shows diffs of public PRs. Open private PRs on GitHub. To test, use the SB3 built by the GitHub Actions "Check project" workflow (<a href="../github/index.en.html#check-project">12.8</a>)</td><td>Shows diffs of public and private PRs in the connected repository, and runs the compared version locally</td></tr>
 <tr><th scope="row">Create and merge PRs</th><td>Use GitHub</td><td>Use a connection with write access (if the connection target supports creating and merging PRs)</td></tr>
 <tr><th scope="row">Send reviews</th><td>Send from the PR page on GitHub</td><td>Use a connection that allows sending reviews and has the matching GitHub API enabled</td></tr>
 </tbody></table></div>
+<p>GitHub Desktop is GitHub’s app for working with Git on your computer. GitHub Actions can run checks automatically when you push or open a pull request. Running checks and builds automatically as changes come in is called continuous integration (CI).</p>
 <p>In an editor with no connection target configured, "Connection Mode…" and "Connect to GitHub…" do not appear. Even where you cannot connect, you can keep syncing and reviewing with Git and the GitHub website. <a href="../github/index.en.html#push-without-connection">Steps without a connection</a></p>
 
 <figure>
@@ -258,7 +261,7 @@
 <h3>Sync a connected repository</h3>
 <ul>
 <li><strong>Fetch.</strong> "Get latest information (fetch)" gets the remote branches and commits.</li>
-<li><strong>Pull.</strong> Stop the project, deal with unsaved edits and working tree changes, then click "Apply incoming changes (pull)". Changes are brought in when a fast-forward is possible, and you can reopen the project with "Reload Project".</li>
+<li><strong>Pull.</strong> Stop the project, deal with unsaved edits and working tree changes, then click "Apply incoming changes (pull)". Pull works when Git can fast-forward, meaning you have no new local commits and Git can simply advance the branch. Click "Reload Project" to reopen it.</li>
 <li><strong>Push.</strong> Connect to GitHub, open "Send to GitHub", check "Unsent commits", and click "Send to GitHub (push)". If the result is unclear, fetch to check the remote branch before sending again.</li>
 </ul>
 
@@ -306,9 +309,12 @@
 <p><strong>Related actions.</strong> The PR number and title in the right pane open the PR on GitHub. Click the "Open diff in editor tabs" icon at the top right of the PR heading to open the project diff in separate editor tabs. Click "Open in another window" at the top right of a changed-file card to check that file's block diff in another window. "Reviewed" marks you set in editor tabs or another window also appear in "Files changed" in Local Git. The branch button in the menu bar switches the branch you edit locally.</p>
 <p>To run the PR version, open the project folder first, then choose "Open PR project to run" on a PR opened while connected to GitHub. The editor creates a local branch (for example <code>pr/219</code>) at the compared commit, switches to it, and reopens that version of the project. It stops without switching if the project is running, if there are unsaved edits or working tree changes, or if a branch with the same name points to a different commit. When you are done, switch back to the original branch from the branch name in the menu bar and choose "Reload Project". The branch used for testing stays in your local repository.</p>
 <h3 id="send-review">Send a review</h3>
-<p>"Reviewed" is a mark for your own progress. To send a review to GitHub, select "Allow sending reviews" when connecting, then open the PR. The connection target must have the review GitHub API enabled, and you need permission to send reviews in the repository.</p>
+<p>"Reviewed" tracks your own progress. Marking an item as reviewed does not send a review to GitHub. To send one, select "Allow sending reviews" when connecting, then open the PR. The person who set up the editor must enable this feature, and you need permission to review the repository. If you’re unsure whether it’s available, ask that person.</p>
 <p>In "Send a review", check the overall comment and the comments on code, choose "Comment", "Approve", or "Request changes" as the result, and click "Send Review". Before sending, the screen shows whether code comments can become threads or go into the review body. If you cannot use the review form, open the PR on GitHub and review it from "Files changed". <a href="../github/index.en.html#merge">Steps for checks, review, and merge</a></p>
+<details><summary>Settings for operators</summary>
+<p>These settings are for people who set up and distribute the editor. Learners can skip them.</p>
 <p>Connection operators enable API groups with <code>GIT_GITHUB_API</code> on Cloudflare and <code>TW_PLUS_DESKTOP_GIT_GITHUB_API</code> on Desktop. <code>review-threads</code> handles comments attached to positions in the diff, and <code>reviews-body</code> can be used to send reviews with a body only. The Desktop API is off by default. <a href="https://github.com/kubohiroya/hierarchidb/blob/main/packages/backend/bff/docs/git-smart-http.md#github-api-routes">API settings</a></p>
+</details>
 
 </section>
 
@@ -319,12 +325,13 @@
 <p>If two branches change the same script differently, a merge plan lets you choose which version to keep and try the result before merging. Your working project does not change until you finalize the plan.</p>
 <p>Save and commit your project first. If the branch you want is on GitHub, fetch the latest information.</p>
 <p>Finalizing a merge needs a <a href="../github/index.en.html#commit-author">commit author</a>. Set it first with an account at the top right or in the repository's Git settings, or type it in the Local Git commit form.</p>
-<ol><li>Press “Merge plans” in the first row of the “Local Git” tab. “Merge into” is the current branch.</li><li>Choose a branch under “Bring in from” and press “Create candidate”. Changes that do not conflict are included in the candidate.</li><li>Open “Choose versions for conflicting changes”. Press “Open comparison sources” to compare them, then choose “Common base”, “Current” or “Incoming” for each conflict.</li><li>Press “Save as new generation”. A generation records one state of the candidate. Earlier generations remain, so you can choose again.</li><li>Press “Playtest” to try it in a separate view. If the project contains <a href="../testing/index.en.html">tests</a>, you can also use “Run tests for this generation”.</li><li>Press “Finalize this generation…”, check the branches, changed files and commit message, then press “Create merge commit”.</li><li>Reload the project from Local Git to open the merged version.</li></ol>
-<figure class="guide-detail"><a href="../images/en/merge-plan-current.png"><img src="../images/en/merge-plan-current.png" width="960" height="674" alt="Merge plans showing generation 2 of candidate 1, from feature into main, with the incoming version chosen for the sprite conflict." loading="lazy"></a><figcaption>The incoming version is chosen and saved as generation 2. You can finalize when there are no unconfirmed changes.</figcaption></figure>
+<p>If you’ve just created a Git project folder in the browser, the "Local Git" tab may appear in English even if your editor is set to Japanese. Look for "Merge plans" (<span lang="ja">マージプラン</span>).</p>
+<ol><li>Press “Merge plans” in the first row of the “Local Git” tab. “Merge into” is the current branch.</li><li>Choose a branch under “Bring in from” and press “Create candidate”. Changes that do not conflict are included in the candidate.</li><li>Open “Choose versions for conflicting changes”. Press “Open comparison sources” to compare them, then choose “Common base”, “Current” or “Incoming” for each conflict.</li><li>Press “Save as new generation”. A generation records one state of the candidate. Earlier generations remain, so you can choose again.</li><li>Press “Playtest” to try it in a separate view. If the project contains <a href="../testing/index.en.html">tests</a>, you can also use “Run tests for this generation”.</li><li>Press “Finalize this generation…”, check the branches, changed files and commit message, then press “Create merge commit”.</li><li>In Local Git, click “Reload Project” to open the merged version.</li></ol>
+<figure class="guide-detail"><a href="../images/en/merge-plan-current.png"><img src="../images/en/merge-plan-current.png" width="960" height="674" alt="Merge plans showing generation 2 of candidate 1, from feature into main, with the incoming version chosen for the sprite conflict." loading="lazy"></a><figcaption>The incoming version is chosen and saved as generation 2. You can finalize when “Unconfirmed changes” reaches 0.</figcaption></figure>
 <p>If choosing a version is not enough, use “Edit blocks” to change the candidate directly. Use “Duplicate” to compare another candidate. You cannot finalize while conflicts are unconfirmed, changes are unsaved or uncommitted, or a branch has moved.</p>
 <p>This creates a local merge commit. <a href="#github-sync">Push</a> it to update GitHub.</p>
 <h3 id="merge-plan-share">Revise a candidate with a coding agent</h3>
-<p>The playtest view can write selected variables, logs and notes to a shared folder. Use “Import a revised candidate” to turn an agent's candidate JSON into a new generation. Supported Desktop versions also offer “Share via MCP”, which lets an agent read saved generations. See the <a href="https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/main/README.md">Git package documentation</a> for the JSON format.</p>
+<p>In the playtest view, choose “Share this playtest state…” to write selected variables, logs and notes to a shared folder. Use “Import a revised candidate” to turn an agent's candidate JSON into a new generation. Supported Desktop versions also offer “Share via MCP”, which lets an agent read saved generations. See the <a href="https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/main/README.md">Git package documentation</a> for the JSON format.</p>
 </section>
 <nav class="pager" aria-label="Previous and next pages">
 <a class="prev" href="../save/index.en.html"><small>Previous</small>10. Save and distribute</a>

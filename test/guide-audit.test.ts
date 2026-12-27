@@ -51,6 +51,23 @@ test('reject duplicate headings, mismatched IDs and missing image structure', ()
     assert.deepEqual(comparePages(ja, parsePage(a.replace('/photo','/en/photo'),'en'), 'test'), []);
     assert.deepEqual(comparePages(ja, parsePage(a.replace('/photo','/other'),'en'), 'test'), ['test/#one images']);
 });
+test('compare guide content per topic without counting Japanese lesson widgets or inline markup', () => {
+    const page = (first: string, second: string) =>
+        parsePage(`<section id="one"><h2>Title</h2>${first}<h3 id="two">Next</h3>${second}</section>`, 'fixture');
+    const lesson = '<div class="guide-lesson"><p>教材</p><details><summary>教材の利用</summary></details></div>';
+    const ja = page('<p>説明</p>' + lesson, '<details><summary>補足</summary><p>設定</p></details>');
+    const en = page('<p><strong>Explanation</strong></p>', '<details><summary>More</summary><p>Settings</p></details>');
+    assert.deepEqual(comparePages(ja, en, 'test'), []);
+    const moved = page('<!-- <p>Explanation</p> -->', '<p>Explanation</p><p>Settings</p>');
+    assert.deepEqual(comparePages(ja, moved, 'test'), [
+        'test/#one p ja=1 en=0', 'test/#two p ja=1 en=2',
+        'test/#two details ja=1 en=0', 'test/#two summary ja=1 en=0'
+    ]);
+    const missing = page('<ul><li>Step</li></ul>', '<table><tr><td>Cell</td></tr></table>');
+    assert.deepEqual(comparePages(missing, page('<ul></ul>', '<table></table>'), 'test'), [
+        'test/#one li ja=1 en=0', 'test/#two tr ja=1 en=0', 'test/#two td ja=1 en=0'
+    ]);
+});
 test('the chapter pager visits all headings in reading order, including nested topics', () => {
     const toc = '<nav class="page-toc"><a href="#one">One</a><a href="#two">Two</a></nav>';
     const main = '<section id="one"><h2>One</h2><!-- <h3 id="ignored"> --><h3 id="two">Two</h3></section>';
@@ -71,6 +88,17 @@ test('check anchors, escaped fragments and missing assets without loading extern
     const report = checkLinks(root);
     assert.equal(report.checked, 1);
     assert.equal(report.errors.length, 2);
+});
+test('report malformed attribute quotes even when alt text is nonempty', t => {
+    const root = mkdtempSync(join(tmpdir(), 'guide-alt-test-'));
+    t.after(() => rmSync(root, {recursive:true, force:true}));
+    const dir = join(root, 'docs/features');
+    mkdirSync(dir, {recursive:true});
+    const file = join(dir, 'index.en.html');
+    writeFileSync(file, '<img alt="Search for "B" in the list">');
+    assert.ok(checkLinks(root).errors.some(message => message.includes('missing-whitespace-between-attributes')));
+    writeFileSync(file, '<img alt="Search for &quot;B&quot; in the list">');
+    assert.deepEqual(checkLinks(root).errors, []);
 });
 test('compare the catalog, add-on defaults and pinned GUI using fixed input', () => {
     const s = json(snapshot);

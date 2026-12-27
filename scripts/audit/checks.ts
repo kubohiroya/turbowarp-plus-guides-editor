@@ -1,11 +1,29 @@
 import {isDeepStrictEqual} from 'node:util';
 import {statSync} from 'node:fs';
 import {basename, join} from 'node:path';
+import {parseFragment, type DefaultTreeAdapterMap} from 'parse5';
 import {guideOutline} from '../guide-structure.ts';
 import {digest, json, requireIds, sha, unique} from './lib.ts';
 
 export function same(actual: unknown, expected: unknown, label: string) {
     if (!isDeepStrictEqual(actual, expected)) throw new Error('Mismatch: ' + label);
+}
+
+// Compare structural units, not sentence boundaries or translated UI terms.
+const contentTags = ['h2', 'h3', 'h4', 'p', 'ol', 'ul', 'li', 'dt', 'dd', 'tr', 'th', 'td', 'details', 'summary', 'figcaption', 'pre'];
+
+function contentCounts(body: string) {
+    const counts = new Map<string, number>();
+    function visit(node: DefaultTreeAdapterMap['node']) {
+        if ('attrs' in node) {
+            // Generated lesson links and download options are Japanese-only.
+            if (node.attrs.some(a => a.name === 'class' && a.value.split(/\s+/).includes('guide-lesson'))) return;
+            if (contentTags.includes(node.tagName)) counts.set(node.tagName, (counts.get(node.tagName) ?? 0) + 1);
+        }
+        if ('childNodes' in node) node.childNodes.forEach(visit);
+    }
+    visit(parseFragment(body));
+    return counts;
 }
 
 export function parsePage(html: string, path: string, chapter = false) {
@@ -20,7 +38,7 @@ export function parsePage(html: string, path: string, chapter = false) {
         const links = Array.from(body.matchAll(/\shref="([^"]+)"/g), x => x[1])
             .filter(x => !x.includes('://') && !x.startsWith('../../') && !x.startsWith('../images/'))
             .map(x => x.replace(/index\.en\.html/g, 'index.html').replace(/(^|\/)index\.html/g, '$1'));
-        return {id, title, images, links: unique(links)};
+        return {id, title, images, links: unique(links), counts: contentCounts(body)};
     });
     return {anchors, sections};
 }
@@ -32,6 +50,11 @@ export function comparePages(ja: ReturnType<typeof parsePage>, en: ReturnType<ty
         const issues = [];
         if (!isDeepStrictEqual(section.links, other.links)) issues.push('links');
         if (!isDeepStrictEqual(section.images, other.images.map(x => x.replace(/^en\//, '')))) issues.push('images');
+        for (const tag of contentTags) {
+            const jaCount = section.counts.get(tag) ?? 0;
+            const enCount = other.counts.get(tag) ?? 0;
+            if (jaCount !== enCount) issues.push(`${tag} ja=${jaCount} en=${enCount}`);
+        }
         return issues.map(issue => path + '/#' + section.id + ' ' + issue);
     });
 }

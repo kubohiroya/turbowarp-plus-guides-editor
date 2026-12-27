@@ -26,7 +26,10 @@ function extract(html: string) {
         }
         if ('childNodes' in node) node.childNodes.forEach(visit);
     };
-    visit(parse(html));
+    visit(parse(html, {onParseError: error => {
+        // A stray quote can truncate alt text while leaving a nonempty attribute.
+        if (error.code.includes('attribute')) errors.push(`line ${error.startLine} ${error.code}`);
+    }}));
     return {anchors, links, errors};
 }
 export function checkLinks(root: string) {

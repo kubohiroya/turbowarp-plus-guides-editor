@@ -39,33 +39,33 @@
 <li><a href="#workflow">13.5 Use tests while editing and developing extensions</a></li></ol></nav>
 <section id="prepare"><h2>13.1 Write tests inside a project</h2>
 
-<p>A test repeats a claim: after this operation, this result should follow. It helps detect regressions when a project changes, separately from playing the project on its normal stage.</p>
-<ol><li>Add <strong>TurboWarp-Test</strong> from the <a href="../open/index.en.html#extensions">official catalog</a>.</li><li>Place a named test hat on the sprite or Stage being checked.</li><li>Prepare inputs, run the behavior, then compare actual and expected values with assertion blocks.</li></ol>
-<p>For example, “score after awarding points” sets the score to zero, calls the award routine once and checks that the score is ten. Give separate names to different inputs, boundary cases and failure cases so the results explain what broke.</p>
-<p>A target's “before tests” hat can perform shared setup. Only one setup hat is allowed per sprite or Stage. Green-flag scripts do not run automatically, so initialize test inputs in setup or the test itself. See the <a href="https://kubohiroya.github.io/turbowarp-test/">TurboWarp-Test guide</a> for its blocks.</p>
+<p>A test checks whether an operation produces the result you expect. It helps detect regressions when a project changes, separately from playing the project on its normal stage.</p>
+<ol><li>Add <strong>TurboWarp-Test</strong> from the <a href="../open/index.en.html#extensions">official catalog</a>. This extension lets you write tests for your project.</li><li>On the sprite or Stage you want to check, place a test hat and give the test a name. Each test hat marks the start of one test.</li><li>Prepare inputs, run the behavior, then compare actual and expected values with assertion blocks.</li></ol>
+<p>For example, “score after awarding points” sets the score to zero, calls the award routine once and checks that the score is ten. Write separate, named tests for different inputs, boundary values and errors. Bugs often occur at the ends of the allowed range. A descriptive test name helps you pinpoint what broke.</p>
+<p>Use the “before each test” hat to run the same setup before each test on that sprite or the Stage. Only one setup hat is allowed per sprite or Stage. Green-flag scripts do not run automatically, so initialize test inputs in setup or the test itself. See the <a href="https://kubohiroya.github.io/turbowarp-test/">TurboWarp-Test guide</a> for its blocks.</p>
 </section>
 <section id="run"><h2>13.2 Run tests in their own view</h2>
 
-<ol><li>Choose Open test run view from the stage display menu (▼).</li><li>Check the list. Use Run all for every test or a test's Run button for one.</li><li>Watch the dedicated stage and status. Use Stop to interrupt the run.</li></ol>
+<ol><li>Open the Run view menu (▼) and choose “Open the test run view”.</li><li>Check the list. Use Run all for every test or a test's Run button for one.</li><li>Watch the dedicated stage and status. Use Stop to interrupt the run.</li></ol>
 <p>A run uses a copy of the project captured when you start it. Normal manual test runs do not require saving a file first. After editing code, run again to obtain a result for the new code; an earlier result does not validate later edits.</p>
-<p>If no tests are listed, check for TurboWarp-Test test hats rather than only ordinary event hats. See also the <a href="../stage/index.en.html#stage-menu">stage display menu</a>.</p>
+<p>If you see “This project has no tests”, check that you’ve added a TurboWarp-Test test hat. Ordinary event hats don’t count as tests. See also the <a href="../stage/index.en.html#stage-menu">stage display menu</a>.</p>
 </section>
 <section id="results"><h2>13.3 Inspect failed values and blocks</h2>
 
 <div class="table-scroll" role="region" aria-label="Test outcomes" tabindex="0"><table><thead><tr><th scope="col">Status</th><th scope="col">Meaning and next step</th></tr></thead><tbody>
 <tr><th scope="row">Passed</th><td>The script ended without a failing assertion. Also check that the assertions actually cover the intended behavior.</td></tr>
 <tr><th scope="row">Failed</th><td>An assertion did not match. Compare expected and actual values.</td></tr>
-<tr><th scope="row">Timed out</th><td>Setup or the test exceeded its <a href="#isolation">frame limit</a>. Review termination conditions and waits.</td></tr>
-<tr><th scope="row">Error</th><td>Duplicate setup hats or an exception prevented execution. Read the reason shown.</td></tr>
+<tr><th scope="row">Timed out</th><td>Setup or the test exceeded its <a href="#isolation">frame limit</a>. A frame is one step of the test runner (section 13.4). Check the conditions that end the script and any waits.</td></tr>
+<tr><th scope="row">Error</th><td>The test couldn’t run. Check the message for the cause. For example, the same sprite or the Stage may have two or more “before each test” hats, or an exception may have interrupted the run.</td></tr>
 </tbody></table></div>
 <p>Show block opens the relevant sprite or Stage and centers the failed assertion. If you deleted or recreated the block after a run, rerun the test so the result corresponds to current code.</p>
 <p>Results may include identifiers for the tested extension builds. Rerun after updating an extension to check its new build.</p>
 </section>
 <section id="isolation"><h2>13.4 Understand the relationship to your editor</h2>
 
-<p>Each test reloads the project copy in a dedicated VM. The test does not operate the editor VM, selected sprite or code undo history. State changed by one test is not carried into the next, so each can have independent setup.</p>
-<p>The runner disables compilation and does not press the green flag. A passing run does not establish identical behavior for normal green-flag execution, graphics, sound, input or external communication. Check these with ordinary execution and the debugger where needed. A copied project does not make external service access a mock.</p>
-<p>The default limit is 3000 frames. A frame counts runner steps, not seconds or a fixed amount of wall-clock time.</p>
+<p>Each test loads a fresh copy of the project into a dedicated virtual machine (VM), the part of the editor that runs blocks. Tests leave the editor’s own VM, your sprite selection and your code’s undo history untouched. State changed by one test is not carried into the next, so each can have independent setup.</p>
+<p>The runner disables compilation and does not press the green flag. A passing run does not establish identical behavior for normal green-flag execution, graphics, sound, input or external communication. Check these with ordinary execution and the debugger where needed. Even a copy of the project can still contact real external services.</p>
+<p>The default limit is 3000 frames. This counts steps taken by the runner. How long those steps take can vary.</p>
 </section>
 <section id="workflow"><h2>13.5 Use tests while editing and developing extensions</h2>
 <p>Tests use a separate VM. Extensions may still make network requests, so use test data and safe destinations. Inspect the <a href="#results">failing block and values</a> and rerun the same test after fixing it. JUnit export is an integration API. A host may provide no export button in its test view.</p>

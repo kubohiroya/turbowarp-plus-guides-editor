@@ -1,5 +1,27 @@
 # 機能ガイドと講座の検証記録
 
+## 日英ガイドの本文照合（2026-12-27、ローカル）
+
+[Issue #5](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/5) と [Issue #6](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/6) の作業です。基準は [PR #147](https://github.com/kubohiroya/turbowarp-plus-guides-editor/pull/147) のマージ後です。
+
+15章153節をIDで対応させ、本文の構成、数値、コード表記、操作名、権限・保存・実行条件を比較しました。差があった箇所を中心に原文と英訳を読み比べ、英語版12章53節を修正しました。画面上の文言は [固定版一覧](../data/guide-sources.json) にあるパッケージの該当箇所とも照合しました。
+
+| 確認箇所 | 修正内容 |
+|---|---|
+| [起動時の画面](../docs/features/open/index.en.html#startup-playback) | ステージが隠れている場合の自動表示と、利用者がURLに指定する内容を区別。エンコード例を追加 |
+| [関数とハット](../docs/features/sprites/index.en.html#functions)、[変数一覧](../docs/features/sprites/index.en.html#variable-panel) | 定義・呼び出し・処理開始の関係と、一時変数が使える期間や保存の有無を補足 |
+| [GitHubとの同期](../docs/features/git/index.en.html#github-sync)、[レビュー](../docs/features/git/index.en.html#send-review) | 日英とも接続なしの列見出しが表の外に出る不具合を修正。英語版でpushの書き込み権限、確認済みの印とレビュー送信の違い、運用者向け設定を明記。Git 0.40.1を参照 |
+| [テスト](../docs/features/testing/index.en.html#prepare)、[デバッガー](../docs/features/screen/index.en.html#debugger)、[ペア作業](../docs/features/pair/index.en.html#push) | Test 0.6.4 の “before each test” と “Open the test run view”、Workbench 0.87.5 のブレークポイント操作、Pair Programming 0.1.6 の “Connect for push” を反映 |
+| 画像の代替テキスト | 英語版のスプライト検索、読み込み診断、Git履歴の3点で引用符の誤りを修正。画像自体は変更なし |
+
+### 確認結果と範囲
+
+- 新しい本文検査を修正前の日英に適用すると13節で16件の構成差を検出し、修正後は0件。段落をまとめた箇所や折りたたみ見出しの差も含みます。件数からすべての訳の正しさは判断できません。
+- `npm run audit:all` は14テスト成功、ローカルのリンクと画像参照4,595件でエラー0件、対応表の警告0件。HTML属性の破損も検査します。
+- `npm run audit:browser` は日英30ページと72単元の導線で成功。幅375ピクセルの表示、画像、目次移動に加え、表の見出しと本文の列数を照合しました。`npm run check:talk` も72単元で成功しました。
+- 実機でのDesktop固有操作、実アカウントを使う認証・送信・失効、外部AIサービスへの送信は未実施です。公開先の確認は反映後に行います。
+- 切り戻し時は本文・検査・検証記録を一緒に戻します。日本語のGit章を戻すときは、対応する会話教材の生成記録も同時に戻します。
+
 ## 2026-12-27 の再照合
 
 [Issue #5](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/5) と [Issue #6](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/6) の確認記録です。下記はローカルでの検証結果です。[PR #146](https://github.com/kubohiroya/turbowarp-plus-guides-editor/pull/146) までの公開結果と区別します。
