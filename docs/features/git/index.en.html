@@ -41,6 +41,7 @@
 <li class="subsection"><a href="#open-remote">Open a remote Git repository</a></li>
 <li class="subsection"><a href="#external-changes">Load project files changed outside Plus Editor</a></li>
 <li class="subsection"><a href="#folder-files">See project folder files and their Git status</a></li>
+<li class="subsection"><a href="#media-files">Edit image and sound files in a tab</a></li>
 <li class="subsection"><a href="#browser-folder-backup">Back up or delete a folder saved in the browser</a></li>
 <li><a href="#local-git">11.3 Check changes and history with local Git</a></li>
 <li><a href="#block-diff">11.4 Compare project changes as blocks</a></li>
@@ -130,8 +131,8 @@
 <li>Files whose saved content matches the latest commit have blue names. The name turns purple if the current branch's tracking branch (the matching branch on GitHub) has the same version, and green if the editor can confirm that the same version is in the merge result of a GitHub PR.</li>
 </ul>
 <p>While a file has saved changes and you keep editing it, the bold file name also gets <code>*</code>. After you commit, files that match the committed content return to normal weight.</p>
-<p>Hover over a file name to see its status as text. To see what changed, open the file and switch to "Diff", or select the file in Local Git. Images, sounds, and videos open in a preview.</p>
-<p>With the buttons at the top right of the panel you can search files, pin the drawer, and move the panel to another window. A pin with a slash means the drawer is unpinned. You can also right-click files and folders to work with them, or drag them into another folder. Assets the project refers to and the management files of the project folder are updated through the editor's editing screens and save commands.</p>
+<p>Hover over a file name to see its status as text. To see what changed, open the file and switch to "Diff", or select the file in Local Git. Images, sounds, and videos open in a preview. You can also <a href="#media-files">edit images and sounds in the same tab</a>.</p>
+<p>With the buttons at the top right of the panel you can search files, pin the drawer, and move the panel to another window. A pin with a slash means the drawer is unpinned. Right-click a file or folder to choose "Create New File…", "Copy", "Rename…", "Export to Computer…", and more. You can also drag files and folders into another folder. Assets the project refers to and the management files of the project folder are updated through the editor's editing screens and save commands.</p>
 <figure>
 <a href="../images/en/current-project-folder.png"><img src="../images/en/current-project-folder.png" width="1440" height="960" alt="In the project folder on the left, project.source.json is bold and followed by an accent-colored asterisk. Committed file names are blue. The Cat's code is shown on the right." loading="lazy"></a>
 <figcaption>The "Project folder" panel, opened with the "Project folder" button at the top left. The <code>*</code> after <code>project.source.json</code> means unsaved edits, and bold means the content saved on disk differs from the latest commit. Files with blue names match the commit.</figcaption>
@@ -144,6 +145,15 @@
 <a href="../images/en/current-project-file.png"><img src="../images/en/current-project-file.png" width="1440" height="960" alt="The project.source.json tab shows the view switch, file save button and a minimap in the lower right." loading="lazy"></a>
 <figcaption>Edit text directly in the tab. Switch between "Normal view" and "Diff view", and use the bottom-right minimap to navigate. "Save file" is enabled only when the file has unsaved changes; a successful save shows "Saved.".</figcaption>
 </figure>
+<p>While you edit a text file, press ⌘F (Ctrl+F on Windows) or "Find and replace" to search and replace inside that file. Here ⌘F does not search the whole project. For JavaScript, JSON, YAML, Markdown, and similar files, "Format" tidies the indentation and line breaks.</p>
+<h3 id="media-files">Edit image and sound files in a tab</h3>
+<p>Press "Edit" in the preview of an image, SVG, or sound file in the project folder to switch to an editor. Images get tools such as drawing and cropping, SVG files get shape and text tools, and sounds get buttons such as cut and volume changes. Press "Save file" when you are done. If you close the tab with unsaved edits, the editor asks whether to discard them.</p>
+<ul>
+<li>To start from an empty picture or a silent sound, right-click, choose "Create New File…", and pick the SVG image, PNG image, or sound type.</li>
+<li>Files that cannot be written in their original format, such as GIF and MP3, are saved as a new PNG or WAV file with "Save as copy". The original file stays.</li>
+<li>Assets the project uses, in the <code>assets</code> folder, are not overwritten either. "Save as copy" creates a new file outside <code>assets</code>, and the project's costumes and sounds do not change. To change those, edit them in the "Costumes" or "Sounds" tab.</li>
+<li>If another tool changed the file while you were editing, the editor tells you instead of saving. Your edits stay in the tab.</li>
+</ul>
 <h3>Edit a file tab in VSCode</h3>
 <p>In a supported Desktop app, open a text file in the project folder. In a browser, start the editor from the local companion and open the file there. Choose "Edit in VSCode" to open a working copy of the current content. Save in VSCode, choose "Finish and import edits" to return the content to the tab, then "Save file" to write the original file. "Finish without importing" keeps the tab's content from before external editing. Normal view, diff view, the minimap, and all tab controls are disabled during external editing.</p>
 <p>The same workflow works with OPFS stored under the local companion's URL. Its storage is separate from the public site's OPFS. In a browser, “Edit in VSCode” is disabled without the companion. For embedded YAML documents, see the <a href="../documents/index.en.html#vscode">document guide</a>.</p>

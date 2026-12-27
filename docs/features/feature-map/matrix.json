@@ -1,6 +1,6 @@
 {
   "summary": {
-    "sections": 154,
+    "sections": 155,
     "introduction": 72,
     "specialists": 17,
     "specialistUnits": 161,
@@ -21,7 +21,7 @@
       "artifacts": 73
     },
     "warnings": [
-      "節未対応 turbowarp-plus-editor-media-editor"
+      "節への直接参照なし git/#media-files"
     ]
   },
   "sourcesDigest": "b6262ee34d11ca80f3e2659d4cab9d8e3de6e95efdf783ed7d095f0bb991e8a5",
@@ -1201,7 +1201,9 @@
       "revision": "73faa8883af30ff6451b676e73e39854b0495057",
       "version": "0.1.0",
       "listedInBuild": true,
-      "sections": [],
+      "sections": [
+        "git/#media-files"
+      ],
       "imports": [],
       "noDirectImport": [
         ".",
@@ -1265,6 +1267,7 @@
         "git/#project-folder",
         "git/#external-changes",
         "git/#folder-files",
+        "git/#media-files",
         "git/#browser-folder-backup"
       ],
       "imports": [
@@ -4636,11 +4639,9 @@
       "ja": "作品フォルダのファイルとGit状態を見る",
       "en": "See project folder files and their Git status",
       "images": [
-        "current-project-file-external.png",
         "current-project-file-states.png",
         "current-project-file.png",
         "current-project-folder.png",
-        "en/current-project-file-external.png",
         "en/current-project-file-states.png",
         "en/current-project-file.png",
         "en/current-project-folder.png"
@@ -4662,6 +4663,34 @@
           "tests": [
             "test/text-file.browser.js",
             "test/yaml-schema.test.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "git/#media-files",
+      "ja": "画像や音声のファイルをタブで編集する",
+      "en": "Edit image and sound files in a tab",
+      "images": [
+        "current-project-file-external.png",
+        "en/current-project-file-external.png"
+      ],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-project-folder",
+          "tests": [
+            "test/media-file.browser.js"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-media-editor",
+          "tests": [
+            "test/audio-ops.test.js",
+            "test/audio.browser.js",
+            "test/bitmap.browser.js",
+            "test/svg.browser.js"
           ]
         }
       ],
