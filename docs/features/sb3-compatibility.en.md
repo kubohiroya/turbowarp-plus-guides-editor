@@ -14,7 +14,7 @@ Section numbers match the [feature guide](index.en.html). The guide uses public 
 | --- | --- | --- | --- |
 | [1.1 Start a new project or open an SB3](open/index.en.html#start) | Yes | Yes | "File" → "Open SB3 File…". `.sb` and `.sb2` open but cannot be overwritten; use "Save Project" and choose where to save to make an `.sb3`. Projects with custom extensions must meet the fetch and run conditions. |
 | [1.2 Follow the loading progress](open/index.en.html#loading) | Yes | Yes | While loading, shows the current step and the time and elapsed seconds of each completed step. |
-| [1.3 Add extensions from the catalog](open/index.en.html#extensions) | Yes | Yes | "File" → "Extensions…" → "Add Extension" adds extensions from the Plus catalog. |
+| [1.3 Add extensions from the catalog](open/index.en.html#extensions) | Yes | Yes | "File" → "Project Settings" → "Extensions…" → "Add Extension" adds extensions from the Plus catalog. |
 | [1.4 Review how extensions will run before opening a project](open/index.en.html#review) | Yes | Yes | For projects with custom extensions that need review, choose the source and how each runs (do not run, in the sandbox, without the sandbox) before opening. |
 | [1.5 When an extension fails to load](open/index.en.html#retry) | Yes | Yes | When fetching a custom extension fails. Retrying is offered only for failures worth retrying. |
 | [1.6 Read the diagnostics when a project will not open](open/index.en.html#project-diagnostics) | Yes | Yes | "Project Properties" → "Project Diagnostics…" shows the loading results. Details on extension sources, run permission and verification appear when the loader recorded them. |
@@ -89,7 +89,7 @@ Section numbers match the [feature guide](index.en.html). The guide uses public 
 
 | Guide section | Scratch 3 SB3 | TurboWarp SB3 | Conditions and scope |
 | --- | --- | --- | --- |
-| [7.1 Search the whole project](search/index.en.html#project-search) | Yes | Yes | Searches across all sprites and the Stage. The search field and "Find and Replace" share one panel, opened with ⌘F (Ctrl+F on Windows) and ⇧⌘F (Ctrl+Shift+F on Windows). |
+| [7.1 Search the whole project](search/index.en.html#project-search) | Yes | Yes | Searches across all sprites and the Stage. The search field and "Find and Replace" share one panel, opened with ⌘F (Ctrl+F on Windows) and ⇧⌘F (Ctrl+Shift+F on Windows). While you edit a text file of the project folder, ⌘F searches inside that file. |
 | [7.2 Choose what to search (including YAML in the project)](search/index.en.html#search-scope) | Yes | Yes | Choose block names, variables, messages, arguments, extension names, comments and asset names. "YAML text" only finds something when a supported extension's documents are present. |
 | [7.3 Replace the selected match](search/index.en.html#replace) | Yes | Yes | Replaces one selected match at a time. "YAML text" results are checked in a preview and saved only if it passes validation. |
 
