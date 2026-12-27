@@ -1,5 +1,20 @@
 # 機能ガイドと講座の検証記録
 
+## 接続先を模擬した監査（2026-12-27、ローカル）
+
+[Issue #5](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/5) と [Issue #6](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/6) の確認です。従来のペア作業単体の検証に加え、Auth 0.5.4 と Pair Programming 0.1.6 を組み合わせ、Workbench 0.87.5 の AI メニューも検査します。[テスト](../test/guide-hosts.test.mjs)・[実行と更新手順](../docs/guide-audit.md)
+
+| ガイドの箇所 | 今回自動で確認したこと | 実環境で確認が必要なこと |
+|---|---|---|
+| [15.2 アカウント選択](../docs/features/pair/#accounts)・[15.3 本人確認](../docs/features/pair/#identity) | 2名で参加。同名の別IDを拒否し、改名後も同じIDで再接続。Webで期限切れの応答を受けると再認証が必要になる | GitHubの認証画面、2名の認可と再接続、Desktopでの認証情報の保管と復元 |
+| [15.7 共同コミット](../docs/features/pair/#commit)・[15.8 送信](../docs/features/pair/#push) | 閲覧・書き込み・レビュー・別リポジトリの権限を区別。確認中のブランチ変更で中止。代表者の離脱後に別人の書き込み権限を自動使用しない。送信担当が変わっても記録した作者は維持 | 実際のリポジトリの権限、通信、送信の受理、送信後のGit履歴 |
+| [15.10 個人情報](../docs/features/pair/#privacy)・[15.11 サインアウト](../docs/features/pair/#signout) | 個別・全員の切断、他の参加者と履歴の保持、送信中断。模擬の認証情報が履歴や切断記録に残らないこと。通信失敗、失効保留、未確認、トークン失効、認可取り消し、再試行を区別 | サーバーでの失効、GitHubや別端末での認可状態、共有端末のブラウザーからのサインアウト |
+| [AI エージェント](../docs/features/screen/#ai-agents) | 有効なHTTPSの項目だけを表示。Webの起動先と新規タブの指定、DesktopのアプリID、起動失敗時に明示操作でのみ有効な代替サイトを開くこと | OSでのアプリの起動、フォルダのアクセス権、外部サービスへのログインと応答、実際のファイル編集 |
+
+`npm ci --ignore-scripts --offline` で再導入後、`npm run audit:all` で既存14件と追加14件（版の一致1件、Desktopの模擬接続とペア作業6件、Web認証4件、AIメニュー3件）が成功しました。ローカル参照4,595件でエラー0件、153節の監査警告0件。`npm run check:talk` で72単元を確認しました。外部への認証・送信、実アプリの起動は行っていません。
+
+ブランチは `test/audit/mock-hosts` です。切り戻し時は検査ファイル、実行設定、開発用依存とロックファイル、手順と記録を一緒に戻します。教材・配布物の変更はありません。
+
 ## 日英ガイドの本文照合（2026-12-27、ローカル）
 
 [Issue #5](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/5) と [Issue #6](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/6) の作業です。基準は [PR #147](https://github.com/kubohiroya/turbowarp-plus-guides-editor/pull/147) のマージ後です。
