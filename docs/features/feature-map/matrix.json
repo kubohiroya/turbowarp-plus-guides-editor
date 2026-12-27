@@ -11,7 +11,7 @@
     "addons": 81,
     "extensions": 48,
     "images": 152,
-    "currentImages": 0,
+    "currentImages": 149,
     "unknownImages": 0,
     "build": {
       "app": "4.0.126",
@@ -19,9 +19,9 @@
     },
     "warnings": []
   },
-  "sourcesDigest": "97a6122a496bbe60180a342bcd0bc9f91ec763c8a2779d91c13b39526f000ad7",
-  "editorRevision": "d5a32a2d4cf4332c9bd511b50f26bdc8a9967da0",
-  "publishedRevision": "d5a32a2d4cf4332c9bd511b50f26bdc8a9967da0",
+  "sourcesDigest": "58c4ca6878f0c6dc8ac940ddf7b29182f70fea8d706e3ec3119db97adf703193",
+  "editorRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+  "publishedRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
   "specialistRevisions": [
     {
       "id": "functions",
@@ -164,8 +164,8 @@
           "entry": ".",
           "destination": "screen/#data-inspector",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L150",
-            "scripts/site/webpack.config.cts#L152"
+            "scripts/site/webpack.config.cts#L155",
+            "scripts/site/webpack.config.cts#L157"
           ]
         },
         {
@@ -367,7 +367,7 @@
           "entry": "./webpack4",
           "destination": "build",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L509"
+            "scripts/site/webpack.config.cts#L462"
           ]
         }
       ],
@@ -447,7 +447,7 @@
           "buildReferences": [
             "scripts/site/build-extension-runtime.cts#L19",
             "scripts/site/build-plus-packager.cts#L34",
-            "scripts/site/webpack.config.cts#L507"
+            "scripts/site/webpack.config.cts#L460"
           ]
         }
       ],
@@ -935,7 +935,7 @@
           "entry": "./webpack4",
           "destination": "build",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L503"
+            "scripts/site/webpack.config.cts#L456"
           ]
         },
         {
@@ -984,8 +984,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-git",
-      "revision": "01bb7dfed5d96995dd4dcd83782de2c73ace6c6c",
-      "version": "0.39.9",
+      "revision": "8d31979a6c60d75f2db93645880c95ba55bd179e",
+      "version": "0.40.0",
       "listedInBuild": true,
       "sections": [
         "open/#compare-link",
@@ -1149,8 +1149,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-guide",
-      "revision": "fbce1b01af08ddcdcf1cb951f20a6010dd8f5ce1",
-      "version": "0.19.1",
+      "revision": "64ba8db52fd5f087a58670fc430b8f0308352f0f",
+      "version": "0.19.2",
       "listedInBuild": true,
       "sections": [
         "editor-guide/#try",
@@ -1464,7 +1464,7 @@
           "entry": "./operation-history",
           "destination": "screen/#data-inspector",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L151"
+            "scripts/site/webpack.config.cts#L156"
           ]
         }
       ],
@@ -1520,7 +1520,7 @@
           "entry": ".",
           "destination": "library",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L327"
+            "scripts/site/webpack.config.cts#L281"
           ]
         },
         {
@@ -1567,8 +1567,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-workbench",
-      "revision": "b042a18d7f7e54f26c5b95161794a1b8c93e875d",
-      "version": "0.87.4",
+      "revision": "555524aa22a26d28b6965a4f1e07976ed2c32ecb",
+      "version": "0.87.5",
       "listedInBuild": true,
       "sections": [
         "open/#start",
@@ -1618,6 +1618,7 @@
         "./ai-agents",
         "./backpack",
         "./basic-panel",
+        "./browser-tab-title",
         "./busy-cursor",
         "./cache-manager",
         "./code-menu",
@@ -1650,17 +1651,20 @@
         "./project-links",
         "./project-load-failure",
         "./project-load-progress",
+        "./project-load-progress-view",
         "./project-load-progress.css",
         "./project-open-tabs",
         "./project-payload-approval",
         "./project-payload-forms",
         "./project-properties",
+        "./project-save-connection",
         "./project-search",
         "./project-search.css",
         "./project-size-approval",
         "./project-snackbar.css",
         "./project-tools",
         "./project-url",
+        "./project-view",
         "./restart-indicator",
         "./sprite-layout-menu.css",
         "./sprite-tabs",
@@ -1677,7 +1681,6 @@
       ],
       "noDirectImport": [
         "./asset-publication",
-        "./browser-tab-title",
         "./duplicate-code",
         "./new-project",
         "./panel-host",
@@ -1685,12 +1688,10 @@
         "./project-catalog-dialog",
         "./project-catalog-host",
         "./project-focus",
-        "./project-load-progress-view",
         "./project-messages",
         "./project-notice",
         "./project-screen-state",
         "./project-title",
-        "./project-view",
         "./stage-runtime",
         "./stage-settings",
         "./stage-surface",
@@ -1711,14 +1712,6 @@
           "destination": "github/#release"
         },
         {
-          "entry": "./browser-tab-title",
-          "destination": "save/#rename",
-          "buildReferences": [
-            "scripts/site/brand-editor.ts#L6",
-            "scripts/site/connect-editor-tab-title.cts#L22"
-          ]
-        },
-        {
           "entry": "./duplicate-code",
           "destination": "blocks/#duplicate-code"
         },
@@ -1730,7 +1723,7 @@
           "entry": "./panel-host",
           "destination": "integration",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L204"
+            "scripts/site/webpack.config.cts#L173"
           ]
         },
         {
@@ -1750,13 +1743,6 @@
           "destination": "integration"
         },
         {
-          "entry": "./project-load-progress-view",
-          "destination": "open/#loading",
-          "buildReferences": [
-            "scripts/site/connect-project-load-progress.cts#L8"
-          ]
-        },
-        {
           "entry": "./project-messages",
           "destination": "sprites/#messages"
         },
@@ -1767,13 +1753,6 @@
         {
           "entry": "./project-title",
           "destination": "save/#rename"
-        },
-        {
-          "entry": "./project-view",
-          "destination": "integration",
-          "buildReferences": [
-            "scripts/site/connect-editor-tab-title.cts#L5"
-          ]
         },
         {
           "entry": "./stage-runtime",
@@ -1795,7 +1774,7 @@
           ]
         }
       ],
-      "tests": 106
+      "tests": 107
     },
     {
       "repo": "turbowarp-plus-editor-workspace-hub",
@@ -1822,7 +1801,7 @@
           "entry": "./hub-worker.js",
           "destination": "integration",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L274"
+            "scripts/site/webpack.config.cts#L228"
           ]
         }
       ],
@@ -1995,7 +1974,7 @@
           "entry": "./playback",
           "destination": "screen/#data-inspector",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L153"
+            "scripts/site/webpack.config.cts#L158"
           ]
         },
         {
@@ -2036,8 +2015,8 @@
           "entry": ".",
           "destination": "library",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L519",
-            "scripts/site/webpack.config.cts#L522"
+            "scripts/site/webpack.config.cts#L472",
+            "scripts/site/webpack.config.cts#L475"
           ]
         },
         {
@@ -7459,651 +7438,651 @@
     },
     {
       "file": "block-context-menu.png",
-      "sha256": "ad467af296a8569c94f4c734c8c3cad6f37579b297b07862b86830d995f1cc95",
-      "revision": "27e2be8f73ed96ff47f2e16dca944e2c0a04f8b9",
-      "status": "review"
+      "sha256": "9b6f3192ee92a4ddda5c740e5264070fcaffb19f1041f1ef214ad386aa1ff9ef",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "block-palette-editor.png",
-      "sha256": "25382eb7fed8423253a35300e975b3e95f5fedfa2b424f10d257fd97e65dc630",
-      "revision": "aad0ca1f8102c01401f5a203f932685642992018",
-      "status": "review"
+      "sha256": "b95819c336cdfd72bc3054d4ad80fc5372186d84e939c5eace01a231e6ecbab7",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "call-graph-current.png",
-      "sha256": "a8bd03675561ff5a00126b60e92636663e2ce07367cbdcaf3ec83f86566ff45d",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "ef5527de0dabd1e0937b76ae470cdaeaf468d6b76c2936607d4066ebbfa5c3cf",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "catalog-current.png",
-      "sha256": "a1d61b9b2037496f5f34b90b87ab9e638ab442ebe273f0a11659dc6ef09b180a",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "329924796407c9d63a33766c020574dfdb0ee8db3b1ad29f47c11390360c0080",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "code-menu.png",
-      "sha256": "7e8ea0ac8bb3c98854dfdbff6610be196007f45b058ae63cae2e7dc691640610",
-      "revision": "8309fc843e2921597d3f3b87eb44bfe792b5ee20",
-      "status": "review"
+      "sha256": "59ee30f2cef60549e4d5737d6258c9cc72c289c95df2aaf8e611597024ace8f4",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-git-blocks.png",
-      "sha256": "b3753b6d647c531de5075a8af42bb931451975dde33a7bd8d76afeef7b3e8951",
-      "revision": "cd7af90cffefa8ee19491847d05b81afe953f8e6",
-      "status": "review"
+      "sha256": "b6b32be69db77ffbe8f5cf6bf93f1f4cfa08ccd3b334c18212a4139065fec4b7",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-git-commit.png",
-      "sha256": "c2250481cea3aaf48102ff7ba8aa7e06042324509ecf759695365b5ba5b0760f",
-      "revision": "cd7af90cffefa8ee19491847d05b81afe953f8e6",
-      "status": "review"
+      "sha256": "6c61c88880f0380c9e754a085a170fb52f0bc179188b1fd6a3fe29a0596e2c83",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-git-create-pr.png",
-      "sha256": "60b5235bd6b20952343451cef93dfb1a0a64217d6a9efbb67c4e17b1d68b0e89",
-      "revision": "cd7af90cffefa8ee19491847d05b81afe953f8e6",
-      "status": "review"
+      "sha256": "c721b3b44e01ed2e39ddcfa314a8b1109a35422d7d20358addd2a609099f80a4",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-git-file-window.png",
-      "sha256": "4cab7b84555bbf99b6d58ec55329d444a55f42e8178946fe8288736a8c3a537c",
-      "revision": "0b8b47d5c4d542b84f120f07eb6d5372caec039e",
-      "status": "review"
+      "sha256": "4fdc36669c1abdb0a1ae78b7ef813ff386d4180fb1b12a9d4367f3724e01aae1",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-git-file.png",
-      "sha256": "d1b7a0d82010ffc4551c816b20b9fdbb70dedf2fa8a8e3ac45051b735c08228f",
-      "revision": "cd7af90cffefa8ee19491847d05b81afe953f8e6",
-      "status": "review"
+      "sha256": "5e41d56bbd8255d11e28c1b9ce80f6c5254a753a1300d05110b3deaa83bb47da",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-git-history.png",
-      "sha256": "b0fd0d5ed9c709a86d63636283bbc607a30e527c41dde13e7d61bf8cfcead2b4",
-      "revision": "cd7af90cffefa8ee19491847d05b81afe953f8e6",
-      "status": "review"
+      "sha256": "00d81ac1639054863cdcb04c85405325e31a0685487a1f874e79e95061d58891",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-git-merge-ready.png",
-      "sha256": "bd009abf567276886928152058223472a52b8f02507507099a82901f1285443d",
-      "revision": "40dc4c60d7a4e67993751a87687940fe57dcd362",
-      "status": "review"
+      "sha256": "577d63fb79e7349c2369530b37ef515288abdb4b7c54b16a379ab87315a547d9",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-git-release-workflow.png",
-      "sha256": "c8cabf7ae2c0db4ec08bcd6e149349692f0f29dd1cdfeb671f646f611fa4a2c6",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "0f6c32bb25b0764e681c81edf25f9e93fd9137a1676789bc05fa1f9404320d09",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-git-remote.png",
-      "sha256": "7b4c7f99ab9468c5d1d110c5541911f67111ef1b67d0f50bd3cf922e9357d536",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "1a9f40e339be45c4cd7b9b4ace394e4d407705481f2087ba971c6cd1285b40ba",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-git-send.png",
-      "sha256": "5eaa273b1f633433012641ada52c7a8019e6c8501cc162d19b20eece7b6bf0e5",
-      "revision": "cd7af90cffefa8ee19491847d05b81afe953f8e6",
-      "status": "review"
+      "sha256": "76403fa0385fb72733d1566658848cea9d92b7218eaa57350d9a908522de82e8",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-git-unsaved.png",
-      "sha256": "d9bfc8bf95fde7785acfb46f5a9ac2fbad68534bdf7572e59d0c5010351564ab",
-      "revision": "cd7af90cffefa8ee19491847d05b81afe953f8e6",
-      "status": "review"
+      "sha256": "af97b4a931101e38081051490241060c8ac87b189d2216cf6709b927cb134ca9",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-open-folder.png",
-      "sha256": "8ea6bc44da39fec59056d6ec5481f4fda7f2d85f2354036147f6e6b2e5512810",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "5b6a0c8ca0f1d4fb7f36ee16edf1e553351e02ef3be2aa6578615eb2b18db556",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-pr-blocks.png",
-      "sha256": "ab1df07bd711886cffcfdb2f695cf641ed15a1ce4c6488682361627af5660d8b",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "d9f333351b8b53ae46efc2d5b30ba3f73894e88917bbea2f6eea94b57b6b1a81",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-pr-checks.png",
-      "sha256": "478b2ab121e5f6575ff616eee0b6c6232b5b16c9713eb6f39465a59ebf02c370",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "00848ce6414fe5f2bb098516202cef29bd90e8fc09e0cf16205a07d1f752d8d3",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-pr-commits.png",
-      "sha256": "640800962b7eb8714be4603eba0e76322cd024f824821e87d61b15e020303d46",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "1c9194c69a313fc910f415dc01635fd38354ee24745988f200fc3b31493be0d4",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-pr-files-tab.png",
-      "sha256": "b0a19cc65e3d3bf3bd9fa46ea895554a8e579264a721f595f7c0b556babe83d0",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "e0cffeaee9d7f9bf986305e5345e158755712017ba2071f79676403f00ea52d7",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-pr-overview.png",
-      "sha256": "48f3d32f77fa0a44863ccff69c799ef19dd391e3d040a6c485b18f4a2590f7a2",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "cf7c34230746f6150c439ea358d03948679916b71aba1dfbd87b92ed5bdbf838",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-project-file-external.png",
-      "sha256": "b25882abdf894f1735e8a8f604863ab729ca90cad09f96481800abcace86ec93",
-      "revision": "ad2d8d25c357a25ad5fc825f3c523b881649f1ac",
-      "status": "review"
+      "sha256": "9919bf9bc3296557f8881aa7544c18f4c3faa5764d66b617c41f14ac8ecec8e1",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-project-file-states.png",
-      "sha256": "189889e8da6abf9881891f310a748f0b36dbe20d5ac661b1553239a833eada90",
-      "revision": "ad2d8d25c357a25ad5fc825f3c523b881649f1ac",
-      "status": "review"
+      "sha256": "f5d7404da0646c4a793c7c138775d096c185a4d9ebd1a32b9d9fee9ff3168b27",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-project-file.png",
-      "sha256": "3edfe0c04b06594f14d00683a1baf04a9ac58050c180b6ac96b69ac45cca320b",
-      "revision": "ad2d8d25c357a25ad5fc825f3c523b881649f1ac",
-      "status": "review"
+      "sha256": "f6ac779c3d79ddb954d35b1bd0c34686e0fa31904643416fbbe15fd2c9bc48f9",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-project-folder.png",
-      "sha256": "fd40119611b3a377f5c4f5ce5eef42737881a4b0243c7c44f18542339ffca606",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "285f6ec2a0679eadaf42dd2b7be1d4a6728fecaa72ccf56f315c488f36d72e52",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "current-save-active-tab.png",
-      "sha256": "17691fb60bd21314163b9f91d86c3de7c656364c4f76523500dbd1c9345b8ed9",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "cc109489cc65aaea73b4c258938ab7f0c86942f9efb4e6f1ebaf0bb2867f79a3",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "data-inspector.png",
-      "sha256": "dc5cab04a8b329f8311ffbb52da027e7b51b83e04d04ad1cb5b5f2cdc7a7614d",
-      "revision": "9a14a0e5bcffc1a8b450df137fb906cffedc5355",
-      "status": "review"
+      "sha256": "2f4c8d4c2d7e1ac863e3eae98f0befc9013ebbb706ef761f6bd51509681a3650",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "debugger-tab-046.png",
-      "sha256": "a8913f371bb9c15474429b383dea2028fffd3c493035b3690e1343ae4f7b45a2",
-      "revision": "25655d487b20630f77f61cc2397991e25f9bbe55",
-      "status": "review"
+      "sha256": "1af684d50afe40856b9e5a87f2ad2b3d3665329d28ea055c74c5db0f98134a0c",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "edit-menu.png",
-      "sha256": "9741e900f64724e6c1395cad0517f29146e97e25d3e3c25b2c659fb13f49d989",
-      "revision": "f904c8746a0a91dea0f669c0c0c2eaa8958ac6c3",
-      "status": "review"
+      "sha256": "cb5fc84db131a2f9b0e168d74c6bdf53c67765c14c00fc3ad69b91bc1776add4",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "editor-guide-search.png",
-      "sha256": "0440741a31cc9833ce77bfff3507d6858deced8561db7c0e8c234626667a38ba",
-      "revision": "1558b6c8a70794cd8182ef3e4066f5b63ca68643",
-      "status": "review"
+      "sha256": "2fbcad7a4229f9d89fe745abfc025b83fcf9223a39b6d449ea0f636929eaf812",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "editor-guide-workspace.png",
-      "sha256": "c7b09029b319604d593e3dc2128ca3dcf3679849aa8a5b43e143eeb095cbbdbc",
-      "revision": "1558b6c8a70794cd8182ef3e4066f5b63ca68643",
-      "status": "review"
+      "sha256": "30422b073be368f2b40136a47b8936ace89aefdd1fcc3a2ee5c0f57fc40fc15e",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/block-context-menu.png",
-      "sha256": "5d76fb1e59136a731f38b0af308f4c0f478fcc82d888865a3fa1b8a9345179c3",
-      "revision": "27e2be8f73ed96ff47f2e16dca944e2c0a04f8b9",
-      "status": "review"
+      "sha256": "d737045dda14dce917936c74b5cdc6c2b09e2f4e6f20b6dbfc581c7305c77d3f",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/block-palette-editor.png",
-      "sha256": "0e30ef960b1c17229532962e7cbaa056be1a71438f43b12158b01c3546887979",
-      "revision": "aad0ca1f8102c01401f5a203f932685642992018",
-      "status": "review"
+      "sha256": "c292edec8f5a9dde29266765b516348daa2ba44cecf01d12ff2c361e68ca4489",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/call-graph-current.png",
-      "sha256": "6353a86461507341b4205fe3c2926a098d00eaa74d7dd82249221206a2d96948",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "d1e26edb5cc406faddc9ab0ff892acfcc17e52a5cb3b9aafaf46efc23cfaafeb",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/catalog-current.png",
-      "sha256": "8bbb1ca1370d88af3996e9428459306aa8c50508fb92802db3e12993a0171258",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "f34d7f3be92395c3942abab6915c188501e9ad529c6ed8b592f04fd489c42123",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/code-menu.png",
-      "sha256": "e773b872bb00e17007ba965d5a64d3f73ce41ca9168fecfccef9a59c6915664a",
-      "revision": "8309fc843e2921597d3f3b87eb44bfe792b5ee20",
-      "status": "review"
+      "sha256": "9c44154cdbd1daeb4a7ef2b62ad58915df1b6d438c15387c207f6223bc1490b1",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-git-blocks.png",
-      "sha256": "2845c81781204f443985cebc11df868fced8c52ffd63e755997711f2b0aa6c1a",
-      "revision": "cd7af90cffefa8ee19491847d05b81afe953f8e6",
-      "status": "review"
+      "sha256": "957a25395204539dcc813f56b03379cb61bf8358e10485c84c5ea929b7242c4b",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-git-commit.png",
-      "sha256": "8e6f36acff97a51a903d01b4de43f0b74d983138bf5d548159df4e422b03a388",
-      "revision": "cd7af90cffefa8ee19491847d05b81afe953f8e6",
-      "status": "review"
+      "sha256": "dd1b166082b509833267e721615e426692bcbe0134bc01e8734ebe1a4b11edfe",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-git-create-pr.png",
-      "sha256": "bfec5e50749b10b50a72d491b992eec26fb1634ef3707f472ab8571a8175b860",
-      "revision": "cd7af90cffefa8ee19491847d05b81afe953f8e6",
-      "status": "review"
+      "sha256": "56fd79cfd0a43cbe5a172721c3ff5e950f3bde696f7bfd548128b2aeacd2c0d8",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-git-file-window.png",
-      "sha256": "b62a1cbc4a65c4cef7d5a4de08ce120f500dc2583398248f137989734083c3f4",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "e73883b1b8f8511ee17dca0d1a56d0e95fe8494ef51b19dd74250e3281c87513",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-git-file.png",
-      "sha256": "8bceaabb8350143a43e53d729a0d7566d0157fb53545e5c6d4a2cb3ba0e2d569",
-      "revision": "cd7af90cffefa8ee19491847d05b81afe953f8e6",
-      "status": "review"
+      "sha256": "2bc373880d2ff74250c439124d873b0d29643b444e23326c2f7c66107ee92bc4",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-git-history.png",
-      "sha256": "733b8d92384306fc600eee576091a82823fce95ac7bf33a92ccef3755fba3ebb",
-      "revision": "cd7af90cffefa8ee19491847d05b81afe953f8e6",
-      "status": "review"
+      "sha256": "9d121adacca912c6c7fd9f8d678a4c151dc02b72e27550119f6f29f0d93debf2",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-git-merge-ready.png",
-      "sha256": "38f847999ece15c3f9a363dddf38ad03344b96705953dc54667fd9a5a8a35d4d",
-      "revision": "40dc4c60d7a4e67993751a87687940fe57dcd362",
-      "status": "review"
+      "sha256": "c20e24fa2ddc18c5718a01aab9d35c10a6d00c153a86ec57956167877001f205",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-git-release-workflow.png",
-      "sha256": "ea62a2298659f9029763d04318d72ecd6ad1f2da6d99a3dca75ad26841855a11",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "ea5981fdd99fae367563e06f086469d2b7ae7414bd0d2b7d3d025aa3d92d77c5",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-git-remote.png",
-      "sha256": "d92e261460bbf19549f8da6443e28a4a25e4cf9b3c5b01e491558ee654b0af4f",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "ff18979700b979c132befe24a67df9f0e3aa424ffd577cea8b9e9862f288cadf",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-git-send.png",
-      "sha256": "5708ff0a84486069c341dbeac7ce00fc78d076a999bb2cc735002f62a805eab8",
-      "revision": "cd7af90cffefa8ee19491847d05b81afe953f8e6",
-      "status": "review"
+      "sha256": "10d12e448ffde7494495b8b434ce5085b657721cc0d4fdb8569b17a2818e2e40",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-git-unsaved.png",
-      "sha256": "d9426570c32fd3d90b1e0706aa23d619599b74b2e8dec493207b7bd412619ebb",
-      "revision": "cd7af90cffefa8ee19491847d05b81afe953f8e6",
-      "status": "review"
+      "sha256": "299c02ee2a66e972ee2653c6ab5c6e4a513fe49488e32f88d9492c3ae5fef8ec",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-open-folder.png",
-      "sha256": "ebb76773a96f98852e3c67628781aabb019f45bd1facb718cb82454bfbc0a3e4",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "69d103b1d271acc0b3e3b7760351f9b82303e1240323d4fceef527961c3523ff",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-pr-blocks.png",
-      "sha256": "92dfa880a30dd9f03c7115a822ea9e239cc3cec1864788449f2bb916384a299e",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "932783846ebe005219a31def6171efde6a416bc5b4f883c1df145378bda2f6b7",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-pr-checks.png",
-      "sha256": "0045b84ed1c5d3049b32530827b60cef9c5ed81c0e968cb2922063ff918f60b5",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "a2ac088394c5b0ee69f7b310f142535ddee4db5fe21727f7fee6b4f6582574c9",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-pr-commits.png",
-      "sha256": "33fc29882321243886d3848a672533d022a10f98848896fbed7d4c560fc410fa",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "7910bed3650b4fae68fc35b7141b1dac6ab0f880c1a4f556503c7474e3f822fa",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-pr-files-tab.png",
-      "sha256": "4b53f9a7d148722db21cf8d3d40d80e93e3bc42a54246c92cad95828ae289610",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "2052ae5fb52490fd167b05cb75c5e9a5373bf9644bbb9a6b94f83907b3a95385",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-pr-overview.png",
-      "sha256": "4a6f079ffb05c59a1258d66f7195efc3c32055d8d874892602cec56799ad0bf1",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "5e43acb6b93ccdb5204d0d196b0dc8331cd35ee3d63e8dd85a2eaa40f43b4c97",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-project-file-external.png",
-      "sha256": "8699a9262c547598ad10509e4d2ed72933d9b3aaa23302d2f10251cb192922f2",
-      "revision": "ad2d8d25c357a25ad5fc825f3c523b881649f1ac",
-      "status": "review"
+      "sha256": "ab408dd6f5af082a92789d9f4cb0fe98db4ebd9ccc907391996fcdb356be9c7d",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-project-file-states.png",
-      "sha256": "1e62239657dfdb593174c5627e9f93710521a30d343b2be12f345e9244271ac9",
-      "revision": "ad2d8d25c357a25ad5fc825f3c523b881649f1ac",
-      "status": "review"
+      "sha256": "be51001899501ee2e0af2393fea1655bbe127b2ba940bf38ebaca03ae2f7aaed",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-project-file.png",
-      "sha256": "94482a02fed30b4b85c0dd22e82f148b085e95f17bc1d49776ac87391fbb0da9",
-      "revision": "ad2d8d25c357a25ad5fc825f3c523b881649f1ac",
-      "status": "review"
+      "sha256": "5382ae256cfbffe1da725bb1db04df15273584111e693307b5c1e5d5b0f996b1",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-project-folder.png",
-      "sha256": "c1e709ce50aede34242a2da7224db95bc28727ded347a5afbe953cb49eb4df94",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "0cfbac8693d4c77a575c4ec468b31713333739dde5d6974ccf99ec055640e57f",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/current-save-active-tab.png",
-      "sha256": "d25b5095b7bb90a244956b7cdf4f04a1ba3c6fb53fef1d27a45183a1db095bf9",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "a8aa7df18944d5fd49c4ce1eb5c7a4f216e1a4ce86f293d39f72bc89241459dc",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/edit-menu.png",
-      "sha256": "9f79a19ec9da1f7d78e2876f48d3d695247b38421f64f9eb7b34e6eff45a04f0",
-      "revision": "f904c8746a0a91dea0f669c0c0c2eaa8958ac6c3",
-      "status": "review"
+      "sha256": "ddd60003363cbd998d74615924e1330df05c1492625f7a86fcc982e5655075fd",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/export-dialog.png",
-      "sha256": "8936f895cb5cf7a4eb792768511843db1098ea57a0911bf97515938374003a93",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "811b99e6c562d613c2d583dca181bbfbf1cf268ddb5858926eae4b0ccfa88033",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/extensions-dialog.png",
-      "sha256": "a94b6302944ceb73fe396e5561096515f2c5bc2efbea804d1c1740dd73efcb1a",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "04b9b67fefc045a062e2b32f6024abf95b0c0ed43c806da39c436aeb4e449a27",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/form-dialog.png",
-      "sha256": "cf30149ce21ac7bdbe89507ee791a5250f14a6bb3560a7722226eee58e0a3ead",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "69b73489f56ee9bb8ed3465cda24f428574fe839f458b6622d9a92e3dda653b4",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/git-branch-workspace.png",
-      "sha256": "88628a418de383443e9920f53ae247dd96c8e7198de25191f3ac4bab34f876f0",
-      "revision": "cd7af90cffefa8ee19491847d05b81afe953f8e6",
-      "status": "review"
+      "sha256": "d85c19b8a49947e8c70ab5f04b3c35810e6204aedb863b680c6416e042f8bd45",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/layout-menu.png",
-      "sha256": "c2bd19f314a2b15c6b872d200e9e804abcd58630a527c4a7984693306b8ba4dd",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "995cf31ea62e493691086c372564998a8d04e7efb33dc63f8189bac1dcf2eecd",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/local-stage-workspace.png",
-      "sha256": "b9278671608c249d4a7dbff5e2d4e60e80feb432e7b8fda1d066339eca142e08",
-      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
-      "status": "review"
+      "sha256": "7ec88f9bf209e1e9e7e9ae4bd623bf5919a91cb9e3182222287589ca02c70885",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/media-panes.png",
-      "sha256": "c351af2344a1d2aa814517f9e0562d03aabc0bdf150c4d390f6628b67700f835",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "a8247be5938796bbc00e642f1ebf1fbc76844f48f888d471fff9ca2e4060d1d1",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/merge-plan-current.png",
-      "sha256": "88948ef134a25e33f53e06a70e1f3a786016722c716062f9a7439c02ea746f10",
-      "revision": "593a749d4c2868ec58b8d9b4da142234552b9e73",
-      "status": "review"
+      "sha256": "f38428ba6f5099065d1e4b694684f64af6cf78f07745f01ae8d4958945212ba5",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/messages-sprite.png",
-      "sha256": "735fd0ff9aae06839b9b0f9550d4dcb70f418b3533ca524acca9b7ce5bf92bce",
-      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
-      "status": "review"
+      "sha256": "c0f5c053b7a33532e15c3ab4241e750540a597e6619a737d902d59d33e0ef8b9",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/messages-stage.png",
-      "sha256": "b69e55615a53c326c8cba83481e16aa0038269ad5ce75bdc18085c5e5a16fbad",
-      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
-      "status": "review"
+      "sha256": "86ccfc68ad289056c1ee48bab842f7e5d7decda2ddc74f0dd274c8fdf0721b87",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/minimap-current.png",
-      "sha256": "472525d77aeb433f8620222f26fa65fd793b71be1a079c977a40ba6dcd512708",
-      "revision": "dbf1ba3f4a2ef316dd321090d32e411bec24c449",
-      "status": "review"
+      "sha256": "08328f97525e44ffeea3b8152fc80c80fb502243808855e3d35ad60b614dd81e",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/new-project-dialog.png",
-      "sha256": "e0f01893985dcbd1b7e965956a9f0c519750c28af33bddc990a7554f72a50321",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "049c576ba66fae6737b5a34ffa2cbe270562d282c2a50e06350c6141a025b256",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/open-remote-dialog.png",
-      "sha256": "5c975d93abe8f5f70a7ac5384c0b2a23ebf0412eb14e566771b637e720dea14a",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "4924193e79ca3ac75e7f64f343fe6064eeec4283e4936f5243c3006f0f0c060a",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/pair-start.png",
-      "sha256": "aa3431363f8cb1d6b27fbafc523f58e91a8ecef2b8dfcfa0bab19146f4cc15ca",
-      "revision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
-      "status": "review"
+      "sha256": "23fa2bcaad946ccf2611b88d5711a00c30f28ee042d0380358f08461d7822ca1",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/palette-menu.png",
-      "sha256": "10a092320524a4cb5cdeec2ca64feb78a80ed9a6d188ed9da28406c1394aa655",
-      "revision": "aad0ca1f8102c01401f5a203f932685642992018",
-      "status": "review"
+      "sha256": "2327e5803003197f22770f51eb67df2b7bbd9f65407e8eef8d2fef1b74629ada",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/palette-order-detail.png",
-      "sha256": "7dc44b9059bbdb049f8694dc0cbcf19048a6eea892f024e21660757c15147f7e",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "759dc12ffdb8b9b276f96b16eb3736344662637db3e58cad0c8e30f532db6452",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/palette-popout.png",
-      "sha256": "7d1d94481bf8cfdd526c7b6d742b085ca0c15868ab55640c5d80f23a53a82f9b",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "e8560a0c99ff1db9e5b6b22e9acda84425987116eb9944f02ffce0c2a313aff4",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/palette-resize-detail.png",
-      "sha256": "89ba503af9c004cc4cd92452b815840f8cb8f70c8cb5c2420b121a31d99d32fb",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "326acb7f57efc9eb3a859d97fc73dfa0f624673dfc07e31190c80b8cbe3d9671",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/palette-search.png",
-      "sha256": "9cc84e126d84a93f56337b6e8327f79dab66fe33b8cce04126e0944257702d16",
-      "revision": "fc9a8db6d61712f11d1129c0e6c9a321723fa18c",
-      "status": "review"
+      "sha256": "f732df0ff68b0f525c0ad759153013cce31595f5f80709963fd916ca55fd1011",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/panel-menu.png",
-      "sha256": "47c4ceea8c3b97b91a37a8afde73d8f22aeaa9be6deaea4196667575aa058841",
-      "revision": "aad0ca1f8102c01401f5a203f932685642992018",
-      "status": "review"
+      "sha256": "2b0ca82b50b9c20a8ebfc26663f696051b9b426c10e10eabd003239ee137e386",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/plus-menu.png",
-      "sha256": "7229ec60ee4ad0b3b08d6e47bc86a7fdc16879eb0cb456b833b288147a4b4175",
-      "revision": "23174d523a82ebfc27d07a93f90b90643489858e",
-      "status": "review"
+      "sha256": "cba29e3c19292e713ad6497ef0df8261f97f298a64d20fb27303c910192f6fe0",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/plus-workspace-current.png",
-      "sha256": "32eecdc56a10083ed27ebe9a5586366429b5ea987942e96d44f174e30866d975",
-      "revision": "dbf1ba3f4a2ef316dd321090d32e411bec24c449",
-      "status": "review"
+      "sha256": "cfa3d90b881a02b650ee452ee429ccf6d023f6181b3b7e000126cdf3cd87137f",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/project-data-dialog.png",
-      "sha256": "7d09323b8d9d1d324a6f3fd7c78505fbcf8b19744d5d494150f10f89b6a4adc3",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "24efe4e45ba35785d4745dbec48996f3109ed679478491ddc2c7a05ae6067e02",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/project-diagnostics-failure.png",
-      "sha256": "1105c9c161cf572189947dfe9c3041a307823707e17921ea9ebc42e5594a2d43",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "d63b41107a5fc05644b6ef4df428ab3751581cbc534c9d92b6934a9ce17e75d0",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/project-diagnostics.png",
-      "sha256": "21f9456ec1e3fbfa651b2ae1d4a615765fc120363b7c094e3e6c713e774fd344",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "de3901852a7cef613a8470d5387098e73a6141518a8c455a73b140a00c568f28",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/project-search-blocks.png",
-      "sha256": "dcd080beb765f8a54e9ec706c42da78fc824d9c8d609a933dae52c3a3a2ecae5",
-      "revision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
-      "status": "review"
+      "sha256": "2fb7428dbbec7b37fdfec5c23ddca5bbb3006a3f4f1291f2d3e8b2142537fa6b",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/project-uri-detail.png",
-      "sha256": "c6f0f531b3817b65a77babf252e9b05bbefa31445752f7ef2cd3792f188fb5ab",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "d917274a91cbc32ec03f809493ce1aa544a49f7972950f18a3d3a7c0ddbd9ac1",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/properties-current.png",
-      "sha256": "97c2a92dad97c856684ae18dde150af643750e38e44440c4fd7a16c20f09068a",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "4910db06dd068c6b4bbc88b75e65ebf89015d60588f7aecc3e788ed9adc2acae",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/properties-variables.png",
-      "sha256": "3d636331ca0c2899be03d0bb3cab8e622fd1412002ea7e79e1d57312593020d0",
-      "revision": "9a14a0e5bcffc1a8b450df137fb906cffedc5355",
-      "status": "review"
+      "sha256": "21ae0f587410bb0b2d688c43ea294961bafd34c4ba289cd75bc534c37f602c07",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/review-dialog.png",
-      "sha256": "527e2080a6fb6090ad69de8f3fb7c8701aef68878fb034d002b4f1f903fc1030",
-      "revision": "96106f13f8c408db37b1b90048f05d383d3c27ad",
-      "status": "review"
+      "sha256": "b6eaf9001b387296cffc5d61f04acaf91efbf48b8082bf821b08ea5c8b986c26",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/save-as-dialog.png",
-      "sha256": "b4a7ecf5733c95fbf53af4d2b95dba9ab49088f9cb6bff0804728a2c365d8167",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "3227b662dedac45ee5ef38f8f776b1c0080f7d533a6a816f4bca8b41907d0eeb",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/saved-copy-choice.png",
-      "sha256": "916947e14e698637b29c528b34b6149b759f97d9345468c7568a2df171152cd0",
-      "revision": "c3e7bbb5275b3b92fd2cd4c9608f9ec42a26861d",
-      "status": "review"
+      "sha256": "89839274cae230cd73547a3847b9df211a5b0761d0b3c5b07818b586f10fca9c",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/screen-recording.png",
-      "sha256": "19395ea8d4e7d42d9c6b9049b41768030bb2b44605d5851c1e98503d9babd913",
-      "revision": "602ab2b1d977e473e7cb26135b9753c8f1abcea1",
-      "status": "review"
+      "sha256": "fb9ac1f0e9999e500afd0b1e286ef763ee4d7ef5d5e3a4d3b1277c158ee6bbfb",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/sprite-context-menu.png",
-      "sha256": "19050c2177c92ceae34dbb598c914dcab6922b221f3def9a0120e6cc9687d42b",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "37b91fd414c1f7d70320b3a6bf66d9901a32f21741ab70f3e9f524d30d607df3",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/sprite-divider.png",
-      "sha256": "63055f90e7d9f68041cbe450fe98747d94430fcac3763242da1559c533c78228",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "df2ada8107ba98917902f5b91dfe92c20c001cb414ecb3fd26046cbd28109230",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/sprite-functions.png",
-      "sha256": "6b7fd55ecca0b946918cade3f9bfabe53660f1142b6bb5a9f20e52d11c1ca3a8",
-      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
-      "status": "review"
+      "sha256": "115d49fbdcde8470d4cdaf5cae24833bb4c7d7605bcf139ad84efed914829fe5",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/sprite-list-window.png",
-      "sha256": "92b2834f1603a26c6f7cecf856da7f2956ff4e60559aded948d5b227e3adcd1e",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "fd65b02648c20dd8bdb9841b9d7e21fa761a92577bdfccc4606b458c0ff46145",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/sprite-search.png",
-      "sha256": "8e6c51f388b3fe17c41677524f2fd4858d94682af0f835ec05daa0829e19e2cf",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "6e030f499c3c713150b2115c9995b40ab749129470b637744e7d82bfea71d195",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/stage-menu-current.png",
-      "sha256": "896d9ad5110d967706223a39f3e5fff2a7fea2f56356913227a5f7c7af9ef929",
-      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
-      "status": "review"
+      "sha256": "1777ff8c1acb4ad8f82c70d4cf0ebeddb83aec3c19a9ef07fb26f8ee3e63b9cf",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/stage-settings-current.png",
-      "sha256": "a4649de072f7fe8144258ba37973f4d1b6459aa67d0a57268b1ea5a2d72df63f",
-      "revision": "593a749d4c2868ec58b8d9b4da142234552b9e73",
-      "status": "review"
+      "sha256": "3eef4fb7bdfe2d2d8ae00160941be642514679ca446027bff3d4edc5098f1d46",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/stage-tab.png",
-      "sha256": "d89724696d5b499b217aceb359c60ba254d1c51aa578274eafa854ca7da25be9",
-      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
-      "status": "review"
+      "sha256": "9da356e2e731db70185f28af27fee41bc7b850187c8d8a0f1fefcf31b02ed201",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/validation-dialog.png",
-      "sha256": "57ae4c695a9f17303daabf2f8b9a2ada5b3bf5fa073c9675ba22c6bb34584876",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "8de76ad2dae29326341ec681c1e686027a06080498c3a15070daef236c75885d",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/workspace-context-menu.png",
-      "sha256": "cc3869fa80575d5930ecf001b5dc29d33769f285a80068f280043a111935be52",
-      "revision": "27e2be8f73ed96ff47f2e16dca944e2c0a04f8b9",
-      "status": "review"
+      "sha256": "51857c84996145cd9c525baa0910726cd1b3bcc57bfeb2ca9d40cea8cfd51420",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "en/zn-layout.png",
-      "sha256": "7722e38a7505fd0444825d73240b7a11508db5c947f2bd310e07e841f45a736d",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "c6b79ab3eb247297124e0cec3281b3aa45d01eb9cb56ec49cf4c6ec1d40ee13d",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "export-dialog.png",
-      "sha256": "a3e9eacc204a6f964a35002a7502bb1881a90ab13e35d5835c51ec3b10a6cd45",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "0f5b169479fa9d17bfea564cfb12f3de23d032d6df587060d9aa1c9430baddb6",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "extensions-dialog.png",
-      "sha256": "c84058cd630e6810c41cce5651d5c9ff010b61286f9023aac123dc5835729759",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "384d7017c36341317e8fb28f110c4e4f01aaf7fb72cdc5e4ca81d9cf4a29f1db",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "form-dialog.png",
-      "sha256": "f39187534ca3c6fe326ab3495054b56abca7bc892c34f1b7a69a4bc391948da6",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "a0124541ea26e8fce820d69fe3010cf6717149c11d6782e37c77675e65cfb1b0",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "git-branch-workspace.png",
-      "sha256": "a9da07573f5039534a701428d3cff678a3f702640356c1f6b3f60aa7ba0c3f07",
-      "revision": "cd7af90cffefa8ee19491847d05b81afe953f8e6",
-      "status": "review"
+      "sha256": "a36aa90c19e3025041d41d0c4e4a9d76406b2c60600c10c8e047b896fe38b2e3",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "github-files-changed.png",
@@ -8113,9 +8092,9 @@
     },
     {
       "file": "layout-menu.png",
-      "sha256": "50e97678a3ffb1f5ca6b8f723eb0ce47fc7976390ffb1dc65e67e2ffa42ca434",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "c98b462a51b163d88bd37fb831062075fa71bdb1a1821030b18d8cdf3034b874",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "local-media-panes.png",
@@ -8125,243 +8104,243 @@
     },
     {
       "file": "local-stage-workspace.png",
-      "sha256": "457f02b41df14343643c7c8b2a3294810726815a74bc832c0c5a5e367fefcc22",
-      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
-      "status": "review"
+      "sha256": "4acd9e3f68e0b845773c2cf365795ac106d6261179a41e2e1d0e977351b95b42",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "media-panes.png",
-      "sha256": "3449701f70391be0c8376837796fb07f953e00563401daa39cfe6c3798a7d8ca",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "82e5049580d007fd240f3c8f326b0df89b690f3dd96fc687c97cce3394d1447a",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "merge-plan-current.png",
-      "sha256": "ba55fe007f4c9433d47f20da4350ac8c8c685268fad22f4816105db371cdfa70",
-      "revision": "593a749d4c2868ec58b8d9b4da142234552b9e73",
-      "status": "review"
+      "sha256": "bc3127d76679e20b7c0c28142e2b1c35d1293690da9b452721efa2c88900976f",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "messages-sprite.png",
-      "sha256": "5c92dbfb48859fb890ce02525eb5d70930ededd84bf97248cebc128abe00eeab",
-      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
-      "status": "review"
+      "sha256": "ce1b0a326a8a4455969a1eb84a8e75c9461b09c65d34b838d67f87318bc3c72c",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "messages-stage.png",
-      "sha256": "a656b06ccce3c2c91437ea1753e0fe7c2635c9bf9b36366eba7ac89b23c84311",
-      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
-      "status": "review"
+      "sha256": "92e3f11abb9559ad01dc60cb449437d99461b9b2bff2e4bd241cbb76ed6cbc5d",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "minimap-current.png",
-      "sha256": "2973ea7639af898365b69c030f122091c49a7e70794a58b27e48593ef2b00dbd",
-      "revision": "dbf1ba3f4a2ef316dd321090d32e411bec24c449",
-      "status": "review"
+      "sha256": "b329f94446fd4519d431b3167ef9506d5df5db1779172544158ddb2cec9bb11b",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "new-project-dialog.png",
-      "sha256": "0ad40526fbfe94dc08c9a55b2a6eec29a97165109c8b291a0272e465e6727e00",
-      "revision": "0b8b47d5c4d542b84f120f07eb6d5372caec039e",
-      "status": "review"
+      "sha256": "01c9098dfb2b02761ca476fdd6ea47f68e21c32d34ac155c9266e4f74c7b75ab",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "open-remote-dialog.png",
-      "sha256": "03383ce6232610e7c0f5098a70cd2b0566c453906a3462478e2ab15b971325d1",
-      "revision": "0b8b47d5c4d542b84f120f07eb6d5372caec039e",
-      "status": "review"
+      "sha256": "372c372f6db9a6343e0337307e20fbf1edae47b215e4260e9b866cb506600b4e",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "pair-start.png",
       "sha256": "f1331ade30b60c892c4d993afcc80291b49dddb4ce939b1b03ffc38f21c49bad",
-      "revision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
-      "status": "review"
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "palette-menu.png",
-      "sha256": "3c8d012b31b30ab6dde66b092024b5cf6f4a479d5bc5ec496a7d20fdee1dc95b",
-      "revision": "aad0ca1f8102c01401f5a203f932685642992018",
-      "status": "review"
+      "sha256": "028e0ef756aabd2187d2c46f598abc3ca0a489b5dea62df16a2539d8506547eb",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "palette-order-detail.png",
-      "sha256": "152144b3cb6c4abe77e000785b6559e3c808f12dee7e7bbc9a6ac736d4d25720",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "630aff7413a1af182756affd579236b2eac6d9209daf99299d63759acb494e8e",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "palette-popout.png",
-      "sha256": "dfc3edaae5d033524845b4270f0787045008a1de8d3ed1d3d0cfacffe05fdcf5",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "6169b3a4dfd29b080d13fdc5c33d07780b07c8dbb751e63e453b347e04abb23b",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "palette-resize-detail.png",
-      "sha256": "42dfa9a88f562dc3af8106c151041f3fbddf760870eb7a805316435167e9918a",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "8f2ba73a2d171e719ca51ea00fa4b14e67a86ce4c1abee687d590d762877d02f",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "palette-search.png",
-      "sha256": "a61c5c7043df1993743fa155a7209b8432e9da00a1f3f6afadd0616a7b7fb74b",
-      "revision": "fc9a8db6d61712f11d1129c0e6c9a321723fa18c",
-      "status": "review"
+      "sha256": "5293985900eff82b1cd70fabe853e74a519e10de80722090e0c4ec0a489e7e20",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "panel-menu.png",
-      "sha256": "a7c8372e9aa5c7cc9fc9eb788b6e213483a5e8513f92079fa95ef5ae933c789c",
-      "revision": "aad0ca1f8102c01401f5a203f932685642992018",
-      "status": "review"
+      "sha256": "10cf2a25ffc4070f587637c86a2ae934f9a3862243cf9d63b3fa33138a831d53",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "plus-menu.png",
-      "sha256": "ee54b63b311feaef3e7386df8b9d07c2bb761f344ff56a0ac5824249b6040b32",
-      "revision": "23174d523a82ebfc27d07a93f90b90643489858e",
-      "status": "review"
+      "sha256": "addae000ddf20f5fcae51c8c69a02273baac2ed7227ae835a1dda7f0c6d50834",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "plus-workspace-current.png",
-      "sha256": "3922df11c469eeadaf7d20b5cb5d62028029670b1955cf23e7886a88414a7daf",
-      "revision": "dbf1ba3f4a2ef316dd321090d32e411bec24c449",
-      "status": "review"
+      "sha256": "43e8c3157fba95216e0eb11f457d7949f613aa25ba7b8b8d5f2ff69baa2769c7",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "project-data-dialog.png",
-      "sha256": "a707db1f5de66fb65adbdf7dc590e28418880017583666f4128478a0e4c5761d",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "eadeb7c6074e4884d72489bd52199dc40e6025aaf8e9b89a75cc68ca8a6429e0",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "project-diagnostics-failure.png",
-      "sha256": "217de0aa221d8dad22f01e11eae543f24583acbd50810466e68db1fb2ff09d95",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "8898d2d8d24efcdc077221865da7cbe5427e793e6c8543f04f5697d01108570e",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "project-diagnostics.png",
-      "sha256": "8d490f2fa95871bb0c42e3f05c223e188e4bf16d3c419bdc2f2d3a50b7d7b2d9",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "b51923a4128c0b6370ebdb9547d4414938c47c148b963cdc213f3fecadfb2ba0",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "project-search-blocks.png",
-      "sha256": "3f5fd3503146d69138787b6c033d8ded97f88c89a63d7da924361c620a6baf40",
-      "revision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
-      "status": "review"
+      "sha256": "94a3725c2be15d17c3f71cd014ae71eec1b8be165dc92c063d06110acec77b25",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "project-uri-detail.png",
-      "sha256": "e1f8334c7bd6daae26754793ab49092a21a9a625376ffee13e86ecca40abbf85",
-      "revision": "0b8b47d5c4d542b84f120f07eb6d5372caec039e",
-      "status": "review"
+      "sha256": "2d576f30a2e6cd3061e88f905eb53c9a9df403d924dc37c02a46fa20c64dabe2",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "properties-current.png",
-      "sha256": "c12b1a76bdf515ea9b945cea59453543355c0fee3dfe1078a82b8ad76342dece",
-      "revision": "0b8b47d5c4d542b84f120f07eb6d5372caec039e",
-      "status": "review"
+      "sha256": "b4a483fe8fb7163bd2bbf8dcf192d83cfa528d919c9478cbbbeec2b9168fecd1",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "properties-variables.png",
-      "sha256": "b9694bc41d8218d4373b5ca26aa2ae2a396e3ce4dc05b407da7ee3c52e2b5fec",
-      "revision": "9a14a0e5bcffc1a8b450df137fb906cffedc5355",
-      "status": "review"
+      "sha256": "66c31cc05e4eb1d85c5441d379e13109650fa105b363e1167caea171c44eece1",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "review-dialog.png",
-      "sha256": "41b52df2d43f5206eb4895667b29afafdd4ba11bdf81e1afb1cf8ee72a0c94e6",
-      "revision": "96106f13f8c408db37b1b90048f05d383d3c27ad",
-      "status": "review"
+      "sha256": "df02357d0641eb5ba97ec832bf5f671b1cb7c6dfd37b1166ed925e9ebd0239cb",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "save-as-dialog.png",
-      "sha256": "d63a2a6e3e8de6100d837ea4e63e37624d19bfde1081f1555950b4399627c005",
-      "revision": "0b8b47d5c4d542b84f120f07eb6d5372caec039e",
-      "status": "review"
+      "sha256": "4c847f659674267d31cc4ec2e983aab1f37603ad582fa5a41173cd35619ef30f",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "saved-copy-choice.png",
-      "sha256": "a08087461a17377c7fd097d576c265953dab59a361158417aa1d21d75217a632",
-      "revision": "c3e7bbb5275b3b92fd2cd4c9608f9ec42a26861d",
-      "status": "review"
+      "sha256": "8e04961e6391abceaae50ddce19a3a188549bb1f951485c089fe7ae0c9c87b26",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "screen-recording.png",
-      "sha256": "5911d2c5fb7137b14054b71ecc81c177dbe17fe18586f1ffaebbd2cfb7f5c2bc",
-      "revision": "602ab2b1d977e473e7cb26135b9753c8f1abcea1",
-      "status": "review"
+      "sha256": "c93a0e06f3a7367ebccc057f35255acd3f333d98aee47b81232cb5e9a84fc417",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "sprite-context-menu.png",
-      "sha256": "f721b6b9d28d96e13531f8117c30dba663aa75126f27fd7b3c826756bbeb1187",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "1710c65cbdc7c5757b4b4a7f16782ceafc5a6aa98cbd7cf3c8a38ce3140377b6",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "sprite-divider.png",
-      "sha256": "ca3f779ce5fd2ecf273b6e6adaea319a864ead514c377648de136de97d3b44e3",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "05c77a9a202bb990d40cce2283ae926576ee56f643fa13c6d5e8d95c392d2724",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "sprite-functions.png",
-      "sha256": "27d4a07738dbede5d26d900cfcc976b512fd1b2dbfc2a404dfcdeccee120a921",
-      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
-      "status": "review"
+      "sha256": "379c64447efa762f1858e2b18adce0cb3d69eaed1772d3ea616a3c2bbaed45e5",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "sprite-list-window.png",
-      "sha256": "d1fcb2e1e96a0dccd1f0584d059efdcad8c58b017f8113ed0d7dd48cc1d47306",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "ed97740a4ed1449b0e502526493930a1da7235cf3d13d8eeb0630488ea5c235f",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "sprite-search.png",
-      "sha256": "3b585f4e3f31511d70f0a41ac1fd91d5e421f8b768d5d6515c9f82598b842f1b",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "6cd79f18574e6c3f69c6ca5f3034af88ca69ce5fb5d9b81a83d5d00fd6ddafb6",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "stage-menu-current.png",
-      "sha256": "f1a28e68ebd5ca5de4f4ca1a70a1ccaaa2e5f843672911fc6825807e46a24de3",
-      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
-      "status": "review"
+      "sha256": "5608b57aa9d01e627dc5577bc788a0281df9f2d186922a6f4479402354937cf3",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "stage-settings-current.png",
-      "sha256": "b33fc35968dd5fdd9dfb7d8be6ed84dd297ab91e05e48771fbe80dd8102ed7e3",
-      "revision": "593a749d4c2868ec58b8d9b4da142234552b9e73",
-      "status": "review"
+      "sha256": "f07d0c9346cb51f9e2a53b80908bc92e652ba85ac2bb77977c0604833276f5f5",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "stage-tab.png",
-      "sha256": "7a28af7c04b7b17c7b587f3ffbff4ebe238f5d6c2937bda877a2cf1730233ac1",
-      "revision": "b0a3a634d43956eddcf9be5986c11a5fd2bbfeea",
-      "status": "review"
+      "sha256": "2aeefeede46457bb91b31cc6a7d64fbcc23648f421b55a85145f0b455d4feca2",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "validation-dialog.png",
-      "sha256": "3c5645779d4eed008796cf38d665240ae3c883c524de513a0e1f71ce0fabd255",
-      "revision": "f98acb6a4c73c245174d5da2abe1e6cec3f2c3e4",
-      "status": "review"
+      "sha256": "b2708bfd4cdd6d73770de91378f73e631efce8f2e6c170d32efc1ffb6a3b36df",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "variable-panel.png",
-      "sha256": "f9aff51b9256d2e9c9811701a3aca04f4e95463800d7c260f80176ed571053f7",
-      "revision": "aad0ca1f8102c01401f5a203f932685642992018",
-      "status": "review"
+      "sha256": "296871142d5c21634de4d55642d9fc3140f8ec99184e84da7e48d43f09691bdd",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "workspace-context-menu.png",
-      "sha256": "648bb79d5e20f49ec9bd8459db5b026a1a175dd82fc7d016fb21611bbcb282ed",
-      "revision": "27e2be8f73ed96ff47f2e16dca944e2c0a04f8b9",
-      "status": "review"
+      "sha256": "20240ce1a3c71f24880b3fcdb560f862c57fe7aa50374e9ebd903eeed64adec8",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     },
     {
       "file": "zn-layout.png",
-      "sha256": "6d3c0ec2c327b3039886aecf3ef8f1245b591b0b7d68faa37c0d81713c975205",
-      "revision": "00b8bac03b6da7442ab956a00dc90f6b24a28545",
-      "status": "review"
+      "sha256": "2c92730f572e83d212ef97716863cad2be4227863f06287d8b328f46d9b3f944",
+      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "matched"
     }
   ]
 }

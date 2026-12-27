@@ -57,7 +57,7 @@
 </ol>
 </nav>
 
-<p class="guide-note">The figures show the full screen of the editor and of GitHub. The editor figures in 12.4 to 12.8 are as of December 25, 2026, and the others as of November 14, 2026. In the figures in 12.9, "Commit" appears under its earlier name, "Commit saved changes". The merge status figure was captured with a simulated connection for testing, in the Japanese UI. Select an image to open it at full size.</p>
+<p class="guide-note">The figures show the full screen of the editor and of GitHub. The editor screenshots were captured on December 27, 2026. The merge status figure was captured with a simulated connection for testing, in both languages. Select an image to open it at full size.</p>
 <section id="migrate">
 
 <h2>12.1 Put your project on GitHub</h2>
@@ -143,7 +143,7 @@
 <p>Before you create a branch, bring your local <code>main</code> up to date with GitHub (pull in <a href="#push">12.7</a>). Then create a branch in the editor.</p>
 <ol><li>Choose "File" → "Open from Another Location" → "Open Folder…" and select the root folder of the repository. The project opens and Git is bound.</li><li>Stop the project, save all edits, and commit the changes you need. You cannot switch branches while there are unsaved edits or uncommitted changes.</li><li>Click the branch button in the menu bar, choose "New Branch…", and in "New branch name" enter a name that shows the issue number and what it is about (for example <code>12-cat-walk</code>). Check "Switch to it" and click "Create Branch".</li></ol>
 <figure>
-<a href="../images/en/git-branch-workspace.png"><img src="../images/en/git-branch-workspace.png" width="1440" height="960" alt="The branch menu at the upper right of the editor, with the current branch 12-cat-walk checked, main to switch to, and New Branch…." loading="lazy"></a>
+<a href="../images/en/git-branch-workspace.png"><img src="../images/en/git-branch-workspace.png" width="1440" height="960" alt="The branch menu marks 12-neko-walk as current and lists main and New branch." loading="lazy"></a>
 <figcaption>Clicking the branch name in the menu bar lists the current branch (checked) and the branches you can switch to. Create a branch with "New Branch…".</figcaption>
 </figure>
 <p>To branch off from an earlier commit, choose "⋯" → "Create branch here…" on the commit in "Git history".</p>
@@ -173,8 +173,8 @@
 <li>Select the commit you made in "Git history" at the top left to check the changes it contains.</li>
 </ol>
 <figure>
-<a href="../images/en/current-git-commit.png"><img src="../images/en/current-git-commit.png" width="1440" height="960" alt="Commit in Local Git. The diff of the Cat&#39;s code is open, the code and other settings are checked, and a commit message is entered." loading="lazy"></a>
-<figcaption>The Cat's code is checked and a commit message is entered in the box on the right. "Other settings" is selected with it because it is stored in the same project.source.json. Changes such as README.md stay in your working folder.</figcaption>
+<a href="../images/en/current-git-commit.png"><img src="../images/en/current-git-commit.png" width="1440" height="960" alt="The Cat script is selected, the block diff is open and the commit message is filled in." loading="lazy"></a>
+<figcaption>The Cat's code is checked and a commit message is entered in the box on the right. Changes such as README.md stay in your working folder.</figcaption>
 </figure>
 <h3 id="commit-author">Set the commit author</h3>
 <p>The <a href="../pair/index.en.html#accounts">selected solo account</a> or the <a href="../pair/index.en.html#commit">confirmed pair representative</a> takes precedence. Changing the Git configuration alone does not change that selection.</p>
@@ -202,7 +202,7 @@ git config --local user.email "you@example.com"</code></pre>
 <ol><li>Open "Connect to GitHub…" above the history graph in "Git history" or on the first line of Local Git. Confirm the target, click "Connect", and then click "Open GitHub authorization". Follow the instructions to authenticate on GitHub.</li><li>After connecting, open "Send to GitHub", check "Unsent commits", and click "Send to GitHub (push)". The editor never force-pushes.</li><li>To bring in changes from GitHub, use "Get latest information (fetch)" and "Apply incoming changes (pull)" at the upper right. Pull runs only when a fast-forward is possible; afterwards, reopen the project with "Reload Project".</li></ol>
 <p>Before connecting, <a href="../git/#connection-methods">install</a> the GitHub App used by the editor's connection target on the repository and grant it write access. For a public repository, “Connected” can appear even when these are missing. In that case, sending fails with <code>FORBIDDEN</code>.</p>
 <figure>
-<a href="../images/en/current-git-send.png"><img src="../images/en/current-git-send.png" width="1440" height="960" alt="Send to GitHub in Local Git. Three commits are at the top, unsent commits are on the left, and the destination branch 12-cat-walk and the Send to GitHub (push) button are on the right." loading="lazy"></a>
+<a href="../images/en/current-git-send.png"><img src="../images/en/current-git-send.png" width="1440" height="960" alt="Send to GitHub shows three commits and the destination before connecting to GitHub." loading="lazy"></a>
 <figcaption>"Send to GitHub" before connecting. Connect with "Connect to GitHub…" and click "Get latest information (fetch)" to list the unsent commits on the left.</figcaption>
 </figure>
 <h3 id="push-without-connection">Without a connection</h3>
@@ -219,7 +219,7 @@ git config --local user.email "you@example.com"</code></pre>
 
 <p>If you are connected to GitHub, first push the working branch from "Send to GitHub". In "Create PR" in Local Git, choose the "Base branch" and check "Commits in this PR", which lists every commit on the working branch that the base does not contain. Fill in "PR title" and "PR description", review the content with "Review PR details", and then click "Create PR". The editor uses a dedicated PR branch with the same history as the working branch. Without a connection, "Connect to GitHub with write access to create a PR." is shown, so create the PR on GitHub.</p>
 <figure>
-<a href="../images/en/current-git-create-pr.png"><img src="../images/en/current-git-create-pr.png" width="1440" height="960" alt="Create PR in Local Git. The commits in the PR are on the left, and the base branch, PR title, PR description, and the Review PR details button are on the right." loading="lazy"></a>
+<a href="../images/en/current-git-create-pr.png"><img src="../images/en/current-git-create-pr.png" width="1440" height="960" alt="The Create PR view shows the base branch, title and description before connecting to GitHub." loading="lazy"></a>
 <figcaption>"Create PR" before connecting to GitHub. Connect with write access to fill in the fields on the right.</figcaption>
 </figure>
 <h3>Create a PR on GitHub</h3>
@@ -251,10 +251,10 @@ git config --local user.email "you@example.com"</code></pre>
 <figcaption>The same public PR #219 opened in "Files changed" on GitHub (signed out; same image as the Japanese guide). The file list on the left jumps to each diff, and "Checks" at the top leads to the check results.</figcaption>
 </figure>
 <h3>Merge in the editor</h3>
-<p>Check the CI results in the "Merge" list and select the PR. With a GitHub connection that has write access, once the required checks and reviews pass, a green "Squash and merge" appears at the top right of the merge status card in "Overview". Clicking it opens a dialog to confirm the base branch and the commits. The editor merges only with squash merge. To read the PR's diff, CI, and mergeability again, click "Reload PR information from GitHub" next to the PR title.</p>
+<p>Check the CI results in the "Merge" list and select the PR. With a GitHub connection that has write access, once the required checks and reviews pass, a green "Squash and merge" appears in the Merge conditions and action pane on the right. Clicking it opens a dialog to confirm the base branch and the commits. The editor merges only with squash merge. To read the PR's diff, CI, and mergeability again, click "Reload PR information from GitHub" in the same pane.</p>
 <figure>
-<a href="../images/en/current-git-merge-ready.png"><img src="../images/en/current-git-merge-ready.png" width="1440" height="1220" alt="Merge in Local Git. The project folder and a PR that passed CI are on the left, the Overview tab and merge status are on the right, and a green merge button is at the top right of the card." loading="lazy"></a>
-<figcaption>A test PR whose CI succeeded, with a simulated GitHub connection. The merge status card in "Overview" shows the CI and review status, and you can merge with the button at the top right.</figcaption>
+<a href="../images/en/current-git-merge-ready.png"><img src="../images/en/current-git-merge-ready.png" width="1440" height="1220" alt="Simulated PR #42 with CI passed and the green Squash and merge button in the Merge conditions and action pane." loading="lazy"></a>
+<figcaption>A test PR whose CI succeeded, with a simulated GitHub connection. The Merge conditions and action pane on the right shows the CI and review status.</figcaption>
 </figure>
 <h3>Merge on GitHub</h3>
 <p>When the required checks such as "Check project" and the review are done, confirm the target branch and the latest diff, and merge with a method GitHub offers. "Squash and merge" combines the changes into one commit. After merging, you can delete the working branch you no longer need with "Delete branch" on the PR page.</p>
@@ -277,8 +277,8 @@ git config --local user.email "you@example.com"</code></pre>
 <li><strong>GitHub Pages.</strong> "Export HTML with Packager" generates a single HTML file. With "Open Pages publishing settings", check that the source is "Deploy from a branch", and check that branch and folder. If you are connected to GitHub, return to the editor, click "Load publishing branches", and choose the branch, folder (<code>/</code> or <code>/docs</code>), and HTML. Clicking "Send HTML to GitHub" sends a commit that updates only <code>index.html</code> in the chosen location. Without a connection, upload it on GitHub with "Add files on GitHub". You can check the deployment status in GitHub's Pages settings. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub's guide to the publishing source</a></li>
 </ul>
 <figure>
-<a href="../images/en/current-git-release-workflow.png"><img src="../images/en/current-git-release-workflow.png" width="1440" height="960" alt="The Release dialog lists publishing an npm package, creating a GitHub revision tag, and publishing HTML to GitHub Pages. v1.0.0 is entered as the tag name, and the command to send the tag is shown." loading="lazy"></a>
-<figcaption>"Releases…" opened without connecting to GitHub, with a tag name entered. Because push is not allowed, the command to send the tag and the "Add files on GitHub" link are shown.</figcaption>
+<a href="../images/en/current-git-release-workflow.png"><img src="../images/en/current-git-release-workflow.png" width="1440" height="960" alt="The Releases dialog lists npm packaging, a GitHub revision tag and HTML publication to GitHub Pages." loading="lazy"></a>
+<figcaption>The Releases dialog before connecting to GitHub shows a tag name field and a link to add files on GitHub.</figcaption>
 </figure>
 <h3>Distribute the project with GitHub Releases</h3>
 <ol><li>In the editor, choose "Open GitHub Releases" in "File" → "Export and Publish" → "Releases…" to open the list of releases on GitHub. Click "Draft a new release".</li><li>In "Choose a tag", select the tag on the commit to publish (for example <code>v1.0.0</code>). To create the tag here, enter a name, choose "Create new tag on publish", and specify the target branch.</li><li>Click "Generate release notes" to fill in the list of merged pull requests. Add notes for players.</li><li>Click "Publish release". From the command line, you can create it with <code>gh release create v1.0.0 --generate-notes</code>.</li></ol>

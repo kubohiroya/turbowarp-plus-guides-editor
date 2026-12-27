@@ -61,7 +61,7 @@
 <tr><th scope="row">Show in the drawer</th><td>A drawer at the right edge of the screen</td><td>Showing it over the code area and closing it when you no longer need it</td></tr>
 </tbody></table></div>
 <p>While the Run view is shown, "Open run view" and "▾" cannot be pressed. They become available again when you close or hide the drawer. To change where it is shown or switch to full screen, use "Run view display" on the open Run view (<a href="#stage-menu">The Run view display menu</a>).</p>
-<figure class="guide-detail"><a href="../images/en/stage-menu-current.png"><img src="../images/en/stage-menu-current.png" width="720" height="220" alt="The Git button, the Open run view button with its ▾, and the Record button on the right of the menu bar. The menu opened from ▾ lists Show in a separate window, Show in a tab and Show in the drawer." loading="lazy"></a><figcaption>"Run view opening options", opened from the "▾" next to "Open run view".</figcaption></figure>
+<figure class="guide-detail"><a href="../images/en/stage-menu-current.png"><img src="../images/en/stage-menu-current.png" width="720" height="280" alt="The arrow beside Open run view offers display options, stage settings, device preview and the test run view." loading="lazy"></a><figcaption>"Run view opening options", opened from the "▾" next to "Open run view".</figcaption></figure>
 
 </section>
 
@@ -80,11 +80,11 @@
 
 <h2>4.3 The Run view display menu</h2>
 
-<p>From "Run view display" at the top right of the open Run view, you can change where the Run view is and switch to full screen. The items depend on where the Run view is open.</p>
+<p>From "Run view display" ("Editor panel layout" in a tab) at the top right of the Run view, you can change where the Run view is and switch to full screen. The items depend on where the Run view is open.</p>
 <div class="table-scroll" role="region" aria-label="Run view display menu items" tabindex="0">
 <table><caption>Run view display menu items</caption><thead><tr><th scope="col">Open in</th><th scope="col">Items</th></tr></thead><tbody>
 <tr><th scope="row">Drawer</th><td>"Show in a separate window", "Show in a tab", "Automatically hide the drawer" ("Keep the drawer open" when it is set to hide automatically), "Enter full screen mode", "Close the drawer"</td></tr>
-<tr><th scope="row">Tab</th><td>"Show in a separate window", "Show in a tab" (checked and unavailable), "Show in the drawer", "Enter full screen mode", "Close the tab"</td></tr>
+<tr><th scope="row">Tab</th><td>"Show in a separate window", "Show in a tab" (checked and unavailable), "Show in the drawer", "Enter full screen mode". Use × next to the tab name to close it.</td></tr>
 <tr><th scope="row">Separate window</th><td>"Enter full screen mode", "Return to the editor"</td></tr>
 </tbody></table></div>
 <ul><li>"Enter full screen mode": Shows only the Run view, filling the screen. While in full screen, "Exit full screen mode" in the same menu returns to normal.</li><li>"Show in a separate window", "Show in a tab", "Show in the drawer": Move the Run view to another place (<a href="#dock">Move the Run view into the workspace or a separate window</a>).</li></ul>
@@ -101,7 +101,7 @@
 <p>A Run view opened in the drawer or a tab can be moved with "Run view display". To place it next to your code, choose "Show in a tab". A "Run view" tab opens in the workspace, and you can drag the divider to adjust its size. A Run view in a tab is scaled up or down to fit the width of its pane. To move it back to the drawer, choose "Show in the drawer"; to close the Run view, choose "Close the tab" or close the "Run view" tab.</p>
 <p>To use it in a separate browser window, choose "Show in a separate window". You can move it there from either the drawer or a tab. Choose "Return to the editor" from "Run view display" in the separate window to close that window; the Run view is then closed. To show it again, use "Open run view" in the menu bar.</p>
 <div class="flow" role="img" aria-label="The Run view can move back and forth between the drawer on the right edge and a tab in the workspace, and from either of them to a separate browser window. Choosing Return to the editor in the separate window closes the Run view; reopen it with Open run view in the menu bar."><div>Drawer on the right edge<br><small>"Show in a tab" moves it to a tab</small></div><span>↔</span><div>Tab in the workspace<br><small>"Show in the drawer" moves it to the drawer</small></div><span>→</span><div>Separate browser window<br><small>"Show in a separate window" from the drawer or a tab</small></div><span>→</span><div>Run view closed<br><small>After "Return to the editor". Reopen with "Open run view"</small></div></div>
-<figure><a href="../images/en/stage-tab.png"><img src="../images/en/stage-tab.png" width="1440" height="1000" alt="The Ball code on the left and, on the right, the Run view in the Run view tab. The Run view display menu lists Show in a separate window, Show in a tab (checked), Show in the drawer, Enter full screen mode and Close the tab." loading="lazy"></a><figcaption>The Run view opened in a tab, with "Run view display" open. You can move it to the drawer or a separate window, or close the tab.</figcaption></figure>
+<figure><a href="../images/en/stage-tab.png"><img src="../images/en/stage-tab.png" width="1440" height="1000" alt="Ball code on the left and the run view on the right. The panel layout menu includes display options, stage settings, the test run view and split controls." loading="lazy"></a><figcaption>The Editor panel layout menu at the top right of the Run view tab lets you move it to the drawer or a separate window.</figcaption></figure>
 <figure><a href="../images/en/local-stage-workspace.png"><img src="../images/en/local-stage-workspace.png" width="1440" height="1000" alt="The Ball code on the left and, on the right, the Run view in the Run view tab, scaled up to fit the pane width." loading="lazy"></a><figcaption>The Run view opened in a tab. The Run view is scaled up or down to fit the width of the pane.</figcaption></figure>
 
 </section>
@@ -118,7 +118,7 @@
 
 <p>Choose “Stage settings…” from “Run view opening options” or the Run view display menu. Press “Apply” to record the settings in the project. The origin stays at the center when the size changes.</p>
 <table><thead><tr><th>Setting</th><th>Choices</th></tr></thead><tbody><tr><td>Stage</td><td>Fixed 4:3, 16:9, 16:10, 1:1, 3:4 and 9:16 sizes, “Custom” or “Responsive”</td></tr><tr><td>Sizing (Responsive only)</td><td>How the Stage adapts to the screen: “Keep short side”, “Keep height”, “Keep width” or “Preserve reference area”</td></tr><tr><td>Display (other than Responsive)</td><td>“Contain”, “Cover” or “Stretch”</td></tr><tr><td>Backdrop</td><td>“Original”, “Contain”, “Cover” or “Repeat”</td></tr></tbody></table>
-<figure class="guide-detail"><a href="../images/en/stage-settings-current.png"><img src="../images/en/stage-settings-current.png" width="442" height="438" alt="Stage settings with Responsive, Keep short side, base width 480, base height 360 and Original backdrop." loading="lazy"></a><figcaption>Responsive is selected.</figcaption></figure>
+<figure class="guide-detail"><a href="../images/en/stage-settings-current.png"><img src="../images/en/stage-settings-current.png" width="442" height="437" alt="Stage settings with Responsive, Keep short side, base width 480, base height 360 and Original backdrop." loading="lazy"></a><figcaption>Responsive is selected.</figcaption></figure>
 <h3 id="device-preview">Check the layout with Device preview</h3>
 <p>“Device preview…” in the same menu offers PC, tablet and phone proportions. Use “↻ Rotate” to change the orientation and “Show reference area” to mark the base area. The preview is not saved in the project. Choose “Automatic” to return to the usual display.</p>
 <h3 id="stage-size-blocks">Position sprites with Stage size blocks</h3>

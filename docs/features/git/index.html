@@ -53,7 +53,7 @@
 </ol>
 </nav>
 
-<p class="guide-note">図<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>はエディターの画面全体です。「ファイルの保存」「<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>」と「Git 履歴」の図版は2026年12月25日時点、そのほかは2026年11月14日時点の画面です。11.5と11.6の図版では、「コミット」が以前の名前「保存のコミット」で写っています。作品とリポジトリは説明用の架空のものです。画像を選ぶと原寸で開けます。</p>
+<p class="guide-note">図<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>はエディターの画面全体です。掲載したエディターの画面は2026年12月27日に撮影しました。作品フォルダは説明用の作例です。PRの比較には公開PR #219を使っています。画像を選ぶと原寸で開けます。</p>
 <section id="sb3-toolchain">
 
 <h2>11.1 sb3-toolchainで作品と機能拡張を管理する</h2>
@@ -87,12 +87,12 @@
 <p>以前の版がブラウザーに保存したフォルダには、作品を<code>project/</code>の下に置いたものがあります。こうしたフォルダは、「ブラウザーに保存したフォルダを開く…」で開くときに、作品をフォルダの直下へ移してから開きます。<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a>の<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>なら、この移動は次の<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>でファイル名の変更として表れます。直下に同じ名前のファイルやフォルダが既にあるときは移さず、「このフォルダはプロジェクトフォルダではありません。」と表示されます。</p>
 <p>選んだフォルダに<code>.git</code>があれば、そのリポジトリがGitに結び付き、左<a class="term" data-glossary href="../../glossary.html#term-drawer" title="索引：ドロワー">ドロワー</a>の「Git <a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>」と<a class="term" data-glossary href="../../glossary.html#term-local-git" title="索引：ローカル Git（画面）">ローカルGit</a>で使われます。<code>.git</code>のないフォルダはGitなしで開きます（<a href="#local-git">ローカルGitで変更と履歴を確かめる</a>）。</p>
 <figure>
-<a href="../images/current-open-folder.png"><img src="../images/current-open-folder.png" width="1440" height="960" alt="エディターのファイルメニューで、「フォルダを開く…」にポインターを重ねている。その下に「ブラウザーに保存したフォルダを開く…」と「Git のリモートリポジトリを開く…」がある。" loading="lazy"></a>
+<a href="../images/current-open-folder.png"><img src="../images/current-open-folder.png" width="1440" height="960" alt="「ファイル」から「別の場所から開く」を展開し、SB3ファイルのURL、手元とブラウザー内のフォルダ、Gitのリモートリポジトリを選べる状態。" loading="lazy"></a>
 <figcaption>左上の「ファイル」から作品フォルダを開きます。</figcaption>
 </figure>
 <!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Fwork%2Fchapter_44-4.0.sb3">プラとモコの講座「作品フォルダの外部変更を確認する」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-44">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_44.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_44-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Ftalk-lessons%2Fchapter_44.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --><h3 id="open-remote">Gitのリモートリポジトリを開く</h3>
 <p><a class="term" data-glossary href="../../glossary.html#term-published-editor" title="索引：公開版とGitHub接続付きのエディター">GitHub接続付きのエディター</a>では、「ファイル」→「別の場所から開く」→「<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a> の<dfn data-glossary id="dfn-remote"><a class="term" data-glossary href="../../glossary.html#term-remote" title="索引：リモート">リモート</a></dfn><a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>を開く…」で、<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>にある作品のリポジトリを取得して開けます。この項目は「ブラウザーに保存したフォルダを開く…」のすぐ下にあり、雲と矢印のアイコンが付いています。</p>
-<figure class="guide-detail"><a href="../images/open-remote-dialog.png"><img src="../images/open-remote-dialog.png" width="462" height="257" alt="「Git のリモートリポジトリを開く」ダイアログ。リポジトリの URL の欄、保存先として手元のフォルダ（選択中）とブラウザー内、開くのボタンが並ぶ。" loading="lazy"></a><figcaption>「ファイル」→「別の場所から開く」→「Git のリモートリポジトリを開く…」。URLを入れ、保存先を選んで「開く」を押します。</figcaption></figure>
+<figure class="guide-detail"><a href="../images/open-remote-dialog.png"><img src="../images/open-remote-dialog.png" width="576" height="314" alt="「Git のリモートリポジトリを開く」ダイアログ。リポジトリの URL の欄、保存先として手元のフォルダ（選択中）とブラウザー内、開くのボタンが並ぶ。" loading="lazy"></a><figcaption>「ファイル」→「別の場所から開く」→「Git のリモートリポジトリを開く…」。URLを入れ、保存先を選んで「開く」を押します。</figcaption></figure>
 <ol>
 <li>「ファイル」→「別の場所から開く」→「Git のリモートリポジトリを開く…」を選び、リポジトリのURL（<code>https://github.com/&lt;owner&gt;/&lt;repo&gt;</code>）を入力します。</li>
 <li>保存先に「手元のフォルダ」か「ブラウザー内」を選びます。SafariやFirefoxでは、「フォルダを開く…」と同じ理由で「手元のフォルダ」を選べません。</li>
@@ -140,7 +140,7 @@
 <figcaption>README.mdは編集中で未保存、作品データは保存済みの変更あり、作業メモは未追跡です。削除した古いメモには、元の場所で打ち消し線が付きます。</figcaption>
 </figure>
 <figure>
-<a href="../images/current-project-file.png"><img src="../images/current-project-file.png" width="1440" height="960" alt="作品フォルダのproject.source.jsonを作業タブで開いた画面。右上に「通常表示／差分表示」のカプセル型切り替えと保存・VSCodeで編集のボタン、右下にミニマップがある。" loading="lazy"></a>
+<a href="../images/current-project-file.png"><img src="../images/current-project-file.png" width="1440" height="960" alt="プロジェクトフォルダから開いた project.source.json のタブ。通常表示と差分表示の切り替え、ファイルの保存、右下のミニマップがある。" loading="lazy"></a>
 <figcaption>テキストはその場で編集できます。「通常表示／差分表示」を切り替えて確認し、右下のミニマップで移動します。「ファイルを保存」は未保存の変更がある場合だけ有効になり、成功すると「保存しました」を表示します。</figcaption>
 </figure>
 <h3>ファイルタブからVSCodeで編集する</h3>
@@ -185,12 +185,12 @@
 <figcaption>未保存のREADME.mdを選んで、HEADとの差分を確認しているところです。「未保存のファイルを保存」を押すと<code>*</code>が消え、README.mdが「コミット」の一覧に移ります。</figcaption>
 </figure>
 <figure>
-<a href="../images/current-git-file.png"><img src="../images/current-git-file.png" width="1440" height="960" alt="ローカルGitの「コミット」。上にコミットの並び、左にネコのコードとそのほかの設定、その下にその他のファイル、中央にREADME.mdの差分、右にコミットメッセージの欄が表示されている。" loading="lazy"></a>
-<figcaption>「コミット」でREADME.mdを選び、中央に差分を開いた例。</figcaption>
+<a href="../images/current-git-file.png"><img src="../images/current-git-file.png" width="1440" height="960" alt="「コミット」のファイル単位の一覧で project.source.json を選び、ネコのコードの変更を中央に表示。" loading="lazy"></a>
+<figcaption>「コミット」でファイル単位の一覧から project.source.json を選び、中央に変更を表示した例。</figcaption>
 </figure>
 <figure>
-<a href="../images/current-git-history.png"><img src="../images/current-git-history.png" width="1440" height="960" alt="左のドロワーにGit履歴。ローカルGitの「コミット」に、選んだコミットのログと変更の一覧、右に「そのほかの設定: X 座標」の変更前0と変更後-120がある。" loading="lazy"></a>
-<figcaption>左の「Git 履歴」で「ネコが進む歩数を変更 (#12)」を選ぶと、「コミット」にそのコミットのログと変更が出ます。「そのほかの設定」を選び、X座標の変更を表示した例。</figcaption>
+<a href="../images/current-git-history.png"><img src="../images/current-git-history.png" width="1440" height="960" alt="Git 履歴と「コミット」の画面。先頭のコミットを選び、記録したファイルと変更内容を表示している。" loading="lazy"></a>
+<figcaption>「Git 履歴」で最初のコミットを選び、記録したファイルを確認したところ。</figcaption>
 </figure>
 <p><dfn data-glossary id="dfn-working-tree"><a class="term" data-glossary href="../../glossary.html#term-working-tree" title="索引：作業ツリー">作業ツリー</a></dfn>は、手元のフォルダにある、いま編集しているファイルのことです。git worktreeで追加した別の作業ツリー、サブモジュール、シンボリックリンクは扱えません。作業ツリーの実行<a class="term" data-glossary href="../../glossary.html#term-permission" title="索引：権限">権限</a>の変更はブラウザーからは確認できません。ローカルGitを使わない場合は起動URLに<code>twPlusLocalGit=0</code>を指定します。このときメニューバーのブランチのボタンと「Git 履歴」ボタンも表示されません。</p>
 
@@ -205,8 +205,8 @@
 <ul><li>変更のあったスクリプトだけを比較項目にし、変更前と変更後の<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>を並べて表示します。追加・削除・入力値の変更などには注釈が付き、変更された入力欄やフィールドはオレンジの枠で示します。</li><li>「編集画面で強調」を選ぶと、つながったスクリプトの中で変更箇所を確認できます。</li><li>分割・結合したスクリプトも、両方の<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>に共通するブロックを手がかりに1つの項目にまとめます。</li><li><a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>、<a class="term" data-glossary href="../../glossary.html#term-list" title="索引：リスト">リスト</a>、<a class="term" data-glossary href="../../glossary.html#term-costume" title="索引：コスチューム">コスチューム</a>・<a class="term" data-glossary href="../../glossary.html#term-backdrop" title="索引：背景">背景</a>、音、モニターなど、スクリプト以外の変更は別に示します。</li></ul>
 <p>黄色い縦横の帯とスクロールバーの目印で、変更箇所の位置が分かります。ポインターを帯の横位置や高さに合わせると、対応する帯が濃くなります。</p>
 <figure>
-<a href="../images/current-git-blocks.png"><img src="../images/current-git-blocks.png" width="1440" height="960" alt="「コミット」の中央に、変更前と変更後のブロックが並び、変更した行が黄色い帯で示されている。変更後の枠の右下にミニマップとズームボタンがある。" loading="lazy"></a>
-<figcaption>ネコの進む歩数を10から25に変更した例。比較枠にポインターを重ねると右下にミニマップとズームボタンが出ます。比較枠の下にある「変更前と変更後を連動して動かす」にチェックを入れると、変更前と変更後のスクロールとズームが連動します。</figcaption>
+<a href="../images/current-git-blocks.png"><img src="../images/current-git-blocks.png" width="1440" height="960" alt="「コミット」に並ぶ変更前と変更後のブロック。ネコの進む歩数が10から20に変わった行が黄色で示されている。" loading="lazy"></a>
+<figcaption>ネコの進む歩数を10から20に変更した例。比較枠にポインターを重ねると右下にミニマップとズームボタンが出ます。比較枠の下にある「変更前と変更後を連動して動かす」にチェックを入れると、変更前と変更後のスクロールとズームが連動します。</figcaption>
 </figure>
 <p>エディターに<a class="term" data-glossary href="../../glossary.html#term-definition" title="索引：定義（関数の定義）">定義</a>がない<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>ブロックは、名前とつながりが分かる代替ブロックで示します。機能拡張のコードを取得したり実行したりはしません。</p>
 
@@ -230,8 +230,8 @@
 <p>接続先が設定されていないエディターでは、「接続方式…」と「GitHub に接続…」は表示されません。接続できない環境でも、外部のGitとGitHubの画面で同期とレビューを続けられます。<a href="../github/#push-without-connection">接続がない場合の手順</a></p>
 
 <figure>
-<a href="../images/current-git-remote.png"><img src="../images/current-git-remote.png" width="1440" height="960" alt="ローカルGitの「マージ」。左のペインに公開プルリクエストの一覧がある。" loading="lazy"></a>
-<figcaption>GitHubに接続せずに「マージ」を開いた直後（2026年11月時点の画面）。公開PRは左の「PR一覧」から選べます。</figcaption>
+<a href="../images/current-git-remote.png"><img src="../images/current-git-remote.png" width="1440" height="960" alt="「マージ」の左側に公開PRの一覧、中央に差分、右にマージ条件と実行の欄がある。" loading="lazy"></a>
+<figcaption>GitHubにログインせずに「マージ」を開いたところ。公開PRは左の「PR一覧」から選べます。</figcaption>
 </figure>
 <div class="table-scroll" role="region" aria-label="更新操作の使い分け" tabindex="0">
 <table><caption>更新操作の使い分け</caption><thead><tr><th scope="col">操作</th><th scope="col">場所</th><th scope="col">更新するもの</th></tr></thead><tbody>
@@ -275,13 +275,13 @@
 
 <h2>11.6 プルリクエストをスクリプト単位でレビューする</h2>
 
-<p><a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>の<a class="term" data-glossary href="../../glossary.html#term-pull-request" title="索引：PR（プルリクエスト）">プルリクエスト</a>（PR）を、変更全体の概要から個々の<a class="term" data-glossary href="../../glossary.html#term-script" title="索引：スクリプト">スクリプト</a>まで確認できます。図<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>は、GitHubに接続せずに「<a class="term" data-glossary href="../../glossary.html#term-merge" title="索引：マージ">マージ</a>」で公開PRを開いた例です（2026年11月時点の画面）。<a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/pull/219">turbowarp-kamishibai-appのPR #219</a></p>
+<p><a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>の<a class="term" data-glossary href="../../glossary.html#term-pull-request" title="索引：PR（プルリクエスト）">プルリクエスト</a>（PR）を、変更全体の概要から個々の<a class="term" data-glossary href="../../glossary.html#term-script" title="索引：スクリプト">スクリプト</a>まで確認できます。図<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>は、GitHubに接続せずに「<a class="term" data-glossary href="../../glossary.html#term-merge" title="索引：マージ">マージ</a>」で公開PRを開いた例です。<a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/pull/219">turbowarp-kamishibai-appのPR #219</a></p>
 <ol>
 <li><strong>PRを選ぶ。</strong>対象<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>を選んで「マージ」を開き、左の「PR一覧」から対象を選びます。一覧が長いときは「前のページ」「次のページ」で移動します。各行の状態ラベルで、マージ可能、<a class="term" data-glossary href="../../glossary.html#term-conflict" title="索引：競合（コンフリクト）">競合</a>あり、ドラフト、マージ済み、クローズ済みなどを確認できます。GitHub接続で<a class="term" data-glossary href="../../glossary.html#term-ci" title="索引：CI（シーアイ）">CI</a>の状態を取得できる場合は、その結果も表示されます。</li>
-<li><strong>変更概要を確認する。</strong>右側の「概要」でPRの説明とマージ状況を確認します。「<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>」には対象のコミットが並び、「チェック」ではCIの状態と、取得できる場合はチェックごとの結果を確認できます。
+<li><strong>変更概要を確認する。</strong>中央の「概要」でPRの説明を、右側の「マージ条件と実行」でマージ状況を確認します。「<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>」には対象のコミットが並び、「チェック」ではCIの状態と、取得できる場合はチェックごとの結果を確認できます。
 <figure>
-<a href="../images/current-pr-overview.png"><img src="../images/current-pr-overview.png" width="1440" height="960" alt="「マージ」で公開PRの一覧が左、選んだPR #219の概要が右に表示される。" loading="lazy"></a>
-<figcaption>PRを選ぶと、右側に「概要」が開きます。上部のタブで「コミット」「チェック」「変更ファイル」に切り替えられます。</figcaption>
+<a href="../images/current-pr-overview.png"><img src="../images/current-pr-overview.png" width="1440" height="960" alt="「マージ」で公開PR #219を選ぶと、中央に概要、右にマージ後の反映状況が表示される。" loading="lazy"></a>
+<figcaption>PRを選ぶと、中央に「概要」、右側に「マージ条件と実行」が開きます。上部のタブで「コミット」「チェック」「変更ファイル」に切り替えられます。</figcaption>
 </figure>
 </li>
 <li><strong>コミットとチェックを見る。</strong>「コミット」には<a class="term" data-glossary href="../../glossary.html#term-message" title="索引：メッセージ（送る・受け取る）">メッセージ</a>、作者、<a class="term" data-glossary href="../../glossary.html#term-commit-id" title="索引：コミットID">コミットID</a>が表示されます。「チェック」ではPRの先端コミットで実行されたチェックの結果を確認できます。
@@ -296,7 +296,7 @@
 </li>
 <li><strong>スクリプトを<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>で比較する。</strong>件数が付いた「変更ファイル」タブを開きます。上部の「変更<a class="term" data-glossary href="../../glossary.html#term-review" title="索引：レビュー">レビュー</a>」で、影響する<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>・<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>の数、<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>の変更の数、確認済みの数が分かります。<code>project.source.json</code>（この例では<code>app/project.source.json</code>）のカードで対象のステージやスプライトの見出しを探し、その下に並ぶスクリプトから、例の「<a class="term" data-glossary href="../../glossary.html#term-green-flag" title="索引：緑の旗">緑の旗</a>が押されたとき」を展開します。左の「変更前」と右の「変更後」を見比べ、枠で示されたブロックがスクリプトのどこにあるかを確かめます。長いスクリプトや横に広いブロックは、比較枠をスクロールして確認できます。比較枠にポインターを重ねると、右下に<a class="term" data-glossary href="../../glossary.html#term-minimap" title="索引：ミニマップ">ミニマップ</a>と拡大・縮小ボタンが表示されます。
 <figure>
-<a href="../images/current-pr-blocks.png"><img src="../images/current-pr-blocks.png" width="1440" height="960" alt="ローカルGitの「マージ」。PRの一覧が左、右にapp/project.source.jsonのステージのスクリプトの変更前と変更後が並び、変更後の枠の右下にミニマップとズームボタンがある。" loading="lazy"></a>
+<a href="../images/current-pr-blocks.png"><img src="../images/current-pr-blocks.png" width="1440" height="960" alt="公開PR #219の「変更ファイル」で、ステージの緑の旗のスクリプトを展開したところ。変更前後のブロックが横に並ぶ。" loading="lazy"></a>
 <figcaption>PRのスクリプトを開くと、変更前と変更後が並びます。枠の右下からズームや表示位置の変更ができ、読み終えたら「確認済み」を付けられます。</figcaption>
 </figure>
 </li>
@@ -330,7 +330,7 @@
 <p>マージの確定には、<a href="../github/#commit-author">コミットの作者</a>が必要です。右上のアカウントか<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>の<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a>設定で決めておくか、「<a class="term" data-glossary href="../../glossary.html#term-local-git" title="索引：ローカル Git（画面）">ローカル Git</a>」のコミット欄に入力しておきます。</p>
 <p>ブラウザー内にGit付きの<a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">作品フォルダ</a>を作った直後は、日本語の画面でも「ローカル Git」が英語で表示されることがあります。「マージプラン」は「Merge plans」と表示されます。</p>
 <ol><li>「ローカル Git」のタブの先頭行で「マージプラン」を押します。「<a class="term" data-glossary href="../../glossary.html#term-merge-target" title="索引：取り込み先">取り込み先</a>」は現在のブランチです。</li><li>「取り込み元」のブランチを選び、「候補を作成」を押します。<a class="term" data-glossary href="../../glossary.html#term-conflict" title="索引：競合（コンフリクト）">競合</a>しない変更は、候補に取り込まれます。</li><li>「競合箇所の採用元を選ぶ」を開きます。「比較元を開く」で見比べ、箇所ごとに「共通の元」「取り込み先」「取り込み元」から選びます。</li><li>「新しい世代として保存」を押します。世代は、候補の途中の状態を残したものです。前の世代も残るので、選び直せます。</li><li>「試遊」を押し、別の画面で動作を確かめます。作品に<a href="../testing/">テスト</a>があれば「この世代の<a class="term" data-glossary href="../../glossary.html#term-test" title="索引：テスト">テスト</a>を実行」も使えます。</li><li>「この世代をマージとして確定…」を押し、取り込むブランチと変更ファイルを確かめます。<a class="term" data-glossary href="../../glossary.html#term-commit-message" title="索引：コミットメッセージ">コミットメッセージ</a>を確認し、「<dfn data-glossary id="dfn-merge-commit"><a class="term" data-glossary href="../../glossary.html#term-merge-commit" title="索引：マージコミット">マージコミット</a></dfn>を作成」を押します。マージコミットは、マージした結果を記録するコミットです。</li><li>「ローカル Git」の「作品を再読込」で、マージ後の作品を開きます。</li></ol>
-<figure class="guide-detail"><a href="../images/merge-plan-current.png"><img src="../images/merge-plan-current.png" width="960" height="728" alt="マージプラン。取り込み元にfeature、取り込み先にmainを選んだ候補1の世代2で、ネコの競合箇所に取り込み元を採用している。" loading="lazy"></a><figcaption>競合箇所で「取り込み元」を選び、世代2として保存したところ。「未確認の変更 0」になると確定できます。</figcaption></figure>
+<figure class="guide-detail"><a href="../images/merge-plan-current.png"><img src="../images/merge-plan-current.png" width="960" height="724" alt="マージプラン。取り込み元にfeature、取り込み先にmainを選んだ候補1の世代2で、ネコの競合箇所に取り込み元を採用している。" loading="lazy"></a><figcaption>競合箇所で「取り込み元」を選び、世代2として保存したところ。「未確認の変更 0」になると確定できます。</figcaption></figure>
 <p>採用元を選ぶだけでは足りないときは、「<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>を編集」で候補を直接直します。別の候補と比べたいときは「複製」を使います。未確認の競合、未保存や未コミットの変更があるときと、ブランチの先端が変わったときは確定できません。</p>
 <p>作成されるのは手元のマージコミットです。GitHubに反映するには、続けて<a href="#github-sync">push</a>します。</p>
 <h3 id="merge-plan-share">コーディングエージェントと候補を直す</h3>

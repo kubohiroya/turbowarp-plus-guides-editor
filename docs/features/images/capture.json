@@ -15,10 +15,16 @@
   "note": "Images outside \"retained\" and \"additionalCaptures\" were captured in one scripted run from the public Editor at siteRevision f98acb6, which pinned every family package at its latest npm version; the site revision was checked before and after the run. No feature-flag queries; no UI text was altered. Sample projects are fictional and built as SB3 files: ネコ/ボール (variable 速さ, messages 開始 and ゲームオーバー, sound ポーン), Ball Demo.sb3 and Ball Demo Plus.sb3 from the tutorial, and the ネコのさんぽ repository (sb3-toolchain import, Git with branch 12-neko-walk, origin kubohiroya/turbowarp-kamishibai-app) handed to the real directory picker through a CDP drop. Projects with extensions are opened with project_url from a routed test host. PR images read public PR #219 without signing in. Headless Chromium does not show the 「…」 debug button or the アドオン palette category.",
   "additionalCaptures": {
     "data-inspector.png": {
-      "source": "Local Plus Editor with the lesson 16-2 project, after ending the recording at step 3 of 3.",
-      "siteRevision": "9a14a0e5bcffc1a8b450df137fb906cffedc5355",
-      "sha256": "dc5cab04a8b329f8311ffbb52da027e7b51b83e04d04ad1cb5b5f2cdc7a7614d",
-      "note": "Local preview with Guide #32, Workbench #318 and #320, and Sprite Panes #68 changes on top of the pinned editor. Playwright Chromium, headless, ja-JP, 1366 × 768. Not a published build."
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "2f4c8d4c2d7e1ac863e3eae98f0befc9013ebbb706ef761f6bd51509681a3650",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "note": "chapter_16_2-4.0.sb3 で Lab の numbers を記録し、3手目で終了。配列 [2, 1, 3] を確認。"
     },
     "call-graph-detail.png": {
       "english": "en/call-graph-detail.png",
@@ -98,73 +104,52 @@
       "description": "Code-native workflow illustration for shared project-folder editing with VS Code and AI coding apps, followed by Editor verification and Git review. A conceptual diagram, not an application screenshot."
     },
     "current-project-file.png": {
-      "english": "en/current-project-file.png",
-      "date": "2026-11-18",
-      "siteRevision": "ad2d8d25c357a25ad5fc825f3c523b881649f1ac",
-      "guiRevision": "e9d05e0f6f931693f95eaf40245b3bde2d76d283",
-      "projectFolderVersion": "0.15.1",
-      "documentEditorVersion": "0.1.0-rc.9",
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "f6ac779c3d79ddb954d35b1bd0c34686e0fa31904643416fbbe15fd2c9bc48f9",
       "viewport": {
         "width": 1440,
         "height": 960
       },
-      "deviceScaleFactor": 1,
-      "description": "The real file tab with the transparent floating toolbar, capsule view toggle and bottom-right minimap.",
-      "method": "Local production build with exact npm pins, served by the companion. Fictional project, actual directory handles; the OS picker and VSCode launcher were injected. No UI text changes or feature-flag queries."
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
     },
     "current-project-file-states.png": {
-      "english": "en/current-project-file-states.png",
-      "date": "2026-11-18",
-      "siteRevision": "ad2d8d25c357a25ad5fc825f3c523b881649f1ac",
-      "guiRevision": "e9d05e0f6f931693f95eaf40245b3bde2d76d283",
-      "projectFolderVersion": "0.15.1",
-      "documentEditorVersion": "0.1.0-rc.9",
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "f5d7404da0646c4a793c7c138775d096c185a4d9ebd1a32b9d9fee9ff3168b27",
       "viewport": {
         "width": 1440,
         "height": 960
       },
-      "deviceScaleFactor": 1,
-      "description": "The real file list shows an unsaved README, modified project data, an untracked todo and a deleted note beside the file tab.",
-      "method": "Local production build with exact npm pins, served by the companion. Fictional project, actual directory handles; the OS picker and VSCode launcher were injected. No UI text changes or feature-flag queries."
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
     },
     "current-project-file-external.png": {
-      "english": "en/current-project-file-external.png",
-      "date": "2026-11-18",
-      "siteRevision": "ad2d8d25c357a25ad5fc825f3c523b881649f1ac",
-      "guiRevision": "e9d05e0f6f931693f95eaf40245b3bde2d76d283",
-      "projectFolderVersion": "0.15.1",
-      "documentEditorVersion": "0.1.0-rc.9",
+      "date": "2026-12-27",
+      "source": "Local test host serving unchanged published Editor files from https://kubohiroya.github.io/turbowarp-plus-editor/",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "9919bf9bc3296557f8881aa7544c18f4c3faa5764d66b617c41f14ac8ecec8e1",
       "viewport": {
         "width": 1440,
         "height": 960
       },
-      "deviceScaleFactor": 1,
-      "description": "The real companion session locks the file tab while its workcopy is open for external editing. The VSCode launcher is injected; no native window was opened.",
-      "method": "Local production build with exact npm pins, served by the companion. Fictional project, actual directory handles; the OS picker and VSCode launcher were injected. No UI text changes or feature-flag queries."
+      "note": "公開版の配布ファイルをローカルの文書編集用補助プロセス 0.4.8 と組み合わせた。作業コピーは実際に生成し、VSCodeの起動だけをテスト用の記録処理に置き換えた。"
     },
     "plus-workspace-current.png": {
-      "english": "en/plus-workspace-current.png",
-      "date": "2026-11-19",
-      "siteRevision": "dbf1ba3f4a2ef316dd321090d32e411bec24c449",
-      "guiRevision": "e9d05e0f6f931693f95eaf40245b3bde2d76d283",
-      "codeViewsVersion": "0.21.2",
-      "workbenchVersion": "0.27.0",
-      "sourceType": "local production build",
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "43e8c3157fba95216e0eb11f457d7949f613aa25ba7b8b8d5f2ff69baa2769c7",
       "viewport": {
         "width": 1440,
         "height": 1000
       },
-      "deviceScaleFactor": 1,
-      "imageSize": {
-        "width": 1440,
-        "height": 1000
-      },
-      "englishImageSize": {
-        "width": 1440,
-        "height": 1000
-      },
-      "description": "New project at startup in Free layout; pointer over the code area to show the minimap.",
-      "method": "Exact npm pins, production build, headless Playwright Chromium. Native screenshots and viewport clips only; no UI text or image pixels were edited. Fictional sample project; no project execution or OS input."
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
     },
     "top-editor.png": {
       "english": "en/top-editor.png",
@@ -191,79 +176,58 @@
       "method": "Exact npm pins, production build, headless Playwright Chromium. Native screenshots and viewport clips only; no UI text or image pixels were edited. Fictional sample project; no project execution or OS input."
     },
     "minimap-current.png": {
-      "english": "en/minimap-current.png",
-      "date": "2026-11-19",
-      "siteRevision": "dbf1ba3f4a2ef316dd321090d32e411bec24c449",
-      "guiRevision": "e9d05e0f6f931693f95eaf40245b3bde2d76d283",
-      "codeViewsVersion": "0.21.2",
-      "workbenchVersion": "0.27.0",
-      "sourceType": "local production build",
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "b329f94446fd4519d431b3167ef9506d5df5db1779172544158ddb2cec9bb11b",
       "viewport": {
         "width": 1440,
         "height": 1000
       },
-      "deviceScaleFactor": 1,
-      "imageSize": {
-        "width": 1440,
-        "height": 1000
-      },
-      "englishImageSize": {
-        "width": 1440,
-        "height": 1000
-      },
-      "description": "The same sample with its message receiver at (1650,1400), outside the viewport but visible in the minimap.",
-      "method": "Exact npm pins, production build, headless Playwright Chromium. Native screenshots and viewport clips only; no UI text or image pixels were edited. Fictional sample project; no project execution or OS input."
+      "note": "関数とその呼び出し、離れたメッセージ受信処理を配置した作例。"
     },
     "workspace-context-menu.png": {
-      "english": "en/workspace-context-menu.png",
-      "date": "2026-12-25",
-      "siteRevision": "27e2be8f73ed96ff47f2e16dca944e2c0a04f8b9",
-      "guiRevision": "75951713153b7f1015a39b171413e43f9b53c017",
-      "codeViewsVersion": "0.43.6",
-      "workbenchVersion": "0.80.3",
-      "sourceType": "local production build",
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "20240ce1a3c71f24880b3fcdb560f862c57fe7aa50374e9ebd903eeed64adec8",
       "viewport": {
-        "width": 1520,
-        "height": 900
+        "width": 1440,
+        "height": 1000
       },
-      "deviceScaleFactor": 1,
-      "imageSize": {
-        "width": 577,
-        "height": 278
+      "clip": {
+        "x": 691,
+        "y": 661,
+        "width": 420,
+        "height": 201
       },
-      "englishImageSize": {
-        "width": 532,
-        "height": 249
-      },
-      "description": "Native workspace context menu with its Normal/Z/N layout submenu open. Cropped directly by Playwright around both menus.",
-      "method": "Local build with Script Transfer #20 and Code Views #138. Headless Chromium viewport clips from the Japanese and English menus.",
-      "scriptTransferVersion": "0.4.4"
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
     },
     "editor-guide-search.png": {
-      "date": "2026-11-27",
-      "siteRevision": "1558b6c8a70794cd8182ef3e4066f5b63ca68643",
-      "guiRevision": "60b87e2f2503206847f509285aa4de3cee3670c7",
-      "vmRevision": "88a2c06e9deb3dd652c52c20daf4f728b387d41d",
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "2fbcad7a4229f9d89fe745abfc025b83fcf9223a39b6d449ea0f636929eaf812",
       "viewport": {
         "width": 1700,
         "height": 1100
       },
-      "browser": "Playwright 1.64.1 Chromium, headless, deviceScaleFactor 1",
-      "source": "Local preview serving unmodified public Editor assets; docs/features/samples/editor-guide.sb3",
-      "note": "Japanese UI; native Guide sprite projection. Search click and workspace numeric-field edit completed through actual browser input. No UI text or extension implementation was injected."
+      "note": "editor-guide.sb3 を緑の旗から実行。"
     },
     "editor-guide-workspace.png": {
-      "date": "2026-11-27",
-      "siteRevision": "1558b6c8a70794cd8182ef3e4066f5b63ca68643",
-      "guiRevision": "60b87e2f2503206847f509285aa4de3cee3670c7",
-      "vmRevision": "88a2c06e9deb3dd652c52c20daf4f728b387d41d",
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "30422b073be368f2b40136a47b8936ace89aefdd1fcc3a2ee5c0f57fc40fc15e",
       "viewport": {
         "width": 1700,
         "height": 1100
       },
-      "browser": "Playwright 1.64.1 Chromium, headless, deviceScaleFactor 1",
-      "source": "Local preview serving unmodified public Editor assets; docs/features/samples/editor-guide.sb3",
-      "note": "Japanese UI; native Guide sprite projection. Search click and workspace numeric-field edit completed through actual browser input. No UI text or extension implementation was injected."
+      "note": "editor-guide.sb3 の検索欄の案内を終え、Gキーでワークスペースの案内を開始。"
     },
     "palette-add-detail-046.png": {
       "date": "2026-11-27",
@@ -278,52 +242,94 @@
       "note": "The horizontal palette menu in the public build. Cropped from the top right of the original screenshot."
     },
     "debugger-tab-046.png": {
-      "date": "2026-11-27",
-      "siteRevision": "25655d487b20630f77f61cc2397991e25f9bbe55",
-      "guiRevision": "60b87e2f2503206847f509285aa4de3cee3670c7",
-      "vmRevision": "88a2c06e9deb3dd652c52c20daf4f728b387d41d",
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "1af684d50afe40856b9e5a87f2ad2b3d3665329d28ea055c74c5db0f98134a0c",
       "viewport": {
+        "width": 1700,
+        "height": 1100
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
         "width": 1440,
         "height": 960
       },
-      "browser": "Playwright Chromium, headless, Japanese UI, deviceScaleFactor 1",
-      "note": "A command-block breakpoint in the Guide sample. Debugger Threads view with the interpreter enabled, before clicking Step and Resume."
+      "note": "editor-guide.sb3 でデバッガーを有効にし、案内役の変数を設定する直前で停止。スレッドを表示。"
     },
     "pair-start.png": {
-      "url": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
-      "siteRevision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
-      "guiRevision": "4d0ddbdf91c833a1a3d622340ab6ceed8942e7a7",
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
       "sha256": "f1331ade30b60c892c4d993afcc80291b49dddb4ce939b1b03ffc38f21c49bad",
-      "locale": "ja",
-      "viewport": "1400x860",
-      "description": "Chromium, clean profile. Open the pair dialog before connecting any accounts."
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 240,
+        "y": 313,
+        "width": 960,
+        "height": 374
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
     },
     "en/pair-start.png": {
-      "url": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
-      "siteRevision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
-      "guiRevision": "4d0ddbdf91c833a1a3d622340ab6ceed8942e7a7",
-      "sha256": "aa3431363f8cb1d6b27fbafc523f58e91a8ecef2b8dfcfa0bab19146f4cc15ca",
-      "locale": "en",
-      "viewport": "1400x860",
-      "description": "Chromium, clean profile. Open the pair dialog before connecting any accounts."
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "23fa2bcaad946ccf2611b88d5711a00c30f28ee042d0380358f08461d7822ca1",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 240,
+        "y": 318,
+        "width": 960,
+        "height": 363
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
     },
     "project-search-blocks.png": {
-      "siteRevision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
-      "guiRevision": "4d0ddbdf91c833a1a3d622340ab6ceed8942e7a7",
-      "locale": "ja",
-      "viewport": "1400x860",
-      "sha256": "3f5fd3503146d69138787b6c033d8ded97f88c89a63d7da924361c620a6baf40",
-      "url": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
-      "description": "Headless Chromium, published Plus Editor, local chapter_55-4.0.sb3, project search for 星を並べる. The popup shows the call, definition and YAML matches."
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "94a3725c2be15d17c3f71cd014ae71eec1b8be165dc92c063d06110acec77b25",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 263,
+        "y": 0,
+        "width": 440,
+        "height": 499
+      },
+      "note": "chapter_55-4.0.sb3 で「星を並べる」を検索。ブロック2件とYAML本文4件。"
     },
     "en/project-search-blocks.png": {
-      "siteRevision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
-      "guiRevision": "4d0ddbdf91c833a1a3d622340ab6ceed8942e7a7",
-      "locale": "en",
-      "viewport": "1400x860",
-      "sha256": "dcd080beb765f8a54e9ec706c42da78fc824d9c8d609a933dae52c3a3a2ecae5",
-      "url": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
-      "description": "Headless Chromium, published Plus Editor, local chapter_55-4.0.sb3, project search for 星を並べる. The popup shows the call, definition and YAML matches."
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "2fb7428dbbec7b37fdfec5c23ddca5bbb3006a3f4f1291f2d3e8b2142537fa6b",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 199,
+        "y": 0,
+        "width": 440,
+        "height": 499
+      },
+      "note": "chapter_55-4.0.sb3 で「星を並べる」を検索。ブロック2件とYAML本文4件。"
     },
     "local-media-panes.png": {
       "date": "2026-11-06",
@@ -338,103 +344,1996 @@
       "description": "Local development build (integratedPanelReview). Split costume preview and sound editor. The sample audio uses the bundled delete.wav. The crop retains the preview, waveform, and playback controls."
     },
     "code-menu.png": {
-      "source": "https://github.com/kubohiroya/turbowarp-plus-editor/blob/8309fc843e2921597d3f3b87eb44bfe792b5ee20/docs/features/images/code-menu.png",
-      "siteRevision": "8309fc843e2921597d3f3b87eb44bfe792b5ee20",
-      "sha256": "7e8ea0ac8bb3c98854dfdbff6610be196007f45b058ae63cae2e7dc691640610",
-      "note": "Plus Editor の機能ガイドから転載。siteRevision は画像の収録版。"
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "59ee30f2cef60549e4d5737d6258c9cc72c289c95df2aaf8e611597024ace8f4",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 260,
+        "y": 0,
+        "width": 627,
+        "height": 525
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
     },
     "en/code-menu.png": {
-      "source": "https://github.com/kubohiroya/turbowarp-plus-editor/blob/8309fc843e2921597d3f3b87eb44bfe792b5ee20/docs/features/images/en/code-menu.png",
-      "siteRevision": "8309fc843e2921597d3f3b87eb44bfe792b5ee20",
-      "sha256": "e773b872bb00e17007ba965d5a64d3f73ce41ca9168fecfccef9a59c6915664a",
-      "note": "Plus Editor の機能ガイドから転載。siteRevision は画像の収録版。"
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "9c44154cdbd1daeb4a7ef2b62ad58915df1b6d438c15387c207f6223bc1490b1",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 260,
+        "y": 0,
+        "width": 727,
+        "height": 525
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
     },
     "edit-menu.png": {
-      "source": "https://github.com/kubohiroya/turbowarp-plus-editor/blob/f904c8746a0a91dea0f669c0c0c2eaa8958ac6c3/docs/features/images/edit-menu.png",
-      "siteRevision": "f904c8746a0a91dea0f669c0c0c2eaa8958ac6c3",
-      "sha256": "9741e900f64724e6c1395cad0517f29146e97e25d3e3c25b2c659fb13f49d989",
-      "note": "Plus Editor の機能ガイドから転載。siteRevision は画像の収録版。"
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "cb5fc84db131a2f9b0e168d74c6bdf53c67765c14c00fc3ad69b91bc1776add4",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 178,
+        "y": 0,
+        "width": 627,
+        "height": 335
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
     },
     "en/edit-menu.png": {
-      "source": "https://github.com/kubohiroya/turbowarp-plus-editor/blob/f904c8746a0a91dea0f669c0c0c2eaa8958ac6c3/docs/features/images/en/edit-menu.png",
-      "siteRevision": "f904c8746a0a91dea0f669c0c0c2eaa8958ac6c3",
-      "sha256": "9f79a19ec9da1f7d78e2876f48d3d695247b38421f64f9eb7b34e6eff45a04f0",
-      "note": "Plus Editor の機能ガイドから転載。siteRevision は画像の収録版。"
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "ddd60003363cbd998d74615924e1330df05c1492625f7a86fcc982e5655075fd",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 178,
+        "y": 0,
+        "width": 727,
+        "height": 335
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
     },
     "stage-settings-current.png": {
-      "source": "Local Plus Editor build of siteRevision with a fictional sample project; dialog element screenshot, headless Chromium.",
-      "siteRevision": "593a749d4c2868ec58b8d9b4da142234552b9e73",
-      "sha256": "b33fc35968dd5fdd9dfb7d8be6ed84dd297ab91e05e48771fbe80dd8102ed7e3"
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "f07d0c9346cb51f9e2a53b80908bc92e652ba85ac2bb77977c0604833276f5f5",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 499,
+        "y": 281,
+        "width": 442,
+        "height": 437
+      },
+      "note": "ステージ設定でレスポンシブを選択。"
     },
     "en/stage-settings-current.png": {
-      "source": "Local Plus Editor build of siteRevision with a fictional sample project; dialog element screenshot, headless Chromium.",
-      "siteRevision": "593a749d4c2868ec58b8d9b4da142234552b9e73",
-      "sha256": "a4649de072f7fe8144258ba37973f4d1b6459aa67d0a57268b1ea5a2d72df63f"
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "3eef4fb7bdfe2d2d8ae00160941be642514679ca446027bff3d4edc5098f1d46",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 499,
+        "y": 281,
+        "width": 442,
+        "height": 437
+      },
+      "note": "ステージ設定でレスポンシブを選択。"
     },
     "merge-plan-current.png": {
-      "source": "Local Plus Editor build of siteRevision with a fictional sample project; dialog element screenshot, headless Chromium.",
-      "siteRevision": "593a749d4c2868ec58b8d9b4da142234552b9e73",
-      "sha256": "ba55fe007f4c9433d47f20da4350ac8c8c685268fad22f4816105db371cdfa70"
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "bc3127d76679e20b7c0c28142e2b1c35d1293690da9b452721efa2c88900976f",
+      "viewport": {
+        "width": 1440,
+        "height": 1170
+      },
+      "clip": {
+        "x": 240,
+        "y": 223,
+        "width": 960,
+        "height": 724
+      },
+      "note": "ブラウザー内だけの検証用リポジトリ。main と feature で歩数を変え、取り込み元を選択して世代2を保存。未確認の変更 0 を確認。"
     },
     "en/merge-plan-current.png": {
-      "source": "Local Plus Editor build of siteRevision with a fictional sample project; dialog element screenshot, headless Chromium.",
-      "siteRevision": "593a749d4c2868ec58b8d9b4da142234552b9e73",
-      "sha256": "88948ef134a25e33f53e06a70e1f3a786016722c716062f9a7439c02ea746f10"
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "f38428ba6f5099065d1e4b694684f64af6cf78f07745f01ae8d4958945212ba5",
+      "viewport": {
+        "width": 1440,
+        "height": 1170
+      },
+      "clip": {
+        "x": 240,
+        "y": 248,
+        "width": 960,
+        "height": 674
+      },
+      "note": "ブラウザー内だけの検証用リポジトリ。main と feature で歩数を変え、取り込み元を選択して世代2を保存。未確認の変更 0 を確認。"
     },
     "screen-recording.png": {
-      "source": "Published Plus Editor with Ball Demo Plus.sb3, Chromium in Claude Desktop, 1024 x 768. Recording was not started.",
-      "siteRevision": "602ab2b1d977e473e7cb26135b9753c8f1abcea1",
-      "sha256": "5911d2c5fb7137b14054b71ecc81c177dbe17fe18586f1ffaebbd2cfb7f5c2bc"
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "c93a0e06f3a7367ebccc057f35255acd3f333d98aee47b81232cb5e9a84fc417",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "note": "機能ガイドの Ball Demo Plus.sb3。録画は開始していない。"
     },
     "en/screen-recording.png": {
-      "source": "Published Plus Editor with Ball Demo Plus.sb3, Chromium in Claude Desktop, 1024 x 768. Recording was not started.",
-      "siteRevision": "602ab2b1d977e473e7cb26135b9753c8f1abcea1",
-      "sha256": "19395ea8d4e7d42d9c6b9049b41768030bb2b44605d5851c1e98503d9babd913"
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "fb9ac1f0e9999e500afd0b1e286ef763ee4d7ef5d5e3a4d3b1277c158ee6bbfb",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "note": "機能ガイドの Ball Demo Plus.sb3。録画は開始していない。"
     },
     "panel-menu.png": {
-      "source": "Copied from docs/features/images in kubohiroya/turbowarp-plus-editor.",
-      "siteRevision": "aad0ca1f8102c01401f5a203f932685642992018",
-      "sha256": "a7c8372e9aa5c7cc9fc9eb788b6e213483a5e8513f92079fa95ef5ae933c789c"
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "10cf2a25ffc4070f587637c86a2ae934f9a3862243cf9d63b3fa33138a831d53",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 365,
+        "y": 0,
+        "width": 700,
+        "height": 425
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
     },
     "variable-panel.png": {
-      "source": "Copied from docs/features/images in kubohiroya/turbowarp-plus-editor.",
-      "siteRevision": "aad0ca1f8102c01401f5a203f932685642992018",
-      "sha256": "f9aff51b9256d2e9c9811701a3aca04f4e95463800d7c260f80176ed571053f7"
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "296871142d5c21634de4d55642d9fc3140f8ec99184e84da7e48d43f09691bdd",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 790
+      },
+      "note": "機能ガイドの Ball Demo Plus.sb3。録画は開始していない。"
     },
     "en/panel-menu.png": {
-      "source": "Published Plus Editor with star-after.sb3, Chromium in Claude Desktop, 1024 x 768, cropped.",
-      "siteRevision": "aad0ca1f8102c01401f5a203f932685642992018",
-      "sha256": "47c4ceea8c3b97b91a37a8afde73d8f22aeaa9be6deaea4196667575aa058841"
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "2b0ca82b50b9c20a8ebfc26663f696051b9b426c10e10eabd003239ee137e386",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 365,
+        "y": 0,
+        "width": 700,
+        "height": 425
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
     },
     "palette-menu.png": {
-      "source": "Copied from docs/features/images in kubohiroya/turbowarp-plus-editor.",
-      "siteRevision": "aad0ca1f8102c01401f5a203f932685642992018",
-      "sha256": "3c8d012b31b30ab6dde66b092024b5cf6f4a479d5bc5ec496a7d20fdee1dc95b"
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "028e0ef756aabd2187d2c46f598abc3ca0a489b5dea62df16a2539d8506547eb",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 780,
+        "y": 55,
+        "width": 660,
+        "height": 270
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
     },
     "en/palette-menu.png": {
-      "source": "Copied from docs/features/images in kubohiroya/turbowarp-plus-editor.",
-      "siteRevision": "aad0ca1f8102c01401f5a203f932685642992018",
-      "sha256": "10a092320524a4cb5cdeec2ca64feb78a80ed9a6d188ed9da28406c1394aa655"
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "2327e5803003197f22770f51eb67df2b7bbd9f65407e8eef8d2fef1b74629ada",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 780,
+        "y": 55,
+        "width": 660,
+        "height": 270
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
     },
     "block-palette-editor.png": {
-      "source": "Copied from docs/features/images in kubohiroya/turbowarp-plus-editor.",
-      "siteRevision": "aad0ca1f8102c01401f5a203f932685642992018",
-      "sha256": "25382eb7fed8423253a35300e975b3e95f5fedfa2b424f10d257fd97e65dc630"
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "b95819c336cdfd72bc3054d4ad80fc5372186d84e939c5eace01a231e6ecbab7",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 116,
+        "y": 50,
+        "width": 1324,
+        "height": 690
+      },
+      "note": "横型パレットの編集でパレットを追加し、4つのグループをドラッグして制御を開いた。"
     },
     "en/block-palette-editor.png": {
-      "source": "Copied from docs/features/images in kubohiroya/turbowarp-plus-editor.",
-      "siteRevision": "aad0ca1f8102c01401f5a203f932685642992018",
-      "sha256": "0e30ef960b1c17229532962e7cbaa056be1a71438f43b12158b01c3546887979"
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "c292edec8f5a9dde29266765b516348daa2ba44cecf01d12ff2c361e68ca4489",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 116,
+        "y": 50,
+        "width": 1324,
+        "height": 690
+      },
+      "note": "横型パレットの編集でパレットを追加し、4つのグループをドラッグして制御を開いた。"
     },
     "saved-copy-choice.png": {
-      "source": "Local Plus Editor with the Workbench copy-choice changes from kubohiroya/turbowarp-plus-editor-workbench#351. Headless Chromium, 1360 × 870, Git-enabled browser folder, star-start.sb3.",
-      "siteRevision": "c3e7bbb5275b3b92fd2cd4c9608f9ec42a26861d",
-      "sha256": "a08087461a17377c7fd097d576c265953dab59a361158417aa1d21d75217a632"
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "8e04961e6391abceaae50ddce19a3a188549bb1f951485c089fe7ae0c9c87b26",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 432,
+        "y": 368,
+        "width": 576,
+        "height": 263
+      },
+      "note": "星集めの練習をブラウザー内のGit有効フォルダにコピーした直後。"
     },
     "en/saved-copy-choice.png": {
-      "source": "Local Plus Editor with the Workbench copy-choice changes from kubohiroya/turbowarp-plus-editor-workbench#351. Headless Chromium, 1360 × 870, Git-enabled browser folder, star-start.sb3.",
-      "siteRevision": "c3e7bbb5275b3b92fd2cd4c9608f9ec42a26861d",
-      "sha256": "916947e14e698637b29c528b34b6149b759f97d9345468c7568a2df171152cd0"
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "89839274cae230cd73547a3847b9df211a5b0761d0b3c5b07818b586f10fca9c",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 432,
+        "y": 368,
+        "width": 576,
+        "height": 263
+      },
+      "note": "星集めの練習をブラウザー内のGit有効フォルダにコピーした直後。"
+    },
+    "block-context-menu.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "9b6f3192ee92a4ddda5c740e5264070fcaffb19f1041f1ef214ad386aa1ff9ef",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 568,
+        "y": 191,
+        "width": 457,
+        "height": 368
+      },
+      "note": "関数の定義を右クリックし、スクリプト全体のサブメニューを展開。"
+    },
+    "call-graph-current.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "ef5527de0dabd1e0937b76ae470cdaeaf468d6b76c2936607d4066ebbfa5c3cf",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "関数の呼び出しと、ready の送信および送って待つ処理を持つ作例。"
+    },
+    "catalog-current.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "329924796407c9d63a33766c020574dfdb0ee8db3b1ad29f47c11390360c0080",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "拡張の追加から TurboWarp Plus の TurboWarp-Markdown を選択。追加は未実行。"
+    },
+    "current-git-blocks.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "b6b32be69db77ffbe8f5cf6bf93f1f4cfa08ccd3b334c18212a4139065fec4b7",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "current-git-commit.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "6c61c88880f0380c9e754a085a170fb52f0bc179188b1fd6a3fe29a0596e2c83",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "current-git-create-pr.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "c721b3b44e01ed2e39ddcfa314a8b1109a35422d7d20358addd2a609099f80a4",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "current-git-file-window.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "4fdc36669c1abdb0a1ae78b7ef813ff386d4180fb1b12a9d4367f3724e01aae1",
+      "viewport": {
+        "width": 1200,
+        "height": 860
+      },
+      "note": "公開PR #219（kubohiroya/turbowarp-kamishibai-app）のGitHub API応答を読み取り専用で取得し、ブラウザーで再利用。作品フォルダは撮影用。"
+    },
+    "current-git-file.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "5e41d56bbd8255d11e28c1b9ce80f6c5254a753a1300d05110b3deaa83bb47da",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "current-git-history.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "00d81ac1639054863cdcb04c85405325e31a0685487a1f874e79e95061d58891",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "current-git-merge-ready.png": {
+      "date": "2026-12-27",
+      "source": "Local test host serving unchanged published Editor files from https://kubohiroya.github.io/turbowarp-plus-editor/",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "577d63fb79e7349c2369530b37ef515288abdb4b7c54b16a379ab87315a547d9",
+      "viewport": {
+        "width": 1440,
+        "height": 1220
+      },
+      "note": "公開版の配布ファイルとエディターのテスト用の模擬接続を使用。ローカルの検証用PR #42でCI成功を表示。GitHubへの接続・マージは未実行。"
+    },
+    "current-git-release-workflow.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "0f6c32bb25b0764e681c81edf25f9e93fd9137a1676789bc05fa1f9404320d09",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "current-git-remote.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "1a9f40e339be45c4cd7b9b4ace394e4d407705481f2087ba971c6cd1285b40ba",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "公開PR #219（kubohiroya/turbowarp-kamishibai-app）のGitHub API応答を読み取り専用で取得し、ブラウザーで再利用。作品フォルダは撮影用。"
+    },
+    "current-git-send.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "76403fa0385fb72733d1566658848cea9d92b7218eaa57350d9a908522de82e8",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "current-git-unsaved.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "af97b4a931101e38081051490241060c8ac87b189d2216cf6709b927cb134ca9",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "current-open-folder.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "5b6a0c8ca0f1d4fb7f36ee16edf1e553351e02ef3be2aa6578615eb2b18db556",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 960
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "current-pr-blocks.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "d9f333351b8b53ae46efc2d5b30ba3f73894e88917bbea2f6eea94b57b6b1a81",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "公開PR #219（kubohiroya/turbowarp-kamishibai-app）のGitHub API応答を読み取り専用で取得し、ブラウザーで再利用。作品フォルダは撮影用。"
+    },
+    "current-pr-checks.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "00848ce6414fe5f2bb098516202cef29bd90e8fc09e0cf16205a07d1f752d8d3",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "公開PR #219（kubohiroya/turbowarp-kamishibai-app）のGitHub API応答を読み取り専用で取得し、ブラウザーで再利用。作品フォルダは撮影用。"
+    },
+    "current-pr-commits.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "1c9194c69a313fc910f415dc01635fd38354ee24745988f200fc3b31493be0d4",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "公開PR #219（kubohiroya/turbowarp-kamishibai-app）のGitHub API応答を読み取り専用で取得し、ブラウザーで再利用。作品フォルダは撮影用。"
+    },
+    "current-pr-files-tab.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "e0cffeaee9d7f9bf986305e5345e158755712017ba2071f79676403f00ea52d7",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "公開PR #219（kubohiroya/turbowarp-kamishibai-app）のGitHub API応答を読み取り専用で取得し、ブラウザーで再利用。作品フォルダは撮影用。"
+    },
+    "current-pr-overview.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "cf7c34230746f6150c439ea358d03948679916b71aba1dfbd87b92ed5bdbf838",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "公開PR #219（kubohiroya/turbowarp-kamishibai-app）のGitHub API応答を読み取り専用で取得し、ブラウザーで再利用。作品フォルダは撮影用。"
+    },
+    "current-project-folder.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "285f6ec2a0679eadaf42dd2b7be1d4a6728fecaa72ccf56f315c488f36d72e52",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "current-save-active-tab.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "cc109489cc65aaea73b4c258938ab7f0c86942f9efb4e6f1ebaf0bb2867f79a3",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "en/block-context-menu.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "d737045dda14dce917936c74b5cdc6c2b09e2f4e6f20b6dbfc581c7305c77d3f",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 568,
+        "y": 188,
+        "width": 421,
+        "height": 309
+      },
+      "note": "関数の定義を右クリックし、スクリプト全体のサブメニューを展開。"
+    },
+    "en/call-graph-current.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "d1e26edb5cc406faddc9ab0ff892acfcc17e52a5cb3b9aafaf46efc23cfaafeb",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "関数の呼び出しと、ready の送信および送って待つ処理を持つ作例。"
+    },
+    "en/catalog-current.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "f34d7f3be92395c3942abab6915c188501e9ad529c6ed8b592f04fd489c42123",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "拡張の追加から TurboWarp Plus の TurboWarp-Markdown を選択。追加は未実行。"
+    },
+    "en/current-git-blocks.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "957a25395204539dcc813f56b03379cb61bf8358e10485c84c5ea929b7242c4b",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "en/current-git-commit.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "dd1b166082b509833267e721615e426692bcbe0134bc01e8734ebe1a4b11edfe",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "en/current-git-create-pr.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "56fd79cfd0a43cbe5a172721c3ff5e950f3bde696f7bfd548128b2aeacd2c0d8",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "en/current-git-file-window.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "e73883b1b8f8511ee17dca0d1a56d0e95fe8494ef51b19dd74250e3281c87513",
+      "viewport": {
+        "width": 1200,
+        "height": 860
+      },
+      "note": "公開PR #219（kubohiroya/turbowarp-kamishibai-app）のGitHub API応答を読み取り専用で取得し、ブラウザーで再利用。作品フォルダは撮影用。"
+    },
+    "en/current-git-file.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "2bc373880d2ff74250c439124d873b0d29643b444e23326c2f7c66107ee92bc4",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "en/current-git-history.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "9d121adacca912c6c7fd9f8d678a4c151dc02b72e27550119f6f29f0d93debf2",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "en/current-git-merge-ready.png": {
+      "date": "2026-12-27",
+      "source": "Local test host serving unchanged published Editor files from https://kubohiroya.github.io/turbowarp-plus-editor/",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "c20e24fa2ddc18c5718a01aab9d35c10a6d00c153a86ec57956167877001f205",
+      "viewport": {
+        "width": 1440,
+        "height": 1220
+      },
+      "note": "公開版の配布ファイルとエディターのテスト用の模擬接続を使用。ローカルの検証用PR #42でCI成功を表示。GitHubへの接続・マージは未実行。"
+    },
+    "en/current-git-release-workflow.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "ea5981fdd99fae367563e06f086469d2b7ae7414bd0d2b7d3d025aa3d92d77c5",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "en/current-git-remote.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "ff18979700b979c132befe24a67df9f0e3aa424ffd577cea8b9e9862f288cadf",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "公開PR #219（kubohiroya/turbowarp-kamishibai-app）のGitHub API応答を読み取り専用で取得し、ブラウザーで再利用。作品フォルダは撮影用。"
+    },
+    "en/current-git-send.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "10d12e448ffde7494495b8b434ce5085b657721cc0d4fdb8569b17a2818e2e40",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "en/current-git-unsaved.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "299c02ee2a66e972ee2653c6ab5c6e4a513fe49488e32f88d9492c3ae5fef8ec",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "en/current-open-folder.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "69d103b1d271acc0b3e3b7760351f9b82303e1240323d4fceef527961c3523ff",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 960
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "en/current-pr-blocks.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "932783846ebe005219a31def6171efde6a416bc5b4f883c1df145378bda2f6b7",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "公開PR #219（kubohiroya/turbowarp-kamishibai-app）のGitHub API応答を読み取り専用で取得し、ブラウザーで再利用。作品フォルダは撮影用。"
+    },
+    "en/current-pr-checks.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "a2ac088394c5b0ee69f7b310f142535ddee4db5fe21727f7fee6b4f6582574c9",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "公開PR #219（kubohiroya/turbowarp-kamishibai-app）のGitHub API応答を読み取り専用で取得し、ブラウザーで再利用。作品フォルダは撮影用。"
+    },
+    "en/current-pr-commits.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "7910bed3650b4fae68fc35b7141b1dac6ab0f880c1a4f556503c7474e3f822fa",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "公開PR #219（kubohiroya/turbowarp-kamishibai-app）のGitHub API応答を読み取り専用で取得し、ブラウザーで再利用。作品フォルダは撮影用。"
+    },
+    "en/current-pr-files-tab.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "2052ae5fb52490fd167b05cb75c5e9a5373bf9644bbb9a6b94f83907b3a95385",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "公開PR #219（kubohiroya/turbowarp-kamishibai-app）のGitHub API応答を読み取り専用で取得し、ブラウザーで再利用。作品フォルダは撮影用。"
+    },
+    "en/current-pr-overview.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "5e43acb6b93ccdb5204d0d196b0dc8331cd35ee3d63e8dd85a2eaa40f43b4c97",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "公開PR #219（kubohiroya/turbowarp-kamishibai-app）のGitHub API応答を読み取り専用で取得し、ブラウザーで再利用。作品フォルダは撮影用。"
+    },
+    "en/current-project-file-external.png": {
+      "date": "2026-12-27",
+      "source": "Local test host serving unchanged published Editor files from https://kubohiroya.github.io/turbowarp-plus-editor/",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "ab408dd6f5af082a92789d9f4cb0fe98db4ebd9ccc907391996fcdb356be9c7d",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "公開版の配布ファイルをローカルの文書編集用補助プロセス 0.4.8 と組み合わせた。作業コピーは実際に生成し、VSCodeの起動だけをテスト用の記録処理に置き換えた。"
+    },
+    "en/current-project-file-states.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "be51001899501ee2e0af2393fea1655bbe127b2ba940bf38ebaca03ae2f7aaed",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "en/current-project-file.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "5382ae256cfbffe1da725bb1db04df15273584111e693307b5c1e5d5b0f996b1",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "en/current-project-folder.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "0cfbac8693d4c77a575c4ec468b31713333739dde5d6974ccf99ec055640e57f",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "en/current-save-active-tab.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "a8aa7df18944d5fd49c4ce1eb5c7a4f216e1a4ce86f293d39f72bc89241459dc",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "en/export-dialog.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "811b99e6c562d613c2d583dca181bbfbf1cf268ddb5858926eae4b0ccfa88033",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 432,
+        "y": 383,
+        "width": 576,
+        "height": 233
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "en/extensions-dialog.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "04b9b67fefc045a062e2b32f6024abf95b0c0ed43c806da39c436aeb4e449a27",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 432,
+        "y": 247,
+        "width": 576,
+        "height": 505
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "en/form-dialog.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "69b73489f56ee9bb8ed3465cda24f428574fe839f458b6622d9a92e3dda653b4",
+      "viewport": {
+        "width": 1440,
+        "height": 1150
+      },
+      "clip": {
+        "x": 310,
+        "y": 117,
+        "width": 820,
+        "height": 508
+      },
+      "note": "エディターのサンプル拡張 block-editor を埋め込んだ作品。"
+    },
+    "en/git-branch-workspace.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "d85c19b8a49947e8c70ab5f04b3c35810e6204aedb863b680c6416e042f8bd45",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "en/layout-menu.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "995cf31ea62e493691086c372564998a8d04e7efb33dc63f8189bac1dcf2eecd",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 840,
+        "y": 38,
+        "width": 600,
+        "height": 430
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "en/local-stage-workspace.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "7ec88f9bf209e1e9e7e9ae4bd623bf5919a91cb9e3182222287589ca02c70885",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "機能ガイドの Ball Demo Plus.sb3。録画は開始していない。"
+    },
+    "en/media-panes.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "a8247be5938796bbc00e642f1ebf1fbc76844f48f888d471fff9ca2e4060d1d1",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "ネコのコスチュームと撮影用に作成した短い効果音を左右に表示。"
+    },
+    "en/messages-sprite.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "c0f5c053b7a33532e15c3ab4241e750540a597e6619a737d902d59d33e0ef8b9",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "開始を受け取ったボールがゲームオーバーを送る例。送信側のタブ。"
+    },
+    "en/messages-stage.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "86ccfc68ad289056c1ee48bab842f7e5d7decda2ddc74f0dd274c8fdf0721b87",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "ゲームオーバーを受け取るステージの受信タブ。"
+    },
+    "en/minimap-current.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "08328f97525e44ffeea3b8152fc80c80fb502243808855e3d35ad60b614dd81e",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "関数とその呼び出し、離れたメッセージ受信処理を配置した作例。"
+    },
+    "en/new-project-dialog.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "049c576ba66fae6737b5a34ffa2cbe270562d282c2a50e06350c6141a025b256",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 432,
+        "y": 302,
+        "width": 576,
+        "height": 396
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "en/open-remote-dialog.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "4924193e79ca3ac75e7f64f343fe6064eeec4283e4936f5243c3006f0f0c060a",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 432,
+        "y": 345,
+        "width": 576,
+        "height": 309
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "en/palette-order-detail.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "759dc12ffdb8b9b276f96b16eb3736344662637db3e58cad0c8e30f532db6452",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 150,
+        "y": 84,
+        "width": 585,
+        "height": 78
+      },
+      "note": "横型パレットの「動き」を長押しして「音」に移動中。"
+    },
+    "en/palette-popout.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "e8560a0c99ff1db9e5b6b22e9acda84425987116eb9944f02ffce0c2a313aff4",
+      "viewport": {
+        "width": 795,
+        "height": 710
+      },
+      "note": "編集パネルのレイアウトからパレットを別画面で開いた。"
+    },
+    "en/palette-resize-detail.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "326acb7f57efc9eb3a859d97fc73dfa0f624673dfc07e31190c80b8cbe3d9671",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 142,
+        "y": 276,
+        "width": 330,
+        "height": 230
+      },
+      "note": "見た目の小窓のサイズ変更ハンドル。"
+    },
+    "en/palette-search.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "f732df0ff68b0f525c0ad759153013cce31595f5f80709963fd916ca55fd1011",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 100,
+        "y": 50,
+        "width": 660,
+        "height": 555
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "en/plus-menu.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "cba29e3c19292e713ad6497ef0df8261f97f298a64d20fb27303c910192f6fe0",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 525,
+        "height": 493
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "en/plus-workspace-current.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "cfa3d90b881a02b650ee452ee429ccf6d023f6181b3b7e000126cdf3cd87137f",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "en/project-data-dialog.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "24efe4e45ba35785d4745dbec48996f3109ed679478491ddc2c7a05ae6067e02",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 432,
+        "y": 197,
+        "width": 576,
+        "height": 606
+      },
+      "note": "コスチューム1の格納方式で HTTPS から毎回取得を選択。適用は未実行。"
+    },
+    "en/project-diagnostics-failure.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "d63b41107a5fc05644b6ef4df428ab3751581cbc534c9d92b6934a9ce17e75d0",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "エディターのテスト用拡張 plusfixture の照合値を変えた作品。読み込み失敗の詳細ログで DIGEST_MISMATCH を確認。"
+    },
+    "en/project-diagnostics.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "de3901852a7cef613a8470d5387098e73a6141518a8c455a73b140a00c568f28",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "エディターのテスト用拡張 plusfixture の検証と読み込みが完了した記録。"
+    },
+    "en/project-uri-detail.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "d917274a91cbc32ec03f809493ce1aa544a49f7972950f18a3d3a7c0ddbd9ac1",
+      "viewport": {
+        "width": 1440,
+        "height": 1260
+      },
+      "clip": {
+        "x": 432,
+        "y": 476,
+        "width": 576,
+        "height": 98
+      },
+      "note": "説明用の https://example.com/lesson.sb3 を入力。"
+    },
+    "en/properties-current.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "4910db06dd068c6b4bbc88b75e65ebf89015d60588f7aecc3e788ed9adc2acae",
+      "viewport": {
+        "width": 1440,
+        "height": 1260
+      },
+      "clip": {
+        "x": 432,
+        "y": 148,
+        "width": 576,
+        "height": 964
+      },
+      "note": "保存用の名前を含む作品情報に架空の例を入力。"
+    },
+    "en/properties-variables.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "21ae0f587410bb0b2d688c43ea294961bafd34c4ba289cd75bc534c37f602c07",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "機能ガイドの Ball Demo Plus.sb3。録画は開始していない。"
+    },
+    "en/review-dialog.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "b6eaf9001b387296cffc5d61f04acaf91efbf48b8082bf821b08ea5c8b986c26",
+      "viewport": {
+        "width": 1440,
+        "height": 1150
+      },
+      "clip": {
+        "x": 336,
+        "y": 100,
+        "width": 768,
+        "height": 726
+      },
+      "note": "エディターのサンプル拡張 block-editor を埋め込んだ作品。"
+    },
+    "en/save-as-dialog.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "3227b662dedac45ee5ef38f8f776b1c0080f7d533a6a816f4bca8b41907d0eeb",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 432,
+        "y": 248,
+        "width": 576,
+        "height": 503
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "en/sprite-context-menu.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "37b91fd414c1f7d70320b3a6bf66d9901a32f21741ab70f3e9f524d30d607df3",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 0,
+        "y": 55,
+        "width": 425,
+        "height": 390
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "en/sprite-divider.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "df2ada8107ba98917902f5b91dfe92c20c001cb414ecb3fd26046cbd28109230",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 0,
+        "y": 45,
+        "width": 700,
+        "height": 560
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "en/sprite-functions.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "115d49fbdcde8470d4cdaf5cae24833bb4c7d7605bcf139ad84efed914829fe5",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "作例で関数を選択し、定義だけを右ペインに表示。"
+    },
+    "en/sprite-list-window.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "fd65b02648c20dd8bdb9841b9d7e21fa761a92577bdfccc4606b458c0ff46145",
+      "viewport": {
+        "width": 540,
+        "height": 420
+      },
+      "note": "ネコとボールのスプライト一覧を別ウィンドウに移動。"
+    },
+    "en/sprite-search.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "6e030f499c3c713150b2115c9995b40ab749129470b637744e7d82bfea71d195",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 0,
+        "y": 46,
+        "width": 560,
+        "height": 360
+      },
+      "note": "ネコとボールの作例でボールの名前の先頭を検索。"
+    },
+    "en/stage-menu-current.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "1777ff8c1acb4ad8f82c70d4cf0ebeddb83aec3c19a9ef07fb26f8ee3e63b9cf",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 720,
+        "y": 0,
+        "width": 720,
+        "height": 280
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "en/stage-tab.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "9da356e2e731db70185f28af27fee41bc7b850187c8d8a0f1fefcf31b02ed201",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "機能ガイドの Ball Demo Plus.sb3。録画は開始していない。"
+    },
+    "en/validation-dialog.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "8de76ad2dae29326341ec681c1e686027a06080498c3a15070daef236c75885d",
+      "viewport": {
+        "width": 1440,
+        "height": 1150
+      },
+      "clip": {
+        "x": 310,
+        "y": 117,
+        "width": 820,
+        "height": 589
+      },
+      "note": "エディターのサンプル拡張 block-editor を埋め込んだ作品。"
+    },
+    "en/workspace-context-menu.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "51857c84996145cd9c525baa0910726cd1b3bcc57bfeb2ca9d40cea8cfd51420",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 691,
+        "y": 661,
+        "width": 375,
+        "height": 172
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "en/zn-layout.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "c6b79ab3eb247297124e0cec3281b3aa45d01eb9cb56ec49cf4c6ec1d40ee13d",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "自由配置の作例を行順の表示に変更。"
+    },
+    "export-dialog.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "0f5b169479fa9d17bfea564cfb12f3de23d032d6df587060d9aa1c9430baddb6",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 432,
+        "y": 383,
+        "width": 576,
+        "height": 233
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "extensions-dialog.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "384d7017c36341317e8fb28f110c4e4f01aaf7fb72cdc5e4ca81d9cf4a29f1db",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 432,
+        "y": 259,
+        "width": 576,
+        "height": 481
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "form-dialog.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "a0124541ea26e8fce820d69fe3010cf6717149c11d6782e37c77675e65cfb1b0",
+      "viewport": {
+        "width": 1440,
+        "height": 1150
+      },
+      "clip": {
+        "x": 310,
+        "y": 117,
+        "width": 820,
+        "height": 514
+      },
+      "note": "エディターのサンプル拡張 block-editor を埋め込んだ作品。"
+    },
+    "git-branch-workspace.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "a36aa90c19e3025041d41d0c4e4a9d76406b2c60600c10c8e047b896fe38b2e3",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "note": "撮影用の作品フォルダをブラウザー内に作成。Git操作は表示とローカルの差分確認に限定。"
+    },
+    "layout-menu.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "c98b462a51b163d88bd37fb831062075fa71bdb1a1821030b18d8cdf3034b874",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 840,
+        "y": 38,
+        "width": 600,
+        "height": 430
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "local-stage-workspace.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "4acd9e3f68e0b845773c2cf365795ac106d6261179a41e2e1d0e977351b95b42",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "機能ガイドの Ball Demo Plus.sb3。録画は開始していない。"
+    },
+    "media-panes.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "82e5049580d007fd240f3c8f326b0df89b690f3dd96fc687c97cce3394d1447a",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "ネコのコスチュームと撮影用に作成した短い効果音を左右に表示。"
+    },
+    "messages-sprite.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "ce1b0a326a8a4455969a1eb84a8e75c9461b09c65d34b838d67f87318bc3c72c",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "開始を受け取ったボールがゲームオーバーを送る例。送信側のタブ。"
+    },
+    "messages-stage.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "92e3f11abb9559ad01dc60cb449437d99461b9b2bff2e4bd241cbb76ed6cbc5d",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "ゲームオーバーを受け取るステージの受信タブ。"
+    },
+    "new-project-dialog.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "01c9098dfb2b02761ca476fdd6ea47f68e21c32d34ac155c9266e4f74c7b75ab",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 432,
+        "y": 302,
+        "width": 576,
+        "height": 396
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "open-remote-dialog.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "372c372f6db9a6343e0337307e20fbf1edae47b215e4260e9b866cb506600b4e",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 432,
+        "y": 343,
+        "width": 576,
+        "height": 314
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "palette-order-detail.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "630aff7413a1af182756affd579236b2eac6d9209daf99299d63759acb494e8e",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 150,
+        "y": 84,
+        "width": 585,
+        "height": 78
+      },
+      "note": "横型パレットの「動き」を長押しして「音」に移動中。"
+    },
+    "palette-popout.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "6169b3a4dfd29b080d13fdc5c33d07780b07c8dbb751e63e453b347e04abb23b",
+      "viewport": {
+        "width": 795,
+        "height": 710
+      },
+      "note": "編集パネルのレイアウトからパレットを別画面で開いた。"
+    },
+    "palette-resize-detail.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "8f2ba73a2d171e719ca51ea00fa4b14e67a86ce4c1abee687d590d762877d02f",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 131,
+        "y": 279,
+        "width": 330,
+        "height": 230
+      },
+      "note": "見た目の小窓のサイズ変更ハンドル。"
+    },
+    "palette-search.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "5293985900eff82b1cd70fabe853e74a519e10de80722090e0c4ec0a489e7e20",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 100,
+        "y": 50,
+        "width": 660,
+        "height": 555
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "plus-menu.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "addae000ddf20f5fcae51c8c69a02273baac2ed7227ae835a1dda7f0c6d50834",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 525,
+        "height": 493
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "project-data-dialog.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "eadeb7c6074e4884d72489bd52199dc40e6025aaf8e9b89a75cc68ca8a6429e0",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 432,
+        "y": 218,
+        "width": 576,
+        "height": 563
+      },
+      "note": "コスチューム1の格納方式で HTTPS から毎回取得を選択。適用は未実行。"
+    },
+    "project-diagnostics-failure.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "8898d2d8d24efcdc077221865da7cbe5427e793e6c8543f04f5697d01108570e",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "エディターのテスト用拡張 plusfixture の照合値を変えた作品。読み込み失敗の詳細ログで DIGEST_MISMATCH を確認。"
+    },
+    "project-diagnostics.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "b51923a4128c0b6370ebdb9547d4414938c47c148b963cdc213f3fecadfb2ba0",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "エディターのテスト用拡張 plusfixture の検証と読み込みが完了した記録。"
+    },
+    "project-uri-detail.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "2d576f30a2e6cd3061e88f905eb53c9a9df403d924dc37c02a46fa20c64dabe2",
+      "viewport": {
+        "width": 1440,
+        "height": 1260
+      },
+      "clip": {
+        "x": 432,
+        "y": 488,
+        "width": 576,
+        "height": 77
+      },
+      "note": "説明用の https://example.com/lesson.sb3 を入力。"
+    },
+    "properties-current.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "b4a483fe8fb7163bd2bbf8dcf192d83cfa528d919c9478cbbbeec2b9168fecd1",
+      "viewport": {
+        "width": 1440,
+        "height": 1260
+      },
+      "clip": {
+        "x": 432,
+        "y": 160,
+        "width": 576,
+        "height": 940
+      },
+      "note": "保存用の名前を含む作品情報に架空の例を入力。"
+    },
+    "properties-variables.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "66c31cc05e4eb1d85c5441d379e13109650fa105b363e1167caea171c44eece1",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "機能ガイドの Ball Demo Plus.sb3。録画は開始していない。"
+    },
+    "review-dialog.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "df02357d0641eb5ba97ec832bf5f671b1cb7c6dfd37b1166ed925e9ebd0239cb",
+      "viewport": {
+        "width": 1440,
+        "height": 1150
+      },
+      "clip": {
+        "x": 336,
+        "y": 100,
+        "width": 768,
+        "height": 726
+      },
+      "note": "エディターのサンプル拡張 block-editor を埋め込んだ作品。"
+    },
+    "save-as-dialog.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "4c847f659674267d31cc4ec2e983aab1f37603ad582fa5a41173cd35619ef30f",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 432,
+        "y": 248,
+        "width": 576,
+        "height": 503
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "sprite-context-menu.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "1710c65cbdc7c5757b4b4a7f16782ceafc5a6aa98cbd7cf3c8a38ce3140377b6",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 0,
+        "y": 55,
+        "width": 425,
+        "height": 390
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "sprite-divider.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "05c77a9a202bb990d40cce2283ae926576ee56f643fa13c6d5e8d95c392d2724",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 0,
+        "y": 45,
+        "width": 700,
+        "height": 560
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "sprite-functions.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "379c64447efa762f1858e2b18adce0cb3d69eaed1772d3ea616a3c2bbaed45e5",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "作例で関数を選択し、定義だけを右ペインに表示。"
+    },
+    "sprite-list-window.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "ed97740a4ed1449b0e502526493930a1da7235cf3d13d8eeb0630488ea5c235f",
+      "viewport": {
+        "width": 540,
+        "height": 420
+      },
+      "note": "ネコとボールのスプライト一覧を別ウィンドウに移動。"
+    },
+    "sprite-search.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "6cd79f18574e6c3f69c6ca5f3034af88ca69ce5fb5d9b81a83d5d00fd6ddafb6",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 0,
+        "y": 46,
+        "width": 560,
+        "height": 360
+      },
+      "note": "ネコとボールの作例でボールの名前の先頭を検索。"
+    },
+    "stage-menu-current.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "5608b57aa9d01e627dc5577bc788a0281df9f2d186922a6f4479402354937cf3",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clip": {
+        "x": 720,
+        "y": 0,
+        "width": 720,
+        "height": 280
+      },
+      "note": "公開版で操作し、画面全体または該当部分を撮影。"
+    },
+    "stage-tab.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "2aeefeede46457bb91b31cc6a7d64fbcc23648f421b55a85145f0b455d4feca2",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "機能ガイドの Ball Demo Plus.sb3。録画は開始していない。"
+    },
+    "validation-dialog.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "b2708bfd4cdd6d73770de91378f73e631efce8f2e6c170d32efc1ffb6a3b36df",
+      "viewport": {
+        "width": 1440,
+        "height": 1150
+      },
+      "clip": {
+        "x": 310,
+        "y": 117,
+        "width": 820,
+        "height": 595
+      },
+      "note": "エディターのサンプル拡張 block-editor を埋め込んだ作品。"
+    },
+    "zn-layout.png": {
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "sha256": "2c92730f572e83d212ef97716863cad2be4227863f06287d8b328f46d9b3f944",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "note": "自由配置の作例を行順の表示に変更。"
     }
   },
   "retained": {
@@ -1316,6 +3215,470 @@
       ],
       "method": "Headless Chrome, 1440 x 960, deviceScaleFactor 1, Japanese and English. Built with the same settings as the published site. Repositories were placed in the browser's own storage and opened from the project list. No UI text was altered.",
       "note": "The commit step is now named コミット / Commit, and GitHubへ送る / Send to GitHub is a separate step. current-git-send.png is new. current-git-create-pr.png now shows the form before connecting to GitHub. The pull request figures (current-git-remote, current-pr-*, current-git-file-window, current-git-merge-ready) were not retaken because the capture environment could not reach the GitHub API; they still show the earlier step name."
+    },
+    {
+      "retainedForComparison": {
+        "asset-preview-development.png": "紙芝居拡張4.0.13の表示例。保持形態の説明に使う特定版の画像として維持。今回の公開版で再撮影していない。",
+        "local-media-panes.png": "開発版の高さ制限を示す比較用。公開版では同じ高さに収まらないため、公開版の図と区別して維持。",
+        "github-files-changed.png": "エディター外のGitHubの画面。ログアウト状態で公開PR #219のFiles changedと照合し、ファイル一覧、差分、Checksの配置に説明上の変更なし。"
+      },
+      "date": "2026-12-27",
+      "source": "https://kubohiroya.github.io/turbowarp-plus-editor/",
+      "siteRevision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "guiRevision": "6063aea109a8756c8319afc38d87d058d639223d",
+      "editorVersion": "0.5.13",
+      "browser": "Playwright Chromium 156.0.8078.4, headless, ja-JP / en-US, deviceScaleFactor 1",
+      "method": "公開版で各画面を再現し、日英の画面全体または該当領域を撮影。画像の合成や文言の置き換えは行っていない。教材・検証用の作品、ブラウザー内の作例、補助プロセスと模擬接続の使用は個別の記録を参照。",
+      "images": [
+        "block-context-menu.png",
+        "block-palette-editor.png",
+        "call-graph-current.png",
+        "catalog-current.png",
+        "code-menu.png",
+        "current-git-blocks.png",
+        "current-git-commit.png",
+        "current-git-create-pr.png",
+        "current-git-file-window.png",
+        "current-git-file.png",
+        "current-git-history.png",
+        "current-git-merge-ready.png",
+        "current-git-release-workflow.png",
+        "current-git-remote.png",
+        "current-git-send.png",
+        "current-git-unsaved.png",
+        "current-open-folder.png",
+        "current-pr-blocks.png",
+        "current-pr-checks.png",
+        "current-pr-commits.png",
+        "current-pr-files-tab.png",
+        "current-pr-overview.png",
+        "current-project-file-external.png",
+        "current-project-file-states.png",
+        "current-project-file.png",
+        "current-project-folder.png",
+        "current-save-active-tab.png",
+        "data-inspector.png",
+        "debugger-tab-046.png",
+        "edit-menu.png",
+        "editor-guide-search.png",
+        "editor-guide-workspace.png",
+        "en/block-context-menu.png",
+        "en/block-palette-editor.png",
+        "en/call-graph-current.png",
+        "en/catalog-current.png",
+        "en/code-menu.png",
+        "en/current-git-blocks.png",
+        "en/current-git-commit.png",
+        "en/current-git-create-pr.png",
+        "en/current-git-file-window.png",
+        "en/current-git-file.png",
+        "en/current-git-history.png",
+        "en/current-git-merge-ready.png",
+        "en/current-git-release-workflow.png",
+        "en/current-git-remote.png",
+        "en/current-git-send.png",
+        "en/current-git-unsaved.png",
+        "en/current-open-folder.png",
+        "en/current-pr-blocks.png",
+        "en/current-pr-checks.png",
+        "en/current-pr-commits.png",
+        "en/current-pr-files-tab.png",
+        "en/current-pr-overview.png",
+        "en/current-project-file-external.png",
+        "en/current-project-file-states.png",
+        "en/current-project-file.png",
+        "en/current-project-folder.png",
+        "en/current-save-active-tab.png",
+        "en/edit-menu.png",
+        "en/export-dialog.png",
+        "en/extensions-dialog.png",
+        "en/form-dialog.png",
+        "en/git-branch-workspace.png",
+        "en/layout-menu.png",
+        "en/local-stage-workspace.png",
+        "en/media-panes.png",
+        "en/merge-plan-current.png",
+        "en/messages-sprite.png",
+        "en/messages-stage.png",
+        "en/minimap-current.png",
+        "en/new-project-dialog.png",
+        "en/open-remote-dialog.png",
+        "en/pair-start.png",
+        "en/palette-menu.png",
+        "en/palette-order-detail.png",
+        "en/palette-popout.png",
+        "en/palette-resize-detail.png",
+        "en/palette-search.png",
+        "en/panel-menu.png",
+        "en/plus-menu.png",
+        "en/plus-workspace-current.png",
+        "en/project-data-dialog.png",
+        "en/project-diagnostics-failure.png",
+        "en/project-diagnostics.png",
+        "en/project-search-blocks.png",
+        "en/project-uri-detail.png",
+        "en/properties-current.png",
+        "en/properties-variables.png",
+        "en/review-dialog.png",
+        "en/save-as-dialog.png",
+        "en/saved-copy-choice.png",
+        "en/screen-recording.png",
+        "en/sprite-context-menu.png",
+        "en/sprite-divider.png",
+        "en/sprite-functions.png",
+        "en/sprite-list-window.png",
+        "en/sprite-search.png",
+        "en/stage-menu-current.png",
+        "en/stage-settings-current.png",
+        "en/stage-tab.png",
+        "en/validation-dialog.png",
+        "en/workspace-context-menu.png",
+        "en/zn-layout.png",
+        "export-dialog.png",
+        "extensions-dialog.png",
+        "form-dialog.png",
+        "git-branch-workspace.png",
+        "layout-menu.png",
+        "local-stage-workspace.png",
+        "media-panes.png",
+        "merge-plan-current.png",
+        "messages-sprite.png",
+        "messages-stage.png",
+        "minimap-current.png",
+        "new-project-dialog.png",
+        "open-remote-dialog.png",
+        "pair-start.png",
+        "palette-menu.png",
+        "palette-order-detail.png",
+        "palette-popout.png",
+        "palette-resize-detail.png",
+        "palette-search.png",
+        "panel-menu.png",
+        "plus-menu.png",
+        "plus-workspace-current.png",
+        "project-data-dialog.png",
+        "project-diagnostics-failure.png",
+        "project-diagnostics.png",
+        "project-search-blocks.png",
+        "project-uri-detail.png",
+        "properties-current.png",
+        "properties-variables.png",
+        "review-dialog.png",
+        "save-as-dialog.png",
+        "saved-copy-choice.png",
+        "screen-recording.png",
+        "sprite-context-menu.png",
+        "sprite-divider.png",
+        "sprite-functions.png",
+        "sprite-list-window.png",
+        "sprite-search.png",
+        "stage-menu-current.png",
+        "stage-settings-current.png",
+        "stage-tab.png",
+        "validation-dialog.png",
+        "variable-panel.png",
+        "workspace-context-menu.png",
+        "zn-layout.png"
+      ],
+      "previousCaptures": {
+        "block-palette-editor.png": {
+          "source": "Copied from docs/features/images in kubohiroya/turbowarp-plus-editor.",
+          "siteRevision": "aad0ca1f8102c01401f5a203f932685642992018",
+          "sha256": "25382eb7fed8423253a35300e975b3e95f5fedfa2b424f10d257fd97e65dc630"
+        },
+        "code-menu.png": {
+          "source": "https://github.com/kubohiroya/turbowarp-plus-editor/blob/8309fc843e2921597d3f3b87eb44bfe792b5ee20/docs/features/images/code-menu.png",
+          "siteRevision": "8309fc843e2921597d3f3b87eb44bfe792b5ee20",
+          "sha256": "7e8ea0ac8bb3c98854dfdbff6610be196007f45b058ae63cae2e7dc691640610",
+          "note": "Plus Editor の機能ガイドから転載。siteRevision は画像の収録版。"
+        },
+        "current-project-file-external.png": {
+          "english": "en/current-project-file-external.png",
+          "date": "2026-11-18",
+          "siteRevision": "ad2d8d25c357a25ad5fc825f3c523b881649f1ac",
+          "guiRevision": "e9d05e0f6f931693f95eaf40245b3bde2d76d283",
+          "projectFolderVersion": "0.15.1",
+          "documentEditorVersion": "0.1.0-rc.9",
+          "viewport": {
+            "width": 1440,
+            "height": 960
+          },
+          "deviceScaleFactor": 1,
+          "description": "The real companion session locks the file tab while its workcopy is open for external editing. The VSCode launcher is injected; no native window was opened.",
+          "method": "Local production build with exact npm pins, served by the companion. Fictional project, actual directory handles; the OS picker and VSCode launcher were injected. No UI text changes or feature-flag queries."
+        },
+        "current-project-file-states.png": {
+          "english": "en/current-project-file-states.png",
+          "date": "2026-11-18",
+          "siteRevision": "ad2d8d25c357a25ad5fc825f3c523b881649f1ac",
+          "guiRevision": "e9d05e0f6f931693f95eaf40245b3bde2d76d283",
+          "projectFolderVersion": "0.15.1",
+          "documentEditorVersion": "0.1.0-rc.9",
+          "viewport": {
+            "width": 1440,
+            "height": 960
+          },
+          "deviceScaleFactor": 1,
+          "description": "The real file list shows an unsaved README, modified project data, an untracked todo and a deleted note beside the file tab.",
+          "method": "Local production build with exact npm pins, served by the companion. Fictional project, actual directory handles; the OS picker and VSCode launcher were injected. No UI text changes or feature-flag queries."
+        },
+        "current-project-file.png": {
+          "english": "en/current-project-file.png",
+          "date": "2026-11-18",
+          "siteRevision": "ad2d8d25c357a25ad5fc825f3c523b881649f1ac",
+          "guiRevision": "e9d05e0f6f931693f95eaf40245b3bde2d76d283",
+          "projectFolderVersion": "0.15.1",
+          "documentEditorVersion": "0.1.0-rc.9",
+          "viewport": {
+            "width": 1440,
+            "height": 960
+          },
+          "deviceScaleFactor": 1,
+          "description": "The real file tab with the transparent floating toolbar, capsule view toggle and bottom-right minimap.",
+          "method": "Local production build with exact npm pins, served by the companion. Fictional project, actual directory handles; the OS picker and VSCode launcher were injected. No UI text changes or feature-flag queries."
+        },
+        "data-inspector.png": {
+          "source": "Local Plus Editor with the lesson 16-2 project, after ending the recording at step 3 of 3.",
+          "siteRevision": "9a14a0e5bcffc1a8b450df137fb906cffedc5355",
+          "sha256": "dc5cab04a8b329f8311ffbb52da027e7b51b83e04d04ad1cb5b5f2cdc7a7614d",
+          "note": "Local preview with Guide #32, Workbench #318 and #320, and Sprite Panes #68 changes on top of the pinned editor. Playwright Chromium, headless, ja-JP, 1366 × 768. Not a published build."
+        },
+        "debugger-tab-046.png": {
+          "date": "2026-11-27",
+          "siteRevision": "25655d487b20630f77f61cc2397991e25f9bbe55",
+          "guiRevision": "60b87e2f2503206847f509285aa4de3cee3670c7",
+          "vmRevision": "88a2c06e9deb3dd652c52c20daf4f728b387d41d",
+          "viewport": {
+            "width": 1440,
+            "height": 960
+          },
+          "browser": "Playwright Chromium, headless, Japanese UI, deviceScaleFactor 1",
+          "note": "A command-block breakpoint in the Guide sample. Debugger Threads view with the interpreter enabled, before clicking Step and Resume."
+        },
+        "edit-menu.png": {
+          "source": "https://github.com/kubohiroya/turbowarp-plus-editor/blob/f904c8746a0a91dea0f669c0c0c2eaa8958ac6c3/docs/features/images/edit-menu.png",
+          "siteRevision": "f904c8746a0a91dea0f669c0c0c2eaa8958ac6c3",
+          "sha256": "9741e900f64724e6c1395cad0517f29146e97e25d3e3c25b2c659fb13f49d989",
+          "note": "Plus Editor の機能ガイドから転載。siteRevision は画像の収録版。"
+        },
+        "editor-guide-search.png": {
+          "date": "2026-11-27",
+          "siteRevision": "1558b6c8a70794cd8182ef3e4066f5b63ca68643",
+          "guiRevision": "60b87e2f2503206847f509285aa4de3cee3670c7",
+          "vmRevision": "88a2c06e9deb3dd652c52c20daf4f728b387d41d",
+          "viewport": {
+            "width": 1700,
+            "height": 1100
+          },
+          "browser": "Playwright 1.64.1 Chromium, headless, deviceScaleFactor 1",
+          "source": "Local preview serving unmodified public Editor assets; docs/features/samples/editor-guide.sb3",
+          "note": "Japanese UI; native Guide sprite projection. Search click and workspace numeric-field edit completed through actual browser input. No UI text or extension implementation was injected."
+        },
+        "editor-guide-workspace.png": {
+          "date": "2026-11-27",
+          "siteRevision": "1558b6c8a70794cd8182ef3e4066f5b63ca68643",
+          "guiRevision": "60b87e2f2503206847f509285aa4de3cee3670c7",
+          "vmRevision": "88a2c06e9deb3dd652c52c20daf4f728b387d41d",
+          "viewport": {
+            "width": 1700,
+            "height": 1100
+          },
+          "browser": "Playwright 1.64.1 Chromium, headless, deviceScaleFactor 1",
+          "source": "Local preview serving unmodified public Editor assets; docs/features/samples/editor-guide.sb3",
+          "note": "Japanese UI; native Guide sprite projection. Search click and workspace numeric-field edit completed through actual browser input. No UI text or extension implementation was injected."
+        },
+        "en/block-palette-editor.png": {
+          "source": "Copied from docs/features/images in kubohiroya/turbowarp-plus-editor.",
+          "siteRevision": "aad0ca1f8102c01401f5a203f932685642992018",
+          "sha256": "0e30ef960b1c17229532962e7cbaa056be1a71438f43b12158b01c3546887979"
+        },
+        "en/code-menu.png": {
+          "source": "https://github.com/kubohiroya/turbowarp-plus-editor/blob/8309fc843e2921597d3f3b87eb44bfe792b5ee20/docs/features/images/en/code-menu.png",
+          "siteRevision": "8309fc843e2921597d3f3b87eb44bfe792b5ee20",
+          "sha256": "e773b872bb00e17007ba965d5a64d3f73ce41ca9168fecfccef9a59c6915664a",
+          "note": "Plus Editor の機能ガイドから転載。siteRevision は画像の収録版。"
+        },
+        "en/edit-menu.png": {
+          "source": "https://github.com/kubohiroya/turbowarp-plus-editor/blob/f904c8746a0a91dea0f669c0c0c2eaa8958ac6c3/docs/features/images/en/edit-menu.png",
+          "siteRevision": "f904c8746a0a91dea0f669c0c0c2eaa8958ac6c3",
+          "sha256": "9f79a19ec9da1f7d78e2876f48d3d695247b38421f64f9eb7b34e6eff45a04f0",
+          "note": "Plus Editor の機能ガイドから転載。siteRevision は画像の収録版。"
+        },
+        "en/merge-plan-current.png": {
+          "source": "Local Plus Editor build of siteRevision with a fictional sample project; dialog element screenshot, headless Chromium.",
+          "siteRevision": "593a749d4c2868ec58b8d9b4da142234552b9e73",
+          "sha256": "88948ef134a25e33f53e06a70e1f3a786016722c716062f9a7439c02ea746f10"
+        },
+        "en/pair-start.png": {
+          "url": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+          "siteRevision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
+          "guiRevision": "4d0ddbdf91c833a1a3d622340ab6ceed8942e7a7",
+          "sha256": "aa3431363f8cb1d6b27fbafc523f58e91a8ecef2b8dfcfa0bab19146f4cc15ca",
+          "locale": "en",
+          "viewport": "1400x860",
+          "description": "Chromium, clean profile. Open the pair dialog before connecting any accounts."
+        },
+        "en/palette-menu.png": {
+          "source": "Copied from docs/features/images in kubohiroya/turbowarp-plus-editor.",
+          "siteRevision": "aad0ca1f8102c01401f5a203f932685642992018",
+          "sha256": "10a092320524a4cb5cdeec2ca64feb78a80ed9a6d188ed9da28406c1394aa655"
+        },
+        "en/panel-menu.png": {
+          "source": "Published Plus Editor with star-after.sb3, Chromium in Claude Desktop, 1024 x 768, cropped.",
+          "siteRevision": "aad0ca1f8102c01401f5a203f932685642992018",
+          "sha256": "47c4ceea8c3b97b91a37a8afde73d8f22aeaa9be6deaea4196667575aa058841"
+        },
+        "en/project-search-blocks.png": {
+          "siteRevision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
+          "guiRevision": "4d0ddbdf91c833a1a3d622340ab6ceed8942e7a7",
+          "locale": "en",
+          "viewport": "1400x860",
+          "sha256": "dcd080beb765f8a54e9ec706c42da78fc824d9c8d609a933dae52c3a3a2ecae5",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en",
+          "description": "Headless Chromium, published Plus Editor, local chapter_55-4.0.sb3, project search for 星を並べる. The popup shows the call, definition and YAML matches."
+        },
+        "en/saved-copy-choice.png": {
+          "source": "Local Plus Editor with the Workbench copy-choice changes from kubohiroya/turbowarp-plus-editor-workbench#351. Headless Chromium, 1360 × 870, Git-enabled browser folder, star-start.sb3.",
+          "siteRevision": "c3e7bbb5275b3b92fd2cd4c9608f9ec42a26861d",
+          "sha256": "916947e14e698637b29c528b34b6149b759f97d9345468c7568a2df171152cd0"
+        },
+        "en/screen-recording.png": {
+          "source": "Published Plus Editor with Ball Demo Plus.sb3, Chromium in Claude Desktop, 1024 x 768. Recording was not started.",
+          "siteRevision": "602ab2b1d977e473e7cb26135b9753c8f1abcea1",
+          "sha256": "19395ea8d4e7d42d9c6b9049b41768030bb2b44605d5851c1e98503d9babd913"
+        },
+        "en/stage-settings-current.png": {
+          "source": "Local Plus Editor build of siteRevision with a fictional sample project; dialog element screenshot, headless Chromium.",
+          "siteRevision": "593a749d4c2868ec58b8d9b4da142234552b9e73",
+          "sha256": "a4649de072f7fe8144258ba37973f4d1b6459aa67d0a57268b1ea5a2d72df63f"
+        },
+        "merge-plan-current.png": {
+          "source": "Local Plus Editor build of siteRevision with a fictional sample project; dialog element screenshot, headless Chromium.",
+          "siteRevision": "593a749d4c2868ec58b8d9b4da142234552b9e73",
+          "sha256": "ba55fe007f4c9433d47f20da4350ac8c8c685268fad22f4816105db371cdfa70"
+        },
+        "minimap-current.png": {
+          "english": "en/minimap-current.png",
+          "date": "2026-11-19",
+          "siteRevision": "dbf1ba3f4a2ef316dd321090d32e411bec24c449",
+          "guiRevision": "e9d05e0f6f931693f95eaf40245b3bde2d76d283",
+          "codeViewsVersion": "0.21.2",
+          "workbenchVersion": "0.27.0",
+          "sourceType": "local production build",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "deviceScaleFactor": 1,
+          "imageSize": {
+            "width": 1440,
+            "height": 1000
+          },
+          "englishImageSize": {
+            "width": 1440,
+            "height": 1000
+          },
+          "description": "The same sample with its message receiver at (1650,1400), outside the viewport but visible in the minimap.",
+          "method": "Exact npm pins, production build, headless Playwright Chromium. Native screenshots and viewport clips only; no UI text or image pixels were edited. Fictional sample project; no project execution or OS input."
+        },
+        "pair-start.png": {
+          "url": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+          "siteRevision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
+          "guiRevision": "4d0ddbdf91c833a1a3d622340ab6ceed8942e7a7",
+          "sha256": "f1331ade30b60c892c4d993afcc80291b49dddb4ce939b1b03ffc38f21c49bad",
+          "locale": "ja",
+          "viewport": "1400x860",
+          "description": "Chromium, clean profile. Open the pair dialog before connecting any accounts."
+        },
+        "palette-menu.png": {
+          "source": "Copied from docs/features/images in kubohiroya/turbowarp-plus-editor.",
+          "siteRevision": "aad0ca1f8102c01401f5a203f932685642992018",
+          "sha256": "3c8d012b31b30ab6dde66b092024b5cf6f4a479d5bc5ec496a7d20fdee1dc95b"
+        },
+        "panel-menu.png": {
+          "source": "Copied from docs/features/images in kubohiroya/turbowarp-plus-editor.",
+          "siteRevision": "aad0ca1f8102c01401f5a203f932685642992018",
+          "sha256": "a7c8372e9aa5c7cc9fc9eb788b6e213483a5e8513f92079fa95ef5ae933c789c"
+        },
+        "plus-workspace-current.png": {
+          "english": "en/plus-workspace-current.png",
+          "date": "2026-11-19",
+          "siteRevision": "dbf1ba3f4a2ef316dd321090d32e411bec24c449",
+          "guiRevision": "e9d05e0f6f931693f95eaf40245b3bde2d76d283",
+          "codeViewsVersion": "0.21.2",
+          "workbenchVersion": "0.27.0",
+          "sourceType": "local production build",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "deviceScaleFactor": 1,
+          "imageSize": {
+            "width": 1440,
+            "height": 1000
+          },
+          "englishImageSize": {
+            "width": 1440,
+            "height": 1000
+          },
+          "description": "New project at startup in Free layout; pointer over the code area to show the minimap.",
+          "method": "Exact npm pins, production build, headless Playwright Chromium. Native screenshots and viewport clips only; no UI text or image pixels were edited. Fictional sample project; no project execution or OS input."
+        },
+        "project-search-blocks.png": {
+          "siteRevision": "83029e5735c53a6d55008cc2daed8663aa1338cb",
+          "guiRevision": "4d0ddbdf91c833a1a3d622340ab6ceed8942e7a7",
+          "locale": "ja",
+          "viewport": "1400x860",
+          "sha256": "3f5fd3503146d69138787b6c033d8ded97f88c89a63d7da924361c620a6baf40",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja",
+          "description": "Headless Chromium, published Plus Editor, local chapter_55-4.0.sb3, project search for 星を並べる. The popup shows the call, definition and YAML matches."
+        },
+        "saved-copy-choice.png": {
+          "source": "Local Plus Editor with the Workbench copy-choice changes from kubohiroya/turbowarp-plus-editor-workbench#351. Headless Chromium, 1360 × 870, Git-enabled browser folder, star-start.sb3.",
+          "siteRevision": "c3e7bbb5275b3b92fd2cd4c9608f9ec42a26861d",
+          "sha256": "a08087461a17377c7fd097d576c265953dab59a361158417aa1d21d75217a632"
+        },
+        "screen-recording.png": {
+          "source": "Published Plus Editor with Ball Demo Plus.sb3, Chromium in Claude Desktop, 1024 x 768. Recording was not started.",
+          "siteRevision": "602ab2b1d977e473e7cb26135b9753c8f1abcea1",
+          "sha256": "5911d2c5fb7137b14054b71ecc81c177dbe17fe18586f1ffaebbd2cfb7f5c2bc"
+        },
+        "stage-settings-current.png": {
+          "source": "Local Plus Editor build of siteRevision with a fictional sample project; dialog element screenshot, headless Chromium.",
+          "siteRevision": "593a749d4c2868ec58b8d9b4da142234552b9e73",
+          "sha256": "b33fc35968dd5fdd9dfb7d8be6ed84dd297ab91e05e48771fbe80dd8102ed7e3"
+        },
+        "variable-panel.png": {
+          "source": "Copied from docs/features/images in kubohiroya/turbowarp-plus-editor.",
+          "siteRevision": "aad0ca1f8102c01401f5a203f932685642992018",
+          "sha256": "f9aff51b9256d2e9c9811701a3aca04f4e95463800d7c260f80176ed571053f7"
+        },
+        "workspace-context-menu.png": {
+          "english": "en/workspace-context-menu.png",
+          "date": "2026-12-25",
+          "siteRevision": "27e2be8f73ed96ff47f2e16dca944e2c0a04f8b9",
+          "guiRevision": "75951713153b7f1015a39b171413e43f9b53c017",
+          "codeViewsVersion": "0.43.6",
+          "workbenchVersion": "0.80.3",
+          "sourceType": "local production build",
+          "viewport": {
+            "width": 1520,
+            "height": 900
+          },
+          "deviceScaleFactor": 1,
+          "imageSize": {
+            "width": 577,
+            "height": 278
+          },
+          "englishImageSize": {
+            "width": 532,
+            "height": 249
+          },
+          "description": "Native workspace context menu with its Normal/Z/N layout submenu open. Cropped directly by Playwright around both menus.",
+          "method": "Local build with Script Transfer #20 and Code Views #138. Headless Chromium viewport clips from the Japanese and English menus.",
+          "scriptTransferVersion": "0.4.4"
+        }
+      }
     }
   ]
 }
