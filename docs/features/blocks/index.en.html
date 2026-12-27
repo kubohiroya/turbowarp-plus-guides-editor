@@ -144,7 +144,7 @@
 <p>In Free layout, right-click an empty part of the background and open <strong>Show arrows</strong>. Select Function calls, Message sends and receivers, or Extension block references to toggle that type of arrow. A check mark means the arrows are visible. Each pane keeps its own settings, which are also included in the screen state saved with the project. They do not change the scripts. An arrow is omitted when both endpoints are outside the viewport.</p>
 <p>To hide the minimap, specify <code>twPlusWorkspaceMinimap=0</code>.</p>
 <h3 id="minimap-menu">Change the minimap's size and position</h3>
-<p>Right-click the minimap to choose these settings.</p>
+<p>Right-click the minimap to choose these settings. In version 0.5.13 this menu may appear in English even when the editor is set to Japanese.</p>
 <ul><li>“Show in code area”: choose “Whole map”, “All scripts” or “Top-left script” to move the code area's view.</li><li>“Minimap size”: five sizes from “Small (x1)” to “Largest (x4)”.</li><li>“Minimap position”: top left, top right, bottom right or bottom left.</li></ul>
 <p>The size and position are stored in the browser, not in the project.</p>
 </section>
@@ -159,7 +159,7 @@
 <figure class="guide-detail"><a href="../images/en/block-context-menu.png"><img src="../images/en/block-context-menu.png" width="421" height="309" alt="The Entire Script submenu on a definition lists copy, save, spacing, collapse, locking, split editing and relationships." loading="lazy"></a><figcaption>Right-click a definition to jump to its caller. Open "Entire Script" to collapse the script or edit it in a split pane.</figcaption></figure>
 <div class="table-scroll" role="region" aria-label="Main context menu items" tabindex="0">
 <table><caption>Main items</caption><thead><tr><th scope="col">Where you right-click</th><th scope="col">Main items</th></tr></thead><tbody>
-<tr><th scope="row">Block</th><td>"Copy Block" copies one block. "From Here Down" → "Copy" includes the blocks below it. "Entire Script" → "Copy" starts at the top. At the first and last blocks, the overlapping "From Here Down" option is omitted.</td></tr>
+<tr><th scope="row">Block</th><td>"Copy Block" copies one block. "From Here Down" → "Copy" copies that block and everything below it. "Entire Script" → "Copy" copies the script from top to bottom. At the first and last blocks, the overlapping "From Here Down" option is omitted.</td></tr>
 <tr><th scope="row">Hat block with blocks below it (including definition blocks)</th><td>Choose "Entire Script" → "Collapse". A folded script shows only its hat, with a "▸ Folded" mark below it. To restore it, click the mark or choose "Entire Script" → "Expand" from the context menu</td></tr>
 <tr><th scope="row">Empty space in the code area</th><td>Paste, load a file or add a comment. Use "Code layout" to change the view and "Show arrows" to toggle arrow types. "Delete" shows separate counts for blocks without a hat and all blocks.</td></tr>
 <tr><th scope="row">Sprite tile</th><td>Open, duplicate, export, Rename sprite, delete, create folder</td></tr>
@@ -188,13 +188,13 @@
 <ul><li><strong>View by row (Z)</strong>: Scripts whose top edges are at about the same height are treated as one row. The rows are followed from the top, and within a row the scripts are followed from left to right.</li><li><strong>View by column (N)</strong>: Scripts whose left edges are at about the same position are treated as one column. The columns are followed from the left, and within a column the scripts are followed from top to bottom.</li></ul>
 <p>Both views show the scripts in a spaced vertical column, in the order they were followed, and the minimap follows that arrangement. Changing the view does not change block positions in the project or the edit history. Click a script to open an editing dialog and edit its contents while keeping its free-layout position.</p>
 <p>At each script's top edge, ▼ on the left means expanded and ▶ means folded. Click the icon to toggle that script. Right-click the background for "Fold all" or "Unfold all". Connecting arrows extend to the right before making broad turns, and a left margin leaves room for arrows entering the first block.</p>
-<p>Message arrows use fine dashes for "broadcast" and longer dashes for "broadcast and wait", without hourglass icons. Free layout, Hats and functions, the call graph, and minimaps use the same distinction.</p>
+<p>Message arrows use short dashes for “Send” (broadcast) and longer dashes for “Send and wait” (broadcast and wait). Neither uses an hourglass icon. Free layout, Hats and functions, the call graph, and minimaps use the same distinction.</p>
 <p>The pointer shows a wait cursor while a panel switches or an opened project first draws its code.</p>
 <figure><a href="../images/en/zn-layout.png"><img src="../images/en/zn-layout.png" width="1440" height="1000" alt="Z layout view. Fold buttons sit along the left edge, and the minimap follows the vertical arrangement." loading="lazy"></a><figcaption>Z layout view. Fold buttons sit along the left edge, and the minimap follows the vertical arrangement.</figcaption></figure>
 <h3>Move scripts</h3>
-<p>The <a href="../screen/index.en.html#code-menu">Code menu</a> moves scripts on the current sprite or stage. One Undo restores their positions.</p>
+<p>The <a href="../screen/index.en.html#code-menu">Code menu</a> lets you rearrange scripts on the current sprite or the Stage. This changes the positions saved in the project. A single Undo restores their previous positions.</p>
 <p><strong>Align scripts in columns</strong> immediately lines up scripts at similar horizontal positions. Attached comments move with their scripts. Loose comments covering scripts move to the right. It keeps standalone blocks and unused variables.</p>
-<p><strong>Arrange scripts in one row or column…</strong> lets you read the current positions by row (Z) or column (N). Choose one column or one row for the new layout. Preview the result and click "Rearrange" to move the scripts. See the <a href="../ball-demo/index.en.html#section-4-3">Ball Demo tutorial</a>.</p>
+<p><strong>Arrange scripts in one row or column…</strong> opens a dialog. Under "Read current positions", choose row order (Z) or column order (N). Choose one column or one row for the new layout. Preview the result and click "Rearrange" to move the scripts. See the <a href="../ball-demo/index.en.html#section-4-3">Ball Demo tutorial</a>.</p>
 <h3>Arrange scripts by calls and messages</h3>
 <p>Choose "Show actual positions", then "Code" → "Arrange scripts by calls and messages…". In a separate window without a menu bar, right-click the code background. The preview follows function calls, messages and extension references from left to right. Cycles stay together and unrelated groups are separated. Loose comments and other sprites stay in place.</p>
 <p>Choose "Rearrange" to apply or "Cancel" to leave the project unchanged. One Undo restores the original positions. If the code or target changes during preview, choose "Recalculate". External and unresolved links are identified; computed message names are not guessed. The layout represents static relationships, not a guaranteed execution order. If calculation cannot finish safely, the original positions are kept.</p>
@@ -216,7 +216,7 @@
 <h2>6.10 Free layout controls</h2>
 <p>Choose “Code” → “Show actual positions”. A blue outline follows the blocks of each selected script. <strong>Hold Shift and start on empty space to select, or on a block to move.</strong></p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Free layout controls"><table><thead><tr><th scope="col">Gesture</th><th scope="col">Result</th></tr></thead><tbody>
-<tr><th scope="row">Ctrl-click (⌘-click on Mac)</th><td>Toggle the whole script. On Mac, Ctrl-click opens the context menu.</td></tr>
+<tr><th scope="row">Ctrl-click (⌘-click on Mac)</th><td>Select the script containing the block. Repeat the gesture to deselect just that script. On Mac, Ctrl-click opens the context menu.</td></tr>
 <tr><th scope="row">Shift-drag from empty space</th><td>Add every script the rectangle touches. A partial overlap is enough.</td></tr>
 <tr><th scope="row">Shift-Alt-drag from empty space (Shift-Option on Mac)</th><td>Remove only the scripts the rectangle touches.</td></tr>
 <tr><th scope="row">Drag a selected script without holding a key</th><td>Drag the top block to move the selected scripts together. Drag a block in the middle of an unlocked script to detach just that block and everything below it.</td></tr>
@@ -234,7 +234,8 @@
 <p>You can jump to senders and receivers on other sprites. Only scripts on the current target can join your selection. Selections are not saved in the project.</p>
 <p>Choose “Code” → <a href="#interactive-layout">“Arrange scripts interactively…”</a> to arrange the selected scripts while adjusting positions by dragging.</p>
 <p>To move the selected scripts together, drag the top block of one of them. On an unlocked script, dragging a block in the middle without Shift detaches it and the blocks below it. Hold Shift as you start dragging there to move the whole group and keep its spacing. Drop the group onto another sprite or the Stage in the sprite list to copy it, keeping the originals. Check that the destination can use the copied blocks and variables.</p>
-<p>Drop the selection onto the palette, press Delete or Backspace, or use the context menu to delete scripts. Locked scripts stay in place. If you select two scripts and one is locked, the menu counts only the one you can delete. Check the lock icons and the count before you delete. A grouped move or deletion takes one Undo to reverse. If you delete a function definition while any call to it remains, a warning appears and the entire deletion is undone. You can delete the definition together with all its callers. A call in a locked script still counts.</p>
+<p>Drop the selection onto the palette, press Delete or Backspace, or use the context menu to delete scripts. Locked scripts stay in place. If you select two scripts and one is locked, the menu counts only the one you can delete. Check the lock icons and the count before you delete. A grouped move or deletion takes one Undo to reverse.</p>
+<p>If you delete a function definition while any call to it remains, a warning appears and the entire deletion is undone. You can delete the definition together with all its callers. A call in a locked script still counts.</p>
 <p>Use the <a href="#arrange">rearrangement preview</a> for semantic organization, or <a href="../reuse/index.en.html#transfer">script transfer</a> to send code to another project.</p>
 
 <h3>Watch the gestures</h3>
@@ -271,7 +272,7 @@
 </section>
 <section id="duplicate-code">
 <h2>6.11 Find repeated scripts</h2>
-<p>Open duplicate code search in the Code menu. Set the match strictness and minimum block count. Start with the current sprite, then widen the search to the project. Show results in a dialog or tab and select a match to jump to its blocks. Search again after editing. Compare the variables and targets before deleting similar code.</p>
+<p>Choose "Code" → "Find Duplicate Code…". Set the match strictness and minimum block count. Start with the current sprite, then widen the search to the project. Show results in a dialog or tab and select a match to jump to its blocks. Search again after editing. Compare the variables and targets before deleting similar code.</p>
 </section>
 <nav class="pager" aria-label="Previous and next pages">
 <a class="prev" href="../workspace/index.en.html"><small>Previous</small>5. Split the workspace and open panels separately</a>
