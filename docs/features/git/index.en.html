@@ -107,6 +107,7 @@
 <p>You can also open and save projects that contain embedded extensions or custom extensions loaded from a URL. Extension code is written back to <code>extensions/</code> and <code>embedded-extensions.json</code>. If you replace an extension and its origin record (<code>source</code>) is dropped, the editor tells you when you save.</p>
 <h3 id="external-changes">When the folder changes outside the editor</h3>
 <p>When automatic reload is off, inspect changes and reload manually. Even with it enabled, wait for writes and referenced assets to settle. Supported hosts can replace existing costumes or sounds in place after validating their references and data. Make a separate copy before resolving conflicts with unsaved edits.</p>
+<figure class="demo"><video controls playsinline preload="none" width="960" height="640" poster="../images/en/demo-folder.jpg" aria-labelledby="demo-folder" src="../images/en/demo-folder.mp4"><a href="../images/en/demo-folder.mp4">When an outside program rewrites project.source.json in the project folder, the blocks in the open project update. The dark box at the lower right is an illustration of the outside change. (MP4)</a></video><figcaption id="demo-folder">When an outside program rewrites project.source.json in the project folder, the blocks in the open project update. The dark box at the lower right is an illustration of the outside change.</figcaption></figure>
 
 <p>While a project folder is open, the editor keeps checking whether it has changed outside the editor. When a coding agent or a text editor rewrites files, or Git switches branches or pulls, "External changes detected." appears at the bottom right of the screen.</p>
 <div class="table-scroll" role="region" aria-label="How external changes are loaded" tabindex="0">
@@ -161,6 +162,7 @@
 
 <h2>11.3 Check changes and history with local Git</h2>
 <p>In the <a href="https://kubohiroya.github.io/turbowarp-plus-guides-git/workshop.html#predict" hreflang="ja">Git history lab (in Japanese)</a>, predict how a commit will change the graph, then try it. In free practice, rewind and replay the steps. Rewinding only affects the simulation.</p>
+<figure class="demo"><video controls playsinline preload="none" width="960" height="640" poster="../images/en/demo-git.jpg" aria-labelledby="demo-git" src="../images/en/demo-git.mp4"><a href="../images/en/demo-git.mp4">In "Local Git", select a change, write a message and commit. A new point joins the history. (MP4)</a></video><figcaption id="demo-git">In "Local Git", select a change, write a message and commit. A new point joins the history.</figcaption></figure>
 <p>A <a href="../save/index.en.html#restore-points">restore point</a> keeps a backup of your work when you save. In Git, "Restore This Version…" records the earlier contents as a new commit on the current branch. Stop the project and safeguard both unsaved and uncommitted changes first. The current web build enables local Git and version restoration by default. Both must be enabled at startup and the host must allow writes.</p>
 
 
@@ -200,6 +202,7 @@
 
 <h2>11.4 Compare project changes as blocks</h2>
 <p>For a story, compare the characters and their lines. If the project data cannot be interpreted, review the text diff.</p>
+<figure class="demo"><video controls playsinline preload="none" width="960" height="640" poster="../images/en/demo-diff.jpg" aria-labelledby="demo-diff" src="../images/en/demo-diff.mp4"><a href="../images/en/demo-diff.mp4">Select "Code" under a sprite to compare the script before and after the change. (MP4)</a></video><figcaption id="demo-diff">Select "Code" under a sprite to compare the script before and after the change.</figcaption></figure>
 
 <p>In "Commit", select "Code" for a stage or sprite to show the diff of the project data (<code>project.source.json</code>) script by script. Switch to "Text" to see the line-by-line diff of the JSON.</p>
 <ul><li>Only scripts that changed become comparison items, and the before and after blocks are shown side by side. Additions, deletions, changed input values, and so on are annotated, and changed inputs and fields are outlined in orange.</li><li>Click "Highlight in Plus Editor" to locate the change in the script.</li><li>Scripts that were split or joined are grouped into one item, using the blocks the two versions have in common.</li><li>Changes outside scripts, such as variables, lists, costumes and backdrops, sounds, and monitors, are shown separately.</li></ul>
