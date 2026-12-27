@@ -294,6 +294,9 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
         assert.equal(sha(bytes), artifact.sha256); assert.equal(bytes.length, artifact.bytes);
         assert.equal(sha(source), artifact.sourceSha256);
         const files = unzipSync(bytes), project = JSON.parse(strFromU8(files['project.json']));
+        // The Editor refuses these keys, so a script using one could not switch to its block view.
+        for (const target of project.targets) for (const id of ['__proto__', 'constructor', 'prototype'])
+            assert.equal(Object.hasOwn(target.blocks, id), false, `${artifact.filename} ${target.name} ${id}`);
         const component = project.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4;
         const sourceName = path.basename(artifact.source);
         assert.equal(component.application.startup, 'story');
@@ -596,7 +599,7 @@ test('free layout practice preserves existing chapter links and the scripts used
         assert.equal(blocks.key.next, 'position');
         assert.equal(blocks.position.next, 'call');
         assert.equal(blocks.call.next, 'send');
-        assert.equal(blocks.call.mutation.proccode, blocks.prototype.mutation.proccode);
+        assert.equal(blocks.call.mutation.proccode, blocks['def-prototype'].mutation.proccode);
         assert.deepEqual(blocks.send.inputs.BROADCAST_INPUT[1].slice(1), blocks.receiver.fields.BROADCAST_OPTION);
         assert.ok(blocks.key.x < blocks.def.x && blocks.key.y < blocks.cloned.y && blocks.def.y < blocks.receiver.y);
     }
