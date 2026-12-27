@@ -18,7 +18,6 @@
 - 節への直接参照なし screen/#delete-unused
 - 実装候補なし screen/#panel-menu
 - 節への直接参照なし screen/#panel-menu
-- 節への直接参照なし sprites/#pure-functions
 - 実装候補なし sprites/#variable-panel
 - 節への直接参照なし sprites/#variable-panel
 - 節への直接参照なし sprites/#actor-switch
@@ -143,7 +142,7 @@ site の直接参照と別パッケージからの参照が見つからなかっ
 | [3.2 スプライトのタブと編集パネルのアイコン](../sprites/#sprite-tabs) ・ [EN](../sprites/index.en.html#sprite-tabs) | workbench [drawer-views](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/drawer-views.test.ts), [sprite-tabs](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/c495bf630a90b37ad43805c9a8a68aacf749655b/test/sprite-tabs.test.ts) | 1 |
 | [3.3 ハットと関数を一覧する・呼び出し関係を見る](../sprites/#functions) ・ [EN](../sprites/index.en.html#functions) | sprite-panes [sprite-function-pane](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/71a48caf0925edf46116b6500d33e79e11e269de/test/sprite-function-pane.browser.ts), [sprite-function-pane](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/71a48caf0925edf46116b6500d33e79e11e269de/test/sprite-function-pane.test.ts) / named-functions [composition](https://github.com/kubohiroya/turbowarp-named-functions/blob/dcab06741aad6afd431001dbdb79945592120efc/tests/composition.test.ts) | 11 |
 | [関数の呼び出し関係を図で見る](../sprites/#call-graph) ・ [EN](../sprites/index.en.html#call-graph) | sprite-panes [message-call-graph](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/71a48caf0925edf46116b6500d33e79e11e269de/test/message-call-graph.test.ts) | 2 |
-| [純粋関数の印を見る](../sprites/#pure-functions) ・ [EN](../sprites/index.en.html#pure-functions) | code-views [function-purity](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/0d96ae58a826497fb27f1567cdfad7fb7f6b30e4/test/function-purity.browser.ts), [function-purity](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/0d96ae58a826497fb27f1567cdfad7fb7f6b30e4/test/function-purity.test.ts) | 0 |
+| [純粋関数の印を見る](../sprites/#pure-functions) ・ [EN](../sprites/index.en.html#pure-functions) | code-views [function-purity](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/0d96ae58a826497fb27f1567cdfad7fb7f6b30e4/test/function-purity.browser.ts), [function-purity](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/0d96ae58a826497fb27f1567cdfad7fb7f6b30e4/test/function-purity.test.ts) | 2 |
 | [3.4 コスチュームと音を編集する](../sprites/#media-panes) ・ [EN](../sprites/index.en.html#media-panes) | sprite-panes [sprite-asset-pane](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/71a48caf0925edf46116b6500d33e79e11e269de/test/sprite-asset-pane.browser.ts) | 1 |
 | [3.5 プロパティ・変数・リストを編集する](../sprites/#variable-pane) ・ [EN](../sprites/index.en.html#variable-pane) | sprite-panes [project-variable-matrix](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/71a48caf0925edf46116b6500d33e79e11e269de/test/project-variable-matrix.browser.ts), [editor-variable-details](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/71a48caf0925edf46116b6500d33e79e11e269de/test/editor-variable-details.browser.ts) / project-model [sprite-variable-edit](https://github.com/kubohiroya/turbowarp-plus-editor-project-model/blob/4e6c5935940ee582394c2352389c2292dc7ac89c/test/sprite-variable-edit.test.ts) | 9 |
 | [変数一覧で値を見る](../sprites/#variable-panel) ・ [EN](../sprites/index.en.html#variable-panel) |  | 0 |
@@ -268,7 +267,7 @@ site の直接参照と別パッケージからの参照が見つからなかっ
 
 ## 専門講座の固定版
 
-- [functions](https://github.com/kubohiroya/turbowarp-plus-guides-functions/tree/b33e8c947fee12e06252bfd81e221baf1b29d185) ・ 6 単元
+- [functions](https://github.com/kubohiroya/turbowarp-plus-guides-functions/tree/eac69ea7ec1654de6e0f5f1e8c85a2c23cdb5750) ・ 6 単元
 - [git](https://github.com/kubohiroya/turbowarp-plus-guides-git/tree/ec70f57e0a9b13cffbfa6890dfd7a424eef08806) ・ 25 単元
 - [vibe-coding](https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/tree/aad9b19b407f4bf9bef1459220130befcb4bf97a) ・ 15 単元
 - [parallel](https://github.com/kubohiroya/turbowarp-plus-guides-parallel/tree/22c22f8227d7750d5527d56d26d25190aff5d431) ・ 15 単元
