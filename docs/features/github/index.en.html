@@ -178,14 +178,14 @@
 </figure>
 <h3 id="commit-author">Set the commit author</h3>
 <p>The <a href="../pair/index.en.html#accounts">selected solo account</a> or the <a href="../pair/index.en.html#commit">confirmed pair representative</a> takes precedence. Changing the Git configuration alone does not change that selection.</p>
-<p>Before committing, check the name and email that will actually be recorded. Changing the driver does not by itself change the representative. Existing commits keep their original authors.</p><p>When using conventional Git author configuration, check the repository's <code>user.name</code> and <code>user.email</code>. A supported Desktop host can supply global settings when repository settings are absent. For a public repository you may use the noreply address shown by GitHub. Refresh local status after changing the settings.</p>
+<p>Before committing, check the name and email that will actually be recorded. Changing the driver does not by itself change the representative. Existing commits keep their original authors.</p><p>When using conventional Git author configuration, check the repository's <code>user.name</code> and <code>user.email</code>. A supported Desktop host can supply global settings when repository settings are absent. For a public repository you may use the noreply address shown by GitHub. Refresh local status after changing the settings.</p><p>With neither an account nor Git settings, the Local Git commit form shows name and email fields. They appear when there are saved changes to commit. Once you leave a field, this browser remembers what you typed; the Git settings do not change. The remembered author is also used by “<a href="#save-and-commit">Save and Commit…</a>”, when you <a href="../git/index.en.html#merge-plan">finalize a merge</a>, and when you <a href="../save/index.en.html#publish-assets">publish assets</a>.</p>
 <pre><code>git config --local user.name "Your Name"
 git config --local user.email "you@example.com"</code></pre>
 <p><a href="../git/index.en.html#local-git">Check changes and history with local Git</a> · <a href="../git/index.en.html#block-diff">Compare project changes as blocks</a></p>
 
 <h3 id="save-and-commit">Save and commit in one go</h3>
 <p>To commit only the project, choose “File” → “Save and Commit…”. This is available when you have opened a project folder with a repository.</p>
-<p>First set the <a href="#commit-author">commit author</a>, either with an account at the top right or in the repository's Git settings. The name you type in the Local Git commit form is not used here. If you use an account, connecting to GitHub is not enough: also fill in the account's “Confirmed commit email”. Without an author, the commit fails with a message such as one asking you to set a Git author name and email.</p>
+<p>The <a href="#commit-author">commit author</a> is the first one found in this order: the account at the top right, the repository's Git settings, and the name and email typed in the Local Git commit form. If you use an account, connecting to GitHub is not enough: also fill in the account's “Confirmed commit email”. Without an author, the commit stops and the dialog tells you where to enter the name and email. Enter them, then press “Retry”.</p>
 <ol><li>Press “Save and review changes” to save the project and list the files to commit.</li><li>Enter a “Commit message” and press “Commit”.</li></ol>
 <p>Results remain at the bottom of the dialog. Use “Retry” if a commit fails. Files outside the project, such as a README, are not included; commit those in Local Git.</p>
 <p>After committing, you can choose “Create or view PR”. If your GitHub connection supports it, set the pull request text, a related issue, a parent pull request and whether to “Merge after CI and review”. See <a href="#pull-request">12.8</a> for the usual steps.</p>
@@ -300,7 +300,7 @@ git config --local user.email "you@example.com"</code></pre>
 <tr><th scope="row">"The repository changed outside the Editor."</th><td>Click "Refresh local status". If the project changed, reopen the same folder from the File menu</td></tr>
 <tr><th scope="row">Pull fails (no fast-forward)</th><td>Both your local branch and GitHub have new commits. Bring them in with GitHub Desktop or commands, or use the "redo the change" approach above</td></tr>
 <tr><th scope="row">"Check project" fails</th><td>Open the log of the failed step. If you deleted or renamed files in <code>assets/</code> outside the editor, open the project in the editor and save it again. In a repository made with Project Starter 0.3.0 or earlier, the check can fail because <code>extensions</code> is missing for a project without extensions, or reject a project that has <code>block-palette.json</code>. Raise the version in <code>@kubohiroya/sb3-toolchain@</code> in <code>.github/workflows/</code> to 0.28.0 or later</td></tr>
-<tr><th scope="row">The commit author is not set</th><td><a href="#commit-author">Set the author in the repository</a></td></tr>
+<tr><th scope="row">The commit author is not set</th><td><a href="#commit-author">Set the commit author</a></td></tr>
 </tbody></table></div>
 
 </section>
