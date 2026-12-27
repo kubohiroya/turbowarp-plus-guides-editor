@@ -18,7 +18,12 @@
 
 [Issue #173](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/173) で、[ブランチ公開のログ](https://github.com/kubohiroya/turbowarp-plus-guides-editor/actions/runs/52172154277/job/161329539991) に出た Node.js 20 の非推奨通知を調べました。GitHub 管理の `upload-pages-artifact@v3` が内部で `upload-artifact@v4` を使うため、教材の Node.js 設定を変えても解消しません。
 
-[Publish editor guide](.github/workflows/pages.yml) は従来と同じ Jekyll で `docs/` をビルドし、Git 管理下の各ファイルと配信内容を照合します。Markdown から作る HTML 4件とテーマの CSS も確認します。アップロードと配信にはそれぞれ Node.js 24 対応の [upload-pages-artifact v5.0.1](https://github.com/actions/upload-pages-artifact/blob/v5.0.1/action.yml) と [deploy-pages v5.0.1](https://github.com/actions/deploy-pages/blob/v5.0.1/action.yml) を使います。更新時は内部の `upload-artifact` の実行環境も確認し、ワークフローと [回帰テスト](test/guide-audit.test.ts) の固定値を一緒に更新します。
+[Publish editor guide](.github/workflows/pages.yml) は従来と同じ Jekyll で `docs/` をビルドし、Git 管理下の各ファイルと配信内容を照合します。Markdown から作る HTML 4件とテーマの CSS も確認します。
+[Issue #176](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/176) で、[組み込みの punycode を読み込む配信アクション](https://github.com/actions/deploy-pages/issues/434) を外しました。[upload-pages-artifact v5.0.1](https://github.com/actions/upload-pages-artifact/blob/v5.0.1/action.yml) が返す成果物 ID を [github-script v9.0.0](https://github.com/actions/github-script/blob/v9.0.0/action.yml) に渡し、GitHub Actions の OIDC トークンと対象コミットの SHA を使って [Pages API](https://docs.github.com/en/rest/pages/pages#create-a-github-pages-deployment) に配信を依頼します。公開元は GitHub Actions のままです。
+
+配信結果が `succeed` のときだけ公開 URL を出力します。状態確認が一時的に失敗した場合は同じ配信を再照会し、10分を超えた場合やジョブを中断した場合は取り消しを要求します。アクションの更新時は内部の `upload-artifact` も確認し、ワークフローと[回帰テスト](test/guide-audit.test.ts)の固定値を一緒に更新します。`npm run audit:test` で配信を模擬し、実際の配信後はログに `DEP0040` がないことと公開内容を確認します。配信処理だけを切り戻す場合は #176 の変更をまとめて戻し、従来の成果物名と `deploy-pages` による配信に戻します。
+
+ブランチ公開から移行する場合は、次の手順を使います。
 
 1. 公開元を `main` の `/docs` にしたままマージします。新しいワークフローの `build` が成功し、`deploy` がスキップされることを確認します。この段階では従来の自動公開とその通知が残ります。
 2. 切り替えの承認後に、進行中の公開がないことを確認し、[Settings → Pages](https://github.com/kubohiroya/turbowarp-plus-guides-editor/settings/pages) の **Source** で **GitHub Actions** を選びます。[Actions → Publish editor guide](https://github.com/kubohiroya/turbowarp-plus-guides-editor/actions/workflows/pages.yml) から `main` を指定して **Run workflow** を実行します。以降は `main` の `docs/` または公開ワークフローの変更時にも動きます。

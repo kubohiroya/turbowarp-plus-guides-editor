@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {mkdtempSync, mkdirSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {EventEmitter} from 'node:events';
+import {runInNewContext} from 'node:vm';
 import {parse} from 'yaml';
 import {checkLinks} from '../scripts/check-guide-links.ts';
 import {checkBuild, checkIndexes, comparedImages, comparePages, githubDiffCapture, impact, parsePage} from '../scripts/audit/checks.ts';
@@ -23,7 +25,80 @@ test('Pages uses the reviewed Node 24 actions and only deploys main in workflow 
     assert.equal(deploy.needs, 'build');
     assert.equal(deploy.if, "github.ref == 'refs/heads/main' && needs.build.outputs.source == 'workflow'");
     assert.equal(deploy.environment.name, 'github-pages');
-    assert.equal(action(deploy, 'deploy-pages').uses, 'actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346');
+    assert.deepEqual(deploy.permissions, {pages:'write', 'id-token':'write'});
+    assert.equal(upload.id, 'upload');
+    assert.equal(build.outputs.artifact_id, '${{ steps.upload.outputs.artifact_id }}');
+    const deployment = action(deploy, 'github-script');
+    assert.equal(deployment.uses, 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3');
+    assert.equal(deployment.env.PAGES_ARTIFACT_ID, '${{ needs.build.outputs.artifact_id }}');
+    assert.equal(action(deploy, 'deploy-pages'), undefined);
+    assert.equal(deploy.environment.url, '${{ steps.deployment.outputs.page_url }}');
+});
+
+// Exercise the script embedded in the workflow with no runner credentials or network.
+function pagesRun(statuses: (string | number)[], artifact = '12345678900') {
+    const {deploy} = parse(read('.github/workflows/pages.yml')).jobs;
+    const script = deploy.steps.find(step => step.id === 'deployment').with.script;
+    const runner = Object.assign(new EventEmitter(), {env:{PAGES_ARTIFACT_ID:artifact}});
+    const calls: string[] = [];
+    const outputs = {};
+    let elapsed = 0;
+    const route = '/repos/{owner}/{repo}/pages/deployments';
+    const context = {repo:{owner:'example', repo:'guide'}, sha:'a'.repeat(40)};
+    const core = {
+        getIDToken: async () => 'mock-oidc',
+        setOutput: (name, value) => { outputs[name] = value; }
+    };
+    const github = {request: async (method, params) => {
+        calls.push(method);
+        assert.equal(params.owner, context.repo.owner);
+        assert.equal(params.repo, context.repo.repo);
+        if (method === 'POST ' + route) {
+            assert.equal(params.artifact_id, 12345678900);
+            assert.equal(params.oidc_token, 'mock-oidc');
+            assert.equal(params.pages_build_version, context.sha);
+            return {data:{id:42, page_url:'https://example.test/guide/'}};
+        }
+        assert.equal(params.pages_deployment_id, 42);
+        if (method === 'POST ' + route + '/{pages_deployment_id}/cancel') return {};
+        assert.equal(method, 'GET ' + route + '/{pages_deployment_id}');
+        const status = statuses.shift() ?? 'deploying';
+        if (typeof status === 'number') throw Object.assign(new Error('HTTP ' + status), {status});
+        return {data:{status}};
+    }};
+    const result = runInNewContext('(async () => {' + script + '})()', {
+        github, context, core, process:runner, AbortSignal,
+        Date:{now: () => elapsed},
+        setTimeout: (resume, ms) => { elapsed += ms; resume(); }
+    });
+    return {result, calls, outputs, runner};
+}
+
+test('Pages retries a temporary status error without creating a second deployment', async () => {
+    const {result, calls, outputs, runner} = pagesRun([503, 'deploying', 'succeed']);
+    await result;
+    assert.deepEqual(calls.map(call => call.split(' ')[0]), ['POST', 'GET', 'GET', 'GET']);
+    assert.deepEqual(outputs, {page_url:'https://example.test/guide/'});
+    assert.deepEqual(runner.eventNames(), []);
+});
+
+test('Pages rejects missing artifacts, permanent errors and failed deployments', async () => {
+    const invalid = pagesRun([], '');
+    await assert.rejects(invalid.result, /Invalid Pages artifact ID/);
+    assert.deepEqual(invalid.calls, []);
+    for (const status of [403, 'deployment_failed', 'deployment_content_failed', 'deployment_cancelled', 'deployment_lost']) {
+        const {result, outputs, calls} = pagesRun([status]);
+        await assert.rejects(result, new RegExp(String(status)));
+        assert.deepEqual(outputs, {});
+        assert.equal(calls.length, 2);
+    }
+});
+
+test('Pages cancels a deployment that does not finish before the deadline', async () => {
+    const {result, outputs, calls} = pagesRun([]);
+    await assert.rejects(result, /timed out/);
+    assert.match(calls.at(-1), /^POST .*\/cancel$/);
+    assert.deepEqual(outputs, {});
 });
 
 test('build evidence includes generated imports and optional entries, separately from site imports', () => {
