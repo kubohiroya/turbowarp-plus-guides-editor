@@ -46,6 +46,21 @@ node scripts/audit/matrix.ts --against .tmp/next.json
 4. 表示された節、教材、画像、テストとパッケージ側の差分を照合します。未対応の公開口が利用者向けの操作か、内部の呼び出しや型などに限られるかを調べます。日英の両方で説明とアンカー、アドオンの初期値、カタログの版とリンクを更新します。必要な撮影は動作確認後に行い、`docs/features/images/capture.json` に出所と版を記録します。
 5. 確認した入力を `data/guide-sources.json` に採用し、`npm run matrix:generate`、`npm run audit:all` を実行します。最後に、生成した差分と公開先を見比べます。
 
+## 機能ガイドの図を撮り直す
+
+エディターの画面が変わったら、`scripts/guide-captures/` のスクリプトで公開中の Plus Editor を開き、同じ構図で撮り直します。ヘッドレスの Chromium だけを使います。
+
+```sh
+npm run figures:guide -- --list
+npm run figures:guide -- minimap commit
+```
+
+- 場面を省くと、日英の全場面を撮ります。`LANGS=ja` で言語を選べます。画像は `.tmp/guide-captures/out/`（英語は `en/`）に出ます。`docs/` は書き換えません。
+- 公開版の配布ファイルは版ごとに `.tmp/guide-captures/cache/` に控え、変更せずに使います。撮影中に公開版が変わったときは失敗で終わります。公開 PR の読み取り結果も `.tmp/guide-captures/github-api/` に控えます。GitHub への書き込みは送りません。
+- `external` と `merge` は模擬の接続を使います。`PLUS_EDITOR_ROOT` に `npm ci` 済みの Plus Editor、`EDITOR_GIT_ROOT` に turbowarp-plus-editor-git のチェックアウトを指定します。省くと、このリポジトリと同じ親ディレクトリを探します。
+- 出た画像を目で見比べてから `docs/features/images/` に写し、`capture.json` の版、日付、ハッシュを更新します。その後の手順は「固定入力を更新する」の5と同じです。
+- 作例の入力が要るダイアログや、別ウィンドウ、録画の図など、場面の一覧に無い図は個別に撮ります。
+
 ## 根拠の読み方
 
 - 正本はこのリポジトリの `docs/features/` です。Plus Editor 側の旧ページは過去のリンクを維持し、同じ言語・章・節の正本を案内します。講座の題名は DSL 4 の `variables.title`、参照は各単元の `.presentation.json` から取得します。章全体への参照、旧版への参照、個別節への直接参照は分けます。
