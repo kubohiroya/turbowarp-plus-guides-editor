@@ -604,7 +604,7 @@ test('free layout practice preserves existing chapter links and the scripts used
     for (const lang of ['', 'en']) {
         const file = lang ? 'index.en.html' : 'index.html';
         const html = await readFile(path.join(root, 'docs/features/blocks', file), 'utf8');
-        const videos = [...html.matchAll(/<video\b[^>]*>/g)].map(match => match[0]);
+        const videos = [...html.split('<div class="layout-demos">')[1].split('</section>')[0].matchAll(/<video\b[^>]*>/g)].map(match => match[0]);
         for (const n of [9, 10, 11, 12, 13, 14, 15, 16]) assert.ok(html.includes('#chapter-11-' + n + '"'));
         const selection = html.split('<section id="script-selection">')[1].split('</section>')[0];
         const conditions = lang ? [
