@@ -16,19 +16,21 @@ const editor=process.env.PLUS_EDITOR_URL||'https://kubohiroya.github.io/turbowar
 const only=new Set(process.argv.slice(2)),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const course=JSON.parse(await fs.readFile('story/course.json','utf8'));
 const browser=await chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],...(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{})});
-/** 会話用の作品から、練習用スプライトだけの作品を作る（open に practice:単元ID と書く）。 */
-async function practice(id){
+/** 会話用の作品から、練習用スプライトだけの作品を作る（open に practice:単元ID と書く）。extension は、作品が使う見本の機能拡張。 */
+async function practice(id,extension){
  // Scene references need the bundled extension and its relation metadata.
  if(id==='chapter_11_10')return fs.readFile(`docs/work/${id}-4.0.sb3`);
  const files=unzipSync(await fs.readFile(`docs/work/${id}-4.0.sb3`)),project=JSON.parse(strFromU8(files['project.json'])),[stage,...sprites]=project.targets,sprite=sprites.find(t=>Object.keys(t.blocks).length);
  Object.assign(stage,{blocks:{},comments:{},variables:{},lists:{},broadcasts:stage.broadcasts});Object.assign(sprite,{layerOrder:1,visible:true});
  const targets=[stage,sprite];
+ // 作品で使っていない機能拡張は読み込まれないので、ブロックを一つ置く。
+ if(extension)sprite.blocks.extension={opcode:`${extension.id}_${extension.opcode}`,next:null,parent:null,inputs:{},fields:{},shadow:false,topLevel:true,x:0,y:600};
  if(id==='chapter_11_2'||id==='chapter_11_3'){
   const partner=sprites.find(t=>t.name==='練習相手');
   targets.push({...partner,layerOrder:2});
  }
  const keep=new Set(targets.flatMap(t=>[...t.costumes,...t.sounds]).map(a=>a.md5ext));
- return Buffer.from(zipSync({...Object.fromEntries(Object.entries(files).filter(([n])=>keep.has(n))),'project.json':strToU8(JSON.stringify({targets,monitors:[],extensions:[],meta:{semver:'3.0.0',vm:'0.2.0',agent:'screen figure'}}))}));
+ return Buffer.from(zipSync({...Object.fromEntries(Object.entries(files).filter(([n])=>keep.has(n))),'project.json':strToU8(JSON.stringify({targets,monitors:[],extensions:extension?[extension.id]:[],...(extension?{extensionURLs:{[extension.id]:extension.url}}:{}),meta:{semver:'3.0.0',vm:'0.2.0',agent:'screen figure'}}))}));
 }
 /** 部品（または四角）を全部含む範囲。 */
 async function around(list,pad=0){
@@ -48,7 +50,8 @@ try{
     if(process.env.FIGURE_ROUTES)await (await import(process.env.FIGURE_ROUTES)).routes(context);
     page=await context.newPage();
     const url=new URL(editor);url.searchParams.set('lang','ja');
-    if(f.open&&f.open!==true){const bytes=f.open.startsWith('practice:')?await practice(f.open.slice(9)):await fs.readFile(f.open);await page.route('https://result-figure.invalid/**',r=>r.fulfill({body:bytes,headers:{'access-control-allow-origin':'*'}}));url.searchParams.set('project_url','https://result-figure.invalid/'+encodeURIComponent(f.open.startsWith('practice:')?'練習.sb3':f.open.split('/').pop()))}
+    if(f.open&&f.open!==true){const bytes=f.open.startsWith('practice:')?await practice(f.open.slice(9),f.extension):await fs.readFile(f.open);await page.route('https://result-figure.invalid/**',r=>r.fulfill({body:bytes,headers:{'access-control-allow-origin':'*'}}));url.searchParams.set('project_url','https://result-figure.invalid/'+encodeURIComponent(f.open.startsWith('practice:')?'練習.sb3':f.open.split('/').pop()))}
+    if(f.extension)await page.route(f.extension.url,r=>r.fulfill({body:f.extension.source,contentType:'text/javascript; charset=utf-8',headers:{'access-control-allow-origin':'*'}}));
     await f.before?.(page);
     await page.goto(url.href,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>(window.vm?.runtime.targets.length>1&&document.querySelector('.blocklyBlockCanvas'))||document.body?.innerText.includes('この作品は機能拡張を使います'),null,{timeout:180000});await page.waitForTimeout(2500);
