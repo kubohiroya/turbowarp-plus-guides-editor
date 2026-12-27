@@ -1,5 +1,31 @@
 # 機能ガイドと講座の検証記録
 
+## Guide 0.19.5 と Git教室の練習（2026-12-27、ローカル）
+
+[Issue #159](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/159) で、練習結果を受け取った後の操作を日英の機能ガイド 14.7・11.5 と入門第1・49単元に反映しました。
+
+### 画面ごとの違い
+
+- [Guide #59](https://github.com/kubohiroya/turbowarp-plus-editor-guide/pull/59) で、SB3版でも「会話を続ける →」を押すと振り返りが閉じ、右矢印キーに相当する操作がステージに1回届きます。単元が破棄されたときは操作を送りません。会話ガイドには既に続きへ進む処理がありました。練習の達成だけでは進まず、エディターの操作待ちも解除しません。
+- 公開エディターで [Git教室第1単元](https://kubohiroya.github.io/turbowarp-plus-guides-git/talk-lessons/local.html#chapter-01) の会話ガイドとSB3版をそれぞれ起動しました。「練習 ↗」からコピーを保存して履歴を開き、1件と答えても結果が届かず、0件と答えると振り返りが届くことを確認しました。「会話を続ける →」で会話ガイドは `want` から `clarify`、SB3版は1/43から2/43に進み、どちらもプラの「そういうときはGit」で止まりました。別の試行で「閉じる」を選ぶと両方とも元のせりふにとどまりました。
+- 公開中の [Git教室第12単元](https://kubohiroya.github.io/turbowarp-plus-guides-git/talk-lessons/github.html#chapter-12) の教材ページから練習を開きました。モコが fetch すると `origin/main` は C、作業中の `main` は B で星の間隔は60のままです。pull 後に間隔は50になりました。分岐後の相談まで進めると元のページに問いが届き、「会話の続きを読む ↓」で次の見出し「使い方」にフォーカスが移りました。
+
+### テストの範囲と固定入力
+
+- [Git教室 #144](https://github.com/kubohiroya/turbowarp-plus-guides-git/pull/144) はテストのみの変更です。達成通知を直接送る代わりに、全25単元で教材ページから別タブを開き、シミュレーターの操作で課題を達成します。[#145](https://github.com/kubohiroya/turbowarp-plus-guides-git/pull/145) の参考文献追加まで含む `8527c7d2` で `node test/linked-practice.browser.mjs` が成功しました。各単元の問い、確認問題のリンク、続きの見出し、実習欄が空のままであることを検査します。過去の達成、第1単元の誤答、第2単元から別の課題に移った場合の通知も区別します。全25単元のID・題名・ガイド参照先に変更はありません。エディターでの全25単元の再生や実アカウントでの同期は検証範囲外です。
+- [Plus Editor #1237](https://github.com/kubohiroya/turbowarp-plus-editor/pull/1237) の [CI成果物](https://github.com/kubohiroya/turbowarp-plus-editor/actions/runs/52075478831) にある `build-info.json` を使い、Guide だけが 0.19.4 から 0.19.5 に変わった `1cc60fec` を比較基準にしました。Guide `4375e157` の `node --test test/host.browser.ts test/lesson-help.browser.ts` は10件成功しました。既存の掲載図の表示や配置はこの変更の影響を受けません。
+- 調査開始時に取得した公開エディターのビルド情報は `4556b5ed` で、Guide は同じ 0.19.5 でした。最後の上流照合ではエディター本体（`0d3c70c5`、Guide以外の7パッケージなど）、講座一覧（[GitHub活用講座の追加](https://github.com/kubohiroya/turbowarp-plus-packages/pull/412)）、配信ビルド情報、拡張カタログの4項目に差分があり、取得不能は0件でした。これらの後続更新は今回の固定入力に含めていません。
+
+### 教材とガイドの検査
+
+第1・49単元でそれぞれプラの1発話だけを変更し、操作待ちや移動先などが同じことを確認して比較値を更新しました。会話データと閲覧用台本、各SB3と第1単元を収録する通し版で文言を確認しました。ガイドを画面別の箇条書きにした後の生成記録の不一致は `npm run build:talk` で解消しました。
+
+- `check:talk` は72単元、`check:dsl` は21件、`check:glossary` は3件成功しました。
+- `audit:all` は監査14件、模擬環境14件、リンク4,671件を確認し、固定版の対応表の構造上の警告は0件でした。従来の別版の例など画像3件は引き続き要確認です。
+- `audit:browser` は日英30ページと教材72組、`check:chapter-scroll` は幅390px・1280pxの各72単元で成功しました。
+
+切り戻す場合は、ガイド、台本、比較値、固定入力、撮影比較記録と生成物を変更前の組み合わせに戻し、教材と対応表を再検査します。
+
 ## Guide 0.19.4 の練習と振り返り（2026-12-27、ローカル）
 
 [Issue #154](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/154) の調査です。公開中の [Plus Editor 01ed0625](https://github.com/kubohiroya/turbowarp-plus-editor/pull/1236) と [Git講座 c91ed93e](https://github.com/kubohiroya/turbowarp-plus-guides-git/pull/143) を使いました。エディター講座の変更は公開前です。
