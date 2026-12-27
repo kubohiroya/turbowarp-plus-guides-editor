@@ -31,7 +31,8 @@
     "audit:hosts": "node --permission --allow-fs-read=. test/guide-hosts.test.mjs",
     "audit:all": "npm run audit:test && npm run audit:hosts && npm run audit:links && npm run matrix:check",
     "figures:blocks": "node scripts/render-block-figures.mjs",
-    "figures:screens": "node scripts/render-screen-figures.mjs"
+    "figures:screens": "node scripts/render-screen-figures.mjs",
+    "figures:guide": "node scripts/guide-captures/capture.mjs"
   },
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "4.0.135",
@@ -42,7 +43,7 @@
   "devDependencies": {
     "@kubohiroya/turbowarp-plus-editor-auth": "0.5.4",
     "@kubohiroya/turbowarp-plus-editor-pair-programming": "0.1.6",
-    "@kubohiroya/turbowarp-plus-editor-workbench": "0.87.10",
+    "@kubohiroya/turbowarp-plus-editor-workbench": "0.90.4",
     "omggif": "1.0.10",
     "parse5": "8.1.1",
     "playwright": "1.64.1",
