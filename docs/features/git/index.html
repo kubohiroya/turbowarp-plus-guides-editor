@@ -41,6 +41,7 @@
 <li class="subsection"><a href="#open-remote">Gitのリモートリポジトリを開く</a></li>
 <li class="subsection"><a href="#external-changes">外部で変更された作品ファイルを読み込む</a></li>
 <li class="subsection"><a href="#folder-files">作品フォルダのファイルとGit状態を見る</a></li>
+<li class="subsection"><a href="#media-files">画像や音声のファイルをタブで編集する</a></li>
 <li class="subsection"><a href="#browser-folder-backup">ブラウザーに保存したフォルダの控えを取る・削除する</a></li>
 <li><a href="#local-git">11.3 ローカルGitで変更と履歴を確かめる</a></li>
 <li><a href="#block-diff">11.4 作品の変更をブロックで比べる</a></li>
@@ -131,8 +132,8 @@
 <li>保存した内容が最新コミットと一致するファイルは、名前が青になります。現在の<a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>の<dfn data-glossary id="dfn-upstream-branch"><a class="term" data-glossary href="../../glossary.html#term-upstream-branch" title="索引：追跡先ブランチ">追跡先ブランチ</a></dfn>（<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>上の対応するブランチ）にも同じ<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>があれば紫、GitHubの<a class="term" data-glossary href="../../glossary.html#term-pull-request" title="索引：PR（プルリクエスト）">PR</a>の<a class="term" data-glossary href="../../glossary.html#term-merge" title="索引：マージ">マージ</a>結果に同じ版が入ったことを確認できれば緑になります。</li>
 </ul>
 <p>保存済みの内容に変更があり、その上で編集を続けている間は、太字のファイル名に<code>*</code>が付きます。コミットすると、その内容と一致するファイルは通常の太さに戻ります。</p>
-<p>ポインターをファイル名に合わせると、状態が文字で表示されます。変更箇所を見るには、ファイルを開いて「<a class="term" data-glossary href="../../glossary.html#term-diff" title="索引：差分">差分</a>」に切り替えるか、<a class="term" data-glossary href="../../glossary.html#term-local-git" title="索引：ローカル Git（画面）">ローカルGit</a>で対象のファイルを選びます。画像・音声・動画はプレビューで開きます。</p>
-<p>パネル右上のボタンで、ファイルの検索、<a class="term" data-glossary href="../../glossary.html#term-drawer" title="索引：ドロワー">ドロワー</a>の固定、別ウィンドウへの切り離しができます。斜線付きのピンは固定を解除した状態です。ファイルやフォルダを右クリックして操作したり、ドラッグして別のフォルダへ移したりもできます。作品が参照する<a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a>や作品フォルダの管理ファイルは、作品の編集画面と保存操作で更新します。</p>
+<p>ポインターをファイル名に合わせると、状態が文字で表示されます。変更箇所を見るには、ファイルを開いて「<a class="term" data-glossary href="../../glossary.html#term-diff" title="索引：差分">差分</a>」に切り替えるか、<a class="term" data-glossary href="../../glossary.html#term-local-git" title="索引：ローカル Git（画面）">ローカルGit</a>で対象のファイルを選びます。画像・音声・動画はプレビューで開きます。画像と音声は、<a href="#media-files">そのタブで編集</a>することもできます。</p>
+<p>パネル右上のボタンで、ファイルの検索、<a class="term" data-glossary href="../../glossary.html#term-drawer" title="索引：ドロワー">ドロワー</a>の固定、別ウィンドウへの切り離しができます。斜線付きのピンは固定を解除した状態です。ファイルやフォルダを右クリックすると、「新規ファイルを作成…」「コピー」「名前を変更…」「コンピューターに<a class="term" data-glossary href="../../glossary.html#term-export" title="索引：書き出し">書き出</a>す…」などを選べます。ドラッグして別のフォルダへ移すこともできます。作品が参照する<a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a>や作品フォルダの管理ファイルは、作品の編集画面と保存操作で更新します。</p>
 <figure>
 <a href="../images/current-project-folder.png"><img src="../images/current-project-folder.png" width="1440" height="960" alt="画面左の作品フォルダで、project.source.jsonが太字で、その後ろにアクセント色のアスタリスクが付いている。コミット済みのファイル名は青い。右側にネコのコードが表示されている。" loading="lazy"></a>
 <figcaption>左上の「プロジェクトフォルダ」ボタンで開いた「作品フォルダ」パネル。<code>project.source.json</code>に付いた<code>*</code>は未保存の編集、太字はディスクに保存した内容が最新コミットと異なることを示します。青い名前のファイルはコミットと一致しています。</figcaption>
@@ -145,10 +146,19 @@
 <a href="../images/current-project-file.png"><img src="../images/current-project-file.png" width="1440" height="960" alt="プロジェクトフォルダから開いた project.source.json のタブ。通常表示と差分表示の切り替え、ファイルの保存、右下のミニマップがある。" loading="lazy"></a>
 <figcaption>テキストはその場で編集できます。「通常表示／差分表示」を切り替えて確認し、右下のミニマップで移動します。「ファイルを保存」は未保存の変更がある場合だけ有効になり、成功すると「保存しました」を表示します。</figcaption>
 </figure>
+<p>テキストファイルの編集中に⌘F（WindowsはCtrl+F）を押すか、「検索と<a class="term" data-glossary href="../../glossary.html#term-replace" title="索引：置換">置換</a>」を押すと、そのファイルの中を検索・置換できます。このときの⌘Fは、作品全体の検索ではありません。JavaScript、<a class="term" data-glossary href="../../glossary.html#term-json" title="索引：JSON">JSON</a>、<a class="term" data-glossary href="../../glossary.html#term-yaml" title="索引：YAML">YAML</a>、Markdownなどのファイルは、「整形」で字下げや改行をそろえられます。</p>
+<h3 id="media-files">画像や音声のファイルをタブで編集する</h3>
+<p><a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">作品フォルダ</a>の画像、SVG、音声のファイルは、プレビューの「編集」を押すと編集画面に変わります。画像には描く・切り抜くなどの道具、SVGには図形や文字の道具、音声には切り取りや音量の変更などのボタンが並びます。編集したら「ファイルを保存」を押します。未保存のままタブを閉じようとすると、編集を破棄してよいか確認します。</p>
+<ul>
+<li>右クリックの「新規ファイルを作成…」で、種類に「SVG 画像」「PNG 画像」「音声」を選ぶと、何も描いていない画像や無音の音声から作り始められます。</li>
+<li>GIFやMP3のように元の形式で書き込めないファイルは、「別名で保存」でPNGやWAVの新しいファイルになります。元のファイルは残ります。</li>
+<li><code>assets</code>の中にある、作品が使っている<a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a>も上書きしません。「別名で保存」を押すと、<code>assets</code>の外に新しいファイルができます。作品の絵や音は変わりません。作品の絵や音を直すときは、「<a class="term" data-glossary href="../../glossary.html#term-costume" title="索引：コスチューム">コスチューム</a>」や「音」のタブで編集します。</li>
+<li>編集中にほかの道具でファイルが変わっていたときは、保存せずに知らせます。編集した内容はタブに残ります。</li>
+</ul>
 <h3>ファイルタブからVSCodeで編集する</h3>
-<p><a class="term" data-glossary href="../../glossary.html#term-local-bridge" title="索引：ローカル連携">ローカル補助プロセス</a>からエディターを開くブラウザー版と、外部編集に対応する<a class="term" data-glossary href="../../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a>版で使えます。作品フォルダのテキストファイルを開き、右上の「<a class="term" data-glossary href="../../glossary.html#term-vscode" title="索引：VS Code">VSCode</a>で編集」で現在の内容の作業コピーを開けます。VSCodeで保存後、「終了して取り込む」でタブに戻し、「ファイルを保存」で元のファイルに書き込みます。「取り込まずに終了」では、外部編集を開始する前のタブの内容を保持します。外部編集中は、通常表示・差分表示・<a class="term" data-glossary href="../../glossary.html#term-minimap" title="索引：ミニマップ">ミニマップ</a>・操作ボタン全体を無効にします。</p>
+<p><a class="term" data-glossary href="../../glossary.html#term-local-bridge" title="索引：ローカル連携">ローカル補助プロセス</a>からエディターを開くブラウザー<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>と、外部編集に対応する<a class="term" data-glossary href="../../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a>版で使えます。作品フォルダのテキストファイルを開き、右上の「<a class="term" data-glossary href="../../glossary.html#term-vscode" title="索引：VS Code">VSCode</a>で編集」で現在の内容の作業コピーを開けます。VSCodeで保存後、「終了して取り込む」でタブに戻し、「ファイルを保存」で元のファイルに書き込みます。「取り込まずに終了」では、外部編集を開始する前のタブの内容を保持します。外部編集中は、通常表示・<a class="term" data-glossary href="../../glossary.html#term-diff" title="索引：差分">差分</a>表示・<a class="term" data-glossary href="../../glossary.html#term-minimap" title="索引：ミニマップ">ミニマップ</a>・操作ボタン全体を無効にします。</p>
 <p><a class="term" data-glossary href="../../glossary.html#term-opfs" title="索引：OPFS">OPFS</a>でも同じ操作を使えます。対象はローカル連携のURLで保存した作品で、通常の配信サイトのOPFSとは保存領域が異なります。ブラウザー版ではローカル連携を利用していないと「VSCodeで編集」は無効です。組み込み<a class="term" data-glossary href="../../glossary.html#term-yaml" title="索引：YAML">YAML</a>文書の外部編集は<a href="../documents/#vscode">文書のガイド</a>を参照してください。</p>
-<p>YAMLファイルでは、まずファイル内の <code># yaml-language-server: $schema=…</code> というコメント、次に <code>.vscode/settings.json</code> の <code>yaml.schemas</code> から、入力規則を定めた<a class="term" data-glossary href="../../glossary.html#term-json-schema" title="索引：JSON Schema（スキーマ）">JSON Schema</a>を探します。VS CodeのYAML拡張で入力候補や検証結果を確認できます。作品フォルダ内の規則を読み込めなかったときも、ファイルは規則なしで開きます。編集中の枠に出る名前を見て、指定した場所を確かめましょう。</p>
+<p>YAMLファイルでは、まずファイル内の <code># yaml-language-server: $schema=…</code> というコメント、次に <code>.vscode/settings.json</code> の <code>yaml.schemas</code> から、入力規則を定めた<a class="term" data-glossary href="../../glossary.html#term-json-schema" title="索引：JSON Schema（スキーマ）">JSON Schema</a>を探します。VS CodeのYAML<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">拡張</a>で入力候補や検証結果を確認できます。作品フォルダ内の規則を読み込めなかったときも、ファイルは規則なしで開きます。編集中の枠に出る名前を見て、指定した場所を確かめましょう。</p>
 <figure>
 <a href="../images/current-project-file-external.png"><img src="../images/current-project-file-external.png" width="1440" height="960" alt="VSCodeで編集中の覆い表示。「終了して取り込む」「取り込まずに終了」を選べ、背後のファイルタブ全体は無効になっている。" loading="lazy"></a>
 <figcaption>外部編集中はタブをロックします。VSCodeで保存した内容を取り込んだ後、元のファイルへ保存します。</figcaption>

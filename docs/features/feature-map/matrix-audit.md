@@ -5,13 +5,14 @@
 - [機械可読の対応表](matrix.json) ・ [固定入力と更新手順](https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/main/docs/guide-audit.md)
 - Plus Editor 固定版 cfeda118ae755ae56ef50904a793f1931a222805 ・ 公開版 cfeda118ae755ae56ef50904a793f1931a222805
 - 固定 GUI f4a82c5b0324461ab9aa138fa78d01132625b111 ・ アドオン 81 件 ・ カタログ 48 件（2026-12-27T12:29:00.460Z）
-- 入門 72 単元から 154 節中 145 節に直接参照あり。専門 17 講座 161 単元を収録。
+- 入門 72 単元から 155 節中 145 節に直接参照あり。専門 17 講座 161 単元を収録。
 - 旧ガイド参照 0 単元。章全体へのリンクと旧ガイドへのリンクは個別の節への参照に数えません。
 - 本編の掲載画像 157 件。撮影版と画像ハッシュの一致 6 件、固定版と照合済み 134 件、外部サイトの撮影記録を確認 1 件、別版の例など要確認 16 件、版不明 0 件。[撮影・比較記録](../images/capture.json)
 
 ## 再確認する箇所
 
-構造上の警告はありません。
+- 実装候補なし git/#media-files
+- 節への直接参照なし git/#media-files
 
 ## 固定パッケージからの逆引き
 
@@ -189,6 +190,7 @@ site の直接参照と別パッケージからの参照が見つからなかっ
 | [Gitのリモートリポジトリを開く](../git/#open-remote) ・ [EN](../git/index.en.html#open-remote) | git [remote-clone](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/c1c2bd6bf616726d39a224006bee45545ac5b7b0/test/remote-clone.test.js) | 2 |
 | [フォルダが外で変わったとき](../git/#external-changes) ・ [EN](../git/index.en.html#external-changes) | project-folder [asset-reload](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/248b6be80832218ba822ad3d3a526da30c31bbb4/test/asset-reload.test.js), [script-reload](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/248b6be80832218ba822ad3d3a526da30c31bbb4/test/script-reload.test.js), [external-changes](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/248b6be80832218ba822ad3d3a526da30c31bbb4/test/external-changes.test.js) | 3 |
 | [作品フォルダのファイルとGit状態を見る](../git/#folder-files) ・ [EN](../git/index.en.html#folder-files) | project-folder [explorer](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/248b6be80832218ba822ad3d3a526da30c31bbb4/test/explorer.browser.js), [explorer](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/248b6be80832218ba822ad3d3a526da30c31bbb4/test/explorer.test.js), [selected-directory](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/248b6be80832218ba822ad3d3a526da30c31bbb4/test/selected-directory.test.js) / project-folder [text-file](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/248b6be80832218ba822ad3d3a526da30c31bbb4/test/text-file.browser.js), [yaml-schema](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/248b6be80832218ba822ad3d3a526da30c31bbb4/test/yaml-schema.test.js) | 1 |
+| [画像や音声のファイルをタブで編集する](../git/#media-files) ・ [EN](../git/index.en.html#media-files) |  | 0 |
 | [ブラウザーに保存したフォルダの控えを取る・削除する](../git/#browser-folder-backup) ・ [EN](../git/index.en.html#browser-folder-backup) | project-folder [browser-projects](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/248b6be80832218ba822ad3d3a526da30c31bbb4/test/browser-projects.browser.js), [browser-project-details](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/248b6be80832218ba822ad3d3a526da30c31bbb4/test/browser-project-details.browser.js) | 1 |
 | [11.3 ローカルGitで変更と履歴を確かめる](../git/#local-git) ・ [EN](../git/index.en.html#local-git) | git [local-operations](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/c1c2bd6bf616726d39a224006bee45545ac5b7b0/test/local-operations.test.js), [history](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/c1c2bd6bf616726d39a224006bee45545ac5b7b0/test/history.test.js), [save-commit-workflows](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/c1c2bd6bf616726d39a224006bee45545ac5b7b0/test/save-commit-workflows.test.ts) | 9 |
 | [11.4 作品の変更をブロックで比べる](../git/#block-diff) ・ [EN](../git/index.en.html#block-diff) | git [project-comparison](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/c1c2bd6bf616726d39a224006bee45545ac5b7b0/test/project-comparison.test.js), [project-source-diff](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/c1c2bd6bf616726d39a224006bee45545ac5b7b0/test/project-source-diff.test.js) / block-guides [block-guides](https://github.com/kubohiroya/turbowarp-plus-editor-block-guides/blob/ace6d165347a3c55f4f49b1828ed2a3311363ee1/test/block-guides.browser.ts), [block-guides](https://github.com/kubohiroya/turbowarp-plus-editor-block-guides/blob/ace6d165347a3c55f4f49b1828ed2a3311363ee1/test/block-guides.test.ts) | 4 |
