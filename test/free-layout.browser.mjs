@@ -127,23 +127,56 @@ async function exercise(unit, interrupt = '', scale = 0) {
         const roots = () => page.evaluate(() => window.vm.editingTarget.blocks.getScripts().slice().sort());
         const before = await roots();
         await cut('position');
-        await keyboard.press('ControlOrMeta+v');
-        await page.waitForFunction(n => window.vm.editingTarget.blocks.getScripts().length === n + 1, before.length);
-        const [copy] = (await roots()).filter(id => !before.includes(id));
-        assert.ok(copy);
-        const pasted = await page.evaluate(id => {
-            const blocks = window.vm.editingTarget.blocks;
-            const b = blocks.getBlock(id);
-            return [b.opcode, b.parent, b.next, ...['X', 'Y'].map(name =>
-                String(blocks.getBlock(b.inputs[name].block).fields.NUM.value))];
-        }, copy);
-        assert.deepEqual(pasted, ['motion_gotoxy', null, null, '-160', '0']);
-        await stack(['key', 'call', 'send']);
-        await undo();
-        await page.waitForFunction(id => !window.vm.editingTarget.blocks.getBlock(id), copy);
-        await undo();
-        await stack(original);
-        assert.deepEqual(await roots(), before);
+        // The VM can reflect an edit before the workspace is ready for the next shortcut.
+        let phase = 'paste';
+        let copy;
+        try {
+            await keyboard.press('ControlOrMeta+v');
+            await page.waitForFunction(n => window.vm.editingTarget.blocks.getScripts().length === n + 1, before.length);
+            [copy] = (await roots()).filter(id => !before.includes(id));
+            assert.ok(copy);
+            const pasted = await page.evaluate(id => {
+                const blocks = window.vm.editingTarget.blocks;
+                const b = blocks.getBlock(id);
+                return [b.opcode, b.parent, b.next, ...['X', 'Y'].map(name =>
+                    String(blocks.getBlock(b.inputs[name].block).fields.NUM.value))];
+            }, copy);
+            assert.deepEqual(pasted, ['motion_gotoxy', null, null, '-160', '0']);
+            await stack(['key', 'call', 'send']);
+
+            phase = 'wait for paste history';
+            await page.waitForFunction(id => {
+                const workspace = window.ScratchBlocks.getMainWorkspace();
+                const last = workspace.undoStack_.at(-1);
+                return !workspace.isDragging() && workspace.getBlockById(id) &&
+                    last?.type === 'create' && last.blockId === id;
+            }, copy);
+            phase = 'undo paste';
+            await undo();
+            await page.waitForFunction(id => {
+                const workspace = window.ScratchBlocks.getMainWorkspace();
+                return !workspace.isDragging() && !workspace.getBlockById(id) &&
+                    !window.vm.editingTarget.blocks.getBlock(id);
+            }, copy);
+            await stack(['key', 'call', 'send']);
+            assert.deepEqual(await roots(), before);
+
+            phase = 'undo cut';
+            await undo();
+            await stack(original);
+            assert.deepEqual(await roots(), before);
+        } catch (error) {
+            const state = await page.evaluate(id => {
+                const workspace = window.ScratchBlocks.getMainWorkspace();
+                const last = workspace.undoStack_?.at(-1);
+                const blocks = window.vm.editingTarget.blocks;
+                return {focus: document.activeElement?.tagName, dragging: workspace.isDragging(),
+                    lastEdit: last?.type, lastBlock: last?.blockId, roots: blocks.getScripts(),
+                    inWorkspace: Boolean(workspace.getBlockById(id)), inVM: Boolean(blocks.getBlock(id))};
+            }, copy).catch(() => null);
+            console.error('checkPaste', {phase, copy, state});
+            throw error;
+        }
     }
     async function checkHoverBoundary(scale) {
         await page.waitForFunction(() => document.body.innerText.includes('(1/11)'));
