@@ -7,7 +7,7 @@
 - 固定 GUI f4a82c5b0324461ab9aa138fa78d01132625b111 ・ アドオン 81 件 ・ カタログ 48 件（2026-12-27T12:29:00.460Z）
 - 入門 72 単元から 154 節中 145 節に直接参照あり。専門 17 講座 161 単元を収録。
 - 旧ガイド参照 0 単元。章全体へのリンクと旧ガイドへのリンクは個別の節への参照に数えません。
-- 本編の掲載画像 155 件。撮影版と画像ハッシュの一致 6 件、固定版と照合済み 148 件、外部サイトの撮影記録を確認 1 件、別版の例など要確認 0 件、版不明 0 件。[撮影・比較記録](../images/capture.json)
+- 本編の掲載画像 157 件。撮影版と画像ハッシュの一致 6 件、固定版と照合済み 134 件、外部サイトの撮影記録を確認 1 件、別版の例など要確認 16 件、版不明 0 件。[撮影・比較記録](../images/capture.json)
 
 ## 再確認する箇所
 
@@ -106,7 +106,7 @@ site の直接参照と別パッケージからの参照が見つからなかっ
 | [2.4 編集メニューとショートカット](../screen/#edit-menu) ・ [EN](../screen/index.en.html#edit-menu) | code-views [target-undo-history](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/3a38f64369ef5e5b950d10816318d9158ff63c24/test/target-undo-history.test.ts) | 1 |
 | [スプライトを切り替えても取り消し履歴を保つ](../screen/#target-undo) ・ [EN](../screen/index.en.html#target-undo) | code-views [target-undo-history](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/3a38f64369ef5e5b950d10816318d9158ff63c24/test/target-undo-history.test.ts) | 1 |
 | [複数の削除済みスプライトを復元する](../screen/#sprite-restore) ・ [EN](../screen/index.en.html#sprite-restore) | code-views [sprite-restore-history](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/3a38f64369ef5e5b950d10816318d9158ff63c24/test/sprite-restore-history.test.ts) | 1 |
-| [2.5 右上の機能拡張のボタンとデバッガー](../screen/#extension-controls) ・ [EN](../screen/index.en.html#extension-controls) | workbench [extension-file-menu](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/8eb16e35dc5e13e4f019561377397170fe42b90e/test/extension-file-menu.test.ts) | 2 |
+| [2.5 機能拡張の操作と設定、デバッガー](../screen/#extension-controls) ・ [EN](../screen/index.en.html#extension-controls) | workbench [extension-file-menu](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/8eb16e35dc5e13e4f019561377397170fe42b90e/test/extension-file-menu.test.ts) | 2 |
 | [処理を一時停止して、止まった場所を調べる](../screen/#debugger) ・ [EN](../screen/index.en.html#debugger) | workbench [debugger-panel](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/8eb16e35dc5e13e4f019561377397170fe42b90e/test/debugger-panel.test.ts), [debugger-breakpoints](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/8eb16e35dc5e13e4f019561377397170fe42b90e/test/debugger-breakpoints.test.ts) | 1 |
 | [2.6 Plus標準配置とScratch配置を使い分ける](../screen/#layout) ・ [EN](../screen/index.en.html#layout) | workbench [layout](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/8eb16e35dc5e13e4f019561377397170fe42b90e/test/layout.browser.ts), [layout](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/8eb16e35dc5e13e4f019561377397170fe42b90e/test/layout.test.ts), [layout-preference](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/8eb16e35dc5e13e4f019561377397170fe42b90e/test/layout-preference.browser.ts), [layout-preference](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/8eb16e35dc5e13e4f019561377397170fe42b90e/test/layout-preference.test.ts) | 2 |
 | [2.7 二人で作業し、アカウントを選ぶ](../screen/#pair-programming) ・ [EN](../screen/index.en.html#pair-programming) | pair-programming [toolbar](https://github.com/kubohiroya/turbowarp-plus-editor-pair-programming/blob/7695660a0b50d35c8943344b0b112d11d711a243/test/toolbar.browser.js), [accounts](https://github.com/kubohiroya/turbowarp-plus-editor-pair-programming/blob/7695660a0b50d35c8943344b0b112d11d711a243/test/accounts.browser.js) | 7 |

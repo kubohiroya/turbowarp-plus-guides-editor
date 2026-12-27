@@ -24,15 +24,15 @@ Section numbers match the [feature guide](index.en.html). The guide uses public 
 
 | Guide section | Scratch 3 SB3 | TurboWarp SB3 | Conditions and scope |
 | --- | --- | --- | --- |
-| [2.1 The menu bar](screen/index.en.html#menu-bar) | Yes | Yes | On the left: the logo, the project title, "File", "Edit" and the search field. On the right: "Git", "Open run view", record (🎥), "…" (debugger) and extension buttons. |
+| [2.1 The menu bar](screen/index.en.html#menu-bar) | Yes | Yes | On the left: the logo, the project title, "File", "Edit" and the search field. On the right: "Git", "Open run view", record (🎥) and extension buttons. |
 | [2.2 The TurboWarp Plus menu](screen/index.en.html#plus-menu) | Yes | Yes | From the logo: appearance, behavior, addons, advanced settings, GitHub connection settings, AI agent settings, and editor information. |
 | [2.3 The File menu](screen/index.en.html#file-menu) | Yes | Yes | Creating and opening (SB3, project folder, repository), releases, saving and exporting, and project settings. |
 | [2.4 The Edit menu and shortcuts](screen/index.en.html#edit-menu) | Yes | Yes | Restore, Undo, Redo, Cut, Copy, Paste, Find and Replace, Rearrange Code Blocks. |
-| [2.5 Extension buttons and the debugger at the top right](screen/index.en.html#extension-controls) | No | No | Extension controls require an extension that registers them. Enable the Debugger add-on separately. |
+| [2.5 Extension controls, settings and the debugger](screen/index.en.html#extension-controls) | No | No | Extension controls require an extension that registers them. Open extension settings from "Project Settings" → "Extensions…" and the debugger from "Panels". |
 | [2.6 Choose between the Plus layout and the Scratch layout](screen/index.en.html#layout) | Yes | Yes | The public editor starts in the Plus layout with the sprite list pinned on the left. `twPlusStandardLayout=0` switches to the Scratch layout. |
 | [Undo history for each target](screen/index.en.html#target-undo) | Yes | Yes | Per-target undo history. An external change to code or references invalidates the old history. |
 | [Restore several deleted sprites](screen/index.en.html#sprite-restore) | Yes | Yes | Recover recently deleted sprites in order with the Edit menu’s restore action. |
-| [Pause and inspect a running script](screen/index.en.html#debugger) | No | No | Enable the Debugger add-on. Stepping individual blocks requires the interpreter. |
+| [Pause and inspect a running script](screen/index.en.html#debugger) | No | No | Show the debugger from "Panels" → "Debugger". Stepping individual blocks requires the interpreter. |
 
 ## 3. [Edit sprites and the Stage](sprites/index.en.html)
 
