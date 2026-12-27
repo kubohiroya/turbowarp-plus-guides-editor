@@ -14,6 +14,18 @@
 
 旧パス `/turbowarp-plus-guides-intro/` は [互換サイト](https://github.com/kubohiroya/kubohiroya.github.io) で維持します。HTMLは新しいページに移動し、保存済みの作品が読み込むSB3やJSONは改名前の内容を直接返します。GitとIssueの転送を維持するため、旧名のリポジトリは作り直さないでください。
 
+### GitHub Pages の公開元を切り替える
+
+[Issue #173](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/173) で、[ブランチ公開のログ](https://github.com/kubohiroya/turbowarp-plus-guides-editor/actions/runs/52172154277/job/161329539991) に出た Node.js 20 の非推奨通知を調べました。GitHub 管理の `upload-pages-artifact@v3` が内部で `upload-artifact@v4` を使うため、教材の Node.js 設定を変えても解消しません。
+
+[Publish editor guide](.github/workflows/pages.yml) は従来と同じ Jekyll で `docs/` をビルドし、Git 管理下の各ファイルと配信内容を照合します。Markdown から作る HTML 4件とテーマの CSS も確認します。アップロードと配信にはそれぞれ Node.js 24 対応の [upload-pages-artifact v5.0.1](https://github.com/actions/upload-pages-artifact/blob/v5.0.1/action.yml) と [deploy-pages v5.0.1](https://github.com/actions/deploy-pages/blob/v5.0.1/action.yml) を使います。更新時は内部の `upload-artifact` の実行環境も確認し、ワークフローと [回帰テスト](test/guide-audit.test.ts) の固定値を一緒に更新します。
+
+1. 公開元を `main` の `/docs` にしたままマージします。新しいワークフローの `build` が成功し、`deploy` がスキップされることを確認します。この段階では従来の自動公開とその通知が残ります。
+2. 切り替えの承認後に、進行中の公開がないことを確認し、[Settings → Pages](https://github.com/kubohiroya/turbowarp-plus-guides-editor/settings/pages) の **Source** で **GitHub Actions** を選びます。[Actions → Publish editor guide](https://github.com/kubohiroya/turbowarp-plus-guides-editor/actions/workflows/pages.yml) から `main` を指定して **Run workflow** を実行します。以降は `main` の `docs/` または公開ワークフローの変更時にも動きます。
+3. 両ジョブの成功と Node.js 20 の通知がないことを確認します。[公開トップ](https://kubohiroya.github.io/turbowarp-plus-guides-editor/)、[機能ガイド](https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/)、[教材](https://kubohiroya.github.io/turbowarp-plus-guides-editor/talk-lessons/) と実習 SB3 を確認します。
+
+切り戻すときは配信の完了または停止を確認し、**Source** を **Deploy from a branch**、ブランチを `main`、フォルダーを `/docs` に戻して保存します。従来の公開処理と公開ページを再確認します。新しいワークフローは公開元の取得に失敗した場合も配信しません。
+
 ## 自由配置を練習する
 
 [操作一覧と13本の動画](docs/features/blocks/index.html#script-selection)では、押すキーとドラッグを始める場所を確認できます。[第11単元](docs/talk-lessons/index.html#chapter-11)から、選択と除外、まとめて移動、関係をたどる操作、関連するスクリプトの追加、自動配置、矢印の表示切替、コピー範囲の選択、一括削除と復元、変更のロック、参照の矢印、削除の警告、総合練習、切り取りと取り消し、ロック中と解除後の比較、ドラッグの使い分け、ロックした一本を残す削除の順に練習します。各作品には「配置練習」スプライトがあり、途中の単元からでも始められます。

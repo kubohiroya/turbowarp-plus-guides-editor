@@ -3,9 +3,28 @@ import assert from 'node:assert/strict';
 import {mkdtempSync, mkdirSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {parse} from 'yaml';
 import {checkLinks} from '../scripts/check-guide-links.ts';
 import {checkBuild, checkIndexes, comparedImages, comparePages, githubDiffCapture, impact, parsePage} from '../scripts/audit/checks.ts';
 import {courseUnits, guideRefs, json, matrixDir, read, sha, siteBuildReferences, snapshot} from '../scripts/audit/lib.ts';
+
+test('Pages uses the reviewed Node 24 actions and only deploys main in workflow mode', () => {
+    const workflow = parse(read('.github/workflows/pages.yml'));
+    const {build, deploy} = workflow.jobs;
+    const action = (job, name) => job.steps.find(step => step.uses?.startsWith('actions/' + name + '@'));
+    assert.deepEqual(workflow.on.push.branches, ['main']);
+    assert.equal(build.if, "github.ref == 'refs/heads/main'");
+    assert.deepEqual(build.permissions, {contents:'read', pages:'read'});
+    assert.deepEqual(action(build, 'jekyll-build-pages').with, {source:'./docs', destination:'./docs/_site'});
+    const upload = action(build, 'upload-pages-artifact');
+    // Review the nested upload-artifact runtime before updating this pin.
+    assert.equal(upload.uses, 'actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf');
+    assert.equal(upload.with.path, './docs/_site');
+    assert.equal(deploy.needs, 'build');
+    assert.equal(deploy.if, "github.ref == 'refs/heads/main' && needs.build.outputs.source == 'workflow'");
+    assert.equal(deploy.environment.name, 'github-pages');
+    assert.equal(action(deploy, 'deploy-pages').uses, 'actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346');
+});
 
 test('build evidence includes generated imports and optional entries, separately from site imports', () => {
     const files = ['site/client.ts', 'scripts/site/options.cts', 'scripts/site/notes.md'];
