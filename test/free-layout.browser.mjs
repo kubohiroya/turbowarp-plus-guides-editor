@@ -12,6 +12,33 @@ const browser = await chromium.launch({headless: true,
     ...(process.env.CHROMIUM_PATH && {executablePath: process.env.CHROMIUM_PATH}),
     ...(process.env.E2E_PROXY && {proxy: {server: process.env.E2E_PROXY}})});
 
+// Without the extension catalog the editor cannot recognize the lesson's extensions, so it asks before
+// running them and the lesson never starts. One dropped request must not fail an unrelated check:
+// read the public catalog once, retrying, and share it between the units.
+const catalogUrl = '**/turbowarp-plus-packages/extensions-v1.json';
+let catalog;
+async function readCatalog(route) {
+    let problem;
+    for (let attempt = 0; attempt < 4; attempt++) {
+        if (attempt) await new Promise(resolve => setTimeout(resolve, 1000 * attempt));
+        try {
+            const response = await route.fetch({timeout: 10000});
+            if (response.ok()) return {status: 200, headers: response.headers(), body: await response.body()};
+            problem = new Error('HTTP ' + response.status());
+        } catch (error) {problem = error;}
+        console.warn('extension catalog, attempt', attempt + 1, problem.message.split('\n')[0]);
+    }
+    throw problem;
+}
+async function serveCatalog(route) {
+    catalog ??= readCatalog(route);
+    try {await route.fulfill(await catalog);}
+    catch (error) {
+        catalog = undefined;
+        await route.abort().catch(() => {});
+    }
+}
+
 async function exercise(unit, interrupt = '', scale = 0) {
     const id = unit === 1 ? 'chapter_11' : 'chapter_11_' + unit;
     const {operationWaits} = JSON.parse(await readFile(new URL('story/lessons/' + id + '.presentation.json', root)));
@@ -21,6 +48,7 @@ async function exercise(unit, interrupt = '', scale = 0) {
     const page = await browser.newPage({viewport: {width: 1440, height: 900}, locale: 'ja-JP',
         serviceWorkers: 'block', ignoreHTTPSErrors: process.env.E2E_IGNORE_CERT === '1'});
     page.setDefaultTimeout(15000);
+    await page.route(catalogUrl, serveCatalog);
     const {mouse, keyboard} = page;
     const aside = page.locator('[data-layout-practice]');
     const pane = page.locator('[data-tw-layout-practice]');
@@ -646,6 +674,12 @@ async function exercise(unit, interrupt = '', scale = 0) {
         console.log(id, index, 'completed');
     } catch (error) {
         console.error(id, index, prompts[index]?.action, await aside.allTextContents());
+        // Name what the learner would see: the line reached, and a dialog that stopped the lesson.
+        console.error('screen', await page.evaluate(() => ({
+            line: document.body.innerText.match(/\(\d+\/11\)/)?.[0] ?? 'not started',
+            dialogs: [...document.querySelectorAll('dialog[open], [role="dialog"], [role="alertdialog"]')]
+                .filter(el => el.getClientRects().length).map(el => el.innerText.trim().slice(0, 200)).filter(Boolean)
+        })).catch(() => null));
         throw error;
     } finally {await page.close();}
 }

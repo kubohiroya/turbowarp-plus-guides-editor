@@ -1,0 +1,140 @@
+name: Publish editor guide
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: editor-guide-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      source: ${{ steps.mode.outputs.source }}
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
+    steps:
+      - name: Check Pages source
+        id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          source="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type')"
+          case "$source" in
+            legacy|workflow) echo "source=$source" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::Unknown Pages source"; exit 1 ;;
+          esac
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
+        with:
+          source: ./docs
+          destination: ./docs/_site
+      - name: Check generated guide files
+        run: |
+          set -euo pipefail
+          git ls-files -z -- docs/ | while IFS= read -r -d '' file; do
+            cmp "$file" "docs/_site/${file#docs/}"
+          done
+          for file in guide-audit.html features/feature-map/matrix-audit.html \
+            features/sb3-compatibility{,.en}.html assets/css/style.css; do
+            if [[ ! -s "docs/_site/$file" ]]; then
+              echo "::error::Missing Jekyll output: $file"
+              exit 1
+            fi
+          done
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        id: upload
+        with:
+          path: ./docs/_site
+          name: github-pages-${{ github.run_attempt }}
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.source == 'workflow'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Recheck Pages source after any environment approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          source="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type')"
+          if [[ "$source" != workflow ]]; then
+            echo "::error::Pages no longer uses GitHub Actions"
+            exit 1
+          fi
+      - name: Deploy the verified artifact via the Pages API
+        id: deployment
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          PAGES_ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+        with:
+          debug: false
+          script: |
+            const artifact = Number(process.env.PAGES_ARTIFACT_ID)
+            if (!Number.isSafeInteger(artifact) || artifact < 1) throw new Error('Invalid Pages artifact ID')
+
+            const route = '/repos/{owner}/{repo}/pages/deployments'
+            const request = (method, params) => github.request(method, {
+              ...context.repo, ...params, request: {signal: AbortSignal.timeout(30000)}
+            })
+            const {data} = await request('POST ' + route, {
+              artifact_id: artifact, pages_build_version: context.sha, oidc_token: await core.getIDToken()
+            })
+            const statusRoute = route + '/{pages_deployment_id}'
+            const target = {pages_deployment_id: data.id || context.sha}
+            const cancel = async () => {
+              try {
+                await request('POST ' + statusRoute + '/cancel', target)
+              } catch {
+                core.warning('Could not cancel the Pages deployment')
+              }
+            }
+            const interrupt = async () => {
+              await cancel()
+              process.exit(1)
+            }
+            process.once('SIGINT', interrupt)
+            process.once('SIGTERM', interrupt)
+            try {
+              const deadline = Date.now() + 600000
+              while (Date.now() < deadline) {
+                try {
+                  const {data: {status}} = await request('GET ' + statusRoute, target)
+                  if (status === 'succeed') {
+                    core.setOutput('page_url', data.page_url)
+                    return
+                  }
+                  if (['deployment_failed', 'deployment_content_failed', 'deployment_cancelled', 'deployment_lost'].includes(status)) {
+                    throw new Error('Pages deployment: ' + status)
+                  }
+                } catch (error) {
+                  if (![404, 429, 500, 502, 503, 504].includes(error.status)) throw error
+                }
+                await new Promise(resolve => setTimeout(resolve, 5000))
+              }
+              await cancel()
+              throw new Error('Pages deployment timed out')
+            } finally {
+              process.off('SIGINT', interrupt)
+              process.off('SIGTERM', interrupt)
+            }
