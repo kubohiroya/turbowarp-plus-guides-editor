@@ -130,23 +130,23 @@
 
 <h2>4.7 画面の一部を動画やGIFアニメに録画する</h2>
 
-<p>操作の説明や作品の紹介に使う短い動画を、エディターの中で作れます。<a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>右側の🎬（画面の一部を録画）は、枠で囲んだ範囲だけを録画します。パソコンのChromeとEdgeで使えます。対応していないブラウザーには、ボタンが出ません。</p>
+<p>操作の説明や作品の紹介に使う短い動画を、エディターの中で作れます。<a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>右側の🎥（録画）から開く「画面の一部を録画」は、枠で囲んだ範囲だけを録画します。パソコンのChromeとEdgeで使えます。対応していないブラウザーには、この項目が出ません。</p>
 <ol>
-<li>🎬を押します。赤い枠と設定の画面が出ます。</li>
+<li>🎥を押し、「画面の一部を録画」を選びます。赤い枠と設定の画面が出ます。</li>
 <li>「録画する範囲」で「<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>」「<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>」「画面全体」のどれかを選ぶか、枠をドラッグして位置と大きさを決めます。</li>
 <li>「保存する形式」で「動画」か「GIFアニメ」を選びます。</li>
 <li>「終わり」で、停止ボタンで止めるか、秒数で止めるかを選びます。</li>
 <li>「録画を始める」を押し、ブラウザーの確認で「このタブ」の共有を許可します。別のタブや画面を選ぶと、録画されません。</li>
 <li>終わったら内容を見て「保存」を押します。やり直すときは「録り直す」を押します。</li>
 </ol>
-<figure><a href="../images/screen-recording.png"><img src="../images/screen-recording.png" width="1024" height="768" alt="🎬を押した画面。コード領域を赤い破線の枠が囲み、右下の「画面の一部を録画」に、録画する範囲（ステージ、コード、画面全体）、保存する形式（動画、GIFアニメ）、終わり、音も録る、「録画を始める」が並ぶ。" loading="lazy"></a><figcaption>録画を始める前の設定。赤い枠の中だけが録画されます。</figcaption></figure>
+<figure><a href="../images/screen-recording.png"><img src="../images/screen-recording.png" width="1024" height="768" alt="「画面の一部を録画」を選んだ画面。コード領域を赤い破線の枠が囲み、右下の「画面の一部を録画」に、録画する範囲（ステージ、コード、画面全体）、保存する形式（動画、GIFアニメ）、終わり、音も録る、「録画を始める」が並ぶ。" loading="lazy"></a><figcaption>録画を始める前の設定。赤い枠の中だけが録画されます。</figcaption></figure>
 <div class="table-scroll" role="region" aria-label="録画の形式" tabindex="0">
 <table><caption>録画の形式</caption><thead><tr><th scope="col">形式</th><th scope="col">長さ</th><th scope="col">大きさ（長い辺）</th><th scope="col">音</th></tr></thead><tbody>
 <tr><th scope="row">動画</th><td>最長10分</td><td>1280ピクセルまで</td><td>「音も録る」を選ぶと入る</td></tr>
 <tr><th scope="row">GIFアニメ</th><td>最長60秒</td><td>640ピクセルまで</td><td>入らない</td></tr>
 </tbody></table></div>
 <p>動画は、ブラウザーが対応していればMP4、対応していなければWebMで保存します。録画はパソコンの中だけで処理し、どこにも送信しません。枠の中に名前やメールアドレスなどが写っていないか、共有する前に確かめてください。</p>
-<p>メニューバーには、🎥（録画）もあります。こちらは<a class="term" data-glossary href="../../glossary.html#term-run-screen" title="索引：実行画面">実行画面</a>だけを録画します。コードの操作も見せたいときや、GIFアニメにしたいときは🎬を使います。</p>
+<p>🎥のメニューには「ステージを録画」もあります。こちらは<a class="term" data-glossary href="../../glossary.html#term-run-screen" title="索引：実行画面">実行画面</a>だけを録画します。コードの操作も見せたいときや、GIFアニメにしたいときは「画面の一部を録画」を使います。</p>
 <h3 id="record-link">録画の設定をリンクで渡す</h3>
 <p>エディターのURLに次の指定を加えると、設定を済ませた状態で録画の画面が開きます。リンクを開いただけでは録画は始まりません。「録画を始める」とブラウザーの許可が必要です。</p>
 <table><thead><tr><th>URLの指定</th><th>内容</th></tr></thead><tbody><tr><td><code>record=video</code>、<code>record=gif</code></td><td>録画の画面を開き、形式を選ぶ。ほかの指定を使うときも必要です。</td></tr><tr><td><code>record_seconds=8</code></td><td>始まりから8秒で終わる</td></tr><tr><td><code>record_from</code>、<code>record_until</code></td><td>案内の<a class="term" data-glossary href="../../glossary.html#term-lesson-script" title="索引：台本">台本</a>に付けた印の名前。その印から、またはその印まで録画する</td></tr><tr><td><code>record_area=左,上,幅,高さ</code></td><td>録画する範囲をピクセルで指定する</td></tr></tbody></table>
