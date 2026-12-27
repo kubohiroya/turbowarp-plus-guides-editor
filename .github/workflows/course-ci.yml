@@ -30,7 +30,7 @@ jobs:
         id: sources
         run: |
           if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]] &&
-             git diff --quiet HEAD^1 HEAD -- . ':!docs/features' ':!docs/guide-audit.md' ':!data' ':!scripts/audit' ':!scripts/check-guide-links.ts' ':!test/guide-audit.test.ts' ':!README.md'; then
+             git diff --quiet HEAD^1 HEAD -- . ':!docs/features' ':!docs/guide-audit.md' ':!data' ':!scripts/audit' ':!scripts/check-guide-links.ts' ':!test/guide-audit.test.ts' ':!test/guide-browser.mjs' ':!README.md'; then
             echo 'rebuild=false' >> "$GITHUB_OUTPUT"
           else
             echo 'rebuild=true' >> "$GITHUB_OUTPUT"
@@ -49,6 +49,12 @@ jobs:
       - run: npx --no-install playwright install --with-deps --only-shell chromium
       - name: Check headings after following expanded chapter links
         run: npm run check:chapter-scroll
+      - name: Check guide pages and lesson navigation for relevant pull requests
+        if: github.event_name == 'pull_request'
+        run: |
+          if ! git diff --quiet HEAD^1 HEAD -- docs/features docs/talk-lessons/index.html story/course.json 'story/lessons/*.presentation.json' test/guide-browser.mjs; then
+            npm run audit:browser
+          fi
       - name: Verify the checked-in SB3 and generated sources
         run: |
           git diff --exit-code -- story docs NOTICE.md

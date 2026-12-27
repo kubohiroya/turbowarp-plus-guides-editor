@@ -2,7 +2,7 @@ import {isDeepStrictEqual} from 'node:util';
 import {statSync} from 'node:fs';
 import {basename, join} from 'node:path';
 import {guideOutline} from '../guide-structure.ts';
-import {digest, json, requireIds, unique} from './lib.ts';
+import {digest, json, requireIds, sha, unique} from './lib.ts';
 
 export function same(actual: unknown, expected: unknown, label: string) {
     if (!isDeepStrictEqual(actual, expected)) throw new Error('Mismatch: ' + label);
@@ -37,7 +37,8 @@ export function comparePages(ja: ReturnType<typeof parsePage>, en: ReturnType<ty
 }
 
 export function checkIndexes(html: string, sources: any, file: string) {
-    const sourceSection = html.match(/<section id="sources">([\s\S]*?)<\/section>/)?.[1] ?? '';
+    // Later paragraphs can cite the same sources from earlier reviews.
+    const sourceSection = html.match(/<section id="sources">[\s\S]*?<p>([\s\S]*?)<\/p>/)?.[1] ?? '';
     for (const [repo, rev] of [[sources.editor.repo, sources.editor.revision], ['scratch-gui', sources.editor.guiRevision]]) {
         if (!sourceSection.includes('href="https://github.com/kubohiroya/' + repo + '/tree/' + rev + '"><code>' + rev.slice(0, 8) + '</code>'))
             throw new Error('Stale source revision: ' + file + ' ' + repo);
@@ -50,7 +51,10 @@ export function checkIndexes(html: string, sources: any, file: string) {
     same(defaults, sources.defaultAddons, file + ' GUI defaults');
     const revisions = unique(Array.from(html.matchAll(/scratch-gui\/blob\/([a-f0-9]{40})\/src\/addons/g), m => m[1]));
     same(revisions, [sources.editor.guiRevision], file + ' GUI links');
-    const rows = [...html.matchAll(/<tr id="extension-([^"]+)"[^>]*>([\s\S]*?)<\/tr>/g)];
+    const catalog = html.match(/<section id="catalog">([\s\S]*?)<\/section>/)?.[1] ?? '';
+    if (!catalog.includes(sources.catalog.generatedAt) || !sourceSection.includes('href="' + sources.catalog.url + '"'))
+        throw new Error('Stale catalog source: ' + file);
+    const rows = [...catalog.matchAll(/<tr id="extension-([^"]+)"[^>]*>([\s\S]*?)<\/tr>/g)];
     requireIds(rows.map(m => m[1]), file + ' extension');
     same(rows.length, sources.catalog.extensions.length, 'catalog size');
     for (const [, id, row] of rows) {
@@ -94,15 +98,35 @@ export function checkBuild(root = '.') {
     return {app, artifacts: dsl.artifacts.length};
 }
 
+// A source comparison never changes the recorded capture revision or the exact match count.
+export function comparedImages(images: {file:string, sha256:string, revision:string | null, status:string}[],
+    target: string, comparisons: {from:string, to:string, imagesSha256:string}[]) {
+    const files = new Set<string>();
+    for (const {from, to, imagesSha256} of comparisons) {
+        if (target !== to || from === to) continue;
+        const batch = images.filter(image => image.status === 'review' && image.revision === from)
+            .map(image => [image.file, image.sha256]).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
+        if (sha(JSON.stringify(batch)) === imagesSha256) {
+            for (const [file] of batch) files.add(file);
+        }
+    }
+    return files;
+}
+
 export function impact(previous: any, current: any, matrix: any) {
     const changes = [];
     const names = unique([...previous.packages, ...current.packages].map(pkg => pkg.repo));
     for (const repo of names) {
         const pin = data => data.packages.find(pkg => pkg.repo === repo);
         if (isDeepStrictEqual(pin(previous), pin(current))) continue;
-        const rows = matrix.sections.filter(s => s.evidence.some(e => e.package === repo));
+        // A review destination alone is not evidence of a runtime connection.
+        const inventory = matrix.inventories.find(item => item.repo === repo);
+        const candidates = new Set(inventory?.review.map(item => item.destination));
+        const hasTests = (row: any) => row.evidence.some(e => e.package === repo);
+        const rows = matrix.sections.filter(row => hasTests(row) || candidates.has(row.key));
+        const reviewOnly = rows.filter(row => !hasTests(row)).map(row => row.key);
         changes.push({repo, before: pin(previous)?.version ?? null, after: pin(current)?.version ?? null,
-            sections: rows.map(r => r.key), lessons: unique(rows.flatMap(r => r.lessons)),
+            sections: rows.map(r => r.key), reviewOnly, lessons: unique(rows.flatMap(r => r.lessons)),
             images: unique(rows.flatMap(r => r.images)),
             tests: unique(rows.flatMap(r => r.evidence.filter(e => e.package === repo).flatMap(e => e.tests)))});
     }
