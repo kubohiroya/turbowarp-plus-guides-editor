@@ -121,6 +121,13 @@ export function checkBuild(root = '.') {
     return {app, artifacts: dsl.artifacts.length};
 }
 
+// A GitHub diff identifies a PR head, independent of the editor release.
+export function githubDiffCapture(record: {source?:string, githubHead?:string, date?:string, sha256?:string}, hash:string) {
+    return record.sha256 === hash && /^[0-9a-f]{64}$/.test(hash) &&
+        /^https:\/\/github\.com\/[\w-]+\/[\w.-]+\/pull\/[1-9]\d*\/files$/.test(record.source ?? '') &&
+        /^[0-9a-f]{40}$/.test(record.githubHead ?? '') && /^\d{4}-\d{2}-\d{2}$/.test(record.date ?? '');
+}
+
 // A source comparison never changes the recorded capture revision or the exact match count.
 export function comparedImages(images: {file:string, sha256:string, revision:string | null, status:string}[],
     target: string, comparisons: {from:string, to:string, imagesSha256:string}[]) {

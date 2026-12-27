@@ -1,5 +1,19 @@
 # 機能ガイドと講座の検証記録
 
+## 要確認の画面例3件の再撮影（2026-12-27、ローカル）
+
+[Issue #164](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/164) で、前回要確認とした3件を撮り直し、日英の代替テキストと説明を更新しました。既存画像のURLを維持し、分割ペインの英語版を1枚追加しました。撮影条件とSHA-256は[撮影記録](../docs/features/images/capture.json)にあります。
+
+- [素材プレビュー](../docs/features/documents/#asset-preview)では、教材と同じ紙芝居4.0.135の公式ベースと `author-block-dsl` で編集用SB3を作りました。外部画像のURLにはブラウザー内で初期スプライトのSVGを返し、素材ブロックから開いたプレビューに寸法、バイト数、保持形態が出ることを確認しました。英語版でもこの部分は日本語で、両言語の画像は同一です。外部サーバーからの配信やキャッシュ動作は検証対象外です。
+- [分割ペイン](../docs/features/sprites/#media-panes)では、右で音を開いてから左のコスチュームをクリックしました。左の描画道具と右の波形を見比べられる画面に差し替えました。開発版のプレビューの高さに関する注記を外しました。
+- [GitHubの差分](../docs/features/github/#merge)では、ログアウト状態で[公開PR #219](https://github.com/kubohiroya/turbowarp-kamishibai-app/pull/219/files)の9ファイルと「Checks」を確認しました。従来の画像との違いは上部のリポジトリのナビゲーション部分に限られます。監査では撮影元URL、PR先端SHA、日付と画像ハッシュを確認し、外部サイトとして別に集計します。GitHubの表示変更は再撮影時に確認します。
+
+エディターは各撮影の前後で[配信版 d5e3e0fe](https://github.com/kubohiroya/turbowarp-plus-editor/commit/d5e3e0feafcb098f6f3dfcca20c3f098c80627a4)を確認し、[教材固定版 cfeda118 のCI成果物](https://github.com/kubohiroya/turbowarp-plus-editor/actions/runs/52112465974)でも同じ操作を行いました。素材プレビューは完全に一致しました。分割ペインは日英とも1920 × 1000画素のうち左下の追加ボタン付近の35画素に差があり、編集道具と波形は一致しました。教材の固定版は変更していません。
+
+- 対応表の155枚は固定版と撮影版・ハッシュの一致6枚、照合済み148枚、外部サイト1枚。要確認と版不明は各0枚、構造上の警告は0件です。
+- `npm run build:talk` と `npm run matrix:generate` で再生成し、`audit:all`、`audit:browser`、`check:talk`、`check:glossary` を実行しました。日英6ページを幅375pxと1440pxで開き、対象画像の読み込み、寸法、表示幅、拡大先のPNGを確認しました。
+- 切り戻す場合は、今回の画像、日英本文、撮影記録、監査処理・テストと生成物をまとめて変更前に戻し、対応表とリンクを再検査します。
+
 ## Guide 0.19.5 導入後の配信更新とGitHub活用講座（2026-12-27、ローカル）
 
 [Issue #162](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/162) で、[Plus Editor の 1cc60fec から cfeda118 までの差分](https://github.com/kubohiroya/turbowarp-plus-editor/compare/1cc60fec14211e7dddde69f867aaff67bc21a0f3...cfeda118ae755ae56ef50904a793f1931a222805) を調べました。Guide は 0.19.5 のままです。#159 で切り分けた7パッケージに加え、調査開始時の配信版には Test 0.6.5 も含まれていました。

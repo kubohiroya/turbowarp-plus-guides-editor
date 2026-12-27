@@ -4,7 +4,7 @@ import {mkdtempSync, mkdirSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {checkLinks} from '../scripts/check-guide-links.ts';
-import {checkBuild, checkIndexes, comparedImages, comparePages, impact, parsePage} from '../scripts/audit/checks.ts';
+import {checkBuild, checkIndexes, comparedImages, comparePages, githubDiffCapture, impact, parsePage} from '../scripts/audit/checks.ts';
 import {courseUnits, guideRefs, json, matrixDir, read, sha, siteBuildReferences, snapshot} from '../scripts/audit/lib.ts';
 
 test('build evidence includes generated imports and optional entries, separately from site imports', () => {
@@ -178,6 +178,18 @@ test('API review destinations affect lessons and images without borrowing anothe
         repo:'views', before:'1', after:null, sections:['sprites/#code','sprites/#tabs'], reviewOnly:['sprites/#tabs'],
         lessons:['intro/1','intro/2'], images:['tabs.png'], tests:['code.test.ts']
     }]);
+});
+
+test('GitHub diff captures need a dated PR source, full head SHA and matching image', () => {
+    const hash = sha('capture');
+    const record = {source:'https://github.com/owner/repo/pull/219/files', date:'2026-12-27',
+        githubHead:'a'.repeat(40), sha256:hash};
+    assert.ok(githubDiffCapture(record, hash));
+    assert.equal(githubDiffCapture(record, sha('edited')), false);
+    for (const change of [{githubHead:'main'}, {date:undefined}, {sha256:undefined},
+        {source:'https://github.com/owner/repo'}, {source:'https://example.org/owner/repo/pull/219/files'}]) {
+        assert.equal(githubDiffCapture({...record, ...change}, hash), false);
+    }
 });
 
 test('source comparisons only cover the reviewed revision pair and exact image batch', () => {
