@@ -53,7 +53,7 @@
 </ol>
 </nav>
 
-<p class="guide-note">The figures show the full screen of the editor, in English mode. The figures of "Save files", "Commit", and "Git history" are as of December 25, 2026, and the others as of November 14, 2026. In the figures in 11.5 and 11.6, "Commit" appears under its earlier name, "Commit saved changes". The projects and repositories are made up for illustration. Select an image to open it at full size.</p>
+<p class="guide-note">The figures show the full screen of the editor, in English mode. The editor screenshots were captured on December 27, 2026. The project folder is a fictional example. The pull request comparison uses public PR #219. Select an image to open it at full size.</p>
 <section id="sb3-toolchain">
 
 <h2>11.1 Manage projects and extensions with sb3-toolchain</h2>
@@ -84,12 +84,12 @@
 <p>Some folders that earlier versions saved in the browser keep the project in <code>project/</code>. When you open such a folder with "Open Folder Saved in This Browser…", the Editor first moves the project to the root of the folder and then opens it. In a Git repository, the move shows up as renamed files in the next commit. If a file or folder with the same name already exists at the root, nothing is moved and "This folder is not a project folder." is shown.</p>
 <p>If the chosen folder has <code>.git</code>, that repository is bound to Git and used by "Git history" in the left drawer and by Local Git. A folder without <code>.git</code> opens without Git (see <a href="#local-git">Check changes and history with local Git</a>).</p>
 <figure>
-<a href="../images/en/current-open-folder.png"><img src="../images/en/current-open-folder.png" width="1440" height="960" alt="The editor's File menu with the pointer on Open Folder…, followed by Open Folder Saved in This Browser… and Open Remote Git Repository…." loading="lazy"></a>
+<a href="../images/en/current-open-folder.png"><img src="../images/en/current-open-folder.png" width="1440" height="960" alt="File with Open from Another Location expanded to show an SB3 URL, a folder on the device or in the browser, and a remote Git repository." loading="lazy"></a>
 <figcaption>Open a project folder from "File" at the top left.</figcaption>
 </figure>
 <h3 id="open-remote">Open a remote Git repository</h3>
 <p>In an editor with a GitHub connection, "File" → "Open from Another Location" → "Open Remote Git Repository…" downloads and opens a project repository on GitHub. The item is right below "Open Folder Saved in This Browser…" and has a cloud-with-arrow icon.</p>
-<figure class="guide-detail"><a href="../images/en/open-remote-dialog.png"><img src="../images/en/open-remote-dialog.png" width="462" height="257" alt="The Open Remote Git Repository dialog with the Repository URL field, Save to options A folder on this device (selected) and In this browser, and the Open button." loading="lazy"></a><figcaption>"File" → "Open from Another Location" → "Open Remote Git Repository…". Enter the URL, choose where to save, and press "Open".</figcaption></figure>
+<figure class="guide-detail"><a href="../images/en/open-remote-dialog.png"><img src="../images/en/open-remote-dialog.png" width="576" height="309" alt="The Open Remote Git Repository dialog with the Repository URL field, Save to options A folder on this device (selected) and In this browser, and the Open button." loading="lazy"></a><figcaption>"File" → "Open from Another Location" → "Open Remote Git Repository…". Enter the URL, choose where to save, and press "Open".</figcaption></figure>
 <ol>
 <li>Choose "File" → "Open from Another Location" → "Open Remote Git Repository…" and enter the repository URL (<code>https://github.com/&lt;owner&gt;/&lt;repo&gt;</code>).</li>
 <li>Choose where to save it: "A folder on this device" or "In this browser". In Safari and Firefox, "A folder on this device" is unavailable for the same reason as "Open Folder…".</li>
@@ -137,7 +137,7 @@
 <figcaption>README.md is being edited and not saved, the project data has saved changes, and todo.txt is untracked. The deleted old-notes.txt is struck through where it used to be.</figcaption>
 </figure>
 <figure>
-<a href="../images/en/current-project-file.png"><img src="../images/en/current-project-file.png" width="1440" height="960" alt="project.source.json is open in a workspace tab, with a Normal view / Diff view capsule toggle, Save file and Edit in VSCode at the top right, and a minimap at the bottom right." loading="lazy"></a>
+<a href="../images/en/current-project-file.png"><img src="../images/en/current-project-file.png" width="1440" height="960" alt="The project.source.json tab shows the view switch, file save button and a minimap in the lower right." loading="lazy"></a>
 <figcaption>Edit text directly in the tab. Switch between "Normal view" and "Diff view", and use the bottom-right minimap to navigate. "Save file" is enabled only when the file has unsaved changes; a successful save shows "Saved.".</figcaption>
 </figure>
 <h3>Edit a file tab in VSCode</h3>
@@ -182,12 +182,12 @@
 <figcaption>The unsaved README.md is selected to check its diff against HEAD. Clicking "Save unsaved files" removes the <code>*</code> and moves README.md to the "Commit" list.</figcaption>
 </figure>
 <figure>
-<a href="../images/en/current-git-file.png"><img src="../images/en/current-git-file.png" width="1440" height="960" alt="Commit in Local Git. The commits are lined up at the top, the Cat&#39;s code and other settings are on the left with Other files below them, the diff of README.md is in the center, and the commit message box is on the right." loading="lazy"></a>
-<figcaption>README.md selected in "Commit", with its diff open in the center.</figcaption>
+<a href="../images/en/current-git-file.png"><img src="../images/en/current-git-file.png" width="1440" height="960" alt="The Commit view shows the changes to the Cat script in project.source.json, selected from the file list." loading="lazy"></a>
+<figcaption>The Commit view shows the changes to project.source.json after selecting it from the file list.</figcaption>
 </figure>
 <figure>
-<a href="../images/en/current-git-history.png"><img src="../images/en/current-git-history.png" width="1440" height="960" alt="Git history in the drawer on the left. Commit in Local Git shows the log and changes of the selected commit, and the X position before (0) and after (-120) is on the right."Other settings: X position" in the selected commit are on the right." loading="lazy"></a>
-<figcaption>Selecting "Change how far the cat walks (#12)" in "Git history" on the left shows the log and changes of that commit in "Commit". Here "Other settings" is selected to show the change of the X position.</figcaption>
+<a href="../images/en/current-git-history.png"><img src="../images/en/current-git-history.png" width="1440" height="960" alt="Git history and the Commit view with the initial commit selected and its changes listed."Other settings: X position" in the selected commit are on the right." loading="lazy"></a>
+<figcaption>The initial commit selected in Git history, with the files recorded in that commit.</figcaption>
 </figure>
 <p>Working trees added with git worktree, submodules, and symbolic links are not supported. Changes to execute permissions in the working tree cannot be detected from the browser. If you do not use local Git, add <code>twPlusLocalGit=0</code> to the launch URL. The branch button in the menu bar and the "Git history" button are then hidden too.</p>
 
@@ -202,8 +202,8 @@
 <ul><li>Only scripts that changed become comparison items, and the before and after blocks are shown side by side. Additions, deletions, changed input values, and so on are annotated, and changed inputs and fields are outlined in orange.</li><li>Click "Highlight in Editor" to see where the change is in the script in the editor.</li><li>Scripts that were split or joined are grouped into one item, using the blocks the two versions have in common.</li><li>Changes outside scripts, such as variables, lists, costumes and backdrops, sounds, and monitors, are shown separately.</li></ul>
 <p>Yellow horizontal and vertical bands and markers on the scroll bars show where the changes are. Hovering at a band's horizontal position or height darkens the matching band.</p>
 <figure>
-<a href="../images/en/current-git-blocks.png"><img src="../images/en/current-git-blocks.png" width="1440" height="960" alt="In the center of Commit, the before and after blocks are side by side and yellow bands mark the changed row. The minimap and zoom buttons are at the lower right of the After frame." loading="lazy"></a>
-<figcaption>The Cat's steps changed from 10 to 25. Hovering over a comparison frame shows a minimap and zoom buttons at its lower right. Check "Move both versions together" below the comparison frames to scroll and zoom the before and after views together.</figcaption>
+<a href="../images/en/current-git-blocks.png"><img src="../images/en/current-git-blocks.png" width="1440" height="960" alt="The Commit view highlights the change from 10 to 20 steps in the Cat script." loading="lazy"></a>
+<figcaption>The Cat's steps changed from 10 to 20. Hovering over a comparison frame shows a minimap and zoom buttons at its lower right. Check "Move both versions together" below the comparison frames to scroll and zoom the before and after views together.</figcaption>
 </figure>
 <p>Extension blocks that the editor has no definition for are shown as placeholder blocks that keep their names and connections. The editor does not fetch or run the extension code.</p>
 
@@ -226,8 +226,8 @@
 <p>In an editor with no connection target configured, "Connection Mode…" and "Connect to GitHub…" do not appear. Even where you cannot connect, you can keep syncing and reviewing with Git and the GitHub website. <a href="../github/index.en.html#push-without-connection">Steps without a connection</a></p>
 
 <figure>
-<a href="../images/en/current-git-remote.png"><img src="../images/en/current-git-remote.png" width="1440" height="960" alt="Merge in Local Git. The left pane lists public pull requests." loading="lazy"></a>
-<figcaption>"Merge" just after opening it without connecting to GitHub (the screen as of November 2026). Select a public PR from "Pull requests" on the left.</figcaption>
+<a href="../images/en/current-git-remote.png"><img src="../images/en/current-git-remote.png" width="1440" height="960" alt="The Merge view has a public pull request list, a comparison area and a pane for merge conditions and actions." loading="lazy"></a>
+<figcaption>The Merge view without signing in to GitHub. Select a public PR from "Pull requests" on the left.</figcaption>
 </figure>
 <div class="table-scroll" role="region" aria-label="Which update command to use" tabindex="0">
 <table><caption>Which update command to use</caption><thead><tr><th scope="col">Command</th><th scope="col">Where</th><th scope="col">What it updates</th></tr></thead><tbody>
@@ -273,10 +273,10 @@
 <p>You can check a GitHub pull request (PR) from an overview of all changes down to individual scripts. The figures show a public PR opened in "Merge" in the public editor without a GitHub connection. <a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/pull/219">PR #219 in turbowarp-kamishibai-app</a></p>
 <ol>
 <li><strong>Select a PR.</strong> Choose the target repository, open "Merge", and select the PR from "Pull requests" on the left. If the list is long, move with "Previous page" and "Next page". The status label on each row shows whether the PR is mergeable, has conflicts, is a draft, is merged, is closed, and so on. If the GitHub connection can get the CI status, that result is shown as well.</li>
-<li><strong>Check the overview of the changes.</strong> In "Overview" on the right, check the PR description and merge status. "Commits" lists the commits in the PR, and "Checks" shows the CI status and, when available, the result of each check.
+<li><strong>Check the overview of the changes.</strong> Read the PR description in Overview and check its merge status in the right pane. "Commits" lists the commits in the PR, and "Checks" shows the CI status and, when available, the result of each check.
 <figure>
-<a href="../images/en/current-pr-overview.png"><img src="../images/en/current-pr-overview.png" width="1440" height="960" alt="In Merge, the list of public PRs is on the left and the overview of the selected PR #219 is on the right." loading="lazy"></a>
-<figcaption>Selecting a PR opens "Overview" on the right. Switch to "Commits", "Checks", or "Files changed" with the tabs at the top.</figcaption>
+<a href="../images/en/current-pr-overview.png"><img src="../images/en/current-pr-overview.png" width="1440" height="960" alt="The Merge view shows the overview of public PR #219 in the middle and the status after merging on the right." loading="lazy"></a>
+<figcaption>Selecting a PR opens Overview in the middle and Merge conditions and action on the right. Switch to "Commits", "Checks", or "Files changed" with the tabs at the top.</figcaption>
 </figure>
 </li>
 <li><strong>Look at commits and checks.</strong> "Commits" shows each message, author, and commit ID. "Checks" shows the results of the checks run on the PR's head commit.
@@ -291,7 +291,7 @@
 </li>
 <li><strong>Compare scripts as blocks.</strong> Open the "Files changed" tab (its label shows the number of files). "Change review" at the top shows how many stages and sprites are affected, how many code changes there are, and how many are reviewed. In the <code>project.source.json</code> card (<code>app/project.source.json</code> in this example), find the heading of the stage or sprite, and expand a script listed under it, such as "When green flag clicked" in the example. Compare "Before" on the left with "After" on the right, and check where the outlined blocks are in the script. Scroll inside the comparison frames to see long scripts or wide blocks. Hovering over a comparison frame shows a minimap and zoom in and out buttons at its lower right.
 <figure>
-<a href="../images/en/current-pr-blocks.png"><img src="../images/en/current-pr-blocks.png" width="1440" height="960" alt="Merge in Local Git. The PR list is on the left, and on the right the before and after versions of a stage script in app/project.source.json are side by side, with a minimap and zoom buttons at the lower right of the after frame." loading="lazy"></a>
+<a href="../images/en/current-pr-blocks.png"><img src="../images/en/current-pr-blocks.png" width="1440" height="960" alt="Files changed for PR #219 with the Stage’s green flag script expanded to compare blocks side by side." loading="lazy"></a>
 <figcaption>Opening a script in a PR shows the before and after versions side by side. Use the lower right of the frame to zoom or move the view, and mark it "Reviewed" when you have read it.</figcaption>
 </figure>
 </li>
@@ -320,7 +320,7 @@
 <p>Save and commit your project first. If the branch you want is on GitHub, fetch the latest information.</p>
 <p>Finalizing a merge needs a <a href="../github/index.en.html#commit-author">commit author</a>. Set it first with an account at the top right or in the repository's Git settings, or type it in the Local Git commit form.</p>
 <ol><li>Press “Merge plans” in the first row of the “Local Git” tab. “Merge into” is the current branch.</li><li>Choose a branch under “Bring in from” and press “Create candidate”. Changes that do not conflict are included in the candidate.</li><li>Open “Choose versions for conflicting changes”. Press “Open comparison sources” to compare them, then choose “Common base”, “Current” or “Incoming” for each conflict.</li><li>Press “Save as new generation”. A generation records one state of the candidate. Earlier generations remain, so you can choose again.</li><li>Press “Playtest” to try it in a separate view. If the project contains <a href="../testing/index.en.html">tests</a>, you can also use “Run tests for this generation”.</li><li>Press “Finalize this generation…”, check the branches, changed files and commit message, then press “Create merge commit”.</li><li>Reload the project from Local Git to open the merged version.</li></ol>
-<figure class="guide-detail"><a href="../images/en/merge-plan-current.png"><img src="../images/en/merge-plan-current.png" width="960" height="698" alt="Merge plans showing generation 2 of candidate 1, from feature into main, with the incoming version chosen for the sprite conflict." loading="lazy"></a><figcaption>The incoming version is chosen and saved as generation 2. You can finalize when there are no unconfirmed changes.</figcaption></figure>
+<figure class="guide-detail"><a href="../images/en/merge-plan-current.png"><img src="../images/en/merge-plan-current.png" width="960" height="674" alt="Merge plans showing generation 2 of candidate 1, from feature into main, with the incoming version chosen for the sprite conflict." loading="lazy"></a><figcaption>The incoming version is chosen and saved as generation 2. You can finalize when there are no unconfirmed changes.</figcaption></figure>
 <p>If choosing a version is not enough, use “Edit blocks” to change the candidate directly. Use “Duplicate” to compare another candidate. You cannot finalize while conflicts are unconfirmed, changes are unsaved or uncommitted, or a branch has moved.</p>
 <p>This creates a local merge commit. <a href="#github-sync">Push</a> it to update GitHub.</p>
 <h3 id="merge-plan-share">Revise a candidate with a coding agent</h3>

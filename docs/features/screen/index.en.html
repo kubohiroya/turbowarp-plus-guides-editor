@@ -84,7 +84,7 @@
 <h2>2.2 The TurboWarp Plus menu</h2>
 
 <p>Pressing the logo opens the "TurboWarp Plus project information" menu (the TurboWarp Plus menu in this guide). It collects TurboWarp's settings, the connection settings for AI agents, and information about this editor.</p>
-<figure class="guide-detail"><a href="../images/en/plus-menu.png"><img src="../images/en/plus-menu.png" width="720" height="420" alt="The TurboWarp Plus menu opened from the logo, listing About TurboWarp Plus Editor 0.3.5, Display settings, Runtime settings, Addons, Advanced Settings, AI agent settings…, TurboWarp-Plus source code, and TurboWarp licenses and credits." loading="lazy"></a><figcaption>The menu opened from the logo.</figcaption></figure>
+<figure class="guide-detail"><a href="../images/en/plus-menu.png"><img src="../images/en/plus-menu.png" width="525" height="493" alt="The logo menu includes layout, display, runtime, addons, advanced and AI settings, cache management, editor information and the tutorial." loading="lazy"></a><figcaption>The menu opened from the logo.</figcaption></figure>
 <ul><li><strong>About TurboWarp Plus Editor …</strong>: Opens the editor's version and build information.</li><li><strong>Display settings</strong>: Switches the theme, language and so on. Switching the language keeps the project you are editing and the extensions you have loaded.</li><li><strong>Runtime settings</strong>: Settings for how TurboWarp runs projects.</li><li><strong>Addons</strong> and <strong>Advanced Settings</strong>: Open TurboWarp's addons and advanced settings.</li><li><strong>AI agent settings…</strong>: Chooses which services (ChatGPT, Claude and others) appear in the "AI agents" menu at the left edge, and their URLs.</li><li><strong>TurboWarp-Plus source code</strong> and <strong>TurboWarp licenses and credits</strong>: Open the repository and the licenses of the bundled packages.</li></ul>
 <p>Items with a box-and-arrow icon at the right end open in a new tab.</p>
 
@@ -140,7 +140,7 @@
 <ul><li>"Undo" and "Redo" work on the history of the code view you are working in.</li><li>"Cut" and "Copy" work on blocks selected in the code view. "Paste" can be chosen when there are copied blocks.</li><li>"Find and Replace" opens the <a href="../search/index.en.html#project-search">project-wide search</a> panel. It is the same panel as the search field in the top row: if the search field contains text, the cursor moves to the "Replace with" field; if it is empty, the cursor moves to the search field.</li></ul>
 <p>When the left drawer shows the sprite list, ⌘S (Ctrl+S on Windows) saves the whole project. When it shows the project folder, it saves the file in the active tab. You can see which one it is assigned to by checking which "File" menu item shows the shortcut (<a href="../save/index.en.html#save">Choose between Save and Save a Copy</a>).</p>
 <figure>
-<a href="../images/en/current-save-active-tab.png"><img src="../images/en/current-save-active-tab.png" width="1440" height="960" alt="The project folder in the left drawer and a project.source.json tab in the middle. In the File menu, Save Active Tab shows ⌘S." loading="lazy"></a>
+<a href="../images/en/current-save-active-tab.png"><img src="../images/en/current-save-active-tab.png" width="1440" height="960" alt="The File menu with project.source.json open from the Project folder drawer." loading="lazy"></a>
 <figcaption>The File menu while the left drawer shows the project folder.</figcaption>
 </figure>
 
@@ -168,7 +168,7 @@
 <li>Right-click a command block that will run and select the breakpoint action. Start the script as usual. The editor pauses immediately before that block and brings the debugger tab to the front.</li>
 <li>Open Threads to see which sprite or clone is running and where it paused. Click a block in Threads to find its script. When using the interpreter, use Step to execute one block at a time. Choose Resume when you are done.</li>
 </ol>
-<figure class="guide-overview"><a href="../images/debugger-tab-046.png"><img src="../images/debugger-tab-046.png" width="1440" height="960" alt="Paused at a breakpoint with a Guide sprite still visible. Threads shows the current blocks. Step and Resume are at the bottom (Japanese UI)." loading="lazy"></a><figcaption>Paused at a breakpoint with a Guide sprite still visible. Threads shows the current blocks. Step and Resume are at the bottom (Japanese UI).</figcaption></figure>
+<figure class="guide-overview"><a href="../images/debugger-tab-046.png"><img src="../images/debugger-tab-046.png" width="1440" height="960" alt="The mascot script paused at a breakpoint with the active blocks and the resume and step controls in the debugger’s Threads tab. Japanese UI." loading="lazy"></a><figcaption>Paused at a breakpoint with a Guide sprite still visible. Threads shows the current blocks. Step and Resume are at the bottom (Japanese UI).</figcaption></figure>
 <p>Compiled threads can pause at breakpoints, but cannot be stepped and do not have stack information. To inspect individual blocks, follow the compiler notice in the debugger, disable the compiler and start the project again. A breakpoint added during a compiled run takes effect on the next start. Use the same block menu to remove it.</p>
 <p>Use Logs to inspect messages written by the debugger's log, warning and error blocks, and Performance to see frames per second and clone counts. Inspect project values in the sprite or Stage <a href="../sprites/index.en.html#variable-pane">Variables view</a>. A pause affects the project's runtime, including a running <a href="../editor-guide/index.en.html#editing">guided lesson</a>.</p>
 <p>Use the debugger to see what a running script is doing. To check whether a change still produces the same expected result, run a <a href="../testing/index.en.html">project test</a>.</p>
@@ -201,7 +201,7 @@
 <section id="code-menu">
 <h2>2.9 Use the Code menu</h2>
 <p>Choose “Show actual positions” to <a href="../blocks/index.en.html#script-selection">select and move scripts in Free layout</a>. Z and N change the view. <a href="../blocks/index.en.html#arrange">Arranging scripts</a> changes saved positions. “Align scripts in columns” takes effect immediately. Review a single row or column, a layout by calls and messages, or an interactive arrangement before applying it. Use <a href="../blocks/index.en.html#duplicate-code">duplicate code search</a> to find repeated scripts. Check the counts before removing unused blocks or variables.</p>
-<figure class="guide-detail"><a href="../images/en/code-menu.png"><img src="../images/en/code-menu.png" width="727" height="525" alt="The Code menu showing four ways to arrange scripts, view options, folding, cleanup, and duplicate search commands." loading="lazy"></a><figcaption>Open Code from the menu bar.</figcaption></figure>
+<figure class="guide-detail"><a href="../images/en/code-menu.png"><img src="../images/en/code-menu.png" width="727" height="525" alt="The Code menu shows arrangement, display order, folding, Find Duplicate Code and Data Structure Inspector." loading="lazy"></a><figcaption>Open Code from the menu bar.</figcaption></figure>
 <h3 id="delete-unused">Remove unattached blocks and unused variables</h3>
 <p>The Code menu has two commands for cleaning up the current sprite. The number in each command shows how many items will be deleted.</p>
 <ul><li>“Delete blocks not under a hat” removes blocks that do not start with a hat such as the green flag.</li><li>“Delete unused variables and lists” removes this sprite's own variables and lists that no block uses. Variables for all sprites are not affected.</li></ul>
@@ -249,7 +249,7 @@
 </ul>
 <p>Choose “Show in the drawer”, “Show in a tab” or “Show in a separate window”. To close the view, choose “Do not show”. A check mark shows the current place.</p>
 <p>When you close the tab of the sprite list, project folder, Git history or AI agents, the view returns to the left drawer. It also returns there when you reopen the editor.</p>
-<figure class="guide-detail"><a href="../images/en/panel-menu.png"><img src="../images/en/panel-menu.png" width="500" height="380" alt="The Panels menu with Variable list open, listing the drawer, a tab, a separate window and Do not show." loading="lazy"></a><figcaption>“Panels” → “Variable list”.</figcaption></figure>
+<figure class="guide-detail"><a href="../images/en/panel-menu.png"><img src="../images/en/panel-menu.png" width="700" height="425" alt="The Panels menu with Variable list open, listing the drawer, a tab, a separate window and Do not show." loading="lazy"></a><figcaption>“Panels” → “Variable list”.</figcaption></figure>
 </section>
 <nav class="pager" aria-label="Previous and next pages">
 <a class="prev" href="../open/index.en.html"><small>Previous</small>1. Open projects and prepare extensions</a>

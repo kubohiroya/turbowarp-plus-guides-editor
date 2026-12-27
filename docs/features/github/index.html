@@ -57,7 +57,7 @@
 </ol>
 </nav>
 
-<p class="guide-note">図<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>はエディターとGitHubの画面全体です。12.4から12.8までのエディターの図版は2026年12月25日時点、そのほかは2026年11月14日時点の画面です。12.9の図版では、「コミット」が以前の名前「保存のコミット」で写っています。<a class="term" data-glossary href="../../glossary.html#term-merge" title="索引：マージ">マージ</a>状況の図版は、検証用の模擬接続で撮影したものです。画像を選ぶと原寸で開けます。</p>
+<p class="guide-note">図<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>はエディターとGitHubの画面全体です。エディターの画面は2026年12月27日に撮影しました。<a class="term" data-glossary href="../../glossary.html#term-merge" title="索引：マージ">マージ</a>状況の図版は、検証用の模擬接続で撮影したものです。画像を選ぶと原寸で開けます。</p>
 <section id="migrate">
 
 <h2>12.1 作品をGitHubに置く</h2>
@@ -143,7 +143,7 @@
 <p><a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>を作る前に、手元の<code>main</code>を<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>の最新に合わせます（<a href="#push">12.7</a>の<a class="term" data-glossary href="../../glossary.html#term-pull" title="索引：プル（pull）">pull</a>）。そのあと、エディターでブランチを作ります。</p>
 <ol><li>「ファイル」→「別の場所から開く」→「フォルダを開く…」で<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>のルートのフォルダを選びます。作品が開き、<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a>が結び付きます。</li><li>作品の実行を止め、編集をすべて保存し、必要な変更を<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>しておきます。未保存の編集や未コミットの変更があると、ブランチを切り替えられません。</li><li><a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>のブランチのボタンを押して「新しいブランチ…」を選び、「新しいブランチの名前」に、<a class="term" data-glossary href="../../glossary.html#term-issue" title="索引：Issue">issue</a>の番号と内容が分かる名前（例：<code>12-neko-walk</code>）を入れます。「作ったら切り替える」にチェックし、「ブランチを作る」を押します。</li></ol>
 <figure>
-<a href="../images/git-branch-workspace.png"><img src="../images/git-branch-workspace.png" width="1440" height="960" alt="エディター右上のブランチメニュー。チェックの付いた現在のブランチ12-neko-walk、切り替え先のmain、「新しいブランチ…」が見える。" loading="lazy"></a>
+<a href="../images/git-branch-workspace.png"><img src="../images/git-branch-workspace.png" width="1440" height="960" alt="ブランチメニューで現在の12-neko-walkにチェックが付き、mainと「新しいブランチ…」が並ぶ。" loading="lazy"></a>
 <figcaption>メニューバーのブランチ名を押すと、現在のブランチ（チェック付き）と切り替え先が並びます。「新しいブランチ…」でブランチを作れます。</figcaption>
 </figure>
 <p>過去のコミットから枝分かれさせるときは、「Git <a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>」でコミットの「⋯」→「ここからブランチを作る…」を選びます。</p>
@@ -173,8 +173,8 @@
 <li>画面左上の「Git 履歴」で作ったコミットを選ぶと、含まれた変更を確認できます。</li>
 </ol>
 <figure>
-<a href="../images/current-git-commit.png"><img src="../images/current-git-commit.png" width="1440" height="960" alt="ローカルGitの「コミット」。ネコのコードの差分を開き、コードとそのほかの設定にチェックを付けて、コミットメッセージを入力した状態。" loading="lazy"></a>
-<figcaption>ネコのコードにチェックを付け、右の欄にコミットメッセージを入力した例。「そのほかの設定」も同じproject.source.jsonに入っているため、一緒に選ばれます。README.mdなどの変更は手元に残ります。</figcaption>
+<a href="../images/current-git-commit.png"><img src="../images/current-git-commit.png" width="1440" height="960" alt="ネコのコードを選び、変更前後のブロックを確認してコミットメッセージを入力した画面。" loading="lazy"></a>
+<figcaption>ネコのコードにチェックを付け、右の欄にコミットメッセージを入力した例。README.mdなどの変更は手元に残ります。</figcaption>
 </figure>
 <h3 id="commit-author">コミットの作者を設定する</h3>
 <p>一人で選んだ<a href="../pair/#accounts">アカウント</a>の名前とメール、ペアでは<a href="../pair/#commit">確定した代表者</a>が優先されます。従来の<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a>設定だけを変えても、選択中の人は変わりません。</p>
@@ -202,7 +202,7 @@ git config --local user.email "you@example.com"</code></pre>
 <ol><li>「Git 履歴」の履歴のグラフの上、または<a class="term" data-glossary href="../../glossary.html#term-local-git" title="索引：ローカル Git（画面）">ローカルGit</a>の先頭行にある「<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a> に接続…」を開きます。接続先を確認し、「接続」を押してから「GitHub の<a class="term" data-glossary href="../../glossary.html#term-authentication" title="索引：認証">認証</a>を開く」を押します。表示に従ってGitHubで認証します。</li><li>接続後に「GitHubへ送る」を開き、「未送信<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>」を確かめて「GitHubへ送る（push）」を押します。強制pushは行いません。</li><li>GitHubの変更を取り込むときは、右上の「最新情報を取得（<a class="term" data-glossary href="../../glossary.html#term-fetch" title="索引：フェッチ（fetch）">fetch</a>）」と「変更を取り込む（pull）」を使います。pullは<a class="term" data-glossary href="../../glossary.html#term-fast-forward" title="索引：早送り（Fast-forward）">fast-forward</a>できる場合だけ行い、取り込んだあとは「作品を再読込」で開き直します。</li></ol>
 <p>接続には、エディターの接続先が使う<a class="term" data-glossary href="../../glossary.html#term-github-app" title="索引：GitHub App">GitHub App</a>を、対象のリポジトリに<a href="../git/#connection-methods">インストール</a>し、書き込みの<a class="term" data-glossary href="../../glossary.html#term-permission" title="索引：権限">権限</a>を認めておく必要があります。公開リポジトリでは、これらが足りなくても「接続済み」と表示されることがあります。その場合は、送るときに<code>FORBIDDEN</code>と表示されて失敗します。</p>
 <figure>
-<a href="../images/current-git-send.png"><img src="../images/current-git-send.png" width="1440" height="960" alt="ローカルGitの「GitHubへ送る」。上に3件のコミット、左に未送信コミット、右に送信先ブランチ12-neko-walkと「GitHubへ送る（push）」のボタンがある。" loading="lazy"></a>
+<a href="../images/current-git-send.png"><img src="../images/current-git-send.png" width="1440" height="960" alt="「GitHubへ送る」に並ぶ3件のコミットと、GitHubへの接続前の送信先欄。" loading="lazy"></a>
 <figcaption>GitHubに接続する前の「GitHubへ送る」。「GitHub に接続…」から接続し、「最新情報を取得（fetch）」を押すと、未送信のコミットが左に並びます。</figcaption>
 </figure>
 <h3 id="push-without-connection">接続がない場合</h3>
@@ -219,7 +219,7 @@ git config --local user.email "you@example.com"</code></pre>
 
 <p><a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>に接続している場合は、先に「GitHubへ送る」で作業<a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>を送ります。<a class="term" data-glossary href="../../glossary.html#term-local-git" title="索引：ローカル Git（画面）">ローカルGit</a>の「<a class="term" data-glossary href="../../glossary.html#term-pull-request" title="索引：PR（プルリクエスト）">PR</a>を作成」で「<a class="term" data-glossary href="../../glossary.html#term-merge-target" title="索引：取り込み先">取り込み先</a>ブランチ」を選び、「PRの対象<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>」を確かめます。作業ブランチのうち、取り込み先にまだないコミットがすべて入ります。「PRのタイトル」と「PRの説明」を記入し、「PRの内容を確認」で内容を確かめてから「PRを作成」を押します。エディターは、作業ブランチと同じ<a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>のPR専用ブランチを使います。接続がない場合は「PRを作成するには、書き込みを許可してGitHubに接続してください。」と表示されるので、GitHubの画面で作ります。</p>
 <figure>
-<a href="../images/current-git-create-pr.png"><img src="../images/current-git-create-pr.png" width="1440" height="960" alt="ローカルGitの「PRを作成」。左にPRの対象コミット、右に取り込み先ブランチ、PRのタイトルと説明の欄、「PRの内容を確認」のボタンがある。" loading="lazy"></a>
+<a href="../images/current-git-create-pr.png"><img src="../images/current-git-create-pr.png" width="1440" height="960" alt="「PRを作成」で取り込み先、タイトル、説明の欄を表示。GitHubへの接続前は入力できない。" loading="lazy"></a>
 <figcaption>GitHubに接続する前の「PRを作成」。書き込みを許可して接続すると、右の欄に入力できます。</figcaption>
 </figure>
 <h3>GitHubの画面でPRを作る</h3>
@@ -251,10 +251,10 @@ git config --local user.email "you@example.com"</code></pre>
 <figcaption>同じ公開PR #219をGitHubの「Files changed」で開いたところ（ログアウト状態）。左のファイル一覧から差分へ移動でき、上部の「Checks」から検査結果へ進めます。</figcaption>
 </figure>
 <h3>エディターでマージする</h3>
-<p>「マージ」の一覧で<a class="term" data-glossary href="../../glossary.html#term-ci" title="索引：CI（シーアイ）">CI</a>の結果を確かめ、対象のPRを選びます。書き込みできるGitHub接続で、必要なチェックとレビューを通過すると、「概要」のマージ状況カードの右上に緑色の「<dfn data-glossary id="dfn-squash"><a class="term" data-glossary href="../../glossary.html#term-squash" title="索引：スカッシュ">スカッシュ</a></dfn>してマージ」が表示されます。押すと、反映先と対象の<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>を確かめるダイアログが開きます。エディターでのマージはスカッシュマージだけです。PRの差分・CI・マージ可否を読み直すには、PRタイトルの横の「GitHubからPR情報を読み直す」を押します。</p>
+<p>「マージ」の一覧で<a class="term" data-glossary href="../../glossary.html#term-ci" title="索引：CI（シーアイ）">CI</a>の結果を確かめ、対象のPRを選びます。書き込みできるGitHub接続で、必要なチェックとレビューを通過すると、右側の「マージ条件と実行」に緑色の「<dfn data-glossary id="dfn-squash"><a class="term" data-glossary href="../../glossary.html#term-squash" title="索引：スカッシュ">スカッシュ</a></dfn>してマージ」が表示されます。押すと、反映先と対象の<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>を確かめるダイアログが開きます。エディターでのマージはスカッシュマージだけです。PRの差分・CI・マージ可否を読み直すには、「マージ条件と実行」の「GitHubからPR情報を読み直す」を押します。</p>
 <figure>
-<a href="../images/current-git-merge-ready.png"><img src="../images/current-git-merge-ready.png" width="1440" height="1220" alt="ローカルGitの「マージ」。左に作品フォルダとCIを通過したPR、右に「概要」タブとマージ状況が表示され、カードの右上に緑色のマージボタンがある。" loading="lazy"></a>
-<figcaption>模擬GitHub接続で、検証用PRのCIが成功した状態。「概要」のマージ状況カードでCIとレビューの状態を確認でき、右上のボタンからマージできます。</figcaption>
+<a href="../images/current-git-merge-ready.png"><img src="../images/current-git-merge-ready.png" width="1440" height="1220" alt="模擬接続のPR #42を選んだ画面。右側の「マージ条件と実行」にCI成功と緑の「スカッシュしてマージ」が表示されている。" loading="lazy"></a>
+<figcaption>模擬GitHub接続で、検証用PRのCIが成功した状態。右側の「マージ条件と実行」でCIとレビューの状態を確認できます。</figcaption>
 </figure>
 <h3>GitHubの画面でマージする</h3>
 <p>「Check project」など必要な検査とレビューが済んだら、対象ブランチと最新の差分を確かめ、GitHubで選べる方式でマージします。「Squash and merge」は変更を1つのコミットにまとめます。マージ後、不要になった作業ブランチはPR画面の「Delete branch」で削除できます。</p>
@@ -277,8 +277,8 @@ git config --local user.email "you@example.com"</code></pre>
 <li><strong><a class="term" data-glossary href="../../glossary.html#term-github-pages" title="索引：GitHub Pages">GitHub Pages</a>。</strong>「<a class="term" data-glossary href="../../glossary.html#term-packager" title="索引：Packager（パッケージャー）">Packager</a> で <a class="term" data-glossary href="../../glossary.html#term-html" title="索引：HTML">HTML</a> を書き出す」で、単一のHTMLファイルを生成します。「Pages の公開設定を開く」で、公開元が「Deploy from a branch」になっていることと、その<a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>・フォルダを確かめます。GitHubに接続していれば、エディターに戻って「公開先のブランチを取得」を押し、ブランチ、フォルダ（<code>/</code>または<code>/docs</code>）、HTMLを選びます。「HTML を GitHub に送る」を押すと、選んだ場所の<code>index.html</code>だけを更新するコミットが送られます。接続がない場合は「GitHub でファイルを追加」からGitHubの画面でアップロードします。<dfn data-glossary id="dfn-deploy"><a class="term" data-glossary href="../../glossary.html#term-deploy" title="索引：デプロイ">デプロイ</a></dfn>（作ったものをWebサイトに配置して、見られる状態にすること）の状況はGitHubのPages設定で確認できます。<a href="https://docs.github.com/ja/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHubの公開元設定ガイド</a></li>
 </ul>
 <figure>
-<a href="../images/current-git-release-workflow.png"><img src="../images/current-git-release-workflow.png" width="1440" height="960" alt="「リリース」ダイアログに、npmパッケージの公開、GitHubのリビジョンタグ、GitHub PagesへのHTMLの公開の操作が並ぶ。タグ名にv1.0.0を入れ、タグを送るコマンドが表示されている。" loading="lazy"></a>
-<figcaption>GitHubに接続せずに「リリース…」を開き、タグ名を入れたところ。pushを許可していないため、タグを送るコマンドと「GitHub でファイルを追加」のリンクが表示されます。</figcaption>
+<a href="../images/current-git-release-workflow.png"><img src="../images/current-git-release-workflow.png" width="1440" height="960" alt="「リリース」にnpmパッケージ、リビジョンタグ、GitHub PagesへのHTML公開の項目が並ぶ。" loading="lazy"></a>
+<figcaption>GitHubに接続せずに「リリース…」を開いたところ。タグ名の入力欄と「GitHub でファイルを追加」のリンクが表示されます。</figcaption>
 </figure>
 <h3>作品をGitHub Releasesで配布する</h3>
 <ol><li>エディターの「ファイル」→「書き出し・公開」→「リリース…」で「GitHub Releases を開く」を選ぶと、GitHubのリリース一覧が開きます。「Draft a new release」を押します。</li><li>「Choose a tag」で、公開するコミットに付けたタグ（例：<code>v1.0.0</code>）を選びます。ここでタグを作る場合は、名前を入れて「Create new tag on publish」を選び、対象のブランチを指定します。</li><li>「Generate release notes」を押すと、<a class="term" data-glossary href="../../glossary.html#term-merge" title="索引：マージ">マージ</a>した<a class="term" data-glossary href="../../glossary.html#term-pull-request" title="索引：PR（プルリクエスト）">プルリクエスト</a>の一覧が入ります。遊ぶ人向けの説明を書き足します。</li><li>「Publish release」を押します。コマンドでは<code>gh release create v1.0.0 --generate-notes</code>で作れます。</li></ol>
