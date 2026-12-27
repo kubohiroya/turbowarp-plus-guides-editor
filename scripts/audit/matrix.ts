@@ -1,6 +1,6 @@
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {checkBuild, checkIndexes, comparedImages, comparePages, impact, parsePage, same} from './checks.ts';
+import {checkBuild, checkIndexes, comparedImages, comparePages, githubDiffCapture, impact, parsePage, same} from './checks.ts';
 import {courseUnits, digest, features, format, indexFiles, json, matrixDir, prefix, read, requireIds, save, snapshot, unique} from './lib.ts';
 
 const args = process.argv.slice(2);
@@ -142,6 +142,9 @@ const images = [...imageSet].sort().map(file => {
         capture.english : capture.images[file] ? capture : null;
     const record = extra ?? retake ?? original;
     const revision = record?.siteRevision ?? record?.editorRevision ?? null;
+    if (!revision && extra && githubDiffCapture(extra, hash)) {
+        return {file, sha256: hash, revision, status:'external', source:extra.source, githubHead:extra.githubHead};
+    }
     const status = !revision ? 'unknown' :
         revision === sources.published.siteRevision && extra?.sha256 === hash ? 'matched' : 'review';
     return {file, sha256: hash, revision, status};
@@ -161,6 +164,7 @@ const summary = {
     legacyUnits: units.filter(u => u.legacy).length, packages: packages.length, integrations: connections.length,
     addons: sources.addons.length, extensions: catalog.extensions.length, images: images.length,
     currentImages: images.filter(x => x.status === 'matched').length, comparedImages: compared.size,
+    externalImages: images.filter(x => x.status === 'external').length,
     reviewImages: images.filter(x => x.status === 'review').length, unknownImages: images.filter(x => x.status === 'unknown').length,
     build, warnings
 };
@@ -176,7 +180,8 @@ const report = [
     '- 入門 ' + summary.introduction + ' 単元から ' + summary.sections + ' 節中 ' + summary.introLinked + ' 節に直接参照あり。専門 ' + summary.specialists + ' 講座 ' + summary.specialistUnits + ' 単元を収録。',
     '- 旧ガイド参照 ' + summary.legacyUnits + ' 単元。章全体へのリンクと旧ガイドへのリンクは個別の節への参照に数えません。',
     '- 本編の掲載画像 ' + summary.images + ' 件。撮影版と画像ハッシュの一致 ' + summary.currentImages +
-        ' 件、撮影後の変更箇所を照合済み ' + summary.comparedImages + ' 件、別版の例など要確認 ' + summary.reviewImages +
+        ' 件、固定版と照合済み ' + summary.comparedImages + ' 件、外部サイトの撮影記録を確認 ' + summary.externalImages +
+        ' 件、別版の例など要確認 ' + summary.reviewImages +
         ' 件、版不明 ' + summary.unknownImages + ' 件。[撮影・比較記録](../images/capture.json)',
     '', '## 再確認する箇所', '', ...(warnings.length ? warnings.map(w => '- ' + w) : ['構造上の警告はありません。']),
     '', '## 固定パッケージからの逆引き', '',

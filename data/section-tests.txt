@@ -5,7 +5,7 @@ open loading workbench stale-page
 open loading,review extension-loader shared-project-archive
 open review extension-loader sandboxed-extension,legacy-replacement
 open extensions title-menu extension-cache-dialog
-open extensions,review extension-security-dialog catalog-library,decisions
+open extensions,review extension-security-dialog catalog-library,decisions,gui-security-manager,turbowarp
 open review,retry,extensions extension-loader authorization,cache-policy,cached-source,catalog-trust,fetch-retry
 open startup-playback workbench stage-launcher,tutorial-load
 open project-diagnostics workbench project-diagnostics
@@ -67,7 +67,7 @@ blocks duplicate-code workbench duplicate-code
 search project-search,search-scope,replace project-model project-search
 search project-search block-guides block-guides
 search project-search workbench project-search-guides
-documents forms extension-data-editor editor-block-host,fixed-fields
+documents forms extension-data-editor editor-block-host,fixed-fields,editor-block-modal,layout
 documents forms named-data registry
 documents documents,vscode document-editor document-sources,focus-document
 documents documents document-source protocol
@@ -95,6 +95,7 @@ save payload-formats extension-manifest distribution
 save packager extension-loader packager-handoff,packager-page
 git sb3-toolchain sb3-toolchain build,browser-unpack
 git project-folder,folder-files project-folder explorer,selected-directory
+git folder-files project-folder text-file,yaml-schema
 git project-folder workbench project-folder-integration
 git open-remote git remote-clone
 git external-changes project-folder asset-reload,script-reload,external-changes
@@ -102,6 +103,7 @@ git local-git git local-operations,history,save-commit-workflows
 git block-diff git project-comparison,project-source-diff
 git block-diff block-guides block-guides
 git github-sync git remote-operations
+git github-links git github-links
 git connection-methods auth connection-settings,desktop-auth-methods
 git connection-methods host verify
 git connection-methods,github-sync git connection-settings

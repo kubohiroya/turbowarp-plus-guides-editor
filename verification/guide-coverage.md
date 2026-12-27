@@ -1,5 +1,51 @@
 # 機能ガイドと講座の検証記録
 
+## 要確認の画面例3件の再撮影（2026-12-27、ローカル）
+
+[Issue #164](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/164) で、前回要確認とした3件を撮り直し、日英の代替テキストと説明を更新しました。既存画像のURLを維持し、分割ペインの英語版を1枚追加しました。撮影条件とSHA-256は[撮影記録](../docs/features/images/capture.json)にあります。
+
+- [素材プレビュー](../docs/features/documents/#asset-preview)では、教材と同じ紙芝居4.0.135の公式ベースと `author-block-dsl` で編集用SB3を作りました。外部画像のURLにはブラウザー内で初期スプライトのSVGを返し、素材ブロックから開いたプレビューに寸法、バイト数、保持形態が出ることを確認しました。英語版でもこの部分は日本語で、両言語の画像は同一です。外部サーバーからの配信やキャッシュ動作は検証対象外です。
+- [分割ペイン](../docs/features/sprites/#media-panes)では、右で音を開いてから左のコスチュームをクリックしました。左の描画道具と右の波形を見比べられる画面に差し替えました。開発版のプレビューの高さに関する注記を外しました。
+- [GitHubの差分](../docs/features/github/#merge)では、ログアウト状態で[公開PR #219](https://github.com/kubohiroya/turbowarp-kamishibai-app/pull/219/files)の9ファイルと「Checks」を確認しました。従来の画像との違いは上部のリポジトリのナビゲーション部分に限られます。監査では撮影元URL、PR先端SHA、日付と画像ハッシュを確認し、外部サイトとして別に集計します。GitHubの表示変更は再撮影時に確認します。
+
+エディターは各撮影の前後で[配信版 d5e3e0fe](https://github.com/kubohiroya/turbowarp-plus-editor/commit/d5e3e0feafcb098f6f3dfcca20c3f098c80627a4)を確認し、[教材固定版 cfeda118 のCI成果物](https://github.com/kubohiroya/turbowarp-plus-editor/actions/runs/52112465974)でも同じ操作を行いました。素材プレビューは完全に一致しました。分割ペインは日英とも1920 × 1000画素のうち左下の追加ボタン付近の35画素に差があり、編集道具と波形は一致しました。教材の固定版は変更していません。
+
+- 対応表の155枚は固定版と撮影版・ハッシュの一致6枚、照合済み148枚、外部サイト1枚。要確認と版不明は各0枚、構造上の警告は0件です。
+- `npm run build:talk` と `npm run matrix:generate` で再生成し、`audit:all`、`audit:browser`、`check:talk`、`check:glossary` を実行しました。日英6ページを幅375pxと1440pxで開き、対象画像の読み込み、寸法、表示幅、拡大先のPNGを確認しました。
+- 切り戻す場合は、今回の画像、日英本文、撮影記録、監査処理・テストと生成物をまとめて変更前に戻し、対応表とリンクを再検査します。
+
+## Guide 0.19.5 導入後の配信更新とGitHub活用講座（2026-12-27、ローカル）
+
+[Issue #162](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/162) で、[Plus Editor の 1cc60fec から cfeda118 までの差分](https://github.com/kubohiroya/turbowarp-plus-editor/compare/1cc60fec14211e7dddde69f867aaff67bc21a0f3...cfeda118ae755ae56ef50904a793f1931a222805) を調べました。Guide は 0.19.5 のままです。#159 で切り分けた7パッケージに加え、調査開始時の配信版には Test 0.6.5 も含まれていました。
+
+### 操作と教材への影響
+
+| パッケージ | 調査結果と対応 |
+| --- | --- |
+| [Git 0.40.2 → 0.41.0](https://github.com/kubohiroya/turbowarp-plus-editor-git/pull/159) | [ファイルメニュー](../docs/features/screen/index.html#file-menu)と[GitHubのページ一覧](../docs/features/git/index.html#github-links)に、未接続時の表示、権限、追跡ブランチ、ライセンスの有無で変わる選択肢を記載。第48単元から新しい説明を直接開けます。 |
+| [Project Folder 0.25.1 → 0.27.0](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/compare/v0.25.1...v0.27.0) | [11.2](../docs/features/git/index.html#folder-files)で対応Desktop版とブラウザー版の起動経路を区別し、YAMLのスキーマ指定の優先順と読み込めない場合を説明。第44単元で、VS Codeでの保存、タブへの取り込み、元のファイルの保存を区別しました。 |
+| [Document Editor 0.4.9 → 0.4.10](https://github.com/kubohiroya/turbowarp-plus-editor-document-editor/pull/49) | [第8章](../docs/features/documents/)と第32単元に、再生中でも台本の表示を切り替えられることを反映。元の台本自体が変わった場合には下書きを控えて開き直します。外部編集をDesktop限定とする動画説明も修正しました。 |
+| [Data Editor 0.11.9 → 0.11.11](https://github.com/kubohiroya/turbowarp-extension-data-editor/compare/v0.11.9...v0.11.11) | フォームの英語表示と日本語の閉じるボタンの読み上げ名を修正した版です。[入力と検証エラーの例](../docs/features/documents/index.html#forms)を日英で再撮影。第31単元の操作順は同じです。 |
+| [Code Views 0.45.1 → 0.45.3](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/compare/v0.45.1...v0.45.3) | 暗い配色での追加ボタンの視認性と自作パレットへの追加が改善されました。[第6章の追加手順](../docs/features/blocks/index.html#palette-add-extension)に、追加先は表示中のパレットであることを明記しました。 |
+| [Test 0.6.4 → 0.6.5](https://github.com/kubohiroya/turbowarp-plus-editor-test/pull/28) | 起動時にメニューが先に描かれても項目が消えず、準備前の選択は接続後に反映されます。[13.2](../docs/features/testing/index.html#run)に追記。第36単元の開き方と実行手順は変わりません。 |
+| [Security Dialog 0.17.4 → 0.18.0](https://github.com/kubohiroya/turbowarp-extension-security-dialog/compare/v0.17.4...v0.18.0) | 言語切り替え後の実行方法の適用を修正し、権限確認の処理を移設。第29・30単元の選択手順は維持し、関連検査を対応表に追加しました。 |
+| [Workbench 0.87.7 → 0.87.10](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/compare/v0.87.7...v0.87.10) | ステージ、ファイル読み込み、コード領域、メニューバーの処理を移設。監査の模擬環境も配信版と同じ 0.87.10 に固定しました。 |
+
+### 講座一覧と配信情報
+
+- [講座一覧の更新](https://github.com/kubohiroya/turbowarp-plus-packages/pull/412)に合わせ、[GitHub活用講座](https://kubohiroya.github.io/turbowarp-plus-guides-github/talk-lessons/#chapter-01)の10単元を追加。専門17講座161単元です。新講座の教材から機能ガイドへの直接参照は第5単元から「リリースして配る」への1件です。
+- 公開ビルドと固定版の本体・GUIが一致し、アドオン81件のIDと既定値に差分はありません。拡張カタログ48件中、紙芝居の実行用と編集用の2件が 4.0.133 から 4.0.134 になりました。講座生成用の紙芝居Appは[講座 #161](https://github.com/kubohiroya/turbowarp-plus-guides-editor/pull/161)で採用された 4.0.135 を使いました。
+- 上流照合では変更0件、取得不能0件でした。配信情報は照合時点のものです。
+
+### 確認した範囲
+
+- 公開Web版で、GitHubに接続せずにページ一覧を開き、日英で2点撮影しました。日本語の「使い方」が第1・9・10単元を指し、英語の同じ3項目がGitHub Docsを指すことを確認しました。公開講座の10個の単元アンカーを確認し、Gitのリンク生成テスト5件、YAMLスキーマのテスト4件が成功しました。
+- 同じ公開版で、公式サンプルの設定見出し、閉じるボタンのアクセシブルネーム、必須欄が空のときの保存不可を日英で確認。テスト実行画面を開き、空の作品での案内も確認しました。起動直後の内部処理はソースで照合しました。Desktop実機、外部のVS Code、認証付きGitHubへの送信は試していません。
+- 日英ガイド30ページ、教材72組、幅390px・1280pxでの新しいメニューリンクと画像、各72単元の見出し位置を確認しました。会話版・配布台本・SB3で第32・44・48単元の5発話が一致しました。台本の変更はプラの発話本文だけで、操作待ちや移動先を維持したことを確認して比較値を更新しました。
+- 監査と模擬環境は各14件、DSLは21件、索引は3件成功。リンク4,694件のエラーと[対応表](../docs/features/feature-map/matrix-audit.md)の構造上の警告は0件です。画像154件のうち6件は今回撮影し、145件は変更箇所と照合、従来の別版・外部画面の例3件は引き続き要確認です。
+
+切り戻す場合は、#161 の紙芝居Appを維持し、今回更新した固定入力、監査用依存、ガイド、画像、台本、比較値と生成物を一緒に戻して再検査します。
+
 ## Guide 0.19.5 と Git教室の練習（2026-12-27、ローカル）
 
 [Issue #159](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/159) で、練習結果を受け取った後の操作を日英の機能ガイド 14.7・11.5 と入門第1・49単元に反映しました。

@@ -249,8 +249,8 @@ git config --local user.email "you@example.com"</code></pre>
 <p>公開PRはエディターの「変更ファイル」で確認できます。非公開PRは、GitHubにログインしてPRの「Files changed」で差分を確認します。動作を確かめるには、「Checks」から<a href="#check-project">「Check project」のSB3</a>を取得し、エディターの「ファイル」から開きます。</p>
 <p><a class="term" data-glossary href="../../glossary.html#term-review" title="索引：レビュー">レビュー</a>を送るには、<a href="../git/#send-review">エディターのレビュー送信の条件</a>を確認します。接続でレビュー送信を許可できるときは、比較画面の「レビューを送信」から操作できます。GitHubで送るときは、PRの「Files changed」か「Conversation」にコメントを書きます。修正を同じ作業ブランチに<a class="term" data-glossary href="../../glossary.html#term-push" title="索引：プッシュ（push）">push</a>するとPRが更新されます。PRが更新されると、エディターでは内容が変わったスクリプトの「確認済み」が外れます。</p>
 <figure>
-<a href="../images/github-files-changed.png"><img src="../images/github-files-changed.png" width="1440" height="960" alt="GitHubの公開PR #219。上部にChecksとFiles changed、左に変更ファイル一覧、右に行単位の差分がある。" loading="lazy"></a>
-<figcaption>同じ公開PR #219をGitHubの「Files changed」で開いたところ（ログアウト状態）。左のファイル一覧から差分へ移動でき、上部の「Checks」から検査結果へ進めます。</figcaption>
+<a href="../images/github-files-changed.png"><img src="../images/github-files-changed.png" width="1440" height="960" alt="GitHubの公開PR #219。Files changedに9件の変更ファイルがあり、右の差分では削除行にマイナス、追加行にプラスが付いている。" loading="lazy"></a>
+<figcaption>ログアウトした状態で<a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/pull/219/files">公開PR #219の「Files changed」</a>を開いた例です。左の一覧で <code>embedded-extensions.json</code> を選ぶと、右で変更前と変更後の行を見比べられます。検査結果は上部の「Checks」で確認できます。</figcaption>
 </figure>
 <h3>エディターでマージする</h3>
 <p>「マージ」の一覧で<a class="term" data-glossary href="../../glossary.html#term-ci" title="索引：CI（シーアイ）">CI</a>の結果を確かめ、対象のPRを選びます。書き込みできるGitHub接続で、必要なチェックとレビューを通過すると、右側の「マージ条件と実行」に緑色の「<dfn data-glossary id="dfn-squash"><a class="term" data-glossary href="../../glossary.html#term-squash" title="索引：スカッシュ">スカッシュ</a></dfn>してマージ」が表示されます。押すと、反映先と対象の<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>を確かめるダイアログが開きます。エディターでのマージはスカッシュマージだけです。PRの差分・CI・マージ可否を読み直すには、「マージ条件と実行」の「GitHubからPR情報を読み直す」を押します。</p>
