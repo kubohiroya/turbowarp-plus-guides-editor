@@ -29,33 +29,40 @@ try {
         if (file.pathname.endsWith('/')) file.pathname += 'index.html';
         await route.fulfill({path:fileURLToPath(file)});
     });
+    const pressAndCheck = async (key, hash, target = page.keyboard) => {
+        const before = page.url();
+        const expected = new URL(hash, before).href;
+        await target.press(key);
+        // A same-document navigation can reach Playwright after the key press resolves.
+        try {
+            await page.waitForURL(expected, {waitUntil:'commit', timeout:3000});
+        } catch (error) {
+            if (error.name !== 'TimeoutError') throw error;
+            const state = await page.evaluate(() => ({url:location.href, focus:document.activeElement?.hash}));
+            throw new Error(`${key} from ${before}: expected ${expected}, Playwright saw ${page.url()}, ` +
+                `document saw ${state.url}, focused link ${state.focus ?? 'none'}`, {cause:error});
+        }
+    };
     for (const lang of ['ja','en']) {
         const suffix = lang === 'ja' ? '' : 'index.en.html';
         const home = 'http://guide.test/features/';
         await page.goto(home + suffix);
         await page.locator('#topic-pair h3 a').press('Enter');
         await page.waitForURL(home + 'pair/' + suffix);
-        const first = page.locator('.page-toc a').first();
-        await first.focus();
-        await first.press('ArrowRight');
-        assert.equal(new URL(page.url()).hash, '#accounts');
-        await page.keyboard.press('End');
-        assert.equal(new URL(page.url()).hash, '#limits');
-        await page.keyboard.press('Home');
-        assert.equal(new URL(page.url()).hash, '#start');
+        await pressAndCheck('ArrowRight', '#accounts', page.locator('.page-toc a').first());
+        await pressAndCheck('End', '#limits');
+        await pressAndCheck('Home', '#start');
         for (const topic of topics) {
             await page.goto(home + topic + '/' + suffix);
             const order = sources.sections.filter(s => s.key.startsWith(topic + '/')).map(s => s.key.split('/')[1]);
             const links = page.locator('.page-toc a');
             assert.deepEqual(await links.evaluateAll(as => as.map(a => a.hash)), order, topic);
-            await links.first().press('Enter');
-            for (let i = 0; i < order.length; i++) {
-                if (i) await page.keyboard.press(i % 2 ? 'ArrowRight' : 'ArrowDown');
-                assert.equal(new URL(page.url()).hash, order[i], topic);
+            await pressAndCheck('Enter', order[0], links.first());
+            for (let i = 1; i < order.length; i++) {
+                await pressAndCheck(i % 2 ? 'ArrowRight' : 'ArrowDown', order[i]);
             }
             for (let i = order.length - 2; i >= 0; i--) {
-                await page.keyboard.press(i % 2 ? 'ArrowUp' : 'ArrowLeft');
-                assert.equal(new URL(page.url()).hash, order[i], topic);
+                await pressAndCheck(i % 2 ? 'ArrowUp' : 'ArrowLeft', order[i]);
             }
             if (lang === 'ja') {
                 // Inspect the rendered order independently of the generator's HTML offsets.
