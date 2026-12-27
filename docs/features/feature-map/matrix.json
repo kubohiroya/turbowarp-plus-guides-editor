@@ -6,93 +6,95 @@
     "specialistUnits": 161,
     "introLinked": 145,
     "legacyUnits": 0,
-    "packages": 36,
+    "packages": 37,
     "integrations": 30,
     "addons": 81,
     "extensions": 48,
     "images": 157,
-    "currentImages": 6,
-    "comparedImages": 134,
+    "currentImages": 74,
+    "comparedImages": 82,
     "externalImages": 1,
-    "reviewImages": 16,
+    "reviewImages": 0,
     "unknownImages": 0,
     "build": {
       "app": "4.0.135",
       "artifacts": 73
     },
-    "warnings": []
+    "warnings": [
+      "節未対応 turbowarp-plus-editor-media-editor"
+    ]
   },
-  "sourcesDigest": "43f8567a88f16f9373703e03a213a59f754c8bd45c8afdfa983c182b5b191cf6",
-  "editorRevision": "cfeda118ae755ae56ef50904a793f1931a222805",
-  "publishedRevision": "cfeda118ae755ae56ef50904a793f1931a222805",
+  "sourcesDigest": "b6262ee34d11ca80f3e2659d4cab9d8e3de6e95efdf783ed7d095f0bb991e8a5",
+  "editorRevision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+  "publishedRevision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
   "specialistRevisions": [
     {
       "id": "functions",
-      "revision": "eac69ea7ec1654de6e0f5f1e8c85a2c23cdb5750"
+      "revision": "53b77837e7797dc05f015fdef81faa64df2ae081"
     },
     {
       "id": "git",
-      "revision": "8527c7d28eff60ba3571f3f107d3c90a398d33ae"
+      "revision": "e7ce9db24966053c9ff67c906ba136386cc26a32"
     },
     {
       "id": "github",
-      "revision": "e656ddb20cebd18eb719a9015797cf0db14fc6f2"
+      "revision": "f7dcf96f9f0de80a3ca88fc287d8cd0b6e429411"
     },
     {
       "id": "vibe-coding",
-      "revision": "f714c9f745028faac324ca3a8a897bdf9c1c4cde"
+      "revision": "690fafafaa2264936315c901424cd43cc211e41e"
     },
     {
       "id": "parallel",
-      "revision": "2532af798633f34125c0e591524fe3037c76dfb8"
+      "revision": "e58261e5c0d9782314e39ddc7f5d31db7b4c4751"
     },
     {
       "id": "algorithms",
-      "revision": "a6f24ccacf1dc76bcabc1c8eabcdb39276e65bab"
+      "revision": "cb0c21fb3f3e6d2c49b49b3514b2d0d01b5f65e2"
     },
     {
       "id": "extension-authoring",
-      "revision": "1ee16042d3a8b2ebb58822e3f9b081e223a058c9"
+      "revision": "c66dae578456ed7b0bc2fad766b6601a9d866a69"
     },
     {
       "id": "pair-programming",
-      "revision": "3f14b0d04b3544156323a8439c811f16f4ecfcf3"
+      "revision": "7335c6e1cdbeaf5e9ae4e19d43a05d00c97d4618"
     },
     {
       "id": "debugging",
-      "revision": "c5b03eb762b5846f6ac4702a15f6a1169fcf7b0f"
+      "revision": "416bf0bd1d76ea4eeac205e118fb2237f7fc505a"
     },
     {
       "id": "component-design",
-      "revision": "48568523a63b2dd0024745faea3b074aa44144ba"
+      "revision": "4cbdacfdbf451551911f4824807e4315541e3f98"
     },
     {
       "id": "refactoring",
-      "revision": "cf15453a8dd514f7111afc18d1a1d18247e59ed1"
+      "revision": "ac71d0508e8591c06ed802d40d8de6241bb1c7fa"
     },
     {
       "id": "state-design",
-      "revision": "7478852c0e95ed2a70c1968498584b185c5f9ee4"
+      "revision": "171877f6c9e3fa4fb13943433e8e2a61285f871d"
     },
     {
       "id": "events",
-      "revision": "fdd594c5e8b60f2875e68fcc7b546368414a1d2e"
+      "revision": "df536798df276c18f6d37764fe0aff628055fe67"
     },
     {
       "id": "playtesting",
-      "revision": "f4cf77842f578c1db6a8f30e3b0d657c81464941"
+      "revision": "bee79c708aa468987c5e093f0def512001cc1f7f"
     },
     {
       "id": "remix",
-      "revision": "dd3dd3c9eda3a51d60256804df37b7522f6725cb"
+      "revision": "aec0baf50f05366d3cc7fe68f360b974ed136491"
     },
     {
       "id": "distribution",
-      "revision": "3554bc8c4e02f027afa443a70e81f1b5d8160cab"
+      "revision": "b4566c631a1d817bebbeaa5d35fc16deb73d73dd"
     },
     {
       "id": "kamishibai-authoring",
-      "revision": "5c25a56f3830675d4bf4ab953c8502dfb9fd9f66"
+      "revision": "d58ea5ac3be3b7c0244aaf4143131ab8f0cdca69"
     }
   ],
   "inventories": [
@@ -211,8 +213,8 @@
     },
     {
       "repo": "turbowarp-document-data",
-      "revision": "f113ce548cfdb5c88b776ee91adb17b6a4c31729",
-      "version": "0.9.1",
+      "revision": "26386c1961d0ac4a072c8d5023fc7e5021b3a0aa",
+      "version": "0.10.1",
       "listedInBuild": true,
       "sections": [
         "documents/#documents",
@@ -539,7 +541,14 @@
         "./styles.css",
         "./turbowarp"
       ],
-      "indirect": [],
+      "indirect": [
+        {
+          "entry": "./react",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        }
+      ],
       "excluded": [
         "./styles.css"
       ],
@@ -547,10 +556,6 @@
         {
           "entry": "./build-info",
           "destination": "build"
-        },
-        {
-          "entry": "./react",
-          "destination": "integration"
         },
         {
           "entry": "./turbowarp",
@@ -843,8 +848,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-document-editor",
-      "revision": "0afa9dd7a4fe9fc0387202fe503fa0d397891701",
-      "version": "0.4.10",
+      "revision": "e03154c23ae451cd8f8aaec3ca54bd4bb2db1697",
+      "version": "0.4.11",
       "listedInBuild": true,
       "sections": [
         "documents/#documents",
@@ -977,8 +982,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-git",
-      "revision": "c1c2bd6bf616726d39a224006bee45545ac5b7b0",
-      "version": "0.41.0",
+      "revision": "de384c2e49891d9132156d5a95f99b8fa85afb65",
+      "version": "0.41.1",
       "listedInBuild": true,
       "sections": [
         "open/#compare-link",
@@ -1192,6 +1197,31 @@
       "tests": 1
     },
     {
+      "repo": "turbowarp-plus-editor-media-editor",
+      "revision": "73faa8883af30ff6451b676e73e39854b0495057",
+      "version": "0.1.0",
+      "listedInBuild": true,
+      "sections": [],
+      "imports": [],
+      "noDirectImport": [
+        ".",
+        "./package.json"
+      ],
+      "indirect": [
+        {
+          "entry": ".",
+          "via": [
+            "turbowarp-plus-editor-project-folder"
+          ]
+        }
+      ],
+      "excluded": [
+        "./package.json"
+      ],
+      "review": [],
+      "tests": 4
+    },
+    {
       "repo": "turbowarp-plus-editor-pair-programming",
       "revision": "7695660a0b50d35c8943344b0b112d11d711a243",
       "version": "0.1.6",
@@ -1225,8 +1255,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-project-folder",
-      "revision": "248b6be80832218ba822ad3d3a526da30c31bbb4",
-      "version": "0.27.0",
+      "revision": "1cf5d9d3cfa58f70cfde44358fcd2aa72261d3ee",
+      "version": "0.28.2",
       "listedInBuild": true,
       "sections": [
         "screen/#ai-project-edit",
@@ -1254,7 +1284,7 @@
       ],
       "excluded": [],
       "review": [],
-      "tests": 21
+      "tests": 23
     },
     {
       "repo": "turbowarp-plus-editor-project-model",
@@ -1563,8 +1593,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-workbench",
-      "revision": "8eb16e35dc5e13e4f019561377397170fe42b90e",
-      "version": "0.87.10",
+      "revision": "91b20a2d15045cbd43c70ae2e181a1b476bcc68c",
+      "version": "0.90.4",
       "listedInBuild": true,
       "sections": [
         "open/#start",
@@ -1631,6 +1661,7 @@
         "./editor.css",
         "./extension-file-menu",
         "./gui-containers",
+        "./gui-project-load",
         "./ime-key",
         "./info-menu.css",
         "./layout-preference",
@@ -1776,12 +1807,12 @@
           ]
         }
       ],
-      "tests": 111
+      "tests": 117
     },
     {
       "repo": "turbowarp-plus-editor-workspace-hub",
-      "revision": "a845153ac832ba37fe7106d483d78d3a5b572ab6",
-      "version": "0.2.4",
+      "revision": "aa248a3505801b24846fa380b4800572b3aee11f",
+      "version": "0.2.5",
       "listedInBuild": true,
       "sections": [
         "workspace/#workspace-restore",
@@ -1910,8 +1941,8 @@
     },
     {
       "repo": "turbowarp-structured-data",
-      "revision": "91c2c487c7fe08e2e87d056bf99f697b3f9f8e80",
-      "version": "0.15.0",
+      "revision": "0c2bed623af3597451314d7fa396375db0a2af12",
+      "version": "0.15.1",
       "listedInBuild": true,
       "sections": [
         "screen/#data-inspector",
@@ -7658,9 +7689,9 @@
     },
     {
       "file": "call-graph-current.png",
-      "sha256": "ef5527de0dabd1e0937b76ae470cdaeaf468d6b76c2936607d4066ebbfa5c3cf",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "102b8adfd7117556ba36b7b4aca0016742eeca14b831616b1c3a8017bba2fe71",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "catalog-current.png",
@@ -7672,25 +7703,25 @@
       "file": "code-menu.png",
       "sha256": "dc283045a5eced3d78cd0389e910974248a8ef88d1d1c331d8e893c3b6b4aac9",
       "revision": "07356bf55275d534b710b53f349ea3a3eeea4d0f",
-      "status": "review"
+      "status": "compared"
     },
     {
       "file": "current-git-blocks.png",
-      "sha256": "b6b32be69db77ffbe8f5cf6bf93f1f4cfa08ccd3b334c18212a4139065fec4b7",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "d1bd62c7e1a4455e75eaa889c665d8cda96d0b0ee68ba9fbab413eee210844fa",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-git-commit.png",
-      "sha256": "6c61c88880f0380c9e754a085a170fb52f0bc179188b1fd6a3fe29a0596e2c83",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "d2fa62c02532fe39d488089c87d3b143904f8bccd63df249278ae5e0a4985ae4",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-git-create-pr.png",
-      "sha256": "c721b3b44e01ed2e39ddcfa314a8b1109a35422d7d20358addd2a609099f80a4",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "3db0b54366b5d187fa037d30b869e2667a704ca6ab45434e0e453e24f2d7d6d6",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-git-file-window.png",
@@ -7700,123 +7731,123 @@
     },
     {
       "file": "current-git-file.png",
-      "sha256": "5e41d56bbd8255d11e28c1b9ce80f6c5254a753a1300d05110b3deaa83bb47da",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "d182f763def71467a7f57181c0b0765e5d954e7ce19a49bc9810de67eae09408",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-git-history.png",
-      "sha256": "00d81ac1639054863cdcb04c85405325e31a0685487a1f874e79e95061d58891",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "38f94f8267d462aa61d25968adcb0f159eddb2c21108f0eb1daedc3b1576e655",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-git-merge-ready.png",
-      "sha256": "577d63fb79e7349c2369530b37ef515288abdb4b7c54b16a379ab87315a547d9",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "9318ca5b725cf3eecc0e1ec3d6e2f7cea8a36ccb4fa539074b5c5df3bfd2a982",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-git-release-workflow.png",
-      "sha256": "0f6c32bb25b0764e681c81edf25f9e93fd9137a1676789bc05fa1f9404320d09",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "093eb416e0c8b2e5aa486410bb4f35f8740324421e6b20aa768bdb066b1939ec",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-git-remote.png",
-      "sha256": "1a9f40e339be45c4cd7b9b4ace394e4d407705481f2087ba971c6cd1285b40ba",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "bda25729d0c1cc3fe90055868ce1b9a9fe48d594bfdb6c273324a771d39e2a04",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-git-send.png",
-      "sha256": "76403fa0385fb72733d1566658848cea9d92b7218eaa57350d9a908522de82e8",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "467be4157b4e2526e5a9fbad2375b13b6ab3410a36cb066692254a90570e77bb",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-git-unsaved.png",
-      "sha256": "af97b4a931101e38081051490241060c8ac87b189d2216cf6709b927cb134ca9",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "f7cde56b54bb1d24bff69135f9787f97e8543afaea436d081ea1a6bf69eba450",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-open-folder.png",
-      "sha256": "5b6a0c8ca0f1d4fb7f36ee16edf1e553351e02ef3be2aa6578615eb2b18db556",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "5044354f5e2954bdbde382f6c35160f160fff37bfc82cf3d8c79f8bdbdd72966",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-pr-blocks.png",
-      "sha256": "d9f333351b8b53ae46efc2d5b30ba3f73894e88917bbea2f6eea94b57b6b1a81",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "adb72ced2d40d405bb682a15714cd805644072b74bdc63ee98d8d006954a2c43",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-pr-checks.png",
-      "sha256": "00848ce6414fe5f2bb098516202cef29bd90e8fc09e0cf16205a07d1f752d8d3",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "9f9855b848d56c81b1bd63d97f1156ed9ebc6291c0904aa3748de01fa01ddb23",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-pr-commits.png",
-      "sha256": "1c9194c69a313fc910f415dc01635fd38354ee24745988f200fc3b31493be0d4",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "5164060d432e286136a4d2c4124d4f177f9a8df1e44154d472e326982c6ad487",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-pr-files-tab.png",
-      "sha256": "e0cffeaee9d7f9bf986305e5345e158755712017ba2071f79676403f00ea52d7",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "6b84b3e1f40568466bed813762c206632b2853fa4e35d204b1f3606842ea96ca",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-pr-overview.png",
-      "sha256": "cf7c34230746f6150c439ea358d03948679916b71aba1dfbd87b92ed5bdbf838",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "fc57161babf412ca4199eebadba4b70dc9a3582dd679f63c84e36a4dfd4417df",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-project-file-external.png",
-      "sha256": "9919bf9bc3296557f8881aa7544c18f4c3faa5764d66b617c41f14ac8ecec8e1",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "adcad08ad477c05988e867d583b7b2966c64bfefac357089203f5816f2b59f2d",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-project-file-states.png",
-      "sha256": "f5d7404da0646c4a793c7c138775d096c185a4d9ebd1a32b9d9fee9ff3168b27",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "62e4ecab952eba2dbedf742d90a2e7099d12d308a4031ca895fe91e98740af12",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-project-file.png",
-      "sha256": "f6ac779c3d79ddb954d35b1bd0c34686e0fa31904643416fbbe15fd2c9bc48f9",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "dfd1dd3f41224bf130db24cc64044be7d4bd4413cc42b7dc654cb2c56d196af2",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-project-folder.png",
-      "sha256": "285f6ec2a0679eadaf42dd2b7be1d4a6728fecaa72ccf56f315c488f36d72e52",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "90dd9bf476aacb57137cd1436651bd224dbe5ee5dd22ea6e1520b51c1a5bfa76",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "current-save-active-tab.png",
-      "sha256": "cc109489cc65aaea73b4c258938ab7f0c86942f9efb4e6f1ebaf0bb2867f79a3",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "662b4fe10fb8ed3bbf473bbbc4a48e675aef159e3d61f46908f8517f382f7bd0",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "data-inspector.png",
       "sha256": "4e2502623b53ef02ea702850a213623458baceba57f8bc9bf14525b056200826",
       "revision": "07356bf55275d534b710b53f349ea3a3eeea4d0f",
-      "status": "review"
+      "status": "compared"
     },
     {
       "file": "debugger-tab-046.png",
       "sha256": "5d37286b3fa7544922ae2b98e32e9eea786cb58e208dfd938a81dc08a44e2438",
       "revision": "07356bf55275d534b710b53f349ea3a3eeea4d0f",
-      "status": "review"
+      "status": "compared"
     },
     {
       "file": "edit-menu.png",
@@ -7826,15 +7857,15 @@
     },
     {
       "file": "editor-guide-search.png",
-      "sha256": "2fbcad7a4229f9d89fe745abfc025b83fcf9223a39b6d449ea0f636929eaf812",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "9f57bc8f8c4f3ede94981bf3251348309cb40af4b510be75e1f4c02c6184d30e",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "editor-guide-workspace.png",
-      "sha256": "30422b073be368f2b40136a47b8936ace89aefdd1fcc3a2ee5c0f57fc40fc15e",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "4fc6c29cc30678025ddd5e58c9a1e7ab720772b8476257bbda335adcfe92324e",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/block-context-menu.png",
@@ -7850,9 +7881,9 @@
     },
     {
       "file": "en/call-graph-current.png",
-      "sha256": "d1e26edb5cc406faddc9ab0ff892acfcc17e52a5cb3b9aafaf46efc23cfaafeb",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "ec53bfb0e756d95b7a6e4544d82ac6062f72182f45f01ae649b039b10507dc54",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/catalog-current.png",
@@ -7864,25 +7895,25 @@
       "file": "en/code-menu.png",
       "sha256": "6c5e0c708d2ba9aaf28c948f80b908ed97bbd68697afc371a0f397d5087b6a33",
       "revision": "07356bf55275d534b710b53f349ea3a3eeea4d0f",
-      "status": "review"
+      "status": "compared"
     },
     {
       "file": "en/current-git-blocks.png",
-      "sha256": "957a25395204539dcc813f56b03379cb61bf8358e10485c84c5ea929b7242c4b",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "272420697e0f526210a3def3a8264dad219f70bfc1475e75a513cebe9dc395d3",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-git-commit.png",
-      "sha256": "dd1b166082b509833267e721615e426692bcbe0134bc01e8734ebe1a4b11edfe",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "7d82f129eb2b6e82541885816aa1c864cb56a92819607d064cfc834434d3255a",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-git-create-pr.png",
-      "sha256": "56fd79cfd0a43cbe5a172721c3ff5e950f3bde696f7bfd548128b2aeacd2c0d8",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "e2e47504d3a1c771e2dd491803d04e454cccea33651500e8c62ed09f9a3edfae",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-git-file-window.png",
@@ -7892,111 +7923,111 @@
     },
     {
       "file": "en/current-git-file.png",
-      "sha256": "2bc373880d2ff74250c439124d873b0d29643b444e23326c2f7c66107ee92bc4",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "c9fefc91f05373db6b1ced7cfde1b55f63cc63fbb104ab2cb80ce686e762385e",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-git-history.png",
-      "sha256": "9d121adacca912c6c7fd9f8d678a4c151dc02b72e27550119f6f29f0d93debf2",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "3087524dcdc142504f102bdbc1d261a7e0ec0952fc5beeb55f78af66f7972930",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-git-merge-ready.png",
-      "sha256": "c20e24fa2ddc18c5718a01aab9d35c10a6d00c153a86ec57956167877001f205",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "c4b8aa32902e79c3b33422e4ad0a7ea5f3cb7b68fbbf37af42d4f7684d75bf27",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-git-release-workflow.png",
-      "sha256": "ea5981fdd99fae367563e06f086469d2b7ae7414bd0d2b7d3d025aa3d92d77c5",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "e9925a68f4059c6108dc36d119f833647d112f3a01dd88a195a441342a23ecb9",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-git-remote.png",
-      "sha256": "ff18979700b979c132befe24a67df9f0e3aa424ffd577cea8b9e9862f288cadf",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "aff96d088b629c61ed9ccbcec91fc12fc821b5267f5da0c670976e1f713fb02f",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-git-send.png",
-      "sha256": "10d12e448ffde7494495b8b434ce5085b657721cc0d4fdb8569b17a2818e2e40",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "ea4d398d4b807559e8894bf6123f7b419f473453e04be8f877820ea122783694",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-git-unsaved.png",
-      "sha256": "299c02ee2a66e972ee2653c6ab5c6e4a513fe49488e32f88d9492c3ae5fef8ec",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "3550380898ba255d3a35eb68997d466342145167985925319b885304669d834a",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-open-folder.png",
-      "sha256": "69d103b1d271acc0b3e3b7760351f9b82303e1240323d4fceef527961c3523ff",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "506c87afd87dadfda47c494de8b11a0e3dc9a9684a5fe23759998aa3eab86277",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-pr-blocks.png",
-      "sha256": "932783846ebe005219a31def6171efde6a416bc5b4f883c1df145378bda2f6b7",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "a87f7f3b5169d472fdecf1b0a49f733d798efc6c0ea9f476b9480f977c0cda40",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-pr-checks.png",
-      "sha256": "a2ac088394c5b0ee69f7b310f142535ddee4db5fe21727f7fee6b4f6582574c9",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "798d0c0514abe95148204de10cbb9af507c7e3cab807d0893bcc04528c568214",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-pr-commits.png",
-      "sha256": "7910bed3650b4fae68fc35b7141b1dac6ab0f880c1a4f556503c7474e3f822fa",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "f33d87db7e076884eb2d595bbe3bf660909a61b2817e99307178d23b60de8ceb",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-pr-files-tab.png",
-      "sha256": "2052ae5fb52490fd167b05cb75c5e9a5373bf9644bbb9a6b94f83907b3a95385",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "9cb09f906d7b04e731880e99ae058cb32129fca8ee26bf868558bdcf21cf21b9",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-pr-overview.png",
-      "sha256": "5e43acb6b93ccdb5204d0d196b0dc8331cd35ee3d63e8dd85a2eaa40f43b4c97",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "d3e6452dc2aca8e19ab630c2057dd0f7c38d60277e31d1d78c877d6fdc2479c6",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-project-file-external.png",
-      "sha256": "ab408dd6f5af082a92789d9f4cb0fe98db4ebd9ccc907391996fcdb356be9c7d",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "4fd07864d4f4450e18b2e018edbe831589bd3d9c0be122bb00ee9997a982bab1",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-project-file-states.png",
-      "sha256": "be51001899501ee2e0af2393fea1655bbe127b2ba940bf38ebaca03ae2f7aaed",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "aec9ffca2d9df5d3e03722b68b305da6fc1748ae9dcb6670038359a38afbcc60",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-project-file.png",
-      "sha256": "5382ae256cfbffe1da725bb1db04df15273584111e693307b5c1e5d5b0f996b1",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "2c305a89cf3aed68f8c8bd200279a4f10c4f8c1a098392ed0121c02d2eb6b215",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-project-folder.png",
-      "sha256": "0cfbac8693d4c77a575c4ec468b31713333739dde5d6974ccf99ec055640e57f",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "fa1bf6cbf715ab43bfd2d7fd5ac34e30f1457dfd09a21d198100f566090d0137",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/current-save-active-tab.png",
-      "sha256": "a8aa7df18944d5fd49c4ce1eb5c7a4f216e1a4ce86f293d39f72bc89241459dc",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "a6cbbd9965fa371c1f58fae7d1111ec9c5f40f73893ae868ae1b0ebc24b7c559",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/edit-menu.png",
@@ -8014,25 +8045,25 @@
       "file": "en/extensions-dialog.png",
       "sha256": "75481cc0c3a85656574ba6455de47f50d1f96413407d1f78e57cc61c572d5cc5",
       "revision": "07356bf55275d534b710b53f349ea3a3eeea4d0f",
-      "status": "review"
+      "status": "compared"
     },
     {
       "file": "en/form-dialog.png",
       "sha256": "5ebbb0e00821d1c8f7b5869c443442a001da5137805c6ae6fe44b530f7560cb0",
       "revision": "cfeda118ae755ae56ef50904a793f1931a222805",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/git-branch-workspace.png",
-      "sha256": "d85c19b8a49947e8c70ab5f04b3c35810e6204aedb863b680c6416e042f8bd45",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "9162b5b71cee19d87f93619612dbe2e563735462dc8e8934c744b4f335f4c1e0",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/github-links.png",
       "sha256": "ef0d1eeb1adc73b5717943b24f597fc077079da06d3c38817682cc6215a956ed",
       "revision": "cfeda118ae755ae56ef50904a793f1931a222805",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/layout-menu.png",
@@ -8042,21 +8073,21 @@
     },
     {
       "file": "en/local-media-panes.png",
-      "sha256": "d8542487cb194b507f357efd59652bbbde56f736a936794cc4cdca286dd2529d",
-      "revision": "d5e3e0feafcb098f6f3dfcca20c3f098c80627a4",
-      "status": "compared"
+      "sha256": "3c65c13abdad8fd7836db79356dc5d841ca24cee81c9cfebfac09547772e2262",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/local-stage-workspace.png",
-      "sha256": "7ec88f9bf209e1e9e7e9ae4bd623bf5919a91cb9e3182222287589ca02c70885",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "555efe0850e0f6f40aedfb6cb22bc7fd2593481cb515f1587138f11baf365765",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/media-panes.png",
-      "sha256": "a8247be5938796bbc00e642f1ebf1fbc76844f48f888d471fff9ca2e4060d1d1",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "9afa0b7c9eb9101a8b1f323f65f5fb9cd1a741d9ad8f349346a84aa848329b51",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/merge-plan-current.png",
@@ -8066,21 +8097,21 @@
     },
     {
       "file": "en/messages-sprite.png",
-      "sha256": "c0f5c053b7a33532e15c3ab4241e750540a597e6619a737d902d59d33e0ef8b9",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "a48977d56415a702910a8435cf41546ffdaff02618778df193a33fde43e84663",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/messages-stage.png",
-      "sha256": "86ccfc68ad289056c1ee48bab842f7e5d7decda2ddc74f0dd274c8fdf0721b87",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "c099543bebe64f5bf8eec1fe67a0988cac6dab63275f3809a8f965ac6b7185ac",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/minimap-current.png",
-      "sha256": "08328f97525e44ffeea3b8152fc80c80fb502243808855e3d35ad60b614dd81e",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "35e94886ab7e64b4a4d47fdbaeadcc8ca634ac3c757d7a80cb7e330e06d96ed0",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/new-project-dialog.png",
@@ -8134,7 +8165,7 @@
       "file": "en/panel-menu.png",
       "sha256": "8297d7557c313b1bb840001d6f4eb79cccd442a894c80b5a08b33514c7fc2c66",
       "revision": "07356bf55275d534b710b53f349ea3a3eeea4d0f",
-      "status": "review"
+      "status": "compared"
     },
     {
       "file": "en/plus-menu.png",
@@ -8146,7 +8177,7 @@
       "file": "en/plus-workspace-current.png",
       "sha256": "74a16e967b3da28fb110c9754737c98d2ca32572b0a44b178671bb69e75d4ff9",
       "revision": "07356bf55275d534b710b53f349ea3a3eeea4d0f",
-      "status": "review"
+      "status": "compared"
     },
     {
       "file": "en/project-data-dialog.png",
@@ -8156,15 +8187,15 @@
     },
     {
       "file": "en/project-diagnostics-failure.png",
-      "sha256": "d63b41107a5fc05644b6ef4df428ab3751581cbc534c9d92b6934a9ce17e75d0",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "f97d5b10c29a97edfea37032dc47e9dd928c00b7cf8e0f410150fc82f4800aec",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/project-diagnostics.png",
-      "sha256": "de3901852a7cef613a8470d5387098e73a6141518a8c455a73b140a00c568f28",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "5a84f31eae11278374e8e6e5e27a7490352a81dde9f9b4b86ffe05a611cfb962",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/project-search-blocks.png",
@@ -8186,15 +8217,15 @@
     },
     {
       "file": "en/properties-variables.png",
-      "sha256": "21ae0f587410bb0b2d688c43ea294961bafd34c4ba289cd75bc534c37f602c07",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "10a6eac83e54e31abdfa218c706cb228d236b507e4308f93cba77eab804a701d",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/record-menu.png",
       "sha256": "4503f4f96e80c7a0e8b9e0281b5739274c735c73a39fa221b51b307987f8fb96",
       "revision": "07356bf55275d534b710b53f349ea3a3eeea4d0f",
-      "status": "review"
+      "status": "compared"
     },
     {
       "file": "en/review-dialog.png",
@@ -8218,7 +8249,7 @@
       "file": "en/screen-recording.png",
       "sha256": "548683ad83362ce0e747b416b2aeadecdb8bcbd119fc17ffdbe78cd2c12d61a9",
       "revision": "07356bf55275d534b710b53f349ea3a3eeea4d0f",
-      "status": "review"
+      "status": "compared"
     },
     {
       "file": "en/sprite-context-menu.png",
@@ -8234,9 +8265,9 @@
     },
     {
       "file": "en/sprite-functions.png",
-      "sha256": "115d49fbdcde8470d4cdaf5cae24833bb4c7d7605bcf139ad84efed914829fe5",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "5a8cb1673fce8b01556a1a01cae66eb48343ed4e5fb4878cc13e664be58cc5a8",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/sprite-list-window.png",
@@ -8254,7 +8285,7 @@
       "file": "en/stage-menu-current.png",
       "sha256": "c9be77a35ae2784a5c2daf4bed8c8a3b5203c4d079753b94ada2634e1bcfea55",
       "revision": "07356bf55275d534b710b53f349ea3a3eeea4d0f",
-      "status": "review"
+      "status": "compared"
     },
     {
       "file": "en/stage-settings-current.png",
@@ -8264,15 +8295,15 @@
     },
     {
       "file": "en/stage-tab.png",
-      "sha256": "9da356e2e731db70185f28af27fee41bc7b850187c8d8a0f1fefcf31b02ed201",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "9b796035d94c70f0073aa47b6f1f2c60db13c747d50067ef97e35859414fb6fe",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "en/validation-dialog.png",
       "sha256": "4a542c10ce772b103cfcb736c4f70cbeda673e694b92fb176dde4cac1444cb6a",
       "revision": "cfeda118ae755ae56ef50904a793f1931a222805",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/workspace-context-menu.png",
@@ -8282,9 +8313,9 @@
     },
     {
       "file": "en/zn-layout.png",
-      "sha256": "c6b79ab3eb247297124e0cec3281b3aa45d01eb9cb56ec49cf4c6ec1d40ee13d",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "4be3485a65fb7730e0e7953ec88f18d49e3c3dc2422dbe4edcb373656380c217",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "export-dialog.png",
@@ -8296,19 +8327,19 @@
       "file": "extensions-dialog.png",
       "sha256": "206fcabf528a05c24162886bc169e4786563b9e4129e16d368f17578f8447573",
       "revision": "07356bf55275d534b710b53f349ea3a3eeea4d0f",
-      "status": "review"
+      "status": "compared"
     },
     {
       "file": "form-dialog.png",
       "sha256": "359d61bdf46bc0a247a288570f462b5a8c9688f65094cbcc0226e57251eb1179",
       "revision": "cfeda118ae755ae56ef50904a793f1931a222805",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "git-branch-workspace.png",
-      "sha256": "a36aa90c19e3025041d41d0c4e4a9d76406b2c60600c10c8e047b896fe38b2e3",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "0376b029b5194caebed92c18c12869044173bf2c668cbb557f5d374b2a81d287",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "github-files-changed.png",
@@ -8322,31 +8353,31 @@
       "file": "github-links.png",
       "sha256": "b852a428966d3aec818ffa4c8cac33a4a096261f52f137b34b92a033e9ab0df5",
       "revision": "cfeda118ae755ae56ef50904a793f1931a222805",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "layout-menu.png",
-      "sha256": "c98b462a51b163d88bd37fb831062075fa71bdb1a1821030b18d8cdf3034b874",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "1b8905a9bd1cd9a795590c1417b03548f1fa92d5d5dbac1d9cbc0dfb82217ef9",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "local-media-panes.png",
-      "sha256": "e236439a9f7d74f7e358181515aa419b4c3a889e5cf4640784cd15d45a2404cd",
-      "revision": "d5e3e0feafcb098f6f3dfcca20c3f098c80627a4",
-      "status": "compared"
+      "sha256": "79645804bd80af76d138dbbf545e6e95570d5ef47660c4dda8a418b94ddfc493",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "local-stage-workspace.png",
-      "sha256": "4acd9e3f68e0b845773c2cf365795ac106d6261179a41e2e1d0e977351b95b42",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "1936f21c1f0bbe28b4c59e3da37f42d3d00de5ace3cd936669fb35f363299cbd",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "media-panes.png",
-      "sha256": "82e5049580d007fd240f3c8f326b0df89b690f3dd96fc687c97cce3394d1447a",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "8af508bda3fd41380caf418129b3434336867475f90cdccaf6c86296de54eb7c",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "merge-plan-current.png",
@@ -8356,21 +8387,21 @@
     },
     {
       "file": "messages-sprite.png",
-      "sha256": "ce1b0a326a8a4455969a1eb84a8e75c9461b09c65d34b838d67f87318bc3c72c",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "12630be15aa8049e32c3106473a696a12d8e1308ea8eb4e5856c4c0ef0314583",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "messages-stage.png",
-      "sha256": "92e3f11abb9559ad01dc60cb449437d99461b9b2bff2e4bd241cbb76ed6cbc5d",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "5736f5639a7c151177cfc84c264c981b50ff9ae2f5a7a852ad56a06a03489528",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "minimap-current.png",
-      "sha256": "b329f94446fd4519d431b3167ef9506d5df5db1779172544158ddb2cec9bb11b",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "44e0e15dd808bc60bd818b2ab453c71c4349283b1f1caf8d056a3071475e9ac5",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "new-project-dialog.png",
@@ -8424,7 +8455,7 @@
       "file": "panel-menu.png",
       "sha256": "81c2b09c508385e2290c92647a8e59f2e0b0e9bb6dec6d6baa542e2a4770c6bb",
       "revision": "07356bf55275d534b710b53f349ea3a3eeea4d0f",
-      "status": "review"
+      "status": "compared"
     },
     {
       "file": "plus-menu.png",
@@ -8436,7 +8467,7 @@
       "file": "plus-workspace-current.png",
       "sha256": "c7d4e76378a222830c6221d3add7701e2045fcec2fd1b4b96a41d2a3730ae8d2",
       "revision": "07356bf55275d534b710b53f349ea3a3eeea4d0f",
-      "status": "review"
+      "status": "compared"
     },
     {
       "file": "project-data-dialog.png",
@@ -8446,15 +8477,15 @@
     },
     {
       "file": "project-diagnostics-failure.png",
-      "sha256": "8898d2d8d24efcdc077221865da7cbe5427e793e6c8543f04f5697d01108570e",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "feac8beaa240d849f738946ac75347cdd22e2fd30cb5d1ed9bb527be4cfe76c7",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "project-diagnostics.png",
-      "sha256": "b51923a4128c0b6370ebdb9547d4414938c47c148b963cdc213f3fecadfb2ba0",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "30431bd9d96bc22c14a43b1709afb4c3dba5cef9f235feb4b4906b0fa3105a14",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "project-search-blocks.png",
@@ -8476,15 +8507,15 @@
     },
     {
       "file": "properties-variables.png",
-      "sha256": "66c31cc05e4eb1d85c5441d379e13109650fa105b363e1167caea171c44eece1",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "fca0c4f02a8ebd088ac2479ae8e4cfb531a66b70d7b79868647f1084a0730746",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "record-menu.png",
       "sha256": "2cd740682adb8914205de14dd8805a5fa7a1bc148fd596da73bc13dd805f2161",
       "revision": "07356bf55275d534b710b53f349ea3a3eeea4d0f",
-      "status": "review"
+      "status": "compared"
     },
     {
       "file": "review-dialog.png",
@@ -8508,7 +8539,7 @@
       "file": "screen-recording.png",
       "sha256": "f7e3350945325e7e7d9a4561ebb7db3cf755b72cd1e14d2afffde70d94800b69",
       "revision": "07356bf55275d534b710b53f349ea3a3eeea4d0f",
-      "status": "review"
+      "status": "compared"
     },
     {
       "file": "sprite-context-menu.png",
@@ -8524,9 +8555,9 @@
     },
     {
       "file": "sprite-functions.png",
-      "sha256": "379c64447efa762f1858e2b18adce0cb3d69eaed1772d3ea616a3c2bbaed45e5",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "eb507c44714957411f49294c74fe7c5fe9435153cb117d870613cead64fba0d1",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "sprite-list-window.png",
@@ -8544,7 +8575,7 @@
       "file": "stage-menu-current.png",
       "sha256": "c767bed9303883807ba3e638018e7079f1db115cd8d513470df33bd03c57ea44",
       "revision": "07356bf55275d534b710b53f349ea3a3eeea4d0f",
-      "status": "review"
+      "status": "compared"
     },
     {
       "file": "stage-settings-current.png",
@@ -8554,21 +8585,21 @@
     },
     {
       "file": "stage-tab.png",
-      "sha256": "2aeefeede46457bb91b31cc6a7d64fbcc23648f421b55a85145f0b455d4feca2",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "540d82a0371fbab35a57ffb1f34d9eb72114869a5fc7b7c4fb09c9413580ed76",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "validation-dialog.png",
       "sha256": "abdd89187740ead3725fec91a74a33fb52295646dfaec08ea50fcecf2da062af",
       "revision": "cfeda118ae755ae56ef50904a793f1931a222805",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "variable-panel.png",
-      "sha256": "296871142d5c21634de4d55642d9fc3140f8ec99184e84da7e48d43f09691bdd",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "6ed732e47a110820e7519b3f8b92395f8a69dfbec121dbb485cca87410ff3e97",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     },
     {
       "file": "workspace-context-menu.png",
@@ -8578,9 +8609,9 @@
     },
     {
       "file": "zn-layout.png",
-      "sha256": "2c92730f572e83d212ef97716863cad2be4227863f06287d8b328f46d9b3f944",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "6213c6fdd67894576e19bdb66120496ec47570787d410b12aa378feda4f2b202",
+      "revision": "0f5e0ea2ae8d3171352225a4c30fbb691f931525",
+      "status": "matched"
     }
   ]
 }
