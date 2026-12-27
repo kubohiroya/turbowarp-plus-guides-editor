@@ -60,7 +60,7 @@
 <tr><th scope="row">タブで表示</th><td><a class="term" data-glossary href="../../glossary.html#term-workspace" title="索引：作業領域">作業領域</a>の「実行画面」タブ</td><td>コードの隣に実行画面を固定して置く</td></tr>
 <tr><th scope="row"><dfn data-glossary id="dfn-stage-drawer"><a class="term" data-glossary href="../../glossary.html#term-stage-drawer" title="索引：引出し（実行画面）">引出し</a></dfn>で表示</th><td>画面右端の引出し</td><td><a class="term" data-glossary href="../../glossary.html#term-code-area" title="索引：コード領域">コード領域</a>の上に重ねて表示し、必要がなくなったら閉じる</td></tr>
 </tbody></table></div>
-<p>実行画面が表示されている間、「実行画面を開く」と「▾」は押せなくなります。引出しを閉じたり隠したりすると、また押せるようになります。開き方を変えたり全画面表示にしたりするときは、開いた実行画面の「実行画面の表示」を使います（<a href="#stage-menu">実行画面の表示メニュー</a>）。</p>
+<p>実行画面が表示されている間、「実行画面を開く」と「▾」は押せなくなります。引出しを閉じたり隠したりすると、また押せるようになります。その間に<a class="term" data-glossary href="../../glossary.html#term-debugger" title="索引：デバッガー">デバッガー</a>の未読のログがあると、「実行画面を開く」は<a href="../screen/#debugger">「デバッガーを開く」</a>に変わり、押すとログが開きます。開き方を変えたり全画面表示にしたりするときは、開いた実行画面の「実行画面の表示」を使います（<a href="#stage-menu">実行画面の表示メニュー</a>）。</p>
 <figure class="guide-detail"><a href="../images/stage-menu-current.png"><img src="../images/stage-menu-current.png" width="720" height="280" alt="「実行画面を開く」横の▾で表示方法、ステージ設定、端末プレビュー、テスト実行画面を選べる。" loading="lazy"></a><figcaption>「実行画面を開く」の「▾」から開く「実行画面の開き方」。</figcaption></figure>
 
 <!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Fwork%2Fchapter_05-4.0.sb3">プラとモコの講座「実行画面の表示方法を切り替える」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-05">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_05.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_05-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Ftalk-lessons%2Fchapter_05.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
@@ -130,23 +130,24 @@
 
 <h2>4.7 画面の一部を動画やGIFアニメに録画する</h2>
 
-<p>操作の説明や作品の紹介に使う短い動画を、エディターの中で作れます。<a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>右側の🎬（画面の一部を録画）は、枠で囲んだ範囲だけを録画します。パソコンのChromeとEdgeで使えます。対応していないブラウザーには、ボタンが出ません。</p>
+<p>操作の説明や作品の紹介に使う短い動画を、エディターの中で作れます。<a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>右側の🎥（録画）から開く「画面の一部を録画」は、枠で囲んだ範囲だけを録画します。パソコンのChromeとEdgeで使えます。対応していないブラウザーには、この項目が出ません。</p>
+<figure class="guide-detail"><a href="../images/record-menu.png"><img src="../images/record-menu.png" width="440" height="160" alt="🎥（録画）を押して開いたメニュー。「ステージを録画」と「画面の一部を録画」が並ぶ。" loading="lazy"></a><figcaption>🎥のメニュー。</figcaption></figure>
 <ol>
-<li>🎬を押します。赤い枠と設定の画面が出ます。</li>
+<li>🎥を押し、「画面の一部を録画」を選びます。赤い枠と設定の画面が出ます。</li>
 <li>「録画する範囲」で「<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>」「<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>」「画面全体」のどれかを選ぶか、枠をドラッグして位置と大きさを決めます。</li>
 <li>「保存する形式」で「動画」か「GIFアニメ」を選びます。</li>
 <li>「終わり」で、停止ボタンで止めるか、秒数で止めるかを選びます。</li>
 <li>「録画を始める」を押し、ブラウザーの確認で「このタブ」の共有を許可します。別のタブや画面を選ぶと、録画されません。</li>
 <li>終わったら内容を見て「保存」を押します。やり直すときは「録り直す」を押します。</li>
 </ol>
-<figure><a href="../images/screen-recording.png"><img src="../images/screen-recording.png" width="1024" height="768" alt="🎬を押した画面。コード領域を赤い破線の枠が囲み、右下の「画面の一部を録画」に、録画する範囲（ステージ、コード、画面全体）、保存する形式（動画、GIFアニメ）、終わり、音も録る、「録画を始める」が並ぶ。" loading="lazy"></a><figcaption>録画を始める前の設定。赤い枠の中だけが録画されます。</figcaption></figure>
+<figure><a href="../images/screen-recording.png"><img src="../images/screen-recording.png" width="1024" height="768" alt="「画面の一部を録画」を選んだ画面。コード領域を赤い破線の枠が囲み、右下の「画面の一部を録画」に、録画する範囲（ステージ、コード、画面全体）、保存する形式（動画、GIFアニメ）、終わり、音も録る、「録画を始める」が並ぶ。" loading="lazy"></a><figcaption>録画を始める前の設定。赤い枠の中だけが録画されます。</figcaption></figure>
 <div class="table-scroll" role="region" aria-label="録画の形式" tabindex="0">
 <table><caption>録画の形式</caption><thead><tr><th scope="col">形式</th><th scope="col">長さ</th><th scope="col">大きさ（長い辺）</th><th scope="col">音</th></tr></thead><tbody>
 <tr><th scope="row">動画</th><td>最長10分</td><td>1280ピクセルまで</td><td>「音も録る」を選ぶと入る</td></tr>
 <tr><th scope="row">GIFアニメ</th><td>最長60秒</td><td>640ピクセルまで</td><td>入らない</td></tr>
 </tbody></table></div>
 <p>動画は、ブラウザーが対応していればMP4、対応していなければWebMで保存します。録画はパソコンの中だけで処理し、どこにも送信しません。枠の中に名前やメールアドレスなどが写っていないか、共有する前に確かめてください。</p>
-<p>メニューバーには、🎥（録画）もあります。こちらは<a class="term" data-glossary href="../../glossary.html#term-run-screen" title="索引：実行画面">実行画面</a>だけを録画します。コードの操作も見せたいときや、GIFアニメにしたいときは🎬を使います。</p>
+<p>🎥のメニューには「ステージを録画」もあります。こちらは<a class="term" data-glossary href="../../glossary.html#term-run-screen" title="索引：実行画面">実行画面</a>だけを録画します。コードの操作も見せたいときや、GIFアニメにしたいときは「画面の一部を録画」を使います。</p>
 <h3 id="record-link">録画の設定をリンクで渡す</h3>
 <p>エディターのURLに次の指定を加えると、設定を済ませた状態で録画の画面が開きます。リンクを開いただけでは録画は始まりません。「録画を始める」とブラウザーの許可が必要です。</p>
 <table><thead><tr><th>URLの指定</th><th>内容</th></tr></thead><tbody><tr><td><code>record=video</code>、<code>record=gif</code></td><td>録画の画面を開き、形式を選ぶ。ほかの指定を使うときも必要です。</td></tr><tr><td><code>record_seconds=8</code></td><td>始まりから8秒で終わる</td></tr><tr><td><code>record_from</code>、<code>record_until</code></td><td>案内の<a class="term" data-glossary href="../../glossary.html#term-lesson-script" title="索引：台本">台本</a>に付けた印の名前。その印から、またはその印まで録画する</td></tr><tr><td><code>record_area=左,上,幅,高さ</code></td><td>録画する範囲をピクセルで指定する</td></tr></tbody></table>

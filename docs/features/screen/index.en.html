@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Screen layout and menus — Feature guide — TurboWarp Plus Editor</title>
-<meta name="description" content="The menu bar of TurboWarp Plus: the TurboWarp Plus menu, the File and Edit menus, keyboard shortcuts, the extension buttons and debugger at the top right, and the Plus and Scratch layouts.">
+<meta name="description" content="The menu bar of TurboWarp Plus: the TurboWarp Plus menu, the File and Edit menus, keyboard shortcuts, extension controls and settings, the debugger, and the Plus and Scratch layouts.">
 <link rel="stylesheet" href="../guide.css">
 <link rel="alternate" hreflang="ja" href="index.html">
 </head>
@@ -13,7 +13,7 @@
 <p class="breadcrumb"><a href="../index.en.html">Feature guide</a> › 2. Screen layout and menus · <a href="index.html" hreflang="ja" lang="ja">日本語</a></p>
 <p class="eyebrow">Feature guide 2/15 · Updated December 13, 2026</p>
 <h1>Screen layout and menus</h1>
-<p class="lead">In the menu bar at the very top, project operations are grouped in the "File" and "Edit" menus, and the Run view, Git, recording, debugging and extension controls are gathered on the right.</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">Choose a Pura and Moko lesson (Japanese)</a></p>
+<p class="lead">In the menu bar at the very top, project operations are grouped in the "File" and "Edit" menus, and the Run view, Git, recording and extension controls are gathered on the right.</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">Choose a Pura and Moko lesson (Japanese)</a></p>
 <nav class="topic-nav" aria-label="Feature guide topics">
 <ul>
 <li><a href="../open/index.en.html">Open projects</a></li>
@@ -43,7 +43,7 @@
 <li><a href="#edit-menu">2.4 The Edit menu and shortcuts</a></li>
 <li class="subsection"><a href="#target-undo">Target undo history</a></li>
 <li class="subsection"><a href="#sprite-restore">Restore deleted sprites</a></li>
-<li><a href="#extension-controls">2.5 Extension buttons and the debugger at the top right</a></li>
+<li><a href="#extension-controls">2.5 Extension controls, settings and the debugger</a></li>
 <li class="subsection"><a href="#debugger">Pause and inspect a running script</a></li>
 <li><a href="#layout">2.6 Choose between the Plus layout and the Scratch layout</a></li>
 <li><a href="#pair-programming">2.7 Work in a pair and choose an account</a></li>
@@ -67,11 +67,9 @@
 <tr><th scope="row">Left</th><td>"File ▾", "Edit ▾", "Code ▾" and "Panels ▾"</td><td><a href="#file-menu">Project operations</a>, <a href="#edit-menu">editing operations</a>, <a href="#code-menu">viewing and arranging code</a>, and <a href="#panel-menu">where panels appear</a></td></tr>
 <tr><th scope="row">Center</th><td>"Search" field</td><td><a href="../search/index.en.html#project-search">Search and replace across the whole project</a></td></tr>
 <tr><th scope="row">Right</th><td>"Git ▾" (appears once a folder with a repository is open, and shows the current branch name, for example "main ▾")</td><td>"Open Local Git" and <a href="../git/index.en.html#local-git">switching branches</a></td></tr>
-<tr><th scope="row">Right</th><td>"Open run view" and "▾"</td><td><a href="../stage/index.en.html#stage-open">Open the Run view and choose where it opens</a></td></tr>
-<tr><th scope="row">Right</th><td>🎥 (Record)</td><td>Records the Run view. While recording, the state, such as a countdown or "Stop recording", appears beside it</td></tr>
-<tr><th scope="row">Right</th><td>🎬 (Record part of the screen)</td><td><a href="../stage/index.en.html#screen-recording">Records the framed area as a video or animated GIF</a>. Shown only in Chrome and Edge on a computer</td></tr>
-<tr><th scope="row">Right</th><td>Ladybug icon (Debugger)</td><td><a href="#extension-controls">Opens the debugger</a></td></tr>
-<tr><th scope="row">Far right</th><td>Extension button area</td><td><a href="#extension-controls">Extension settings and controls</a></td></tr>
+<tr><th scope="row">Right</th><td>"Open run view" and "▾"</td><td><a href="../stage/index.en.html#stage-open">Open the Run view and choose where it opens</a>. While the Run view is shown and there are <a href="#debugger">unread logs</a>, the button becomes "Open debugger"</td></tr>
+<tr><th scope="row">Right</th><td>🎥 (Record)</td><td>Opens a menu with "Record the stage" and "<a href="../stage/index.en.html#screen-recording">Record part of the screen</a>". In browsers that cannot record part of the screen, it goes straight to recording the stage. While the stage is being recorded, the state, such as a countdown or "Stop recording", appears beside it, and pressing it stops the recording</td></tr>
+<tr><th scope="row">Far right</th><td>Extension button area</td><td><a href="#extension-controls">Extension controls</a></td></tr>
 </tbody></table></div>
 <p>Below the menu bar, at the left edge of the screen, are four switches stacked in a column (the activity bar). They choose what the left drawer shows: "Sprites", "Project folder", "Git history" or "AI agents". AI agents are assistants such as ChatGPT and Claude. Above the sprite list are the "Search sprites", "Pin sprite list" and "Undock sprite list" buttons. Undocking moves the list to a separate window. Below the list are "Stage" and the button for adding a sprite (<a href="../sprites/index.en.html">Edit sprites and the Stage</a>, <a href="../git/index.en.html">Manage projects with project folders and Git</a>).</p>
 <figure><a href="../images/en/plus-workspace-current.png"><img src="../images/en/plus-workspace-current.png" width="1440" height="1000" alt="The screen right after startup. The top row has the logo, the project title Project, File, Edit and the search field, and on the right the Git, Open run view and Record buttons. The activity bar and sprite list are at the left edge; in the middle are the Sprite1 tab, the code area and the horizontal palette, with the minimap and zoom buttons at the bottom right." loading="lazy"></a><figcaption>The screen right after startup. The minimap appears at the bottom right when the pointer is over the code area.</figcaption></figure>
@@ -157,22 +155,23 @@
 
 <section id="extension-controls">
 
-<h2>2.5 Extension buttons and the debugger at the top right</h2>
+<h2>2.5 Extension controls, settings and the debugger</h2>
 
-<p>Control buttons provided by extensions, such as camera permission or Teachable Machine model settings, are gathered in the rounded box at the right end of the menu bar (the extension button area). A button appears only while its extension needs it, and disappears when the project is reloaded. Pressing it opens that extension's settings or controls.</p>
-<ul><li>Buttons in the menu bar show only an icon. Check a button's name in the tooltip that appears when you hover over it.</li><li>When TurboWarp's debugger is enabled, a "Debugger" button with a ladybug icon appears between 🎥 (Record) and the extension button area. The debugger and record buttons are not part of the extension button area.</li></ul>
+<p>Extension controls you use while working, such as camera permission or a reload button, are gathered in the rounded box at the right end of the menu bar (the extension button area). A button appears only while its extension needs it, and disappears when the project is reloaded. Buttons show only an icon. Hover over a button to see its name in the tooltip.</p>
+<p>To change the settings of an extension, choose "File" → "Project Settings" → "Extensions…". An extension that has settings shows a button whose name starts with "Settings:". Press it to open them. Extensions that do not support this, and older versions embedded in a project, still show their settings button at the right end of the menu bar.</p>
+<p>Open the debugger, which pauses a script so you can inspect it, from the <a href="#panel-menu">"Panels" menu</a>.</p>
 <p>For example, the Kamishibai extension (<a href="../documents/index.en.html">Edit extension data and documents</a>) shows a reload button for production work only while a YAML script is running.</p>
 <p>Extension authors can register a button from an unsandboxed extension with <code>Scratch.gui.stageControls.addButton</code>.</p>
 <p><a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/docs/gui-integration/extension-stage-controls.md">Specification for extension authors</a></p>
 <h3 id="debugger">Pause a script and find where it stopped</h3>
 <ol>
-<li>Open TurboWarp Plus → Addons, search for “Debugger” and enable it. If the ladybug icon is missing in an editor tab already open, save the project and reload the editor.</li>
+<li>Choose "Panels" → "Debugger" and a place such as "Show in a tab". This turns the debugger on if it is off. You can also turn it on in "TurboWarp Plus" → "Addons".</li>
 <li>Right-click a command block that will run and choose "Add Breakpoint to This Block". Start the script as usual. The editor pauses immediately before that block and brings the debugger tab to the front.</li>
 <li>Each running script has its own thread. Open Threads to see which sprite or clone is running and where it paused. Click a block in Threads to find its script. The interpreter reads and runs blocks one at a time. In this mode, choose Step to run just the next block. Choose Resume when you are done.</li>
 </ol>
 <figure class="guide-overview"><a href="../images/debugger-tab-046.png"><img src="../images/debugger-tab-046.png" width="1440" height="960" alt="The mascot script paused at a breakpoint with the active blocks and the resume and step controls in the debugger’s Threads tab. Japanese UI." loading="lazy"></a><figcaption>Paused at a breakpoint with a Guide sprite still visible. Threads shows the current blocks. Step and Resume are at the bottom (Japanese UI).</figcaption></figure>
 <p>The compiler converts blocks to JavaScript before running them to speed up the project. Compiled threads can pause at breakpoints, but you can’t step through them or see the stack of blocks being executed. To inspect individual blocks, follow the compiler notice in the debugger, disable the compiler and start the project again. A breakpoint added during a compiled run takes effect on the next start. To remove the breakpoint, right-click the same block and choose "Remove Breakpoint from This Block".</p>
-<p>Use Logs to inspect messages written by the debugger's log, warning and error blocks, and Performance to see frames per second and clone counts. Inspect project values in the sprite or Stage <a href="../sprites/index.en.html#variable-pane">Variables view</a>. A pause affects the project's runtime, including a running <a href="../editor-guide/index.en.html#editing">guided lesson</a>.</p>
+<p>Use Logs to inspect messages written by the debugger's log, warning and error blocks, and Performance to see frames per second and clone counts. When there are logs you have not seen, a dot appears on "Panels" and on "Debugger" inside it. While the Run view is shown, "Open run view" in the menu bar also turns into a gray "Open debugger" button. Press it to open the logs. Inspect project values in the sprite or Stage <a href="../sprites/index.en.html#variable-pane">Variables view</a>. A pause affects the project's runtime, including a running <a href="../editor-guide/index.en.html#editing">guided lesson</a>.</p>
 <p>Use the debugger to see what a running script is doing. To check whether a change still produces the same expected result, run a <a href="../testing/index.en.html">project test</a>.</p>
 
 </section>
@@ -252,7 +251,7 @@
 </ul>
 <p>Choose “Show in the drawer”, “Show in a tab” or “Show in a separate window”. To close the view, choose “Do not show”. A check mark shows the current place.</p>
 <p>When you close the tab of the sprite list, project folder, Git history or AI agents, the view returns to the left drawer. It also returns there when you reopen the editor.</p>
-<figure class="guide-detail"><a href="../images/en/panel-menu.png"><img src="../images/en/panel-menu.png" width="700" height="425" alt="The Panels menu with Variable list open, listing the drawer, a tab, a separate window and Do not show." loading="lazy"></a><figcaption>“Panels” → “Variable list”.</figcaption></figure>
+<figure class="guide-detail"><a href="../images/en/panel-menu.png"><img src="../images/en/panel-menu.png" width="700" height="425" alt="The Panels menu with Debugger open, listing the drawer, a tab, a separate window and Do not show." loading="lazy"></a><figcaption>“Panels” → “Debugger”.</figcaption></figure>
 </section>
 <nav class="pager" aria-label="Previous and next pages">
 <a class="prev" href="../open/index.en.html"><small>Previous</small>1. Open projects and prepare extensions</a>
