@@ -1,6 +1,6 @@
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {checkBuild, checkIndexes, comparePages, impact, parsePage, same} from './checks.ts';
+import {checkBuild, checkIndexes, comparedImages, comparePages, impact, parsePage, same} from './checks.ts';
 import {courseUnits, digest, features, format, indexFiles, json, matrixDir, prefix, read, requireIds, save, snapshot, unique} from './lib.ts';
 
 const args = process.argv.slice(2);
@@ -147,6 +147,8 @@ const images = [...imageSet].sort().map(file => {
     return {file, sha256: hash, revision, status};
 });
 const {editor, published, catalog} = sources;
+const compared = comparedImages(images, published.siteRevision, capture.revisionComparisons ?? []);
+for (const image of images) if (compared.has(image.file)) image.status = 'compared';
 if (published.siteRevision !== editor.revision || published.guiRevision !== editor.guiRevision)
     warnings.push('固定版と公開版の差分を確認');
 if (catalog.extensions.some(e => !e.onDashboard)) warnings.push('カタログとダッシュボードに差分');
@@ -158,7 +160,8 @@ const summary = {
     specialistUnits: units.length - introduction.length, introLinked: sections.filter(s => s.lessons.some(u => u.startsWith('intro/'))).length,
     legacyUnits: units.filter(u => u.legacy).length, packages: packages.length, integrations: connections.length,
     addons: sources.addons.length, extensions: catalog.extensions.length, images: images.length,
-    currentImages: images.filter(x => x.status === 'matched').length, unknownImages: images.filter(x => x.status === 'unknown').length,
+    currentImages: images.filter(x => x.status === 'matched').length, comparedImages: compared.size,
+    reviewImages: images.filter(x => x.status === 'review').length, unknownImages: images.filter(x => x.status === 'unknown').length,
     build, warnings
 };
 const matrix = {summary, sourcesDigest: digest(snapshot), editorRevision: editor.revision, publishedRevision: published.siteRevision,
@@ -172,7 +175,9 @@ const report = [
     '- 固定 GUI ' + editor.guiRevision + ' ・ アドオン ' + summary.addons + ' 件 ・ カタログ ' + summary.extensions + ' 件（' + catalog.generatedAt + '）',
     '- 入門 ' + summary.introduction + ' 単元から ' + summary.sections + ' 節中 ' + summary.introLinked + ' 節に直接参照あり。専門 ' + summary.specialists + ' 講座 ' + summary.specialistUnits + ' 単元を収録。',
     '- 旧ガイド参照 ' + summary.legacyUnits + ' 単元。章全体へのリンクと旧ガイドへのリンクは個別の節への参照に数えません。',
-    '- 本編の掲載画像 ' + summary.images + ' 件中、公開版と撮影時のハッシュを照合できた画像 ' + summary.currentImages + ' 件、版不明 ' + summary.unknownImages + ' 件。ほかの画像は撮影版の再確認が必要です。',
+    '- 本編の掲載画像 ' + summary.images + ' 件。撮影版と画像ハッシュの一致 ' + summary.currentImages +
+        ' 件、撮影後の変更箇所を照合済み ' + summary.comparedImages + ' 件、別版の例など要確認 ' + summary.reviewImages +
+        ' 件、版不明 ' + summary.unknownImages + ' 件。[撮影・比較記録](../images/capture.json)',
     '', '## 再確認する箇所', '', ...(warnings.length ? warnings.map(w => '- ' + w) : ['構造上の警告はありません。']),
     '', '## 固定パッケージからの逆引き', '',
     '公開口を Plus Editor からの直接参照、別パッケージからの参照、対象外の画像・スタイル・JSON、要確認に分けます。型の参照も含みます。',

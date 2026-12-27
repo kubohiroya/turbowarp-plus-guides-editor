@@ -3,7 +3,7 @@
 sb3-toolchain build standard-extension-build
 document-data documents/#documents document-views,source-documents,view-metadata
 document-data library extension
-document-editor documents/#asset-preview block-preview
+document-editor documents/#documents block-preview
 document-editor documents/#documents document,focus-document,hat-entry
 document-editor documents/#vscode vscode,workspace-patch
 document-editor integration client,dialog-window,host,provider-bootstrap,root-shape,schema
@@ -27,8 +27,8 @@ code-views blocks/#palette-order palette-category-reorder
 code-views blocks/#palette-search palette-category-search
 code-views sprites/#functions procedure-editor
 code-views blocks/#script-selection script-selection
-code-views sprites/#sprite-tabs target-combobox
-code-views sprites/#variable-pane variable-references
+code-views workspace/#multi-edit-view target-combobox
+code-views workspace/#multi-edit-view variable-references
 code-views blocks/#arrange workspace-tidy
 fonts sprites/#web-fonts .,paint-fonts-button
 git github/#release github-publication-host
@@ -43,7 +43,7 @@ project-model library .
 test testing/#isolation test-frame
 test testing/#run test-run-view
 test library .
-workbench github/#release asset-publication
+workbench save/#publish-assets asset-publication
 workbench save/#rename browser-tab-title,project-title
 workbench blocks/#duplicate-code duplicate-code
 workbench open/#start new-project

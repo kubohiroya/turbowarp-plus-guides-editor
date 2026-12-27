@@ -20,15 +20,18 @@ screen pair-programming pair-programming toolbar,accounts
 screen code-menu workbench code-menu
 screen data-inspector structured-data extension,core
 screen data-inspector algorithm-trace history,trace
+screen data-inspector sprite-panes operation-history
 screen panel-menu workbench panel-menu
 sprites sprite-drawer,sprite-tabs workbench drawer-views,sprite-tabs
 sprites functions sprite-panes sprite-function-pane
 sprites functions named-functions composition
+sprites functions code-views procedure-editor
 sprites call-graph sprite-panes message-call-graph
 sprites media-panes,backdrop sprite-panes sprite-asset-pane
 sprites variable-pane sprite-panes project-variable-matrix,editor-variable-details
 sprites messages sprite-panes sprite-message-pane
 sprites messages project-model project-messages
+sprites messages workbench sprite-tabs
 sprites variable-merge code-views variable-merge
 sprites variable-pane project-model sprite-variable-edit
 sprites variable-panel workbench variable-panel
@@ -63,6 +66,8 @@ documents forms extension-data-editor editor-block-host,fixed-fields
 documents forms named-data registry
 documents documents,vscode document-editor document-sources,focus-document
 documents documents document-source protocol
+documents documents document-data document-views,source-documents,view-metadata
+documents documents document-editor block-preview
 documents documents structured-data document-tree
 documents yaml-tabs document-editor yaml-host,yaml-ui
 documents yaml-tabs yaml-json codec
@@ -135,7 +140,7 @@ save publish-assets git pages-asset-publication
 save running-stage-options workbench project-properties
 git browser-folder-backup project-folder browser-projects,browser-project-details
 git merge-plan,merge-plan-share git merge-plan
-github save-and-commit git save-commit-workflows
+github save-and-commit git save-commit-workflows,commit-publication,project-publication
 stage screen-recording,record-link recorder recorder,options,gif
 editor-guide tour-link guide tour-script,tour
 open compare-link git project-comparison-link

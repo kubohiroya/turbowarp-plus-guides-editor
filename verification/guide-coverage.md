@@ -1,5 +1,34 @@
 # 機能ガイドと講座の検証記録
 
+## 2026-12-27 の再照合
+
+[Issue #5](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/5) と [Issue #6](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/6) の確認記録です。下記はローカルでの検証結果です。[PR #146](https://github.com/kubohiroya/turbowarp-plus-guides-editor/pull/146) までの公開結果と区別します。
+
+### 監査の範囲
+
+| 項目 | 確認したこと | 残る確認 |
+|---|---|---|
+| 固定版と上流 | [Editor b87b84a6](https://github.com/kubohiroya/turbowarp-plus-editor/tree/b87b84a6b630238179ffb352c95c9225ffd8d2d8) と配布時のビルド情報、GUI 6063aea1、36パッケージを照合。変更は Git 0.40.0 → 0.40.1。上流の再検査で差分と取得失敗はともに0件 | 今回のガイドのPR・CIと公開照合 |
+| 索引と教材 | GUIの81アドオン、既定で有効な21件、カタログの48項目を日英で照合。専門16講座151単元のうち15講座の固定先を更新。単元IDと題名は同じ。バイブコーディング講座の15単元の参照を現行ガイドへ変更 | 次回の講座更新時に固定先と配布物を再照合する |
+| 公開APIとテスト | 332の公開口のうち直接参照146、別パッケージ経由63、対象外の素材等24、個別に分類した候補99。全153節にテスト候補と教材からの参照。入門から144節、残る9節は関数・ペア講座から参照 | 99件の分類は実際の利用可否やテスト成功を保証しない。各ホストでの操作と翻訳の意味は個別に確認する |
+| 日英の本文と図版 | 30ページと入門72単元のブラウザー検査、リンク・画像検査、73作品の生成記録の検査が成功 | 開発版の高さ比較、紙芝居拡張4.0.13、GitHub画面の3点は別版の例として維持 |
+| 監査の自動化 | 固定入力での検査と上流照合を分離。週次・手動・更新通知に加え、ガイドや参照を変更したPRでブラウザー検査を実行する設定を追加 | GitHub上の今回のPRで検査が動くことを確認する |
+
+### 説明と根拠
+
+- [Git 0.40.1 の変更](https://github.com/kubohiroya/turbowarp-plus-editor-git/compare/v0.40.0...v0.40.1)は「保存してコミット」の完了後に開くPRフォームに限定されます。[12章](../docs/features/github/#save-and-commit)にブラウザー承認の再開とDesktopのキュー登録の違いを追記しました。12.8の画像は「ローカル Git」の別画面です。[エディター本体の変更](https://github.com/kubohiroya/turbowarp-plus-editor/compare/f2ffd90266264467be3e2f7cb514c75ff03fe8b7...b87b84a6b630238179ffb352c95c9225ffd8d2d8)も確認し、前回撮影した149点は画像を変更せず、差分確認として記録しました。今回の版での再撮影は0点です。
+- [第5章](../docs/features/workspace/#multi-edit-view)のDesktop開発版の説明を、[対象切り替えと同名変数・リストのテスト](https://github.com/kubohiroya/turbowarp-plus-editor/blob/b87b84a6b630238179ffb352c95c9225ffd8d2d8/test/stage3/check-desktop.ts)と照合しました。Web版と区別し、前面ウィンドウでの選択とスコープ表示を追記しました。Desktop実機での再実行はしていません。
+- [第3章の素材編集](../docs/features/sprites/#media-panes)は、[エディターの接続](https://github.com/kubohiroya/turbowarp-plus-editor/blob/b87b84a6b630238179ffb352c95c9225ffd8d2d8/scripts/site/connect-asset-edits.cts)と[素材編集の処理](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/e7e74706f814f31d74a782d1c1b23a3bffe518c7/src/asset-edit-session.ts)を確認しました。手元で2体の模擬スプライトを使い、編集中の切り替え、前の変換結果の破棄、録音元の保持と削除、取り消し履歴の確定を検査しました。パッケージに同名の自動テストがないため、変更時の照合候補として残しました。
+- [Web起動設定のテスト](https://github.com/kubohiroya/turbowarp-plus-editor/blob/b87b84a6b630238179ffb352c95c9225ffd8d2d8/test/extension-loader.test.ts#L130)ではGit復元が既定で有効です。旧計画の「既定OFF」は現行版には適用しません。外部変更と未保存編集の扱い、テスト用VMと拡張の外部通信、JUnit出力APIの区別も説明済みです。実アカウント2件の送信・失効と外部AIサービスは未実施です。
+
+### 講座間の依存と切り戻し
+
+[バイブコーディング講座 #68](https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/issues/68) の修正は、15単元と関連資料の38か所から5種類の公開先に直接到達できることを確認しました。テスト31件、Web表示、15単元の見出し位置が成功し、生成した講座を `--preview` で読み込むと旧参照0単元、監査警告0件です。[PR #69](https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/pull/69) の[マージコミット](https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/commit/f714c9f745028faac324ca3a8a897bdf9c1c4cde)から参照先を再収集し、固定版の表でも旧参照0単元を確認しました。切り戻すときは先にエディター講座の固定版・ガイド・対応表・検査を一緒に戻し、必要なら専門講座の参照を元に戻して再生成します。
+
+---
+
+## 旧版の検証記録
+
 [親 Issue #5](https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/5) と [子 Issue #6](https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/6) に関する検証結果です。手順は[監査ガイド](../docs/guide-audit.md)、各節の根拠は[対応表](../docs/features/feature-map/matrix-audit.md)にあります。
 
 ## 何を照合したか

@@ -189,7 +189,9 @@ git config --local user.email "you@example.com"</code></pre>
 <ol><li>「保存して変更を確認」を押します。作品を保存し、コミットするファイルの一覧を表示します。</li><li>「<a class="term" data-glossary href="../../glossary.html#term-commit-message" title="索引：コミットメッセージ">コミットメッセージ</a>」を書き、「コミットする」を押します。</li></ol>
 <p>結果は画面の下に残ります。失敗したものは「再試行」でやり直せます。<a class="term" data-glossary href="../../glossary.html#term-readme" title="索引：README">README</a>など作品以外のファイルは対象外なので、「ローカル Git」でコミットします。</p>
 <p>コミットが済むと「<a class="term" data-glossary href="../../glossary.html#term-pull-request" title="索引：PR（プルリクエスト）">PR</a> を作成・確認」も選べます。GitHubへの接続が対応していれば、PRの内容、関連する<a class="term" data-glossary href="../../glossary.html#term-issue" title="索引：Issue">Issue</a>、重ねる親PR、「<a class="term" data-glossary href="../../glossary.html#term-ci" title="索引：CI（シーアイ）">CI</a> と<a class="term" data-glossary href="../../glossary.html#term-review" title="索引：レビュー">レビュー</a>完了後に<a class="term" data-glossary href="../../glossary.html#term-merge" title="索引：マージ">マージ</a>する」かどうかを決めて登録できます。通常の手順は<a href="#pull-request">12.8</a>を参照してください。</p>
-<p>登録するには「ブラウザーで確認して承認…」を押します。別の画面が開くので、送る内容を確かめてGitHubで承認します。承認するまで、<a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>・PR・Issueは作られません。画面が開かないときは、ブラウザーのポップアップの制限を確かめます。途中で閉じても、結果の「PR を作成・確認」から開き直せます。</p>
+<p>まず、変更を取り込む先を「ベース<a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>」で確かめ、「PR タイトル」と「PR 本文」を入力します。関連するIssueを指定できる場合、マージ後にそのIssueを閉じるかどうかも選べます。Issueを閉じる設定と、PRをマージする設定は別々です。</p>
+<p>「ブラウザーで確認して承認…」と表示されたら、そのボタンを押します。別の画面が開くので、送る内容を確かめてGitHubで承認します。承認するまで、ブランチ・PR・Issueは作られません。画面が開かないときは、ブラウザーのポップアップの制限を確かめます。途中で閉じても、結果の「PR を作成・確認」から開き直せます。「ブラウザーで承認を再開…」が表示されたら、そこから続けます。</p>
+<p>「PR をキューに登録」と表示されたら、送信先と内容を確かめてから押します。<a class="term" data-glossary href="../../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a>版で確認画面が開いたら、内容を確認して承認します。登録後は、画面に並ぶ「送信」と「PR」の進み具合を確認します。</p>
 </section>
 
 <section id="push">

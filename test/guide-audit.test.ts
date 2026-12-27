@@ -4,7 +4,7 @@ import {mkdtempSync, mkdirSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {checkLinks} from '../scripts/check-guide-links.ts';
-import {checkBuild, checkIndexes, comparePages, impact, parsePage} from '../scripts/audit/checks.ts';
+import {checkBuild, checkIndexes, comparedImages, comparePages, impact, parsePage} from '../scripts/audit/checks.ts';
 import {courseUnits, guideRefs, json, matrixDir, read, sha, siteBuildReferences, snapshot} from '../scripts/audit/lib.ts';
 
 test('build evidence includes generated imports and optional entries, separately from site imports', () => {
@@ -79,6 +79,8 @@ test('compare the catalog, add-on defaults and pinned GUI using fixed input', ()
     assert.throws(() => checkIndexes(html.replaceAll(s.editor.revision, '0'.repeat(40)), s, 'ja'), /source revision/);
     assert.throws(() => checkIndexes(html.replaceAll('github.com/kubohiroya/scratch-gui/tree/', 'example.invalid/scratch-gui/tree/'), s, 'ja'), /source revision/);
     assert.throws(() => checkIndexes(html, {...s, defaultAddons: []}, 'ja'), /defaults/);
+    assert.throws(() => checkIndexes(html.replace(s.catalog.generatedAt, '2000-01-01'), s, 'ja'), /catalog source/);
+    assert.throws(() => checkIndexes(html.replace(s.catalog.url, 'https://example.invalid/'), s, 'ja'), /catalog source/);
     const bad = structuredClone(s);
     bad.catalog.extensions[0].version = '0-bad';
     assert.throws(() => checkIndexes(html, bad, 'ja'), /catalog entry/);
@@ -125,9 +127,39 @@ test('only a changed dependency contributes its affected pages, tests, images an
     const before = {packages:[{repo:'pair',version:'1'}, {repo:'guide',version:'1'}]};
     const after = structuredClone(before);
     after.packages[0].version = '2';
-    const matrix = {sections:[{key:'pair/#start', images:['pair.png'], lessons:['intro/one'],
+    const matrix = {inventories:[], sections:[{key:'pair/#start', images:['pair.png'], lessons:['intro/one'],
         evidence:[{package:'pair', tests:['roles.test.js']}, {package:'guide', tests:['other.test.js']}]}]};
     assert.deepEqual(impact(before, before, matrix).packages, []);
     assert.deepEqual(impact(before, after, matrix).packages, [{repo:'pair', before:'1', after:'2',
-        sections:['pair/#start'], lessons:['intro/one'], images:['pair.png'], tests:['roles.test.js']}]);
+        sections:['pair/#start'], reviewOnly:[], lessons:['intro/one'], images:['pair.png'], tests:['roles.test.js']}]);
+});
+
+test('API review destinations affect lessons and images without borrowing another package’s tests', () => {
+    const before = {packages:[{repo:'views',version:'1'}]};
+    const other = {package:'other', tests:['unrelated.test.ts']};
+    const matrix = {
+        inventories:[{repo:'views',review:[{destination:'library'}, {destination:'sprites/#tabs'},
+            {destination:'sprites/#tabs'}, {destination:'sprites/#code'}]}],
+        sections:[
+            {key:'sprites/#code', evidence:[{package:'views', tests:['code.test.ts']}], lessons:['intro/1'], images:[]},
+            {key:'sprites/#tabs', evidence:[other], lessons:['intro/1','intro/2'], images:['tabs.png']},
+            {key:'sprites/#other', evidence:[other], lessons:['intro/3'], images:['other.png']}
+        ]
+    };
+    assert.deepEqual(impact(before, {packages:[]}, matrix).packages, [{
+        repo:'views', before:'1', after:null, sections:['sprites/#code','sprites/#tabs'], reviewOnly:['sprites/#tabs'],
+        lessons:['intro/1','intro/2'], images:['tabs.png'], tests:['code.test.ts']
+    }]);
+});
+
+test('source comparisons only cover the reviewed revision pair and exact image batch', () => {
+    const a = {file:'a.png', sha256:sha('a'), revision:'old', status:'review'};
+    const b = {...a, file:'b.png', sha256:sha('b')};
+    const reviews = [{from:'old', to:'new', imagesSha256:sha(JSON.stringify([[a.file,a.sha256],[b.file,b.sha256]]))}];
+    assert.deepEqual([...comparedImages([b,a], 'new', reviews)], ['a.png','b.png']);
+    assert.equal(comparedImages([a,b], 'later', reviews).size, 0);
+    assert.equal(comparedImages([a,{...b, sha256:sha('edited')}], 'new', reviews).size, 0);
+    assert.equal(comparedImages([a,{...b, revision:'another'}], 'new', reviews).size, 0);
+    assert.equal(comparedImages([a], 'new', reviews).size, 0);
+    assert.equal(comparedImages([a,{...b, status:'matched'}], 'new', reviews).size, 0);
 });
