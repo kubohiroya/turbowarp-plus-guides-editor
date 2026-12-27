@@ -85,9 +85,9 @@ try {
     editor.search = new URLSearchParams({lang: 'ja', autoplay: '1', screen: 'editor', project_url: project.href});
     await start();
     await page.locator('.blocklyBlockCanvas [data-id="swap"]').first().waitFor();
-    await page.locator('[class*="menu-bar_menu-bar-item"]').filter({has: page.locator('.tw-code-menu__icon')}).click();
+    await page.locator('[class*="menu-bar_menu-bar-item"]').filter({hasText: /^パネル$/}).click();
     await page.locator('button').filter({hasText: 'データ構造の観察'}).first().click();
-    await page.getByRole('button', {name: 'タブで表示', exact: true}).click();
+    await page.getByRole('menuitemradio', {name: 'タブで表示', exact: true}).click();
     await choose('Moko');
     await control('name').fill('numbers');
     await rejectStart();
@@ -106,7 +106,7 @@ try {
     await advance(8);
     await prompt(2);
     await control('stage').check();
-    await page.locator('.plus-tutorial-toolbar > button').click();
+    await page.locator('.plus-tutorial-toolbar:visible').getByRole('button', {name: 'ステージ', exact: true}).click();
     await page.locator('.plus-tutorial-chat [role="log"]').waitFor({state: 'hidden'});
     await prompt(2);
     assert.ok(await control('next').isDisabled());
@@ -115,7 +115,7 @@ try {
     await perform(2, 'prev');
     assert.deepEqual(await array(), [3, 1, 2]);
     await control('stage').uncheck();
-    await page.locator('.plus-tutorial-toolbar > button').click();
+    await page.locator('.plus-tutorial-toolbar:visible').getByRole('button', {name: '会話に戻る', exact: true}).click();
     await advance(9);
     await advance(10);
     await perform(3, 'end');
