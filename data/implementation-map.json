@@ -193,5 +193,19 @@
     "package": "turbowarp-plus-editor-recorder",
     "symbol": "attachRecorder",
     "integration": "site/plus-integration.ts"
+  },
+  {
+    "section": "screen/#panel-menu",
+    "package": "turbowarp-plus-editor-workbench",
+    "entrypoint": "panel-menu",
+    "symbol": "renderPanelMenu",
+    "integration": "site/gui-integration/index.ts"
+  },
+  {
+    "section": "sprites/#variable-panel",
+    "package": "turbowarp-plus-editor-workbench",
+    "entrypoint": "variable-panel",
+    "symbol": "connectVariablePanel",
+    "integration": "site/plus-integration.ts"
   }
 ]

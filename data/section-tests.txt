@@ -1,6 +1,7 @@
 # Chapter, HTML IDs, package (short name), related test files (without suffix).
 open start,loading workbench project-startup,project-load-progress
 open loading app-shell app-shell
+open loading workbench stale-page
 open extensions title-menu extension-cache-dialog
 open extensions,review extension-security-dialog catalog-library,decisions
 open review,retry,extensions extension-loader authorization,cache-policy,cached-source,catalog-trust,fetch-retry
@@ -18,6 +19,8 @@ screen debugger workbench debugger-panel,debugger-breakpoints
 screen pair-programming pair-programming toolbar,accounts
 screen code-menu workbench code-menu
 screen data-inspector structured-data extension,core
+screen data-inspector algorithm-trace history,trace
+screen panel-menu workbench panel-menu
 sprites sprite-drawer,sprite-tabs workbench drawer-views,sprite-tabs
 sprites functions sprite-panes sprite-function-pane
 sprites functions named-functions composition
@@ -28,6 +31,7 @@ sprites messages sprite-panes sprite-message-pane
 sprites messages project-model project-messages
 sprites variable-merge code-views variable-merge
 sprites variable-pane project-model sprite-variable-edit
+sprites variable-panel workbench variable-panel
 sprites web-fonts fonts web-font-fallbacks
 stage stage-open workbench stage-launcher,stage-surface
 stage stage-controls workbench stage-controls
@@ -122,6 +126,7 @@ sprites pure-functions code-views function-purity
 sprites actor-switch sprite-panes editor-clone-pagination,sprite-clone-inspector
 stage stage-settings,device-preview,stage-size-blocks workbench stage-settings
 blocks palette-groups code-views block-palette-editor,palette-layout
+blocks palette-groups workbench palette-panel
 blocks minimap-menu code-views workspace-overview
 blocks script-lock code-views script-lock
 screen delete-unused code-views workspace-tidy
