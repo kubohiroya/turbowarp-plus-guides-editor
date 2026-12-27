@@ -23,13 +23,13 @@ npm run check:dsl
 
 ## 実アカウントや実機を使わない検査
 
-`npm run audit:hosts` で[模擬テスト](../test/guide-hosts.test.mjs)だけを実行できます。通常の PR と main の Course CI、週次・手動・更新通知の Guide source audit は `audit:all` 経由で同じ検査を行います。各テストの名前と成否、最後に成功・失敗の件数が表示されます。失敗すると終了コードは0以外になります。
+`npm run audit:hosts` で[模擬テスト](https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/main/test/guide-hosts.test.mjs)だけを実行できます。通常の PR と main の Course CI、週次・手動・更新通知の Guide source audit は `audit:all` 経由で同じ検査を行います。各テストの名前と成否、最後に成功・失敗の件数が表示されます。失敗すると終了コードは0以外になります。
 
 - 認証とペア作業には配布パッケージを使い、Desktop の接続窓口、Web の認証サーバーの応答、作業フォルダと履歴保存先をメモリ上で再現します。確認するのは送信前の権限・送信者の選択や、接続先からの応答に対する処理です。Git 操作や GitHub への送信は行いません。
 - AI エージェントは React でメニューを生成し、ボタンの操作でどの URL やアプリ ID が渡されるかを記録します。新規タブを開く処理と Desktop アプリの起動処理はテスト用に置き換えます。
 - Node.js 26 の権限制限で、この検査にはリポジトリの読み取りだけを許可します。ネットワーク、子プロセス、ファイル書き込みを許可しません。依存パッケージの導入は検査の前に別途行います。
 - 固定入力を更新したら、`data/guide-sources.json` の auth、pair-programming、workbench の版を確認します。変更分だけ `npm install --save-dev --save-exact --ignore-scripts` に対象パッケージ名と版を指定して更新し、ロックファイルを含めて確認します。監査対象とインストールした版が違うと検査が失敗します。
-- [検証記録](../verification/guide-coverage.md)に模擬できる範囲と実環境で確認する範囲を分けて記載します。特に送信中の中断後は、GitHub が既に変更を受け取っている可能性があります。
+- [検証記録](https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/main/verification/guide-coverage.md)に模擬できる範囲と実環境で確認する範囲を分けて記載します。特に送信中の中断後は、GitHub が既に変更を受け取っている可能性があります。
 
 ## 固定入力を更新する
 
@@ -50,7 +50,7 @@ node scripts/audit/matrix.ts --against .tmp/next.json
 
 - 正本はこのリポジトリの `docs/features/` です。Plus Editor 側の旧ページは過去のリンクを維持し、同じ言語・章・節の正本を案内します。講座の題名は DSL 4 の `variables.title`、参照は各単元の `.presentation.json` から取得します。章全体への参照、旧版への参照、個別節への直接参照は分けます。
 - `data/section-tests.txt` の各行は章、節ID、パッケージ略称、関連するテストのファイル名です。複数の節やファイルはカンマで区切ります。`data/implementation-map.json` は接続ファイル、公開口、シンボルを人が対応付けたものです。PR #4 の候補を現行版に照合し、二つのペア接続を第15章に対応付けています。
-- `data/guide-sources.json` の `packages` は npm の直下に固定された同一所有者のパッケージです。`direct` は Plus Editor の直接依存、`listedInBuild` は公開ビルドの配布一覧への同版の掲載を表します。`exports` は公開サブパス、`imports` は site 内の静的な参照候補、`tests` は固定タグのテストファイルです。実行結果は[検証記録](../verification/guide-coverage.md)で区別します。
+- `data/guide-sources.json` の `packages` は npm の直下に固定された同一所有者のパッケージです。`direct` は Plus Editor の直接依存、`listedInBuild` は公開ビルドの配布一覧への同版の掲載を表します。`exports` は公開サブパス、`imports` は site 内の静的な参照候補、`tests` は固定タグのテストファイルです。実行結果は[検証記録](https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/main/verification/guide-coverage.md)で区別します。
 - `matrix.json` の `sections` から関連する単元、画像、テスト候補、接続シンボルを引けます。`units` は単元ごとの参照、`inventories` はパッケージごとの対応です。`noDirectImport` は直接参照が見つからない公開口です。内部用のAPIも含むため、利用可能な操作や説明漏れの件数には加えません。
 - `indirect` は別の機能パッケージの src 内で参照が見つかった公開口、`excluded` は単独の操作と数えないCSS・SVG・JSONです。残りの `review` は `data/api-review.txt` で説明の候補節、ホスト連携、ビルド、ライブラリのいずれかに振り分けます。新しい公開口は要分類として報告します。相対パスでの内部参照や動的に組み立てたパスはこの方法では判定できません。
 - `editor.buildReferences` は Plus Editor の `scripts/site` にパッケージ名や公開サブパスが文字列で現れる箇所を記録します。対応表では `review` の該当項目から固定版の行を開けます。ビルド時に挿入する参照や任意の依存の確認も含むため、実際に読み込まれるか、利用者が操作できるかは別途確認します。
