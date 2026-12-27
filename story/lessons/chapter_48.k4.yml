@@ -90,7 +90,7 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: tutorial.references
-        text: アカウントや許可がない場合は、認証せずに機能ガイドで手順を確認しよう。
+        text: アカウントや許可がなければ、ここでは認証しないでね。機能ガイドの「GitHubと同期する」から、Git講座の「一人二役」で送る人と受け取る人の両方を試せるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -113,7 +113,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: GitHub側の設定と、エディターの接続情報を見るといいよ。この章は、認証しなくても手順を読めるからね。
+        text: GitHubの設定とエディターの接続情報を見よう。Desktopのデバイスコードは、接続を許可するための短いコードだよ。自分のエディターに出たものだけをGitHubに入力してね。承認待ちで画面が開かなければ、「認証画面が開かない場合」を見てね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

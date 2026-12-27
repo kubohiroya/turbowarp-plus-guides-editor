@@ -21,9 +21,9 @@
     },
     "warnings": []
   },
-  "sourcesDigest": "179fbc56fbd0453b72c3ae62e79f220605067ec7ab6b65faf4fa053eab8e8835",
-  "editorRevision": "b87b84a6b630238179ffb352c95c9225ffd8d2d8",
-  "publishedRevision": "b87b84a6b630238179ffb352c95c9225ffd8d2d8",
+  "sourcesDigest": "d31b5fe56838eceadf4370ba5dcdf5c9c3fe861ae129e4a8920ac481f7b1556f",
+  "editorRevision": "6b547d19b28e7d8aba2e6680b60143ca54f04753",
+  "publishedRevision": "6b547d19b28e7d8aba2e6680b60143ca54f04753",
   "specialistRevisions": [
     {
       "id": "functions",
@@ -31,7 +31,7 @@
     },
     {
       "id": "git",
-      "revision": "948f55576eb8ae6164bed896f51575680b645bb1"
+      "revision": "6c7d884f289629691aec4f45211c52f63239ee56"
     },
     {
       "id": "vibe-coding",
@@ -166,8 +166,8 @@
           "entry": ".",
           "destination": "screen/#data-inspector",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L155",
-            "scripts/site/webpack.config.cts#L157"
+            "scripts/site/webpack.config.cts#L158",
+            "scripts/site/webpack.config.cts#L160"
           ]
         },
         {
@@ -370,7 +370,7 @@
           "entry": "./webpack4",
           "destination": "build",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L462"
+            "scripts/site/webpack.config.cts#L440"
           ]
         }
       ],
@@ -378,10 +378,11 @@
     },
     {
       "repo": "turbowarp-extension-loader",
-      "revision": "97a23da3a17f2778e568c7b75893906eb68ed975",
-      "version": "0.19.7",
+      "revision": "1feae7e5a12852f346432e3386105e592cb6e854",
+      "version": "0.19.9",
       "listedInBuild": true,
       "sections": [
+        "open/#loading",
         "open/#extensions",
         "open/#review",
         "open/#retry",
@@ -400,6 +401,7 @@
         "./scratch-vm/catalog-settings",
         "./scratch-vm/extension-host",
         "./scratch-vm/project-size-gate",
+        "./scratch-vm/runtime",
         "./shared-project-archive"
       ],
       "noDirectImport": [
@@ -407,7 +409,6 @@
         "./project-authoring",
         "./project-catalog",
         "./project-codec",
-        "./scratch-vm/runtime",
         "./session-trust",
         "./webpack4"
       ],
@@ -416,12 +417,6 @@
           "entry": "./project-codec",
           "via": [
             "turbowarp-plus-editor-workbench",
-            "turbowarp-sb3-save-format"
-          ]
-        },
-        {
-          "entry": "./scratch-vm/runtime",
-          "via": [
             "turbowarp-sb3-save-format"
           ]
         }
@@ -450,11 +445,11 @@
           "buildReferences": [
             "scripts/site/build-extension-runtime.cts#L19",
             "scripts/site/build-plus-packager.cts#L34",
-            "scripts/site/webpack.config.cts#L460"
+            "scripts/site/webpack.config.cts#L438"
           ]
         }
       ],
-      "tests": 35
+      "tests": 38
     },
     {
       "repo": "turbowarp-extension-manifest",
@@ -699,8 +694,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-code-views",
-      "revision": "e7e74706f814f31d74a782d1c1b23a3bffe518c7",
-      "version": "0.45.0",
+      "revision": "9f11d8d34878b4a317766cb22b17651a4c25124f",
+      "version": "0.45.1",
       "listedInBuild": true,
       "sections": [
         "screen/#edit-menu",
@@ -709,6 +704,8 @@
         "screen/#delete-unused",
         "sprites/#functions",
         "sprites/#pure-functions",
+        "sprites/#media-panes",
+        "sprites/#backdrop",
         "sprites/#variable-merge",
         "workspace/#multi-edit-view",
         "blocks/#palette",
@@ -731,6 +728,7 @@
       ],
       "imports": [
         ".",
+        "./asset-edit-session",
         "./block-argument-text",
         "./block-number-input",
         "./block-text-width",
@@ -754,7 +752,6 @@
         "./variable-merge"
       ],
       "noDirectImport": [
-        "./asset-edit-session",
         "./code-extensions",
         "./detached-block-palette",
         "./dockview-unsaved",
@@ -783,13 +780,6 @@
         "./package.json"
       ],
       "review": [
-        {
-          "entry": "./asset-edit-session",
-          "destination": "sprites/#media-panes",
-          "buildReferences": [
-            "scripts/site/connect-asset-edits.cts#L3"
-          ]
-        },
         {
           "entry": "./code-extensions",
           "destination": "blocks/#palette-add-extension"
@@ -843,7 +833,7 @@
           "destination": "blocks/#arrange"
         }
       ],
-      "tests": 47
+      "tests": 48
     },
     {
       "repo": "turbowarp-plus-editor-document-editor",
@@ -939,7 +929,7 @@
           "entry": "./webpack4",
           "destination": "build",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L456"
+            "scripts/site/webpack.config.cts#L434"
           ]
         },
         {
@@ -958,14 +948,14 @@
         "sprites/#web-fonts"
       ],
       "imports": [
+        "./paint-fonts-button",
         "./styles.css",
         "./web-font-dialogs",
         "./web-fonts"
       ],
       "noDirectImport": [
         ".",
-        "./package.json",
-        "./paint-fonts-button"
+        "./package.json"
       ],
       "indirect": [],
       "excluded": [
@@ -975,21 +965,14 @@
         {
           "entry": ".",
           "destination": "sprites/#web-fonts"
-        },
-        {
-          "entry": "./paint-fonts-button",
-          "destination": "sprites/#web-fonts",
-          "buildReferences": [
-            "scripts/site/connect-paint-fonts-button.cts#L6"
-          ]
         }
       ],
       "tests": 3
     },
     {
       "repo": "turbowarp-plus-editor-git",
-      "revision": "061e4d0bfe2f550b750f0b7c03dcf1d57a958873",
-      "version": "0.40.1",
+      "revision": "44f36c2f8e967587dec7e461d5d31a21d9b0ae19",
+      "version": "0.40.2",
       "listedInBuild": true,
       "sections": [
         "open/#compare-link",
@@ -999,6 +982,7 @@
         "git/#local-git",
         "git/#block-diff",
         "git/#github-sync",
+        "git/#connection-methods",
         "git/#pull-request-review",
         "git/#send-review",
         "git/#merge-plan",
@@ -1360,8 +1344,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-script-transfer",
-      "revision": "32f9f2727b652982977f27d431cccc00fba62e92",
-      "version": "0.4.7",
+      "revision": "e5348022d96d6a126965b0ae2349144d89e312f3",
+      "version": "0.4.8",
       "listedInBuild": true,
       "sections": [
         "reuse/#transfer",
@@ -1378,7 +1362,7 @@
         "./package.json"
       ],
       "review": [],
-      "tests": 7
+      "tests": 8
     },
     {
       "repo": "turbowarp-plus-editor-sprite-panes",
@@ -1469,7 +1453,7 @@
           "entry": "./operation-history",
           "destination": "screen/#data-inspector",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L156"
+            "scripts/site/webpack.config.cts#L159"
           ]
         }
       ],
@@ -1525,7 +1509,7 @@
           "entry": ".",
           "destination": "library",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L281"
+            "scripts/site/webpack.config.cts#L284"
           ]
         },
         {
@@ -1572,8 +1556,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-workbench",
-      "revision": "555524aa22a26d28b6965a4f1e07976ed2c32ecb",
-      "version": "0.87.5",
+      "revision": "c78ceb11a2baed83d67d48628269d2566902ac24",
+      "version": "0.87.7",
       "listedInBuild": true,
       "sections": [
         "open/#start",
@@ -1594,6 +1578,7 @@
         "screen/#panel-menu",
         "sprites/#sprite-drawer",
         "sprites/#sprite-tabs",
+        "sprites/#media-panes",
         "sprites/#variable-panel",
         "sprites/#messages",
         "stage/#stage-open",
@@ -1612,6 +1597,7 @@
         "blocks/#minimap",
         "blocks/#duplicate-code",
         "search/#project-search",
+        "save/#save",
         "save/#project-properties",
         "save/#rename",
         "save/#running-stage-options",
@@ -1637,9 +1623,11 @@
         "./editor-tabs",
         "./editor.css",
         "./extension-file-menu",
+        "./gui-containers",
         "./ime-key",
         "./info-menu.css",
         "./layout-preference",
+        "./native-project-compression",
         "./palette-panel",
         "./panel-menu",
         "./popup-layout",
@@ -1671,6 +1659,7 @@
         "./project-tools",
         "./project-url",
         "./project-view",
+        "./renderer-readback",
         "./restart-indicator",
         "./sprite-layout-menu.css",
         "./sprite-tabs",
@@ -1729,7 +1718,7 @@
           "entry": "./panel-host",
           "destination": "integration",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L173"
+            "scripts/site/webpack.config.cts#L176"
           ]
         },
         {
@@ -1780,7 +1769,7 @@
           ]
         }
       ],
-      "tests": 107
+      "tests": 110
     },
     {
       "repo": "turbowarp-plus-editor-workspace-hub",
@@ -1807,7 +1796,7 @@
           "entry": "./hub-worker.js",
           "destination": "integration",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L228"
+            "scripts/site/webpack.config.cts#L231"
           ]
         }
       ],
@@ -1980,7 +1969,7 @@
           "entry": "./playback",
           "destination": "screen/#data-inspector",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L158"
+            "scripts/site/webpack.config.cts#L161"
           ]
         },
         {
@@ -2021,8 +2010,8 @@
           "entry": ".",
           "destination": "library",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L472",
-            "scripts/site/webpack.config.cts#L475"
+            "scripts/site/webpack.config.cts#L450",
+            "scripts/site/webpack.config.cts#L453"
           ]
         },
         {
@@ -2164,6 +2153,12 @@
           "tests": [
             "test/stale-page.browser.ts"
           ]
+        },
+        {
+          "package": "turbowarp-extension-loader",
+          "tests": [
+            "test/shared-project-archive.test.ts"
+          ]
         }
       ],
       "connections": []
@@ -2238,6 +2233,19 @@
         "intro/chapter_30"
       ],
       "evidence": [
+        {
+          "package": "turbowarp-extension-loader",
+          "tests": [
+            "test/shared-project-archive.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-extension-loader",
+          "tests": [
+            "test/scratch-vm/sandboxed-extension.test.ts",
+            "test/scratch-vm/legacy-replacement.test.ts"
+          ]
+        },
         {
           "package": "turbowarp-extension-security-dialog",
           "tests": [
@@ -2791,6 +2799,12 @@
             "test/drawer-views.test.ts",
             "test/sprite-tabs.test.ts"
           ]
+        },
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/gui-containers.test.ts"
+          ]
         }
       ],
       "connections": []
@@ -2898,6 +2912,18 @@
           "package": "turbowarp-plus-editor-sprite-panes",
           "tests": [
             "test/sprite-asset-pane.browser.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/asset-edit-session.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/gui-containers.test.ts"
           ]
         }
       ],
@@ -3042,6 +3068,12 @@
           "tests": [
             "test/sprite-asset-pane.browser.ts"
           ]
+        },
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/asset-edit-session.test.ts"
+          ]
         }
       ],
       "connections": []
@@ -3110,6 +3142,12 @@
           "tests": [
             "test/stage-launcher.test.ts",
             "test/stage-surface.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/renderer-readback.browser.ts"
           ]
         }
       ],
@@ -4170,6 +4208,12 @@
             "test/browser/integration.test.ts",
             "test/stage2/browser/integration.test.ts"
           ]
+        },
+        {
+          "package": "turbowarp-plus-editor-script-transfer",
+          "tests": [
+            "test/import-receipt.test.mjs"
+          ]
         }
       ],
       "connections": [
@@ -4217,6 +4261,13 @@
             "tests/dialog-model.test.ts",
             "tests/sb3-save-format.test.ts",
             "tests/writer.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/project-save-connection.test.ts",
+            "test/native-project-compression.test.ts"
           ]
         }
       ],
@@ -4667,6 +4718,12 @@
           "tests": [
             "test/remote-operations.test.js"
           ]
+        },
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/connection-settings.browser.js"
+          ]
         }
       ],
       "connections": []
@@ -4691,6 +4748,12 @@
           "package": "turbowarp-plus-editor-host",
           "tests": [
             "test/verify.test.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/connection-settings.browser.js"
           ]
         }
       ],
@@ -5041,6 +5104,12 @@
           "tests": [
             "test/remote-operations.test.js",
             "test/send-preview.test.js"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/connection-settings.browser.js"
           ]
         }
       ],

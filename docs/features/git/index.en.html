@@ -11,7 +11,7 @@
 <header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../index.en.html">Feature guide</a> › 11. Manage projects with project folders and Git · <a href="index.html" hreflang="ja" lang="ja">日本語</a></p>
-<p class="eyebrow">Feature guide 11/15 · Updated December 25, 2026</p>
+<p class="eyebrow">Feature guide 11/15 · Updated December 27, 2026</p>
 <h1>Manage projects with project folders and Git</h1>
 <p class="lead">Open and save a project folder unpacked with sb3-toolchain directly, without repacking it into an SB3, and check Git changes, diffs, and history inside the editor. You can compare public PRs without a connection. In an editor with a GitHub connection (a web build with a connection target set up, or a supported Desktop app), you can also sync and review private PRs.</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">Choose a Pura and Moko lesson (Japanese)</a></p>
 <nav class="topic-nav" aria-label="Feature guide topics">
@@ -160,6 +160,7 @@
 <section id="local-git">
 
 <h2>11.3 Check changes and history with local Git</h2>
+<p>In the <a href="https://kubohiroya.github.io/turbowarp-plus-guides-git/workshop.html#predict" hreflang="ja">Git history lab (in Japanese)</a>, predict how a commit will change the graph, then try it. In free practice, rewind and replay the steps. Rewinding only affects the simulation.</p>
 <p>A <a href="../save/index.en.html#restore-points">restore point</a> keeps a backup of your work when you save. In Git, "Restore This Version…" records the earlier contents as a new commit on the current branch. Stop the project and safeguard both unsaved and uncommitted changes first. The current web build enables local Git and version restoration by default. Both must be enabled at startup and the host must allow writes.</p>
 
 
@@ -214,6 +215,7 @@
 <section id="github-sync">
 
 <h2>11.5 Sync with GitHub (fetch, pull, push)</h2>
+<p>Try the <a href="https://kubohiroya.github.io/turbowarp-plus-guides-git/remote.html#predict" hreflang="ja">remote Git lab</a> or <a href="https://kubohiroya.github.io/turbowarp-plus-guides-git/remote.html#pair" hreflang="ja">play both roles</a> in the Japanese Git course. No GitHub account is needed. Compare Moko’s star count after fetch and after pull. The simulation runs in your browser. Rewinding it cannot undo a real push.</p>
 
 <p>Open "Connection Mode…" under "Set up Git" in "Git history" in the left drawer and choose the default connection method. The setting is stored in the browser, and you can change it even before opening a project or repository. A change applies from the next connection; the current session continues.</p>
 <p>Use "Connect to GitHub…" to sign in for each repository. Once a repository is linked, this option appears above the graph in "Git history" and on the first line of Local Git. Check the GitHub HTTPS URL for the selected repository’s remote, usually named <code>origin</code>, then sign in. A pull request (PR) review lets you give feedback on someone else’s changes. The editor asks for permission to submit a review when you send one. You can also check the connection or disconnect here. Once connected, you can use "Get latest information (fetch)" and "Apply incoming changes (pull)" at the upper right of the views from "Commit" to "Merge". Push from "Send to GitHub".</p>
@@ -253,7 +255,7 @@
 <ol>
 <li>On the GitHub App page your operator points you to, click "Install". Choose the account to install it on, and if your organization requires it, ask an administrator to approve.</li>
 <li>Under "Only select repositories", choose the repositories to use from the editor. Check the Contents permission for syncing, and also the Pull requests write permission for sending reviews.</li>
-<li>With "Connect to GitHub…" in Local Git, confirm the target repository and the permissions you need. On GitHub's authorization screen, check the App name and permissions. On Desktop, enter only the device code shown in your own editor.</li>
+<li>With "Connect to GitHub…" in Local Git, confirm the target repository and the permissions you need. On GitHub's authorization screen, check the App name and permissions. <p>If you use a GitHub App on Desktop, click “Open the GitHub authorization page” once. Enter only the device code shown in your own editor. While the button says “Waiting for GitHub…”, it is disabled. If the page did not open, expand “Page didn’t open?” and select “Open GitHub again”. The device code dialog closes automatically after approval.</p></li>
 <li>When you are done, disconnect in the editor. In GitHub's "Settings" → "Applications", you can revoke the installation under "Installed GitHub Apps" and the authorization under "Authorized GitHub Apps".</li>
 </ol>
 <p>When the App gets new permissions, approve them for the installation under "Installed GitHub Apps". The GitHub App token is held by the Cloudflare server or Desktop's main process. The editor's Git panel communicates using a short-lived proxy key limited to the target repository and operations. <a href="https://github.com/kubohiroya/hierarchidb/blob/main/packages/backend/bff/docs/github-app-setup.md">GitHub App setup for connection operators</a></p>
