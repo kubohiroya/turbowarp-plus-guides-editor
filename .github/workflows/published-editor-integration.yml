@@ -31,7 +31,7 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npx --no-install playwright install --with-deps chromium
+      - run: npx --no-install playwright install --with-deps --only-shell chromium
       - name: Test normal speech and conversation history
         run: node test/chat-figures.browser.mjs
       - name: Test free layout practice, retry and cancellation

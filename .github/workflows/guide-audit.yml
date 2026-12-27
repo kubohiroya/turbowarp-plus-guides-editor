@@ -28,5 +28,5 @@ jobs:
       - name: Check the guide with headless Chromium on manual runs
         if: github.event_name == 'workflow_dispatch'
         run: |
-          npx --no-install playwright install --with-deps chromium
+          npx --no-install playwright install --with-deps --only-shell chromium
           npm run audit:browser
