@@ -1,18 +1,18 @@
 {
   "summary": {
-    "sections": 153,
+    "sections": 154,
     "introduction": 72,
-    "specialists": 16,
-    "specialistUnits": 151,
-    "introLinked": 144,
+    "specialists": 17,
+    "specialistUnits": 161,
+    "introLinked": 145,
     "legacyUnits": 0,
     "packages": 36,
     "integrations": 30,
     "addons": 81,
     "extensions": 48,
-    "images": 152,
-    "currentImages": 0,
-    "comparedImages": 149,
+    "images": 154,
+    "currentImages": 6,
+    "comparedImages": 145,
     "reviewImages": 3,
     "unknownImages": 0,
     "build": {
@@ -21,9 +21,9 @@
     },
     "warnings": []
   },
-  "sourcesDigest": "672204778c514747828d97715ae5367977932c2575a6ad58bd2d69c1f81db397",
-  "editorRevision": "1cc60fec14211e7dddde69f867aaff67bc21a0f3",
-  "publishedRevision": "1cc60fec14211e7dddde69f867aaff67bc21a0f3",
+  "sourcesDigest": "43f8567a88f16f9373703e03a213a59f754c8bd45c8afdfa983c182b5b191cf6",
+  "editorRevision": "cfeda118ae755ae56ef50904a793f1931a222805",
+  "publishedRevision": "cfeda118ae755ae56ef50904a793f1931a222805",
   "specialistRevisions": [
     {
       "id": "functions",
@@ -32,6 +32,10 @@
     {
       "id": "git",
       "revision": "8527c7d28eff60ba3571f3f107d3c90a398d33ae"
+    },
+    {
+      "id": "github",
+      "revision": "e656ddb20cebd18eb719a9015797cf0db14fc6f2"
     },
     {
       "id": "vibe-coding",
@@ -310,8 +314,8 @@
     },
     {
       "repo": "turbowarp-extension-data-editor",
-      "revision": "9b8246daacb5a8292b63364641d98e81b6a68016",
-      "version": "0.11.9",
+      "revision": "17d2bc3de211e396105a9d8189eb7db92ec529d9",
+      "version": "0.11.11",
       "listedInBuild": true,
       "sections": [
         "documents/#forms"
@@ -508,8 +512,8 @@
     },
     {
       "repo": "turbowarp-extension-security-dialog",
-      "revision": "9a03452d19977453cf41986b0204c4be61c36dda",
-      "version": "0.17.4",
+      "revision": "2555e2f05f2dcc3ab24deb541cee175c074ee461",
+      "version": "0.18.0",
       "listedInBuild": true,
       "sections": [
         "open/#extensions",
@@ -520,6 +524,7 @@
         ".",
         "./catalog-library",
         "./catalog-library.css",
+        "./gui-security-manager",
         "./load-errors",
         "./permission-ui",
         "./project-review",
@@ -551,7 +556,7 @@
           "destination": "integration"
         }
       ],
-      "tests": 27
+      "tests": 28
     },
     {
       "repo": "turbowarp-named-data",
@@ -694,8 +699,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-code-views",
-      "revision": "9f11d8d34878b4a317766cb22b17651a4c25124f",
-      "version": "0.45.1",
+      "revision": "3a38f64369ef5e5b950d10816318d9158ff63c24",
+      "version": "0.45.3",
       "listedInBuild": true,
       "sections": [
         "screen/#edit-menu",
@@ -837,8 +842,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-document-editor",
-      "revision": "ac3507a5c439c2b0b7ef85e20d1b5c503b622121",
-      "version": "0.4.9",
+      "revision": "0afa9dd7a4fe9fc0387202fe503fa0d397891701",
+      "version": "0.4.10",
       "listedInBuild": true,
       "sections": [
         "documents/#documents",
@@ -971,8 +976,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-git",
-      "revision": "44f36c2f8e967587dec7e461d5d31a21d9b0ae19",
-      "version": "0.40.2",
+      "revision": "c1c2bd6bf616726d39a224006bee45545ac5b7b0",
+      "version": "0.41.0",
       "listedInBuild": true,
       "sections": [
         "open/#compare-link",
@@ -982,6 +987,7 @@
         "git/#local-git",
         "git/#block-diff",
         "git/#github-sync",
+        "git/#github-links",
         "git/#connection-methods",
         "git/#pull-request-review",
         "git/#send-review",
@@ -1133,7 +1139,7 @@
           ]
         }
       ],
-      "tests": 60
+      "tests": 62
     },
     {
       "repo": "turbowarp-plus-editor-guide",
@@ -1218,8 +1224,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-project-folder",
-      "revision": "8e668d4eb4bc6b2dea6a1622de9e950c3814ea6c",
-      "version": "0.25.1",
+      "revision": "248b6be80832218ba822ad3d3a526da30c31bbb4",
+      "version": "0.27.0",
       "listedInBuild": true,
       "sections": [
         "screen/#ai-project-edit",
@@ -1247,7 +1253,7 @@
       ],
       "excluded": [],
       "review": [],
-      "tests": 20
+      "tests": 21
     },
     {
       "repo": "turbowarp-plus-editor-project-model",
@@ -1461,8 +1467,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-test",
-      "revision": "1a1c6ca45e8566f9cb16d1daa5678d62c0d0bf64",
-      "version": "0.6.4",
+      "revision": "48c1275a2bcdafd2f09b1573536e91707890a1bc",
+      "version": "0.6.5",
       "listedInBuild": true,
       "sections": [
         "testing/#prepare",
@@ -1556,8 +1562,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-workbench",
-      "revision": "c78ceb11a2baed83d67d48628269d2566902ac24",
-      "version": "0.87.7",
+      "revision": "8eb16e35dc5e13e4f019561377397170fe42b90e",
+      "version": "0.87.10",
       "listedInBuild": true,
       "sections": [
         "open/#start",
@@ -1769,7 +1775,7 @@
           ]
         }
       ],
-      "tests": 110
+      "tests": 111
     },
     {
       "repo": "turbowarp-plus-editor-workspace-hub",
@@ -2187,7 +2193,9 @@
           "package": "turbowarp-extension-security-dialog",
           "tests": [
             "test/catalog-library.test.cts",
-            "test/decisions.test.cts"
+            "test/decisions.test.cts",
+            "test/gui-security-manager.test.cts",
+            "test/turbowarp.test.cts"
           ]
         },
         {
@@ -2250,7 +2258,9 @@
           "package": "turbowarp-extension-security-dialog",
           "tests": [
             "test/catalog-library.test.cts",
-            "test/decisions.test.cts"
+            "test/decisions.test.cts",
+            "test/gui-security-manager.test.cts",
+            "test/turbowarp.test.cts"
           ]
         },
         {
@@ -4013,7 +4023,9 @@
           "package": "turbowarp-extension-data-editor",
           "tests": [
             "test/editor-block-host.test.ts",
-            "test/fixed-fields.test.ts"
+            "test/fixed-fields.test.ts",
+            "test/editor-block-modal.test.ts",
+            "test/layout.test.ts"
           ]
         },
         {
@@ -4609,6 +4621,13 @@
             "test/explorer.test.js",
             "test/selected-directory.test.js"
           ]
+        },
+        {
+          "package": "turbowarp-plus-editor-project-folder",
+          "tests": [
+            "test/text-file.browser.js",
+            "test/yaml-schema.test.js"
+          ]
         }
       ],
       "connections": []
@@ -4723,6 +4742,28 @@
           "package": "turbowarp-plus-editor-git",
           "tests": [
             "test/connection-settings.browser.js"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "git/#github-links",
+      "ja": "GitHubのページを開く",
+      "en": "Open GitHub pages",
+      "images": [
+        "en/github-links.png",
+        "github-links.png"
+      ],
+      "lessons": [
+        "intro/chapter_48"
+      ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-git",
+          "tests": [
+            "test/github-links.browser.js",
+            "test/github-links.test.js"
           ]
         }
       ],
@@ -5237,7 +5278,8 @@
       ],
       "lessons": [
         "intro/chapter_52",
-        "git/git-publish-safely"
+        "git/git-publish-safely",
+        "github/github-release"
       ],
       "evidence": [
         {
@@ -6389,6 +6431,7 @@
       "title": "GitHubに接続して作品を管理する",
       "references": [
         "git/#connection-methods",
+        "git/#github-links",
         "git/#github-sync",
         "git/#open-remote",
         "github/#migrate"
@@ -6689,6 +6732,58 @@
     {
       "key": "git/git-story-publish",
       "title": "Git：完成した紙芝居を世界に届けよう",
+      "references": []
+    },
+    {
+      "key": "github/github-repository",
+      "title": "リポジトリを作る",
+      "references": []
+    },
+    {
+      "key": "github/github-readme",
+      "title": "READMEを書く",
+      "references": []
+    },
+    {
+      "key": "github/github-license",
+      "title": "ライセンスを選ぶ",
+      "references": []
+    },
+    {
+      "key": "github/github-template",
+      "title": "テンプレートから始める",
+      "references": []
+    },
+    {
+      "key": "github/github-release",
+      "title": "リリースで配る",
+      "references": [
+        "github/#release"
+      ]
+    },
+    {
+      "key": "github/github-pages",
+      "title": "Pagesで見せる",
+      "references": []
+    },
+    {
+      "key": "github/github-wiki",
+      "title": "Wikiにまとめる",
+      "references": []
+    },
+    {
+      "key": "github/github-rules",
+      "title": "仲間とルールを決める",
+      "references": []
+    },
+    {
+      "key": "github/github-ssh",
+      "title": "SSH鍵を使う",
+      "references": []
+    },
+    {
+      "key": "github/github-education",
+      "title": "学生向けの特典を申し込む",
       "references": []
     },
     {
@@ -7919,15 +8014,21 @@
     },
     {
       "file": "en/form-dialog.png",
-      "sha256": "69b73489f56ee9bb8ed3465cda24f428574fe839f458b6622d9a92e3dda653b4",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "5ebbb0e00821d1c8f7b5869c443442a001da5137805c6ae6fe44b530f7560cb0",
+      "revision": "cfeda118ae755ae56ef50904a793f1931a222805",
+      "status": "matched"
     },
     {
       "file": "en/git-branch-workspace.png",
       "sha256": "d85c19b8a49947e8c70ab5f04b3c35810e6204aedb863b680c6416e042f8bd45",
       "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
       "status": "compared"
+    },
+    {
+      "file": "en/github-links.png",
+      "sha256": "ef0d1eeb1adc73b5717943b24f597fc077079da06d3c38817682cc6215a956ed",
+      "revision": "cfeda118ae755ae56ef50904a793f1931a222805",
+      "status": "matched"
     },
     {
       "file": "en/layout-menu.png",
@@ -8153,9 +8254,9 @@
     },
     {
       "file": "en/validation-dialog.png",
-      "sha256": "8de76ad2dae29326341ec681c1e686027a06080498c3a15070daef236c75885d",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "4a542c10ce772b103cfcb736c4f70cbeda673e694b92fb176dde4cac1444cb6a",
+      "revision": "cfeda118ae755ae56ef50904a793f1931a222805",
+      "status": "matched"
     },
     {
       "file": "en/workspace-context-menu.png",
@@ -8183,9 +8284,9 @@
     },
     {
       "file": "form-dialog.png",
-      "sha256": "a0124541ea26e8fce820d69fe3010cf6717149c11d6782e37c77675e65cfb1b0",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "359d61bdf46bc0a247a288570f462b5a8c9688f65094cbcc0226e57251eb1179",
+      "revision": "cfeda118ae755ae56ef50904a793f1931a222805",
+      "status": "matched"
     },
     {
       "file": "git-branch-workspace.png",
@@ -8198,6 +8299,12 @@
       "sha256": "2775c42821c01a9eb007953982eac2abef32842dabe3fdda0b1419d472fb4029",
       "revision": "40dc4c60d7a4e67993751a87687940fe57dcd362",
       "status": "review"
+    },
+    {
+      "file": "github-links.png",
+      "sha256": "b852a428966d3aec818ffa4c8cac33a4a096261f52f137b34b92a033e9ab0df5",
+      "revision": "cfeda118ae755ae56ef50904a793f1931a222805",
+      "status": "matched"
     },
     {
       "file": "layout-menu.png",
@@ -8429,9 +8536,9 @@
     },
     {
       "file": "validation-dialog.png",
-      "sha256": "b2708bfd4cdd6d73770de91378f73e631efce8f2e6c170d32efc1ffb6a3b36df",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "abdd89187740ead3725fec91a74a33fb52295646dfaec08ea50fcecf2da062af",
+      "revision": "cfeda118ae755ae56ef50904a793f1931a222805",
+      "status": "matched"
     },
     {
       "file": "variable-panel.png",
