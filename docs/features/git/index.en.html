@@ -45,6 +45,7 @@
 <li><a href="#local-git">11.3 Check changes and history with local Git</a></li>
 <li><a href="#block-diff">11.4 Compare project changes as blocks</a></li>
 <li><a href="#github-sync">11.5 Sync with GitHub (fetch, pull, push)</a></li>
+<li class="subsection"><a href="#github-links">Open GitHub pages</a></li>
 <li class="subsection"><a href="#connection-methods">Choose how to connect to GitHub</a></li>
 <li><a href="#pull-request-review">11.6 Review pull requests script by script</a></li>
 <li class="subsection"><a href="#send-review">Send a review to GitHub</a></li>
@@ -144,8 +145,9 @@
 <figcaption>Edit text directly in the tab. Switch between "Normal view" and "Diff view", and use the bottom-right minimap to navigate. "Save file" is enabled only when the file has unsaved changes; a successful save shows "Saved.".</figcaption>
 </figure>
 <h3>Edit a file tab in VSCode</h3>
-<p>Open the Editor through the local companion, then choose "Edit in VSCode" to open a working copy of the current content. Save in VSCode, choose "Finish and import edits" to return the content to the tab, then "Save file" to write the original file. "Finish without importing" keeps the tab's content from before external editing. Normal view, diff view, the minimap, and all tab controls are disabled during external editing.</p>
-<p>The same workflow works with OPFS stored under the local companion's URL. Its storage is separate from the public site's OPFS. "Edit in VSCode" is disabled when the local companion is unavailable. For embedded YAML documents, see the <a href="../documents/index.en.html#vscode">document guide</a>.</p>
+<p>In a supported Desktop app, open a text file in the project folder. In a browser, start the editor from the local companion and open the file there. Choose "Edit in VSCode" to open a working copy of the current content. Save in VSCode, choose "Finish and import edits" to return the content to the tab, then "Save file" to write the original file. "Finish without importing" keeps the tab's content from before external editing. Normal view, diff view, the minimap, and all tab controls are disabled during external editing.</p>
+<p>The same workflow works with OPFS stored under the local companion's URL. Its storage is separate from the public site's OPFS. In a browser, “Edit in VSCode” is disabled without the companion. For embedded YAML documents, see the <a href="../documents/index.en.html#vscode">document guide</a>.</p>
+<p>For YAML files, the editor looks for a <code># yaml-language-server: $schema=…</code> comment first, then a matching <code>yaml.schemas</code> entry in <code>.vscode/settings.json</code>. With the YAML extension in VS Code, the schema provides completion and validation. If the editor cannot read a local schema, the file still opens without it. Check the path shown in the editing overlay.</p>
 <figure>
 <a href="../images/en/current-project-file-external.png"><img src="../images/en/current-project-file-external.png" width="1440" height="960" alt="The Editing in VSCode overlay offers Finish and import edits or Finish without importing, with the file tab and controls disabled behind it." loading="lazy"></a>
 <figcaption>The tab stays locked during external editing. Import the content saved in VSCode, then save it to the original file.</figcaption>
@@ -245,6 +247,12 @@
 <tr><th scope="row">Apply incoming changes (pull)</th><td>The upper right of the views from "Commit" to "Merge"</td><td>Applies changes from GitHub to your local branch and files. If needed, reopen the project with "Reload Project".</td></tr>
 <tr><th scope="row">Reload PR information from GitHub</th><td>Next to the title of the selected PR</td><td>Gets the PR list and the diff of the selected PR again. If the connection supports it, CI and mergeability are updated too.</td></tr>
 </tbody></table></div>
+<h3 id="github-links">Open GitHub pages</h3>
+<p>Choose “File” → “Export and Publish” → “Open GitHub pages…”. You can browse the list without connecting the editor to GitHub. Choosing a page opens it in a new tab. This command does not publish your project or enable GitHub Pages.</p>
+<figure><a href="../images/en/github-links.png"><img src="../images/en/github-links.png" width="576" height="344" alt="Account links for creating a repository, registering SSH keys and applying for student and teacher benefits. Each has a How to use link." loading="lazy"></a><figcaption>Before you open a repository, try “How to use” next to “Create a repository”. It opens the instructions without creating anything.</figcaption></figure>
+<p>With a GitHub remote named <code>origin</code>, the list also includes the repository’s issues, pull requests, Actions, releases, Pages, Wiki and settings. An “Admin” link may show a 404 page if you lack permission. The shortcut to create a pull request appears for a branch tracking a GitHub branch other than <code>main</code> or <code>master</code>.</p>
+<p>For a branch you have pushed to GitHub, “Add a license” appears if the editor can confirm that the repository root contains none of these files — <code>LICENSE</code>, <code>LICENSE.md</code>, <code>LICENSE.txt</code> or <code>COPYING</code>. If you commit a license on GitHub, pull the change into your local project.</p>
+<p>“How to use” opens the relevant guide or GitHub documentation. The <a href="https://kubohiroya.github.io/turbowarp-plus-guides-github/talk-lessons/#chapter-01" hreflang="ja">GitHub course (in Japanese)</a> covers the workflow in ten units.</p>
 <h3 id="connection-methods">Choose a connection method</h3>
 <div class="table-scroll" role="region" aria-label="GitHub connection methods" tabindex="0">
 <table><caption>GitHub connection methods</caption><thead><tr><th scope="col">Method</th><th scope="col">Setup and authentication</th></tr></thead><tbody>

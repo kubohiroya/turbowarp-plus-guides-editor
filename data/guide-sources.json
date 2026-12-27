@@ -1,10 +1,10 @@
 {
   "editor": {
     "repo": "turbowarp-plus-editor",
-    "revision": "1cc60fec14211e7dddde69f867aaff67bc21a0f3",
+    "revision": "cfeda118ae755ae56ef50904a793f1931a222805",
     "version": "0.5.13",
     "guiRepository": "kubohiroya/scratch-gui",
-    "guiRevision": "c8ab0319b4f9b6b1b01f9dc8f8fc85e21a8cccb1",
+    "guiRevision": "f4a82c5b0324461ab9aa138fa78d01132625b111",
     "vmRepository": "kubohiroya/scratch-vm",
     "vmRevision": "5b2d7dbf247099112384a103f2d49415094fa81d",
     "tests": [
@@ -371,9 +371,9 @@
   },
   "published": {
     "url": "https://kubohiroya.github.io/turbowarp-plus-editor/build-info.json",
-    "sha256": "ad2a50d51ef08fcf6891a1676bb5ab1e33044ac87de5b0f69e8b57266e1856c0",
-    "siteRevision": "1cc60fec14211e7dddde69f867aaff67bc21a0f3",
-    "guiRevision": "c8ab0319b4f9b6b1b01f9dc8f8fc85e21a8cccb1"
+    "sha256": "ec643a405ba4c413774c3349b89293b164497336f2e29fb4dfbced8d7099a404",
+    "siteRevision": "cfeda118ae755ae56ef50904a793f1931a222805",
+    "guiRevision": "f4a82c5b0324461ab9aa138fa78d01132625b111"
   },
   "packages": [
     {
@@ -714,8 +714,8 @@
     },
     {
       "repo": "turbowarp-extension-data-editor",
-      "version": "0.11.9",
-      "revision": "9b8246daacb5a8292b63364641d98e81b6a68016",
+      "version": "0.11.11",
+      "revision": "17d2bc3de211e396105a9d8189eb7db92ec529d9",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -992,8 +992,8 @@
     },
     {
       "repo": "turbowarp-extension-security-dialog",
-      "version": "0.17.4",
-      "revision": "9a03452d19977453cf41986b0204c4be61c36dda",
+      "version": "0.18.0",
+      "revision": "2555e2f05f2dcc3ab24deb541cee175c074ee461",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -1001,6 +1001,7 @@
         "./build-info",
         "./catalog-library",
         "./catalog-library.css",
+        "./gui-security-manager",
         "./load-errors",
         "./permission-ui",
         "./project-review",
@@ -1057,6 +1058,10 @@
           "entry": "./catalog-library.css"
         },
         {
+          "file": "site/gui-integration/index.ts",
+          "entry": "./gui-security-manager"
+        },
+        {
           "file": "site/horizontal-block-palette/index.ts",
           "entry": "./webpack4.css"
         },
@@ -1107,6 +1112,7 @@
         "test/extension-row.test.cts",
         "test/gallery-preview.test.cts",
         "test/gallery.browser.ts",
+        "test/gui-security-manager.test.cts",
         "test/load-errors.test.cts",
         "test/metadata.test.cts",
         "test/permission-ui.test.cts",
@@ -1256,8 +1262,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-code-views",
-      "version": "0.45.1",
-      "revision": "9f11d8d34878b4a317766cb22b17651a4c25124f",
+      "version": "0.45.3",
+      "revision": "3a38f64369ef5e5b950d10816318d9158ff63c24",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -1495,8 +1501,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-document-editor",
-      "version": "0.4.9",
-      "revision": "ac3507a5c439c2b0b7ef85e20d1b5c503b622121",
+      "version": "0.4.10",
+      "revision": "0afa9dd7a4fe9fc0387202fe503fa0d397891701",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -1639,8 +1645,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-git",
-      "version": "0.40.2",
-      "revision": "44f36c2f8e967587dec7e461d5d31a21d9b0ae19",
+      "version": "0.41.0",
+      "revision": "c1c2bd6bf616726d39a224006bee45545ac5b7b0",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -1737,6 +1743,7 @@
             "src/desktop-auth-dialog.tsx",
             "src/device-code-dialog.tsx",
             "src/dialog-words.ts",
+            "src/github-links-dialog.tsx",
             "src/index.tsx",
             "src/merge-commit-dialog.ts",
             "src/merge-conflict-comparison.tsx",
@@ -1764,6 +1771,8 @@
         "test/connection-settings.browser.js",
         "test/editor-runtime.browser.js",
         "test/git-tabs.browser.js",
+        "test/github-links.browser.js",
+        "test/github-links.test.js",
         "test/github-pull-requests.test.js",
         "test/github-review-api.test.js",
         "test/history-graph.browser.js",
@@ -1923,8 +1932,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-project-folder",
-      "version": "0.25.1",
-      "revision": "8e668d4eb4bc6b2dea6a1622de9e950c3814ea6c",
+      "version": "0.27.0",
+      "revision": "248b6be80832218ba822ad3d3a526da30c31bbb4",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -1981,6 +1990,7 @@
         "test/selected-directory.test.js",
         "test/snapshot-workflows.test.js",
         "test/text-file.browser.js",
+        "test/yaml-schema.test.js",
         "test/zip.test.js"
       ]
     },
@@ -2180,8 +2190,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-test",
-      "version": "0.6.4",
-      "revision": "1a1c6ca45e8566f9cb16d1daa5678d62c0d0bf64",
+      "version": "0.6.5",
+      "revision": "48c1275a2bcdafd2f09b1573536e91707890a1bc",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -2285,8 +2295,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-workbench",
-      "version": "0.87.7",
-      "revision": "c78ceb11a2baed83d67d48628269d2566902ac24",
+      "version": "0.87.10",
+      "revision": "8eb16e35dc5e13e4f019561377397170fe42b90e",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -2526,10 +2536,6 @@
         {
           "file": "site/extension-host/runtime.ts",
           "entry": "./renderer-readback"
-        },
-        {
-          "file": "site/gui-integration/index.ts",
-          "entry": "."
         },
         {
           "file": "site/gui-integration/index.ts",
@@ -3204,6 +3210,7 @@
         "test/editor-unsaved-marker.browser.ts",
         "test/extension-file-menu.test.ts",
         "test/gui-containers.test.ts",
+        "test/gui-menu-bar.test.ts",
         "test/ime-key.test.ts",
         "test/info-menu-from-editor.browser.ts",
         "test/layout-preference-editor.browser.ts",
@@ -3785,9 +3792,9 @@
   ],
   "catalog": {
     "url": "https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json",
-    "sha256": "1c7d524359bfdef730ecc8e662411f51641ce1061d822464569ac7d4e1a38164",
-    "dashboardRevision": "b908aab2eb931d934b898086ee158854a1442597",
-    "generatedAt": "2026-12-27T00:33:34.927Z",
+    "sha256": "ef8ad92a19c344c7f5d7a3d4f39ef4972224ec57c16ecbdf534a36288290b680",
+    "dashboardRevision": "9e8012367055e6a4b729ea3540a56f832693e930",
+    "generatedAt": "2026-12-27T12:29:00.460Z",
     "extensions": [
       {
         "id": "kubohiroyatest",
@@ -4067,13 +4074,13 @@
       },
       {
         "id": "kubohiroyakamishibai4",
-        "version": "4.0.133",
+        "version": "4.0.134",
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "onDashboard": true
       },
       {
         "id": "kubohiroyakamishibaiauthoring4",
-        "version": "4.0.133",
+        "version": "4.0.134",
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "onDashboard": true
       }
@@ -4088,6 +4095,7 @@
     "turbowarp-plus-guides-extension-authoring",
     "turbowarp-plus-guides-functions",
     "turbowarp-plus-guides-git",
+    "turbowarp-plus-guides-github",
     "turbowarp-plus-guides-kamishibai-authoring",
     "turbowarp-plus-guides-pair-programming",
     "turbowarp-plus-guides-parallel",
@@ -4319,6 +4327,64 @@
         {
           "id": "git-story-publish",
           "title": "Git：完成した紙芝居を世界に届けよう",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "revision": "e656ddb20cebd18eb719a9015797cf0db14fc6f2",
+      "units": [
+        {
+          "id": "github-repository",
+          "title": "リポジトリを作る",
+          "references": []
+        },
+        {
+          "id": "github-readme",
+          "title": "READMEを書く",
+          "references": []
+        },
+        {
+          "id": "github-license",
+          "title": "ライセンスを選ぶ",
+          "references": []
+        },
+        {
+          "id": "github-template",
+          "title": "テンプレートから始める",
+          "references": []
+        },
+        {
+          "id": "github-release",
+          "title": "リリースで配る",
+          "references": [
+            "github/#release"
+          ]
+        },
+        {
+          "id": "github-pages",
+          "title": "Pagesで見せる",
+          "references": []
+        },
+        {
+          "id": "github-wiki",
+          "title": "Wikiにまとめる",
+          "references": []
+        },
+        {
+          "id": "github-rules",
+          "title": "仲間とルールを決める",
+          "references": []
+        },
+        {
+          "id": "github-ssh",
+          "title": "SSH鍵を使う",
+          "references": []
+        },
+        {
+          "id": "github-education",
+          "title": "学生向けの特典を申し込む",
           "references": []
         }
       ]

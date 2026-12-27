@@ -68,7 +68,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 作品内の文書・ブロック・外部の原文は、保存先が違うよ。VS Code（コードを書く無料のソフト）で原文を直すときは「ローカル連携」（手元のパソコンでエディターとVS Codeをつなぐプログラム）を使うんだ。
+        text: 作品内の文書と外部の原文は、保存先が違うよ。ブラウザー版でVS Code（コードを書くソフト）を使うときは、手元のパソコンで「ローカル連携」を動かして、エディターとVS Codeをつなぐんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -92,7 +92,7 @@ scenes:
         styles: [pura]
         anchor: entry
         point: editor.sourceTab
-        text: "対応する作品内文書のYAMLタブを開こう。YAMLは「名前: 値」の形で書く文書の書き方だよ。必要なら、コードとペインを分けて並べられるよ。"
+        text: "対応する作品内文書のYAMLタブを開こう。YAMLは「名前: 値」の形で書く文書の書き方だよ。コードとペインを分けて並べよう。ブロック表示に対応した台本は、再生中でも文字とブロックの表示を切り替えられるよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -110,7 +110,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 保存先を確かめてから編集しよう。VS Codeで直すには、Node.js（ローカル連携を動かすのに必要なソフト）とVS Codeを用意して「ローカル連携」を起動するよ。
+        text: 保存先を確かめてから編集しよう。Desktop版はパソコンに入れて使うエディターだよ。外部編集に対応した版なら、アプリからVS Codeを開けるよ。ブラウザー版なら、Node.js（ローカル連携を動かすソフト）で「ローカル連携」を起動して、そこからエディターを開こう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
