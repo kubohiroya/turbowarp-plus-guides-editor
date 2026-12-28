@@ -45,6 +45,7 @@
 <li class="subsection"><a href="#delete-branch">Delete a branch you no longer need</a></li>
 <li><a href="#edit">12.5 Edit and save the project</a></li>
 <li><a href="#commit">12.6 Review changes and commit locally</a></li>
+<li class="subsection"><a href="#partial-commit">Commit only part of the project changes</a></li>
 <li class="subsection"><a href="#amend-commit">Correct the last commit (Amend)</a></li>
 <li class="subsection"><a href="#discard-changes">Discard uncommitted changes</a></li>
 <li class="subsection"><a href="#commit-author">Set the commit author</a></li>
@@ -175,13 +176,21 @@
 <ol>
 <li>Open "Save files". Select an unsaved file name to see its diff against the latest commit (HEAD) on the right. Click "Save unsaved files" to write your edits to the project folder.</li>
 <li>Switch to "Commit" next to it. Click a file name to see its diff in the center. For project code, select "Code" under a sprite or the stage to compare the before and after blocks.</li>
-<li>Check the files to commit under "Other files" or in "List by file". You can also open a diff and select it with "Include in commit" below it. Code and settings stored in the same file are selected together. Check the number of selected files in the commit box on the right, enter what changed in "Commit message" (for example <code>Change how far the cat walks (#12)</code>), and click "Run commit".</li>
+<li>Check the items and files to commit. You can also open a diff and select it with "Include in commit" below it. Check the number of selected files in the commit box on the right, enter what changed in "Commit message" (for example <code>Change how far the cat walks (#12)</code>), and click "Run commit".</li>
 <li>Select the commit you made in "Git history" at the top left to check the changes it contains.</li>
 </ol>
 <figure>
 <a href="../images/en/current-git-commit.png"><img src="../images/en/current-git-commit.png" width="1440" height="960" alt="The Cat script is selected, the block diff is open and the commit message is filled in." loading="lazy"></a>
 <figcaption>The Cat's code is checked and a commit message is entered in the box on the right. Changes such as README.md stay in your working folder.</figcaption>
 </figure>
+<h3 id="partial-commit">Commit only part of the project changes</h3>
+<p>You can choose project changes item by item, such as the "Code", costumes and sounds of a sprite. Only the items you choose go into the commit, and the other changes stay uncommitted. The open project does not change.</p>
+<ul>
+<li>Definitions of the variables, lists and messages used by the chosen code are recorded with it.</li>
+<li>"Contents of variables" and "State" (position, direction, size and so on) also change when you just run the project. Choose them only when you want to keep them as part of your work.</li>
+<li>If the chosen items alone do not make a project that opens, the reason is shown and you cannot commit. Choose the related items too.</li>
+<li>The first commit records the whole project. To choose the whole project later, check <code>project.source.json</code> in "List by file".</li>
+</ul>
 <h3 id="amend-commit">Correct the last commit (Amend)</h3>
 <p>You can fix a mistake in a commit message, or add a file you forgot, as long as the commit has not been sent to GitHub. Check "Correct the last commit (Amend)" in the commit box to load the last commit message. Edit the message, check any files you want to add, and click "Correct commit". The last commit is replaced and no commit is added. Its author and creation time stay the same.</p>
 <p>These commits cannot be corrected. Add a new commit instead.</p>

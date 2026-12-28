@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 // 作品フォルダとローカル Git の場面。GitHub へは公開 PR の読み取りだけを送る。
-import {run,context,shot,shown,btn,WORK,md5} from './browser.mjs';import {picker,openFolder} from './folder.mjs';import {fixture,G,projectJSON} from './git-project.mjs';import {film} from './film.mjs';import fs from 'node:fs/promises';import path from 'node:path';
-const X={ja:{file:'ファイル',out:'書き出し・公開',rel:'リリース…',folder:'プロジェクトフォルダ',sprites:'スプライト一覧',git:'ローカル Git',save:'ファイルの保存',commit:'コミット',send:'GitHubへ送る',pr:'PRを作成',merge:'マージ',code:/^コード: 1/,msg:'コミットメッセージ',next:'次のページ',tabs:['概要','コミット','チェック','変更ファイル'],flag:'緑の旗が押されたとき',list:'PR一覧',filelist:'ファイル単位の一覧',run:'コミットの実行'},
-en:{file:'File',out:'Export and Publish',rel:'Releases…',folder:'Project folder',sprites:'Sprites',git:'Local Git',save:'Save files',commit:'Commit',send:'Send to GitHub',pr:'Create PR',merge:'Merge',code:/^Code: 1/,msg:'Commit message',next:'Next page',tabs:['Overview','Commits','Checks','Files changed'],flag:'When green flag clicked',list:'Pull requests',filelist:'List by file',run:'Commit'}};
+import {run,context,shot,shown,btn,WORK,md5} from './browser.mjs';import {picker,openFolder} from './folder.mjs';import {conflicting,fixture,G,projectJSON} from './git-project.mjs';import {film} from './film.mjs';import fs from 'node:fs/promises';import path from 'node:path';
+const X={ja:{file:'ファイル',out:'書き出し・公開',rel:'リリース…',folder:'プロジェクトフォルダ',sprites:'スプライト一覧',git:'ローカル Git',save:'ファイルの保存',commit:'コミット',send:'GitHubへ送る',pr:'PRを作成',merge:'マージ',code:/^コード: 1/,msg:'コミットメッセージ',next:'次のページ',tabs:['概要','コミット','チェック','変更ファイル'],flag:'緑の旗が押されたとき',list:'PR一覧',filelist:'ファイル単位の一覧',run:'コミットの実行',plans:'マージプラン',create:'候補を作成',gen:'新しい世代として保存',pair:'並べて試遊'},
+en:{file:'File',out:'Export and Publish',rel:'Releases…',folder:'Project folder',sprites:'Sprites',git:'Local Git',save:'Save files',commit:'Commit',send:'Send to GitHub',pr:'Create PR',merge:'Merge',code:/^Code: 1/,msg:'Commit message',next:'Next page',tabs:['Overview','Commits','Checks','Files changed'],flag:'When green flag clicked',list:'Pull requests',filelist:'List by file',run:'Commit',plans:'Merge plans',create:'Create candidate',gen:'Save as new generation',pair:'Playtest side by side'}};
 export const capture=(wanted,langs)=>run(wanted,langs,(b,l)=>{const s=X[l],g=G[l],W=(p,ms=1300)=>p.waitForTimeout(ms),view={width:1440,height:960};
  const calm=async p=>{await p.mouse.move(800,20);await W(p,700)},step=(p,n)=>p.locator('.twgit-panel-tab').getByRole('button',{name:n,exact:true}).click(),tab=(p,n)=>p.getByRole('tab',{name:n,exact:true}).filter({visible:true}).first().click();
  const drag=async p=>{await tab(p,g.cat);await W(p,2000);const h=await p.locator('.blocklyBlockCanvas .blocklyDraggable:visible').first().boundingBox();await p.mouse.move(h.x+12,h.y+22);await p.mouse.down();await p.mouse.move(h.x+42,h.y+52,{steps:6});await p.mouse.up();await W(p,1500);await calm(p);await shot(p,l,'current-project-folder');};
@@ -35,6 +35,14 @@ export const capture=(wanted,langs)=>run(wanted,langs,(b,l)=>{const s=X[l],g=G[l
   await f.click(panel.locator('input[type=checkbox]:visible').first());await W(p,1000);await f.hold(1);
   await f.click(panel.getByLabel(s.msg));await f.type(g.commit);await f.hold(.6);await f.click(panel.locator('button[type=submit]:visible',{hasText:s.run}));await f.hold(.4);await W(p,3500);await f.hold(3);
   await f.save(path.join(WORK,'out',l==='en'?'en':''),'demo-git',1);await c.close()}
+ ,async 'merge-plan'(){const dir=await conflicting(WORK+'/fx/merge-plan',l),c=await context(b,l,{width:1440,height:1170});await picker(c);const p=await openFolder(c,l,dir);await W(p,2500);await tab(p,s.git);await W(p,1500);
+  await p.locator('.twgit-panel-tab').getByRole('button',{name:s.plans}).first().click();await W(p,1200);const d=p.locator('dialog.twgit-merge-plan-dialog[open]');
+  await d.locator('.twgit-merge-plan-create select').selectOption({label:'feature'});await d.getByRole('button',{name:s.create,exact:true}).click();await W(p,3000);
+  // 世代2は取り込み元（120歩）、世代3は取り込み先（50歩）を採用する。
+  const pick=async v=>{const choice=d.locator('.twgit-merge-choices select').first();if(!await choice.isVisible())await d.locator('.twgit-merge-candidate summary').first().click();await choice.selectOption(v);await d.getByRole('button',{name:s.gen,exact:true}).click();await W(p,2500)};
+  await pick('incoming');await calm(p);await d.screenshot({path:path.join(WORK,'out',l==='en'?'en':'','merge-plan-current.png')});console.log('shot',l,'merge-plan-current',JSON.stringify(await d.boundingBox()));
+  await pick('current');await d.getByRole('button',{name:s.pair,exact:true}).click();const q=p.locator('dialog[open]:has(.twgit-playtest-pair)');await q.waitFor();await W(p,9000);
+  const left=q.locator('iframe').first().contentFrame();await left.locator('[class*=green-flag]:visible,img[title]:visible').first().click();await W(p,1500);await calm(p);await shot(p,l,'playtest-pair',{clip:{x:19,y:16,width:1402,height:590}});await c.close()}
  };
  return S},3);
-export const scenes=['local','commit','pr','demo-git'];
+export const scenes=['local','commit','pr','demo-git','merge-plan'];

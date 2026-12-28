@@ -1,7 +1,7 @@
 {
   "editor": {
     "repo": "turbowarp-plus-editor",
-    "revision": "344483c51a59e61f5027b8e93ac76de873b6e3fb",
+    "revision": "ea4d2fa36a440506a30cb03ae9c7cf34d1abc22b",
     "version": "0.5.14",
     "guiRepository": "kubohiroya/scratch-gui",
     "guiRevision": "38d5ec39e767d6e38cd601f3a4f2aa07c137f5cb",
@@ -372,8 +372,8 @@
   },
   "published": {
     "url": "https://kubohiroya.github.io/turbowarp-plus-editor/build-info.json",
-    "sha256": "71e5608d059b64f9a7c6a5652bc8b5041e305c85e64bc0d4e3fbdf2e2a741aaa",
-    "siteRevision": "344483c51a59e61f5027b8e93ac76de873b6e3fb",
+    "sha256": "6a3227e5e212318ec0af2423f1518f7813dcb168bd6ed97ffcfc96d11dc94409",
+    "siteRevision": "ea4d2fa36a440506a30cb03ae9c7cf34d1abc22b",
     "guiRevision": "38d5ec39e767d6e38cd601f3a4f2aa07c137f5cb"
   },
   "packages": [
@@ -715,8 +715,8 @@
     },
     {
       "repo": "turbowarp-extension-data-editor",
-      "version": "0.13.3",
-      "revision": "0d0323ea91f2a1b91fbcf02cdd15283dab98c722",
+      "version": "0.13.4",
+      "revision": "16d2dd0d645dde1e833cf2f9a26d339d8a2af485",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -1670,8 +1670,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-git",
-      "version": "0.44.0",
-      "revision": "374b0a5fe95784ba8ed33252bbac709e838ade41",
+      "version": "0.46.0",
+      "revision": "b0c6950f957acc4cad0d58c6d8d9ee5c7fe693ae",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -1776,6 +1776,7 @@
             "src/merge-conflict-comparison.tsx",
             "src/merge-plan-panel.tsx",
             "src/merge-playtest-record-dialog.ts",
+            "src/playtest-pair-dialog.ts",
             "src/project-commit-dialog.ts",
             "src/project-comparison.tsx",
             "src/project-publication-dialog.ts",
@@ -1818,7 +1819,10 @@
         "test/merge-playtest-observation.test.ts",
         "test/merge-screen.browser.js",
         "test/pages-asset-publication.test.js",
+        "test/partial-commit.test.js",
+        "test/playable-sound.test.js",
         "test/playtest-execution.test.ts",
+        "test/playtest-pair.test.ts",
         "test/project-change-model.test.js",
         "test/project-comparison-link.browser.js",
         "test/project-comparison-link.test.js",
@@ -1852,7 +1856,8 @@
         "test/task-queue.browser.js",
         "test/task-queue.test.js",
         "test/timeline-loading.browser.js",
-        "test/timeline-zoom.browser.js"
+        "test/timeline-zoom.browser.js",
+        "test/version-files.test.js"
       ]
     },
     {
@@ -2295,8 +2300,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-windows",
-      "version": "0.3.14",
-      "revision": "3950fa6f4113d3fbfb979ff8ad3674f612042600",
+      "version": "0.3.15",
+      "revision": "d0dc773240123ff5ee5a39088f060905658fcc22",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -2364,8 +2369,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-workbench",
-      "version": "0.91.7",
-      "revision": "f93905800a06a522cf5a520edc48da43bcf82592",
+      "version": "0.91.9",
+      "revision": "db447519b1f28c900103172eedb0b24daa177aa1",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -3298,6 +3303,7 @@
           "files": [
             "src/backpack.tsx",
             "src/basic-panel.tsx",
+            "src/document-workspace.ts",
             "src/editor-tabs.tsx",
             "src/layout-preference.ts",
             "src/panel-host.ts",
@@ -3963,9 +3969,9 @@
   ],
   "catalog": {
     "url": "https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json",
-    "sha256": "dac862bccc3d9ea0d218663725b6bdc541e7589534ef3d8088f1bcae1635d579",
-    "dashboardRevision": "6f599c65070ad4a57cd5cc6549dddc90baf14806",
-    "generatedAt": "2026-12-28T12:01:46.043Z",
+    "sha256": "281c11dead92eb88f0463d9a6a14da0d692d9f30f9ad4292121d62810cb3e46d",
+    "dashboardRevision": "a383614d1cdf13fbfc71c65535bdb3962fd3ccaa",
+    "generatedAt": "2026-12-28T12:40:46.804Z",
     "extensions": [
       {
         "id": "kubohiroyatest",
@@ -3999,7 +4005,7 @@
       },
       {
         "id": "kubohiroyanamedfunctions",
-        "version": "0.13.0",
+        "version": "0.13.1",
         "repository": "https://github.com/kubohiroya/turbowarp-named-functions",
         "onDashboard": true
       },
