@@ -1,0 +1,404 @@
+{
+  "version": 1,
+  "id": "chapter_11_4",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Gather related scripts",
+  "summary": "Select what a script calls and what receives its messages, or go the other way and select callers and senders, one by one or all at once.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I want to gather the code that lines up the stars, but which scripts belong together?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Let's gather the function that the top left calls and the script that receives its signal.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. And I want to leave the ones that have nothing to do with it.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "In the lists in the right-click menu, you can choose where they lead one by one, or use the last item to add them all at once.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "In the lists in the right-click menu, you can choose where they lead ",
+            {
+              "span": {
+                "text": "one by one",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", or use the last item to ",
+            {
+              "span": {
+                "text": "add them all at once",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ],
+          "figure": {
+            "asset": "figure_chapter_11_4",
+            "alt": "From the top left, add the definition and the receiver so that three are selected, and check that the bottom left is not one of them.",
+            "caption": "Gather related scripts",
+            "src": "assets/figure_chapter_11_4.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "You can only add scripts in the current sprite to the selection. And unlike a jump, selecting doesn't move your view.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "If I add friends to the group, does the first one stay selected?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Basic practice",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Click the stage to go one line further. Then select only the top-left script in \"Layout practice\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_4_prepare",
+            "alt": "The g key script is at the top and the h key script is below. The g key, the first one to select, is marked in red.",
+            "caption": "Before adding: start with the g key at the top left",
+            "src": "assets/result_chapter_11_4_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Release the key and right-click the top left. From \"Function calls\", add the definition of \"line up stars\" to the selection.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "The lists in the right-click menu",
+              "url": "../../features/blocks/index.en.html#context-menu"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_4_entry",
+            "alt": "With the g key script selected at the top left, right-clicking shows \"line up stars\" to the right of \"Function calls\".",
+            "caption": "After selecting one: open \"Function calls\"",
+            "src": "assets/result_chapter_11_4_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I right-click the top left once more. At the end of \"Message sends\", I add all the scripts that receive the message.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "send"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_4_try",
+            "alt": "The caller at the top left and the definition at the top right are selected. Next, add the receiver from the sending block at the top left.",
+            "caption": "After adding the definition: blue outlines on the two at the top",
+            "src": "assets/result_chapter_11_4_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More practice",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "The g key at the top left and the h key at the bottom left both call the same function and send the same message. See how selecting one by one differs from selecting them all.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "def"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_4_check",
+            "alt": "The two at the top and the receiver on the right have a blue outline. The h key at the bottom left does not.",
+            "caption": "After adding the receiver too: three are selected",
+            "src": "assets/result_chapter_11_4_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "When I pick one, there's one blue outline. When I choose \"all\", both the g key and the h key get one!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "second"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "The lists in the right-click menu",
+              "url": "../../features/blocks/index.en.html#context-menu"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_4_review",
+            "alt": "The senders, the g key and the h key, have a blue outline. The receiving script and the definition do not.",
+            "caption": "After selecting all senders: the g key and the h key scripts",
+            "src": "assets/result_chapter_11_4_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Gather related scripts",
+      "description": "Select what a script calls and what receives its messages, or go the other way and select callers and senders, one by one or all at once.",
+      "src": "assets/diagram-chapter_11_4-0.gif",
+      "captions": [
+        "Select one sender",
+        "Add the receiver from the list",
+        "The first one stays selected"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Adding all at once",
+      "description": "Selecting everything in the list. Each script counts only once.",
+      "src": "assets/diagram-chapter_11_4-1.gif",
+      "captions": [
+        "What is adding all at once?",
+        "Selecting everything in the list",
+        "Each script counts only once"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Gather related scripts: what to do",
+      "description": "Select the top left and right-click → Add the function definition → Add the receiver, too",
+      "src": "assets/diagram-chapter_11_4-2.gif",
+      "captions": [
+        "Select the top left and right-click",
+        "Add the function definition",
+        "Add the receiver, too"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Can I select in other sprites, too?",
+      "description": "You can jump to another sprite. You can select only in this one.",
+      "src": "assets/diagram-chapter_11_4-3.gif",
+      "captions": [
+        "Can I select in other sprites, too?",
+        "You can jump to another sprite",
+        "You can select only in this one"
+      ]
+    }
+  ]
+}

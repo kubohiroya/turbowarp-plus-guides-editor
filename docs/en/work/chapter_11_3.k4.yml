@@ -1,0 +1,333 @@
+# Follow the links between functions and messages
+# Generated from the Japanese source story/lessons/chapter_11_3.k4.yml and story/locales/en/chapter_11_3.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Follow the links between functions and messages
+  summary: Go to either end of an arrow, and press Esc to return to where you started.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Basic practice
+  more_title: More practice
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I want to see what's inside "line up stars". Where is it?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: A function is a job with a name that you can call. The place where its contents are written is called the definition. Shall we go there?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Tell me the way back, too. I might get lost in the code!
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "Right-click and "
+          - span:
+              text: jump
+              style: keyword
+          - " to follow an arrow, and the view moves there. Press "
+          - span:
+              text: Esc
+              style: keyword
+          - " right away to go back to where you were."
+        figure:
+          asset: figure_chapter_11_3
+          alt: Go there and back, once for the function and once for the message. Pressing Esc right after a jump also takes you back.
+          caption: Follow the links between functions and messages
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: A message is a signal you send to another script. From the yellow "broadcast stars ready" you can also go to the place that receives it.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: And once I'm there, can I follow it backwards?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: call
+        text: Click the stage to go one line further. Then, in "Layout practice", jump from the red "line up stars" to the definition, and press Esc right away to come back.
+        figure:
+          asset: result_chapter_11_3_prepare
+          alt: In the menu of the block that makes the call, "Jump to function definition" is marked in red.
+          caption: 'Before leaving: right-click the red "line up stars"'
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for coming back from the definition
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point:
+          block: def
+        text: The place that calls a function is the caller. Jump again, and right-click the top of the definition. Use "Jump to function caller" to go to the place that called it.
+        figure:
+          asset: result_chapter_11_3_entry
+          alt: In the menu from right-clicking the top of the definition, "Jump to function caller" is marked in red.
+          caption: "At the other end: from the definition to the place that called it"
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for going to the definition
+    - broadcastMessageAndWait: Wait for going to the caller
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point:
+          block: send
+        text: Next, "Jump to message receiver" from the yellow "broadcast stars ready". I choose "Layout practice" first, and from the top of the script that receives it I try "Jump to message sender".
+        figure:
+          asset: result_chapter_11_3_try
+          alt: '"Jump to message receiver" on the sending block lists two receivers. Choose "Layout practice" at the top.'
+          caption: 'Back at the sender: go to "Layout practice" first'
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for going to the receiver
+    - broadcastMessageAndWait: Wait for going to the sender
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        point:
+          block: send
+        text: From the same sending block, jump to "Partner" this time. Press Esc right away to come back, then open the "Run view" tab at the top right and carry on.
+        figure:
+          asset: result_chapter_11_3_check
+          alt: Of the same two receivers, the other sprite, "Partner", is marked in red.
+          caption: 'From the same sending block: this time to "Partner"'
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for going to another sprite
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        point: sprite.list
+        text: I can choose which sprite's receiver to go to, even for the same "stars ready". When I can't see the arrow, the sprite name in the menu tells me where I'm going.
+        figure:
+          asset: result_chapter_11_3_review
+          alt: The block in "Partner" that receives the signal, and the sending block back in "Layout practice".
+          caption: "After moving to another sprite: press Esc to return to the start"
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_11_3_review:
+    kind: image
+    file: figures/results/chapter_11_3-review.svg
+    delivery: embedded
+  result_chapter_11_3_check:
+    kind: image
+    file: figures/results/chapter_11_3-check.svg
+    delivery: embedded
+  result_chapter_11_3_try:
+    kind: image
+    file: figures/results/chapter_11_3-try.svg
+    delivery: embedded
+  result_chapter_11_3_prepare:
+    kind: image
+    file: figures/results/chapter_11_3-prepare.svg
+    delivery: embedded
+  result_chapter_11_3_entry:
+    kind: image
+    file: figures/results/chapter_11_3-entry.svg
+    delivery: embedded
+  figure_chapter_11_3:
+    kind: image
+    file: figures/chapter-11-3.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: null
+      ArrowUp: history.previousScene
+      ArrowDown: null

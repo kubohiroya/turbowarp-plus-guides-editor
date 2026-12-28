@@ -1,0 +1,313 @@
+# Cut just one block and put it back
+# Generated from the Japanese source story/lessons/chapter_11_13.k4.yml and story/locales/en/chapter_11_13.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Cut just one block and put it back
+  summary: Cut one block from the middle and one from the top, and compare how the rest stay connected and what you get after undoing.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Basic practice
+  more_title: More practice
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: There's a blue block that sets the position before the stars line up. If I take off just that one, what happens to the two below it?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Look at the script at the top left. Right above the blue one is the g key hat, and below it is the red "line up stars".
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Do the top and the bottom come apart? Or do they close the gap where the blue one was?
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: "\"Cut Block\" copies the block you chose and removes it. If it's in the middle, the blocks above and below connect."
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: After you try it, press Ctrl+Z (⌘+Z on a Mac) once before you edit anything else. The block goes back where it was.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: So if I cut the hat at the very top, does one undo connect it again, too?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: position
+        text: Start with the middle. Right-click the blue block at the top left and choose "Cut Block".
+        figure:
+          asset: result_chapter_11_13_prepare
+          alt: Cut the blue block between the g key and "line up stars".
+          caption: The four blocks before cutting
+        waitFor: advance
+    - broadcastMessageAndWait: Cut from the middle
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point:
+          block: call
+        text: The red one is right below the g key now. Press Ctrl+Z (⌘+Z on a Mac) once to put the blue one back.
+        figure:
+          asset: result_chapter_11_13_entry
+          alt: The blue block is gone, and "line up stars" is connected right below the g key.
+          caption: After cutting from the middle
+        waitFor: advance
+    - broadcastMessageAndWait: Put the middle back
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point:
+          block: key
+        text: The blue one is back in between! This time I'll cut just the g key hat at the top left.
+        figure:
+          asset: result_chapter_11_13_try
+          alt: All four are back. Now cut the g key hat.
+          caption: With the blue one back, the top is next
+        waitFor: advance
+    - broadcastMessageAndWait: Cut the top
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        point:
+          block: position
+        text: The blue one is on top now, and the three below the hat are still connected. Press Ctrl+Z (⌘+Z on a Mac) once more.
+        figure:
+          asset: result_chapter_11_13_check
+          alt: The blue block is on top, with the red and yellow ones still below it.
+          caption: After cutting the top block
+        waitFor: advance
+    - broadcastMessageAndWait: Put the top back
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        point:
+          block: key
+        text: Blue, red and yellow under the g key. It became one script again, even after I cut the top!
+        figure:
+          asset: result_chapter_11_13_review
+          alt: The g key, blue, red and yellow blocks are connected in order.
+          caption: One undo makes it one script again
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_11_13_review:
+    kind: image
+    file: figures/results/chapter_11_13-review.svg
+    delivery: embedded
+  result_chapter_11_13_check:
+    kind: image
+    file: figures/results/chapter_11_13-check.svg
+    delivery: embedded
+  result_chapter_11_13_try:
+    kind: image
+    file: figures/results/chapter_11_13-try.svg
+    delivery: embedded
+  result_chapter_11_13_entry:
+    kind: image
+    file: figures/results/chapter_11_13-entry.svg
+    delivery: embedded
+  result_chapter_11_13_prepare:
+    kind: image
+    file: figures/results/chapter_11_13-prepare.svg
+    delivery: embedded
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: null
+      ArrowUp: history.previousScene
+      ArrowDown: null

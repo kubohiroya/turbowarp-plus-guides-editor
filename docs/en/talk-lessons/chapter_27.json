@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "id": "chapter_27",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Use web fonts for text",
+  "summary": "Set a web font and a fallback font in the paint editor.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I want to change the lettering of my title. Can I share it with friends so that it looks the same to them?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Do you want people to be able to read the title even if they aren't online?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. Even if the font can't be loaded, I don't want the letters to be cut off.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "In the paint editor, you can set a web font and a fallback font.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "In the paint editor, you can set a ",
+            {
+              "span": {
+                "text": "web font",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " and a ",
+            {
+              "span": {
+                "text": "fallback font",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ],
+          "figure": {
+            "asset": "figure_chapter_27",
+            "alt": "Use web fonts for text: web font, when you can use it → fallback font, when you can't",
+            "caption": "Use web fonts for text",
+            "src": "assets/figure_chapter_27.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "The web fonts you can choose are for Latin letters (like the English alphabet), so they may not work for scripts such as Japanese. Packager is a tool that turns a project into a web page (HTML, a file you open in a browser). Projects made with Packager always use the fallback font.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I choose a web font and a fallback font in the paint editor?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Open the costumes in a practice copy, and select some text or type something new.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "panel.costumes",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "In the paint editor, open \"Fonts…\" and then \"Add a web font\", and choose a font and a fallback font. You can use the font you added from the font list of the text tool.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#web-fonts"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/save/index.en.html#packager"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_27_entry",
+            "alt": "The \"Fonts\" window has \"Add a system font\" and \"Add a web font\", and \"Add a web font\" is outlined in red.",
+            "caption": "After pressing \"Fonts…\" in the costumes: choose \"Add a web font\"",
+            "src": "assets/result_chapter_27_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "With a cool font, even my own writing looks better... I think. But if the title only just fits on one line, what should I check for when the fallback font is used?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "The width of the letters, the line breaks and the look. Before you share your project, check that it can also be read in the fallback font.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So I check that the text can be read in the fallback font, in case the font can't be loaded.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#web-fonts"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/save/index.en.html#packager"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Use web fonts for text",
+      "description": "Set a web font and a fallback font in the paint editor.",
+      "src": "assets/diagram-chapter_27-0.gif",
+      "captions": [
+        "Select the text in the picture",
+        "Load a font from the web",
+        "If it can't be loaded, use the fallback"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Fallback font",
+      "description": "The font used when yours isn't available. Letter width and line breaks may change.",
+      "src": "assets/diagram-chapter_27-1.gif",
+      "captions": [
+        "What is a fallback font?",
+        "The font used when yours isn't available",
+        "Letter width and line breaks may change"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Use web fonts for text: what to do",
+      "description": "Open \"Fonts…\" in the paint editor → Choose a font in \"Add a web font\" → Set a fallback font, too",
+      "src": "assets/diagram-chapter_27-2.gif",
+      "captions": [
+        "Open \"Fonts…\" in the paint editor",
+        "Choose a font in \"Add a web font\"",
+        "Set a fallback font, too"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Does the title run out of its frame?",
+      "description": "Letters are wider in some fonts. Test the fit in the fallback font, too.",
+      "src": "assets/diagram-chapter_27-3.gif",
+      "captions": [
+        "Does the title run out of its frame?",
+        "Letters are wider in some fonts",
+        "Test the fit in the fallback font, too"
+      ]
+    }
+  ]
+}

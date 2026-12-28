@@ -1,0 +1,63 @@
+# 「文字にWebフォントを使う」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: 文字にWebフォントを使う
+  en: Use web fonts for text
+- ja: ペイントでWebフォントと代替フォントを設定できます。
+  en: Set a web font and a fallback font in the paint editor.
+lines:
+  want:
+    ja: タイトルの文字を変えたい。友だちにも同じ見た目で配れる？
+    en: I want to change the lettering of my title. Can I share it with friends so that it looks the same to them?
+  clarify:
+    ja: 配る相手がネットに接続できない場合も、タイトルを読めるようにしたい？
+    en: Do you want people to be able to read the title even if they aren't online?
+  answer:
+    ja: そう。フォントを取得できなくても、文字が切れないようにしたい。
+    en: Yes. Even if the font can't be loaded, I don't want the letters to be cut off.
+  capability:
+    ja: ペイントで、Webフォントと代替フォントを設定できるよ。
+    en:
+    - 'In the paint editor, you can set a '
+    - span:
+        text: web font
+        style: keyword
+    - ' and a '
+    - span:
+        text: fallback font
+        style: keyword
+    - .
+    figure:
+      alt:
+        ja: 文字にWebフォントを使う：Webフォント：使える文字 → 代替フォント：使えない場合
+        en: 'Use web fonts for text: web font, when you can use it → fallback font, when you can''t'
+      caption:
+        ja: 文字にWebフォントを使う
+        en: Use web fonts for text
+  example:
+    ja: 選べるWebフォントの一覧は欧文（英語などのアルファベット）用だから、日本語の文字には効かないこともあるよ。作品をWebページ（HTML：ブラウザーで開けるファイル）として書き出す道具を、Packagerというよ。Packagerで書き出した作品では、いつも代替フォントになるよ。
+    en: The web fonts you can choose are for Latin letters (like the English alphabet), so they may not work for scripts such as Japanese. Packager is a tool that turns a project into a web page (HTML, a file you open in a browser). Projects made with Packager always use the fallback font.
+  how:
+    ja: ペイントでWebフォントと代替フォントを選ぶには？
+    en: How do I choose a web font and a fallback font in the paint editor?
+  prepare:
+    ja: 練習用のコピーでコスチュームを開き、文字を選ぶか新しく入力しよう。
+    en: Open the costumes in a practice copy, and select some text or type something new.
+  entry:
+    ja: ペイントの「フォント…」から「Web フォントを追加」を開いて、フォントと代替フォントを選ぼう。追加したフォントは、文字ツールのフォント選択で使えるよ。
+    en: In the paint editor, open "Fonts…" and then "Add a web font", and choose a font and a fallback font. You can use the font you added from the font list of the text tool.
+    figure:
+      alt:
+        ja: 「フォント」の画面に「フォントを追加」と「Web フォントを追加」があり、右が赤い枠で囲まれている。
+        en: The "Fonts" window has "Add a system font" and "Add a web font", and "Add a web font" is outlined in red.
+      caption:
+        ja: コスチュームの「フォント…」を押した画面：右の「Web フォントを追加」を選ぶ
+        en: 'After pressing "Fonts…" in the costumes: choose "Add a web font"'
+  try:
+    ja: かっこいいフォントにしたら、ぼくの字までうまく見える……気がする。でも、タイトルが1行ぎりぎりなら、代替フォントになったとき何を確かめればいいのかな？
+    en: With a cool font, even my own writing looks better... I think. But if the title only just fits on one line, what should I check for when the fallback font is used?
+  check:
+    ja: 字幅と改行、それに見た目だよ。作品を配る前に、代替フォントでも読めるか確かめよう。
+    en: The width of the letters, the line breaks and the look. Before you share your project, check that it can also be read in the fallback font.
+  review:
+    ja: フォントを読み込めない場合も、代替フォントで文字が読めるか確かめるんだね。
+    en: So I check that the text can be read in the fallback font, in case the font can't be loaded.

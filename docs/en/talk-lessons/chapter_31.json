@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "id": "chapter_31",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Edit complex values in a form",
+  "summary": "In the form of an extension that has one, check the names and types of the items while you edit their values.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "There are lots of settings packed into one argument, and I don't know where to write what.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "So instead of one long string, you want to check what goes into each setting?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. I want to tell the box for a number of times from the box for a line of speech.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "In the form of an extension that has one, you can check the names and types of the items while you edit their values.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "In the form of an extension that has one, you can check ",
+            {
+              "span": {
+                "text": "the names and types of the items",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " while you edit their values."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "If a required item is missing or a type is wrong, you find out right there. Some extensions also let you edit nested items (items inside an item).",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I open a form where I can type a value for each item?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Get a block ready from an extension that has a form. If you can't, look at the example in the feature guide.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "tutorial.references",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Open the form from a block of that extension, and fill it in while you read the names of the items.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/documents/index.en.html#forms"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I typed \"lots\" for how many times a scene appears. If it needs a number, how do I fix it?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Match the type the item asks for, and type the number of times in digits. You can use a form with extensions that have one.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So the kind of value you can type depends on the item. For a number of times, I use a number. \"Favorite food: all of it\" in a survey isn't a number, so it won't go in.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/documents/index.en.html#forms"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Edit complex values in a form",
+      "description": "In the form of an extension that has one, check the names and types of the items while you edit their values.",
+      "src": "assets/diagram-chapter_31-0.gif",
+      "captions": [
+        "Open the settings of a block",
+        "The form splits the value into items",
+        "You type what fits each item"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Form",
+      "description": "A screen for editing settings one by one. The number of times takes a number.",
+      "src": "assets/diagram-chapter_31-1.gif",
+      "captions": [
+        "What is a form?",
+        "A screen for editing settings one by one",
+        "The number of times takes a number"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Edit complex values in a form: what to do",
+      "description": "Open the form from a block that has one → Read the item name and what it needs → Type 3 for the number of times",
+      "src": "assets/diagram-chapter_31-2.gif",
+      "captions": [
+        "Open the form from a block that has one",
+        "Read the item name and what it needs",
+        "Type 3 for the number of times"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Can't I type \"lots\"?",
+      "description": "The number of times must be a number. Type the exact number in digits.",
+      "src": "assets/diagram-chapter_31-3.gif",
+      "captions": [
+        "Can't I type \"lots\"?",
+        "The number of times must be a number",
+        "Type the exact number in digits"
+      ]
+    }
+  ]
+}

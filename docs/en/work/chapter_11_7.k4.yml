@@ -1,0 +1,313 @@
+# Choose how much to copy
+# Generated from the Japanese source story/lessons/chapter_11_7.k4.yml and story/locales/en/chapter_11_7.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Choose how much to copy
+  summary: Copy from a block in the middle down to the end, or the entire script from its top.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Basic practice
+  more_title: More practice
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I'd like to use the part that lines up the stars and sends the signal with another key, too.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Do you also need the block for pressing the key, and the block that sets the position?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: No. Just the last two of the script at the top left.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: Right-click a block in the middle and choose "From Here Down" → "Copy", and you copy from that block to the end.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: With "Entire Script" → "Copy", you get the script from its very top, whichever block you right-click.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: I can copy different amounts from the same block? I want to try!
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: call
+        text: Look at the top left of "Layout practice". Right-click the red "line up stars" and choose "From Here Down" → "Copy". You don't need to paste.
+        figure:
+          asset: result_chapter_11_7_prepare
+          alt: The red call and the yellow broadcast at the top left are boxed. Choose Copy in From Here Down.
+          caption: Two blocks, from the red one down
+        waitFor: advance
+    - broadcastMessageAndWait: From red to the end
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point:
+          block: call
+        text: You copied two blocks, the red one and the yellow one. From the same red block, now choose "Entire Script" → "Copy".
+        figure:
+          asset: result_chapter_11_7_entry
+          alt: The same red block was right-clicked. Choose Copy in Entire Script.
+          caption: "Still from the red one: four blocks, with the top"
+        waitFor: advance
+    - broadcastMessageAndWait: From red, the whole script
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point:
+          block: position
+        text: I got four, starting with the key! If I use "From Here Down" on the blue position block, will it be three?
+        figure:
+          asset: result_chapter_11_7_try
+          alt: From the blue position block to the broadcast at the end. Choose Copy in From Here Down.
+          caption: Three blocks, from the blue one down
+        waitFor: advance
+    - broadcastMessageAndWait: From blue to the end
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        point:
+          block: position
+        text: That's right. Blue, red and yellow. From the same blue block, now copy the whole script, key and all.
+        figure:
+          asset: result_chapter_11_7_check
+          alt: The blue block was right-clicked. Choose Copy in Entire Script.
+          caption: "Still from the blue one: four blocks, with the top"
+        waitFor: advance
+    - broadcastMessageAndWait: From blue, the whole script
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        point:
+          block: key
+        text: Four again, from the top. If I only want the rest, it's "From Here Down". If I also want what starts it, it's "Entire Script"!
+        figure:
+          asset: result_chapter_11_7_review
+          alt: Four blocks, from "when g key pressed" to the broadcast. The definition at the top right is a separate script.
+          caption: How far the whole script goes
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_11_7_review:
+    kind: image
+    file: figures/results/chapter_11_7-review.svg
+    delivery: embedded
+  result_chapter_11_7_check:
+    kind: image
+    file: figures/results/chapter_11_7-check.svg
+    delivery: embedded
+  result_chapter_11_7_try:
+    kind: image
+    file: figures/results/chapter_11_7-try.svg
+    delivery: embedded
+  result_chapter_11_7_entry:
+    kind: image
+    file: figures/results/chapter_11_7-entry.svg
+    delivery: embedded
+  result_chapter_11_7_prepare:
+    kind: image
+    file: figures/results/chapter_11_7-prepare.svg
+    delivery: embedded
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: null
+      ArrowUp: history.previousScene
+      ArrowDown: null

@@ -1,0 +1,339 @@
+# Gather related scripts
+# Generated from the Japanese source story/lessons/chapter_11_4.k4.yml and story/locales/en/chapter_11_4.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Gather related scripts
+  summary: Select what a script calls and what receives its messages, or go the other way and select callers and senders, one by one or all at once.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Basic practice
+  more_title: More practice
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I want to gather the code that lines up the stars, but which scripts belong together?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Let's gather the function that the top left calls and the script that receives its signal.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Yes. And I want to leave the ones that have nothing to do with it.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "In the lists in the right-click menu, you can choose where they lead "
+          - span:
+              text: one by one
+              style: keyword
+          - ", or use the last item to "
+          - span:
+              text: add them all at once
+              style: keyword
+          - .
+        figure:
+          asset: figure_chapter_11_4
+          alt: From the top left, add the definition and the receiver so that three are selected, and check that the bottom left is not one of them.
+          caption: Gather related scripts
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: You can only add scripts in the current sprite to the selection. And unlike a jump, selecting doesn't move your view.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: If I add friends to the group, does the first one stay selected?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: key
+        text: Click the stage to go one line further. Then select only the top-left script in "Layout practice".
+        figure:
+          asset: result_chapter_11_4_prepare
+          alt: The g key script is at the top and the h key script is below. The g key, the first one to select, is marked in red.
+          caption: "Before adding: start with the g key at the top left"
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for selecting the caller
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point:
+          block: call
+        text: Release the key and right-click the top left. From "Function calls", add the definition of "line up stars" to the selection.
+        figure:
+          asset: result_chapter_11_4_entry
+          alt: With the g key script selected at the top left, right-clicking shows "line up stars" to the right of "Function calls".
+          caption: 'After selecting one: open "Function calls"'
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for adding the function
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point:
+          block: send
+        text: I right-click the top left once more. At the end of "Message sends", I add all the scripts that receive the message.
+        figure:
+          asset: result_chapter_11_4_try
+          alt: The caller at the top left and the definition at the top right are selected. Next, add the receiver from the sending block at the top left.
+          caption: "After adding the definition: blue outlines on the two at the top"
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for adding all receivers
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        point:
+          block: def
+        text: The g key at the top left and the h key at the bottom left both call the same function and send the same message. See how selecting one by one differs from selecting them all.
+        figure:
+          asset: result_chapter_11_4_check
+          alt: The two at the top and the receiver on the right have a blue outline. The h key at the bottom left does not.
+          caption: "After adding the receiver too: three are selected"
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for clearing before callers
+    - broadcastMessageAndWait: Wait for adding one caller
+    - broadcastMessageAndWait: Wait for clearing before all callers
+    - broadcastMessageAndWait: Wait for adding all callers
+    - broadcastMessageAndWait: Wait for clearing before one sender
+    - broadcastMessageAndWait: Wait for adding one sender
+    - broadcastMessageAndWait: Wait for clearing before all senders
+    - broadcastMessageAndWait: Wait for adding all senders
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        point:
+          block: second
+        text: When I pick one, there's one blue outline. When I choose "all", both the g key and the h key get one!
+        figure:
+          asset: result_chapter_11_4_review
+          alt: The senders, the g key and the h key, have a blue outline. The receiving script and the definition do not.
+          caption: "After selecting all senders: the g key and the h key scripts"
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_11_4_review:
+    kind: image
+    file: figures/results/chapter_11_4-review.svg
+    delivery: embedded
+  result_chapter_11_4_check:
+    kind: image
+    file: figures/results/chapter_11_4-check.svg
+    delivery: embedded
+  result_chapter_11_4_try:
+    kind: image
+    file: figures/results/chapter_11_4-try.svg
+    delivery: embedded
+  result_chapter_11_4_prepare:
+    kind: image
+    file: figures/results/chapter_11_4-prepare.svg
+    delivery: embedded
+  result_chapter_11_4_entry:
+    kind: image
+    file: figures/results/chapter_11_4-entry.svg
+    delivery: embedded
+  figure_chapter_11_4:
+    kind: image
+    file: figures/chapter-11-4.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: null
+      ArrowUp: history.previousScene
+      ArrowDown: null

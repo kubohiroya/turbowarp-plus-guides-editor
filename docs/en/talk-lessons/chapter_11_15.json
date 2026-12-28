@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "id": "chapter_11_15",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Where you grab changes what moves",
+  "summary": "With two scripts selected, drag from the middle, first normally and then with Shift, and compare how much moves.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I had both scripts selected, but only the part from the blue block down came off! Why?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Moko, which one did you grab? The g key hat at the top left, or the blue block under it?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "The blue one. Both had a blue outline, so I thought they'd move together.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "To move the two selected scripts together, grab the top. If you just pull from the middle, everything from there down comes off.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "Even from the middle, if you hold Shift while you pull, the top comes along, too. And the space to the other selected script stays the same.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Shall we grab the same blue block and compare, with Shift and without?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Basic practice",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Hold Ctrl (⌘ on a Mac) and click the top left, then the bottom left. Release the key, and pull the blue block at the top left a little toward the empty space at the bottom right.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_15_prepare",
+            "alt": "The two on the left are selected. The blue block under the g key is where the drag starts.",
+            "caption": "Select the two, then grab the blue block",
+            "src": "assets/result_chapter_11_15_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "The g key hat stayed, and only the blue one and the red and yellow ones under it moved! I'll undo once and connect them again.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Video: move two scripts together",
+              "url": "../../features/blocks/index.en.html#demo-move"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_15_entry",
+            "alt": "The hat and the script at the bottom left didn't move. Only the blue, red and yellow blocks moved to the lower right.",
+            "caption": "With a normal drag, everything from the blue one down came off",
+            "src": "assets/result_chapter_11_15_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "Select the two on the left again. Release the key you used to select, and pull the same blue block to the lower right, this time holding Shift.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_15_try",
+            "alt": "The blue block is back under the g key, and the two on the left are selected again.",
+            "caption": "Connected again: now move the same blue block with Shift",
+            "src": "assets/result_chapter_11_15_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More practice",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "This time the hat and the script at the bottom left came along! The space is the same, too. Let's undo once.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_15_check",
+            "alt": "The blue block is still connected to the hat. The script below moved the same distance.",
+            "caption": "With Shift, both moved to the lower right",
+            "src": "assets/result_chapter_11_15_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "Both are back in place. To move only the part below, I just drag. To move it with the top, I use Shift!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Video: move two scripts together",
+              "url": "../../features/blocks/index.en.html#demo-move"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_15_review",
+            "alt": "The blue block is connected under the g key, and the two on the left are in their old places.",
+            "caption": "One undo puts both back in place",
+            "src": "assets/result_chapter_11_15_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Where you grab changes what moves",
+      "description": "With two scripts selected, drag from the middle, first normally and then with Shift, and compare how much moves.",
+      "src": "assets/diagram-chapter_11_15-0.gif",
+      "captions": [
+        "I selected two scripts",
+        "From the blue one down, it came off",
+        "Why is that?"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Watch where you grab",
+      "description": "The top and the middle differ. With Shift, the top comes along.",
+      "src": "assets/diagram-chapter_11_15-1.gif",
+      "captions": [
+        "Why does where you grab matter?",
+        "The top and the middle differ",
+        "With Shift, the top comes along"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Where you grab changes what moves: what to do",
+      "description": "Pull the blue one in the middle → The hat stayed → Undo once",
+      "src": "assets/diagram-chapter_11_15-2.gif",
+      "captions": [
+        "Pull the blue one in the middle",
+        "The hat stayed",
+        "Undo once"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Once more, from the same blue one",
+      "description": "Move both with Shift. Undo once to put both back.",
+      "src": "assets/diagram-chapter_11_15-3.gif",
+      "captions": [
+        "Once more, from the same blue one",
+        "Move both with Shift",
+        "Undo once to put both back"
+      ]
+    }
+  ]
+}

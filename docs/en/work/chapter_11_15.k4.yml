@@ -1,0 +1,317 @@
+# Where you grab changes what moves
+# Generated from the Japanese source story/lessons/chapter_11_15.k4.yml and story/locales/en/chapter_11_15.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Where you grab changes what moves
+  summary: With two scripts selected, drag from the middle, first normally and then with Shift, and compare how much moves.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Basic practice
+  more_title: More practice
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I had both scripts selected, but only the part from the blue block down came off! Why?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Moko, which one did you grab? The g key hat at the top left, or the blue block under it?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: The blue one. Both had a blue outline, so I thought they'd move together.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: To move the two selected scripts together, grab the top. If you just pull from the middle, everything from there down comes off.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: Even from the middle, if you hold Shift while you pull, the top comes along, too. And the space to the other selected script stays the same.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: Shall we grab the same blue block and compare, with Shift and without?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: position
+        text: Hold Ctrl (⌘ on a Mac) and click the top left, then the bottom left. Release the key, and pull the blue block at the top left a little toward the empty space at the bottom right.
+        figure:
+          asset: result_chapter_11_15_prepare
+          alt: The two on the left are selected. The blue block under the g key is where the drag starts.
+          caption: Select the two, then grab the blue block
+        waitFor: advance
+    - broadcastMessageAndWait: Select the top one
+    - broadcastMessageAndWait: Select the bottom one, too
+    - broadcastMessageAndWait: Take off the middle
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point:
+          block: position
+        text: The g key hat stayed, and only the blue one and the red and yellow ones under it moved! I'll undo once and connect them again.
+        figure:
+          asset: result_chapter_11_15_entry
+          alt: The hat and the script at the bottom left didn't move. Only the blue, red and yellow blocks moved to the lower right.
+          caption: With a normal drag, everything from the blue one down came off
+        waitFor: advance
+    - broadcastMessageAndWait: Put the middle back
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point:
+          block: position
+        text: Select the two on the left again. Release the key you used to select, and pull the same blue block to the lower right, this time holding Shift.
+        figure:
+          asset: result_chapter_11_15_try
+          alt: The blue block is back under the g key, and the two on the left are selected again.
+          caption: "Connected again: now move the same blue block with Shift"
+        waitFor: advance
+    - broadcastMessageAndWait: Select the top one again
+    - broadcastMessageAndWait: Select the bottom one again
+    - broadcastMessageAndWait: Move together from the middle
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        point:
+          block: key
+        text: This time the hat and the script at the bottom left came along! The space is the same, too. Let's undo once.
+        figure:
+          asset: result_chapter_11_15_check
+          alt: The blue block is still connected to the hat. The script below moved the same distance.
+          caption: With Shift, both moved to the lower right
+        waitFor: advance
+    - broadcastMessageAndWait: Put the two back
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        point:
+          block: key
+        text: Both are back in place. To move only the part below, I just drag. To move it with the top, I use Shift!
+        figure:
+          asset: result_chapter_11_15_review
+          alt: The blue block is connected under the g key, and the two on the left are in their old places.
+          caption: One undo puts both back in place
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_11_15_review:
+    kind: image
+    file: figures/results/chapter_11_15-review.svg
+    delivery: embedded
+  result_chapter_11_15_check:
+    kind: image
+    file: figures/results/chapter_11_15-check.svg
+    delivery: embedded
+  result_chapter_11_15_try:
+    kind: image
+    file: figures/results/chapter_11_15-try.svg
+    delivery: embedded
+  result_chapter_11_15_entry:
+    kind: image
+    file: figures/results/chapter_11_15-entry.svg
+    delivery: embedded
+  result_chapter_11_15_prepare:
+    kind: image
+    file: figures/results/chapter_11_15-prepare.svg
+    delivery: embedded
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: null
+      ArrowUp: history.previousScene
+      ArrowDown: null

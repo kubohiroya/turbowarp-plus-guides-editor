@@ -265,3 +265,311 @@ terms:
     definition:
       ja: 実行画面を、編集パネルの横に引き出して表示する領域です（「引出しで表示」）。
       en: An area that slides out beside the editor panel and shows the run view ("Show in the drawer").
+  script:
+    term:
+      ja: スクリプト
+      en: script
+    definition:
+      ja: つながったひとかたまりのブロックの列です。コードはいくつかのスクリプトでできています。
+      en: A column of blocks snapped together into one cluster. Code is made of several scripts.
+  free-layout:
+    term:
+      ja: 自由配置
+      en: free layout
+    definition:
+      ja: コード領域でスクリプトを好きな位置に置ける表示のしかたです。
+      en: The view where you can put scripts anywhere you like in the code area.
+  hat-block:
+    term:
+      ja: ハット（ハットブロック）
+      en: hat (hat block)
+    definition:
+      ja: 「緑の旗が押されたとき」のように、スクリプトの先頭に置く帽子の形のブロックです。出来事が起きると、そこから処理が始まります。
+      en: A hat-shaped block at the top of a script, like "when green flag clicked". When its event happens, the code starts from there.
+  undo:
+    term:
+      ja: 元に戻す（Undo）
+      en: undo
+    definition:
+      ja: 直前の操作を取り消して、その前の状態に戻すことです。
+      en: To cancel your last step and put things back as they were.
+  message:
+    term:
+      ja: メッセージ（送る・受け取る）
+      en: message (send and receive)
+    definition:
+      ja: スプライトやステージの間で合図を送る仕組みです。送ると、それを受け取るハットブロックから処理が始まります。
+      en: A way to send signals between sprites and the Stage. When one is sent, the code starts from the hat block that receives it.
+  caller:
+    term:
+      ja: 呼び出し元
+      en: caller
+    definition:
+      ja: 関数を呼び出しているブロックがある場所です。
+      en: The place that has a block calling a function.
+  rearrange:
+    term:
+      ja: 再配置
+      en: rearrange
+    definition:
+      ja: スクリプトの位置（座標）を並べ直して、作品に保存される配置そのものを変えることです。
+      en: To line up the scripts again, changing the layout that is saved in the project.
+  tile:
+    term:
+      ja: タイル
+      en: tile
+    definition:
+      ja: 一覧でスプライトやステージを1つずつ表す四角です。
+      en: One of the squares that stand for each sprite and the Stage in a list.
+  export:
+    term:
+      ja: 書き出し
+      en: export
+    definition:
+      ja: スクリプトや素材を、別の作品へ渡せるようにファイルとして保存することです。
+      en: To save scripts or assets as a file, so that you can hand them to another project.
+  undo-history:
+    term:
+      ja: 取り消し履歴
+      en: undo history
+    definition:
+      ja: 「元に戻す」で戻れるように記録された、これまでの編集操作の記録です。編集対象ごとに保たれます。
+      en: The record of your edits so far, kept so that you can go back with "Undo". Each thing you edit has its own.
+  minimap:
+    term:
+      ja: ミニマップ
+      en: minimap
+    definition:
+      ja: コード全体を縮小して示す小さな地図です。表示範囲を動かして、見たい場所へ移動できます。
+      en: A small map that shows all of the code. Move the visible area in it to go to the place you want to see.
+  layout-view:
+    term:
+      ja: 通常配置・Z配置・N配置
+      en: normal, Z and N layouts
+    definition:
+      ja: スクリプトを画面上に並べて見せる方法の種類です。見え方だけが変わり、作品に保存される位置は変わりません。
+      en: Ways to show scripts on the screen. Only what you see changes. The positions saved in the project stay the same.
+  pane:
+    term:
+      ja: ペイン
+      en: pane
+    definition:
+      ja: 画面を分割したときの、1つ1つの区画のことです。
+      en: Each part of a divided screen.
+  relation-graph:
+    term:
+      ja: 関係図
+      en: relationship graph
+    definition:
+      ja: 関数の呼び出しやメッセージの送受信が、どこからどこへつながっているかを矢印で示した図です。
+      en: A picture that uses arrows to show how function calls and messages link one place to another.
+  call-graph:
+    term:
+      ja: 呼び出し関係（図）
+      en: calls (graph)
+    definition:
+      ja: 関数を箱、呼び出しやメッセージの送受信を矢印で表して、処理のつながりを示す図です。
+      en: A picture that shows how code is linked, with boxes for functions and arrows for calls and messages.
+  sprite-clone:
+    term:
+      ja: クローン（スプライトの分身）
+      en: clone (of a sprite)
+    definition:
+      ja: 実行中にスプライトから作られる複製です。同じコードで動きますが、スプライト専用の変数は個別の値を持てます。
+      en: A copy made from a sprite while the project is running. It works with the same code, but can have its own values for the variables that are for that sprite only.
+  list:
+    term:
+      ja: リスト
+      en: list
+    definition:
+      ja: 複数の値を順番に並べてしまっておく入れ物です。
+      en: A container that keeps several values in order.
+  sprite-variable:
+    term:
+      ja: スプライト変数（スプライト専用の変数）
+      en: sprite variable (for one sprite only)
+    definition:
+      ja: 1つのスプライトだけが使える変数です。クローンはそれぞれ自分の値を持ちます。
+      en: A variable that only one sprite can use. Each clone has its own value.
+  property:
+    term:
+      ja: プロパティ
+      en: property
+    definition:
+      ja: 位置や向きなど、スプライトなどの対象が持っている性質の値です。
+      en: A value that describes something about a sprite or the Stage, such as its position or direction.
+  merge-variables:
+    term:
+      ja: （変数・リストの）統合
+      en: merge (variables or lists)
+    definition:
+      ja: 同じ役割の変数やリストを1つにまとめることです。使っているブロックは統合先に付け替わり、統合先の値が残ります。
+      en: To turn variables or lists that do the same job into one. The blocks switch to the one you merge into, and that one keeps its value.
+  replace:
+    term:
+      ja: 置換
+      en: replace
+    definition:
+      ja: 見つけた文字や値を、別の文字や値に置き換えることです。
+      en: To change text or a value you found into something else.
+  costume:
+    term:
+      ja: コスチューム
+      en: costume
+    definition:
+      ja: スプライトの見た目となる絵です。1つのスプライトが複数のコスチュームを持てます。
+      en: A picture that gives a sprite its look. One sprite can have several costumes.
+  paint-editor:
+    term:
+      ja: ペイント（ペイントエディター）
+      en: paint editor
+    definition:
+      ja: コスチュームや背景の絵を描いたり直したりする画面です。
+      en: The screen where you draw and fix the pictures for costumes and backdrops.
+  web-font:
+    term:
+      ja: Webフォント
+      en: web font
+    definition:
+      ja: インターネットから読み込んで使うフォントです。接続できないときは表示できません。
+      en: A font that is loaded from the internet. It can't be shown when you're offline.
+  fallback-font:
+    term:
+      ja: 代替フォント
+      en: fallback font
+    definition:
+      ja: Webフォントを読み込めないときに、代わりに使われるフォントです。
+      en: The font used instead when a web font can't be loaded.
+  latin-script:
+    term:
+      ja: 欧文
+      en: Latin script
+    definition:
+      ja: 英語などのアルファベットで書かれた文字のことです。
+      en: Writing with letters of the alphabet, as in English.
+  html:
+    term:
+      ja: HTML
+      en: HTML
+    definition:
+      ja: Webページを書くための言語、またはその形式のファイルです。ブラウザーで開けます。
+      en: The language for writing web pages, or a file in that format. You can open it in a browser.
+  packager:
+    term:
+      ja: Packager（パッケージャー）
+      en: Packager
+    definition:
+      ja: TurboWarpの作品を、ブラウザーで開けるHTMLファイルなどに書き出すツールです。
+      en: A tool that turns a TurboWarp project into an HTML file you can open in a browser, or into other formats.
+  bundle:
+    term:
+      ja: バンドル素材（同梱）
+      en: bundled assets
+    definition:
+      ja: 機能拡張のコードや素材を、作品ファイルの中に一緒に入れておくことです。
+      en: The code and assets of extensions that are put inside a project file along with it.
+  test:
+    term:
+      ja: テスト
+      en: test
+    definition:
+      ja: 作品が期待どおりに動くかを確かめることです。この講座では操作と期待する結果を書いて自動で検査します。
+      en: Checking that a project works as expected. In this course you write down steps and the result you expect, and they are checked automatically.
+  extension-library:
+    term:
+      ja: 機能拡張ライブラリ
+      en: extension library
+    definition:
+      ja: 追加できる機能拡張を探して選ぶための画面です。機能拡張を選ぶと、そのブロックを作品で使えるようになります。
+      en: The screen where you look for extensions and choose them. When you choose one, you can use its blocks in your project.
+  catalog:
+    term:
+      ja: カタログ
+      en: catalog
+    definition:
+      ja: 追加できる機能拡張やフォントを選ぶための一覧です。機能拡張の公式カタログには、信頼済みとして扱う機能拡張の取得元とコードのSHA-256が載っていて、条件を満たす機能拡張は個別の承認なしで実行されます。
+      en: A list for choosing extensions or fonts to add. The official extension catalog has the source and the SHA-256 of the code of extensions that are treated as trusted. An extension that meets the conditions runs without asking you each time.
+  turbowarp-test:
+    term:
+      ja: TurboWarp-Test
+      en: TurboWarp-Test
+    definition:
+      ja: 作品の動きを確かめるテストを書くための機能拡張です。テストハットの下に、準備・操作・確かめるブロックを並べて使います。
+      en: An extension for writing tests that check how a project works. Under a test hat, you line up blocks that prepare, act and check.
+  version:
+    term:
+      ja: 版
+      en: version
+    definition:
+      ja: 作品のある時点での状態のことです。
+      en: The state of a project at a certain point in time.
+  project-properties:
+    term:
+      ja: 作品情報
+      en: project information
+    definition:
+      ja: 作品のタイトル・概要・作者名・連絡先・保存用の名前など、作品について記録する情報です。
+      en: What is recorded about a project, such as its title, summary, author's name, contact and the name used for saving.
+  form:
+    term:
+      ja: フォーム
+      en: form
+    definition:
+      ja: 機能拡張が用意する入力画面で、項目名と型を見ながら値を1項目ずつ入力できます。
+      en: A screen provided by an extension where you type values one item at a time, with the name and type of each item in view.
+  data-type:
+    term:
+      ja: 型
+      en: type
+    definition:
+      ja: 値の種類のことです。数値・文字列などがあり、数値が必要な項目には数字を入れます。
+      en: The kind of a value, such as a number or a string. An item that needs a number takes digits.
+  nesting:
+    term:
+      ja: 入れ子
+      en: nesting
+    definition:
+      ja: 項目の中にさらに項目が入っている構造のことです。
+      en: A structure where an item has more items inside it.
+  vscode:
+    term:
+      ja: VS Code
+      en: VS Code
+    definition:
+      ja: Microsoft が提供する無料のコードエディターです。
+      en: A free code editor from Microsoft.
+  local-bridge:
+    term:
+      ja: ローカル連携
+      en: local companion
+    definition:
+      ja: 手元のパソコンで動かし、エディターとVS Codeなどの道具をつなぐプログラムです。
+      en: A program you run on your computer that connects the editor to tools such as VS Code.
+  embedded-document:
+    term:
+      ja: 作品内文書
+      en: project document
+    definition:
+      ja: SB3 の中に保存される、台本などの文書データです。ブロックとは別に YAML などのタブで編集します。
+      en: Document data, such as a script for a play, saved inside the SB3. You edit it separately from the blocks, in a tab such as YAML.
+  yaml:
+    term:
+      ja: YAML
+      en: YAML
+    definition:
+      ja: '設定やデータを、字下げと「名前: 値」の形で書くテキスト形式です。'
+      en: 'A text format for settings and data, written with indents and in the form "name: value".'
+  desktop:
+    term:
+      ja: Desktop（デスクトップ版）
+      en: Desktop version
+    definition:
+      ja: パソコンにインストールして使うエディターです。ブラウザー版とできることが一部違います。
+      en: An editor you install and use on your computer. Some of what it can do differs from the browser version.
+  nodejs:
+    term:
+      ja: Node.js
+      en: Node.js
+    definition:
+      ja: JavaScript をブラウザーの外で動かすためのソフトウェアです。ローカル連携の起動に必要です。
+      en: Software that runs JavaScript outside a browser. You need it to start the local companion.

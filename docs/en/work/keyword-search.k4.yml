@@ -1,0 +1,305 @@
+# Search the whole project by keyword
+# Generated from the Japanese source story/lessons/keyword-search.k4.yml and story/locales/en/keyword-search.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Search the whole project by keyword
+  summary: Find the places in the whole project where a keyword is used.
+  motivation_title: Which code to fix?
+  feature_title: Find places by keyword
+  practice_title: Type "score" and search
+  more_title: Check where and what
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I want to fix the block that makes "score" go up in this project, but I forgot where I put it. Who keeps changing the score? The culprit is somewhere in here...
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Moko, what do you want to check? The current value of the variable "score"? Or where the block is that changes the variable "score"?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: scope
+        text: I want to find where the block is that changes the variable "score"! I don't even know which sprite it's in.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: keyword
+        text: Then let's use "score" as the keyword, and look through the whole project for places where "score" is used.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - With the "
+          - span:
+              text: whole project search
+              style: keyword
+          - "\", you type a keyword and find all the places in the project where it's used."
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: So I can find where "score" is used without opening every sprite. How do I use this search?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: open-search
+        point: project.search
+        text: Click the box that searches the whole project, at the top of the editor. The sprite in this lesson has a practice block that changes the variable "score".
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for a click on the search box
+    - Moko.say:
+        styles:
+          - moko
+        anchor: enter-keyword
+        point: project.search
+        text: Type "score" as the keyword. I'll look for the places where "score" is used in the practice sprite, too.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: read-results
+        text: Read the sprite names and the blocks in the results. When you find the block that changes "score" in the practice sprite, choose that result to show its code.
+        figure:
+          asset: result_keyword_search_read_results
+          alt: '"score" is typed in the search box, and "Variable uses" has 2 results.'
+          caption: 'The results for "score": two places that use it are listed'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: verify-code
+        point:
+          block: change
+        text: I look at the block that opened and the blocks around it, and check whether it's the code I want to fix. Even just reading the results tells me where it's used.
+        figure:
+          asset: result_keyword_search_verify_code
+          alt: The "change score by 1" block in the code is marked with a yellow band.
+          caption: "After choosing a result: the code opens and the block is marked with color"
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution
+        text: The same keyword may be used in several sprites or blocks. Don't decide by the names in the results alone. Check what the block does, too.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: apply
+        text: So even after I find one block, I can search for the same keyword to see whether it's used anywhere else.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: related
+        point: code.find
+        text: To search only the code you have open, use "Find in code". You can choose between the two searches, depending on where you want to look.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: recap
+        text: So I first choose between the whole project and just this code, and then check what the results really do.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_keyword_search_verify_code:
+    kind: image
+    file: figures/results/keyword-search-verify-code.svg
+    delivery: embedded
+  result_keyword_search_read_results:
+    kind: image
+    file: figures/results/keyword-search-read-results.svg
+    delivery: embedded
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

@@ -1,0 +1,52 @@
+# 「機能拡張の取得元と実行条件を確認する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: 機能拡張の取得元と実行条件を確認する
+  en: Check where extensions come from and when they run
+- ja: 作品を開く際に、機能拡張の出所・読み込み状況・実行条件を確認できます。
+  en: When you open a project, check where its extensions come from, whether they've loaded, and on what terms they run.
+lines:
+  want:
+    ja: もらった作品で、機能拡張の確認やエラーが出た。全部押していけばいい？
+    en: I opened a project someone gave me, and I got a question about extensions and an error. Do I just press everything?
+  clarify:
+    ja: 全部押すのはだめだよ。知らない機能拡張に「すべて有効にして実行」は選ばないで。今出ているのは取得の失敗かな、実行前の確認かな？
+    en: No, don't press everything. Never choose "Enable all and run" for extensions you don't know. What do you see now, a download that failed? Or a question before the project runs?
+  answer:
+    ja: その違いを見分けたい。画面の内容を確認してから次の操作を選びたい。知らない所から来たブロックは、知らない人からもらったアメと同じだもんね。
+    en: I want to learn to tell them apart. I want to check what the screen says before I choose what to do. Blocks from someone I don't know are like candy from a stranger, right?
+  capability:
+    ja: 作品を開くときに、機能拡張の出所・読み込み状況・実行条件を確かめられるよ。
+    en:
+    - 'When you open a project, you can check its extensions: '
+    - span:
+        text: where they come from, whether they've loaded, and on what terms they run
+        style: keyword
+    - .
+  example:
+    ja: 取得に失敗したら「もう一度試す」を押すか、「作品のプロパティ」（タイトルや作者の名前などの作品情報）の「作品の診断…」で、どこまで読み込めたか確かめよう。
+    en: If a download failed, press "Try again", or use "Project Diagnostics…" in "Project Properties" (the title, the author's name and other information about the project) to see how far the loading got.
+  how:
+    ja: 見慣れない機能拡張の確認画面が出たら、どこを見ればいい？
+    en: When I'm asked about an extension I've never seen, where do I look?
+  prepare:
+    ja: 確認画面が表示されない場合は、機能ガイドの例を使って読み方を練習しよう。
+    en: If you aren't asked anything, practice reading the message with the example in the feature guide.
+  entry:
+    ja: 確認画面で、機能拡張の取得元や製作者を読もう。分からない機能拡張は「機能拡張を個別に確認」で「動かさない」を選べるよ。
+    en: In the message, read where the extension comes from and who made it. For an extension you don't know, you can choose "Do not run" in "Review each extension".
+    figure:
+      alt:
+        ja: 「この作品は機能拡張を使います」の画面。取得元の行と製作者の行、「機能拡張を個別に確認」が赤い枠で囲まれている。
+        en: The "This project wants to run extensions" window. The lines showing where the extension comes from and who made it, and "Review each extension", are outlined in red.
+      caption:
+        ja: 確認画面の例：機能拡張の名前・取得元・製作者を読んでから選ぶ
+        en: 'An example of the message: read the extension''s name, source and creator before you choose'
+  try:
+    ja: 「取得に失敗」と「実行条件の確認」が出たとき、先に何を調べればいいか考えてみるね。
+    en: When I see "download failed", or a question about the terms for running, what should I look into first? I'll think about it.
+  check:
+    ja: 取得の失敗なら、URLや取得状況を見よう。実行前の確認なら、提供元と条件を見るんだ。中身が分かるときだけ先に進めてね。
+    en: If a download failed, look at the URL and how the loading went. If you're asked before the project runs, look at who provides the extension and its terms. Go ahead only when you know what's in it.
+  review:
+    ja: 取得失敗と実行前の確認は別なんだね。判断できない機能拡張は動かさないよ。
+    en: So a failed download and a question before running are different things. I won't run an extension if I can't tell what it is.

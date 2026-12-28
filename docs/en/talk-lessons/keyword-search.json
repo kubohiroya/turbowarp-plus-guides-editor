@@ -1,0 +1,407 @@
+{
+  "version": 1,
+  "id": "keyword-search",
+  "sprite": "assets/keyword-search.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Search the whole project by keyword",
+  "summary": "Find the places in the whole project where a keyword is used.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Which code to fix?",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I want to fix the block that makes \"score\" go up in this project, but I forgot where I put it. Who keeps changing the score? The culprit is somewhere in here...",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko trying to remember where a block is"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Moko, what do you want to check? The current value of the variable \"score\"? Or where the block is that changes the variable \"score\"?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "scope",
+          "actor": "moko",
+          "text": "I want to find where the block is that changes the variable \"score\"! I don't even know which sprite it's in.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "keyword",
+          "actor": "pura",
+          "text": "Then let's use \"score\" as the keyword, and look through the whole project for places where \"score\" is used.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "Find places by keyword",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "With the \"whole project search\", you type a keyword and find all the places in the project where it's used.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "With the \"",
+            {
+              "span": {
+                "text": "whole project search",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "\", you type a keyword and find all the places in the project where it's used."
+          ]
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "So I can find where \"score\" is used without opening every sprite. How do I use this search?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko smiling on learning that the whole project can be searched at once"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Type \"score\" and search",
+      "steps": [
+        {
+          "id": "open-search",
+          "actor": "pura",
+          "text": "Click the box that searches the whole project, at the top of the editor. The sprite in this lesson has a practice block that changes the variable \"score\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "project.search",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Feature guide: search the whole project by keyword",
+              "url": "../../features/search/index.en.html#project-search"
+            }
+          ]
+        },
+        {
+          "id": "enter-keyword",
+          "actor": "moko",
+          "text": "Type \"score\" as the keyword. I'll look for the places where \"score\" is used in the practice sprite, too.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": "project.search",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "read-results",
+          "actor": "pura",
+          "text": "Read the sprite names and the blocks in the results. When you find the block that changes \"score\" in the practice sprite, choose that result to show its code.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_keyword_search_read_results",
+            "alt": "\"score\" is typed in the search box, and \"Variable uses\" has 2 results.",
+            "caption": "The results for \"score\": two places that use it are listed",
+            "src": "assets/result_keyword_search_read_results.svg"
+          }
+        },
+        {
+          "id": "verify-code",
+          "actor": "moko",
+          "text": "I look at the block that opened and the blocks around it, and check whether it's the code I want to fix. Even just reading the results tells me where it's used.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "change"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_keyword_search_verify_code",
+            "alt": "The \"change score by 1\" block in the code is marked with a yellow band.",
+            "caption": "After choosing a result: the code opens and the block is marked with color",
+            "src": "assets/result_keyword_search_verify_code.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "Check where and what",
+      "steps": [
+        {
+          "id": "caution",
+          "actor": "pura",
+          "text": "The same keyword may be used in several sprites or blocks. Don't decide by the names in the results alone. Check what the block does, too.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "apply",
+          "actor": "moko",
+          "text": "So even after I find one block, I can search for the same keyword to see whether it's used anywhere else.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko smiling after finding out how to use the search results"
+          }
+        },
+        {
+          "id": "related",
+          "actor": "pura",
+          "text": "To search only the code you have open, use \"Find in code\". You can choose between the two searches, depending on where you want to look.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoCelebrate"
+          },
+          "point": "code.find",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "recap",
+          "actor": "moko",
+          "text": "So I first choose between the whole project and just this code, and then check what the results really do.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Search the whole project by keyword",
+      "description": "Find the places in the whole project where a keyword is used.",
+      "src": "assets/diagram-keyword-search-0.gif",
+      "captions": [
+        "You type a keyword",
+        "Matches come from the whole project",
+        "You can pin down the block that uses it"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Keyword",
+      "description": "A word you give as a clue for a search. \"score\" shows where it's used.",
+      "src": "assets/diagram-keyword-search-1.gif",
+      "captions": [
+        "What is a keyword?",
+        "A word you give as a clue for a search",
+        "\"score\" shows where it's used"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Search the whole project by keyword: what to do",
+      "description": "Type \"score\" in the project search box → Choose the sprite name in the results → Read which block uses score",
+      "src": "assets/diagram-keyword-search-2.gif",
+      "captions": [
+        "Type \"score\" in the project search box",
+        "Choose the sprite name in the results",
+        "Read which block uses score"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "What if there are many matches?",
+      "description": "Several scripts may use the same word. Check the name and what the code does.",
+      "src": "assets/diagram-keyword-search-3.gif",
+      "captions": [
+        "What if there are many matches?",
+        "Several scripts may use the same word",
+        "Check the name and what the code does"
+      ]
+    }
+  ]
+}

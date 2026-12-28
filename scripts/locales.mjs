@@ -61,8 +61,8 @@ export async function buildLocale(locale, {draft = false} = {}) {
 
     const sprites = await wording(root, locale, ['sprites']);
     await translateTalkAssets(root, locale, lessons, storyRoot, sprites.catalog);
+    await buildDslLessons({locale, draft, words: sprites});
     sprites.finish();
-    await buildDslLessons({locale, draft});
 
     const names = await localizeCourse(root, locale, course), pages = await read('pages');
     const strict = new Catalog(`${locale}/practice/pages.yml`, pages.strings);

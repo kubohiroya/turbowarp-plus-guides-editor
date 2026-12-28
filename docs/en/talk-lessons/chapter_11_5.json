@@ -1,0 +1,398 @@
+{
+  "version": 1,
+  "id": "chapter_11_5",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Arrange scripts while they move",
+  "summary": "Adjust the automatic layout by hand, and check the result before you apply it to your project.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I want to put the script that sends the star signal and the one that receives it where they're easy to read.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Would you like to watch how they're linked, and move only the ones you want to place yourself?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. I want the code at the bottom left to stay where it is.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Drag a script during the automatic layout to pin it. Press Rearrange to put the new positions into your project.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "Drag a script during the automatic layout to ",
+            {
+              "span": {
+                "text": "pin",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " it. Press ",
+            {
+              "span": {
+                "text": "Rearrange",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " to put the new positions into your project."
+          ],
+          "figure": {
+            "asset": "figure_chapter_11_5",
+            "alt": "Leave out the bottom left, try pinning and unpinning, pausing and resuming, then apply the layout and undo it once.",
+            "caption": "Arrange scripts while they move",
+            "src": "assets/figure_chapter_11_5.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "\"Add neighbors\" adds the scripts that are one arrow away from the ones you've selected.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "So I catch moving stars? May I stop them while I think?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Basic practice",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Click the stage to go one line further, and select only the top left in \"Layout practice\". Open \"Code\" → \"Arrange scripts interactively…\" and add its neighbors, too.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_5_prepare",
+            "alt": "Only the g key at the top left is selected, and \"Add neighbors\" is in the bar at the top.",
+            "caption": "Before arranging: add friends to the one at the top left",
+            "src": "assets/result_chapter_11_5_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Leave the bottom left and move the other three. Drag the definition to pin it, then click it again to unpin it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Arrange scripts",
+              "url": "../../features/blocks/index.en.html#arrange"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_5_entry",
+            "alt": "Only the clone script at the bottom left is dimmed, and the other three are selected. The button marked in red starts the layout.",
+            "caption": "After adding: three will move, and the bottom left stays",
+            "src": "assets/result_chapter_11_5_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I pause it and check that the bottom left hasn't moved. Then I resume, and when nothing overlaps I press \"Rearrange\".",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_5_try",
+            "alt": "An example after the definition was unpinned. Check with \"Pause\" at the top and finish with \"Rearrange\" at the bottom right.",
+            "caption": "While it moves: unpin and pause",
+            "src": "assets/result_chapter_11_5_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More practice",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Go back to the positions you had before with \"Edit\" → \"Undo\". This time, move all four, pin two of them, and unpin both at once.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.editMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_5_check",
+            "alt": "The layout bar has closed and the three linked scripts have new positions. The hat of the clone script at the bottom left is marked in red.",
+            "caption": "An example after applying: the bottom left is still where it was",
+            "src": "assets/result_chapter_11_5_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "\"Rearrange\" changes my project, but with \"Cancel\" it stays as it was. So I can try a layout first and then decide!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "cloned"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Arrange scripts",
+              "url": "../../features/blocks/index.en.html#arrange"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_5_review",
+            "alt": "The view with two scripts pinned, and the code after canceling, with all four back where they were.",
+            "caption": "After unpinning everything and canceling",
+            "src": "assets/result_chapter_11_5_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Arrange scripts while they move",
+      "description": "Adjust the automatic layout by hand, and check the result before you apply it to your project.",
+      "src": "assets/diagram-chapter_11_5-0.gif",
+      "captions": [
+        "The selected scripts start to move",
+        "The one you drag is pinned",
+        "The rest move around it"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Pin",
+      "description": "Keeping a script where you put it. Click it to unpin.",
+      "src": "assets/diagram-chapter_11_5-1.gif",
+      "captions": [
+        "What is pinning?",
+        "Keeping a script where you put it",
+        "Click it to unpin"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Arrange scripts while they move: what to do",
+      "description": "Arrange interactively, from \"Code\" → Add neighbors and start the layout → Adjust positions, then \"Rearrange\"",
+      "src": "assets/diagram-chapter_11_5-2.gif",
+      "captions": [
+        "Arrange interactively, from \"Code\"",
+        "Add neighbors and start the layout",
+        "Adjust positions, then \"Rearrange\""
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "What if I want to start over?",
+      "description": "Before applying, use Cancel. After applying, use Undo.",
+      "src": "assets/diagram-chapter_11_5-3.gif",
+      "captions": [
+        "What if I want to start over?",
+        "Before applying, use Cancel",
+        "After applying, use Undo"
+      ]
+    }
+  ]
+}

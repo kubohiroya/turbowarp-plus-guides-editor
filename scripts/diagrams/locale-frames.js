@@ -2,7 +2,10 @@
 // frames.js の後に読み込み、英語の図解に合わせる。日本語の図解の記録（renderer）を変えないよう、別のファイルに分ける。
 // 決まった言葉を英語にし、字幕と用語の説明を単語の切れ目で折り返す。
 {
-    const fixed = {'操作の順番': 'Order of steps', '理由': 'Why', '答え・確認': 'What to do'};
+    const fixed = {'操作の順番': 'Order of steps', '理由': 'Why', '答え・確認': 'What to do',
+        // scenes.js の絵に直接書かれた言葉。
+        'グローバル変数は一つを共有': 'All share one global variable', '残り時間は星ごとに持つ': 'Each star has its own time left',
+        '残り 2秒': '2 s left', '残り 4秒': '4 s left', '得点　1': 'score 1', 'どちらから読んでも 1': 'Both read 1'};
     const drawJapanese = draw, plainLabel = label;
     let captions, shown;
     const font = size => '700 ' + size + 'px "Hiragino Sans","Noto Sans CJK JP",system-ui,sans-serif';
@@ -35,6 +38,7 @@
         // キーの絵には、一緒に押すキーの最初だけを書く。
         if (/^(?:Shift|Ctrl)\+/.test(text) && width < 62) text = text.split('+')[0];
         text = fixed[text] ?? text;
+        if (/[\u3041-\u30ff\u4e00-\u9fff]/.test(text)) throw Error('Translate in locale-frames.js: ' + text);
         // 1行に入らない名前は、小さな文字で2行に分ける。
         ctx.font = font(10);
         if (ctx.measureText(text).width > width && text.includes(' ')) {

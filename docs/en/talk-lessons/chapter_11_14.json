@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "id": "chapter_11_14",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Compare what you can do locked and unlocked",
+  "summary": "With the same block, try copying while it's locked and cutting after you unlock it.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I'd like to borrow just the blue block that sets the position from my finished star program.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "And you don't want to change the original. Let's see whether you can copy it while it's locked.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "With a padlock on it, does everything in the right-click menu stop working?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can still use \"Copy Block\" when it's locked. \"Cut Block\" is dimmed, and you can't choose it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "If you copy, the original block stays. If you cut, the original script changes.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "So if I right-click the same blue block, what's different with and without the padlock?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Basic practice",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Right-click the g key hat at the top left, and in \"Entire Script\" choose \"Lock Changes\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_14_prepare",
+            "alt": "Right-click the g key hat.",
+            "caption": "Lock the script at the top left",
+            "src": "assets/result_chapter_11_14_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "There's the padlock. Right-click the blue block, check that Cut is dimmed, and choose \"Copy Block\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "How to lock and cut",
+              "url": "../../features/blocks/index.en.html#script-lock"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_14_entry",
+            "alt": "Cut Block is dimmed. Choose \"Copy Block\" right below it.",
+            "caption": "You can copy while it's locked",
+            "src": "assets/result_chapter_11_14_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I copied it, and the blue one is still there. I right-click the g key hat, and in \"Entire Script\" I unlock it.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_14_try",
+            "alt": "Check the padlock to the right of the hat, and unlock the same script.",
+            "caption": "After copying, the blue block and the padlock are still there",
+            "src": "assets/result_chapter_11_14_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More practice",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Right-click the same blue block. Now you can choose \"Cut Block\". Cut it, and then undo as well.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_14_check",
+            "alt": "Right-clicking the same blue block shows that \"Cut Block\" is now available.",
+            "caption": "After unlocking, you can cut, too",
+            "src": "assets/result_chapter_11_14_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "With the padlock I could copy, and without it I could cut, too. The blue one is back where it was. This way I can keep the original safe!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "How to lock and cut",
+              "url": "../../features/blocks/index.en.html#script-lock"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_14_review",
+            "alt": "After the cut, the red block is connected to the hat. After undoing, the blue one is in between again.",
+            "caption": "Compare cutting with undoing",
+            "src": "assets/result_chapter_11_14_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Compare what you can do locked and unlocked",
+      "description": "With the same block, try copying while it's locked and cutting after you unlock it.",
+      "src": "assets/diagram-chapter_11_14-0.gif",
+      "captions": [
+        "I want to copy the blue one",
+        "Can I, even with a padlock?",
+        "Compare the two menus"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Locking changes",
+      "description": "Copying keeps the original script. Cutting changes it.",
+      "src": "assets/diagram-chapter_11_14-1.gif",
+      "captions": [
+        "What does locking changes do?",
+        "Copying keeps the original script",
+        "Cutting changes it"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Compare what you can do locked and unlocked: what to do",
+      "description": "Put a padlock on the top left → Right-click the blue one → Choose Copy",
+      "src": "assets/diagram-chapter_11_14-2.gif",
+      "captions": [
+        "Put a padlock on the top left",
+        "Right-click the blue one",
+        "Choose Copy"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "What if Cut is dimmed?",
+      "description": "Unlock the script and cut. Undo, and check the blue one.",
+      "src": "assets/diagram-chapter_11_14-3.gif",
+      "captions": [
+        "What if Cut is dimmed?",
+        "Unlock the script and cut",
+        "Undo, and check the blue one"
+      ]
+    }
+  ]
+}

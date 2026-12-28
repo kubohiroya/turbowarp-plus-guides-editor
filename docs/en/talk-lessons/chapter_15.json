@@ -1,0 +1,374 @@
+{
+  "version": 1,
+  "id": "chapter_15",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Get an overview with the minimap and zoom",
+  "summary": "Use the minimap and the zoom to see all of a long piece of code, and its details.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I have so many scripts now that I don't know what's at the edge of the screen!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Do you want to change where the code is saved? Or just which part you see for now?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Just which part I see. I want to look at the scripts that are off the screen.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "With the minimap and the zoom, you can check both the whole of a long piece of code and its details.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "With the ",
+            {
+              "span": {
+                "text": "minimap",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " and the ",
+            {
+              "span": {
+                "text": "zoom",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", you can check both the whole of a long piece of code and its details."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "\"Show actual positions\" is the normal view, with scripts where they were saved. \"View by row (Z)\" reads left to right, starting with the top row. \"View by column (N)\" reads top to bottom, starting with the left column. Whichever you choose, the positions saved in your project stay the same.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "When there's a lot of code, how do I use the minimap and the zoom?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Move the pointer over the code of \"Function practice\", and look for the minimap and the zoom buttons at the bottom right.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "code.zoom",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Move the visible area with the minimap at the bottom right of the code area, and change the zoom with the zoom in and zoom out buttons.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "code.zoom",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/blocks/index.en.html#minimap"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/blocks/index.en.html#arrange"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_15_entry",
+            "alt": "At the bottom right of the code area there is a minimap, a small picture of all the code, and three round buttons.",
+            "caption": "The minimap at the bottom right, and the buttons below it: zoom out, zoom in and actual size",
+            "src": "assets/result_chapter_15_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I zoom out to see everything, then use the minimap to go where the scripts are crowded. Only the part I see on the screen changes. When it's this small, my code looks like a constellation.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Change the minimap's size and position",
+              "url": "../../features/blocks/index.en.html#minimap-menu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Right-click an empty part of the code area and open \"Code layout\". \"View by row (Z)\" lets you read in order, and \"Show actual positions\" takes you back. It's different from \"Rearrange\", which changes the positions saved in your project.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_15_check",
+            "alt": "\"Show actual positions\" is checked, with \"View by row (Z)\" and \"View by column (N)\" below it.",
+            "caption": "Right-click an empty spot and open \"Code layout\"",
+            "src": "assets/result_chapter_15_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "Even when I move the frame in the minimap, the blocks themselves stay where they are.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/blocks/index.en.html#minimap"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/blocks/index.en.html#arrange"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Get an overview with the minimap and zoom",
+      "description": "Use the minimap and the zoom to see all of a long piece of code, and its details.",
+      "src": "assets/diagram-chapter_15-0.gif",
+      "captions": [
+        "Zoom out to see all the code",
+        "See where you are on a small map",
+        "Zoom in where you want to read"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Minimap",
+      "description": "A small map of a large code area. The frame shows what's on the screen.",
+      "src": "assets/diagram-chapter_15-1.gif",
+      "captions": [
+        "What is a minimap?",
+        "A small map of a large code area",
+        "The frame shows what's on the screen"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Get an overview with the minimap and zoom: what to do",
+      "description": "Zoom out for an overview → Move the frame to where you want to go → Zoom in until you can read the blocks",
+      "src": "assets/diagram-chapter_15-2.gif",
+      "captions": [
+        "Zoom out for an overview",
+        "Move the frame to where you want to go",
+        "Zoom in until you can read the blocks"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Does the code move, too?",
+      "description": "The frame only moves the visible area. Move the frame, not the blocks.",
+      "src": "assets/diagram-chapter_15-3.gif",
+      "captions": [
+        "Does the code move, too?",
+        "The frame only moves the visible area",
+        "Move the frame, not the blocks"
+      ]
+    }
+  ]
+}

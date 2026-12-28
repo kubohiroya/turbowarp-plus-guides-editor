@@ -1,0 +1,398 @@
+{
+  "version": 1,
+  "id": "chapter_11_2",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Move scripts together",
+  "summary": "Move scripts from any block in the middle, keeping them connected and the same distance apart.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I pulled the middle of a long script, and only the bottom part came off!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Do you want to move it together with the script next to it, without going back up to the top block?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. And I want to keep the same space between the two.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "When you hold Shift, what happens depends on where you start dragging. From an empty spot you select an area. From a block you move whole scripts.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "When you hold Shift, what happens depends on ",
+            {
+              "span": {
+                "text": "where you start dragging",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ". From an empty spot you select an area. From a block you ",
+            {
+              "span": {
+                "text": "move whole scripts",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ],
+          "figure": {
+            "asset": "figure_chapter_11_2",
+            "alt": "Move a selected script and another one together from a block in the middle, then put them back with one undo, still connected.",
+            "caption": "Move scripts together",
+            "src": "assets/figure_chapter_11_2.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "The hat-shaped block at the top is called a hat block. When the zoom is 75% or less, hold Shift and point at a script, and only its hat is shown at full size.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "So I can tell whose hat it is, even when everything is small. Which one shall we move?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Basic practice",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Click the stage to go one line further. Then, in \"Layout practice\", show the top of the top-left script at full size.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "code.zoom",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_2_prepare",
+            "alt": "Above, the code is small. Below, the pointer is over the blue block. Only the yellow hat is at full size, and the blocks under it stay the same size.",
+            "caption": "Hold Shift and point at a script: only its top block gets bigger",
+            "src": "assets/result_chapter_11_2_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Only the top got bigger. Now select the bottom-left script, grab the blue block at the top left, and move the two together.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Change the zoom",
+              "url": "../../features/blocks/index.en.html#minimap"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_2_entry",
+            "alt": "The bottom left has a blue outline. Hold Shift and drag from the blue block outlined in red.",
+            "caption": "Before moving: select the bottom left, then grab the middle of the top left",
+            "src": "assets/result_chapter_11_2_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "The top-left one wasn't selected yet, but it moved together with the bottom left. And the block in the middle didn't come off.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_2_try",
+            "alt": "The two on the left moved with the same space between them, and the block in the middle of the top left is still connected.",
+            "caption": "After moving: the two on the left went the same distance to the right",
+            "src": "assets/result_chapter_11_2_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More practice",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Put the two back with \"Edit\" → \"Undo\". Then select the two at the bottom, and copy them to \"Partner\" in the list on the left.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.editMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_2_check",
+            "alt": "Only the two at the bottom have a blue outline. The place to copy to, in the list on the left, is marked in red.",
+            "caption": "Before copying: drag the two at the bottom to \"Partner\"",
+            "src": "assets/result_chapter_11_2_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "\"Partner\" has two more scripts! \"Layout practice\" still has its four. After looking at the copies, I can come back with the \"Run view\" tab.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": "sprite.list",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Change the zoom",
+              "url": "../../features/blocks/index.en.html#minimap"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_2_review",
+            "alt": "\"when I start as a clone\" and \"when I receive stars ready\" are lined up in the sprite they were copied to.",
+            "caption": "After copying: two scripts in \"Partner\"",
+            "src": "assets/result_chapter_11_2_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Move scripts together",
+      "description": "Move scripts from any block in the middle, keeping them connected and the same distance apart.",
+      "src": "assets/diagram-chapter_11_2-0.gif",
+      "captions": [
+        "Point at a block in the middle",
+        "Hold Shift and grab it",
+        "The selected ones move along"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Moving whole scripts",
+      "description": "Moving with everything connected. Others you selected move, too.",
+      "src": "assets/diagram-chapter_11_2-1.gif",
+      "captions": [
+        "What is moving whole scripts?",
+        "Moving with everything connected",
+        "Others you selected move, too"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Move scripts together: what to do",
+      "description": "Select bottom left with Ctrl or ⌘ → Shift+drag the middle of the top left → Undo it in one step",
+      "src": "assets/diagram-chapter_11_2-2.gif",
+      "captions": [
+        "Select bottom left with Ctrl or ⌘",
+        "Shift+drag the middle of the top left",
+        "Undo it in one step"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Is the top too small to read?",
+      "description": "If the zoom is 75% or less,. hold Shift and point at it.",
+      "src": "assets/diagram-chapter_11_2-3.gif",
+      "captions": [
+        "Is the top too small to read?",
+        "If the zoom is 75% or less,",
+        "hold Shift and point at it"
+      ]
+    }
+  ]
+}

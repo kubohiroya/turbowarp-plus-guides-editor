@@ -1,0 +1,313 @@
+# Lock changes to a script
+# Generated from the Japanese source story/lessons/chapter_11_9.k4.yml and story/locales/en/chapter_11_9.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Lock changes to a script
+  summary: Lock a finished script, check the padlock, and unlock it again.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Basic practice
+  more_title: More practice
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I like how the stars line up now. But I might change a number by mistake while I fix the script next to it.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: So you want to leave the finished script alone and work on another part.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Yes. But if I want a different number of stars later, I'd like to be able to edit it again.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: Use "Lock Changes". It keeps the numbers from being changed and the blocks from being taken off.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: You can still run a locked script and move the whole of it. You can't choose "Cut Block", but you can copy.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: Where do I look to see which script is locked?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: key
+        text: Right-click the g key hat at the top left. In "Entire Script", choose "Lock Changes".
+        figure:
+          asset: result_chapter_11_9_prepare
+          alt: Choose Lock Changes in Entire Script.
+          caption: "Before locking: right-click the hat at the top left"
+        waitFor: advance
+    - broadcastMessageAndWait: Lock the top one
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point:
+          block: key
+        text: A padlock appeared to the right of the hat. Right-click the same hat, and in "Entire Script" choose "Unlock Changes".
+        figure:
+          asset: result_chapter_11_9_entry
+          alt: You can see a padlock to the right of the g key hat.
+          caption: "After locking: a padlock at the top left"
+        waitFor: advance
+    - broadcastMessageAndWait: Unlock the top one
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point:
+          block: cloned
+        text: The padlock is gone. This time I'll right-click the orange hat at the bottom left and lock only that one.
+        figure:
+          asset: result_chapter_11_9_try
+          alt: The padlock at the top left is gone. The hat at the bottom left is the next target.
+          caption: "After unlocking: try the bottom left next"
+        waitFor: advance
+    - broadcastMessageAndWait: Lock the bottom one
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        point:
+          block: cloned
+        text: Only the bottom left has a padlock. Unlock it from its hat.
+        figure:
+          asset: result_chapter_11_9_check
+          alt: Only the clone hat has a padlock.
+          caption: After locking only the bottom left
+        waitFor: advance
+    - broadcastMessageAndWait: Unlock the bottom one
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        point:
+          block: key
+        text: No padlock on either one. Next time I'll unlock just the script I want to fix, and edit it once I see that the padlock is gone.
+        figure:
+          asset: result_chapter_11_9_review
+          alt: There is no padlock to the right of the hats at the top left and the bottom left.
+          caption: After unlocking both
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_11_9_review:
+    kind: image
+    file: figures/results/chapter_11_9-review.svg
+    delivery: embedded
+  result_chapter_11_9_check:
+    kind: image
+    file: figures/results/chapter_11_9-check.svg
+    delivery: embedded
+  result_chapter_11_9_try:
+    kind: image
+    file: figures/results/chapter_11_9-try.svg
+    delivery: embedded
+  result_chapter_11_9_entry:
+    kind: image
+    file: figures/results/chapter_11_9-entry.svg
+    delivery: embedded
+  result_chapter_11_9_prepare:
+    kind: image
+    file: figures/results/chapter_11_9-prepare.svg
+    delivery: embedded
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: null
+      ArrowUp: history.previousScene
+      ArrowDown: null

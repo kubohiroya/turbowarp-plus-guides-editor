@@ -1,0 +1,75 @@
+# 「データ構造の観察で配列の変化を追う」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: データ構造の観察で配列の変化を追う
+  en: Follow an array with the Data Structure Inspector
+- ja: 数を並べた配列の変化を記録し、一手前と最後の値を見比べます。
+  en: Record how an array, a row of numbers, changes, and compare the last values with the ones a step before.
+- ja: パネルメニューからデータ構造の観察を開く
+  en: Open the Data Structure Inspector from the Panels menu
+- ja: 観察の記録開始
+  en: Start recording
+- ja: 「パネル」→「データ構造の観察」→「タブで表示」。対象を Lab、データ名を numbers、履歴を1,000件にして「記録開始」を押そう。違う対象で始めたら「記録終了」でやり直せるよ。
+  en: '"Panels" → "Data Structure Inspector" → "Show in a tab". Set the target to Lab, the data name to numbers and the history to 1,000, and press "Record". If you started with a different target, press "End recording" and try again.'
+- ja: 交換後に記録を終了
+  en: End recording after the swap
+- ja: 2、1、3の順に並んだら「記録終了」を押そう。「データ」で配列を見られるよ。
+  en: When the order is 2, 1, 3, press "End recording". You can see the array in "Data".
+- ja: 交換の一手前
+  en: One step before the swap
+- ja: 「データ」を開き、◀（前の操作）で最後から一手戻そう。戻りすぎたら「最新」からもう一度。
+  en: Open "Data" and go back one step from the end with ◀ (Previous). If you went too far, start again from "Latest".
+- ja: 最新の並び
+  en: Latest order
+- ja: 「最新」を押して、最後の並びに戻そう。
+  en: Press "Latest" to return to the last order.
+- ja: 履歴の一覧
+  en: List of the history
+- ja: 「履歴」を押して、追加と交換の順を確かめよう。
+  en: Press "History" to check the order of adding and swapping.
+- ja: 回数を確認
+  en: Check the counts
+- ja: 「計測」を押して、挿入と交換が何回ずつあったか見よう。
+  en: Press "Metrics" to see how many times there was an insert and a swap.
+- ja: 配列を表示
+  en: Show the array
+- ja: 「データ」に戻って、2が先頭にあることを確かめよう。
+  en: Go back to "Data" and check that the 2 is at the front.
+lines:
+  want:
+    ja: 3、1の後ろに2を足したら、なぜか2が先頭にいるよ。2が列に割り込んだの？
+    en: I put a 2 after 3 and 1, but somehow the 2 is at the front. Did it cut in line?
+  clarify:
+    ja: 割り込んだ瞬間を探そう。順番に並べた数の集まりを「配列」と呼ぶよ。
+    en: Let's find the moment it cut in. A set of numbers in order is called an "array".
+  answer:
+    ja: 最初と最後だけ見ても、途中で何をしたか分からないね。
+    en: If I only look at the beginning and the end, I can't tell what happened on the way.
+  capability:
+    ja: 「パネル」の「データ構造の観察」で、一つずつ変化を記録できるよ。
+    en:
+    - 'With the '
+    - span:
+        text: '"Data Structure Inspector"'
+        style: keyword
+    - ' in "Panels", you can record the changes one by one.'
+  example:
+    ja: Labのブロックを読んでみよう。3、1の後ろに2を追加して、そのあと先頭と末尾を交換するんだ。
+    en: Read the Lab blocks. They add a 2 after 3 and 1, and then swap the first and the last.
+  how:
+    ja: 追加した直後なら、まだ2は最後にいるのかな？
+    en: So right after it's added, is the 2 still at the end?
+  prepare:
+    ja: このセリフをクリックしてから「パネル」→「データ構造の観察」→「タブで表示」を選ぼう。記録を始めると、この練習のブロックが自動で動くよ。
+    en: Click this line first, then choose "Panels" → "Data Structure Inspector" → "Show in a tab". When you start recording, the blocks of this practice run by themselves.
+  entry:
+    ja: 最後は2、1、3だね。追加した直後の並びを見たいな。
+    en: At the end it's 2, 1, 3. I want to see the order right after the 2 was added.
+  try:
+    ja: 一手前は3、1、2。配列の位置は0から数えるから、0番と2番の交換で先頭の数が変わったんだ。
+    en: One step before, it's 3, 1, 2. Positions in an array count from 0, so swapping number 0 and number 2 changed the number at the front.
+  check:
+    ja: 「最新」で最後に戻ろう。「履歴」には操作の順番、「計測」には操作の回数が出るよ。
+    en: Return to the end with "Latest". "History" shows the steps in order, and "Metrics" shows how many there were.
+  review:
+    ja: 2は割り込んでいなかった！　最後の交換で先頭に来たんだね。何度見返しても、作品の中の数は変わらなかったよ。
+    en: The 2 didn't cut in line! It came to the front with the last swap. And however often I looked back, the numbers in the project stayed the same.

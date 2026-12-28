@@ -1,0 +1,109 @@
+# 「二本まとめて削除して戻す」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: 二本まとめて削除して戻す
+  en: Delete two scripts together and bring them back
+- ja: 選んだ二本だけを一度に削除し、一回の「元に戻す」で両方を復元できます。
+  en: Delete just the two scripts you selected in one go, and get both back with a single "Undo".
+- ja: 二本まとめて削除して戻すの動画
+  en: 'Video: delete two scripts together and bring them back'
+- ja: 左下だけ選ぶ
+  en: Select only the bottom left
+- ja: Ctrl（Macは⌘）＋クリックで左下のオレンジ色で始まる一本だけを選ぼう。選びすぎたら空白をクリックしてやり直そう。
+  en: With Ctrl (⌘ on a Mac)+click, select only the script at the bottom left that starts with orange. If you selected too many, click an empty spot and try again.
+- ja: 右下も選ぶ
+  en: Select the bottom right, too
+- ja: Ctrl（Macは⌘）＋クリックで右下も追加。下の二本だけに青い輪郭を付けよう。
+  en: Add the bottom right with Ctrl (⌘ on a Mac)+click. Give a blue outline to the two at the bottom only.
+- ja: 下の二本を削除
+  en: Delete the two at the bottom
+- ja: 左下を右クリック →「選択した2本を削除」。違う本数なら、下の二本だけを選び直そう。
+  en: Right-click the bottom left → "Delete 2 selected scripts". If the number is different, select just the two at the bottom again.
+- ja: 二本を復元
+  en: Bring the two back
+- ja: Ctrl＋Z（Macは⌘＋Z）を一回押して、下の二本を元の位置に戻そう。
+  en: Press Ctrl+Z (⌘+Z on a Mac) once to put the two at the bottom back where they were.
+- ja: 再び左下を選ぶ
+  en: Select the bottom left again
+- ja: Ctrl（Macは⌘）＋クリックで左下だけを選ぼう。選び直すときは空白をクリックしてね。
+  en: Select only the bottom left with Ctrl (⌘ on a Mac)+click. To start over, click an empty spot.
+- ja: 再び右下を追加
+  en: Add the bottom right again
+- ja: Ctrl（Macは⌘）＋クリックで右下も追加。下の二本だけを選ぼう。
+  en: Add the bottom right with Ctrl (⌘ on a Mac)+click. Select only the two at the bottom.
+- ja: キーで削除
+  en: Delete with a key
+- ja: 下の二本だけに青い輪郭が付いたら、Ctrl（Macは⌘）を離してDeleteかBackspaceを押そう。
+  en: When only the two at the bottom have a blue outline, release Ctrl (⌘ on a Mac) and press Delete or Backspace.
+- ja: もう一度復元
+  en: Bring them back once more
+- ja: Ctrl＋Z（Macは⌘＋Z）を一回押して、下の二本を戻そう。
+  en: Press Ctrl+Z (⌘+Z on a Mac) once to bring back the two at the bottom.
+lines:
+  want:
+    ja: 下の二本を一緒に消してみたいけど、後で必要になったら困るなあ。
+    en: I'd like to try deleting the two at the bottom together, but what if I need them later?
+  clarify:
+    ja: 練習作品で、一緒に消した二本が何回で戻るか試してみようか。
+    en: Let's use the practice project to find out how many undos it takes to get back two scripts you deleted together.
+  answer:
+    ja: 一本ずつなら二回かな。まとめて消したら一回で戻るの？
+    en: If I deleted them one by one, it'd be two, I guess. If I delete them together, is one enough?
+  capability:
+    ja: 選んだスクリプトをまとめて削除すると、一回の操作として記録されるよ。
+    en: When you delete the selected scripts together, it's recorded as one step.
+  example:
+    ja: 削除する前に、青い輪郭の位置とメニューの本数を両方確かめよう。違ったら背景をクリックして選び直せるよ。
+    en: Before you delete, check both the blue outlines and the number in the menu. If they're wrong, click the background and select again.
+  how:
+    ja: 練習用の「配置練習」で、下の二本だけ選べばいいの？
+    en: So in "Layout practice", I select only the two at the bottom?
+  prepare:
+    ja: Ctrl（Macは⌘）を押しながら、左下のオレンジ色の先頭、次に右下の黄色い先頭をクリックしよう。
+    en: Hold Ctrl (⌘ on a Mac) and click the orange hat at the bottom left, then the yellow hat at the bottom right.
+    figure:
+      alt:
+        ja: 左下のクローンと右下の受信が今回の対象。
+        en: The clone script at the bottom left and the receiver at the bottom right are the ones to use.
+      caption:
+        ja: 選ぶ前　下の二本を探す
+        en: 'Before selecting: find the two at the bottom'
+  entry:
+    ja: 青い輪郭が下の二本だけに付いたね。キーを離し、左下を右クリックして「選択した2本を削除」を選ぼう。
+    en: Only the two at the bottom have a blue outline. Release the key, right-click the bottom left and choose "Delete 2 selected scripts".
+    figure:
+      alt:
+        ja: 下の二本が選ばれている。左下の右クリックメニューで選択した2本を削除を確認。
+        en: The two at the bottom are selected. Check "Delete 2 selected scripts" in the right-click menu at the bottom left.
+      caption:
+        ja: 削除前　青い輪郭と本数を照合
+        en: 'Before deleting: compare the blue outlines with the number'
+  try:
+    ja: 上の二本は残った！　ほかの編集をする前に、Ctrl＋Z（Macは⌘＋Z）を一回押してみるよ。
+    en: The two at the top are still here! Before I edit anything else, I press Ctrl+Z (⌘+Z on a Mac) once.
+    figure:
+      alt:
+        ja: 下の二本の位置が空いた。ほかの編集をせずに元に戻す。
+        en: The places of the two at the bottom are empty. Undo before any other edit.
+      caption:
+        ja: 削除後　上の二本だけが残る
+        en: 'After deleting: only the two at the top are left'
+  check:
+    ja: 二本とも戻ったね。もう一度左下、右下の順に選んで、今度はDeleteかBackspaceで削除。すぐに一回で戻そう。
+    en: Both came back. Select the bottom left and the bottom right again, and delete them with Delete or Backspace this time. Then undo once right away.
+    figure:
+      alt:
+        ja: 一回で戻った左下と右下を再び選び、青い輪郭を確認する。
+        en: The bottom left and the bottom right, back after one undo, are selected again. Check the blue outlines.
+      caption:
+        ja: 復元後　もう一度二本を選択
+        en: 'After undoing: select the two once more'
+  review:
+    ja: 二本とも元の場所に戻ったよ。まとめて消したら、元に戻すのも一回なんだね。
+    en: Both are back in their places. If I delete them together, one undo brings them back together.
+    figure:
+      alt:
+        ja: 元の四本がそろい、左下と右下も元の位置に戻った。
+        en: All four scripts are here again, with the bottom left and the bottom right in their old places.
+      caption:
+        ja: キーで削除して一回で復元
+        en: Deleted with a key and brought back with one undo

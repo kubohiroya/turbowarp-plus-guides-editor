@@ -1,0 +1,369 @@
+{
+  "version": 1,
+  "id": "chapter_21",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "See the values of variables and lists",
+  "summary": "Check which sprite or the Stage a variable or list belongs to, and its current value.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "Are the score on the Stage and the values the star's clones have kept in the same place?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "So you want to look separately at the Stage's variables and at the values that clones have (copies of a sprite made while the project runs)?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. I want to be sure who each value belongs to.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "For what you've selected, you can check which sprite or the Stage a value belongs to and the current values of its variables and lists.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "For what you've selected, you can check ",
+            {
+              "span": {
+                "text": "which sprite or the Stage a value belongs to",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " and the current values of its ",
+            {
+              "span": {
+                "text": "variables and lists",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ],
+          "figure": {
+            "asset": "figure_chapter_21",
+            "alt": "See the values of variables and lists: Stage, global variables → sprite, its own variables → clone, values while running",
+            "caption": "See the values of variables and lists",
+            "src": "assets/figure_chapter_21.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "On the Stage you see global variables (one for the whole project). On a sprite you see sprite variables (only that sprite can use them). You can choose a clone and see its values only while the project is running.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Choose a Kamishibai clone by the name of its role",
+              "url": "../../features/sprites/index.en.html#actor-switch"
+            }
+          ]
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I see whose variable it is, along with its value?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Open the sprite list, so that you can choose \"Function practice\" and the Stage.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "sprite.list",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "On a sprite, open \"Variables\" on the left edge of the editor panel. On the Stage, open \"Global Variables\". You can check properties such as position and direction, and the variables and lists that belong there.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "panel.variables",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#variable-pane"
+            },
+            {
+              "label": "Line up live values in the variable list",
+              "url": "../../features/sprites/index.en.html#variable-panel"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_21_entry",
+            "alt": "Above, \"Sprite Variables\" of \"Function practice\" lists \"score\" and \"time left\". Below, \"Global Variables\" of the Stage has nothing in it yet.",
+            "caption": "\"Sprite Variables\" of a sprite, and \"Global Variables\" of the Stage",
+            "src": "assets/result_chapter_21_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll open the variables of \"Function practice\" and the global variables of the Stage, and compare who they belong to and their values. When there aren't any, the list is just empty. My score is still 0... oh, I haven't caught a single star yet.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "A sprite variable and a global variable can't have the same name. Don't go by the name alone. Check where the variable belongs, and its value.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So I check not just a variable's name, but also whose it is and its current value.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#variable-pane"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "See the values of variables and lists",
+      "description": "Check which sprite or the Stage a variable or list belongs to, and its current value.",
+      "src": "assets/diagram-chapter_21-0.gif",
+      "captions": [
+        "Choose a sprite",
+        "A variable holds the current value",
+        "A list has several values in order"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "List",
+      "description": "A container with values in order. You can check what is at each position.",
+      "src": "assets/diagram-chapter_21-1.gif",
+      "captions": [
+        "What is a list?",
+        "A container with values in order",
+        "You can check what is at each position"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "See the values of variables and lists: what to do",
+      "description": "Open \"Variables\" of \"Function practice\" → Look at the current values → Compare with the Stage's global variables",
+      "src": "assets/diagram-chapter_21-2.gif",
+      "captions": [
+        "Open \"Variables\" of \"Function practice\"",
+        "Look at the current values",
+        "Compare with the Stage's global variables"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "What if the list is empty?",
+      "description": "What you chose may not have any. Check the Stage and other sprites, too.",
+      "src": "assets/diagram-chapter_21-3.gif",
+      "captions": [
+        "What if the list is empty?",
+        "What you chose may not have any",
+        "Check the Stage and other sprites, too"
+      ]
+    }
+  ]
+}

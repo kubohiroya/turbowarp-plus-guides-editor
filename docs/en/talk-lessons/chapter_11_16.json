@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "id": "chapter_11_16",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Keep the script you locked",
+  "summary": "Select a locked script and an unlocked one together, check how many will be deleted, and undo.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "Can I select two and keep one of them? The one at the top is important, so I don't want to delete it.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Then let's put a padlock on the g key hat first. We'll leave the one at the bottom left as it is.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "If it has a padlock, does it still get a blue outline?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can select a locked script, too. The blue outline shows that it's selected, and the padlock shows that it's protected from changes.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "When you right-click, the \"Delete\" item in the menu shows a number. It counts only the scripts that can be deleted.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "If I select the two on the left, what number will it show? I want to check before I delete anything.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Basic practice",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Right-click the g key hat at the top left of the practice project. In \"Entire Script\", choose \"Lock Changes\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_16_prepare",
+            "alt": "Lock changes from the g key hat at the top left. Leave the script below as it is.",
+            "caption": "Protect only the one at the top",
+            "src": "assets/result_chapter_11_16_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Only the top one has a padlock. I hold Ctrl (⌘ on a Mac) and click the top left and the bottom left to select both.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "cloned"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "How to lock and unlock",
+              "url": "../../features/blocks/index.en.html#script-lock"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_16_entry",
+            "alt": "Only the top one has a padlock. Both the top and the bottom have a blue outline.",
+            "caption": "You can select a script with a padlock, too",
+            "src": "assets/result_chapter_11_16_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "Two blue outlines. Release the key and right-click the bottom left. Check that it says \"Delete 1 selected script\", and choose it.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "cloned"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_16_try",
+            "alt": "Right-clicking the bottom left shows \"Delete 1 selected script\".",
+            "caption": "Two are selected, but only one can be deleted",
+            "src": "assets/result_chapter_11_16_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More practice",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "The top one with the padlock stayed, and only the bottom one is gone! Press Ctrl+Z (⌘+Z on a Mac) once to bring back the bottom left.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_16_check",
+            "alt": "Only the script at the bottom left is gone, and the hat at the top still has its padlock.",
+            "caption": "The one at the top, with the padlock, is still here",
+            "src": "assets/result_chapter_11_16_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "The bottom left is back, and the top one still has its padlock. Before I delete, I'll compare the blue outlines, the padlocks and the number in the menu!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "cloned"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "How to lock and unlock",
+              "url": "../../features/blocks/index.en.html#script-lock"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_16_review",
+            "alt": "Undoing puts the script at the bottom left back in its place. The padlock at the top doesn't come off.",
+            "caption": "The bottom one is back, and the top is still locked",
+            "src": "assets/result_chapter_11_16_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Keep the script you locked",
+      "description": "Select a locked script and an unlocked one together, check how many will be deleted, and undo.",
+      "src": "assets/diagram-chapter_11_16-0.gif",
+      "captions": [
+        "I selected two scripts",
+        "I want to keep only the top one",
+        "Let's put a padlock on it"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Blue outline = selected",
+      "description": "The padlock means no changes. Check how many can be deleted.",
+      "src": "assets/diagram-chapter_11_16-1.gif",
+      "captions": [
+        "What does the blue outline mean?",
+        "The padlock means no changes",
+        "Check how many can be deleted"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Keep the script you locked: what to do",
+      "description": "Lock the one at the top → Select the two on the left → Delete just one",
+      "src": "assets/diagram-chapter_11_16-2.gif",
+      "captions": [
+        "Lock the one at the top",
+        "Select the two on the left",
+        "Delete just one"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "The top one stayed",
+      "description": "Bring back the bottom one. What about the padlock?",
+      "src": "assets/diagram-chapter_11_16-3.gif",
+      "captions": [
+        "The top one stayed",
+        "Bring back the bottom one",
+        "What about the padlock?"
+      ]
+    }
+  ]
+}

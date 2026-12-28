@@ -1,0 +1,90 @@
+# 「作品全体からのキーワード検索」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: 作品全体からのキーワード検索
+  en: Search the whole project by keyword
+- ja: 作品全体の中で、指定したキーワードが使われている場所を探せます。
+  en: Find the places in the whole project where a keyword is used.
+- ja: どの処理を直したい？
+  en: Which code to fix?
+- ja: キーワードで場所を探す
+  en: Find places by keyword
+- ja: 「点数」を入力して検索する
+  en: Type "score" and search
+- ja: 検索範囲と処理を確かめる
+  en: Check where and what
+- ja: ブロックの場所を思い出そうとしているモコ
+  en: Moko trying to remember where a block is
+- ja: 作品全体をまとめて検索できると分かり、笑顔になるモコ
+  en: Moko smiling on learning that the whole project can be searched at once
+- ja: 検索結果の使い方が分かり、笑顔になるモコ
+  en: Moko smiling after finding out how to use the search results
+- ja: 機能ガイド：作品全体からのキーワード検索
+  en: 'Feature guide: search the whole project by keyword'
+- ja: 機能ガイド：検索する対象の選び方
+  en: 'Feature guide: choose what to search'
+- ja: 検索欄のクリックを待つ
+  en: Wait for a click on the search box
+- ja: エディタ上部の検索欄をクリックしてください。
+  en: Click the search box at the top of the editor.
+lines:
+  want:
+    ja: この作品で「点数」を増やしているブロックを直したいんだけど、そのブロックを書いた場所を忘れちゃった。点数を変えているのは誰だ！ 犯人はこの中にいる……。
+    en: I want to fix the block that makes "score" go up in this project, but I forgot where I put it. Who keeps changing the score? The culprit is somewhere in here...
+  clarify:
+    ja: モコが確認したいのは、変数「点数」の現在の値かな？ それとも、変数「点数」を変えるブロックがある場所かな？
+    en: Moko, what do you want to check? The current value of the variable "score"? Or where the block is that changes the variable "score"?
+  scope:
+    ja: 変数「点数」を変えるブロックがある場所を探したい！ そのブロックがどのスプライトにあるかも分からないんだ。
+    en: I want to find where the block is that changes the variable "score"! I don't even know which sprite it's in.
+  keyword:
+    ja: それなら、「点数」をキーワードにして、作品全体から「点数」が使われている場所を探してみよう。
+    en: Then let's use "score" as the keyword, and look through the whole project for places where "score" is used.
+  capability:
+    ja: 「作品全体からのキーワード検索」では、入力したキーワードが使われている場所を、作品全体からまとめて探せるよ。
+    en:
+    - With the "
+    - span:
+        text: whole project search
+        style: keyword
+    - '", you type a keyword and find all the places in the project where it''s used.'
+  how:
+    ja: スプライトを一つずつ開かなくても、「点数」が使われている場所が分かるんだね。この検索機能は、どう操作するの？
+    en: So I can find where "score" is used without opening every sprite. How do I use this search?
+  open-search:
+    ja: エディター上部の作品全体からのキーワード検索欄をクリックしよう。この講座で使うスプライトには、変数「点数」を変える練習用のブロックが入っているよ。
+    en: Click the box that searches the whole project, at the top of the editor. The sprite in this lesson has a practice block that changes the variable "score".
+  enter-keyword:
+    ja: 検索するキーワードとして「点数」と入力しよう。わたしも、練習用スプライトの中で「点数」が使われている場所を探してみるね。
+    en: Type "score" as the keyword. I'll look for the places where "score" is used in the practice sprite, too.
+  read-results:
+    ja: 検索結果に表示されたスプライト名とブロックを確認しよう。練習用スプライトの「点数」を変えるブロックが見つかったら、その検索結果を選んでコードを表示してみて。
+    en: Read the sprite names and the blocks in the results. When you find the block that changes "score" in the practice sprite, choose that result to show its code.
+    figure:
+      alt:
+        ja: 検索欄に「点数」と入り、「変数の使用箇所」が2件出ている。
+        en: '"score" is typed in the search box, and "Variable uses" has 2 results.'
+      caption:
+        ja: 「点数」で検索した結果：使われている場所が二つ並ぶ
+        en: 'The results for "score": two places that use it are listed'
+  verify-code:
+    ja: 検索結果から開いたブロックと、その前後のブロックを見て、直したい処理かどうかを確認するんだね。検索結果を読むだけでも、使われている場所を確かめられるね。
+    en: I look at the block that opened and the blocks around it, and check whether it's the code I want to fix. Even just reading the results tells me where it's used.
+    figure:
+      alt:
+        ja: コードの中の「点数を1ずつ変える」のブロックが、黄色い帯で示されている。
+        en: The "change score by 1" block in the code is marked with a yellow band.
+      caption:
+        ja: 検索結果を選んだ後：コードが開き、そのブロックに色が付いて示される
+        en: 'After choosing a result: the code opens and the block is marked with color'
+  caution:
+    ja: 同じキーワードが、複数のスプライトやブロックで使われている場合もあるよ。検索結果の名前だけで判断せず、ブロックが行う処理も確認しよう。
+    en: The same keyword may be used in several sprites or blocks. Don't decide by the names in the results alone. Check what the block does, too.
+  apply:
+    ja: 一つのブロックが見つかった後も、同じキーワードで検索すれば、ほかの場所でも使われているかを調べられるんだね。
+    en: So even after I find one block, I can search for the same keyword to see whether it's used anywhere else.
+  related:
+    ja: 今開いているコードだけを検索したいときは、「コード内の検索」を使おう。検索する範囲に合わせて、二つの検索機能を選べるよ。
+    en: To search only the code you have open, use "Find in code". You can choose between the two searches, depending on where you want to look.
+  recap:
+    ja: 作品全体を調べるか、今のコードだけを調べるかを選んでから、検索結果の処理を確かめればいいんだね。
+    en: So I first choose between the whole project and just this code, and then check what the results really do.

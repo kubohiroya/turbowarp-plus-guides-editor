@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "id": "chapter_11_12",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Follow the links and arrange three scripts",
+  "summary": "Add a function's definition and a message's receiver to the selection, pin one script, arrange them, and undo.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I want to put the part that lines up the stars and the part that gets the signal near the g key script.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Let's use the two arrows that start at the g key as clues. Will you move the one at the bottom left, too?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "The bottom left is fine where it is. I only want to move the three that are linked!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Add the linked scripts to the selection from the right-click menu, then start the automatic layout with just those three.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "If you grab the definition while things are moving and put it somewhere, it's pinned there and the rest line up around it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "When it's done, can I compare it with the layout I had before?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Basic practice",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "First, select the g key script at the top left with Ctrl (⌘ on a Mac)+click. Right-click, open the function's name in \"Function calls\" and choose \"Add this function to selection\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_12_prepare",
+            "alt": "Arrows run from the g key script to the function definition and to the receiver of the signal.",
+            "caption": "Before arranging: follow the arrows from the top left",
+            "src": "assets/result_chapter_11_12_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Right-click the top left once more. From \"Message sends\", add all the scripts that receive its messages to the selection.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Video: arrange scripts while they move",
+              "url": "../../features/blocks/index.en.html#demo-arrange"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_12_entry",
+            "alt": "The two at the top are selected. The sending block at the top left is the next clue.",
+            "caption": "After adding the definition: follow the signal next",
+            "src": "assets/result_chapter_11_12_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "Three are blue. I open \"Code\" → \"Arrange scripts interactively…\" and start. Then I drag the red definition and put it somewhere.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "def"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_12_try",
+            "alt": "All but the bottom left have a blue outline, and the definition is at the top right.",
+            "caption": "After adding the receiver: start with these three",
+            "src": "assets/result_chapter_11_12_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More practice",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "The definition is pinned. Press \"Rearrange\", check that the bottom left hasn't moved, then press Ctrl+Z (⌘+Z on a Mac) once.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_12_check",
+            "alt": "The pinned definition, and the button that sets the positions.",
+            "caption": "After pinning the definition: finish with the Rearrange button",
+            "src": "assets/result_chapter_11_12_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "The three went back to their places! Next time I'll put the definition somewhere else and compare how easy the arrows are to read.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Video: arrange scripts while they move",
+              "url": "../../features/blocks/index.en.html#demo-arrange"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_12_review",
+            "alt": "When the positions were set, and after undoing. The bottom left is in the same place.",
+            "caption": "One undo puts the three back in their old layout",
+            "src": "assets/result_chapter_11_12_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Follow the links and arrange three scripts",
+      "description": "Add a function's definition and a message's receiver to the selection, pin one script, arrange them, and undo.",
+      "src": "assets/diagram-chapter_11_12-0.gif",
+      "captions": [
+        "It lines up stars and sends a signal",
+        "Gather the three that are linked",
+        "Leave the bottom left as it is"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Arranging the chosen three",
+      "description": "You select the ones to move. and pin one by dragging it.",
+      "src": "assets/diagram-chapter_11_12-1.gif",
+      "captions": [
+        "What is arranging the chosen three?",
+        "You select the ones to move",
+        "and pin one by dragging it"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Follow the links and arrange three scripts: what to do",
+      "description": "Add the definition from the top left → Add the receiver of the signal, too → Start, and move the definition",
+      "src": "assets/diagram-chapter_11_12-2.gif",
+      "captions": [
+        "Add the definition from the top left",
+        "Add the receiver of the signal, too",
+        "Start, and move the definition"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Apply the layout and compare",
+      "description": "Did the bottom left move? Go back with one undo.",
+      "src": "assets/diagram-chapter_11_12-3.gif",
+      "captions": [
+        "Apply the layout and compare",
+        "Did the bottom left move?",
+        "Go back with one undo"
+      ]
+    }
+  ]
+}

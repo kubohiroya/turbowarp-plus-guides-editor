@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "id": "chapter_11_13",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Cut just one block and put it back",
+  "summary": "Cut one block from the middle and one from the top, and compare how the rest stay connected and what you get after undoing.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "There's a blue block that sets the position before the stars line up. If I take off just that one, what happens to the two below it?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Look at the script at the top left. Right above the blue one is the g key hat, and below it is the red \"line up stars\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Do the top and the bottom come apart? Or do they close the gap where the blue one was?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "\"Cut Block\" copies the block you chose and removes it. If it's in the middle, the blocks above and below connect.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "After you try it, press Ctrl+Z (⌘+Z on a Mac) once before you edit anything else. The block goes back where it was.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "So if I cut the hat at the very top, does one undo connect it again, too?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Basic practice",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Start with the middle. Right-click the blue block at the top left and choose \"Cut Block\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_13_prepare",
+            "alt": "Cut the blue block between the g key and \"line up stars\".",
+            "caption": "The four blocks before cutting",
+            "src": "assets/result_chapter_11_13_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "The red one is right below the g key now. Press Ctrl+Z (⌘+Z on a Mac) once to put the blue one back.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "How to lock and cut",
+              "url": "../../features/blocks/index.en.html#script-lock"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_13_entry",
+            "alt": "The blue block is gone, and \"line up stars\" is connected right below the g key.",
+            "caption": "After cutting from the middle",
+            "src": "assets/result_chapter_11_13_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "The blue one is back in between! This time I'll cut just the g key hat at the top left.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_13_try",
+            "alt": "All four are back. Now cut the g key hat.",
+            "caption": "With the blue one back, the top is next",
+            "src": "assets/result_chapter_11_13_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More practice",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "The blue one is on top now, and the three below the hat are still connected. Press Ctrl+Z (⌘+Z on a Mac) once more.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_13_check",
+            "alt": "The blue block is on top, with the red and yellow ones still below it.",
+            "caption": "After cutting the top block",
+            "src": "assets/result_chapter_11_13_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "Blue, red and yellow under the g key. It became one script again, even after I cut the top!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "How to lock and cut",
+              "url": "../../features/blocks/index.en.html#script-lock"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_13_review",
+            "alt": "The g key, blue, red and yellow blocks are connected in order.",
+            "caption": "One undo makes it one script again",
+            "src": "assets/result_chapter_11_13_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Cut just one block and put it back",
+      "description": "Cut one block from the middle and one from the top, and compare how the rest stay connected and what you get after undoing.",
+      "src": "assets/diagram-chapter_11_13-0.gif",
+      "captions": [
+        "If you cut only the blue one,",
+        "those above and below connect",
+        "Make it one script again"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Cut Block",
+      "description": "It copies one block and takes it off. The blocks below stay.",
+      "src": "assets/diagram-chapter_11_13-1.gif",
+      "captions": [
+        "What is Cut Block?",
+        "It copies one block and takes it off",
+        "The blocks below stay"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Cut just one block and put it back: what to do",
+      "description": "Right-click the blue one → Cut it and look at the order → Undo once",
+      "src": "assets/diagram-chapter_11_13-2.gif",
+      "captions": [
+        "Right-click the blue one",
+        "Cut it and look at the order",
+        "Undo once"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "What if you cut the top?",
+      "description": "The three below stay connected. Undo, and the top comes back.",
+      "src": "assets/diagram-chapter_11_13-3.gif",
+      "captions": [
+        "What if you cut the top?",
+        "The three below stay connected",
+        "Undo, and the top comes back"
+      ]
+    }
+  ]
+}

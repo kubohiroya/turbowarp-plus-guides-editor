@@ -1,0 +1,402 @@
+{
+  "version": 1,
+  "id": "chapter_11_3",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Follow the links between functions and messages",
+  "summary": "Go to either end of an arrow, and press Esc to return to where you started.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I want to see what's inside \"line up stars\". Where is it?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "A function is a job with a name that you can call. The place where its contents are written is called the definition. Shall we go there?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Tell me the way back, too. I might get lost in the code!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Right-click and jump to follow an arrow, and the view moves there. Press Esc right away to go back to where you were.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "Right-click and ",
+            {
+              "span": {
+                "text": "jump",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " to follow an arrow, and the view moves there. Press ",
+            {
+              "span": {
+                "text": "Esc",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " right away to go back to where you were."
+          ],
+          "figure": {
+            "asset": "figure_chapter_11_3",
+            "alt": "Go there and back, once for the function and once for the message. Pressing Esc right after a jump also takes you back.",
+            "caption": "Follow the links between functions and messages",
+            "src": "assets/figure_chapter_11_3.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "A message is a signal you send to another script. From the yellow \"broadcast stars ready\" you can also go to the place that receives it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "And once I'm there, can I follow it backwards?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Basic practice",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Click the stage to go one line further. Then, in \"Layout practice\", jump from the red \"line up stars\" to the definition, and press Esc right away to come back.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_3_prepare",
+            "alt": "In the menu of the block that makes the call, \"Jump to function definition\" is marked in red.",
+            "caption": "Before leaving: right-click the red \"line up stars\"",
+            "src": "assets/result_chapter_11_3_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "The place that calls a function is the caller. Jump again, and right-click the top of the definition. Use \"Jump to function caller\" to go to the place that called it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "def"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Follow links with a right-click",
+              "url": "../../features/blocks/index.en.html#context-menu"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_3_entry",
+            "alt": "In the menu from right-clicking the top of the definition, \"Jump to function caller\" is marked in red.",
+            "caption": "At the other end: from the definition to the place that called it",
+            "src": "assets/result_chapter_11_3_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "Next, \"Jump to message receiver\" from the yellow \"broadcast stars ready\". I choose \"Layout practice\" first, and from the top of the script that receives it I try \"Jump to message sender\".",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "send"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_3_try",
+            "alt": "\"Jump to message receiver\" on the sending block lists two receivers. Choose \"Layout practice\" at the top.",
+            "caption": "Back at the sender: go to \"Layout practice\" first",
+            "src": "assets/result_chapter_11_3_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More practice",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "From the same sending block, jump to \"Partner\" this time. Press Esc right away to come back, then open the \"Run view\" tab at the top right and carry on.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "send"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_3_check",
+            "alt": "Of the same two receivers, the other sprite, \"Partner\", is marked in red.",
+            "caption": "From the same sending block: this time to \"Partner\"",
+            "src": "assets/result_chapter_11_3_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "I can choose which sprite's receiver to go to, even for the same \"stars ready\". When I can't see the arrow, the sprite name in the menu tells me where I'm going.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": "sprite.list",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Follow links with a right-click",
+              "url": "../../features/blocks/index.en.html#context-menu"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_3_review",
+            "alt": "The block in \"Partner\" that receives the signal, and the sending block back in \"Layout practice\".",
+            "caption": "After moving to another sprite: press Esc to return to the start",
+            "src": "assets/result_chapter_11_3_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Follow the links between functions and messages",
+      "description": "Go to either end of an arrow, and press Esc to return to where you started.",
+      "src": "assets/diagram-chapter_11_3-0.gif",
+      "captions": [
+        "Start where the function is called",
+        "Go to the end of the arrow",
+        "Return from definition to caller"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Jump",
+      "description": "Moving the view to the place you want. The blocks stay where they are.",
+      "src": "assets/diagram-chapter_11_3-1.gif",
+      "captions": [
+        "What is a jump?",
+        "Moving the view to the place you want",
+        "The blocks stay where they are"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Follow the links between functions and messages: what to do",
+      "description": "Right-click the red call → Jump to the definition → Press Esc right away",
+      "src": "assets/diagram-chapter_11_3-2.gif",
+      "captions": [
+        "Right-click the red call",
+        "Jump to the definition",
+        "Press Esc right away"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Can I follow a signal backwards?",
+      "description": "Right-click the top of the receiver. Jump to the sender.",
+      "src": "assets/diagram-chapter_11_3-3.gif",
+      "captions": [
+        "Can I follow a signal backwards?",
+        "Right-click the top of the receiver",
+        "Jump to the sender"
+      ]
+    }
+  ]
+}

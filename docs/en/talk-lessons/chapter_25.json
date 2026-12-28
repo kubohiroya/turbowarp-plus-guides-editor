@@ -1,0 +1,352 @@
+{
+  "version": 1,
+  "id": "chapter_25",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Replace text in a result you choose",
+  "summary": "Read the search results, and replace the text in one place you choose.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I want to change \"star\" to \"gem\" in what's said. But not in the variable names.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Which \"star\" do you want to change, the word in a line of speech? Or the name of a variable?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Only \"star\" in the lines of speech should be \"gem\". I want the variable names to stay as they are.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can check the search results and replace the text in one place you choose.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can check the search results and ",
+            {
+              "span": {
+                "text": "replace",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " the text in ",
+            {
+              "span": {
+                "text": "one place you choose",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "Read the results before you replace anything, and choose only the place you want to fix. You can't replace across the whole project at once, so you can check them one by one.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "It's the same word, but can I replace it only in the lines of speech?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "In a practice copy, look for lines of speech and variable names that contain \"star\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Choose \"Edit\" → \"Find and Replace\", search for \"star\", and choose one result to replace. Type \"gem\" in \"Replace with\", and press \"Replace selected match\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.editMenu",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/search/index.en.html#replace"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_25_entry",
+            "alt": "\"gem\" is typed in \"Replace with\", one of the results below is selected, and \"Replace selected match\" is outlined in red.",
+            "caption": "After choosing one result to replace: you can now press \"Replace selected match\"",
+            "src": "assets/result_chapter_25_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "If I changed every \"star\" to \"gem\"... would \"start the game\" turn into \"gemt the game\"? There's a line that says \"Catch the stars\" and a variable called \"star count\". Which one do I choose this time?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "The line of speech this time. With Find and Replace, check what it is before you replace it. And remember that merging or renaming variables is something different.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So I check what kind of result it is and which place I'm changing, and then I replace it.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/search/index.en.html#replace"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Replace text in a result you choose",
+      "description": "Read the search results, and replace the text in one place you choose.",
+      "src": "assets/diagram-chapter_25-0.gif",
+      "captions": [
+        "Find the same word everywhere",
+        "Narrow down the kind and the place",
+        "Change only the place you chose"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Replace",
+      "description": "Changing text you found to other text. You can fix only the lines of speech.",
+      "src": "assets/diagram-chapter_25-1.gif",
+      "captions": [
+        "What is replacing?",
+        "Changing text you found to other text",
+        "You can fix only the lines of speech"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Replace text in a result you choose: what to do",
+      "description": "Open \"Edit\" → \"Find and Replace\" → Search \"star\" and choose only speech → Check the word and the place, then replace",
+      "src": "assets/diagram-chapter_25-2.gif",
+      "captions": [
+        "Open \"Edit\" → \"Find and Replace\"",
+        "Search \"star\" and choose only speech",
+        "Check the word and the place, then replace"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Will variable names change, too?",
+      "description": "Variable names contain \"star\" as well. Check the kind and your choice first.",
+      "src": "assets/diagram-chapter_25-3.gif",
+      "captions": [
+        "Will variable names change, too?",
+        "Variable names contain \"star\" as well",
+        "Check the kind and your choice first"
+      ]
+    }
+  ]
+}

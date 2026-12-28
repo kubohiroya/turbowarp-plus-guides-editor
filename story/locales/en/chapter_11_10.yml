@@ -1,0 +1,93 @@
+# 「拡張ブロックの参照をたどる」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: 拡張ブロックの参照をたどる
+  en: Follow extension block references
+- ja: 紙芝居のシーン名を手がかりに、参照の矢印を隠してから戻します。
+  en: Use the name of a Kamishibai scene as your clue, and hide and show the reference arrow.
+- ja: 矢印の表示を切り替える動画
+  en: 'Video: choose which arrows to show'
+- ja: 移る命令を選ぶ
+  en: Select the go-to block
+- ja: Ctrl（Macは⌘）＋クリックで「星空」へ移る命令だけを選ぼう。選び直すときは空白をクリック。
+  en: With Ctrl (⌘ on a Mac)+click, select only the block that goes to "Starry Sky". To start over, click an empty spot.
+- ja: 参照を隠す
+  en: Hide the reference
+- ja: 空白を右クリック →「矢印の表示」→「拡張ブロックの参照」のチェックを外そう。外れていたら、一度付けてから外そう。
+  en: Right-click an empty spot → "Show arrows" → "Extension block references", and uncheck it. If it's unchecked already, check it once and then uncheck it.
+- ja: 参照を戻す
+  en: Show the reference
+- ja: 空白を右クリック →「矢印の表示」→「拡張ブロックの参照」にチェックを付けよう。
+  en: Right-click an empty spot → "Show arrows" → "Extension block references", and check it.
+- ja: シーンを追加
+  en: Add the scene
+- ja: Ctrl（Macは⌘）＋クリックで矢印の両端を選ぼう。選び直すときは空白をクリックしてから二本を選んでね。
+  en: With Ctrl (⌘ on a Mac)+click, select both ends of the arrow. To start over, click an empty spot and then select the two.
+lines:
+  want:
+    ja: 「星空」へ移るって書いてあるよ。星空のお話はどこから始まるのかな。
+    en: It says to go to "Starry Sky". Where does the Starry Sky story begin?
+  clarify:
+    ja: 行き先を指定するブロックと、そのシーンを作るブロックを見比べよう。
+    en: Let's compare the block that says where to go with the block that makes the scene.
+  answer:
+    ja: どっちにも「星空」って書いてある！　この二つがつながっているんだね。
+    en: They both say "Starry Sky"! So these two are linked.
+  capability:
+    ja: 紙芝居のように、名前で行き先を示す拡張ブロックがあるよ。このつながりを参照と呼ぶよ。
+    en: Some extension blocks, like the ones in Kamishibai, use a name to say where to go. This link is called a reference.
+  example:
+    ja: 「星空」へ移る命令から、「星空」のシーンへ矢印が伸びるよ。
+    en: An arrow runs from the block that goes to "Starry Sky" to the "Starry Sky" scene.
+  how:
+    ja: この矢印を隠したら、行き先の名前も消えちゃうの？
+    en: If I hide this arrow, does the name of the place disappear, too?
+  prepare:
+    ja: まず、Ctrl（Macは⌘）を押しながら「星空」へ移るブロックをクリックしよう。
+    en: First, hold Ctrl (⌘ on a Mac) and click the block that goes to "Starry Sky".
+    figure:
+      alt:
+        ja: 左上の命令と右下のシーンに同じ名前がある。
+        en: The command at the top left and the scene at the bottom right have the same name.
+      caption:
+        ja: 選ぶ前　星空へ移る命令を探そう
+        en: 'Before selecting: find the block that goes to Starry Sky'
+  entry:
+    ja: 空白を右クリックして「矢印の表示」を開こう。「拡張ブロックの参照」のチェックを外してみて。
+    en: Right-click an empty spot and open "Show arrows". Uncheck "Extension block references".
+    figure:
+      alt:
+        ja: 空白を右クリックし、矢印の表示の中の拡張ブロックの参照を選ぶ。
+        en: An empty spot was right-clicked. Choose Extension block references in Show arrows.
+      caption:
+        ja: 命令を選んだ後　矢印の表示を開こう
+        en: 'After selecting the block: open Show arrows'
+  try:
+    ja: 線が消えても「星空」のままだ！　同じメニューでもう一度チェックを付けるね。
+    en: The line is gone, but it still says "Starry Sky"! I'll check it again in the same menu.
+    figure:
+      alt:
+        ja: 二つのブロックを結んでいた線だけが消えた。
+        en: Only the line between the two blocks has disappeared.
+      caption:
+        ja: 参照を隠した後　名前はどちらも星空
+        en: 'With the reference hidden: both names are still Starry Sky'
+  check:
+    ja: 矢印の先が分かったね。Ctrl（Macは⌘）を押しながら、今度は行き先のシーンもクリックして追加しよう。
+    en: Now you know where the arrow leads. Hold Ctrl (⌘ on a Mac) and click the scene it points to as well, to add it.
+    figure:
+      alt:
+        ja: 左上から右下の紫色のシーンに矢印が伸びている。
+        en: An arrow runs from the top left to the purple scene at the bottom right.
+      caption:
+        ja: 表示を戻した後　矢印の先を探そう
+        en: 'With the arrow back: find where it leads'
+  review:
+    ja: 両方に青い輪郭が付いたよ。矢印の表示を変えても、同じ名前のシーンに行けるんだね。
+    en: Both have a blue outline now. Even if I change which arrows I see, the block still goes to the scene with the same name.
+    figure:
+      alt:
+        ja: 星空へ移る命令と星空のシーンに青い輪郭が付いている。
+        en: The block that goes to Starry Sky and the Starry Sky scene both have a blue outline.
+      caption:
+        ja: 両端を選んだ後
+        en: After selecting both ends

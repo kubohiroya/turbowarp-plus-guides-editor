@@ -1,0 +1,93 @@
+# 「スクリプトの変更をロックする」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: スクリプトの変更をロックする
+  en: Lock changes to a script
+- ja: 完成した一本の変更をロックし、錠の印を確かめてから解除します。
+  en: Lock a finished script, check the padlock, and unlock it again.
+- ja: 変更のロックと解除の手順
+  en: How to lock and unlock changes
+- ja: 上をロック
+  en: Lock the top one
+- ja: 左上のGキーのハットを右クリック →「スクリプト全体」→「変更をロック」。すでに錠があれば解除してから試そう。
+  en: Right-click the g key hat at the top left → "Entire Script" → "Lock Changes". If it already has a padlock, unlock it first.
+- ja: 上を解除
+  en: Unlock the top one
+- ja: 左上のハットを右クリック →「スクリプト全体」→「ロックを解除」。錠がなければ先にロックしよう。
+  en: Right-click the hat at the top left → "Entire Script" → "Unlock Changes". If there's no padlock, lock it first.
+- ja: 下をロック
+  en: Lock the bottom one
+- ja: 左下のオレンジ色のハットを右クリック →「スクリプト全体」→「変更をロック」。
+  en: Right-click the orange hat at the bottom left → "Entire Script" → "Lock Changes".
+- ja: 下を解除
+  en: Unlock the bottom one
+- ja: 左下のハットを右クリック →「スクリプト全体」→「ロックを解除」。
+  en: Right-click the hat at the bottom left → "Entire Script" → "Unlock Changes".
+lines:
+  want:
+    ja: 星の並べ方が決まったよ。でも、となりを直すときに数字を変えちゃいそう。
+    en: I like how the stars line up now. But I might change a number by mistake while I fix the script next to it.
+  clarify:
+    ja: 完成した一本はそのままにして、別のところを直したいんだね。
+    en: So you want to leave the finished script alone and work on another part.
+  answer:
+    ja: うん。あとで星の数を変えたくなったら、また直せるといいな。
+    en: Yes. But if I want a different number of stars later, I'd like to be able to edit it again.
+  capability:
+    ja: 「変更をロック」を使おう。数の書き換えやブロックの取り外しを防げるよ。
+    en: Use "Lock Changes". It keeps the numbers from being changed and the blocks from being taken off.
+  example:
+    ja: ロック中でも実行や全体の移動はできるよ。「ブロックを切り取り」は選べないけど、コピーはできるよ。
+    en: You can still run a locked script and move the whole of it. You can't choose "Cut Block", but you can copy.
+  how:
+    ja: どこを見たら、どの一本をロックしたか分かるの？
+    en: Where do I look to see which script is locked?
+  prepare:
+    ja: 左上のGキーのハットを右クリック。「スクリプト全体」から「変更をロック」を選ぼう。
+    en: Right-click the g key hat at the top left. In "Entire Script", choose "Lock Changes".
+    figure:
+      alt:
+        ja: スクリプト全体の中にある変更をロックを選ぶ。
+        en: Choose Lock Changes in Entire Script.
+      caption:
+        ja: ロック前　左上のハットを右クリック
+        en: 'Before locking: right-click the hat at the top left'
+  entry:
+    ja: ハットの右に錠の印が付いたね。同じハットを右クリックして「スクリプト全体」から「ロックを解除」を選ぼう。
+    en: A padlock appeared to the right of the hat. Right-click the same hat, and in "Entire Script" choose "Unlock Changes".
+    figure:
+      alt:
+        ja: Gキーのハットの右に錠が見える。
+        en: You can see a padlock to the right of the g key hat.
+      caption:
+        ja: ロック後　左上に錠が付く
+        en: 'After locking: a padlock at the top left'
+  try:
+    ja: 錠が消えたよ。今度は左下のオレンジ色のハットを右クリックして、そっちだけロックしてみるね。
+    en: The padlock is gone. This time I'll right-click the orange hat at the bottom left and lock only that one.
+    figure:
+      alt:
+        ja: 左上の錠が消えた。左下のハットが次の目標。
+        en: The padlock at the top left is gone. The hat at the bottom left is the next target.
+      caption:
+        ja: 解除後　次は左下で試そう
+        en: 'After unlocking: try the bottom left next'
+  check:
+    ja: 錠が付いたのは左下だけだね。左下のハットからロックを解除しよう。
+    en: Only the bottom left has a padlock. Unlock it from its hat.
+    figure:
+      alt:
+        ja: 錠の印が付いたのはクローンのハットだけ。
+        en: Only the clone hat has a padlock.
+      caption:
+        ja: 左下だけをロックした後
+        en: After locking only the bottom left
+  review:
+    ja: どちらにも錠がないね。次は直したい一本だけ、錠が消えたのを見てから編集するよ。
+    en: No padlock on either one. Next time I'll unlock just the script I want to fix, and edit it once I see that the padlock is gone.
+    figure:
+      alt:
+        ja: 左上と左下のハットの右に錠がない。
+        en: There is no padlock to the right of the hats at the top left and the bottom left.
+      caption:
+        ja: どちらも解除した後
+        en: After unlocking both

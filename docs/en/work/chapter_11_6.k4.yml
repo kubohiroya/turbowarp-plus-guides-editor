@@ -1,0 +1,310 @@
+# Choose which arrows to show
+# Generated from the Japanese source story/lessons/chapter_11_6.k4.yml and story/locales/en/chapter_11_6.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Choose which arrows to show
+  summary: Hide the arrows for functions and for messages separately, and show them again.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Basic practice
+  more_title: More practice
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: The arrows cross, and I lose track of where the signal that clears the stars goes.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Shall we keep only the signal line, and hide the function line for a moment?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Yes. But if I hide the line, does the function that lines up the stars stop working, too?
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: '"Show arrows" only changes which lines you see. The blocks work just as before.'
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: Function calls, message sends and receivers, extension block references. You see only the kinds that are checked.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: Do I right-click on a block for that?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: code.workspace
+        text: Right-click an empty part of the code in "Layout practice". In "Show arrows", uncheck "Function calls".
+        figure:
+          asset: result_chapter_11_6_prepare
+          alt: An empty part of the code was right-clicked. In "Show arrows", "Function calls" is checked.
+          caption: Check which kinds are showing
+        waitFor: advance
+    - broadcastMessageAndWait: Hide the function line
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point:
+          block: send
+        text: Now you can see that the signal goes to the bottom right. Choose "Function calls" in the same menu once more to bring the line back.
+        figure:
+          asset: result_chapter_11_6_entry
+          alt: The line from the sender at the top left to the receiver at the bottom right is still there.
+          caption: After hiding the function line
+        waitFor: advance
+    - broadcastMessageAndWait: Show the function line
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point: code.workspace
+        text: This time I want to see only where the function goes. I'll uncheck "Message sends and receivers".
+        figure:
+          asset: result_chapter_11_6_try
+          alt: Choose "Message sends and receivers" in "Show arrows".
+          caption: With the function line back, on to the signal line
+        waitFor: advance
+    - broadcastMessageAndWait: Hide the signal line
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        point:
+          block: call
+        text: You could follow it from the red block to the definition at the top right. Check "Message sends and receivers" again, too.
+        figure:
+          asset: result_chapter_11_6_check
+          alt: The line from the red call to the definition at the top right is still there.
+          caption: After hiding the signal line
+        waitFor: advance
+    - broadcastMessageAndWait: Show the signal line
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        point: code.workspace
+        text: Both lines are back! When lines overlap, I show only the kind I want to follow.
+        figure:
+          asset: result_chapter_11_6_review
+          alt: From the call to the definition, and from the sender to the receiver. Both lines are visible.
+          caption: After bringing back both kinds of line
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_11_6_review:
+    kind: image
+    file: figures/results/chapter_11_6-review.svg
+    delivery: embedded
+  result_chapter_11_6_check:
+    kind: image
+    file: figures/results/chapter_11_6-check.svg
+    delivery: embedded
+  result_chapter_11_6_try:
+    kind: image
+    file: figures/results/chapter_11_6-try.svg
+    delivery: embedded
+  result_chapter_11_6_entry:
+    kind: image
+    file: figures/results/chapter_11_6-entry.svg
+    delivery: embedded
+  result_chapter_11_6_prepare:
+    kind: image
+    file: figures/results/chapter_11_6-prepare.svg
+    delivery: embedded
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: null
+      ArrowUp: history.previousScene
+      ArrowDown: null

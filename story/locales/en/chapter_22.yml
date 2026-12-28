@@ -1,0 +1,59 @@
+# 「変数やリストを統合する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: 変数やリストを統合する
+  en: Merge variables or lists
+- ja: 同じ役割の変数やリストを、既存の項目へ統合できます。
+  en: Merge variables or lists that do the same job into one you already have.
+lines:
+  want:
+    ja: 「点数」と「得点」が同じ役なのに、2つできてしまった！しかも『スコア』まである。同じものに三回も名前をつけてた。
+    en: '"score" and "points" do the same job, but now I have both! And there''s a "total", too. I named the same thing three times.'
+  clarify:
+    ja: 2つの項目を1つにするとき、どちらの値を残したいのかな？
+    en: When you make two of them into one, whose value do you want to keep?
+  answer:
+    ja: 「得点」の値を残して、「点数」を使うブロックも得点へ揃えたい。
+    en: I want to keep the value of "points", and make the blocks that use "score" use points, too.
+  capability:
+    ja: 同じ役割の変数やリストを、すでにある項目へ統合できるよ。
+    en:
+    - 'You can '
+    - span:
+        text: merge
+        style: keyword
+    - ' variables or lists that do the same job into one you already have.'
+    figure:
+      alt:
+        ja: 変数やリストを統合する：統合元：同じ役割の項目 → ブロックを統合先に付け替える → 統合先の値を維持
+        en: 'Merge variables or lists: from, an item with the same job → the blocks switch to the other one → the other one keeps its value'
+      caption:
+        ja: 変数やリストを統合する
+        en: Merge variables or lists
+  example:
+    ja: 使っているブロックが統合先へ付け替わって、統合先の値が残るよ。リストも統合先の中身が残るんだ。
+    en: The blocks switch over to the one you merge into, and that one keeps its value. A list you merge into keeps its contents, too.
+  how:
+    ja: 二つの変数を一つに統合する前に、何を確かめればいい？
+    en: What should I check before I merge two variables into one?
+  prepare:
+    ja: 値がなくなることがあるから、練習コピーで二つの変数を用意して考えよう。
+    en: A value can be lost, so set up two variables in a practice copy and think it through there.
+  entry:
+    ja: 「点数」を右クリックして「変数名を変更」を選び、すでにある「得点」に変えよう。すでにある名前にすると「変数を統合」が開くから、残る値を確かめて「統合」を押そう。
+    en: Right-click "score", choose "Rename variable" and change it to "points", which you already have. When you use a name that's taken, "Merge variables" opens. Check which value will be kept, and press "Merge".
+    figure:
+      alt:
+        ja: 「得点」の値10を残し、「点数」の値3を捨てる、という説明が赤い枠で囲まれている。
+        en: A note that the value 10 of "points" is kept and the value 3 of "score" is discarded is outlined in red.
+      caption:
+        ja: 「変数を統合」の確認画面：残る値と、捨てる値が書いてある
+        en: '"Merge variables" asks you to confirm: it says which value is kept and which is discarded'
+  try:
+    ja: 「点数」が3、「得点」が10のとき、点数を得点に統合した後の値を考えてみるね。
+    en: If "score" is 3 and "points" is 10, what's the value after I merge score into points? I'll think about it.
+  check:
+    ja: 残るのは10だよ。削除される側の値やリスト項目が必要なら、統合する前に別に取っておいてね。
+    en: What's left is 10. If you need the value or the list items that will be removed, keep a copy somewhere before you merge.
+  review:
+    ja: 統合は値を足す操作じゃなくて、参照先を一つにそろえる操作なんだね。
+    en: So merging doesn't add up the values. It makes all the blocks refer to one variable.

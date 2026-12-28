@@ -1,0 +1,97 @@
+# 「ロックした一本を残そう」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: ロックした一本を残そう
+  en: Keep the script you locked
+- ja: ロックした一本と変更できる一本を同時に選び、削除される本数を確かめてから元に戻します。
+  en: Select a locked script and an unlocked one together, check how many will be deleted, and undo.
+- ja: ロックと解除の手順
+  en: How to lock and unlock
+- ja: 上をロック
+  en: Lock the top one
+- ja: 左上のGキーのハットを右クリック →「スクリプト全体」→「変更をロック」。
+  en: Right-click the g key hat at the top left → "Entire Script" → "Lock Changes".
+- ja: 上を選ぶ
+  en: Select the top one
+- ja: Ctrl（Macは⌘）を押しながら、左上のGキーのハットをクリック。
+  en: Hold Ctrl (⌘ on a Mac) and click the g key hat at the top left.
+- ja: 下も選ぶ
+  en: Select the bottom one, too
+- ja: 同じキーを押しながら左下の黄色いハットをクリック。選んだらキーを離そう。
+  en: Hold the same key and click the yellow hat at the bottom left. When it's selected, release the key.
+- ja: 下だけ削除
+  en: Delete only the bottom one
+- ja: 左下を右クリック。「選択した1本を削除」なら選ぼう。2本と出たら、左上の錠を確かめよう。
+  en: Right-click the bottom left. If it says "Delete 1 selected script", choose it. If it says 2, check the padlock at the top left.
+- ja: 下を復元
+  en: Bring back the bottom one
+- ja: Ctrl＋Z（Macは⌘＋Z）を一回押して、錠を残したまま左下の一本を戻そう。
+  en: Press Ctrl+Z (⌘+Z on a Mac) once, and bring back the bottom left with the padlock still on.
+lines:
+  want:
+    ja: 二本を選んで、片方だけ残せるの？　上の一本は大事だから消したくないよ。
+    en: Can I select two and keep one of them? The one at the top is important, so I don't want to delete it.
+  clarify:
+    ja: それなら、先にGキーのハットに錠を付けよう。左下の一本はそのままにするよ。
+    en: Then let's put a padlock on the g key hat first. We'll leave the one at the bottom left as it is.
+  answer:
+    ja: 錠があるのに、青い輪郭は付くのかな？
+    en: If it has a padlock, does it still get a blue outline?
+  capability:
+    ja: ロック中でも選べるよ。青い輪郭は選んだ印、錠は変更から守っている印なんだ。
+    en: You can select a locked script, too. The blue outline shows that it's selected, and the padlock shows that it's protected from changes.
+  example:
+    ja: 右クリックすると、メニューの「削除」の前に本数が出るよ。ここには消せるものだけが数えられるんだ。
+    en: When you right-click, the "Delete" item in the menu shows a number. It counts only the scripts that can be deleted.
+  how:
+    ja: 左の二本を選んだら、いくつって出るかな？　消す前に確かめたいな。
+    en: If I select the two on the left, what number will it show? I want to check before I delete anything.
+  prepare:
+    ja: 練習作品の左上にあるGキーのハットを右クリック。「スクリプト全体」から「変更をロック」を選んでね。
+    en: Right-click the g key hat at the top left of the practice project. In "Entire Script", choose "Lock Changes".
+    figure:
+      alt:
+        ja: 左上のGキーのハットから変更をロックする。下の一本はそのまま。
+        en: Lock changes from the g key hat at the top left. Leave the script below as it is.
+      caption:
+        ja: 上の一本だけを守る
+        en: Protect only the one at the top
+  entry:
+    ja: 上にだけ錠が付いたよ。Ctrl（Macは⌘）を押しながら、左上と左下を順にクリックして二本とも選ぶね。
+    en: Only the top one has a padlock. I hold Ctrl (⌘ on a Mac) and click the top left and the bottom left to select both.
+    figure:
+      alt:
+        ja: 上にだけ錠が付いている。青い輪郭は上下の二本に付く。
+        en: Only the top one has a padlock. Both the top and the bottom have a blue outline.
+      caption:
+        ja: 錠のある一本も選べる
+        en: You can select a script with a padlock, too
+  try:
+    ja: 青い輪郭は二本。キーを離して左下を右クリックしよう。「選択した1本を削除」と出ているのを確かめてから選んでね。
+    en: Two blue outlines. Release the key and right-click the bottom left. Check that it says "Delete 1 selected script", and choose it.
+    figure:
+      alt:
+        ja: 左下を右クリックすると「選択した1本を削除」と表示される。
+        en: Right-clicking the bottom left shows "Delete 1 selected script".
+      caption:
+        ja: 選んだのは二本、削除できるのは一本
+        en: Two are selected, but only one can be deleted
+  check:
+    ja: 錠のある上は残って、下だけ消えたよ！　Ctrl＋Z（Macは⌘＋Z）を一回押して左下を戻そう。
+    en: The top one with the padlock stayed, and only the bottom one is gone! Press Ctrl+Z (⌘+Z on a Mac) once to bring back the bottom left.
+    figure:
+      alt:
+        ja: 左下の一本だけが消え、上のハットに錠が残っている。
+        en: Only the script at the bottom left is gone, and the hat at the top still has its padlock.
+      caption:
+        ja: 錠のある上の一本が残った
+        en: The one at the top, with the padlock, is still here
+  review:
+    ja: 左下が戻ったね。上の錠はそのままだよ。消す前には、青い輪郭と錠、それからメニューの本数を見比べるよ！
+    en: The bottom left is back, and the top one still has its padlock. Before I delete, I'll compare the blue outlines, the padlocks and the number in the menu!
+    figure:
+      alt:
+        ja: 取り消すと左下の一本が元の場所に戻る。上の錠は外れない。
+        en: Undoing puts the script at the bottom left back in its place. The padlock at the top doesn't come off.
+      caption:
+        ja: 下が戻り、上の錠も残る
+        en: The bottom one is back, and the top is still locked

@@ -11,7 +11,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {strToU8, strFromU8, unzipSync, zipSync} from 'fflate';
 import YAML from 'yaml';
 import {translator} from '@kubohiroya/turbowarp-plus-guides-template/src/ui.mjs';
-import {localeArgument} from './locale.mjs';
+import {localeArgument, wording} from './locale.mjs';
 import {readTranslation} from './locale-lessons.mjs';
 import {appBasePath, readAppRelease} from './app-dependency.ts';
 import {readCourse, combineCourse} from './lesson-dsl.ts';
@@ -104,19 +104,21 @@ function addSecondCaller(sprite: any) {
     });
 }
 
-function practicePartner(sprite: any, receives: boolean) {
+function practicePartner(sprite: any, name: string, receives: boolean) {
     const {receiver, 'hide-star': hide} = sprite.blocks;
     const blocks = receives ? {
         partner: {...structuredClone(receiver), next: 'partner-hide', x: 60, y: 80},
         'partner-hide': {...structuredClone(hide), parent: 'partner'}
     } : {};
-    return {...structuredClone(sprite), name: '練習相手', blocks, comments: {}, variables: {}, lists: {},
+    return {...structuredClone(sprite), name, blocks, comments: {}, variables: {}, lists: {},
         broadcasts: {}, layerOrder: sprite.layerOrder + 1};
 }
 
 /** Without a locale this builds the Japanese course; with one, the units translated by story/locales/<locale>. */
-export async function buildDslLessons({locale, draft = false}: {locale?: string; draft?: boolean} = {}) {
+export async function buildDslLessons({locale, draft = false, words}: {locale?: string; draft?: boolean; words?: any} = {}) {
     const {course, lessons: source} = await readCourse(root), t = translator(locale);
+    // 練習用スプライトの名前やメッセージの訳。
+    words ??= await wording(root, locale, ['sprites']);
     const translation: any = locale ? await readTranslation(root, locale, source, {draft}) : null;
     const lessons: any[] = translation?.lessons ?? source, docs = path.join(root, 'docs', locale ?? '');
     const storyRoot = translation?.storyRoot ?? path.join(root, 'story'), output = path.join(docs, 'work');
@@ -161,7 +163,7 @@ export async function buildDslLessons({locale, draft = false}: {locale?: string;
         if (job.name === 'chapter_16_2') {
             const start = Object.values(job.waits).findIndex((w: any) => w.action === 'event:record.Lab.numbers');
             assert.ok(start >= 0);
-            triggerSample(stage, start);
+            triggerSample(stage, start, words);
         }
         // The same sprite can serve several units. Bind cues to its actual isolated block IDs.
         const spriteFiles = new Map<string, {name: string; prefix: string}>();
@@ -185,15 +187,15 @@ export async function buildDslLessons({locale, draft = false}: {locale?: string;
             if (job.name === 'chapter_11_10') {
                 const prefix = 'kubohiroyakamishibai4_kubohiroyakamishibairuntime4__';
                 project.targets[1].blocks = {
-                    sceneGo: {...block(prefix + 'goto', null, null, {SCENE: literal('星空')}, {}, true), y: 80},
+                    sceneGo: {...block(prefix + 'goto', null, null, {SCENE: literal(words('星空'))}, {}, true), y: 80},
                     sceneTarget: {...block(prefix + 'scene', null, null, {
-                        SCENE: literal('星空'), PROPERTIES: literal('{}')
+                        SCENE: literal(words('星空')), PROPERTIES: literal('{}')
                     }, {}, true), x: 270}
                 };
             }
             if (job.name === 'chapter_11_4') addSecondCaller(project.targets[1]);
             if (job.name === 'chapter_11_2' || job.name === 'chapter_11_3') {
-                project.targets.push(practicePartner(project.targets[1], job.name === 'chapter_11_3'));
+                project.targets.push(practicePartner(project.targets[1], words('練習相手'), job.name === 'chapter_11_3'));
             }
         }
         for (const [actor, costume, filename] of [['Pura', 'PuraExplain', 'pura-explain.svg'], ['Moko', 'MokoThink', 'moko-think.svg']]) {

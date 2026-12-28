@@ -1,0 +1,358 @@
+{
+  "version": 1,
+  "id": "chapter_30",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Check where extensions come from and when they run",
+  "summary": "When you open a project, check where its extensions come from, whether they've loaded, and on what terms they run.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I opened a project someone gave me, and I got a question about extensions and an error. Do I just press everything?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "No, don't press everything. Never choose \"Enable all and run\" for extensions you don't know. What do you see now, a download that failed? Or a question before the project runs?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "I want to learn to tell them apart. I want to check what the screen says before I choose what to do. Blocks from someone I don't know are like candy from a stranger, right?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "When you open a project, you can check its extensions: where they come from, whether they've loaded, and on what terms they run.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "When you open a project, you can check its extensions: ",
+            {
+              "span": {
+                "text": "where they come from, whether they've loaded, and on what terms they run",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "If a download failed, press \"Try again\", or use \"Project Diagnostics…\" in \"Project Properties\" (the title, the author's name and other information about the project) to see how far the loading got.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "When I'm asked about an extension I've never seen, where do I look?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "If you aren't asked anything, practice reading the message with the example in the feature guide.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "tutorial.references",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "In the message, read where the extension comes from and who made it. For an extension you don't know, you can choose \"Do not run\" in \"Review each extension\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/open/index.en.html#review"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/open/index.en.html#retry"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/open/index.en.html#project-diagnostics"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_30_entry",
+            "alt": "The \"This project wants to run extensions\" window. The lines showing where the extension comes from and who made it, and \"Review each extension\", are outlined in red.",
+            "caption": "An example of the message: read the extension's name, source and creator before you choose",
+            "src": "assets/result_chapter_30_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "When I see \"download failed\", or a question about the terms for running, what should I look into first? I'll think about it.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "If a download failed, look at the URL and how the loading went. If you're asked before the project runs, look at who provides the extension and its terms. Go ahead only when you know what's in it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So a failed download and a question before running are different things. I won't run an extension if I can't tell what it is.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/open/index.en.html#review"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/open/index.en.html#retry"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/open/index.en.html#project-diagnostics"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Check where extensions come from and when they run",
+      "description": "When you open a project, check where its extensions come from, whether they've loaded, and on what terms they run.",
+      "src": "assets/diagram-chapter_30-0.gif",
+      "captions": [
+        "A project needs an extension",
+        "Look up its source and creator",
+        "Check it, then decide whether to run it"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Source",
+      "description": "The place an extension is loaded from. A clue to whether it's the one you expect.",
+      "src": "assets/diagram-chapter_30-1.gif",
+      "captions": [
+        "What is a source?",
+        "The place an extension is loaded from",
+        "A clue to whether it's the one you expect"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Check where extensions come from and when they run: what to do",
+      "description": "Read the source and the creator → Open \"Review each extension\" → If you can't tell, choose \"Do not run\"",
+      "src": "assets/diagram-chapter_30-2.gif",
+      "captions": [
+        "Read the source and the creator",
+        "Open \"Review each extension\"",
+        "If you can't tell, choose \"Do not run\""
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "What if a download failed?",
+      "description": "The extension hasn't been loaded. Check the source and your connection.",
+      "src": "assets/diagram-chapter_30-3.gif",
+      "captions": [
+        "What if a download failed?",
+        "The extension hasn't been loaded",
+        "Check the source and your connection"
+      ]
+    }
+  ]
+}

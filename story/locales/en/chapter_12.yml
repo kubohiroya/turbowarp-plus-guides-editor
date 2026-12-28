@@ -1,0 +1,52 @@
+# 「スクリプトを別の対象にコピーする」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: スクリプトを別の対象にコピーする
+  en: Copy scripts to another sprite or the Stage
+- ja: 選んだスクリプトを別のスプライトやステージへコピーできます。
+  en: Copy the scripts you selected to another sprite or to the Stage.
+lines:
+  want:
+    ja: 星の動きを別のキャラにも使いたい。元のコードは残したいな。
+    en: I'd like another character to move like the star does. And I want to keep the original code.
+  clarify:
+    ja: 元のコードも使い続けたい？ 移した後は元から消してよい？
+    en: Do you want to go on using the original code? Or may it disappear from there once it's moved?
+  answer:
+    ja: 元のコードも残して、別のスプライトで同じ処理を使いたい。
+    en: I want to keep the original and use the same code in another sprite.
+  capability:
+    ja: 選んだスクリプトを、別のスプライトやステージへコピーできるよ。
+    en:
+    - 'You can copy the scripts you selected to '
+    - span:
+        text: another sprite or the Stage
+        style: keyword
+    - .
+  example:
+    ja: 選んだスクリプトは位置関係を保ってコピーされる。使っているブロックのグループは、コピー先のパレットに自動で表示されるよ。
+    en: The scripts you selected are copied with the same spacing. The block groups they use show up in the palette of the sprite you copy to, all by themselves.
+  how:
+    ja: 元のコードを残したまま、別のスプライトへコピーするには？
+    en: How do I copy to another sprite and keep the original code?
+  prepare:
+    ja: 練習用の作品で元のスクリプトとコピー先を選ぼう。元の作品は保存しておいてね。
+    en: In the practice project, choose the scripts to copy and where to copy them. Save your own project first.
+  entry:
+    ja: 自由配置でスクリプトを選んで、スプライト一覧にあるコピー先のタイルへドラッグしよう。タイルは、一覧でスプライトやステージを1つずつ表す四角だよ。
+    en: Select scripts in the free layout, and drag them to the tile you want to copy to in the sprite list. A tile is one of the squares in the list, one for each sprite and one for the Stage.
+    figure:
+      alt:
+        ja: 画面の下に「ステージにスクリプトをコピーしました。」と出て、左の一覧でステージのタイルに枠が付いている。
+        en: '"Copied the script to the Stage." appears at the bottom of the screen, and the Stage tile in the list on the left is outlined.'
+      caption:
+        ja: ステージのタイルへドラッグした後：コピーした先の名前と「元に戻す」が出る
+        en: 'After dragging to the Stage tile: the name of the place you copied to and "Undo" appear'
+  try:
+    ja: コピー後に開くべきなのは元と先のどっち？ 先を開いて、置かれたスクリプトと参照先を確認してみるね。
+    en: Which one should I open after copying, the original or the copy? I'll open the one I copied to, and check the scripts there and what they refer to.
+  check:
+    ja: 固有の変数や関数に依存する場合は、コピー先で使えるかを確かめよう。
+    en: If a script depends on its own sprite's variables or functions, check that you can use them in the sprite you copied to.
+  review:
+    ja: コピー先でコードだけでなく、変数や関数の参照先も確かめるんだね。おやつもコピーできたらいいのにな。
+    en: So where I copied to, I check not only the code but also which variables and functions it refers to. I wish I could copy snacks, too.

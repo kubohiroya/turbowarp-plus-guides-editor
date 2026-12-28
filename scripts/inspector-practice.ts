@@ -15,12 +15,13 @@ const message = '配列の変化を記録する';
 
 // Run the visible Scratch stack only after the recording gate has succeeded.
 // The lesson never writes frames or controls the inspector on the learner's behalf.
-export function triggerSample(stage: any, index: number) {
+export function triggerSample(stage: any, index: number, t = (text: string) => text) {
+    const name = t(message);
     const guard = 'guide' + index + 'Guard';
-    stage.broadcasts[signal] = message;
+    stage.broadcasts[signal] = name;
     stage.blocks[guard].next = 'run-sample';
     stage.blocks['run-sample'] = {opcode: 'event_broadcastandwait', parent: guard, next: null,
-        inputs: {BROADCAST_INPUT: [1, [11, message, signal]]}, fields: {}, shadow: false, topLevel: false};
+        inputs: {BROADCAST_INPUT: [1, [11, name, signal]]}, fields: {}, shadow: false, topLevel: false};
 }
 
 export function inspectorSprite() {
