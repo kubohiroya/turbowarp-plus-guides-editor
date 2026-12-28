@@ -58,8 +58,9 @@ npm run figures:guide -- minimap commit
 - 場面を省くと、日英の全場面を撮ります。`LANGS=ja` で言語を選べます。画像は `.tmp/guide-captures/out/`（英語は `en/`）に出ます。`docs/` は書き換えません。
 - 公開版の配布ファイルは版ごとに `.tmp/guide-captures/cache/` に控え、変更せずに使います。撮影中に公開版が変わったときは失敗で終わります。公開 PR の読み取り結果も `.tmp/guide-captures/github-api/` に控えます。GitHub への書き込みは送りません。
 - `external` と `merge` は模擬の接続を使います。`PLUS_EDITOR_ROOT` に `npm ci` 済みの Plus Editor、`EDITOR_GIT_ROOT` に turbowarp-plus-editor-git のチェックアウトを指定します。省くと、このリポジトリと同じ親ディレクトリを探します。
+- `form` は `PLUS_EDITOR_ROOT` のサンプル拡張 `examples/extensions/block-editor.ts` を使います。`demo-git` と `demo-pair` は動画で、書き出しに ffmpeg が要ります。
 - 出た画像を目で見比べてから `docs/features/images/` に写し、`capture.json` の版、日付、ハッシュを更新します。その後の手順は「固定入力を更新する」の5と同じです。
-- 作例の入力が要るダイアログや、別ウィンドウ、録画の図など、場面の一覧に無い図は個別に撮ります。
+- 別ウィンドウや録画の図など、場面の一覧に無い図は個別に撮ります。
 
 ## 根拠の読み方
 

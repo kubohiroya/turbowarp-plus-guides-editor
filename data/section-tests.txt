@@ -28,6 +28,8 @@ sprites sprite-drawer,sprite-tabs workbench drawer-views,sprite-tabs
 sprites functions sprite-panes sprite-function-pane
 sprites functions named-functions composition
 sprites functions code-views procedure-editor
+sprites named-functions code-views named-call-alignment
+sprites named-functions extension-data-editor fixed-fields
 sprites call-graph sprite-panes message-call-graph
 sprites media-panes,backdrop sprite-panes sprite-asset-pane
 sprites media-panes,backdrop code-views asset-edit-session
@@ -116,6 +118,9 @@ github flow,agent,branch,issue git branch-operations,local-operations
 github edit git project-source-diff
 github commit,commit-author git save-commit-workflows,commit-selection
 github commit-author,push pair-programming controller,accounts
+github delete-branch git branch-operations,branch-button
+github amend-commit git commit-amendment,commit-selection
+github discard-changes git discard-changes,commit-selection
 github push,push-without-connection git remote-operations,send-preview
 github pull-request git github-pull-requests
 github check-project git merge-playtest-acceptance
