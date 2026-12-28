@@ -48,6 +48,7 @@
 <li><a href="#minimap">6.7 Move around long code with the minimap and zoom</a></li>
 <li class="subsection"><a href="#minimap-menu">Change the minimap&#39;s size and position</a></li>
 <li><a href="#context-menu">6.8 Work with context menus</a></li>
+<li class="subsection"><a href="#argument-layout">Show inputs inside a block or connected on the right</a></li>
 <li class="subsection"><a href="#script-lock">Lock changes to a script</a></li>
 <li class="subsection"><a href="#clean-up-comments">Align scripts and comments in columns</a></li>
 <li><a href="#arrange">6.9 Rearrange code and copy it to another sprite</a></li>
@@ -178,6 +179,17 @@
 <p>Switching the code layout view and copying code to another sprite are covered in <a href="#arrange">Rearrange code and copy it to another sprite</a>.</p>
 
 
+<h3 id="argument-layout">Show inputs inside a block or connected on the right</h3>
+<p>A block becomes wide when you put calculations in its inputs. You can show its inputs connected on the right instead, one on each line. Right-click the block and choose from "Argument layout". Only the look changes; the block works the same.</p>
+<figure class="guide-detail"><a href="../images/en/argument-layout.png"><img src="../images/en/argument-layout.png" width="720" height="420" alt="Two copies of the block glide 1 secs to x: x position + 50 y: y position * 2. The upper one has its inputs inside the block in one line. The lower one has its inputs connected on the right, one on each line." loading="lazy"></a><figcaption>The same block in two layouts: "Inside the block (Scratch style)" above and "Connected on the right" below.</figcaption></figure>
+<ul><li><strong>Inside the block (Scratch style)</strong>: shows the inputs inside the block. This is the layout at first.</li>
+<li><strong>Automatic</strong>: connects the inputs on the right only when the block has four or more inputs, has reporters nested three or more deep, or would be too wide.</li>
+<li><strong>Connected on the right</strong>: always connects the inputs on the right.</li></ul>
+<figure class="guide-detail"><a href="../images/en/argument-layout-menu.png"><img src="../images/en/argument-layout-menu.png" width="900" height="560" alt="The right-click menu of a block with Argument layout open. Inside the block (Scratch style) is checked, followed by Automatic and Connected on the right." loading="lazy"></a><figcaption>"Argument layout" in the right-click menu of a block.</figcaption></figure>
+<p>Choosing a layout on a block in a script changes only that block. To change all blocks of the same kind, right-click the block in the palette, choose a layout from "Argument layout", and then choose where to apply it.</p>
+<ul><li><strong>Apply to all existing blocks in the project</strong>: changes the blocks of that kind already placed in every sprite.</li>
+<li><strong>Apply to blocks placed from now on</strong>: sets the layout of blocks you take from the palette from now on. This setting is saved in the browser.</li></ul>
+<p>The layout of a placed block is saved in the project and is kept when you copy the block. "Undo" puts back the previous layout.</p>
 <h3 id="script-lock">Lock changes to a script</h3>
 <p>To protect a finished script from accidental edits, right-click its hat block and choose “Entire Script” → “Lock Changes”. A lock appears to the right of the hat. While locked, you cannot edit its values, delete or pull out its blocks, or attach other blocks. You can still drag the hat to move the whole script, collapse it and run it.</p>
 <p>While the script is locked, “Cut Block” is disabled. You can still copy a block. To edit the script again, choose “Entire Script” → “Unlock Changes”.</p>
