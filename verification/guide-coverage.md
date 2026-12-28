@@ -1,5 +1,29 @@
 # 機能ガイドと講座の検証記録
 
+## 作品の変更の破棄・畳まれた Git パネルと固定版の更新（2026-12-29、ローカル）
+
+固定版を ea4d2fa から公開版 [0914741](https://github.com/kubohiroya/turbowarp-plus-editor/commit/091474190992d8cc065d47d196e212fab07e29c0) に更新し、[差分](https://github.com/kubohiroya/turbowarp-plus-editor/compare/ea4d2fa36a440506a30cb03ae9c7cf34d1abc22b...091474190992d8cc065d47d196e212fab07e29c0)のうち Git に関わるものを日英のガイドに反映しました。監査の模擬環境の Workbench も 0.93.4 にそろえました。
+
+| 変更 | ガイドへの反映 |
+| --- | --- |
+| Git 0.48.0 作品の変更の破棄 | [コミットしていない変更を破棄する](../docs/features/github/index.html#discard-changes)を、項目ごと・作品全体・破棄する前の状態に戻す・そのほかのファイルに分けて書き直し、図を2点追加。「作品のデータは戻せない」という以前の説明を外しました。 |
+| Git 0.47.0 畳まれたパネル | [11.3](../docs/features/git/index.html#local-git)に「履歴」と▶の説明を追加し、fetch・pull、連動表示、Amend、マージプランの操作の場所を直しました。Git のパネルが写る図18種と動画2本を日英で撮り直しました。 |
+
+**確認した範囲**
+
+- 公開版をヘッドレスの Chromium で開き、日英で、ネコの「コード」だけを破棄してほかの変更が残ること、「破棄する前の状態に戻す…」と「作品を再読込」が表示されることを確かめました。
+- 同じく日本語で、作品全体を直前のコミットに戻し、続けて「破棄する前の状態に戻す…」と「作品を再読込」を実行しました。歩数が 20 → 10 → 20 と変わり、ほかのファイルの変更は残りました。
+- 使っている定義や機能拡張が一緒に戻ること、開けない作品になる選び方を断ること、コミットや保存のあとは復元できなくなることは、公開版では操作していません。パッケージのテストに基づきます。
+- 撮影スクリプトの場面を、ペア作業の動画（`demo-pair`）を除いて日英で撮り、今の図と比べました。根拠は[撮影記録](../docs/features/images/capture.json)の `revisionComparisons` にあります。
+- `figures:guide` に場面 `discard` と `demo-diff` を加え、別ウィンドウの図を `pr` の場面で撮れるようにしました。
+- Variable Table 0.1.0 は `v0.1.0` タグが未作成のため、npm の `gitHead`（6e06206）を固定コミットとしました。
+
+**残っているもの**
+
+- Sprite Panes 0.19.12 で、パネルの名前が「プロパティ」に変わりました。この変更の文と図は別の作業で直します。それまで `properties-variables`（日英）と `variable-panel` は今の画面と違い、同じ版で撮った64枚も対応表では要確認になります。
+- Code Views 0.48.0 の「引数の表示」は [#188](https://github.com/kubohiroya/turbowarp-plus-guides-editor/pull/188) で説明します。
+- リストを表やツリーのタブで編集する機能（Variable Table 0.1.0）と、関数の引数を表で編集する機能（Data Editor 0.13.5）は、ガイドに説明がありません。
+
 ## 並べて試遊・項目ごとのコミットと固定版の更新（2026-12-28、ローカル）
 
 固定版を 344483c から公開版 [ea4d2fa](https://github.com/kubohiroya/turbowarp-plus-editor/commit/ea4d2fa36a440506a30cb03ae9c7cf34d1abc22b) に更新し、[差分](https://github.com/kubohiroya/turbowarp-plus-editor/compare/344483c51a59e61f5027b8e93ac76de873b6e3fb...ea4d2fa36a440506a30cb03ae9c7cf34d1abc22b)のうち利用者の操作に関わるものを日英のガイドに反映しました。監査の模擬環境の Workbench も 0.91.9 にそろえました。
