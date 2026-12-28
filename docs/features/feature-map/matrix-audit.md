@@ -5,13 +5,18 @@
 - [機械可読の対応表](matrix.json) ・ [固定入力と更新手順](https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/main/docs/guide-audit.md)
 - Plus Editor 固定版 6ea36989e2a6b98518986ca50b00e81596163a88 ・ 公開版 6ea36989e2a6b98518986ca50b00e81596163a88
 - 固定 GUI 4c670327d6e972a7c823999cacfa2af36ed9f638 ・ アドオン 81 件 ・ カタログ 48 件（2026-12-28T00:54:24.157Z）
-- 入門 72 単元から 155 節中 146 節に直接参照あり。専門 17 講座 161 単元を収録。
+- 入門 72 単元から 158 節中 146 節に直接参照あり。専門 17 講座 161 単元を収録。
 - 旧ガイド参照 0 単元。章全体へのリンクと旧ガイドへのリンクは個別の節への参照に数えません。
-- 本編の掲載画像 157 件。撮影版と画像ハッシュの一致 4 件、固定版と照合済み 152 件、外部サイトの撮影記録を確認 1 件、別版の例など要確認 0 件、版不明 0 件。[撮影・比較記録](../images/capture.json)
+- 本編の掲載画像 157 件。撮影版と画像ハッシュの一致 4 件、固定版と照合済み 144 件、外部サイトの撮影記録を確認 1 件、別版の例など要確認 8 件、版不明 0 件。[撮影・比較記録](../images/capture.json)
 
 ## 再確認する箇所
 
-構造上の警告はありません。
+- 実装候補なし github/#delete-branch
+- 節への直接参照なし github/#delete-branch
+- 実装候補なし github/#amend-commit
+- 節への直接参照なし github/#amend-commit
+- 実装候補なし github/#discard-changes
+- 節への直接参照なし github/#discard-changes
 
 ## 固定パッケージからの逆引き
 
@@ -207,8 +212,11 @@ site の直接参照と別パッケージからの参照が見つからなかっ
 | [GitとGitHubの操作をコーディングエージェントに任せる](../github/#agent) ・ [EN](../github/index.en.html#agent) | git [branch-operations](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/305855602b60137ddff9b4bfcb9a247a905530d7/test/branch-operations.test.js), [local-operations](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/305855602b60137ddff9b4bfcb9a247a905530d7/test/local-operations.test.js) | 16 |
 | [12.3 やることをissueに書く](../github/#issue) ・ [EN](../github/index.en.html#issue) | git [branch-operations](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/305855602b60137ddff9b4bfcb9a247a905530d7/test/branch-operations.test.js), [local-operations](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/305855602b60137ddff9b4bfcb9a247a905530d7/test/local-operations.test.js) | 1 |
 | [12.4 作業用のブランチを作る](../github/#branch) ・ [EN](../github/index.en.html#branch) | git [branch-operations](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/305855602b60137ddff9b4bfcb9a247a905530d7/test/branch-operations.test.js), [local-operations](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/305855602b60137ddff9b4bfcb9a247a905530d7/test/local-operations.test.js) | 2 |
+| [使い終わったブランチを削除する](../github/#delete-branch) ・ [EN](../github/index.en.html#delete-branch) |  | 0 |
 | [12.5 作品を編集して保存する](../github/#edit) ・ [EN](../github/index.en.html#edit) | git [project-source-diff](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/305855602b60137ddff9b4bfcb9a247a905530d7/test/project-source-diff.test.js) | 1 |
 | [12.6 変更を確認してローカルにコミットする](../github/#commit) ・ [EN](../github/index.en.html#commit) | git [save-commit-workflows](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/305855602b60137ddff9b4bfcb9a247a905530d7/test/save-commit-workflows.test.ts), [commit-selection](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/305855602b60137ddff9b4bfcb9a247a905530d7/test/commit-selection.browser.js) | 3 |
+| [直前のコミットを修正する（Amend）](../github/#amend-commit) ・ [EN](../github/index.en.html#amend-commit) |  | 0 |
+| [コミットしていない変更を破棄する](../github/#discard-changes) ・ [EN](../github/index.en.html#discard-changes) |  | 0 |
 | [コミットの作者を設定する](../github/#commit-author) ・ [EN](../github/index.en.html#commit-author) | git [save-commit-workflows](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/305855602b60137ddff9b4bfcb9a247a905530d7/test/save-commit-workflows.test.ts), [commit-selection](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/305855602b60137ddff9b4bfcb9a247a905530d7/test/commit-selection.browser.js) / pair-programming [controller](https://github.com/kubohiroya/turbowarp-plus-editor-pair-programming/blob/a970a60c0ed07c7e18d89d6c6f1c5ce10cb26dd9/test/controller.test.js), [accounts](https://github.com/kubohiroya/turbowarp-plus-editor-pair-programming/blob/a970a60c0ed07c7e18d89d6c6f1c5ce10cb26dd9/test/accounts.browser.js) | 9 |
 | [保存とコミットを続けて行う](../github/#save-and-commit) ・ [EN](../github/index.en.html#save-and-commit) | git [save-commit-workflows](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/305855602b60137ddff9b4bfcb9a247a905530d7/test/save-commit-workflows.test.ts), [commit-publication](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/305855602b60137ddff9b4bfcb9a247a905530d7/test/commit-publication.test.js), [project-publication](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/305855602b60137ddff9b4bfcb9a247a905530d7/test/project-publication.test.ts) | 1 |
 | [12.7 GitHubに送る（push）](../github/#push) ・ [EN](../github/index.en.html#push) | pair-programming [controller](https://github.com/kubohiroya/turbowarp-plus-editor-pair-programming/blob/a970a60c0ed07c7e18d89d6c6f1c5ce10cb26dd9/test/controller.test.js), [accounts](https://github.com/kubohiroya/turbowarp-plus-editor-pair-programming/blob/a970a60c0ed07c7e18d89d6c6f1c5ce10cb26dd9/test/accounts.browser.js) / git [remote-operations](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/305855602b60137ddff9b4bfcb9a247a905530d7/test/remote-operations.test.js), [send-preview](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/305855602b60137ddff9b4bfcb9a247a905530d7/test/send-preview.test.js) / git [connection-settings](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/305855602b60137ddff9b4bfcb9a247a905530d7/test/connection-settings.browser.js) | 2 |

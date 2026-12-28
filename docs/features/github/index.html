@@ -42,8 +42,11 @@
 <li class="subsection"><a href="#agent">GitとGitHubの操作をAIに依頼する</a></li>
 <li><a href="#issue">12.3 やることをissueに書く</a></li>
 <li><a href="#branch">12.4 作業用のブランチを作る</a></li>
+<li class="subsection"><a href="#delete-branch">使い終わったブランチを削除する</a></li>
 <li><a href="#edit">12.5 作品を編集して保存する</a></li>
 <li><a href="#commit">12.6 変更を確認してローカルにコミットする</a></li>
+<li class="subsection"><a href="#amend-commit">直前のコミットを修正する（Amend）</a></li>
+<li class="subsection"><a href="#discard-changes">コミットしていない変更を破棄する</a></li>
 <li class="subsection"><a href="#commit-author">コミットの作者を設定する</a></li>
 <li class="subsection"><a href="#save-and-commit">保存とコミットを続けて行う</a></li>
 <li><a href="#push">12.7 GitHubに送る（push）</a></li>
@@ -143,11 +146,14 @@
 <p><a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>を作る前に、手元の<code>main</code>を<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>の最新に合わせます（<a href="#push">12.7</a>の<a class="term" data-glossary href="../../glossary.html#term-pull" title="索引：プル（pull）">pull</a>）。そのあと、エディターでブランチを作ります。</p>
 <ol><li>「ファイル」→「別の場所から開く」→「フォルダを開く…」で<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>のルートのフォルダを選びます。作品が開き、<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a>が結び付きます。</li><li>作品の実行を止め、編集をすべて保存し、必要な変更を<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>しておきます。未保存の編集や未コミットの変更があると、ブランチを切り替えられません。</li><li><a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>のブランチのボタンを押して「新しいブランチ…」を選び、「新しいブランチの名前」に、<a class="term" data-glossary href="../../glossary.html#term-issue" title="索引：Issue">issue</a>の番号と内容が分かる名前（例：<code>12-neko-walk</code>）を入れます。「作ったら切り替える」にチェックし、「ブランチを作る」を押します。</li></ol>
 <figure>
-<a href="../images/git-branch-workspace.png"><img src="../images/git-branch-workspace.png" width="1440" height="960" alt="ブランチメニューで現在の12-neko-walkにチェックが付き、mainと「新しいブランチ…」が並ぶ。" loading="lazy"></a>
+<a href="../images/git-branch-workspace.png"><img src="../images/git-branch-workspace.png" width="1440" height="960" alt="ブランチメニューで現在の12-neko-walkにチェックが付き、mainと「新しいブランチ…」「ブランチを削除…」が並ぶ。" loading="lazy"></a>
 <figcaption>メニューバーのブランチ名を押すと、現在のブランチ（チェック付き）と切り替え先が並びます。「新しいブランチ…」でブランチを作れます。</figcaption>
 </figure>
 <p>過去のコミットから枝分かれさせるときは、「Git <a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>」でコミットの「⋯」→「ここからブランチを作る…」を選びます。</p>
 <p>GitHubのissueの「Development」→「Create a branch」で作った場合は、手元で<a class="term" data-glossary href="../../glossary.html#term-fetch" title="索引：フェッチ（fetch）">fetch</a>してから、メニューバーのブランチのボタンを開き、そのブランチ名の「…を作って切り替える」を選びます。<a class="term" data-glossary href="../../glossary.html#term-github-desktop" title="索引：GitHub Desktop">GitHub Desktop</a>の「New branch」や<code>git switch -c 12-neko-walk</code>で作った場合は、<a class="term" data-glossary href="../../glossary.html#term-local-git" title="索引：ローカル Git（画面）">ローカルGit</a>の「<a class="term" data-glossary href="../../glossary.html#term-local" title="索引：ローカル">ローカル</a>状態を更新」を押します。必要に応じて「ファイル」→「別の場所から開く」→「フォルダを開く…」で同じフォルダを開き直します。</p>
+<h3 id="delete-branch">使い終わったブランチを削除する</h3>
+<p><a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>の<a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>のボタンで「ブランチを削除…」を選び、削除するブランチを選びます。「<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a> <a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>」の<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>の「⋯」からも削除できます。削除されるのは手元のブランチだけで、<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>のブランチは残ります。今使っているブランチと、git worktreeで追加した別の<a class="term" data-glossary href="../../glossary.html#term-working-tree" title="索引：作業ツリー">作業ツリー</a>が使っているブランチは削除できません。</p>
+<p>現在のブランチ、<code>main</code>、GitHubの同じ名前のブランチのどれにも入っていないコミットがあると、その件数と先頭のコミットが表示されます。必要なコミットでないかを確かめてから「それでも削除」を押します。GitHubで複数のコミットを1つにまとめて<a class="term" data-glossary href="../../glossary.html#term-merge" title="索引：マージ">マージ</a>したブランチでも、この表示が出ます。間違えて削除したときは、直後に出る通知の「<a class="term" data-glossary href="../../glossary.html#term-undo" title="索引：元に戻す（Undo）">元に戻す</a>」で戻せます。</p>
 
 </section>
 
@@ -176,6 +182,21 @@
 <a href="../images/current-git-commit.png"><img src="../images/current-git-commit.png" width="1440" height="960" alt="ネコのコードを選び、変更前後のブロックを確認してコミットメッセージを入力した画面。" loading="lazy"></a>
 <figcaption>ネコのコードにチェックを付け、右の欄にコミットメッセージを入力した例。README.mdなどの変更は手元に残ります。</figcaption>
 </figure>
+<h3 id="amend-commit">直前のコミットを修正する（Amend）</h3>
+<p><a class="term" data-glossary href="../../glossary.html#term-commit-message" title="索引：コミットメッセージ">コミットメッセージ</a>の書き間違いや、ファイルの入れ忘れは、<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>に送る前なら直せます。<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>欄の「直前のコミットを修正（Amend）」にチェックを付けると、直前のコミットメッセージが入ります。<a class="term" data-glossary href="../../glossary.html#term-message" title="索引：メッセージ（送る・受け取る）">メッセージ</a>を直し、加えたいファイルがあればチェックを付けて、「コミットを修正」を押します。コミットは増えず、直前のコミットが置き換わります。作者と作成日時は変わりません。</p>
+<p>次のコミットは修正できません。代わりに、新しいコミットを追加します。</p>
+<ul>
+<li>GitHubに送ったコミット。送ったかどうかを確認できていないときは、「最新情報を取得（<a class="term" data-glossary href="../../glossary.html#term-fetch" title="索引：フェッチ（fetch）">fetch</a>）」を押してからもう一度試します。</li>
+<li><a class="term" data-glossary href="../../glossary.html#term-merge-commit" title="索引：マージコミット">マージコミット</a>と、<a class="term" data-glossary href="../../glossary.html#term-pair-programming" title="索引：ペアプログラミング">ペア作業</a>の記録が付いたコミット。</li>
+<li>終わっていない「保存してコミット…」が使っているコミット。先にその処理を終えると修正できます。</li>
+</ul>
+<h3 id="discard-changes">コミットしていない変更を破棄する</h3>
+<p><code>README.md</code>など「その他のファイル」の変更は、直前の<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>の状態に戻せます。作品の実行を止め、未保存の編集を保存するか取り消してから、「コミット」でファイル名を選び、<a class="term" data-glossary href="../../glossary.html#term-diff" title="索引：差分">差分</a>の「変更を破棄…」を押します。まとめて戻すときは、ファイルにチェックを付けて「選んだ変更を破棄…」を押します。<strong>破棄した変更は元に戻せません。</strong>確認の画面で対象のファイルを確かめてください。</p>
+<ul>
+<li><code>git add</code>した変更も戻ります。ほかの道具で削除したファイルは復元されます。</li>
+<li>直前のコミットにない新しいファイルは削除されます。削除の前に、もう一度確認が出ます。</li>
+<li>作品のデータ（<code>project.source.json</code>など）と、作品が使っている<a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a>や<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>は、この操作では戻せません。戻せない理由が画面に表示されます。エディターで編集を取り消して、保存し直します。</li>
+</ul>
 <h3 id="commit-author">コミットの作者を設定する</h3>
 <p>一人で選んだ<a href="../pair/#accounts">アカウント</a>の名前とメール、ペアでは<a href="../pair/#commit">確定した代表者</a>が優先されます。従来の<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a>設定だけを変えても、選択中の人は変わりません。</p>
 <p><a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>前に、実際に記録される名前とメールアドレスを確認します。<a class="term" data-glossary href="../../glossary.html#term-driver-navigator" title="索引：ドライバーとナビゲーター">ドライバー</a>の交代と代表者の変更は別の操作です。アカウントを変えても、過去のコミットの作者は変わりません。</p><p>従来のGit<dfn data-glossary id="dfn-author"><a class="term" data-glossary href="../../glossary.html#term-author" title="索引：作者名とメール">作者設定</a></dfn>を使う場合は、作品<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>の <code>user.name</code> と <code>user.email</code> を確認します。対応する<a class="term" data-glossary href="../../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a><a class="term" data-glossary href="../../glossary.html#term-host" title="索引：ホスト">ホスト</a>では、リポジトリの設定がない場合にグローバル設定を使えます。公開するメールには<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>で確認した<dfn data-glossary id="dfn-noreply-address"><a class="term" data-glossary href="../../glossary.html#term-noreply-address" title="索引：noreplyアドレス">noreply</a></dfn>アドレスも使えます。設定後は<a class="term" data-glossary href="../../glossary.html#term-local" title="索引：ローカル">ローカル</a>状態を更新して、記録内容を確認してください。</p><p>アカウントもGit設定もないときは、「<a class="term" data-glossary href="../../glossary.html#term-local-git" title="索引：ローカル Git（画面）">ローカル Git</a>」のコミット欄に名前とメールの欄が出ます。この欄は、保存済みの変更があるときに表示されます。入力して欄から離れると、使っているブラウザーに記録され、Gitの設定は変わりません。記録した作者は、「<a href="#save-and-commit">保存してコミット…</a>」、<a href="../git/#merge-plan">マージの確定</a>、<a href="../save/#publish-assets">素材の公開</a>でも使われます。</p>
