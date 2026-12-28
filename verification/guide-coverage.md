@@ -1,5 +1,30 @@
 # 機能ガイドと講座の検証記録
 
+## 名前付き関数の説明と固定版の更新（2026-12-28、ローカル）
+
+固定版を 6ea3698 から公開版 [344483c](https://github.com/kubohiroya/turbowarp-plus-editor/commit/344483c51a59e61f5027b8e93ac76de873b6e3fb) に更新し、[差分](https://github.com/kubohiroya/turbowarp-plus-editor/compare/6ea36989e2a6b98518986ca50b00e81596163a88...344483c51a59e61f5027b8e93ac76de873b6e3fb)のうち利用者の操作に関わるものを日英のガイドに反映しました。監査の模擬環境の Workbench も 0.91.7 にそろえました。
+
+| 変更 | ガイドへの反映 |
+| --- | --- |
+| Named Functions 0.13.0、Code Views 0.47.1、Sprite Panes 0.19.11、Workbench 0.91.5 | [引数のある名前付き関数を作って呼び出す](../docs/features/sprites/index.html#named-functions)を追加。図を日英で新しく撮影しました。 |
+| Data Editor 0.13.3、Structured Data 0.17.1 | [8.1](../docs/features/documents/index.html#forms)に、JSONの欄の「名前」「基本」「詳細」と、「失敗したとき」の選び方を追加。 |
+| Windows 0.3.14 | [5.4](../docs/features/workspace/index.html#panel-popout)に、未保存の確認で閉じるのをやめたときの別ウィンドウと、入力途中の文字の保存を追加。 |
+| Git 0.44.0 | 説明は [#180](https://github.com/kubohiroya/turbowarp-plus-guides-editor/pull/180) で追加済み。3つの節をテストに対応付け、操作動画 `demo-git` を日英で撮り直しました。 |
+| カタログ 48件 → 46件 | [機能索引](../docs/features/feature-map/index.html#catalog)を更新。OpenAI Realtime API 0.7.3 と Voice Chat 0.6.2 は Named Functions `^0.6.2` を必要とし、カタログの 0.13.0 と合わないため、カタログの生成時に外されています。 |
+
+Extension Loader、Document Editor、Document Data、Project Model、YAML/JSON の変更は、内部の処理、速度、個々の拡張のブロックの動作で、ガイドの操作の説明は変わりません。専門17講座の変更は英語版の追加と作り直しで、単元の構成は同じです。
+
+**確認した範囲**
+
+- 公開版をヘッドレスの Chromium で開き、関数の定義、フォームでの名前の変更、引数の取り出し、呼び出し、引数名の変更と「元に戻す」を日本語で操作しました。別のスプライトの呼び出しがそろうこと、なくなった引数のブロックが残ること、「画面を更新しながら」の動き、「失敗したとき」、別ウィンドウを閉じるときの確認は、パッケージの説明とテストで確かめ、公開版では操作していません。
+- 撮影スクリプトの全場面を日英で撮り、今の図と画素を比べました。違いは撮影時刻と経過時間だけでした。スクリプトにない図は差分で判断しています。根拠は[撮影記録](../docs/features/images/capture.json)の `revisionComparisons` にあります。
+- フォーム、名前付き関数、Git の動画を `figures:guide` の場面 `form`、`named-function`、`demo-git` に加えました。
+
+**残っているもの**
+
+- 名前付き関数を追加したときに機能拡張を初めて読み込むと、右側にコードではなく「コスチューム画像」が開きます。ガイドには、一覧で関数の名前を押す方法を書きました。
+- 動画 `demo-form` の日本語版は、見出しが「」の付かない前の表記です。
+
 ## 古いメニューバーが写る図の撮り直しと固定版の更新（2026-12-28、ローカル）
 
 Workbench 0.88〜0.90 で、メニューバーの🎬は🎥のメニューに移り、「実行画面を開く」に緑の旗が付きました。脇に古いメニューバーが写っていた図を、公開版 [0f5e0ea](https://github.com/kubohiroya/turbowarp-plus-editor/commit/0f5e0ea2ae8d3171352225a4c30fbb691f931525) の画面で撮り直しました。画像の加工はしていません。撮影の前後で公開版が変わっていないことを確かめました。

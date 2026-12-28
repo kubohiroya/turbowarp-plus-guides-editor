@@ -1,12 +1,12 @@
 {
   "editor": {
     "repo": "turbowarp-plus-editor",
-    "revision": "6ea36989e2a6b98518986ca50b00e81596163a88",
+    "revision": "344483c51a59e61f5027b8e93ac76de873b6e3fb",
     "version": "0.5.14",
     "guiRepository": "kubohiroya/scratch-gui",
-    "guiRevision": "4c670327d6e972a7c823999cacfa2af36ed9f638",
+    "guiRevision": "38d5ec39e767d6e38cd601f3a4f2aa07c137f5cb",
     "vmRepository": "kubohiroya/scratch-vm",
-    "vmRevision": "d0f9d4c467437773c5a04126ba9dcfbc75f363fb",
+    "vmRevision": "5738dfb23679f87018b036e294d28e0d4220ccfd",
     "tests": [
       "test/block-editor/fixed-inputs.test.ts",
       "test/block-editor/icon.test.ts",
@@ -372,9 +372,9 @@
   },
   "published": {
     "url": "https://kubohiroya.github.io/turbowarp-plus-editor/build-info.json",
-    "sha256": "2e14fb2e26d359826067f76768b6027c907ab50aee9f56690eff4941eb921757",
-    "siteRevision": "6ea36989e2a6b98518986ca50b00e81596163a88",
-    "guiRevision": "4c670327d6e972a7c823999cacfa2af36ed9f638"
+    "sha256": "71e5608d059b64f9a7c6a5652bc8b5041e305c85e64bc0d4e3fbdf2e2a741aaa",
+    "siteRevision": "344483c51a59e61f5027b8e93ac76de873b6e3fb",
+    "guiRevision": "38d5ec39e767d6e38cd601f3a4f2aa07c137f5cb"
   },
   "packages": [
     {
@@ -537,8 +537,8 @@
     },
     {
       "repo": "turbowarp-document-data",
-      "version": "0.10.1",
-      "revision": "26386c1961d0ac4a072c8d5023fc7e5021b3a0aa",
+      "version": "0.10.2",
+      "revision": "098b18ce5cc3f17c7d5b26e5905c41318735a124",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -715,8 +715,8 @@
     },
     {
       "repo": "turbowarp-extension-data-editor",
-      "version": "0.11.11",
-      "revision": "17d2bc3de211e396105a9d8189eb7db92ec529d9",
+      "version": "0.13.3",
+      "revision": "0d0323ea91f2a1b91fbcf02cdd15283dab98c722",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -767,6 +767,7 @@
         "test/editor-block-descendant-host.test.ts",
         "test/editor-block-host.test.ts",
         "test/editor-block-modal.test.ts",
+        "test/editor-block-reporter-host.test.ts",
         "test/editor-block-source-host.test.ts",
         "test/editor-icon-service.test.ts",
         "test/example.test.ts",
@@ -801,6 +802,7 @@
         "test/runtime/block-preview.browser.ts",
         "test/runtime/fixed-inputs.browser.ts",
         "test/runtime/hierarchy-invalid.browser.ts",
+        "test/runtime/stored-values.browser.ts",
         "test/schema-bundle-editor.test.ts",
         "test/schema-compose.test.ts",
         "test/schema-diagnostics.test.ts",
@@ -820,8 +822,8 @@
     },
     {
       "repo": "turbowarp-extension-loader",
-      "version": "0.19.11",
-      "revision": "b5d66ae8a77164c4454d531e5b2f65a36813a859",
+      "version": "0.19.14",
+      "revision": "09868fb82a9847b6f70129557bf92c95acab1a75",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -953,10 +955,12 @@
         "test/scratch-vm/editor-project-uri.test.ts",
         "test/scratch-vm/editor-retry-classification.test.ts",
         "test/scratch-vm/editor-save-address.test.ts",
+        "test/scratch-vm/iframe-worker.test.ts",
         "test/scratch-vm/legacy-replacement.test.ts",
         "test/scratch-vm/project-codec-bridge.test.ts",
         "test/scratch-vm/project-loader.test.ts",
         "test/scratch-vm/registrar.test.ts",
+        "test/scratch-vm/sandbox-error-reporter.test.ts",
         "test/scratch-vm/sandboxed-extension.test.ts",
         "test/scratch-vm/thread-execution.test.ts",
         "test/session-trust.test.ts",
@@ -1263,8 +1267,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-code-views",
-      "version": "0.46.3",
-      "revision": "07db1ece9aa00a6ade8de8bd05fb1bdef0457e33",
+      "version": "0.47.1",
+      "revision": "2c33af351d7cb2cb57542f413dae10202e7e0a8e",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -1284,6 +1288,7 @@
         "./dockview-unsaved",
         "./horizontal-block-palette",
         "./horizontal-block-palette.css",
+        "./named-call-alignment",
         "./package.json",
         "./palette-category-groups",
         "./palette-category-reorder",
@@ -1394,6 +1399,10 @@
         },
         {
           "file": "site/plus-integration.ts",
+          "entry": "./named-call-alignment"
+        },
+        {
+          "file": "site/plus-integration.ts",
           "entry": "./sprite-copy-notice"
         },
         {
@@ -1414,6 +1423,18 @@
         }
       ],
       "references": [
+        {
+          "specifier": "turbowarp-named-functions/call-blocks/v1",
+          "files": [
+            "src/named-call-alignment.ts"
+          ]
+        },
+        {
+          "specifier": "turbowarp-named-functions/definition-blocks/v1",
+          "files": [
+            "src/named-argument-blocks.ts"
+          ]
+        },
         {
           "specifier": "turbowarp-plus-editor-script-transfer",
           "files": [
@@ -1468,6 +1489,8 @@
         "test/interactive-script-layout.test.ts",
         "test/layout-action.test.ts",
         "test/multiview-sync.browser.ts",
+        "test/named-argument-blocks.browser.ts",
+        "test/named-call-alignment.browser.ts",
         "test/palette-category-groups.test.ts",
         "test/palette-category-visibility.test.ts",
         "test/palette-groups.browser.ts",
@@ -1502,8 +1525,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-document-editor",
-      "version": "0.4.11",
-      "revision": "e03154c23ae451cd8f8aaec3ca54bd4bb2db1697",
+      "version": "0.4.14",
+      "revision": "da05ff7a18438f339e9be2f1e7e2a51d96505fa1",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -1647,8 +1670,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-git",
-      "version": "0.41.2",
-      "revision": "305855602b60137ddff9b4bfcb9a247a905530d7",
+      "version": "0.44.0",
+      "revision": "374b0a5fe95784ba8ed33252bbac709e838ade41",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -1659,6 +1682,7 @@
         "./local-repository",
         "./pages-asset-publication",
         "./project-commit-dialog",
+        "./project-files",
         "./project-merge",
         "./project-publication",
         "./project-publication-dialog",
@@ -1745,6 +1769,7 @@
             "src/desktop-auth-dialog.tsx",
             "src/device-code-dialog.tsx",
             "src/dialog-words.ts",
+            "src/discard-dialog.ts",
             "src/github-links-dialog.tsx",
             "src/index.tsx",
             "src/merge-commit-dialog.ts",
@@ -1767,10 +1792,12 @@
         "test/branch-operations.test.js",
         "test/browser-storage.browser.js",
         "test/change-marks.test.js",
+        "test/commit-amendment.test.js",
         "test/commit-author.test.js",
         "test/commit-publication.test.js",
         "test/commit-selection.browser.js",
         "test/connection-settings.browser.js",
+        "test/discard-changes.test.js",
         "test/editor-runtime.browser.js",
         "test/git-tabs.browser.js",
         "test/github-links.browser.js",
@@ -1791,6 +1818,7 @@
         "test/merge-playtest-observation.test.ts",
         "test/merge-screen.browser.js",
         "test/pages-asset-publication.test.js",
+        "test/playtest-execution.test.ts",
         "test/project-change-model.test.js",
         "test/project-comparison-link.browser.js",
         "test/project-comparison-link.test.js",
@@ -2032,8 +2060,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-project-model",
-      "version": "0.4.1",
-      "revision": "4e6c5935940ee582394c2352389c2292dc7ac89c",
+      "version": "0.4.2",
+      "revision": "47c99f689dfec8be2e60f2fc2db014305fe27b29",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -2130,8 +2158,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-sprite-panes",
-      "version": "0.19.9",
-      "revision": "04ced04a17b4196f53af4c5d54ac7b7c9396ea15",
+      "version": "0.19.11",
+      "revision": "8b07806b2b7a41f5d9a5af79e553d70c52875131",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -2267,8 +2295,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-windows",
-      "version": "0.3.10",
-      "revision": "fc1da0147542dab14da3bd7ab3e4dd8c8b6967fd",
+      "version": "0.3.14",
+      "revision": "3950fa6f4113d3fbfb979ff8ad3674f612042600",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -2309,6 +2337,10 @@
         },
         {
           "file": "site/gui-integration/index.ts",
+          "entry": "./opener-document"
+        },
+        {
+          "file": "site/gui-integration/index.ts",
           "entry": "./styles.css"
         },
         {
@@ -2332,8 +2364,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-workbench",
-      "version": "0.91.0",
-      "revision": "a2eb970240d0ce30715036dacae5834c48e55a7b",
+      "version": "0.91.7",
+      "revision": "f93905800a06a522cf5a520edc48da43bcf82592",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -3351,6 +3383,7 @@
         "test/new-project-dialog.test.ts",
         "test/new-project.test.ts",
         "test/next-work.test.ts",
+        "test/paint-center.browser.ts",
         "test/pair-panel.test.ts",
         "test/palette-panel.test.ts",
         "test/panel-fullscreen.browser.ts",
@@ -3407,9 +3440,11 @@
         "test/stage-input.test.ts",
         "test/stage-launcher.test.ts",
         "test/stage-monitors.browser.ts",
+        "test/stage-panel.test.ts",
         "test/stage-settings.test.ts",
         "test/stage-surface.test.ts",
         "test/stale-page.browser.ts",
+        "test/style-recalculation.browser.ts",
         "test/tab-layout-menu.browser.ts",
         "test/targets-background.browser.ts",
         "test/tutorial-chat.test.ts",
@@ -3616,8 +3651,8 @@
     },
     {
       "repo": "turbowarp-structured-data",
-      "version": "0.15.1",
-      "revision": "0c2bed623af3597451314d7fa396375db0a2af12",
+      "version": "0.17.1",
+      "revision": "4d2d345fa884883a04903e339a56b5dd8c0280b2",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -3680,6 +3715,8 @@
         "tests/editor-boundary.test.ts",
         "tests/extension-manifest.test.ts",
         "tests/extension.test.ts",
+        "tests/failure-mode.test.ts",
+        "tests/failure-mode.vm.test.ts",
         "tests/finalize-release-tags.test.ts",
         "tests/fixed-input-editors.test.ts",
         "tests/schema.test.ts",
@@ -3757,8 +3794,8 @@
     },
     {
       "repo": "turbowarp-yaml-json",
-      "version": "0.12.5",
-      "revision": "8957be2e0deab335e4ac6ae2e0b5c7371d83eb62",
+      "version": "0.13.0",
+      "revision": "32379b1a281d470147378ea50dc4882db708a851",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -3808,6 +3845,8 @@
         "tests/contracted-source-views.test.ts",
         "tests/extension-manifest.test.ts",
         "tests/extension.test.ts",
+        "tests/failure-mode.test.ts",
+        "tests/failure-mode.vm.test.ts",
         "tests/finalize-release-tags.test.ts",
         "tests/fixed-input-compatibility.test.ts",
         "tests/fixed-input-editors.test.ts",
@@ -3924,9 +3963,9 @@
   ],
   "catalog": {
     "url": "https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json",
-    "sha256": "a782b847113a8b6098785493803370cd0efb55649e3e0f20d945bbc05ef3a875",
-    "dashboardRevision": "9e8012367055e6a4b729ea3540a56f832693e930",
-    "generatedAt": "2026-12-28T00:54:24.157Z",
+    "sha256": "dac862bccc3d9ea0d218663725b6bdc541e7589534ef3d8088f1bcae1635d579",
+    "dashboardRevision": "6f599c65070ad4a57cd5cc6549dddc90baf14806",
+    "generatedAt": "2026-12-28T12:01:46.043Z",
     "extensions": [
       {
         "id": "kubohiroyatest",
@@ -3960,7 +3999,7 @@
       },
       {
         "id": "kubohiroyanamedfunctions",
-        "version": "0.6.4",
+        "version": "0.13.0",
         "repository": "https://github.com/kubohiroya/turbowarp-named-functions",
         "onDashboard": true
       },
@@ -3990,19 +4029,19 @@
       },
       {
         "id": "kubohiroyastructureddata",
-        "version": "0.15.1",
+        "version": "0.17.1",
         "repository": "https://github.com/kubohiroya/turbowarp-structured-data",
         "onDashboard": true
       },
       {
         "id": "kubohiroyadocumentdata",
-        "version": "0.10.1",
+        "version": "0.10.2",
         "repository": "https://github.com/kubohiroya/turbowarp-document-data",
         "onDashboard": true
       },
       {
         "id": "kubohiroyayamljson",
-        "version": "0.12.5",
+        "version": "0.13.0",
         "repository": "https://github.com/kubohiroya/turbowarp-yaml-json",
         "onDashboard": true
       },
@@ -4157,18 +4196,6 @@
         "onDashboard": true
       },
       {
-        "id": "kubohiroyaopenairealtime",
-        "version": "0.7.3",
-        "repository": "https://github.com/kubohiroya/turbowarp-openai-realtime-api",
-        "onDashboard": true
-      },
-      {
-        "id": "kubohiroyavoicechat",
-        "version": "0.6.2",
-        "repository": "https://github.com/kubohiroya/turbowarp-voice-chat",
-        "onDashboard": true
-      },
-      {
         "id": "kubohiroyasesame",
         "version": "0.6.2",
         "repository": "https://github.com/kubohiroya/turbowarp-sesame",
@@ -4206,13 +4233,13 @@
       },
       {
         "id": "kubohiroyakamishibai4",
-        "version": "4.0.136",
+        "version": "4.0.137",
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "onDashboard": true
       },
       {
         "id": "kubohiroyakamishibaiauthoring4",
-        "version": "4.0.136",
+        "version": "4.0.137",
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "onDashboard": true
       }
@@ -4240,7 +4267,7 @@
   "courses": [
     {
       "id": "functions",
-      "revision": "53b77837e7797dc05f015fdef81faa64df2ae081",
+      "revision": "07398fd29826efd933302f962c4774e4d43698c0",
       "units": [
         {
           "id": "functions-role",
@@ -4296,7 +4323,7 @@
     },
     {
       "id": "git",
-      "revision": "e7ce9db24966053c9ff67c906ba136386cc26a32",
+      "revision": "e02f61129285ac4bedf7c732e47e7c2ccfc047b8",
       "units": [
         {
           "id": "git-repository",
@@ -4465,7 +4492,7 @@
     },
     {
       "id": "github",
-      "revision": "f7dcf96f9f0de80a3ca88fc287d8cd0b6e429411",
+      "revision": "af307fa5e161963327ccfc0f0008a72a952d2e6a",
       "units": [
         {
           "id": "github-repository",
@@ -4523,7 +4550,7 @@
     },
     {
       "id": "vibe-coding",
-      "revision": "690fafafaa2264936315c901424cd43cc211e41e",
+      "revision": "aa97ecca654e9a4b6007f281a3e5d857c20f1e20",
       "units": [
         {
           "id": "vibe-intro",
@@ -4649,7 +4676,7 @@
     },
     {
       "id": "parallel",
-      "revision": "e58261e5c0d9782314e39ddc7f5d31db7b4c4751",
+      "revision": "75332dc992e2354a38990d3bdf503ff079396f2e",
       "units": [
         {
           "id": "parallel-01",
@@ -4730,7 +4757,7 @@
     },
     {
       "id": "algorithms",
-      "revision": "cb0c21fb3f3e6d2c49b49b3514b2d0d01b5f65e2",
+      "revision": "25c6b7c9426596e1b3b6c53dca85f892bc074c98",
       "units": [
         {
           "id": "algorithm",
@@ -4811,7 +4838,7 @@
     },
     {
       "id": "extension-authoring",
-      "revision": "c66dae578456ed7b0bc2fad766b6601a9d866a69",
+      "revision": "6fdb663e9f18589f252b9e3d4f84d80382916812",
       "units": [
         {
           "id": "extension-authoring-first",
@@ -4865,7 +4892,7 @@
     },
     {
       "id": "pair-programming",
-      "revision": "c5485a69c1cb32599809fb390054c4ac70ec5449",
+      "revision": "232b7bc395cc3a8ad60772b04a0639f55803633f",
       "units": [
         {
           "id": "pair-programming-roles",
@@ -4939,7 +4966,7 @@
     },
     {
       "id": "debugging",
-      "revision": "416bf0bd1d76ea4eeac205e118fb2237f7fc505a",
+      "revision": "a48106fe0399e045b789b543f56cb90903188f5f",
       "units": [
         {
           "id": "debugging-reproduce",
@@ -4999,7 +5026,7 @@
     },
     {
       "id": "component-design",
-      "revision": "4cbdacfdbf451551911f4824807e4315541e3f98",
+      "revision": "89775dd763ef82d7b846d3ca8fb7a1babe3e1532",
       "units": [
         {
           "id": "simplicity",
@@ -5080,7 +5107,7 @@
     },
     {
       "id": "refactoring",
-      "revision": "ac71d0508e8591c06ed802d40d8de6241bb1c7fa",
+      "revision": "e4b1891761900e6a9c7080a35c43903b39e07182",
       "units": [
         {
           "id": "refactoring-baseline",
@@ -5135,7 +5162,7 @@
     },
     {
       "id": "state-design",
-      "revision": "171877f6c9e3fa4fb13943433e8e2a61285f871d",
+      "revision": "aeb80f0b1e6cacb2849e1b990a3e3aa6d15518bd",
       "units": [
         {
           "id": "state-design-model",
@@ -5189,7 +5216,7 @@
     },
     {
       "id": "events",
-      "revision": "df536798df276c18f6d37764fe0aff628055fe67",
+      "revision": "7d632a3b185c90bcd659156e7a918864d6a789b8",
       "units": [
         {
           "id": "events-entry",
@@ -5243,7 +5270,7 @@
     },
     {
       "id": "playtesting",
-      "revision": "bee79c708aa468987c5e093f0def512001cc1f7f",
+      "revision": "f2ee87cb827408def2bb2eaa966978329ccc7239",
       "units": [
         {
           "id": "playtesting-question",
@@ -5297,7 +5324,7 @@
     },
     {
       "id": "remix",
-      "revision": "aec0baf50f05366d3cc7fe68f360b974ed136491",
+      "revision": "d8f442f687d0515fdba4f03321430b2d8d28f844",
       "units": [
         {
           "id": "remix-source",
@@ -5345,7 +5372,7 @@
     },
     {
       "id": "distribution",
-      "revision": "b4566c631a1d817bebbeaa5d35fc16deb73d73dd",
+      "revision": "602c7114c2c15f5421e3226c0169e9c55b439671",
       "units": [
         {
           "id": "distribution-audience",
@@ -5399,7 +5426,7 @@
     },
     {
       "id": "kamishibai-authoring",
-      "revision": "d58ea5ac3be3b7c0244aaf4143131ab8f0cdca69",
+      "revision": "b7f1144caf043edd025434bef3183e39211ee403",
       "units": [
         {
           "id": "kamishibai-authoring-plan",
