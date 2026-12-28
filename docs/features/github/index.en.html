@@ -11,7 +11,7 @@
 <header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../index.en.html">Feature guide</a> › 12. Develop projects on GitHub · <a href="index.html" hreflang="ja" lang="ja">日本語</a></p>
-<p class="eyebrow">Feature guide 12/15 · Updated December 27, 2026</p>
+<p class="eyebrow">Feature guide 12/15 · Updated December 29, 2026</p>
 <h1>Develop projects on GitHub</h1>
 <p class="lead">Manage a project folder on GitHub, and move edits, commits, and reviews forward with issues and working branches. Check project diffs and commit in the editor, and create pull requests on GitHub or in an editor with a GitHub connection (a web build with a connection target set up, or a supported Desktop app).</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">Choose a Pura and Moko lesson (Japanese)</a></p>
 <nav class="topic-nav" aria-label="Feature guide topics">
@@ -61,7 +61,7 @@
 </ol>
 </nav>
 
-<p class="guide-note">The figures show the full screen of the editor and of GitHub. The editor screenshots were captured on December 28, 2026. The merge status figure was captured with a simulated connection for testing, in both languages. Select an image to open it at full size.</p>
+<p class="guide-note">The figures show the full screen of the editor and of GitHub. The editor screenshots were captured on December 28 and 29, 2026. The merge status figure was captured with a simulated connection for testing, in both languages. Select an image to open it at full size.</p>
 <section id="migrate">
 
 <h2>12.1 Put your project on GitHub</h2>
@@ -192,7 +192,7 @@
 <li>The first commit records the whole project. To choose the whole project later, check <code>project.source.json</code> in "List by file".</li>
 </ul>
 <h3 id="amend-commit">Correct the last commit (Amend)</h3>
-<p>You can fix a mistake in a commit message, or add a file you forgot, as long as the commit has not been sent to GitHub. Check "Correct the last commit (Amend)" in the commit box to load the last commit message. Edit the message, check any files you want to add, and click "Correct commit". The last commit is replaced and no commit is added. Its author and creation time stay the same.</p>
+<p>You can fix a mistake in a commit message, or add a file you forgot, as long as the commit has not been sent to GitHub. Open "More options" in the commit box and check "Correct the last commit (Amend)" to load the last commit message. Edit the message, check any files you want to add, and click "Correct commit". The last commit is replaced and no commit is added. Its author and creation time stay the same.</p>
 <p>These commits cannot be corrected. Add a new commit instead.</p>
 <ul>
 <li>A commit already sent to GitHub. If the editor cannot tell whether it was sent, click "Get latest information (fetch)" and try again.</li>
@@ -200,11 +200,36 @@
 <li>A commit used by an unfinished "Save and Commit…". You can correct it once that has finished.</li>
 </ul>
 <h3 id="discard-changes">Discard uncommitted changes</h3>
-<p>You can put <code>README.md</code> and the like under "Other files" back as they were in the last commit. Stop the project, and save or undo any unsaved edits. In "Commit", select the file name and click "Discard Changes…" in its diff. To put back several files at once, check them and click "Discard Selected Changes…". <strong>Discarded changes cannot be brought back.</strong> Check the files listed in the confirmation.</p>
+<p>If you saved a change and want to go back to the last commit, discard it under "Undo changes" in "Commit". First stop the project, and save or undo any unsaved edits.</p>
+<h4>Put back one part of the project</h4>
+<ol>
+<li>Under "Stage and sprites", select the part to put back, such as "Code", a costume or variables.</li>
+<li>Open "Undo changes" below the diff and click "Discard Changes…".</li>
+<li>Check the part in the confirmation and click "Discard". Only that part goes back to the last commit. The other changes stay.</li>
+<li>If "Reload Project" appears, click it to open the project as it is now.</li>
+</ol>
+<figure>
+<a href="../images/en/git-discard-item.png"><img src="../images/en/git-discard-item.png" width="1440" height="960" alt="The Cat's code is selected and Discard Changes… was clicked. The confirmation lists the part to put back, with a Discard button." loading="lazy"></a>
+<figcaption>The confirmation before only the Cat's "Code" goes back to the last commit. It also says how to bring the discarded state back.</figcaption>
+</figure>
+<ul>
+<li>Definitions of the variables, lists and messages the restored code uses, and its extensions, go back with it when needed.</li>
+<li>If putting back that part alone would leave a project that does not open, the reason is shown and nothing changes. Put back the related parts first, or the whole project.</li>
+</ul>
+<h4>Put the whole project back to the last commit</h4>
+<p>Open "Undo changes" in the list on the left and click "Return the Project to the Last Commit…". All of the project's files go back together. Other files, such as a README, stay as they are.</p>
+<h4>Bring back the discarded state</h4>
+<p>You can bring project changes back after discarding them. Open "Undo changes" in the list on the left and click "Bring Back the Discarded State…". Only the last discard is kept. Once you commit, or save other edits to the project, it can no longer be brought back.</p>
+<figure>
+<a href="../images/en/git-discard-undo.png"><img src="../images/en/git-discard-undo.png" width="1440" height="960" alt="After discarding the Cat's change. Undo changes on the left shows Bring Back the Discarded State…, and Reload Project appears at the bottom." loading="lazy"></a>
+<figcaption>Right after discarding. The change under "Stage and sprites" is gone, and the changes to other files remain.</figcaption>
+</figure>
+<h4>Discard changes to other files</h4>
+<p>For <code>README.md</code> and the like under "Other files", select the file name, open "Undo changes" below its diff and click "Discard Changes…". To put back several files at once, check them, open "Undo changes" in the list on the left and click "Discard Selected Changes…". <strong>These changes cannot be brought back once discarded.</strong> Check the files listed in the confirmation.</p>
 <ul>
 <li>Changes added with <code>git add</code> are put back too. Files deleted with another tool are restored.</li>
 <li>New files that are not in the last commit are deleted. You are asked again before they are deleted.</li>
-<li>Project data (such as <code>project.source.json</code>) and the assets and extensions the project uses cannot be put back this way. The reason is shown on screen. Undo the edit in the editor and save again.</li>
+<li>Project data (such as <code>project.source.json</code>) and the assets and extensions the project uses cannot be put back file by file. Put back one part or the whole project as described above.</li>
 </ul>
 <h3 id="commit-author">Set the commit author</h3>
 <p>The <a href="../pair/index.en.html#accounts">selected solo account</a> or the <a href="../pair/index.en.html#commit">confirmed pair representative</a> takes precedence. Changing the Git configuration alone does not change that selection.</p>
@@ -231,10 +256,10 @@ git config --local user.email "you@example.com"</code></pre>
 
 
 <p>In an editor with a GitHub connection, you can push and pull from the editor. Before opening a repository, choose the default connection method with "Set up Git" → "Connection Mode…" in "Git history" in the left drawer.</p>
-<ol><li>Open "Connect to GitHub…" above the history graph in "Git history" or on the first line of Local Git. Confirm the repository. On the web, click "Connect" once and follow the instructions in the GitHub window. If it does not open, use the "Open GitHub authorization" link when it appears. On Desktop, follow the steps for <a href="../git/index.en.html#connection-methods">your connection method</a>.</li><li>After connecting, open "Send to GitHub", check "Unsent commits", and click "Send to GitHub (push)". The editor never force-pushes.</li><li>To bring in changes from GitHub, use "Get latest information (fetch)" and "Apply incoming changes (pull)" at the upper right. Pull runs only when a fast-forward is possible; afterwards, reopen the project with "Reload Project".</li></ol>
+<ol><li>Open "Connect to GitHub…" above the history graph in "Git history" or on the first line of Local Git. Confirm the repository. On the web, click "Connect" once and follow the instructions in the GitHub window. If it does not open, use the "Open GitHub authorization" link when it appears. On Desktop, follow the steps for <a href="../git/index.en.html#connection-methods">your connection method</a>.</li><li>After connecting, open "Send to GitHub", check "Unsent commits", and click "Send to GitHub (push)". The editor never force-pushes.</li><li>To bring in changes from GitHub, open "History" and use "Get latest information (fetch)" and "Apply incoming changes (pull)" on its right. Pull runs only when a fast-forward is possible; afterwards, reopen the project with "Reload Project".</li></ol>
 <p>Before connecting, <a href="../git/#connection-methods">install</a> the GitHub App used by the editor's connection target on the repository and grant it write access. For a public repository, “Connected” can appear even when these are missing. In that case, sending fails with <code>FORBIDDEN</code>.</p>
 <figure>
-<a href="../images/en/current-git-send.png"><img src="../images/en/current-git-send.png" width="1440" height="960" alt="Send to GitHub shows three commits and the destination before connecting to GitHub." loading="lazy"></a>
+<a href="../images/en/current-git-send.png"><img src="../images/en/current-git-send.png" width="1440" height="960" alt="Send to GitHub before connecting. The destination branch and Connect to GitHub… are on the right." loading="lazy"></a>
 <figcaption>"Send to GitHub" before connecting. Connect with "Connect to GitHub…" and click "Get latest information (fetch)" to list the unsent commits on the left.</figcaption>
 </figure>
 <h3 id="push-without-connection">Without a connection</h3>
@@ -302,7 +327,7 @@ git config --local user.email "you@example.com"</code></pre>
 
 <h2>12.10 Release and distribute</h2>
 
-<p>From "File" → "Export and Publish" → "Releases…", go on to one of the following depending on what you publish.</p>
+<p>From "File" → "Export and Publish" → "Releases…", go on to one of the following depending on what you publish. Click the npm package or GitHub Pages heading to open its steps.</p>
 <ul>
 <li><strong>npm package.</strong> Click "Copy dry-run command" and run <code>npm publish --dry-run</code> in the package directory. After checking the files to publish, click "Copy publish command" and run <code>npm publish</code> in an authenticated terminal.</li>
 <li><strong>GitHub revision tag.</strong> Check the "Target commit" and enter a "Tag name" (for example <code>v1.0.0</code>). If you are connected to GitHub with write access, click "Send tag to GitHub". Without a connection, a <code>git push origin …</code> command that sends the tag is shown; run it in a terminal in the repository.</li>
@@ -310,7 +335,7 @@ git config --local user.email "you@example.com"</code></pre>
 </ul>
 <figure>
 <a href="../images/en/current-git-release-workflow.png"><img src="../images/en/current-git-release-workflow.png" width="1440" height="960" alt="The Releases dialog lists npm packaging, a GitHub revision tag and HTML publication to GitHub Pages." loading="lazy"></a>
-<figcaption>The Releases dialog before connecting to GitHub shows a tag name field and a link to add files on GitHub.</figcaption>
+<figcaption>The Releases dialog before connecting to GitHub shows the revision tag fields open. The npm package and GitHub Pages items open when you click their headings.</figcaption>
 </figure>
 <h3>Distribute the project with GitHub Releases</h3>
 <ol><li>In the editor, choose "Open GitHub Releases" in "File" → "Export and Publish" → "Releases…" to open the list of releases on GitHub. Click "Draft a new release".</li><li>In "Choose a tag", select the tag on the commit to publish (for example <code>v1.0.0</code>). To create the tag here, enter a name, choose "Create new tag on publish", and specify the target branch.</li><li>Click "Generate release notes" to fill in the list of merged pull requests. Add notes for players.</li><li>Click "Publish release". From the command line, you can create it with <code>gh release create v1.0.0 --generate-notes</code>.</li></ol>
