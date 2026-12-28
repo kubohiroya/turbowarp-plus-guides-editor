@@ -45,6 +45,7 @@
 <li class="subsection"><a href="#delete-branch">使い終わったブランチを削除する</a></li>
 <li><a href="#edit">12.5 作品を編集して保存する</a></li>
 <li><a href="#commit">12.6 変更を確認してローカルにコミットする</a></li>
+<li class="subsection"><a href="#partial-commit">作品の変更の一部だけをコミットする</a></li>
 <li class="subsection"><a href="#amend-commit">直前のコミットを修正する（Amend）</a></li>
 <li class="subsection"><a href="#discard-changes">コミットしていない変更を破棄する</a></li>
 <li class="subsection"><a href="#commit-author">コミットの作者を設定する</a></li>
@@ -175,13 +176,21 @@
 <ol>
 <li>「ファイルの保存」を開きます。未保存のファイル名を選ぶと、右側で最新コミット（<a class="term" data-glossary href="../../glossary.html#term-head" title="索引：HEAD（ヘッド）">HEAD</a>）との<a class="term" data-glossary href="../../glossary.html#term-diff" title="索引：差分">差分</a>を確認できます。「未保存のファイルを保存」を押すと編集内容が作品フォルダに書き込まれます。</li>
 <li>横の「コミット」に切り替えます。ファイル名を押すと、中央で差分を確認できます。作品の<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>は<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>や<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>の「コード」を選ぶと、変更前と変更後の<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>で比較できます。</li>
-<li>「その他のファイル」や「ファイル単位の一覧」で、コミットするファイルにチェックを付けます。差分を開き、その下の「コミットに含める」で選ぶこともできます。同じファイルに入っているコードと設定は、まとめて選ばれます。右のコミット欄で選択件数を確かめ、「<dfn data-glossary id="dfn-commit-message"><a class="term" data-glossary href="../../glossary.html#term-commit-message" title="索引：コミットメッセージ">コミットメッセージ</a></dfn>」に変更内容（例：<code>ネコが進む歩数を変更 (#12)</code>）を入力して「コミットの実行」を押します。</li>
+<li>コミットする項目やファイルにチェックを付けます。差分を開き、その下の「コミットに含める」で選ぶこともできます。右のコミット欄で選択件数を確かめ、「<dfn data-glossary id="dfn-commit-message"><a class="term" data-glossary href="../../glossary.html#term-commit-message" title="索引：コミットメッセージ">コミットメッセージ</a></dfn>」に変更内容（例：<code>ネコが進む歩数を変更 (#12)</code>）を入力して「コミットの実行」を押します。</li>
 <li>画面左上の「Git 履歴」で作ったコミットを選ぶと、含まれた変更を確認できます。</li>
 </ol>
 <figure>
 <a href="../images/current-git-commit.png"><img src="../images/current-git-commit.png" width="1440" height="960" alt="ネコのコードを選び、変更前後のブロックを確認してコミットメッセージを入力した画面。" loading="lazy"></a>
 <figcaption>ネコのコードにチェックを付け、右の欄にコミットメッセージを入力した例。README.mdなどの変更は手元に残ります。</figcaption>
 </figure>
+<h3 id="partial-commit">作品の変更の一部だけをコミットする</h3>
+<p>作品の変更は、<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>の「<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>」や<a class="term" data-glossary href="../../glossary.html#term-costume" title="索引：コスチューム">コスチューム</a>、音などの項目ごとに選べます。選んだ項目だけが<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>に入り、ほかの変更は未コミットのまま残ります。開いている作品は変わりません。</p>
+<ul>
+<li>選んだコードが使う<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>・<a class="term" data-glossary href="../../glossary.html#term-list" title="索引：リスト">リスト</a>・<a class="term" data-glossary href="../../glossary.html#term-message" title="索引：メッセージ（送る・受け取る）">メッセージ</a>の<a class="term" data-glossary href="../../glossary.html#term-definition" title="索引：定義（関数の定義）">定義</a>は、一緒に記録されます。</li>
+<li>「変数・リストの中身」と「状態」（位置、向き、大きさなど）は、作品を実行しただけでも変わります。作品の一部として残したいときだけ選びます。</li>
+<li>選んだ項目だけでは作品として開けないときは、理由が表示され、コミットできません。関係する項目も選びます。</li>
+<li>最初のコミットでは、作品全体を記録します。作品全体を選ぶときは、「ファイル単位の一覧」で<code>project.source.json</code>にチェックを付けます。</li>
+</ul>
 <h3 id="amend-commit">直前のコミットを修正する（Amend）</h3>
 <p><a class="term" data-glossary href="../../glossary.html#term-commit-message" title="索引：コミットメッセージ">コミットメッセージ</a>の書き間違いや、ファイルの入れ忘れは、<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>に送る前なら直せます。<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>欄の「直前のコミットを修正（Amend）」にチェックを付けると、直前のコミットメッセージが入ります。<a class="term" data-glossary href="../../glossary.html#term-message" title="索引：メッセージ（送る・受け取る）">メッセージ</a>を直し、加えたいファイルがあればチェックを付けて、「コミットを修正」を押します。コミットは増えず、直前のコミットが置き換わります。作者と作成日時は変わりません。</p>
 <p>次のコミットは修正できません。代わりに、新しいコミットを追加します。</p>

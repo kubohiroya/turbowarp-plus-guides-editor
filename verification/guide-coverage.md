@@ -1,5 +1,25 @@
 # 機能ガイドと講座の検証記録
 
+## 並べて試遊・項目ごとのコミットと固定版の更新（2026-12-28、ローカル）
+
+固定版を 344483c から公開版 [ea4d2fa](https://github.com/kubohiroya/turbowarp-plus-editor/commit/ea4d2fa36a440506a30cb03ae9c7cf34d1abc22b) に更新し、[差分](https://github.com/kubohiroya/turbowarp-plus-editor/compare/344483c51a59e61f5027b8e93ac76de873b6e3fb...ea4d2fa36a440506a30cb03ae9c7cf34d1abc22b)のうち利用者の操作に関わるものを日英のガイドに反映しました。監査の模擬環境の Workbench も 0.91.9 にそろえました。
+
+| 変更 | ガイドへの反映 |
+| --- | --- |
+| Git 0.46.0 並べて試遊 | [2つの世代を並べて試遊する](../docs/features/git/index.html#playtest-pair)を追加。図を日英で新しく撮影し、マージプランの図も撮り直しました。 |
+| Git 0.45.0 項目ごとのコミット | [作品の変更の一部だけをコミットする](../docs/features/github/index.html#partial-commit)を追加し、「同じファイルのコードと設定はまとめて選ばれる」という以前の説明を外しました。 |
+| Git 0.45.0 音の聞き比べ | [11.4](../docs/features/git/index.html#block-diff)に「再生」の説明を追加。 |
+| Workbench 0.91.9 | 名前付き関数の追加で「コスチューム画像」が開く不具合が直ったため、回避方法の説明を外しました。 |
+
+Git 0.44.1（アクターの状態の文書の復元）、Data Editor 0.13.4（関数の定義フォームの題名）、Windows 0.3.15、カタログの Named Functions 0.13.1 は、ガイドの操作の説明を変えません。
+
+**確認した範囲**
+
+- 公開版をヘッドレスの Chromium で開き、日英で次を操作しました。競合する2つのブランチから世代を作り、並べて試遊し、左の旗で両方が動くこと。コード・音・位置・変数の値を変えた作品で「コード」だけをコミットし、Git の記録に歩数の変更だけが入り、ほかが未コミットのまま残ること。音の「再生」。
+- キーとマウスの転送、競合の直前での一時停止、「音を出す画面」、足りない選び方を断る動きは、パッケージの説明とテストで確かめ、公開版では操作していません。
+- 撮影スクリプトの全場面を日英で撮り、今の図と比べました。根拠は[撮影記録](../docs/features/images/capture.json)の `revisionComparisons` にあります。
+- マージプランと並べて試遊の図を `figures:guide` の場面 `merge-plan` に加えました。
+
 ## 名前付き関数の説明と固定版の更新（2026-12-28、ローカル）
 
 固定版を 6ea3698 から公開版 [344483c](https://github.com/kubohiroya/turbowarp-plus-editor/commit/344483c51a59e61f5027b8e93ac76de873b6e3fb) に更新し、[差分](https://github.com/kubohiroya/turbowarp-plus-editor/compare/6ea36989e2a6b98518986ca50b00e81596163a88...344483c51a59e61f5027b8e93ac76de873b6e3fb)のうち利用者の操作に関わるものを日英のガイドに反映しました。監査の模擬環境の Workbench も 0.91.7 にそろえました。

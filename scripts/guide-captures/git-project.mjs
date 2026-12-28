@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 // 撮影用の作品フォルダ（Git リポジトリ）を作る。
-import {execFileSync} from 'node:child_process';import {mkdir,writeFile,rm} from 'node:fs/promises';import path from 'node:path';import {md5} from './browser.mjs';
+import {execFileSync} from 'node:child_process';import {mkdir,readFile,writeFile,rm} from 'node:fs/promises';import path from 'node:path';import {md5} from './browser.mjs';
 export const G={ja:{name:'ネコのさんぽ',cat:'ネコ',costume:'コスチューム1',m:['Initial example','ネコの動きを準備','歩く速さを確認'],readme:'# ネコのさんぽ\n\n- 緑の旗でネコが歩きます。\n- 変更はファイルに保存して確認します。\n',add:'次の変更: ネコが20歩進むようにする。',commit:'ネコが20歩進むようにする'},
  en:{name:'Cat Walk',cat:'Cat',costume:'costume1',m:['Initial example','Prepare cat movement','Check walking speed'],readme:'# Cat Walk\n\n- The cat walks when you click the green flag.\n- Save changes to files and review them.\n',add:'Next change: make the cat move 20 steps.',commit:'Make the cat move 20 steps'}};
 const svg='<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48"><circle cx="24" cy="24" r="22" fill="#ffab19"/></svg>';
@@ -19,3 +19,9 @@ export async function fixture(root,l,dirty=true){const g=G[l],dir=path.join(root
  await writeFile(dir+'/old-notes.txt','old\nchecked\n');at('2026-12-27T11:15:00+0900',g.m[2]);git(dir,['remote','add','origin','https://github.com/kubohiroya/turbowarp-kamishibai-app.git']);
  if(dirty){await writeFile(dir+'/project.source.json',projectJSON(g,20));await rm(dir+'/old-notes.txt');await writeFile(dir+'/todo.txt','todo\n')}
  return dir}
+/** main と feature で同じ歩数を変え、マージで競合する作品フォルダ。 */
+export async function conflicting(root,l){const g=G[l],dir=path.join(root,g.name);await rm(dir,{recursive:true,force:true});await mkdir(dir,{recursive:true});git(dir,['init','-q','-b','main']);await writeFile(dir+'/.gitignore','.DS_Store\n.tw-plus/\n');
+ const blank='<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"></svg>',id=md5(blank);
+ // ネコの丸と紛れないように、背景は空の絵にする。
+ const at=async(steps,day)=>{await files(dir,g,steps);await writeFile(`${dir}/assets/${id}.svg`,blank);for(const [f,edit] of [['project.source.json',j=>Object.assign(j.targets[0].costumes[0],{name:'backdrop',assetId:id,md5ext:id+'.svg',rotationCenterX:240,rotationCenterY:180})],['sb3-source.json',j=>j.archiveEntries.push(id+'.svg')]]){const j=JSON.parse(await readFile(dir+'/'+f,'utf8'));edit(j);await writeFile(dir+'/'+f,JSON.stringify(j,null,2)+'\n')}git(dir,['add','-A']);git(dir,['commit','-qm',`${steps}`],`2026-12-${day}T10:00:00+0900`)};
+ await at(10,24);git(dir,['switch','-qc','feature']);await at(120,25);git(dir,['switch','-q','main']);await at(50,26);return dir}
