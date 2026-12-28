@@ -1,0 +1,377 @@
+{
+  "version": 1,
+  "id": "chapter_02",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Open a Scratch project",
+  "summary": "You can open SB3 files saved from Scratch in the TurboWarp Plus editor.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I made a star collecting game in Scratch. Do I have to make it all over again? I'm ready to redraw every single star, but...",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Have you saved your star game from Scratch as an SB3 file?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes, I saved an SB3. I want to keep its code (the instructions that make the project work) and its assets (the pictures and sounds).",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can open an SB3 file saved from Scratch in the TurboWarp Plus editor.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can open an ",
+            {
+              "span": {
+                "text": "SB3 file",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " saved from Scratch in the TurboWarp Plus editor."
+          ],
+          "figure": {
+            "asset": "figure_chapter_02",
+            "alt": "Open a Scratch project: SB3 file, save the project → File menu, open the project → Editor, keep editing",
+            "caption": "Open a Scratch project",
+            "src": "assets/figure_chapter_02.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "You can make a new project, or open an SB3 on your device, an SB3 from a URL, or a project folder (a folder that holds one project as several files). You'll find every one of them in the File menu.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Which menu item opens the SB3 I saved?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "The project you have open now holds the script that runs our conversation (the part of the lesson that says who speaks when) and some blocks. A block is a piece that stands for one instruction. Put blocks together and you have code. Save this project first, and check where the SB3 file you want to open is.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.sourceTab",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "To open an SB3 saved from Scratch, choose \"File\" → \"Open SB3 File…\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/open/index.en.html#start"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/open/index.en.html#loading"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_02_entry",
+            "alt": "The File menu is open, and \"Open SB3 File…\" is outlined in red.",
+            "caption": "The menu under \"File\": \"Open SB3 File…\" is third from the top",
+            "src": "assets/result_chapter_02_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll look for \"Open SB3 File…\" in the File menu. Before I really open another project, I'll save this one.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "guide-off",
+          "actor": "pura",
+          "text": "When you switch projects, the pop-out guide (the help that appears on top of the editor) turns off for the moment.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "If a project opens in a new tab, you can go back to the first tab and carry on there.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So I save the project I have before I open another one. I'll also check the name of the project that opens.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/open/index.en.html#start"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/open/index.en.html#loading"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Open a Scratch project",
+      "description": "You can open SB3 files saved from Scratch in the TurboWarp Plus editor.",
+      "src": "assets/diagram-chapter_02-0.gif",
+      "captions": [
+        "Save your project in Scratch",
+        "The project becomes an SB3 file",
+        "Try how it runs in Plus Editor"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "SB3",
+      "description": "A project file with code, pictures and sounds. Open a saved project somewhere else.",
+      "src": "assets/diagram-chapter_02-1.gif",
+      "captions": [
+        "What is an SB3?",
+        "A project file with code, pictures and sounds",
+        "Open a saved project somewhere else"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Open a Scratch project: what to do",
+      "description": "Save the project you have open → Choose \"Open SB3 File…\" in \"File\" → Choose a project and click the green flag",
+      "src": "assets/diagram-chapter_02-2.gif",
+      "captions": [
+        "Save the project you have open",
+        "Choose \"Open SB3 File…\" in \"File\"",
+        "Choose a project and click the green flag"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "What happens to my project?",
+      "description": "Opening another project replaces it on the screen. Save the one you have open first.",
+      "src": "assets/diagram-chapter_02-3.gif",
+      "captions": [
+        "What happens to my project?",
+        "Opening another project replaces it on the screen",
+        "Save the one you have open first"
+      ]
+    }
+  ]
+}

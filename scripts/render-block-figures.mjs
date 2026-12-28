@@ -2,7 +2,7 @@
 // Shared source: turbowarp-plus-guides-kamishibai-authoring/scripts/render-block-figures.mjs
 // Draw block scripts for conversation figures as static SVG, from the real Plus Editor.
 //
-//   npm run figures:blocks [-- unit ...] [-- --pages]
+//   npm run figures:blocks [-- unit ...] [-- --pages] [-- --locale=en]
 //
 // The definitions are story/blocks/block-figures.yml or story/lessons/block-figures.yml
 // (or BLOCK_FIGURE_SPEC). Playwright comes from this course's dependencies; a course without
@@ -22,6 +22,8 @@ import {fileURLToPath} from 'node:url';
 import {existsSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import YAML from 'yaml';
+import {translatedUnits} from './locale-lessons.mjs';
+import {localeArgument, wording} from './locale.mjs';
 
 const {chromium} = await import('playwright').catch(() => {
     // A course without Playwright can still use one found through NODE_PATH.
@@ -32,10 +34,23 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const specFile = process.env.BLOCK_FIGURE_SPEC ||
     ['story/blocks/block-figures.yml', 'story/lessons/block-figures.yml'].find(file => existsSync(path.join(root, file)));
 const spec = YAML.parse(await readFile(path.join(root, specFile), 'utf8'));
-const outputRoot = path.join(root, path.dirname(specFile), spec.output);
+// --locale=en draws the same figures from the translated practice projects (docs/en/work).
+const locale = localeArgument(process.argv);
+const outputRoot = path.join(root, locale ? `story/locales/${locale}` : path.dirname(specFile), spec.output);
+if (locale) {
+    const t = await wording(root, locale, ['sprites', 'figures']), units = new Set((await translatedUnits(root, locale)).map(lesson => lesson.id));
+    for (const id of Object.keys(spec.figures)) if (!units.has(id)) delete spec.figures[id];
+    // Targets and selector labels are names in the project; captions and alt texts belong to the lines.
+    for (const f of Object.values(spec.figures ?? {}).flat()) {
+        f.project = f.project.replace(/^docs\//, `docs/${locale}/`);
+        if (f.target) f.target = t(f.target);
+        f.parts = t.all(f.parts);
+        if (f.highlight) f.highlight = t.all(f.highlight);
+    }
+}
 const editor = spec.editor || 'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html';
 const pagesOnly = process.argv.includes('--pages');
-const only = new Set(process.argv.slice(2).filter(a => a !== '--pages'));
+const only = new Set(process.argv.slice(2).filter(a => !a.startsWith('--')));
 
 /** Extensions come from jsDelivr. Where it is unreachable, read the same npm package. */
 const packages = path.join(tmpdir(), 'block-figure-npm');
@@ -69,7 +84,7 @@ try {
                     headers: {'access-control-allow-origin': '*', 'content-type': 'text/javascript'}});
             });
             const url = new URL(editor);
-            url.searchParams.set('locale', 'ja'); url.searchParams.set('project_url', 'https://block-figure.invalid/project.sb3');
+            url.searchParams.set('locale', locale ?? 'ja'); url.searchParams.set('project_url', 'https://block-figure.invalid/project.sb3');
             await page.goto(url.href, {waitUntil: 'domcontentloaded'});
             await page.waitForFunction(() => window.vm?.editingTarget && document.querySelector(
                 '.injectionDiv > svg.blocklySvg .blocklyBlockCanvas > .blocklyDraggable'), null, {timeout: 180000});

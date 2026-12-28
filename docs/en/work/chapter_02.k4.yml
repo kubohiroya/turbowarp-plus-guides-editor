@@ -1,0 +1,292 @@
+# Open a Scratch project
+# Generated from the Japanese source story/lessons/chapter_02.k4.yml and story/locales/en/chapter_02.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Open a Scratch project
+  summary: You can open SB3 files saved from Scratch in the TurboWarp Plus editor.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I made a star collecting game in Scratch. Do I have to make it all over again? I'm ready to redraw every single star, but...
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Have you saved your star game from Scratch as an SB3 file?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Yes, I saved an SB3. I want to keep its code (the instructions that make the project work) and its assets (the pictures and sounds).
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "You can open an "
+          - span:
+              text: SB3 file
+              style: keyword
+          - " saved from Scratch in the TurboWarp Plus editor."
+        figure:
+          asset: figure_chapter_02
+          alt: "Open a Scratch project: SB3 file, save the project → File menu, open the project → Editor, keep editing"
+          caption: Open a Scratch project
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        point: editor.fileMenu
+        text: You can make a new project, or open an SB3 on your device, an SB3 from a URL, or a project folder (a folder that holds one project as several files). You'll find every one of them in the File menu.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: Which menu item opens the SB3 I saved?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: editor.sourceTab
+        text: The project you have open now holds the script that runs our conversation (the part of the lesson that says who speaks when) and some blocks. A block is a piece that stands for one instruction. Put blocks together and you have code. Save this project first, and check where the SB3 file you want to open is.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point: editor.fileMenu
+        text: To open an SB3 saved from Scratch, choose "File" → "Open SB3 File…".
+        figure:
+          asset: result_chapter_02_entry
+          alt: The File menu is open, and "Open SB3 File…" is outlined in red.
+          caption: 'The menu under "File": "Open SB3 File…" is third from the top'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point: editor.fileMenu
+        text: I'll look for "Open SB3 File…" in the File menu. Before I really open another project, I'll save this one.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: guide-off
+        text: When you switch projects, the pop-out guide (the help that appears on top of the editor) turns off for the moment.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        text: If a project opens in a new tab, you can go back to the first tab and carry on there.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        text: So I save the project I have before I open another one. I'll also check the name of the project that opens.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_02_entry:
+    kind: image
+    file: figures/results/chapter_02-entry.svg
+    delivery: embedded
+  figure_chapter_02:
+    kind: image
+    file: figures/chapter-02.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

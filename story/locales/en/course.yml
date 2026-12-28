@@ -1,0 +1,267 @@
+# 講座名と、英語にした単元の会話に出てくる用語の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+title:
+  ja: プラとモコのPlusエディター案内
+  en: Pura and Moko's Plus Editor Guide
+summary:
+  ja: 全72単元でPlus Editorの機能と操作を学びます。第11単元は自由配置の練習16回分です。
+  en: Learn what Plus Editor can do and how to use it in 72 units. Unit 11 is a set of 16 practices in free layout.
+terms:
+  scratch:
+    term:
+      ja: Scratch
+      en: Scratch
+    definition:
+      ja: ブロックを組み合わせて作品を作るプログラミング環境です。TurboWarp Plus は Scratch の作品をそのまま開けます。
+      en: An environment for making projects by putting blocks together. TurboWarp Plus opens Scratch projects just as they are.
+  turbowarp-plus:
+    term:
+      ja: TurboWarp Plus
+      en: TurboWarp Plus
+    definition:
+      ja: Scratch 互換のエディター TurboWarp を拡張した、この講座で使うエディターです。
+      en: The editor used in this course. It extends TurboWarp, an editor compatible with Scratch.
+  feature-guide:
+    term:
+      ja: 機能ガイド
+      en: feature guide
+    definition:
+      ja: エディターの機能を分野ごとに紹介し、詳しい操作手順を載せたリファレンスのページです。
+      en: Reference pages that introduce the editor's features topic by topic, with detailed steps.
+  scratch-stage:
+    term:
+      ja: ステージ
+      en: stage
+    definition:
+      ja: 作品が動いて表示される舞台の領域です。背景を持ち、スプライトはこの上で動きます。
+      en: The area where your project moves and appears. It has backdrops, and sprites move on it.
+  sprite:
+    term:
+      ja: スプライト
+      en: sprite
+    definition:
+      ja: ステージの上で動くキャラクターや物です。スプライトごとにコードや絵・音を持ちます。
+      en: A character or thing that moves on the stage. Each sprite has its own code, costumes and sounds.
+  backdrop:
+    term:
+      ja: 背景
+      en: backdrop
+    definition:
+      ja: ステージに表示する絵です。スプライトではなくステージが持つ素材です。
+      en: A picture shown on the stage. It belongs to the Stage, not to a sprite.
+  block:
+    term:
+      ja: ブロック
+      en: block
+    definition:
+      ja: 命令を表す部品です。組み合わせてコードを作ります。
+      en: A piece that stands for one instruction. You put blocks together to make code.
+  code:
+    term:
+      ja: コード
+      en: code
+    definition:
+      ja: ブロックを組み合わせて作った、作品の動きを決める命令のまとまりです。
+      en: The instructions that decide how a project works, made by putting blocks together.
+  asset:
+    term:
+      ja: 素材
+      en: assets
+    definition:
+      ja: スプライトやステージが持つ絵（コスチューム・背景）や音のことです。
+      en: The pictures (costumes and backdrops) and sounds that sprites and the Stage have.
+  sb3:
+    term:
+      ja: SB3
+      en: SB3
+    definition:
+      ja: Scratch の作品を1つのファイルにまとめて保存する形式（拡張子 .sb3）です。
+      en: The format that saves a Scratch project as a single file, with the extension .sb3.
+  project-folder:
+    term:
+      ja: 作品フォルダ
+      en: project folder
+    definition:
+      ja: 作品を1つのファイルではなく、フォルダの中の複数のファイルとして保存したものです。
+      en: A project saved as several files in a folder instead of a single file.
+  popout-guide:
+    term:
+      ja: とびだすガイド
+      en: pop-out guide
+    definition:
+      ja: エディターの上に重ねて表示される、操作を案内する機能です。
+      en: A feature that shows you what to do, right on top of the editor.
+  edit-panel:
+    term:
+      ja: 編集パネル
+      en: editor panel
+    definition:
+      ja: 選んだスプライトやステージのコード・絵・音を編集する画面の区画です。タブで切り替え、分割して並べられます。
+      en: The part of the screen where you edit the code, costumes and sounds of the sprite or Stage you chose. You can switch between tabs, or split it to see things side by side.
+  screen-layout:
+    term:
+      ja: 画面配置（Plus標準配置・Scratch配置）
+      en: screen layout (Plus layout, Scratch layout)
+    definition:
+      ja: エディター全体のパネルの並べ方です。Plus標準配置と、Scratch に近い Scratch配置などがあり、操作の場所が違います。
+      en: The way the panels of the whole editor are arranged. The Plus layout and the Scratch layout, which is closer to Scratch, have things in different places.
+  sprite-list:
+    term:
+      ja: スプライト一覧
+      en: sprite list
+    definition:
+      ja: 作品のスプライトとステージが並ぶ一覧です。ここで編集する対象を選びます。
+      en: The list of your project's sprites and the Stage. This is where you choose what to edit.
+  edit-target:
+    term:
+      ja: 編集対象
+      en: what you're editing
+    definition:
+      ja: いまコードや素材を編集しているスプライトまたはステージのことです。
+      en: The sprite or Stage whose code or assets you're editing now.
+  global-variable:
+    term:
+      ja: グローバル変数
+      en: global variable
+    definition:
+      ja: ステージが持ち、すべてのスプライトから使える変数です。
+      en: A variable that belongs to the Stage and that every sprite can use.
+  variable:
+    term:
+      ja: 変数
+      en: variable
+    definition:
+      ja: 数や文字を入れておき、後で読み出したり変えたりできる入れ物です。
+      en: A box that holds a number or some text, so you can read it or change it later.
+  run-screen:
+    term:
+      ja: 実行画面
+      en: run view
+    definition:
+      ja: 作品を動かして表示する画面（ステージ）です。
+      en: The screen (stage) that shows your project running.
+  ime:
+    term:
+      ja: IME
+      en: IME
+    definition:
+      ja: 日本語などを入力するための変換の仕組みです。オンのままだとキー操作が文字入力として扱われることがあります。
+      en: The tool for typing languages such as Japanese. While it's on, the keys you press may be taken as typing.
+  function:
+    term:
+      ja: 関数
+      en: function
+    definition:
+      ja: いくつかのブロックをまとめて名前を付け、別の場所から呼び出して使えるようにした自作ブロックです。
+      en: Your own block, made by giving a name to a group of blocks so that you can call it from other places.
+  argument:
+    term:
+      ja: 引数
+      en: argument
+    definition:
+      ja: 関数やブロックに渡す値のことです。定義側の受け取り口を仮引数、呼び出すときに渡す値を実引数といいます。
+      en: A value you pass to a function or a block. The slot in the definition that receives it is called a parameter, and the value you pass in a call is called the actual argument.
+  palette:
+    term:
+      ja: パレット（ブロックパレット）
+      en: palette (block palette)
+    definition:
+      ja: カテゴリごとに使えるブロックが並ぶ、ブロックを取り出す場所です。
+      en: The place where the blocks you can use are lined up by category, ready for you to take.
+  category:
+    term:
+      ja: カテゴリ
+      en: category
+    definition:
+      ja: 「動き」「見た目」など、ブロックを種類ごとに色分けしたまとまりです。
+      en: A group of blocks of the same kind, shown in the same color, such as "Motion" or "Looks".
+  palette-search:
+    term:
+      ja: パレット検索
+      en: palette search
+    definition:
+      ja: これから作品へ置くブロックを、名前のキーワードで探す機能です。
+      en: A feature that finds blocks you're going to place, by a word in their name.
+  keyword-search:
+    term:
+      ja: キーワード検索（作品全体）
+      en: keyword search (whole project)
+    definition:
+      ja: 作品の中ですでに使われているブロックの場所を探す機能です。
+      en: A feature that finds the places where blocks are already used in your project.
+  extension:
+    term:
+      ja: 機能拡張
+      en: extension
+    definition:
+      ja: ペンや音楽のように、作品に追加して使うブロックのまとまりです。Scratch配置では「拡張機能を追加」ボタン、Plus標準配置では、パレットの末尾の ▼ の「編集」で開く画面の ⚙️（機能拡張セットの管理）から追加します。Scratchから引き継いだ表示では「拡張機能」と書かれていますが、同じものです。
+      en: A set of blocks, such as Pen or Music, that you add to a project. In the Scratch layout, you add one with the "Add Extension" button. In the Plus layout, choose "Edit" in the ▼ menu at the end of the palette, then ⚙️ ("Manage extension set") on the screen that opens.
+  block-group:
+    term:
+      ja: ブロックグループ
+      en: block group
+    definition:
+      ja: パレットに表示するブロックのまとまりです。機能拡張ごと・カテゴリごとに表示・非表示を選べます。
+      en: A set of blocks shown in the palette. You can choose to show or hide it, extension by extension and category by category.
+  code-area:
+    term:
+      ja: コード領域
+      en: code area
+    definition:
+      ja: 編集パネルの「コード」タブで、ブロックを置いてスクリプトを組み立てる場所です。何もないところを空白部分と呼びます。
+      en: The place on the "Code" tab of the editor panel where you place blocks and build scripts. The empty part is called the background.
+  definition:
+    term:
+      ja: 定義（関数の定義）
+      en: definition (of a function)
+    definition:
+      ja: 関数の中身（呼び出されたときに働く処理）を書いた部分です。
+      en: The part that says what a function does when it's called.
+  lesson-script:
+    term:
+      ja: 台本
+      en: lesson script
+    definition:
+      ja: この講座で、プラとモコの会話を進めるための教材の部分です。
+      en: The part of this course's projects that runs the conversation between Pura and Moko.
+  menu-bar:
+    term:
+      ja: メニューバー
+      en: menu bar
+    definition:
+      ja: 画面の最上段に並ぶ、ファイル・編集メニューや検索欄、実行画面のボタンなどの帯です。
+      en: The strip at the very top of the screen, with the File and Edit menus, the search box, the run view button and more.
+  kamishibai:
+    term:
+      ja: 紙芝居機能拡張
+      en: kamishibai extension
+    definition:
+      ja: 台本のYAMLから場面やせりふを作って動かす機能拡張です。
+      en: An extension that makes scenes and lines from a YAML script and plays them. Kamishibai is a Japanese way of telling a story with picture cards.
+  focus:
+    term:
+      ja: フォーカス
+      en: focus
+    definition:
+      ja: キーボードからの入力を受け付ける状態になっていることです。文字の入力欄にフォーカスがあると、キー操作は文字の入力として扱われます。
+      en: Being the part of the screen that receives what you type. When a text box has the focus, the keys you press are taken as typing.
+  host:
+    term:
+      ja: ホスト
+      en: host
+    definition:
+      ja: エディターを動かしている環境（Web版のブラウザーやDesktopアプリなど）です。
+      en: The environment that runs the editor, such as a browser for the web version, or the desktop app.
+  string:
+    term:
+      ja: 文字列
+      en: string
+    definition:
+      ja: 文字を並べたひとまとまりのデータです。数ではなく文字として扱われます。
+      en: A piece of data made of characters in a row. It's treated as text, not as a number.
+  stage-drawer:
+    term:
+      ja: 引出し（実行画面）
+      en: drawer (run view)
+    definition:
+      ja: 実行画面を、編集パネルの横に引き出して表示する領域です（「引出しで表示」）。
+      en: An area that slides out beside the editor panel and shows the run view ("Show in the drawer").

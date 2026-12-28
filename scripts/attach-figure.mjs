@@ -2,12 +2,23 @@
 // 作った図を、台本（YAML）の台詞に付ける。
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import YAML from 'yaml';
 /** 図のSVGが会話の画面で使えるかを確かめて保存し、台詞に付ける。 */
-export async function publish({course,lesson,anchor,svg,figure}){
+export async function publish({course,lesson,anchor,svg,figure,locale}){
  assert.ok(!/url\(|<style|<script|data:|<image/.test(svg),lesson.id+' unsupported SVG content');
  const short=lesson.id.startsWith(course.id+'-')?lesson.id.slice(course.id.length+1):lesson.id,file=`figures/results/${short}-${anchor}.svg`;
+ // 英語版などの図は story/locales に置く。台詞・説明の訳は対訳表にあり、台本は書き換えない。
+ // エディターの拡大ボタンの全角「＋」は、日本語の残りと区別できるように半角にする。
+ if(locale){const out=`story/locales/${locale}/${file}`;await fs.mkdir('story/locales/'+locale+'/figures/results',{recursive:true});await fs.writeFile(out,svg.replaceAll('＋','+'));return}
  await fs.mkdir('story/lessons/figures/results',{recursive:true});await fs.writeFile('story/lessons/'+file,svg);
  await attach('story/'+lesson.source,anchor,'result_'+short.replaceAll('-','_')+'_'+anchor.replaceAll('-','_'),file,figure);
+}
+/** 図の説明。locale があれば、story/locales の対訳表から台詞の図の訳を取る。 */
+export async function describe(locale,id,anchor,f){
+ if(!locale)return f;
+ const own=YAML.parse(await fs.readFile(`story/locales/${locale}/${id}.yml`,'utf8')).lines[anchor].figure;
+ for(const k of ['alt','caption'])assert.equal(own[k].ja,f[k],`${locale} ${id} ${anchor}: ${k}`);
+ return {...f,alt:own.alt.en,caption:own.caption.en};
 }
 /** コメントや書き方を残すため、YAMLは行で書き換える。 */
 async function attach(path,anchor,asset,file,f){

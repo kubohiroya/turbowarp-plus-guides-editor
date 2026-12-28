@@ -95,6 +95,22 @@ npm run build
 
 `PLUS_EDITOR_URL` で写すエディターを、`CHROMIUM` で使うブラウザーを変えられます。画面に出るはずの文字がないと、図を作らずに止まります。エディターのメニュー名が変わったら、台本の文と一緒に作り直してください。
 
+## 英語版
+
+[英語版を開く](https://kubohiroya.github.io/turbowarp-plus-guides-editor/en/)（いまは第1〜10単元）
+
+英語版は、日本語の正本に `story/locales/en/` の訳を当てて `npm run build` の最後に作ります（英語版だけなら `npm run build:locales`）。`docs/en/` を直接編集しません。英語版のないページへのリンクは日本語版を開き、「(in Japanese)」と付きます。
+
+- `<単元ID>.yml`: 会話の訳。単元のファイルを講座の順に足すと、その単元が英語版に加わります。`common.yml` は全単元で共通の訳、`course.yml` は講座名と用語索引。
+- `practice/`: `pages.yml` は講座トップと会話のページ、`checks.yml` は確認課題と応用課題、`diagrams.yml` は動く図解、`drawings.yml` は文字の入った絵、`sprites.yml` は練習用スプライト、`figures.yml` は操作後の図を作るときの画面の言葉。
+- `figures/`: 操作後の図とブロックの図は `npm run figures:screens -- --locale=en` と `npm run figures:blocks -- --locale=en` で、英語のエディターと英語の作品から作ります。文字の入った絵はビルドが作ります。
+- `assets/editor-screen-annotated.svg`: 英語の画面の写真に、部品の名前を付けた図。画面が変わったら日本語版と一緒に作り直します。
+- `diagram-frames.json`: 動く図解の英語版の記録。訳を直したら `npm run build:diagrams:locales` で作り直します。
+
+日本語の原文を変えたのに訳を直していないとき、また使わない訳が残っているとき、ビルドが止まります。`npm run check:locales` は、会話作品のブロック構造の一致、残った日本語、リンク、ページの作りを検査します。
+
+英語の作品には、会話の終わりの「次の単元へ」のボタンがまだありません。エディターのこのボタンが日本語版の作品だけを開くためです。
+
 ## 用語索引
 
 [用語索引](docs/glossary.html)は、用語から「講座でその用語を説明しているセリフ」「作品の台本でそのセリフを表示するアクション」「機能ガイドで説明している節」へ移動できます。正本は [story/glossary.yml](story/glossary.yml) で、各用語について、説明している箇所（`explained`：講座は単元IDと `anchor`、機能ガイドはページと節のアンカー。複数可。講座・機能ガイドそれぞれ読む順に書き、最初が初めての説明）と、一致しても別の意味の箇所（`except`）を書きます。用語が出てくる箇所は本文から自動で探し、索引にすべて並べます。

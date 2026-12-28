@@ -1,0 +1,396 @@
+{
+  "version": 1,
+  "id": "chapter_06",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Split the editor panel and compare",
+  "summary": "Split the editor panel to look at several pieces of code or assets side by side.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I keep going back and forth between where I call a function (my own block, made by giving a group of blocks a name) and its definition (the part that says what the function does).",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Do you want the call and the definition of the same function side by side?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. I want to see both at once and check what the arguments mean (the slots for the values I pass to the function).",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Split the editor panel to check several pieces of code or assets side by side.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            {
+              "span": {
+                "text": "Split the editor panel",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " to check several pieces of code or assets side by side."
+          ],
+          "figure": {
+            "asset": "figure_chapter_06",
+            "alt": "Split the editor panel and compare: split the editor panel → one side, code → other side, assets",
+            "caption": "Split the editor panel and compare",
+            "src": "assets/figure_chapter_06.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "You can have code on one side and assets on the other. The layout is recorded in the project, so it can come back the next time you open it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I put code on the left and on the right?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Open the code of \"Function practice\" and look for the editor panel layout button.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "panel.code",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "From \"Editor panel layout\" at the top right of the editor panel, choose \"Split right\" or \"Split below\". A second editor for the same sprite opens to the right or below.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "panel.layout",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/workspace/index.en.html#splitter"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/workspace/index.en.html#split-panes"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/workspace/index.en.html#multi-edit-view"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/workspace/index.en.html#panel-popout"
+            },
+            {
+              "label": "Detailed steps 5",
+              "url": "../../features/workspace/index.en.html#detached-panels"
+            },
+            {
+              "label": "Detailed steps 6",
+              "url": "../../features/workspace/index.en.html#workspace-restore"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_06_entry",
+            "alt": "\"Split right\" and \"Split below\" are outlined in red.",
+            "caption": "The \"Editor panel layout\" menu at the top right",
+            "src": "assets/result_chapter_06_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll split it to the right and show the \"line up stars\" call on one side and the definition on the other. Then I'll read the two together.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "call"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_06_try",
+            "alt": "Two views of the same sprite are side by side. The \"line up stars\" call on the left and the definition on the right are outlined in red.",
+            "caption": "After splitting to the right: compare the call on the left with the definition on the right",
+            "src": "assets/result_chapter_06_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "For bigger jobs, you can move editor panels and lists to separate windows. Which layouts you can use depends on the host, the environment that runs the editor, such as a browser for the web version or an app installed on a computer.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "Each side can show a different place, so I can compare the call with the definition. With the two next to each other, it's fun, like a spot-the-difference puzzle.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/workspace/index.en.html#splitter"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/workspace/index.en.html#split-panes"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/workspace/index.en.html#multi-edit-view"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/workspace/index.en.html#panel-popout"
+            },
+            {
+              "label": "Detailed steps 5",
+              "url": "../../features/workspace/index.en.html#detached-panels"
+            },
+            {
+              "label": "Detailed steps 6",
+              "url": "../../features/workspace/index.en.html#workspace-restore"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Split the editor panel and compare",
+      "description": "Split the editor panel to look at several pieces of code or assets side by side.",
+      "src": "assets/diagram-chapter_06-0.gif",
+      "captions": [
+        "Split one panel into two",
+        "Open a tab in each",
+        "Read two places at once"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Split view",
+      "description": "The editor split side by side or top and bottom. It can show two places in the same sprite.",
+      "src": "assets/diagram-chapter_06-1.gif",
+      "captions": [
+        "What is a split view?",
+        "The editor split side by side or top and bottom",
+        "It can show two places in the same sprite"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Split the editor panel and compare: what to do",
+      "description": "Open \"Editor panel layout\" → Choose \"Split right\" → Open what you want to see on each side",
+      "src": "assets/diagram-chapter_06-2.gif",
+      "captions": [
+        "Open \"Editor panel layout\"",
+        "Choose \"Split right\"",
+        "Open what you want to see on each side"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Can I show the same sprite twice?",
+      "description": "Each panel can show a different place. Put the call next to the definition.",
+      "src": "assets/diagram-chapter_06-3.gif",
+      "captions": [
+        "Can I show the same sprite twice?",
+        "Each panel can show a different place",
+        "Put the call next to the definition"
+      ]
+    }
+  ]
+}

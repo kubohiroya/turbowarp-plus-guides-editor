@@ -1,0 +1,377 @@
+{
+  "version": 1,
+  "id": "chapter_08",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Change the size and order of the palette",
+  "summary": "Adjust the size of the block palette and the order of its categories.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "The categories I use most are far down the row, and the flyout is narrow.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Do you want to change the blocks themselves, or how your tools are arranged?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "I want to rearrange the palette so I can get to the blocks I use most.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can adjust the size of the block palette and the order of the categories.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can adjust the size of the ",
+            {
+              "span": {
+                "text": "block palette",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " and the order of the ",
+            {
+              "span": {
+                "text": "categories",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "Some extensions (sets of blocks you can add later, such as Pen or Music) are divided into groups inside. Press a group's pin to keep its blocks open in the palette. Some layouts let you move the palette to a separate window.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I change the width of the palette and the order of the categories?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "In the code area, choose a category you use often and open it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "palette.categories",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Press and hold a category to move it. Drag the bottom right corner of the flyout to make it bigger.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "palette.categories",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/blocks/index.en.html#palette-size"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/blocks/index.en.html#palette-order"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/blocks/index.en.html#palette-popout"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/blocks/index.en.html#palette-groups"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll open a category I use often, widen its flyout and compare how the blocks look. I need to be careful, or the flyout will fill the whole screen.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_08_try",
+            "alt": "The Control flyout is wider and taller, and its bottom right corner is outlined in red.",
+            "caption": "After dragging the bottom right corner of the flyout",
+            "src": "assets/result_chapter_08_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "When you save the project, the order of the categories stays in the project. The size of the flyout is saved in the browser. Tidying the view and changing the blocks themselves are different things.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So the project remembers the order of the categories, and the browser remembers the size of the palette.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/blocks/index.en.html#palette-size"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/blocks/index.en.html#palette-order"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/blocks/index.en.html#palette-popout"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/blocks/index.en.html#palette-groups"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Change the size and order of the palette",
+      "description": "Adjust the size of the block palette and the order of its categories.",
+      "src": "assets/diagram-chapter_08-0.gif",
+      "captions": [
+        "Choose a kind you use often",
+        "Move its category to the front",
+        "Widen the flyout so the blocks are easy to read"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Category",
+      "description": "Blocks grouped by what they do. You can put them in the order you use them.",
+      "src": "assets/diagram-chapter_08-1.gif",
+      "captions": [
+        "What is a category?",
+        "Blocks grouped by what they do",
+        "You can put them in the order you use them"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Change the size and order of the palette: what to do",
+      "description": "Press and hold a category → Move it where you like → Drag the flyout's bottom right corner",
+      "src": "assets/diagram-chapter_08-2.gif",
+      "captions": [
+        "Press and hold a category",
+        "Move it where you like",
+        "Drag the flyout's bottom right corner"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "What if the block text is cut off?",
+      "description": "You can change the width of the flyout. Pull the bottom right corner sideways.",
+      "src": "assets/diagram-chapter_08-3.gif",
+      "captions": [
+        "What if the block text is cut off?",
+        "You can change the width of the flyout",
+        "Pull the bottom right corner sideways"
+      ]
+    }
+  ]
+}

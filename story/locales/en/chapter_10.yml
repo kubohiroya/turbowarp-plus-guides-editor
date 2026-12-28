@@ -1,0 +1,59 @@
+# 「長いセリフと数値を入力」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: 長いセリフと数値を入力
+  en: Enter long lines and numbers
+- ja: ブロックの引数に、長い文章や数値を入力できます。
+  en: You can put long text and numbers in the arguments of blocks.
+lines:
+  want:
+    ja: 吹き出しのセリフを長く書いたら、ブロックが読みにくいよ。
+    en: I wrote a long line for a speech bubble, and now the block is hard to read.
+  clarify:
+    ja: 長いセリフを読みながら直したいのかな。数値の入力も試したいのかな？
+    en: Do you want to edit a long line while you read it? Do you want to try entering numbers, too?
+  answer:
+    ja: 両方試したい。まず引数の入力欄と、保存される値を見分けたい。
+    en: Both. First, I want to tell the box I type in from the value that's saved.
+  capability:
+    ja: ブロックの引数に、長い文章や数値を入力できるよ。
+    en:
+    - 'You can put long text or numbers in a block''s '
+    - span:
+        text: arguments
+        style: keyword
+    - .
+  example:
+    ja: ブロックの表示が省略されても、値は残るよ。数値専用の欄に入れた全角数字は、半角に整うんだ。
+    en: Even if a block shows a shortened text, the value stays whole. In a box for numbers only, full-width digits, the wide kind used in Japanese typing, are changed to ordinary ones.
+  how:
+    ja: 長い文章を編集する欄と、数値を入れる欄はどう使うの？
+    en: How do I use the box for long text and the box for numbers?
+  prepare:
+    ja: 「関数練習」のコードを開こう。文字列（文字を並べたデータ）と数値の入力欄を見つけてね。
+    en: Open the code of "Function practice". Find a box for a string (a run of characters) and a box for a number.
+  entry:
+    ja: 長文の引数をクリックすると「テキストを編集」が開くよ。短い文字欄からでも、Shift+Enterで改行して続けられる。
+    en: Click a long text argument and "Edit text" opens. From a short text box, press Shift+Enter to start a new line and keep writing.
+    figure:
+      alt:
+        ja: 「テキストを編集」の画面の欄に「ぼくの好きな食べもの」と「カレー」が二行で入っている。
+        en: 'The "Edit text" screen has two lines in its box: "My favorite foods" and "Curry".'
+      caption:
+        ja: 文字の欄で Shift+Enter を押した後：「テキストを編集」の広い欄で続きを書ける
+        en: 'After pressing Shift+Enter in a text box: write the rest in the big "Edit text" box'
+  try:
+    ja: 「〇〇と言う」のブロックを練習用コピーに置いて、長い文章を入力してみるね。「星を並べる」の個数も変えて、入力した値と表示を見比べよう。『ぼくの好きな食べもの一覧』を全部入れたら、日が暮れそう。
+    en: I'll put a "say" block in the practice copy and type something long. I'll change the count in "line up stars" too, and compare the values I typed with what I see. If I typed my whole "List of my favorite foods", the sun would go down.
+    figure:
+      alt:
+        ja: 「gキーが押されたとき」の台本。x座標を-160、y座標を0にした後の「星を並べる 5 60」が赤い枠で囲まれています。5が個数、60が間隔の数値欄です。
+        en: The "when g key pressed" script. After x is set to -160 and y to 0, "line up stars 5 60" is outlined in red. The number boxes are 5 for the count and 60 for the gap.
+      caption:
+        ja: 「星を並べる」の個数と間隔は数値の欄（赤い枠）
+        en: The count and the gap of "line up stars" are number boxes (outlined in red)
+  check:
+    ja: 数値の補正は数値欄の機能だよ。練習用ブロックを変更したら、入力した個数がコードに残っているか確認しよう。会話を先へ進める操作は、入力内容の正誤を判定しない。
+    en: Tidying up digits is something only number boxes do. After you change the practice block, check that the count you typed is still in the code. Moving the conversation along doesn't check whether what you typed is right.
+  review:
+    ja: 長い文字列は表示が省略されても値が残るし、数値欄では数字を確かめればいいんだね。
+    en: So long text keeps its value even when the block shows less of it, and in a number box I just check the digits.
