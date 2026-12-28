@@ -1,0 +1,283 @@
+# Choose between including data in your project and linking to it
+# Generated from the Japanese source story/lessons/chapter_40.k4.yml and story/locales/en/chapter_40.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Choose between including data in your project and linking to it
+  summary: Choose whether extensions and assets go inside your project or are linked, and check what it needs to run.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: Can people open my project with just the file I give them? Or do they need other assets and extensions, too?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Can the person who gets it use the internet? Will they open it with only the saved file?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: They'll open it in a place with no internet. I want to check which assets and extensions they need.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "You can choose whether extensions and assets are "
+          - span:
+              text: included or linked
+              style: keyword
+          - ", and check what your project needs to run."
+        figure:
+          asset: figure_chapter_40
+          alt: "Choose between including data in your project and linking to it: include puts the data in the project → link gets it from outside"
+          caption: Choose between including data in your project and linking to it
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: If an extension is linked, the people who open your project may need the internet, too. And even if you include the code, an extension that uses an outside service still needs the network.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: How do I check whether it works in a place with no internet?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        text: Look at how things are stored in a practice project that uses extensions and assets.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point: editor.fileMenu
+        text: Go to "File" → "Project Settings", and open "Extensions…" and "Project Data…". Look at how the extension code, the assets and the source data are stored. Source data means original documents, such as YAML in the project. How something is stored means whether it's inside the project or read from the internet.
+        figure:
+          asset: result_chapter_40_entry
+          alt: At the top, "Extensions…" and "Project Data…" under "Project Settings" in the File menu. Below it, the screen that shows how each asset is stored.
+          caption: 'The window "Project Data…" opens: choose how each asset is stored'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        text: If I'm going to open it in a place with no internet, what do I check before I save and share it?
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        text: Check that the extension code and the assets are inside the project. An extension that uses an outside service needs the internet even if you include it or make an HTML file. Open the saved file again with the internet off, and try it.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        text: I tell the data inside the project from the data it gets from outside, and try playing it under the same conditions as the people I share it with. Take everything along, or go and get it when you need it. It's like a packed lunch and the cafeteria.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_40_entry:
+    kind: image
+    file: figures/results/chapter_40-entry.svg
+    delivery: embedded
+  figure_chapter_40:
+    kind: image
+    file: figures/chapter-40.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

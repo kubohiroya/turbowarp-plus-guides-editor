@@ -1,0 +1,58 @@
+# 「作品のタイトル・作者・作品概要を設定する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: 作品のタイトル・作者・作品概要を設定する
+  en: Set the title, author and description of your project
+- ja: 作品情報にタイトル・作者・作品概要を記入し、保存用の名前を確認できます。
+  en: Fill in the title, author and description in the project information, and check the save name.
+- ja: 作品の設定で再生中のドラッグと選択を許可する
+  en: Allow dragging and selecting while running, in the project settings
+lines:
+  want:
+    ja: 同じ名前のファイルがいっぱい。誰の、どの作品だっけ？
+    en: I have so many files with the same name. Which project is this, and whose is it?
+  clarify:
+    ja: 見せる作品名と、保存するファイル名を分けて整理したい？
+    en: You want to sort out the name people see and the name of the file separately?
+  answer:
+    ja: そう。受け取った人が作品と版と作者を見分けられるようにしたい。
+    en: Right. I want the person who gets it to know the project, the version and who made it.
+  capability:
+    ja: 作品情報にタイトル・作者・作品概要を書いて、保存用の名前も確かめられるよ。
+    en:
+    - 'In the project information, you can fill in the '
+    - span:
+        text: title, author and description
+        style: keyword
+    - ', and check the '
+    - span:
+        text: save name
+        style: keyword
+    - ', too.'
+  example:
+    ja: 作品タイトルは見せるための名前だよ。保存用の名前は、作品フォルダや、後の単元で学ぶGitHubのリポジトリ（履歴を管理する作品の保管場所）の名前に使うから、英数字と「-」「_」「.」で付けよう。
+    en: The project title is the name people see. The save name is used for the project folder and for the GitHub repository (the place that keeps a project with its history), which you'll learn about in a later unit. So use letters, digits, "-", "_" and "." for it.
+  how:
+    ja: 作品情報と保存用の名前は、どこで設定するの？
+    en: Where do I set the project information and the save name?
+  prepare:
+    ja: 練習用の作品で、画面に表示されている題名とファイル名を見ておこう。
+    en: In a practice project, look at the title on the screen and the name of the file.
+  entry:
+    ja: 「ファイル」→「作品の設定」→「作品のプロパティ」で、作品タイトル・作品概要・作者名（作品を作った人として記録される名前）・保存用の名前を入れよう。作者名と連絡先はSB3を受け取った人にも見えるから、本名やメールではなくニックネームにしてね。
+    en: Go to "File" → "Project Settings" → "Project Properties", and fill in the project title, the description, the author name (the name recorded as the person who made it) and the save name. People who get the SB3 can see the author name and the contact, so use a nickname, not your real name or email.
+    figure:
+      alt:
+        ja: 上はファイルメニューの「作品の設定」の中の「作品のプロパティ」、下は入力の画面。作品タイトルに「星集め 第2版」、保存用の名前に「hoshi-v2」と入っている。
+        en: At the top, "Project Properties" under "Project Settings" in the File menu. Below it, the form, with the project title "Star Collecting 2" and the save name "hoshi-v2".
+      caption:
+        ja: 「作品のプロパティ」を開いた画面：作品タイトル・保存用の名前・作者名を入れる
+        en: 'The "Project Properties" window: fill in the project title, the save name and the author name'
+  try:
+    ja: 表示名「星集め 第2版」と、保存用の名前を1組考えてみるね。作者名は『世界一のモコ』にしておこうかな。
+    en: 'I''ll think of a pair: the title "Star Collecting 2" and a save name to go with it. For the author name, maybe "Moko, best in the world".'
+  check:
+    ja: 例えば「星集め 第2版」と「star-catch-v2」だよ。こうしておくと、配る相手が作品や作者を見分けやすくなるんだ。
+    en: How about "Star Collecting 2" and "star-catch-v2"? That way, the people you share it with can easily tell which project it is and who made it.
+  review:
+    ja: 表示する題名と保存名は別なんだね。配る作品に個人情報を入れないようにするよ。
+    en: So the title on the screen and the save name are separate. And I won't put personal information in a project I share.

@@ -1,0 +1,382 @@
+{
+  "version": 1,
+  "id": "chapter_48",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Connect to GitHub and manage your project",
+  "summary": "Check how you connect and what you're allowed to do, and manage your project in a GitHub repository.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I want to put my Star Collecting where my team can see it, too.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Have you decided who can see the repository you'll show your team? And do you know your permissions, such as whether you may only look or also write?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "I want to check those two first, and then move my project to a place where we can share it.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Check how you connect and your permissions, and you can manage your project in a GitHub repository.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "Check ",
+            {
+              "span": {
+                "text": "how you connect and your permissions",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", and you can manage your project in a GitHub ",
+            {
+              "span": {
+                "text": "repository",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ],
+          "figure": {
+            "asset": "figure_chapter_48",
+            "alt": "Connect to GitHub and manage your project: check the connection and permissions → choose a repository → make a copy to edit",
+            "caption": "Connect to GitHub and manage your project",
+            "src": "assets/figure_chapter_48.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "Go to \"File\" → \"Export and Publish\" → \"Open GitHub pages…\", and read \"How to use\" first. Opening the list doesn't send your project. When you open a project from GitHub, you choose the repository, then where to save the copy you'll edit.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Open GitHub pages",
+              "url": "../../features/git/index.en.html#github-links"
+            }
+          ]
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Before I connect, how do I check the repository and my permissions?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "If you don't have an account or permission, don't sign in here. From \"Sync with GitHub\" in the feature guide, you can open the Git course and play both roles, the one who sends and the one who receives.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "tutorial.references",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "First, check the rules at your school and at home, and how old you have to be to use GitHub. Then choose how to connect in the feature guide, check the repository and your permissions, and sign in. Signing in shows that it's really you, and lets the editor use GitHub.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/github/index.en.html#migrate"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/git/index.en.html#github-sync"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/git/index.en.html#open-remote"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/git/index.en.html#connection-methods"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "Before I share, where can I check who can see the repository and what I'm allowed to do? If they need proof that it's me, can I show them these ears?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Look at the settings on GitHub and the connection details in the editor. In Desktop, the device code is a short code that allows the connection. Only type the code that appears in your own editor into GitHub. If it's waiting for GitHub and no page opens, look at \"Page didn't open?\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So being able to connect is one thing, and being allowed to write or publish is another.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/github/index.en.html#migrate"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/git/index.en.html#github-sync"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/git/index.en.html#open-remote"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/git/index.en.html#connection-methods"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Connect to GitHub and manage your project",
+      "description": "Check how you connect and what you're allowed to do, and manage your project in a GitHub repository.",
+      "src": "assets/diagram-chapter_48-0.gif",
+      "captions": [
+        "Check the rules and who can see it",
+        "Choose how to connect to GitHub",
+        "You can share the project and its history"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Repository",
+      "description": "It holds a project's files and history. On GitHub, check who can see it, too.",
+      "src": "assets/diagram-chapter_48-1.gif",
+      "captions": [
+        "What is a repository?",
+        "It holds a project's files and history",
+        "On GitHub, check who can see it, too"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Connect to GitHub and manage your project: what to do",
+      "description": "Check school and home rules, and the age → Choose how to connect in the feature guide → Check the place and permissions, sign in",
+      "src": "assets/diagram-chapter_48-2.gif",
+      "captions": [
+        "Check school and home rules, and the age",
+        "Choose how to connect in the feature guide",
+        "Check the place and permissions, sign in"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Who can see my project?",
+      "description": "Each repository has its own setting. Check who sees it before you connect.",
+      "src": "assets/diagram-chapter_48-3.gif",
+      "captions": [
+        "Who can see my project?",
+        "Each repository has its own setting",
+        "Check who sees it before you connect"
+      ]
+    }
+  ]
+}

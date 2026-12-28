@@ -1,0 +1,59 @@
+# 「復元ポイントから以前の状態に戻る」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: 復元ポイントから以前の状態に戻る
+  en: Go back to an earlier state with restore points
+- ja: エディターが自動で記録した復元ポイントから、以前の作品の状態に戻せます。
+  en: Use the restore points the editor records by itself to go back to an earlier state of your project.
+lines:
+  want:
+    ja: さっきはうまく動いた。元に戻す（Undo）を何十回も押すしかない？時間を戻す機械がほしい……。
+    en: It worked a while ago. Do I have to press Undo dozens of times? I need a time machine...
+  clarify:
+    ja: さっきの状態に戻る前に、今の試作も保管しておきたいのかな？
+    en: Before you go back, do you want to keep what you have now, too?
+  answer:
+    ja: うん。今の試作を失わずに、さっきの動きと比べたい。
+    en: Yes. I want to compare it with how it worked before, without losing what I have now.
+  capability:
+    ja: エディターが自動で記録した復元ポイントから、少し前の作品に戻せるよ。
+    en:
+    - 'The editor records '
+    - span:
+        text: restore points
+        style: keyword
+    - ' by itself, and you can use them to go back to how your project was a little earlier.'
+    figure:
+      alt:
+        ja: 復元ポイントから以前の状態に戻る：自動記録：復元ポイント → 過去の状態を選ぶ → 別途、作品も保存
+        en: 'Go back to an earlier state with restore points: recorded by itself as restore points → choose an earlier state → save your project separately, too'
+      caption:
+        ja: 復元ポイントから以前の状態に戻る
+        en: Go back to an earlier state with restore points
+  example:
+    ja: 復元ポイントは、エディターがブラウザーに自動で残す記録なんだ。消えることもあるから、作品は自分でも保存しよう。Git（作品の版を記録する道具）で履歴（いつ・何を変えたかの記録）を残す方法は後の単元で学ぶよ。
+    en: Restore points are records the editor leaves in your browser by itself. They can disappear, so save your project yourself, too. In a later unit you'll learn to keep a history (a record of what changed and when) with Git, a tool that records the versions of a project.
+  how:
+    ja: 自動で残った記録から戻したい状態を選ぶには？
+    en: How do I choose the state I want from the records it made?
+  prepare:
+    ja: 復元は練習用作品で試そう。先に現在の状態も別のファイルに保存してね。
+    en: Try restoring in a practice project. Save how it is now in another file first.
+  entry:
+    ja: 「ファイル」→「復元ポイント」を開いて、残っている記録を確かめよう。
+    en: Open "File" → "Restore Points", and look at the records you have.
+    figure:
+      alt:
+        ja: 「5分ごと」の選択欄が赤い枠で囲まれ、下に「復元ポイントはありません。」とある。
+        en: The box with "every 5 minutes" is outlined in red, and below it is the text "No restore points found."
+      caption:
+        ja: 「復元ポイント」の画面：何分ごとに記録するかと、残っている記録が出る
+        en: The "Restore Points" screen shows how often it records, and the records you have
+  try:
+    ja: 今の試作も残しつつ以前に戻りたい。戻す前に何を保存する？
+    en: I want to go back, and keep my experiment as well. What do I save before I restore?
+  check:
+    ja: 今の試作を、別のコピーとして保存しておこう。復元先や上書きされるものを確かめてから操作してね。
+    en: Save your experiment as a separate copy. Before you restore, check which state you're going back to and what gets overwritten.
+  review:
+    ja: 復元する前に今の状態を残して、どの時点に戻るのか確認するんだね。
+    en: Before I restore, I save how things are now and check which point I'm going back to.

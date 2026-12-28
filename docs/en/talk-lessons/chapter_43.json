@@ -1,0 +1,392 @@
+{
+  "version": 1,
+  "id": "chapter_43",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Manage your project in a project folder",
+  "summary": "Keep an SB3 project as a folder, so you can edit it file by file and use Git.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "It would be handy to see what's inside an SB3, file by file.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Will you work only in the browser? Or do you want to use other tools on your computer, too?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "I want to use other tools, too. I want to check where to save it so that both can edit it.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can manage an SB3 project as a folder, edit it file by file, and use Git.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can ",
+            {
+              "span": {
+                "text": "manage an SB3 project as a folder",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", edit it file by file, and use ",
+            {
+              "span": {
+                "text": "Git",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ],
+          "figure": {
+            "asset": "figure_chapter_43",
+            "alt": "Manage your project in a project folder: the files in the project folder → edit them one by one → manage the history with Git",
+            "caption": "Manage your project in a project folder",
+            "src": "assets/figure_chapter_43.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "The units on Git and GitHub from here on use a project folder and a connection to GitHub. To choose a folder on your computer, you need Chrome or Edge. If you can't get these ready, read the steps and get the idea.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I save the SB3 I have open as a folder?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Open a practice SB3, and decide whether to use a folder in the browser or one on your computer.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "To make a new project, go to \"File\" → \"Create New Project…\" and choose a project folder in the browser or on your computer. If you have an SB3 open, press the \"Project folder\" button at the top left, then \"Choose a Folder and Save…\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/git/index.en.html#sb3-toolchain"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/git/index.en.html#project-folder"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/github/index.en.html#migrate"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/github/index.en.html#starter"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_43_entry",
+            "alt": "At the top, the \"Create New Project\" window where you choose where to make it. Below it, the \"Choose a Folder and Save…\" button in \"Project folder\" on the left.",
+            "caption": "The screens for making a new project, and for turning an open SB3 into a folder",
+            "src": "assets/result_chapter_43_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll think about where to save when I try things alone, and where to save when I edit with another tool, too.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "If you're only trying things in the same browser, choose a folder in the browser, which keeps your project inside the browser itself. To use it with tools on your computer, choose a folder there.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Back up a folder saved in the browser",
+              "url": "../../features/git/index.en.html#browser-folder-backup"
+            },
+            {
+              "label": "Edit image and sound files in a tab",
+              "url": "../../features/git/index.en.html#media-files"
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "If I want to share files with another editing tool, I have to choose a place that both can use. It's a bit embarrassing that everyone can see right inside my project, though.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/git/index.en.html#sb3-toolchain"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/git/index.en.html#project-folder"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/github/index.en.html#migrate"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/github/index.en.html#starter"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Manage your project in a project folder",
+      "description": "Keep an SB3 project as a folder, so you can edit it file by file and use Git.",
+      "src": "assets/diagram-chapter_43-0.gif",
+      "captions": [
+        "Choose the project you have open",
+        "Choose a folder to save it in",
+        "You can manage what's inside file by file"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Project folder",
+      "description": "A place that keeps a project's files. Follow code and asset changes by file.",
+      "src": "assets/diagram-chapter_43-1.gif",
+      "captions": [
+        "What is a project folder?",
+        "A place that keeps a project's files",
+        "Follow code and asset changes by file"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Manage your project in a project folder: what to do",
+      "description": "Press \"Project folder\" at the top left → Choose \"Choose a Folder and Save…\" → Check the place, and save your project",
+      "src": "assets/diagram-chapter_43-2.gif",
+      "captions": [
+        "Press \"Project folder\" at the top left",
+        "Choose \"Choose a Folder and Save…\"",
+        "Check the place, and save your project"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Can a new project use one, too?",
+      "description": "You can choose the place when you make it. Use \"Create New Project…\".",
+      "src": "assets/diagram-chapter_43-3.gif",
+      "captions": [
+        "Can a new project use one, too?",
+        "You can choose the place when you make it",
+        "Use \"Create New Project…\""
+      ]
+    }
+  ]
+}

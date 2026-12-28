@@ -1,0 +1,283 @@
+# Sync your computer with GitHub
+# Generated from the Japanese source story/lessons/chapter_49.k4.yml and story/locales/en/chapter_49.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Sync your computer with GitHub
+  summary: Use fetch, pull and push to keep the history on your computer and on GitHub in sync.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I only want to see what my team changed. I don't want my work overwritten all of a sudden. Like the time the pudding in the fridge was gone before I knew it.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Do you want to bring the changes in now? Or first just find out what history is on GitHub?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: First I just want to check the new history on GitHub. I'll bring it in after I look at the diff.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "Fetch finds the new history on GitHub and gets it. Pull brings it into your branch and your files. Push sends the history on your computer to GitHub. If you only fetch, your files don't change. With "
+          - span:
+              text: fetch
+              style: keyword
+          - ", "
+          - span:
+              text: pull
+              style: keyword
+          - " and "
+          - span:
+              text: push
+              style: keyword
+          - ", you can keep your computer and GitHub in sync."
+        figure:
+          asset: figure_chapter_49
+          alt: "Sync your computer with GitHub: fetch gets the remote history → pull gets it and brings it in → push sends your history"
+          caption: Sync your computer with GitHub
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: Once you're connected, buttons for fetch, pull and push appear under "Sync with GitHub". Before you press one, check which branch you're on, and the changes on your computer and on GitHub.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: What's the difference between just looking at the history and bringing in the changes?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: tutorial.notes
+        text: If you have nothing to connect to, open unit 12 of the Git course from "Sync with GitHub" in the feature guide. In "Practice ↗", compare the gap between the stars after Moko fetches and after Moko pulls. When it says "Practice finished", go back to the first page. Answer the question, and "Read the rest of the conversation ↓" takes you to the next heading.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        text: A remote is a repository outside your computer, like one on GitHub. "Update remote refs (fetch)" lets you check the history on GitHub. After you bring it in with "Update local branch and files (pull)", press "Reload Project". "Send current branch (push)" sends the history on your computer.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        text: I only want to know whether there's anything new on GitHub. Which one do I choose first?
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        text: Start with fetch to look at the history on GitHub. If there are new commits both on your computer and on GitHub, the editor can't pull. Make a backup so you don't lose your changes, and merge them with a tool that can, such as GitHub Desktop (GitHub's app for using Git on a computer).
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        text: First I check the history with fetch, and if I need it, I bring it in with pull. To send my own history, I push.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  figure_chapter_49:
+    kind: image
+    file: figures/chapter-49.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "id": "chapter_41",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Share your project as SB3 or HTML",
+  "summary": "Export an SB3 for editing or an HTML file for playing, depending on what it's for.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "If my friends are only going to play, they don't have to see the editor, right?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Do you want your friends to remix it? Or just to play it first?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "I want them to play it first. And I want to know which format to give them if they're going to remix it.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can export an SB3 for editing or an HTML file for playing, depending on what it's for.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can export ",
+            {
+              "span": {
+                "text": "an SB3 for editing",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " or ",
+            {
+              "span": {
+                "text": "an HTML file for playing",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", depending on what it's for."
+          ],
+          "figure": {
+            "asset": "figure_chapter_41",
+            "alt": "Share your project as SB3 or HTML: SB3 for editing on → HTML for sharing to play",
+            "caption": "Share your project as SB3 or HTML",
+            "src": "assets/figure_chapter_41.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "How it looks and works may change with the packaging settings, and with how well the fonts and extensions are supported.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Which format do I use if my friends will edit it, and which if they'll play it?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Save your practice project, and decide what you're sharing it for.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "If they're going to remix it, give them the SB3. If they'll only play it, you can make an HTML file with \"File\" → \"Export and Publish\" → \"Export…\" → \"Package Project\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/save/index.en.html#save"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/save/index.en.html#packager"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_41_entry",
+            "alt": "At the top, \"Export…\" under \"Export and Publish\" in the File menu. Below it, the window with the \"Package Project\" button.",
+            "caption": "The window \"Export…\" opens: \"Package Project\" makes an HTML file",
+            "src": "assets/result_chapter_41_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll choose a format for remixing with my friends, and one for just playing.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "SB3 for remixing, HTML for just playing. An extension that uses an outside service needs the internet even in an HTML file. Before you share it, really open it and check.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "I can choose SB3 for editing and HTML for playing. And I'll check that it plays before I hand it over. With HTML, I can even send it to my grandma.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/save/index.en.html#save"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/save/index.en.html#packager"
+            },
+            {
+              "label": "Check how it looks on a phone before you share it",
+              "url": "../../features/stage/index.en.html#device-preview"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Share your project as SB3 or HTML",
+      "description": "Export an SB3 for editing or an HTML file for playing, depending on what it's for.",
+      "src": "assets/diagram-chapter_41-0.gif",
+      "captions": [
+        "Think about what they want to do",
+        "To let them remix it, give them the SB3",
+        "To play in a browser, make it HTML"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Packaging",
+      "description": "Putting a project in a form for playing. Open the HTML and play in a browser.",
+      "src": "assets/diagram-chapter_41-1.gif",
+      "captions": [
+        "What is packaging?",
+        "Putting a project in a form for playing",
+        "Open the HTML and play in a browser"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Share your project as SB3 or HTML: what to do",
+      "description": "Choose \"Export…\" from \"File\" → Open \"Package Project\" → Export to HTML and try playing it",
+      "src": "assets/diagram-chapter_41-2.gif",
+      "captions": [
+        "Choose \"Export…\" from \"File\"",
+        "Open \"Package Project\"",
+        "Export to HTML and try playing it"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Want your friends to remix it, too?",
+      "description": "Editing blocks takes the original project. Give them the SB3, which they can edit.",
+      "src": "assets/diagram-chapter_41-3.gif",
+      "captions": [
+        "Want your friends to remix it, too?",
+        "Editing blocks takes the original project",
+        "Give them the SB3, which they can edit"
+      ]
+    }
+  ]
+}

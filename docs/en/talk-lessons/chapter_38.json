@@ -1,0 +1,356 @@
+{
+  "version": 1,
+  "id": "chapter_38",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Go back to an earlier state with restore points",
+  "summary": "Use the restore points the editor records by itself to go back to an earlier state of your project.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "It worked a while ago. Do I have to press Undo dozens of times? I need a time machine...",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Before you go back, do you want to keep what you have now, too?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. I want to compare it with how it worked before, without losing what I have now.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "The editor records restore points by itself, and you can use them to go back to how your project was a little earlier.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "The editor records ",
+            {
+              "span": {
+                "text": "restore points",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " by itself, and you can use them to go back to how your project was a little earlier."
+          ],
+          "figure": {
+            "asset": "figure_chapter_38",
+            "alt": "Go back to an earlier state with restore points: recorded by itself as restore points → choose an earlier state → save your project separately, too",
+            "caption": "Go back to an earlier state with restore points",
+            "src": "assets/figure_chapter_38.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "Restore points are records the editor leaves in your browser by itself. They can disappear, so save your project yourself, too. In a later unit you'll learn to keep a history (a record of what changed and when) with Git, a tool that records the versions of a project.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I choose the state I want from the records it made?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Try restoring in a practice project. Save how it is now in another file first.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Open \"File\" → \"Restore Points\", and look at the records you have.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/save/index.en.html#restore-points"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/git/index.en.html#local-git"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_38_entry",
+            "alt": "The box with \"every 5 minutes\" is outlined in red, and below it is the text \"No restore points found.\"",
+            "caption": "The \"Restore Points\" screen shows how often it records, and the records you have",
+            "src": "assets/result_chapter_38_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I want to go back, and keep my experiment as well. What do I save before I restore?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Save your experiment as a separate copy. Before you restore, check which state you're going back to and what gets overwritten.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "Before I restore, I save how things are now and check which point I'm going back to.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/save/index.en.html#restore-points"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/git/index.en.html#local-git"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Go back to an earlier state with restore points",
+      "description": "Use the restore points the editor records by itself to go back to an earlier state of your project.",
+      "src": "assets/diagram-chapter_38-0.gif",
+      "captions": [
+        "Keep how it is now, separately",
+        "Choose a recorded point",
+        "Your project goes back to that point"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Restore point",
+      "description": "A record for getting an earlier state back. Choose from the points that are left.",
+      "src": "assets/diagram-chapter_38-1.gif",
+      "captions": [
+        "What is a restore point?",
+        "A record for getting an earlier state back",
+        "Choose from the points that are left"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Go back to an earlier state with restore points: what to do",
+      "description": "Save your experiment as a copy → Open \"Restore Points\" in \"File\" → Check the time and choose a record",
+      "src": "assets/diagram-chapter_38-2.gif",
+      "captions": [
+        "Save your experiment as a copy",
+        "Open \"Restore Points\" in \"File\"",
+        "Check the time and choose a record"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Want to keep your experiment, too?",
+      "description": "Restoring changes what you're working on. First save it under another name.",
+      "src": "assets/diagram-chapter_38-3.gif",
+      "captions": [
+        "Want to keep your experiment, too?",
+        "Restoring changes what you're working on",
+        "First save it under another name"
+      ]
+    }
+  ]
+}

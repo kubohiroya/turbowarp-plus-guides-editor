@@ -573,3 +573,311 @@ terms:
     definition:
       ja: JavaScript をブラウザーの外で動かすためのソフトウェアです。ローカル連携の起動に必要です。
       en: Software that runs JavaScript outside a browser. You need it to start the local companion.
+  debugger:
+    term:
+      ja: デバッガー
+      en: debugger
+    definition:
+      ja: 作品の実行を途中で一時停止して、処理や変数の値を調べる道具です。
+      en: A tool that pauses a project partway, so you can look into what it's doing and the values of its variables.
+  thread:
+    term:
+      ja: スレッド
+      en: thread
+    definition:
+      ja: 同時に動いている処理の流れ1本1本のことです。Scratch では、動いている各スクリプトがこれに当たります。
+      en: One of the flows of work running at the same time. In Scratch, each running script is a thread.
+  step-execution:
+    term:
+      ja: ステップ実行
+      en: stepping
+    definition:
+      ja: 一時停止した所から、ブロックを一段ずつ進めて実行することです。
+      en: Running a paused project one block at a time from where it stopped.
+  addon:
+    term:
+      ja: アドオン
+      en: addon
+    definition:
+      ja: TurboWarp由来の、エディターに機能を追加する仕組みです。設定から有効・無効を切り替えられます。
+      en: A way to add features to the editor, which comes from TurboWarp. You turn addons on and off in the settings.
+  breakpoint:
+    term:
+      ja: ブレークポイント
+      en: breakpoint
+    definition:
+      ja: 実行がそのブロックに来たら一時停止するよう付けておく印です。
+      en: A mark you put on a block, so that the project pauses when it gets there.
+  variable-panel:
+    term:
+      ja: 変数パネル
+      en: variable panel
+    definition:
+      ja: デバッガーで止まったときに、変数の今の値を表示するパネルです。
+      en: A panel that shows the current values of the variables when the debugger stops the project.
+  initial-value:
+    term:
+      ja: 初期値
+      en: initial value
+    definition:
+      ja: はじめに決まっている値です。変数などへ最初に入れておく値や、設定の最初の値をいいます。
+      en: A value that's set at the start. It can be what you first put in a variable, or what a setting starts out as.
+  expected-value:
+    term:
+      ja: 期待値
+      en: expected value
+    definition:
+      ja: テストで「こうなるはず」と決めておく結果の値です。実際の値と比べて成功か失敗かを判定します。
+      en: The result you decide on in a test, as in "it should come out like this". You compare it with the actual value to see whether the test passed or failed.
+  test-hat:
+    term:
+      ja: テストハット
+      en: test hat
+    definition:
+      ja: 1つのテストの始まりを表すハットブロックです。名前を付け、その下に準備・操作・確かめるブロックを並べます。
+      en: A hat block that marks the start of one test. You give it a name, and put the blocks for the setup, the actions and the check below it.
+  green-flag:
+    term:
+      ja: 緑の旗
+      en: green flag
+    definition:
+      ja: 作品の実行を始めるボタンです。「緑の旗が押されたとき」のブロックで始まるスクリプトが動き出します。
+      en: The button that starts your project. Scripts that begin with the "when flag clicked" block start running.
+  copy-save:
+    term:
+      ja: コピー保存
+      en: saving a copy
+    definition:
+      ja: 今の作品を別の場所や名前で保存することです。保存後に、元の作品で続けるか、コピーを開くかを選べます。ダウンロードした場合は元の作品が開いたままです。
+      en: Saving the current project in another place or under another name. Afterwards you can choose to go on with the original or open the copy. If you downloaded it, the original stays open.
+  project-title:
+    term:
+      ja: 作品タイトル
+      en: project title
+    definition:
+      ja: 作品を人に見せるときの名前です。保存用の名前とは別に付けます。
+      en: The name of your project when you show it to people. It's separate from the save name.
+  github:
+    term:
+      ja: GitHub
+      en: GitHub
+    definition:
+      ja: Git のリポジトリをインターネット上で保管・共有するサービスです。
+      en: A service for keeping and sharing Git repositories on the internet.
+  restore-point:
+    term:
+      ja: 復元ポイント
+      en: restore point
+    definition:
+      ja: エディターがブラウザーに自動で残す作品の記録です。少し前の状態に戻せますが、消えることもあります。
+      en: A record of your project that the editor leaves in the browser by itself. You can go back to how things were a little earlier, but the records can disappear.
+  git:
+    term:
+      ja: Git
+      en: Git
+    definition:
+      ja: 作品の版を履歴として記録・管理する道具です。
+      en: A tool that records and manages the versions of a project as a history.
+  history:
+    term:
+      ja: 履歴
+      en: history
+    definition:
+      ja: 作品の過去の版の記録のことです。
+      en: The records of a project's past versions.
+  save-name:
+    term:
+      ja: 保存用の名前
+      en: save name
+    definition:
+      ja: 作品フォルダや GitHub のリポジトリの名前に使う名前です。英数字と「-」「_」「.」で付けます。
+      en: The name used for the project folder and the GitHub repository. Use letters, digits, "-", "_" and ".".
+  repository:
+    term:
+      ja: リポジトリ
+      en: repository
+    definition:
+      ja: Git で履歴を管理する作品のまとまり（保管場所）です。
+      en: A project whose history is managed with Git, and the place where it's kept.
+  author:
+    term:
+      ja: 作者名とメール
+      en: author name and email
+    definition:
+      ja: 作品やコミットに記録される作者の名前と連絡先です。作者名は SB3 を受け取った人にも見えます。
+      en: The name and contact of the author, recorded in a project or a commit. People who get your SB3 can also see the author name.
+  source-data:
+    term:
+      ja: ソースデータ
+      en: source data
+    definition:
+      ja: 作品を作り直すもとになるデータです。
+      en: The original data that a project is rebuilt from.
+  storage-method:
+    term:
+      ja: 格納方式
+      en: storage method
+    definition:
+      ja: 機能拡張のコードや素材を、作品の中に入れるか、HTTPSの配信元から取得するかの決め方です。
+      en: The choice of whether the code of an extension or an asset goes inside your project or is fetched from an HTTPS address.
+  project-list:
+    term:
+      ja: プロジェクト一覧
+      en: project list
+    definition:
+      ja: 保存した作品を一覧で表示し、並び順・表示名・保存先を確かめる画面です。
+      en: The screen that lists the projects you saved, where you check the order, their names and where they're saved.
+  browser-storage:
+    term:
+      ja: ブラウザー保存
+      en: saving in the browser
+    definition:
+      ja: 作品をパソコンのフォルダではなく、ブラウザーの中に保存する方法です。同じブラウザーの中でだけ使えます。
+      en: A way to save a project inside the browser, not in a folder on your computer. You can only use it in the same browser.
+  conflict:
+    term:
+      ja: 競合（コンフリクト）
+      en: conflict
+    definition:
+      ja: 同じ場所に別々の変更があり、どちらを残すか自動では決められない状態です。
+      en: When there are different changes to the same place, and it can't be decided automatically which one to keep.
+  external-change:
+    term:
+      ja: 外部変更
+      en: outside change
+    definition:
+      ja: エディター以外のアプリ（VS CodeやAIなど）で、作品フォルダのファイルが書き換えられることです。
+      en: When an app other than the editor, such as VS Code or an AI tool, rewrites a file in the project folder.
+  readme:
+    term:
+      ja: README
+      en: README
+    definition:
+      ja: 作品やリポジトリの説明を書いたファイルです。GitHubではリポジトリの最初のページに表示されます。
+      en: A file that explains a project or a repository. On GitHub, it's shown on the first page of the repository.
+  diff:
+    term:
+      ja: 差分
+      en: diff
+    definition:
+      ja: 2つの版を比べたときの違いです。どこが追加・削除・変更されたかを表します。
+      en: What differs when you compare two versions. It shows where things were added, deleted or changed.
+  identifier:
+    term:
+      ja: 識別子
+      en: identifier
+    definition:
+      ja: プログラムの中で、ブロックや変数などを見分けるために付けられた名前や記号です。
+      en: A name or symbol given to a block, a variable and so on, to tell them apart in a program.
+  commit:
+    term:
+      ja: コミット
+      en: commit
+    definition:
+      ja: 変更内容をGitの履歴に1つの記録として残すことです。
+      en: Leaving your changes in the Git history as one record.
+  branch:
+    term:
+      ja: ブランチ
+      en: branch
+    definition:
+      ja: 今の版を保ったまま、別の変更を独立して試すための作業の流れです。
+      en: A line of work for trying another change on its own while you keep the current version.
+  main:
+    term:
+      ja: main
+      en: main
+    definition:
+      ja: この講座で基本のブランチに使う名前です。リポジトリによっては別の名前を使います。
+      en: The name this course uses for the basic branch. Some repositories use another name.
+  local-git:
+    term:
+      ja: ローカル Git（画面）
+      en: Local Git (panel)
+    definition:
+      ja: エディターの中で、手元のリポジトリの変更と履歴を確かめ、コミットなどを行うパネルです。
+      en: The panel in the editor where you check the changes and the history of the repository on your computer, commit, and so on.
+  local:
+    term:
+      ja: ローカル
+      en: local
+    definition:
+      ja: インターネット上ではなく、自分のパソコンやブラウザーの中（手元）にあることです。
+      en: On your own computer or in your own browser, not on the internet.
+  commit-message:
+    term:
+      ja: コミットメッセージ
+      en: commit message
+    definition:
+      ja: コミットに付ける、何を変えたかの説明文です。
+      en: The text you add to a commit to say what you changed.
+  push:
+    term:
+      ja: プッシュ（push）
+      en: push
+    definition:
+      ja: 手元のブランチの履歴をGitHubなどのリモートへ送ることです。
+      en: Sending the history of a branch on your computer to a remote, such as GitHub.
+  noreply-address:
+    term:
+      ja: noreplyアドレス
+      en: noreply address
+    definition:
+      ja: GitHubが用意する、返信を受け付けない代わりのメールアドレスです。本当のメールアドレスを公開せずにコミットできます。
+      en: An email address GitHub provides to use in place of your own. It doesn't take replies. You can commit without making your real address public.
+  visibility:
+    term:
+      ja: 公開範囲
+      en: visibility
+    definition:
+      ja: リポジトリを誰が見られるか（全員に公開か、許可した人だけか）の設定です。
+      en: 'The setting for who can see a repository: everyone, or only the people you allow.'
+  permission:
+    term:
+      ja: 権限
+      en: permission
+    definition:
+      ja: 何をしてよいかの許可です。リポジトリを見る・書き込む・管理する許可や、カメラなどを使う許可があります。
+      en: What you're allowed to do. There are permissions to view, write to and manage a repository, and permissions to use things like the camera.
+  authentication:
+    term:
+      ja: 認証
+      en: authentication
+    definition:
+      ja: サービスを使う人が本人かどうかを確かめることです。エディターに操作を許可する手続きは「認可」と呼びます。
+      en: Checking that the person using a service is really who they say they are. Allowing the editor to do things for you is called "authorization".
+  device-code:
+    term:
+      ja: デバイスコード
+      en: device code
+    definition:
+      ja: エディターに表示される短いコードです。GitHubの画面に入力して、その端末からの接続を許可します。
+      en: A short code shown in the editor. You type it in on GitHub to allow a connection from that device.
+  fetch:
+    term:
+      ja: フェッチ（fetch）
+      en: fetch
+    definition:
+      ja: GitHubにある新しい履歴を調べて手元に取ってくることです。手元のファイルはまだ変えません。
+      en: Finding the new history on GitHub and getting it. The files on your computer don't change yet.
+  pull:
+    term:
+      ja: プル（pull）
+      en: pull
+    definition:
+      ja: GitHubにある新しい履歴を、手元のブランチとファイルに取り込むことです。
+      en: Bringing the new history on GitHub into the branch and the files on your computer.
+  remote:
+    term:
+      ja: リモート
+      en: remote
+    definition:
+      ja: GitHubなど、手元の端末の外にあるリポジトリのことです。
+      en: A repository outside your own device, such as one on GitHub.
+  github-desktop:
+    term:
+      ja: GitHub Desktop
+      en: GitHub Desktop
+    definition:
+      ja: GitHubが提供する、パソコンでGitの操作をするためのアプリです。
+      en: An app from GitHub for using Git on a computer.

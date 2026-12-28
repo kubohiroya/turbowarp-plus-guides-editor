@@ -1,0 +1,342 @@
+{
+  "version": 1,
+  "id": "chapter_42",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Tidy up your list of projects",
+  "summary": "In \"Projects\", check the order, the names and where your projects are saved.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "Old versions of Star Collecting fill up my list, and I can't find the current one. \"New project\", \"New project (2)\", \"New project (3)\"... Which one is real?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Do you just want them out of the list? Or do you want to erase the saved projects themselves?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "For now I just want to tidy up the list. I want to keep the data of the projects.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "In the Projects list, you can check the order, the names and where your projects are saved.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "In the ",
+            {
+              "span": {
+                "text": "Projects",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " list, you can check the order, the names and where your projects are saved."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "You can change the project name you see and the name of the file or folder it's saved in separately.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I put the projects I used most recently at the top of the list?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Find the list of projects in \"File\". Don't delete anything. Just try the order.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Open \"File\" → \"Projects…\". In \"Sort by\", you can choose the time last opened, the name or the location. You can also switch between ascending and descending.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/open/index.en.html#project-catalog"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_42_entry",
+            "alt": "\"Sort by\" is set to last opened, descending, and is outlined in red. \"hoshi-v1\" and \"hoshi-v2\" are listed below.",
+            "caption": "The \"Projects\" screen: you can change the order in \"Sort by\"",
+            "src": "assets/result_chapter_42_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll set \"Sort by\" to last opened, descending, and bring the current version to the top.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "If you just don't want to see an old version, use \"Remove from List\". The saved data stays, so you can open it again later. Be careful with \"Delete Saved Data\": it erases the file or the folder itself.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So removing a project from the list and deleting its saved data are two different things.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/open/index.en.html#project-catalog"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Tidy up your list of projects",
+      "description": "In \"Projects\", check the order, the names and where your projects are saved.",
+      "src": "assets/diagram-chapter_42-0.gif",
+      "captions": [
+        "Line up the projects you keep",
+        "Go by the name or when last opened",
+        "Newer projects can come to the top"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Descending",
+      "description": "An order that starts from the largest. With dates, the newest comes first.",
+      "src": "assets/diagram-chapter_42-1.gif",
+      "captions": [
+        "What is descending order?",
+        "An order that starts from the largest",
+        "With dates, the newest comes first"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Tidy up your list of projects: what to do",
+      "description": "Open \"Projects…\" in \"File\" → Choose \"Last opened\" in \"Sort by\" → Set it to descending and see the top one",
+      "src": "assets/diagram-chapter_42-2.gif",
+      "captions": [
+        "Open \"Projects…\" in \"File\"",
+        "Choose \"Last opened\" in \"Sort by\"",
+        "Set it to descending and see the top one"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Two projects with the same name?",
+      "description": "They may be saved in different places. Check the location and when last opened.",
+      "src": "assets/diagram-chapter_42-3.gif",
+      "captions": [
+        "Two projects with the same name?",
+        "They may be saved in different places",
+        "Check the location and when last opened"
+      ]
+    }
+  ]
+}

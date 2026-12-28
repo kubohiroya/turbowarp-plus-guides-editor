@@ -1,0 +1,377 @@
+{
+  "version": 1,
+  "id": "chapter_34",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Pause with the debugger and investigate",
+  "summary": "With the debugger, you can pause a project and check what it's doing and the values of its variables.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "A star suddenly disappears. I can't see which part of the code does it just by running the project.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "You want to stop right before the star disappears, and look at the values at that moment?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Right. I want to go one step at a time, and see which block changes the value.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "With the debugger, you can pause the project and check what it's doing and the values of its variables.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "With the ",
+            {
+              "span": {
+                "text": "debugger",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", you can ",
+            {
+              "span": {
+                "text": "pause",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " the project and check what it's doing and the values of its variables."
+          ],
+          "figure": {
+            "asset": "figure_chapter_34",
+            "alt": "Pause with the debugger and investigate: stop at a breakpoint → look at the code and the variables → resume after checking",
+            "caption": "Pause with the debugger and investigate",
+            "src": "assets/figure_chapter_34.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "When it stops, check which block it paused at, and which threads are running. A thread is the flow of one of the scripts running at the same time. If stepping is supported, you can go on one block at a time. At the end, press \"Resume\", and the project carries on.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I stop partway through the code and see the values of the variables?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Use a practice copy. When the debugger stops the project, our conversation stops, too, so check how to resume first.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Addons add features to the editor, and you turn them on or off in the settings. A breakpoint is a mark that pauses the project when it reaches that block. Go to \"TurboWarp Plus\" → \"Addons\", and turn on \"Debugger\". Then right-click the block you want to investigate, and choose \"Add Breakpoint to This Block\". When it stops, look at the values in the variable panel.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "repeat"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/screen/index.en.html#extension-controls"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/screen/index.en.html#debugger"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_34_entry",
+            "alt": "At the top, the addons screen with \"Debugger\" turned on. Below it, the menu from right-clicking the \"repeat\" block, with \"Add Breakpoint to This Block\" outlined in red.",
+            "caption": "After you turn on \"Debugger\", the right-click menu gets \"Add Breakpoint to This Block\"",
+            "src": "assets/result_chapter_34_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "It stopped! ...Wait, so did I. It stopped at the \"repeat\" block in \"line up stars\". To see the values from the first star on, what do I press next?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "repeat"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "blocks_block_chapter_34_repeat",
+            "alt": "The script that defines \"line up stars\". It repeats \"count\" times: it creates a clone, changes x by \"gap\", and waits 0.3 seconds. The \"repeat\" block is outlined in red.",
+            "caption": "The \"repeat\" block where it stopped (outlined in red)",
+            "src": "assets/blocks_block_chapter_34_repeat.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Press \"Step\" to go on one block at a time, and watch the values change in the variable panel. When you've seen enough, press \"Resume\". Remember that a pause stops the whole project, and this lesson with it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "If I match the place where it stopped with the values of the variables, I can find out what's going on in the middle of the code.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/screen/index.en.html#extension-controls"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/screen/index.en.html#debugger"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Pause with the debugger and investigate",
+      "description": "With the debugger, you can pause a project and check what it's doing and the values of its variables.",
+      "src": "assets/diagram-chapter_34-0.gif",
+      "captions": [
+        "Put a mark where you want to look",
+        "The code stops at that place",
+        "You can check the values at that moment"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Breakpoint",
+      "description": "A mark that pauses the project. Check values in the middle of a loop.",
+      "src": "assets/diagram-chapter_34-1.gif",
+      "captions": [
+        "What is a breakpoint?",
+        "A mark that pauses the project",
+        "Check values in the middle of a loop"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Pause with the debugger and investigate: what to do",
+      "description": "Turn on \"Debugger\" in the addons → Right-click to add a breakpoint → When it stops, see the variable panel",
+      "src": "assets/diagram-chapter_34-2.gif",
+      "captions": [
+        "Turn on \"Debugger\" in the addons",
+        "Right-click to add a breakpoint",
+        "When it stops, see the variable panel"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "What if it doesn't stop at the mark?",
+      "description": "The code may not get to that block. Follow the event and conditions in order.",
+      "src": "assets/diagram-chapter_34-3.gif",
+      "captions": [
+        "What if it doesn't stop at the mark?",
+        "The code may not get to that block",
+        "Follow the event and conditions in order"
+      ]
+    }
+  ]
+}

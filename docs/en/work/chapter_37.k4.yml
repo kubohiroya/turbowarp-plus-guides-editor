@@ -1,0 +1,289 @@
+# Choose between saving and saving a copy
+# Generated from the Japanese source story/lessons/chapter_37.k4.yml and story/locales/en/chapter_37.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Choose between saving and saving a copy
+  summary: Save to where your project is kept now, or save a copy somewhere else.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I want to make big changes for practice. But I want to keep my original Star Collecting.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Do you want to update this project? Or keep it, and save your experiment separately?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: I want to keep the original Star Collecting, and save my experiment in another file.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "You can choose between "
+          - span:
+              text: saving to the current place
+              style: keyword
+          - " and "
+          - span:
+              text: saving a copy
+              style: keyword
+          - " somewhere else."
+        figure:
+          asset: figure_chapter_37
+          alt: "Choose between saving and saving a copy: saving updates the current place → saving a copy goes to another place"
+          caption: Choose between saving and saving a copy
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        point: editor.projectTitle
+        text: If you have changes you haven't saved, a "*" appears after the project name in the menu bar and after the tab names. It goes away when you save, so it tells you whether you did. The save shortcut (Ctrl+S, or ⌘S on a Mac) saves either the whole project or just the file in the tab you're on, depending on the panel at the left. Look next to the menu item to see which.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: How do I save a copy for my experiment and keep the original project?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: editor.fileMenu
+        text: Before you open the File menu, check which project you're editing and where it's saved.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point: editor.fileMenu
+        text: To keep the original version, start with "Save a Copy of the Project…". It doesn't overwrite the original. To work in the copy, choose "Open the saved copy" after you save. If you downloaded an SB3, drag that file into Plus Editor.
+        figure:
+          asset: result_chapter_37_entry
+          alt: At the top, "Save a Copy of the Project…" in the File menu. Below it, the window for the name and the place to save, with the name "Star Collecting experiment".
+          caption: 'The window "Save a Copy of the Project…" opens: choose a name and where to save'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        text: I'll look for the command that keeps my experiment in another file. When I've seen the menu, I'll close it and come back to the lesson.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        text: When you save a copy, check the place and the name so you can tell it from the original. Changing the project title (the name people see) and renaming where it's saved are separate steps. In the browser, you can rename a project folder, but not the folder on your computer that you chose. In Desktop (the editor you install on your computer), save your changes before you rename. On GitHub (a service for keeping and sharing projects online), you rename it yourself on its settings page. See the feature guide on saving for details.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        text: "\"Keep editing the original\" means I edit the original, and \"Open the saved copy\" means I edit the experiment. If I practice in the copy and mess up, the real one is safe. It's like a stunt double."
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_37_entry:
+    kind: image
+    file: figures/results/chapter_37-entry.svg
+    delivery: embedded
+  figure_chapter_37:
+    kind: image
+    file: figures/chapter-37.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

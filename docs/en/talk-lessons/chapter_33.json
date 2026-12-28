@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "id": "chapter_33",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Preview assets and scenes",
+  "summary": "In editing screens that support it, you can preview pictures, sounds and scenes.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I can't tell which picture an asset block in Kamishibai uses from the file name alone.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "So you don't want to choose by name alone. You want to check what the asset really is before you use it?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. I want to see the picture or hear the sound, to tell assets with similar names apart.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "In editing screens that support it, you can check a preview of pictures, sounds and scenes.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "In editing screens that support it, you can check a ",
+            {
+              "span": {
+                "text": "preview",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " of pictures, sounds and scenes."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "In a project that supports it, you can try out a scene or an action before you apply your edits.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "When the name of an asset isn't enough, can I check the picture or sound before I decide?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Look for a Kamishibai block that supports asset previews. If you can't find one, use the example in the feature guide.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "tutorial.references",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Press the icon on a Kamishibai asset block, and a preview opens together with the form. You can look at the picture or play the sound before you save.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/documents/index.en.html#asset-preview"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/documents/index.en.html#runtime"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "If two assets have similar names, what should I look at before I choose?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Look at the picture or play the sound in the preview, then choose. What you can preview, and when your choice goes into the project, depends on the extension.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So I can check the real picture or sound, not just the name, and then choose. It's like a movie trailer.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/documents/index.en.html#asset-preview"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/documents/index.en.html#runtime"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Preview assets and scenes",
+      "description": "In editing screens that support it, you can preview pictures, sounds and scenes.",
+      "src": "assets/diagram-chapter_33-0.gif",
+      "captions": [
+        "Choose a likely asset",
+        "See inside it next to the settings",
+        "Check pictures and sounds before you save"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Preview",
+      "description": "A way to try the result before you decide. See and hear Kamishibai assets right there.",
+      "src": "assets/diagram-chapter_33-1.gif",
+      "captions": [
+        "What is a preview?",
+        "A way to try the result before you decide",
+        "See and hear Kamishibai assets right there"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Preview assets and scenes: what to do",
+      "description": "Press the icon on the asset block → Choose one in the form → Look at it or play it in the preview",
+      "src": "assets/diagram-chapter_33-2.gif",
+      "captions": [
+        "Press the icon on the asset block",
+        "Choose one in the form",
+        "Look at it or play it in the preview"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "What if the names look alike?",
+      "description": "Names alone don't show what's different. Compare the real things in the preview.",
+      "src": "assets/diagram-chapter_33-3.gif",
+      "captions": [
+        "What if the names look alike?",
+        "Names alone don't show what's different",
+        "Compare the real things in the preview"
+      ]
+    }
+  ]
+}

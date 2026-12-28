@@ -1,0 +1,352 @@
+{
+  "version": 1,
+  "id": "chapter_35",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Check the behavior you expect with a test",
+  "summary": "Write the actions and the result you expect as a test, and check that your project works that way.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "Playing the game to check it is fun, but doing all of it after every fix is a lot of work.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "So you want to do the same actions from the same initial values every time, and check the result? Initial values are what you put in the variables before you start.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. I want to check that the score is 20 after I add points twice.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can write the actions and the result you expect as a test, and check how your project works.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can write ",
+            {
+              "span": {
+                "text": "the actions and the result you expect",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " as a ",
+            {
+              "span": {
+                "text": "test",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", and check how your project works."
+          ],
+          "figure": {
+            "asset": "figure_chapter_35",
+            "alt": "Check the behavior you expect with a test: decide the input or actions → decide the result you expect → compare with the real result",
+            "caption": "Check the behavior you expect with a test",
+            "src": "assets/figure_chapter_35.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "Say the score is 0 and you call \"add points\" twice. You expect 20. The value you should get when everything works is called the expected value. Give the test a name that says what it checks, such as \"Adding points twice makes 20\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "I got 20 on my last test at school, but... How do I put together a test that checks that the score becomes 20?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Check that you can use TurboWarp-Test in a practice project. If you can't, write the setup, the actions and the expected value on paper.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "palette.menu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Name a TurboWarp-Test test hat (a hat block that marks the start of one test). Then add blocks for the setup, the actions and the check.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/testing/index.en.html#prepare"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "To check \"Adding points twice makes 20\", what do I write for the setup, the actions and the expected value?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Start from score 0, call it twice, and compare with 20. A test doesn't press the green flag (the button that starts your project), so setup that runs on the flag doesn't run, either. Put the block that sets the score to 0 inside the test.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So a test is: decide the starting state, do the actions, and compare with the value I expected.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/testing/index.en.html#prepare"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Check the behavior you expect with a test",
+      "description": "Write the actions and the result you expect as a test, and check that your project works that way.",
+      "src": "assets/diagram-chapter_35-0.gif",
+      "captions": [
+        "Set the score back to 0",
+        "Add 10 points, two times",
+        "Compare the result with 20"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Expected value",
+      "description": "The result you decide is right. 10 points twice makes 20 in all.",
+      "src": "assets/diagram-chapter_35-1.gif",
+      "captions": [
+        "What is an expected value?",
+        "The result you decide is right",
+        "10 points twice makes 20 in all"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Check the behavior you expect with a test: what to do",
+      "description": "Give the test hat a name → Add the setup and the actions → Add a block that checks for 20",
+      "src": "assets/diagram-chapter_35-2.gif",
+      "captions": [
+        "Give the test hat a name",
+        "Add the setup and the actions",
+        "Add a block that checks for 20"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "A new result every time?",
+      "description": "An earlier score may still be there. Set the score to 0 first in the test.",
+      "src": "assets/diagram-chapter_35-3.gif",
+      "captions": [
+        "A new result every time?",
+        "An earlier score may still be there",
+        "Set the score to 0 first in the test"
+      ]
+    }
+  ]
+}

@@ -5,7 +5,13 @@
     const fixed = {'操作の順番': 'Order of steps', '理由': 'Why', '答え・確認': 'What to do',
         // scenes.js の絵に直接書かれた言葉。
         'グローバル変数は一つを共有': 'All share one global variable', '残り時間は星ごとに持つ': 'Each star has its own time left',
-        '残り 2秒': '2 s left', '残り 4秒': '4 s left', '得点　1': 'score 1', 'どちらから読んでも 1': 'Both read 1'};
+        '残り 2秒': '2 s left', '残り 4秒': '4 s left', '得点　1': 'score 1', 'どちらから読んでも 1': 'Both read 1',
+        '間隔は60のまま': 'The gap stays 60', '前  5個': 'Before  5', '後  6個': 'After  6',
+        '作り替えたい！': 'I want to remix it!', 'ブロックを編集するには？': 'What do I need to edit blocks?', '編集用の SB3 を渡す': 'Give them the SB3 for editing',
+        '作り替える': 'Remix it', '遊ぶだけ': 'Just play it', '編集用 SB3': 'SB3 for editing', '再生用 HTML': 'HTML for playing',
+        '受け手は何をしたい？': 'What will they do with it?', '遊ぶ → HTML': 'Play → HTML', '改造 → SB3': 'Remix → SB3',
+        '共有先': 'Shared', '取得済み': 'Fetched', '手元の枝': 'Your branch', '手元の作品': 'Your project', 'C を記録して push': 'record C, then push',
+        'fetch の前': 'Before fetch', 'fetch で履歴を取得': 'Fetch gets the history', '手元のファイルはそのまま': 'Your files stay as they are'};
     const drawJapanese = draw, plainLabel = label;
     let captions, shown;
     const font = size => '700 ' + size + 'px "Hiragino Sans","Noto Sans CJK JP",system-ui,sans-serif';
