@@ -146,7 +146,7 @@
 <p><a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>を作る前に、手元の<code>main</code>を<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>の最新に合わせます（<a href="#push">12.7</a>の<a class="term" data-glossary href="../../glossary.html#term-pull" title="索引：プル（pull）">pull</a>）。そのあと、エディターでブランチを作ります。</p>
 <ol><li>「ファイル」→「別の場所から開く」→「フォルダを開く…」で<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>のルートのフォルダを選びます。作品が開き、<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a>が結び付きます。</li><li>作品の実行を止め、編集をすべて保存し、必要な変更を<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>しておきます。未保存の編集や未コミットの変更があると、ブランチを切り替えられません。</li><li><a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>のブランチのボタンを押して「新しいブランチ…」を選び、「新しいブランチの名前」に、<a class="term" data-glossary href="../../glossary.html#term-issue" title="索引：Issue">issue</a>の番号と内容が分かる名前（例：<code>12-neko-walk</code>）を入れます。「作ったら切り替える」にチェックし、「ブランチを作る」を押します。</li></ol>
 <figure>
-<a href="../images/git-branch-workspace.png"><img src="../images/git-branch-workspace.png" width="1440" height="960" alt="ブランチメニューで現在の12-neko-walkにチェックが付き、mainと「新しいブランチ…」が並ぶ。" loading="lazy"></a>
+<a href="../images/git-branch-workspace.png"><img src="../images/git-branch-workspace.png" width="1440" height="960" alt="ブランチメニューで現在の12-neko-walkにチェックが付き、mainと「新しいブランチ…」「ブランチを削除…」が並ぶ。" loading="lazy"></a>
 <figcaption>メニューバーのブランチ名を押すと、現在のブランチ（チェック付き）と切り替え先が並びます。「新しいブランチ…」でブランチを作れます。</figcaption>
 </figure>
 <p>過去のコミットから枝分かれさせるときは、「Git <a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>」でコミットの「⋯」→「ここからブランチを作る…」を選びます。</p>
@@ -195,7 +195,7 @@
 <ul>
 <li><code>git add</code>した変更も戻ります。ほかの道具で削除したファイルは復元されます。</li>
 <li>直前のコミットにない新しいファイルは削除されます。削除の前に、もう一度確認が出ます。</li>
-<li>作品のデータ（<code>project.source.json</code>など）と、作品が使っている<a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a>や<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>は、この操作では戻せません。確認の画面に理由が出ます。エディターで編集を取り消して、保存し直します。</li>
+<li>作品のデータ（<code>project.source.json</code>など）と、作品が使っている<a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a>や<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>は、この操作では戻せません。戻せない理由が画面に表示されます。エディターで編集を取り消して、保存し直します。</li>
 </ul>
 <h3 id="commit-author">コミットの作者を設定する</h3>
 <p>一人で選んだ<a href="../pair/#accounts">アカウント</a>の名前とメール、ペアでは<a href="../pair/#commit">確定した代表者</a>が優先されます。従来の<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a>設定だけを変えても、選択中の人は変わりません。</p>

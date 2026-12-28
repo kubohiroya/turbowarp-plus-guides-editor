@@ -146,7 +146,7 @@
 <p>Before you create a branch, bring your local <code>main</code> up to date with GitHub (pull in <a href="#push">12.7</a>). Then create a branch in the editor.</p>
 <ol><li>Choose "File" → "Open from Another Location" → "Open Folder…" and select the root folder of the repository. The project opens and Git is bound.</li><li>Stop the project, save all edits, and commit the changes you need. You cannot switch branches while there are unsaved edits or uncommitted changes.</li><li>Click the branch button in the menu bar, choose "New Branch…", and in "New branch name" enter a name that shows the issue number and what it is about (for example <code>12-cat-walk</code>). Check "Switch to it" and click "Create Branch".</li></ol>
 <figure>
-<a href="../images/en/git-branch-workspace.png"><img src="../images/en/git-branch-workspace.png" width="1440" height="960" alt="The branch menu marks 12-neko-walk as current and lists main and New branch." loading="lazy"></a>
+<a href="../images/en/git-branch-workspace.png"><img src="../images/en/git-branch-workspace.png" width="1440" height="960" alt="The branch menu marks 12-neko-walk as current and lists main, New Branch and Delete Branch." loading="lazy"></a>
 <figcaption>Clicking the branch name in the menu bar lists the current branch (checked) and the branches you can switch to. Create a branch with "New Branch…".</figcaption>
 </figure>
 <p>To branch off from an earlier commit, choose "⋯" → "Create branch here…" on the commit in "Git history".</p>
@@ -195,7 +195,7 @@
 <ul>
 <li>Changes added with <code>git add</code> are put back too. Files deleted with another tool are restored.</li>
 <li>New files that are not in the last commit are deleted. You are asked again before they are deleted.</li>
-<li>Project data (such as <code>project.source.json</code>) and the assets and extensions the project uses cannot be put back this way. The confirmation shows the reason. Undo the edit in the editor and save again.</li>
+<li>Project data (such as <code>project.source.json</code>) and the assets and extensions the project uses cannot be put back this way. The reason is shown on screen. Undo the edit in the editor and save again.</li>
 </ul>
 <h3 id="commit-author">Set the commit author</h3>
 <p>The <a href="../pair/index.en.html#accounts">selected solo account</a> or the <a href="../pair/index.en.html#commit">confirmed pair representative</a> takes precedence. Changing the Git configuration alone does not change that selection.</p>
