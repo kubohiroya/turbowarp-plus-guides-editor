@@ -1,0 +1,69 @@
+# 「AIに作品の修正を相談する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: AIに作品の修正を相談する
+  en: Ask an AI to help fix your project
+- ja: AIサービスの入口を設定し、修正範囲と確認方法を伝えて相談できます。
+  en: Set up a way to open an AI service, and tell it what to fix, what not to change and how to check.
+- ja: 変更前後のブロックを見比べる
+  en: Compare blocks before and after a change
+- ja: 作品のテストを実行する
+  en: Run the tests of a project
+- ja: マージプランの試遊状態をコーディングエージェントと共有する
+  en: Share the state of a merge plan playtest with a coding agent
+lines:
+  want:
+    ja: 「星を並べる」のブロックで星が5個並ぶよ。6個にしたいから、AIに作品ファイルの修正を頼めるかな？『いい感じに直して』だけじゃ、伝わらないよね。
+    en: The "line up stars" block lines up five stars. I want six, so can I ask an AI to fix the project file? "Make it nice" won't be enough, will it?
+  clarify:
+    ja: 直したいのは星を出す処理の個数だけかな？　間隔や消えるタイミングも変えたい？
+    en: Do you only want to fix the count in the code that makes the stars? Or change the gap and when they disappear, too?
+  answer:
+    ja: コードに書いた個数だけを変えたい。ほかの動きまで変わっていないか、自分で確認したいんだ。
+    en: I only want to change the count in the code. And I want to check for myself that nothing else has changed.
+  capability:
+    ja: 左上の「TurboWarp Plus」メニューにある「AI エージェント設定…」でサービスを選ぶと、左端の「AI エージェント」から相談できるよ。
+    en:
+    - Choose a service in "
+    - span:
+        text: AI agent settings
+        style: keyword
+    - …" in the "TurboWarp Plus" menu at the top left, and you can ask it for help from "
+    - span:
+        text: AI agents
+        style: keyword
+    - '" at the left edge.'
+    figure:
+      alt:
+        ja: AIに作品の修正を相談する：変更の目的・条件を伝える → AIの変更を確認する → 人が採用するか判断
+        en: 'Ask an AI to help fix your project: tell it the purpose and the conditions → check what the AI changed → a person decides whether to use it'
+      caption:
+        ja: AIに作品の修正を相談する
+        en: Ask an AI to help fix your project
+  example:
+    ja: 学校や家のルールを確認し、AIに渡してよいファイルだけを選ぼう。「Gで出す星を5個から6個にして。間隔と消える動きは変えないで」と頼めば、確認する場所もはっきりするよ。
+    en: Check the rules at your school and at home, and choose only files you may give to an AI. If you ask "Change the stars made with G from 5 to 6, and don't change the gap or how they disappear", what to check is clear, too.
+  how:
+    ja: AIに修正を頼む前に、どんな指示と確認方法を用意するの？
+    en: What instructions, and what way to check, do I get ready before I ask an AI for a fix?
+  prepare:
+    ja: 「関数練習」を開いて、会話の右上で「ステージ」を選ぼう。黄色い「g キーが押されたとき」のブロックをクリックして、星が5個出るか見てね。「会話に戻る」で続きを読めるよ。
+    en: Open "Function practice", and choose "Stage" at the top right of the conversation. Click the yellow "when g key pressed" block, and see whether five stars appear. "Show chat" lets you read on.
+  entry:
+    ja: AIに頼むときは作品を止め、練習用のコピーをAIが読める場所に保存しよう。ここでは自分で「星を並べる」の最初の5だけを6に直してもいいよ。隣の60は星の間隔だよ。
+    en: 'When you ask an AI, stop the project and save a practice copy where the AI can read it. Here, you can also fix it yourself: change just the first 5 in "line up stars" to 6. The 60 next to it is the gap between the stars.'
+    figure:
+      alt:
+        ja: 上は直す前の「星を並べる 5 60」、下は直した後の「星を並べる 6 60」。
+        en: At the top, "line up stars 5 60" before the fix. Below it, "line up stars 6 60" after the fix.
+      caption:
+        ja: 最初の5だけを6に直した後のブロック
+        en: The blocks after changing just the first 5 to 6
+  try:
+    ja: 差分で個数だけが変わったか見て、ステージを表示して同じ黄色いブロックをクリックするね。星は6個かな？　間隔と消える動きも比べて、テストがあればもう一度動かすよ。
+    en: I'll look at the diff to see that only the count changed, show the stage, and click the same yellow block. Are there six stars? I'll compare the gap and how they disappear, too, and if there are tests, I'll run them again.
+  check:
+    ja: 「外部変更あり」で未保存の編集とぶつかったら、破棄する前に比較しよう。テストが失敗したら、失敗したブロックと値を確かめてAIに伝えよう。直したら同じテストをもう一度実行するよ。コミットや公開には別に許可が必要だよ。
+    en: If "External changes detected." appears and it clashes with edits you haven't saved, compare them before you discard anything. If a test fails, check which block failed and its values, and tell the AI. After the fix, run the same test again. Committing and publishing need permission of their own.
+  review:
+    ja: AIを開くだけではフォルダは読めないんだね。まず練習用のコピーで試して、頼んでいない変更があったら、そこを戻してから確かめ直すよ。
+    en: So opening an AI doesn't let it read my folder. I'll try it in a practice copy first, and if there's a change I didn't ask for, I'll undo that part and check again.

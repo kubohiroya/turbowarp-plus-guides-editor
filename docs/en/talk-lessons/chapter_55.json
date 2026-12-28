@@ -1,0 +1,428 @@
+{
+  "version": 1,
+  "id": "chapter_55",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Ask an AI to help fix your project",
+  "summary": "Set up a way to open an AI service, and tell it what to fix, what not to change and how to check.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "The \"line up stars\" block lines up five stars. I want six, so can I ask an AI to fix the project file? \"Make it nice\" won't be enough, will it?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Do you only want to fix the count in the code that makes the stars? Or change the gap and when they disappear, too?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "I only want to change the count in the code. And I want to check for myself that nothing else has changed.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Choose a service in \"AI agent settings…\" in the \"TurboWarp Plus\" menu at the top left, and you can ask it for help from \"AI agents\" at the left edge.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.logo",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "Choose a service in \"",
+            {
+              "span": {
+                "text": "AI agent settings",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "…\" in the \"TurboWarp Plus\" menu at the top left, and you can ask it for help from \"",
+            {
+              "span": {
+                "text": "AI agents",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "\" at the left edge."
+          ],
+          "figure": {
+            "asset": "figure_chapter_55",
+            "alt": "Ask an AI to help fix your project: tell it the purpose and the conditions → check what the AI changed → a person decides whether to use it",
+            "caption": "Ask an AI to help fix your project",
+            "src": "assets/figure_chapter_55.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "Check the rules at your school and at home, and choose only files you may give to an AI. If you ask \"Change the stars made with G from 5 to 6, and don't change the gap or how they disappear\", what to check is clear, too.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "What instructions, and what way to check, do I get ready before I ask an AI for a fix?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Open \"Function practice\", and choose \"Stage\" at the top right of the conversation. Click the yellow \"when g key pressed\" block, and see whether five stars appear. \"Show chat\" lets you read on.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "When you ask an AI, stop the project and save a practice copy where the AI can read it. Here, you can also fix it yourself: change just the first 5 in \"line up stars\" to 6. The 60 next to it is the gap between the stars.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/screen/index.en.html#ai-agents"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/feature-map/index.en.html#availability"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/screen/index.en.html#ai-project-edit"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/git/index.en.html#external-changes"
+            },
+            {
+              "label": "Detailed steps 5",
+              "url": "../../features/github/index.en.html#agent"
+            },
+            {
+              "label": "Detailed steps 6",
+              "url": "../../features/testing/index.en.html#workflow"
+            },
+            {
+              "label": "Compare blocks before and after a change",
+              "url": "../../features/git/index.en.html#block-diff"
+            },
+            {
+              "label": "Run the tests of a project",
+              "url": "../../features/testing/index.en.html#run"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_55_entry",
+            "alt": "At the top, \"line up stars 5 60\" before the fix. Below it, \"line up stars 6 60\" after the fix.",
+            "caption": "The blocks after changing just the first 5 to 6",
+            "src": "assets/result_chapter_55_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll look at the diff to see that only the count changed, show the stage, and click the same yellow block. Are there six stars? I'll compare the gap and how they disappear, too, and if there are tests, I'll run them again.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "If \"External changes detected.\" appears and it clashes with edits you haven't saved, compare them before you discard anything. If a test fails, check which block failed and its values, and tell the AI. After the fix, run the same test again. Committing and publishing need permission of their own.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So opening an AI doesn't let it read my folder. I'll try it in a practice copy first, and if there's a change I didn't ask for, I'll undo that part and check again.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/screen/index.en.html#ai-agents"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/feature-map/index.en.html#availability"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/screen/index.en.html#ai-project-edit"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/git/index.en.html#external-changes"
+            },
+            {
+              "label": "Detailed steps 5",
+              "url": "../../features/github/index.en.html#agent"
+            },
+            {
+              "label": "Detailed steps 6",
+              "url": "../../features/testing/index.en.html#workflow"
+            },
+            {
+              "label": "Compare blocks before and after a change",
+              "url": "../../features/git/index.en.html#block-diff"
+            },
+            {
+              "label": "Run the tests of a project",
+              "url": "../../features/testing/index.en.html#run"
+            },
+            {
+              "label": "Share the state of a merge plan playtest with a coding agent",
+              "url": "../../features/git/index.en.html#merge-plan-share"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Ask an AI to help fix your project",
+      "description": "Set up a way to open an AI service, and tell it what to fix, what not to change and how to check.",
+      "src": "assets/diagram-chapter_55-0.gif",
+      "captions": [
+        "Save your current project",
+        "Limit what it may touch",
+        "Check the proposed change yourself"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "AI agent",
+      "description": "A helper that works by your instructions. Say which files it may touch, and why.",
+      "src": "assets/diagram-chapter_55-1.gif",
+      "captions": [
+        "What is an AI agent?",
+        "A helper that works by your instructions",
+        "Say which files it may touch, and why"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Ask an AI to help fix your project: what to do",
+      "description": "Check the rules, stop the project, save → Open \"AI agent settings…\" from the logo → Say which part to fix, and how",
+      "src": "assets/diagram-chapter_55-2.gif",
+      "captions": [
+        "Check the rules, stop the project, save",
+        "Open \"AI agent settings…\" from the logo",
+        "Say which part to fix, and how"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Can I use the fix as it is?",
+      "description": "It may include changes you didn't mean. Read the diff, run it, and then decide.",
+      "src": "assets/diagram-chapter_55-3.gif",
+      "captions": [
+        "Can I use the fix as it is?",
+        "It may include changes you didn't mean",
+        "Read the diff, run it, and then decide"
+      ]
+    }
+  ]
+}

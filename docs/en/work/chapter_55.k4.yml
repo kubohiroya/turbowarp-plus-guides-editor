@@ -1,0 +1,294 @@
+# Ask an AI to help fix your project
+# Generated from the Japanese source story/lessons/chapter_55.k4.yml and story/locales/en/chapter_55.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Ask an AI to help fix your project
+  summary: Set up a way to open an AI service, and tell it what to fix, what not to change and how to check.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: The "line up stars" block lines up five stars. I want six, so can I ask an AI to fix the project file? "Make it nice" won't be enough, will it?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Do you only want to fix the count in the code that makes the stars? Or change the gap and when they disappear, too?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: I only want to change the count in the code. And I want to check for myself that nothing else has changed.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        point: editor.logo
+        text:
+          - Choose a service in "
+          - span:
+              text: AI agent settings
+              style: keyword
+          - …" in the "TurboWarp Plus" menu at the top left, and you can ask it for help from "
+          - span:
+              text: AI agents
+              style: keyword
+          - '" at the left edge.'
+        figure:
+          asset: figure_chapter_55
+          alt: "Ask an AI to help fix your project: tell it the purpose and the conditions → check what the AI changed → a person decides whether to use it"
+          caption: Ask an AI to help fix your project
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: Check the rules at your school and at home, and choose only files you may give to an AI. If you ask "Change the stars made with G from 5 to 6, and don't change the gap or how they disappear", what to check is clear, too.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: What instructions, and what way to check, do I get ready before I ask an AI for a fix?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: key
+        text: Open "Function practice", and choose "Stage" at the top right of the conversation. Click the yellow "when g key pressed" block, and see whether five stars appear. "Show chat" lets you read on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point:
+          block: call
+          input: count
+        text: 'When you ask an AI, stop the project and save a practice copy where the AI can read it. Here, you can also fix it yourself: change just the first 5 in "line up stars" to 6. The 60 next to it is the gap between the stars.'
+        figure:
+          asset: result_chapter_55_entry
+          alt: At the top, "line up stars 5 60" before the fix. Below it, "line up stars 6 60" after the fix.
+          caption: The blocks after changing just the first 5 to 6
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point:
+          block: key
+        text: I'll look at the diff to see that only the count changed, show the stage, and click the same yellow block. Are there six stars? I'll compare the gap and how they disappear, too, and if there are tests, I'll run them again.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        text: If "External changes detected." appears and it clashes with edits you haven't saved, compare them before you discard anything. If a test fails, check which block failed and its values, and tell the AI. After the fix, run the same test again. Committing and publishing need permission of their own.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        text: So opening an AI doesn't let it read my folder. I'll try it in a practice copy first, and if there's a change I didn't ask for, I'll undo that part and check again.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_55_entry:
+    kind: image
+    file: figures/results/chapter_55-entry.svg
+    delivery: embedded
+  figure_chapter_55:
+    kind: image
+    file: figures/chapter-55.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

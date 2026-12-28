@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "id": "chapter_53",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "See where to click with the pop-out guide",
+  "summary": "Show guide sprites on the real editor, and have them point out where to do each step.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "Pura and Moko are talking outside the conversation screen! Can they show me where to click in the editor, right on the spot?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "You want to be shown the real search box, not a picture inside the stage?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. I want to use that search box myself while I read the conversation.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can show guide sprites on the real editor, and have them point out where to do each step.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can show ",
+            {
+              "span": {
+                "text": "guide sprites",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " on the real editor, and have them point out where to do each step."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "You can move through the conversation with \"Previous\" and \"Next\", or with the section headings. Pura and Moko move along with it. When you play a tour from a link on a narrow screen, the view may move, too, so that you can see the block it's about.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "project.search",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I show the guides on the real editor?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Save the project you have open, and find the link that opens the conversation guide in the course list.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Open the conversation with \"Open the conversation guide in your current project\" in the course list. It's separate from this Kamishibai screen, and shows the history of the conversation and a \"Pop-out guide\" check box.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "tutorial.toggle",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/editor-guide/index.en.html#try"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/editor-guide/index.en.html#targets"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll check \"Pop-out guide\" and press \"Next\". Then I'll compare where Pura and Moko are on the editor with what they say in the conversation.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": "project.search",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "If you uncheck it, the guides on the editor close, and the conversation and the practice code stay. Pressing \"Next\" doesn't mean you've done the step. If the guide can't find the place, open the panel it needs, then check the box again.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "tutorial.toggle",
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "Moving the conversation along and really doing the step are two different things. With the red arrow, I'll never get lost again. ...On the screen, anyway.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "project.search",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "project.search",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/editor-guide/index.en.html#try"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/editor-guide/index.en.html#targets"
+            },
+            {
+              "label": "Play a guided tour from a link",
+              "url": "../../features/editor-guide/index.en.html#tour-link"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "See where to click with the pop-out guide",
+      "description": "Show guide sprites on the real editor, and have them point out where to do each step.",
+      "src": "assets/diagram-chapter_53-0.gif",
+      "captions": [
+        "Read about it in the conversation guide",
+        "Turn on the pop-out guide",
+        "They guide you near the place to click"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Pop-out guide",
+      "description": "Pura and Moko appear where you click. You can still read earlier lines, too.",
+      "src": "assets/diagram-chapter_53-1.gif",
+      "captions": [
+        "What is the pop-out guide?",
+        "Pura and Moko appear where you click",
+        "You can still read earlier lines, too"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "See where to click with the pop-out guide: what to do",
+      "description": "Open the conversation guide from the list → Check \"Pop-out guide\" → Press \"Next\" and see where they are",
+      "src": "assets/diagram-chapter_53-2.gif",
+      "captions": [
+        "Open the conversation guide from the list",
+        "Check \"Pop-out guide\"",
+        "Press \"Next\" and see where they are"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Can't find the check box?",
+      "description": "It's part of the conversation screen. Open the chat guide from the course list.",
+      "src": "assets/diagram-chapter_53-3.gif",
+      "captions": [
+        "Can't find the check box?",
+        "It's part of the conversation screen",
+        "Open the chat guide from the course list"
+      ]
+    }
+  ]
+}
