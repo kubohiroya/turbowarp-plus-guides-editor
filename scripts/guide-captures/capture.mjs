@@ -12,7 +12,8 @@ import * as pair from './pair.mjs';
 import * as tutorial from './tutorial.mjs';
 import * as palette from './palette.mjs';
 import * as forms from './forms.mjs';
-const groups=[basics,menus,folder,connected,pair,tutorial,palette,forms],args=process.argv.slice(2),all=groups.flatMap(g=>g.scenes);
+import * as variables from './variables.mjs';
+const groups=[basics,menus,folder,connected,pair,tutorial,palette,forms,variables],args=process.argv.slice(2),all=groups.flatMap(g=>g.scenes);
 if(args.includes('--list')){console.log(all.join('\n'));process.exit()}
 const unknown=args.filter(a=>!all.includes(a));if(unknown.length)throw Error('場面がない: '+unknown.join(', '));
 const langs=(process.env.LANGS||'ja,en').split(',');

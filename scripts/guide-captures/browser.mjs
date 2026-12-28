@@ -11,8 +11,8 @@ export const SITE='https://kubohiroya.github.io/turbowarp-plus-editor/';
 export const WORK=REPO+'/.tmp/guide-captures';
 export const md5=b=>createHash('md5').update(b).digest('hex');
 export async function launch(){const b=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--enable-experimental-web-platform-features']});return b}
-export async function context(b,lang,viewport={width:1440,height:1000}){
- const c=await b.newContext({viewport,locale:lang==='ja'?'ja-JP':'en-US',timezoneId:'Asia/Tokyo',deviceScaleFactor:1});c.setDefaultTimeout(15000);await cached(c);return c}
+export async function context(b,lang,viewport={width:1440,height:1000},deviceScaleFactor=1){
+ const c=await b.newContext({viewport,locale:lang==='ja'?'ja-JP':'en-US',timezoneId:'Asia/Tokyo',deviceScaleFactor});c.setDefaultTimeout(15000);await cached(c);return c}
 export async function ready(p){await p.waitForFunction(()=>window.vm?.runtime.targets.length>0&&document.querySelector('.blocklyBlockCanvas'),null,{timeout:60000});await p.waitForTimeout(2500)}
 export async function open(c,lang,sb3,name='project.sb3',site=SITE){
  const p=await c.newPage();const u=new URL(site+'editor.html');u.searchParams.set('lang',lang);

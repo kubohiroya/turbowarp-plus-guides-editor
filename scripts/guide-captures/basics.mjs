@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 // 作例と Ball Demo を開いて撮る場面。
 import {run,context,open,ready,shot,shown,btn,REPO} from './browser.mjs';import {prepare,sample,T} from './samples.mjs';import fs from 'node:fs/promises';
-const L={ja:{split:'パネルを横に分割',layout:'編集パネルのレイアウト',calls:'呼び出し関係',msg:'メッセージ',cos:'コスチューム画像',snd:'音',fn:'ハット・関数一覧',vars:'変数',stage:'ステージ',how:'コードの表示方法',z:/行順で縦に表示/,runMenu:'実行画面の開き方',tab:'タブで表示',list:'変数一覧',panel:'パネル',codeMenu:'コード',zMenu:/行順で縦に表示/},
-en:{split:'Split right',layout:'Editor panel layout',calls:'Calls',msg:'Messages',cos:'Costumes',snd:'Sounds',fn:'Hats and functions',vars:'Variables',stage:'Stage',how:'Code layout',z:/View by row/,runMenu:'Run view opening options',tab:'Show in a tab',list:'Variable list',panel:'Panels',codeMenu:'Code',zMenu:/View by row/}};
+const L={ja:{split:'パネルを横に分割',layout:'編集パネルのレイアウト',calls:'呼び出し関係',msg:'メッセージ',cos:'コスチューム画像',snd:'音',fn:'ハット・関数一覧',vars:'プロパティ',stage:'ステージ',how:'コードの表示方法',z:/行順で縦に表示/,runMenu:'実行画面の開き方',tab:'タブで表示',list:'変数一覧',panel:'パネル',codeMenu:'コード',zMenu:/行順で縦に表示/},
+en:{split:'Split right',layout:'Editor panel layout',calls:'Calls',msg:'Messages',cos:'Costumes',snd:'Sounds',fn:'Hats and functions',vars:'Properties',stage:'Stage',how:'Code layout',z:/View by row/,runMenu:'Run view opening options',tab:'Show in a tab',list:'Variable list',panel:'Panels',codeMenu:'Code',zMenu:/View by row/}};
 export const capture=async(wanted,langs)=>{await prepare();await run(wanted,langs,(b,l)=>{const s=L[l],t=T[l],W=(p,ms=1300)=>p.waitForTimeout(ms);
  const view=(p,n,i=0)=>p.getByRole('tab',{name:n,exact:true}).filter({visible:true}).nth(i).click();
  const sprite=async(p,name)=>{await p.locator(`[title="${name}"]:visible`).last().click();await W(p)};
