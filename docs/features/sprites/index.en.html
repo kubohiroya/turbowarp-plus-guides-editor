@@ -11,7 +11,7 @@
 <header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../index.en.html">Feature guide</a> › 3. Edit sprites and the Stage · <a href="index.html" hreflang="ja" lang="ja">日本語</a></p>
-<p class="eyebrow">Feature guide 3/15 · Updated December 27, 2026</p>
+<p class="eyebrow">Feature guide 3/15 · Updated December 29, 2026</p>
 <h1>Edit sprites and the Stage</h1>
 <p class="lead">Choose what to edit in the sprite list on the left, then use the icons stacked along the left edge of the editor panel to switch between the free layout of code, the list of hats and functions, the calls between functions, costumes, sounds, variables, and messages.</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">Choose a Pura and Moko lesson (Japanese)</a></p>
 <nav class="topic-nav" aria-label="Feature guide topics">
@@ -46,6 +46,7 @@
 <li><a href="#media-panes">3.4 Edit costumes and sounds</a></li>
 <li><a href="#variable-pane">3.5 Edit properties, variables and lists</a></li>
 <li class="subsection"><a href="#variable-panel">Watching values in the variable list</a></li>
+<li class="subsection"><a href="#list-table">Edit a list as a table or a tree</a></li>
 <li class="subsection"><a href="#actor-switch">Choose a clone by actor name</a></li>
 <li><a href="#messages">3.6 Check who sends and receives messages</a></li>
 <li><a href="#backdrop">3.7 Edit the Stage</a></li>
@@ -90,7 +91,11 @@
 <h3>Adding a function</h3>
 <p>Press "+ Add a new function" below the list to open a dialog for the "Function name" and its "Kind": "Standard (My Blocks)" or "TurboWarp Plus named function". Press "Add" to create the function below the existing scripts and open it in the code area on the right. A standard function is a custom block definition with no inputs. You cannot add a function whose name is already taken. If you choose a named function and the "TurboWarp-Named-Functions" extension is not loaded, it is loaded at that point.</p>
 <h3 id="named-functions">Make and call a named function with inputs</h3>
-<p>The palette of the "TurboWarp-Named-Functions" extension also has a definition that shows its inputs as blocks: "define my_function (a) (b)". Place it in Free layout and click the icon at the left end of the block to open its <a href="../documents/index.en.html#forms">form</a>. Enter the name of the function in "NAME", set the name (key) and type of each input under "Basic" in "SCHEMA", and click "Save".</p>
+<p>The palette of the "TurboWarp-Named-Functions" extension also has a definition that shows its inputs as blocks: "define my_function (a) (b)". Place it in Free layout and click the icon at the left end of the block to open its <a href="../documents/index.en.html#forms">form</a>. Enter the name of the function in "NAME", set the name and type of each input under "Table" in "SCHEMA", and click "Save".</p>
+<figure class="guide-detail"><a href="../images/en/schema-table.png"><img src="../images/en/schema-table.png" width="820" height="819" alt="The form with &quot;Table&quot; selected under &quot;SCHEMA&quot;. Rows a, b and c each have a type, a Required box and a × button." loading="lazy"></a><figcaption>The inputs edited in the table. The text input "c" has been added.</figcaption></figure>
+<ul><li><strong>Change the inputs</strong>: "Add a row" adds an input and "×" removes one. Clear "Required" for an input that can be left out.</li>
+<li><strong>Mistakes</strong>: while a name is empty or used twice, the reason is shown and "Save" cannot be pressed.</li>
+<li><strong>Finer rules</strong>: use "Basic" or "Expert" for settings the table does not have, such as a range or a list of allowed values.</li></ul>
 <figure class="guide-detail"><a href="../images/en/named-function.png"><img src="../images/en/named-function.png" width="720" height="420" alt="Two scripts in the code area. Above, define add (a) (b) with return a + b under it. Below, when green flag clicked with say call add a 3 b 5 under it." loading="lazy"></a><figcaption>Scripts that define "add", a function that adds two numbers, and call it with 3 and 5.</figcaption></figure>
 <ul><li><strong>Use an input</strong>: drag an input out of the definition to get a copy. The input in the definition stays.</li>
 <li><strong>Call the function</strong>: a block such as "call add a ( ) b ( )" appears in the palette, and you can put variables and calculations in its fields. It appears for functions whose inputs are all required and each have a single type: number, integer, string or boolean.</li>
@@ -141,7 +146,7 @@
 <h3>Reviewing variables and lists in the table</h3>
 <p>The table's columns are the [x] icon, the green flag icon, "Type", "Name", "Value", "Read", "Write", and "Actions". The checkbox in the [x] column turns the value's display in the <a href="#variable-panel">"Variable list" panel</a> on or off. The checkbox in the green flag column turns the value's display in the Run view (Stage) on or off. The "Type" column reads "Variable", "List" or "Constant". Click a column heading to sort by it.</p>
 <p>The "Read" and "Write" columns show how many blocks read and change the variable. Click a count to open the menu-bar search filtered by "Variable access", where you can jump to the matching blocks (<a href="../search/index.en.html#project-search">Search the whole project</a>).</p>
-<p>A list's "Value" shows its first five items, and the number of remaining items appears as, for example, "+1". Press "Edit", with the pencil icon in the "Value" column, to open the "Edit list" dialog, where you can change items, move them up or down, delete them, and use "Add item". Press "Save" to apply the changes.</p>
+<p>A list's "Value" shows its first five items, and the number of remaining items appears as, for example, "+1". Press "Edit", with the pencil icon in the "Value" column, to open the "Edit list" dialog, where you can change items, move them up or down, delete them, and use "Add item". Press "Save" to apply the changes. You can edit a list of objects or arrays <a href="#list-table">as a table or a tree</a>.</p>
 <figure><a href="../images/en/properties-variables.png"><img src="../images/en/properties-variables.png" width="1440" height="1000" alt="The left pane lists the variable speed and the list route. The right pane shows the blocks that use them." loading="lazy"></a><figcaption>Variables on the left and Free layout on the right. One block reads speed and one changes it.</figcaption></figure>
 <p>Split the panel and open "Properties" in one pane and "Free layout" in the other to edit code while watching the values (<a href="../workspace/index.en.html#split-panes">splitting panels</a>).</p>
 <p><a href="../ball-demo/index.en.html#section-2-3">Editing and saving a list from the table in the Ball Demo</a></p>
@@ -154,11 +159,29 @@
 <li>Drag the dotted handle at the left to change the order. You can also select the handle and press the up and down arrow keys.</li>
 <li>Press "×" to take a variable off the panel. The variable itself is not deleted.</li>
 <li>Your choice of variables, their order and the folded headings are saved in the project and come back when you reopen it.</li>
-<li>The panel only shows values. To change one, use the variables of the sprite or the Stage.</li>
+<li>The panel only shows values. To change one, use the "Properties" of the sprite or the Stage. You can also <a href="#list-table">open a list in a table tab</a> and change it there.</li>
 <li>Values for each clone are not shown. The panel shows the original sprite's value.</li>
 <li>On a narrow screen such as a phone, checking the box does not open the panel. Open it from the "Panels" menu.</li>
 </ul>
 <figure><a href="../images/variable-panel.png"><img src="../images/variable-panel.png" width="1440" height="790" alt="The selected speed variable and route list appear in the variable list beside the run view. Japanese UI." loading="lazy"></a><figcaption>The variable list and the Run view in tabs (Japanese).</figcaption></figure>
+<h3 id="list-table">Edit a list as a table or a tree</h3>
+<p>An item of a list can hold an object, a set of names and values such as <code>{"name":"slime","health":10}</code>. You can edit such a list as a table with one row for each item. It also works for a list of arrays and for a plain list.</p>
+<ol>
+<li>Show the list in the <a href="#variable-panel">"Variable list"</a>.</li>
+<li>In the row of the list, press the table icon ("Edit … in a tab") to the right of the number of items. A tab with the name of the list opens.</li>
+<li>Click a cell, change the value and press Enter. The change goes into the list at once. Press Esc to leave the cell without changing it.</li>
+</ol>
+<figure><a href="../images/en/list-table.png"><img src="../images/en/list-table.png" width="1440" height="1000" alt="In the tab on the right, the list &quot;enemies&quot; is a table of three rows with the columns name, health, boss and items." loading="lazy"></a><figcaption>A list of objects opened as a table. The names (keys) in the objects become the columns. "Item in the variable" at the bottom is what the selected row really holds.</figcaption></figure>
+<ul>
+<li><strong>Change the type of a value</strong>: while editing a cell, choose "Text", "Number", "Boolean" and so on to the right of the value. The number 10 and the text "10" are different.</li>
+<li><strong>Add rows and columns</strong>: "Add row" adds a row with the same columns below the selected one. "Add column" adds a column to every row.</li>
+<li><strong>Move or delete a row</strong>: select the row and press "↑", "↓" or "Delete" at the bottom right.</li>
+<li><strong>Sort or filter the view</strong>: click a column heading, or type in "Filter". Only the view changes, not the order of the list.</li>
+<li><strong>Undo</strong>: use "Undo" and "Redo" at the top right of the tab.</li>
+</ul>
+<p>A cell that shows <code>[2]</code> or <code>{3}</code> has an array or an object in it. Click it to switch to "Tree" and edit the values inside. Press "＋" to add an element or a key, and "×" to delete one.</p>
+<figure><a href="../images/en/list-tree.png"><img src="../images/en/list-tree.png" width="1440" height="1000" alt="The tree with the third item open. &quot;sword&quot; and &quot;gem&quot; are under &quot;items&quot;." loading="lazy"></a><figcaption>The "items" cell of the dragon opened in the tree.</figcaption></figure>
+<p>You can edit while the project runs. If the project changes the item you are editing first, choose "Overwrite with mine" or "Keep the current value". The tab is not saved in the project. After you reopen the project, open it again from the "Variable list".</p>
 <h3>Creating, renaming, and deleting variables and lists</h3>
 <p>Press "Add a new sprite variable" ("Add a new global variable" for the Stage) at the bottom left of the panel to open the creation dialog. Choose what to create with the "Variable" and "List" tabs at the top, enter a name, and press "Create". When creating a global variable, you can also choose "Cloud variable".</p>
 <p>Hover over a variable's row, or focus it with the keyboard, to show the "Rename variable" and "Delete variable" buttons in the "Actions" column.</p>
