@@ -1,0 +1,272 @@
+# Follow an array with the Data Structure Inspector
+# Generated from the Japanese source story/lessons/chapter_16_2.k4.yml and story/locales/en/chapter_16_2.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Follow an array with the Data Structure Inspector
+  summary: Record how an array, a row of numbers, changes, and compare the last values with the ones a step before.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Basic practice
+  more_title: More practice
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I put a 2 after 3 and 1, but somehow the 2 is at the front. Did it cut in line?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Let's find the moment it cut in. A set of numbers in order is called an "array".
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: If I only look at the beginning and the end, I can't tell what happened on the way.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "With the "
+          - span:
+              text: '"Data Structure Inspector"'
+              style: keyword
+          - ' in "Panels", you can record the changes one by one.'
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        point: code.workspace
+        text: Read the Lab blocks. They add a 2 after 3 and 1, and then swap the first and the last.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: So right after it's added, is the 2 still at the end?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        text: Click this line first, then choose "Panels" → "Data Structure Inspector" → "Show in a tab". When you start recording, the blocks of this practice run by themselves.
+        waitFor: advance
+    - broadcastMessageAndWait: Start recording
+    - broadcastMessageAndWait: End recording after the swap
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        text: At the end it's 2, 1, 3. I want to see the order right after the 2 was added.
+        waitFor: advance
+    - broadcastMessageAndWait: One step before the swap
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        text: One step before, it's 3, 1, 2. Positions in an array count from 0, so swapping number 0 and number 2 changed the number at the front.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        text: Return to the end with "Latest". "History" shows the steps in order, and "Metrics" shows how many there were.
+        waitFor: advance
+    - broadcastMessageAndWait: Latest order
+    - broadcastMessageAndWait: List of the history
+    - broadcastMessageAndWait: Check the counts
+    - broadcastMessageAndWait: Show the array
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        text: The 2 didn't cut in line! It came to the front with the last swap. And however often I looked back, the numbers in the project stayed the same.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: null
+      ArrowUp: history.previousScene
+      ArrowDown: null

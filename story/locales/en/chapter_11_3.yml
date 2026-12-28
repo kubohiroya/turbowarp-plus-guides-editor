@@ -1,0 +1,117 @@
+# 「関数とメッセージのつながりをたどる」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: 関数とメッセージのつながりをたどる
+  en: Follow the links between functions and messages
+- ja: 矢印の両端に移動し、Escで出発した位置に戻れます。
+  en: Go to either end of an arrow, and press Esc to return to where you started.
+- ja: 右クリックでたどる
+  en: Follow links with a right-click
+- ja: 定義からの復帰を待つ
+  en: Wait for coming back from the definition
+- ja: 左上の赤い「星を並べる」を右クリック→「関数の定義へジャンプ」。移動中か到着直後にEscを押そう。
+  en: Right-click the red "line up stars" at the top left → "Jump to function definition". Press Esc while it moves, or as soon as it gets there.
+- ja: 定義への移動を待つ
+  en: Wait for going to the definition
+- ja: 赤い「星を並べる」を右クリック→「関数の定義へジャンプ」。今度は到着まで待とう。
+  en: Right-click the red "line up stars" → "Jump to function definition". This time, wait until it gets there.
+- ja: 呼び出し元への移動を待つ
+  en: Wait for going to the caller
+- ja: 定義の先頭を右クリック→「関数の呼び出し元へジャンプ」を選ぼう。
+  en: Right-click the top of the definition → "Jump to function caller".
+- ja: 受信先への移動を待つ
+  en: Wait for going to the receiver
+- ja: 「星の準備を送る」を右クリック。「メッセージの受信先へジャンプ」から、まず「配置練習」を選ぼう。
+  en: Right-click "broadcast stars ready". From "Jump to message receiver", choose "Layout practice" first.
+- ja: 送信元への移動を待つ
+  en: Wait for going to the sender
+- ja: 「星の準備を受け取ったとき」を右クリック→「メッセージの送信元へジャンプ」を選ぼう。
+  en: Right-click "when I receive stars ready" → "Jump to message sender".
+- ja: 別のスプライトへの移動を待つ
+  en: Wait for going to another sprite
+- ja: 「星の準備を送る」を右クリック。「メッセージの受信先へジャンプ」から「練習相手」を選ぼう。移動したらすぐEscで戻り、「実行画面」タブを開いてね。
+  en: Right-click "broadcast stars ready". From "Jump to message receiver", choose "Partner". Once you're there, press Esc right away to come back, and open the "Run view" tab.
+lines:
+  want:
+    ja: 「星を並べる」の中身を見たいけど、どこにあるの？
+    en: I want to see what's inside "line up stars". Where is it?
+  clarify:
+    ja: 処理に名前を付けて呼び出せるのが関数だよ。中身を書いた場所を定義というんだ。そこへ行ってみる？
+    en: A function is a job with a name that you can call. The place where its contents are written is called the definition. Shall we go there?
+  answer:
+    ja: 帰り道も教えて。コードの中で迷子になりそう！
+    en: Tell me the way back, too. I might get lost in the code!
+  capability:
+    ja: 右クリックでジャンプすると、矢印をたどって表示が移るよ。すぐにEscを押すと元の位置へ戻れるよ。
+    en:
+    - 'Right-click and '
+    - span:
+        text: jump
+        style: keyword
+    - ' to follow an arrow, and the view moves there. Press '
+    - span:
+        text: Esc
+        style: keyword
+    - ' right away to go back to where you were.'
+    figure:
+      alt:
+        ja: 関数とメッセージをそれぞれ往復し、ジャンプ直後のEscでも元の表示に戻る。
+        en: Go there and back, once for the function and once for the message. Pressing Esc right after a jump also takes you back.
+      caption:
+        ja: 関数とメッセージのつながりをたどる
+        en: Follow the links between functions and messages
+  example:
+    ja: メッセージは、別のスクリプトに送る合図だよ。黄色い「星の準備を送る」から受け取る場所へも移動できるんだ。
+    en: A message is a signal you send to another script. From the yellow "broadcast stars ready" you can also go to the place that receives it.
+  how:
+    ja: 行った先から、逆にたどることもできるの？
+    en: And once I'm there, can I follow it backwards?
+  prepare:
+    ja: ステージをクリックして会話を一つ進めたら、「配置練習」で赤い「星を並べる」から定義へ飛び、すぐにEscで戻ろう。
+    en: Click the stage to go one line further. Then, in "Layout practice", jump from the red "line up stars" to the definition, and press Esc right away to come back.
+    figure:
+      alt:
+        ja: 呼び出すブロックのメニューで「関数の定義へジャンプ」を赤枠で示す。
+        en: In the menu of the block that makes the call, "Jump to function definition" is marked in red.
+      caption:
+        ja: 出発前　赤い「星を並べる」を右クリック
+        en: 'Before leaving: right-click the red "line up stars"'
+  entry:
+    ja: 関数を呼んだ場所を呼び出し元というよ。もう一度飛んで、定義の先頭を右クリック。「関数の呼び出し元へジャンプ」で呼んだ場所に移ろう。
+    en: The place that calls a function is the caller. Jump again, and right-click the top of the definition. Use "Jump to function caller" to go to the place that called it.
+    figure:
+      alt:
+        ja: 定義の先頭を右クリックしたメニューで「関数の呼び出し元へジャンプ」を赤枠で示す。
+        en: In the menu from right-clicking the top of the definition, "Jump to function caller" is marked in red.
+      caption:
+        ja: 移動先　定義から呼び出した場所へ
+        en: 'At the other end: from the definition to the place that called it'
+  try:
+    ja: 今度は黄色い「星の準備を送る」から「メッセージの受信先へジャンプ」。まず「配置練習」を選んで、受け取る側の先頭から「メッセージの送信元へジャンプ」を試すね。
+    en: Next, "Jump to message receiver" from the yellow "broadcast stars ready". I choose "Layout practice" first, and from the top of the script that receives it I try "Jump to message sender".
+    figure:
+      alt:
+        ja: 送信ブロックの「メッセージの受信先へジャンプ」に二つの受信先が並ぶ。上の「配置練習」を選ぶ。
+        en: '"Jump to message receiver" on the sending block lists two receivers. Choose "Layout practice" at the top.'
+      caption:
+        ja: 送信側に戻ったら　まず「配置練習」へ
+        en: 'Back at the sender: go to "Layout practice" first'
+  check:
+    ja: 同じ送信ブロックから今度は「練習相手」へジャンプ。すぐEscで戻ったら、右上の「実行画面」タブを開いて続けよう。
+    en: From the same sending block, jump to "Partner" this time. Press Esc right away to come back, then open the "Run view" tab at the top right and carry on.
+    figure:
+      alt:
+        ja: 同じ二つの受信先のうち、別のスプライト「練習相手」を赤枠で示す。
+        en: Of the same two receivers, the other sprite, "Partner", is marked in red.
+      caption:
+        ja: 同じ送信ブロックから　今度は「練習相手」へ
+        en: 'From the same sending block: this time to "Partner"'
+  review:
+    ja: 同じ「星の準備」でも、受信するスプライトを選べるね。矢印が見えないときも、移動先のスプライト名で確かめられるよ。
+    en: I can choose which sprite's receiver to go to, even for the same "stars ready". When I can't see the arrow, the sprite name in the menu tells me where I'm going.
+    figure:
+      alt:
+        ja: 「練習相手」で合図を受け取るブロックと、戻った先の「配置練習」の送信ブロック。
+        en: The block in "Partner" that receives the signal, and the sending block back in "Layout practice".
+      caption:
+        ja: 別のスプライトに移動した後　Esc で出発点へ
+        en: 'After moving to another sprite: press Esc to return to the start'

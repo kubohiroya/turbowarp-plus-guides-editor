@@ -1,0 +1,367 @@
+{
+  "version": 1,
+  "id": "chapter_11_6",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Choose which arrows to show",
+  "summary": "Hide the arrows for functions and for messages separately, and show them again.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "The arrows cross, and I lose track of where the signal that clears the stars goes.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Shall we keep only the signal line, and hide the function line for a moment?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. But if I hide the line, does the function that lines up the stars stop working, too?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "\"Show arrows\" only changes which lines you see. The blocks work just as before.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "Function calls, message sends and receivers, extension block references. You see only the kinds that are checked.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Do I right-click on a block for that?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Basic practice",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Right-click an empty part of the code in \"Layout practice\". In \"Show arrows\", uncheck \"Function calls\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_6_prepare",
+            "alt": "An empty part of the code was right-clicked. In \"Show arrows\", \"Function calls\" is checked.",
+            "caption": "Check which kinds are showing",
+            "src": "assets/result_chapter_11_6_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Now you can see that the signal goes to the bottom right. Choose \"Function calls\" in the same menu once more to bring the line back.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "send"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Video: choose which arrows to show",
+              "url": "../../features/blocks/index.en.html#demo-arrows"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_6_entry",
+            "alt": "The line from the sender at the top left to the receiver at the bottom right is still there.",
+            "caption": "After hiding the function line",
+            "src": "assets/result_chapter_11_6_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "This time I want to see only where the function goes. I'll uncheck \"Message sends and receivers\".",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_6_try",
+            "alt": "Choose \"Message sends and receivers\" in \"Show arrows\".",
+            "caption": "With the function line back, on to the signal line",
+            "src": "assets/result_chapter_11_6_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More practice",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "You could follow it from the red block to the definition at the top right. Check \"Message sends and receivers\" again, too.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_6_check",
+            "alt": "The line from the red call to the definition at the top right is still there.",
+            "caption": "After hiding the signal line",
+            "src": "assets/result_chapter_11_6_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "Both lines are back! When lines overlap, I show only the kind I want to follow.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Video: choose which arrows to show",
+              "url": "../../features/blocks/index.en.html#demo-arrows"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_6_review",
+            "alt": "From the call to the definition, and from the sender to the receiver. Both lines are visible.",
+            "caption": "After bringing back both kinds of line",
+            "src": "assets/result_chapter_11_6_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Choose which arrows to show",
+      "description": "Hide the arrows for functions and for messages separately, and show them again.",
+      "src": "assets/diagram-chapter_11_6-0.gif",
+      "captions": [
+        "When two lines overlap,",
+        "keep only the kind you follow",
+        "The blocks work just as before"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Show arrows",
+      "description": "It turns each kind of line on or off. You see the kinds that are checked.",
+      "src": "assets/diagram-chapter_11_6-1.gif",
+      "captions": [
+        "What is Show arrows?",
+        "It turns each kind of line on or off",
+        "You see the kinds that are checked"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Choose which arrows to show: what to do",
+      "description": "Right-click an empty spot → Uncheck Function calls → Follow the signal, then check it again",
+      "src": "assets/diagram-chapter_11_6-2.gif",
+      "captions": [
+        "Right-click an empty spot",
+        "Uncheck Function calls",
+        "Follow the signal, then check it again"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "How do I keep just the function line?",
+      "description": "Uncheck Message sends and receivers. When you've checked, show both.",
+      "src": "assets/diagram-chapter_11_6-3.gif",
+      "captions": [
+        "How do I keep just the function line?",
+        "Uncheck Message sends and receivers",
+        "When you've checked, show both"
+      ]
+    }
+  ]
+}

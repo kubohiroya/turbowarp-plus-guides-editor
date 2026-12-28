@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "id": "chapter_17",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Open code from the list of hats and functions",
+  "summary": "Go from the list of hats and functions to where code starts and to definitions.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "Which block does lining up the stars start from?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Do you want to tell apart the code that starts from an event and the function that gets called?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "I want to find the code that starts with the G key and the definition of \"line up stars\". The G stands for \"Go, go, go\"... or does it?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "From the list of hats and functions, you can go to where code starts and to definitions.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "From the ",
+            {
+              "span": {
+                "text": "list of hats and functions",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", you can go to where code starts and to definitions."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "A hat block is a block that starts the code below it when an event happens. You can find function definitions in the same list.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "What do I open to find events and function definitions in a list?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Open the code of \"Function practice\" and look at the icons on the left edge.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "panel.code",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Among the buttons on the left edge of the editor panel (where you edit code), open \"Hats and functions\". Click an item, and its script opens on the right.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "panel.functions",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#functions"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_17_entry",
+            "alt": "The second icon on the left edge is outlined in red, and the list has \"when g key pressed\", \"when I start as a clone\" and \"line up stars\".",
+            "caption": "\"Hats and functions\" open: hats and functions are listed separately",
+            "src": "assets/result_chapter_17_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "In \"Function practice\", I'll look in the list for \"when g key pressed\" and the definition of \"line up stars\".",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "blocks_block_chapter_17_hats",
+            "alt": "Above is the \"when g key pressed\" script, and below is the definition of \"line up stars\". The hat block and the definition block are outlined in red.",
+            "caption": "Two starting points to find in the list (in red: the g key hat and the definition of \"line up stars\")",
+            "src": "assets/blocks_block_chapter_17_hats.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "A hat is where code starts when something happens. A definition is code that works when it's called.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So a hat is what gets the code going, and a function definition is the code that gets called.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#functions"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Open code from the list of hats and functions",
+      "description": "Go from the list of hats and functions to where code starts and to definitions.",
+      "src": "assets/diagram-chapter_17-0.gif",
+      "captions": [
+        "A list of where code starts",
+        "Find events and definitions by name",
+        "Choose one to go to its code"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Hat block",
+      "description": "The top block that says when to start. It can start code when you press a key.",
+      "src": "assets/diagram-chapter_17-1.gif",
+      "captions": [
+        "What is a hat block?",
+        "The top block that says when to start",
+        "It can start code when you press a key"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Open code from the list of hats and functions: what to do",
+      "description": "Open \"Hats and functions\" on the left → Choose \"when g key pressed\" → Look at the top of the code you see",
+      "src": "assets/diagram-chapter_17-2.gif",
+      "captions": [
+        "Open \"Hats and functions\" on the left",
+        "Choose \"when g key pressed\"",
+        "Look at the top of the code you see"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Can I find function definitions, too?",
+      "description": "The list has functions as well. Choose the definition of \"line up stars\".",
+      "src": "assets/diagram-chapter_17-3.gif",
+      "captions": [
+        "Can I find function definitions, too?",
+        "The list has functions as well",
+        "Choose the definition of \"line up stars\""
+      ]
+    }
+  ]
+}

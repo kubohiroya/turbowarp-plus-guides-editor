@@ -1,0 +1,63 @@
+# 「変数・リストの共有範囲を変える」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: 変数・リストの共有範囲を変える
+  en: Change who shares a variable or list
+- ja: 変数やリストを、作品全体またはスプライト専用として使い分けられます。
+  en: Choose whether a variable or list is for the whole project or for one sprite only.
+lines:
+  want:
+    ja: 星ごとの残り時間を、うっかり全員で共有していたよ。
+    en: I meant each star to have its own time left, but they were all sharing one.
+  clarify:
+    ja: 残り時間は作品全体で1つ？ それとも星ごとに異なる値かな？
+    en: Is there one time left for the whole project? Or a different value for each star?
+  answer:
+    ja: 星ごとに異なる値にしたい。全員で共有する得点とは分けたいよ。
+    en: A different value for each star. The score is shared by everyone, so I want to keep that apart.
+  capability:
+    ja: 変数やリストを、作品全体で使うか、スプライト専用にするか使い分けられるよ。
+    en:
+    - 'You can choose whether a variable or list is for the '
+    - span:
+        text: whole project
+        style: keyword
+    - ' or '
+    - span:
+        text: for one sprite only
+        style: keyword
+    - .
+    figure:
+      alt:
+        ja: 変数・リストの共有範囲を変える：作品全体：どの対象も使える → スプライト専用：対象に属する
+        en: 'Change who shares a variable or list: whole project, anyone can use it → for one sprite only, belongs to that sprite'
+      caption:
+        ja: 変数・リストの共有範囲を変える
+        en: Change who shares a variable or list
+  example:
+    ja: ほかのスプライトやステージで使っている項目は、スプライト専用にはできないよ。スプライト専用にすると、クローンはそれぞれ自分の値を持つようになるんだ。
+    en: If another sprite or the Stage uses a variable, you can't make it for one sprite only. When a variable is for one sprite only, each clone has its own value.
+  how:
+    ja: 作品全体で使う変数とスプライト専用の変数を切り替えるには？
+    en: How do I switch a variable between the whole project and one sprite?
+  prepare:
+    ja: 練習用のコピーで、得点を共有する場面と星ごとに値を持つ場面を考えよう。
+    en: In a practice copy, think of a scene where a score is shared and one where each star has its own value.
+  entry:
+    ja: スプライトを選んで、パレットの変数を右クリックし、「グローバル変数にする」か「スプライト変数にする」を選ぼう。確認画面を読んで、「変更」で確定だよ。
+    en: Choose the sprite, right-click a variable in the palette, and choose "Make it a global variable" or "Make it a sprite variable". Read the message, and press "Change" to confirm.
+    figure:
+      alt:
+        ja: 上は変数の右クリックメニュー、下は「グローバル変数にする」の確認画面。クローンが1つの値を共有するようになる、という注意がある。
+        en: Above is the right-click menu of a variable, and below is the message for "Make it a global variable". It warns that the clones will all share one value.
+      caption:
+        ja: 変数を右クリックして「グローバル変数にする」を選ぶと、確認画面が出る
+        en: Right-click a variable, choose "Make it a global variable", and you're asked to confirm
+  try:
+    ja: 得点と星ごとの残り時間、どちらが作品全体で、どちらが星専用に向くか考えてみるね。
+    en: 'The score and the time left of each star: which one suits the whole project, and which one a single sprite? I''ll think about it.'
+  check:
+    ja: 得点は作品全体、星ごとに違う残り時間はスプライト専用にするのが自然だよ。変更する前に、その変数を使っているブロックと、クローンごとの値の変わり方を確かめよう。
+    en: It's natural to have the score for the whole project, and the time left, which differs from star to star, for one sprite only. Before you change it, check the blocks that use the variable and how the value changes in each clone.
+  review:
+    ja: 全体で同じ値を使うか、対象ごとに別の値を持つかで共有範囲を選ぶんだね。ぼくのおやつは、もちろん自分だけの方で。
+    en: So I choose by whether everyone uses the same value, or each one has its own. My snacks are for one sprite only, of course.

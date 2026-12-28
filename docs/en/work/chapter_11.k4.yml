@@ -1,0 +1,335 @@
+# Select and deselect in the free layout
+# Generated from the Japanese source story/lessons/chapter_11.k4.yml and story/locales/en/chapter_11.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Select and deselect in the free layout
+  summary: Select two scripts that are far apart, and use an area to add to the selection or remove from it.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Basic practice
+  more_title: More practice
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: Four scripts (clusters of blocks snapped together). I want to select only the two on the left.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: "Shall we try both ways: selecting them one by one, and drawing a box around several at once?"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Yes. And I want to know how to go back when I select too many by accident!
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "You can select one at a time with "
+          - span:
+              text: Ctrl+click
+              style: keyword
+          - ", or several at once with "
+          - span:
+              text: Shift+drag
+              style: keyword
+          - .
+        figure:
+          asset: figure_chapter_11
+          alt: Select two scripts, remove just one of them with an area, then click the background to clear every blue outline.
+          caption: Select and deselect in the free layout
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: On a Mac, use ⌘ instead of Ctrl. A selected script gets a blue outline. Click it again in the same way to deselect it.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: When I want the blue line gone, do I get out my eraser?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: key
+        text: No eraser needed. Open "Layout practice". Click the stage to move the conversation along. When "Your turn" appears, select the script at the top left first.
+        figure:
+          asset: result_chapter_11_prepare
+          alt: None of the four has a blue outline. The top-left hat, the first one to click, is marked in red.
+          caption: 'Before selecting: start with "when g key pressed" at the top left'
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for the top left
+    - broadcastMessageAndWait: Wait for the diagonal pair
+    - broadcastMessageAndWait: Wait for deselecting the bottom right
+    - broadcastMessageAndWait: Wait for the bottom right again
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point: code.workspace
+        text: The free layout is the view where you can put scripts anywhere you like. You deselected just the one at the bottom right and selected it again. Next, release the key and click the background of the code once.
+        figure:
+          asset: result_chapter_11_entry
+          alt: Only the top left and the bottom right have a blue outline, with empty space between them.
+          caption: "After selecting again: the top-left and bottom-right scripts"
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for clearing everything
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point: code.workspace
+        text: This time I hold Shift and drag from an empty spot, so that the box touches the two on the left.
+        figure:
+          asset: result_chapter_11_try
+          alt: The blue outlines are gone. The top-left and bottom-left hats, the ones to box in next, are marked in red.
+          caption: "After clearing everything: draw a box over the two on the left"
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for the box on the left
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        point:
+          block: cloned
+        text: Of those two, deselect only the bottom left. Then press Esc to clear the rest, and select just the one at the bottom right.
+        figure:
+          asset: result_chapter_11_check
+          alt: The two on the left are selected and the two on the right are not. Next, deselect only the bottom left.
+          caption: "After selecting with a box: blue outlines on the two on the left only"
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for taking out the bottom left
+    - broadcastMessageAndWait: Wait for clearing with Esc
+    - broadcastMessageAndWait: Wait for selecting the receiver
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        point:
+          block: receiver
+        text: Now only the bottom right has a blue outline. To deselect just one, click it again. To deselect everything, press Esc!
+        figure:
+          asset: result_chapter_11_review
+          alt: The outlines on the left are gone, and only "when I receive stars ready" at the bottom right is blue.
+          caption: "After selecting again: only the bottom right has a blue outline"
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_11_review:
+    kind: image
+    file: figures/results/chapter_11-review.svg
+    delivery: embedded
+  result_chapter_11_check:
+    kind: image
+    file: figures/results/chapter_11-check.svg
+    delivery: embedded
+  result_chapter_11_entry:
+    kind: image
+    file: figures/results/chapter_11-entry.svg
+    delivery: embedded
+  result_chapter_11_prepare:
+    kind: image
+    file: figures/results/chapter_11-prepare.svg
+    delivery: embedded
+  result_chapter_11_try:
+    kind: image
+    file: figures/results/chapter_11-try.svg
+    delivery: embedded
+  figure_chapter_11:
+    kind: image
+    file: figures/chapter-11.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: null
+      ArrowUp: history.previousScene
+      ArrowDown: null

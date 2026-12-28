@@ -1,0 +1,51 @@
+# 「作品内文書とコードを並べて編集する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: 作品内文書とコードを並べて編集する
+  en: Edit project documents and code side by side
+- ja: 作品内の文書とコードを並べて編集し、保存先を確認できます。
+  en: Edit a document in your project next to the code, and check where it's saved.
+- ja: スプライトの状態を文書に残す
+  en: Keep the state of sprites in a document
+lines:
+  want:
+    ja: 紙芝居の台本と、呼び出すコードを見比べたい。
+    en: I want to compare my Kamishibai script with the code that calls it.
+  clarify:
+    ja: 変更したい台本は作品の中？ 手元の外部ファイル？
+    en: Is the script you want to change inside the project? Or in a separate file on your computer?
+  answer:
+    ja: まず作品の中の台本を編集したい。外部ファイルとの違いも知りたい。
+    en: First I want to edit the one inside the project. And I want to know how it differs from a separate file.
+  capability:
+    ja: 作品の中の文書とコードを並べて編集して、保存先も確かめられるよ。
+    en:
+    - 'You can edit '
+    - span:
+        text: documents and code
+        style: keyword
+    - ' in a project side by side, and check '
+    - span:
+        text: where they're saved
+        style: keyword
+    - .
+  example:
+    ja: 作品内の文書と外部の原文は、保存先が違うよ。ブラウザー版でVS Code（コードを書くソフト）を使うときは、手元のパソコンで「ローカル連携」を動かして、エディターとVS Codeをつなぐんだ。
+    en: A document in the project and the source text outside it are saved in different places. To use VS Code (software for writing code) with the browser version, you run the "local companion" on your computer, and it connects the editor and VS Code.
+  how:
+    ja: 台本とコードを同時に見ながら直すには？
+    en: How do I fix the script and the code while I look at both?
+  prepare:
+    ja: 作品内文書がある練習用のコピーを開こう。外部ファイルを編集する場合は保存場所も確かめてね。
+    en: Open a practice copy that has a document in the project. If you're going to edit a separate file, check where that's saved, too.
+  entry:
+    ja: '対応する作品内文書のYAMLタブを開こう。YAMLは「名前: 値」の形で書く文書の書き方だよ。コードとペインを分けて並べよう。ブロック表示に対応した台本は、再生中でも文字とブロックの表示を切り替えられるよ。'
+    en: 'Open the YAML tab of the document. YAML is a way of writing documents in the form "name: value". Split the panes and put it next to the code. If the script can be shown as blocks, you can switch between text and blocks even while the project is running.'
+  try:
+    ja: 変更したいのがSB3の中の台本か、手元の外部ファイルか、先に決めてみるね。説明書を読みながら組み立てるなんて、プラモデルみたい。……プラモコ？
+    en: First I'll decide which one I want to change, the script in the SB3 or the file on my computer. Building something with the instructions beside me is like making a model kit. ...A model Moko?
+  check:
+    ja: 保存先を確かめてから編集しよう。Desktop版はパソコンに入れて使うエディターだよ。外部編集に対応した版なら、アプリからVS Codeを開けるよ。ブラウザー版なら、Node.js（ローカル連携を動かすソフト）で「ローカル連携」を起動して、そこからエディターを開こう。
+    en: Check where it's saved before you edit. The Desktop version is an editor you install on your computer. If your version supports editing outside the app, you can open VS Code from it. With the browser version, start the "local companion" with Node.js (the software that runs it), and open the editor from there.
+  review:
+    ja: 作品内の文書と外部ファイルでは保存先が違うから、編集する方を先に確かめるんだね。
+    en: A document in the project and a separate file are saved in different places, so first I check which one I'm editing.

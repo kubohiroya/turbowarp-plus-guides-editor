@@ -1,0 +1,400 @@
+{
+  "version": 1,
+  "id": "chapter_11",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Select and deselect in the free layout",
+  "summary": "Select two scripts that are far apart, and use an area to add to the selection or remove from it.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "Four scripts (clusters of blocks snapped together). I want to select only the two on the left.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Shall we try both ways: selecting them one by one, and drawing a box around several at once?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. And I want to know how to go back when I select too many by accident!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can select one at a time with Ctrl+click, or several at once with Shift+drag.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can select one at a time with ",
+            {
+              "span": {
+                "text": "Ctrl+click",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", or several at once with ",
+            {
+              "span": {
+                "text": "Shift+drag",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ],
+          "figure": {
+            "asset": "figure_chapter_11",
+            "alt": "Select two scripts, remove just one of them with an area, then click the background to clear every blue outline.",
+            "caption": "Select and deselect in the free layout",
+            "src": "assets/figure_chapter_11.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "On a Mac, use ⌘ instead of Ctrl. A selected script gets a blue outline. Click it again in the same way to deselect it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "When I want the blue line gone, do I get out my eraser?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Basic practice",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "No eraser needed. Open \"Layout practice\". Click the stage to move the conversation along. When \"Your turn\" appears, select the script at the top left first.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_prepare",
+            "alt": "None of the four has a blue outline. The top-left hat, the first one to click, is marked in red.",
+            "caption": "Before selecting: start with \"when g key pressed\" at the top left",
+            "src": "assets/result_chapter_11_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "The free layout is the view where you can put scripts anywhere you like. You deselected just the one at the bottom right and selected it again. Next, release the key and click the background of the code once.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Check before you undo",
+              "url": "../../features/blocks/index.en.html#delete-preview"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_entry",
+            "alt": "Only the top left and the bottom right have a blue outline, with empty space between them.",
+            "caption": "After selecting again: the top-left and bottom-right scripts",
+            "src": "assets/result_chapter_11_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "This time I hold Shift and drag from an empty spot, so that the box touches the two on the left.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_try",
+            "alt": "The blue outlines are gone. The top-left and bottom-left hats, the ones to box in next, are marked in red.",
+            "caption": "After clearing everything: draw a box over the two on the left",
+            "src": "assets/result_chapter_11_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More practice",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Of those two, deselect only the bottom left. Then press Esc to clear the rest, and select just the one at the bottom right.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "cloned"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_check",
+            "alt": "The two on the left are selected and the two on the right are not. Next, deselect only the bottom left.",
+            "caption": "After selecting with a box: blue outlines on the two on the left only",
+            "src": "assets/result_chapter_11_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "Now only the bottom right has a blue outline. To deselect just one, click it again. To deselect everything, press Esc!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "receiver"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Check before you undo",
+              "url": "../../features/blocks/index.en.html#delete-preview"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_review",
+            "alt": "The outlines on the left are gone, and only \"when I receive stars ready\" at the bottom right is blue.",
+            "caption": "After selecting again: only the bottom right has a blue outline",
+            "src": "assets/result_chapter_11_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Select and deselect in the free layout",
+      "description": "Select two scripts that are far apart, and use an area to add to the selection or remove from it.",
+      "src": "assets/diagram-chapter_11-0.gif",
+      "captions": [
+        "Select two that are far apart",
+        "Click one again to deselect it",
+        "Click the background to clear all"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Selecting an area",
+      "description": "Selecting everything a box touches. You start dragging from an empty spot.",
+      "src": "assets/diagram-chapter_11-1.gif",
+      "captions": [
+        "What is selecting an area?",
+        "Selecting everything a box touches",
+        "You start dragging from an empty spot"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Select and deselect in the free layout: what to do",
+      "description": "Select two with Ctrl or ⌘ → Shift+drag a box to add → Shift+Alt+drag a box to remove",
+      "src": "assets/diagram-chapter_11-2.gif",
+      "captions": [
+        "Select two with Ctrl or ⌘",
+        "Shift+drag a box to add",
+        "Shift+Alt+drag a box to remove"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "How do I deselect just one?",
+      "description": "Hold Ctrl or ⌘. Click the selected script again.",
+      "src": "assets/diagram-chapter_11-3.gif",
+      "captions": [
+        "How do I deselect just one?",
+        "Hold Ctrl or ⌘",
+        "Click the selected script again"
+      ]
+    }
+  ]
+}

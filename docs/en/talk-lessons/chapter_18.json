@@ -1,0 +1,355 @@
+{
+  "version": 1,
+  "id": "chapter_18",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Edit one script in its own view",
+  "summary": "Open a single script in its own view and concentrate on it.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "There's so much other code that the script I'm reading gets lost in it.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "So you don't want to delete the other code, just see the part you're working on separately?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. I want to keep the rest, and concentrate on the script I'm reading now.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can open one script in its own view and concentrate on it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can open ",
+            {
+              "span": {
+                "text": "one script",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " in its own view and concentrate on it."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "You read the cluster you're interested in apart from the code around it. You can edit it right there, too.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "What do I press to see just one script?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Find the G key script in \"Function practice\". You can't edit a script separately in \"View by row (Z)\" or \"View by column (N)\". Right-click an empty spot and choose \"Code layout\" → \"Show actual positions\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Right-click a block and choose \"Entire Script\" → \"Edit in Split Pane\". Each part of a divided screen is called a pane.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "panel.code",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#functions"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/blocks/index.en.html#context-menu"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_18_entry",
+            "alt": "\"when g key pressed\" is highlighted in the list on the left, and the pane on the right shows just that script, nice and big.",
+            "caption": "After choosing \"Edit in Split Pane\": the list on the left, and only the chosen script on the right",
+            "src": "assets/result_chapter_18_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll right-click the \"when g key pressed\" cluster and open it in its own view. The list is on the left and just that script is on the right.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Opening a script in its own view only changes what you see. What starts the script stays the same, and so do the other scripts.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So this view just narrows down what I'm editing, and doesn't remove the other scripts. I could use a focus mode myself.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#functions"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/blocks/index.en.html#context-menu"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Edit one script in its own view",
+      "description": "Open a single script in its own view and concentrate on it.",
+      "src": "assets/diagram-chapter_18-0.gif",
+      "captions": [
+        "Choose one script out of many",
+        "See only the one you chose",
+        "Edit without the rest in your way"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Own view",
+      "description": "An editor showing just one script. You can read long code from the top.",
+      "src": "assets/diagram-chapter_18-1.gif",
+      "captions": [
+        "What is a script's own view?",
+        "An editor showing just one script",
+        "You can read long code from the top"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Edit one script in its own view: what to do",
+      "description": "In the free layout, right-click the G key code → Open \"Entire Script\" → Choose \"Edit in Split Pane\"",
+      "src": "assets/diagram-chapter_18-2.gif",
+      "captions": [
+        "In the free layout, right-click the G key code",
+        "Open \"Entire Script\"",
+        "Choose \"Edit in Split Pane\""
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Did the other code disappear?",
+      "description": "You see only one script in its own view. To see everything, go back to the free layout.",
+      "src": "assets/diagram-chapter_18-3.gif",
+      "captions": [
+        "Did the other code disappear?",
+        "You see only one script in its own view",
+        "To see everything, go back to the free layout"
+      ]
+    }
+  ]
+}

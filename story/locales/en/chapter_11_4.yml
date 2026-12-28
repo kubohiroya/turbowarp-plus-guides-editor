@@ -1,0 +1,137 @@
+# 「関連するスクリプトを集める」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: 関連するスクリプトを集める
+  en: Gather related scripts
+- ja: 呼び出し先と受信先を選び、逆に呼び出し元と送信元を一つずつ、またはまとめて選べます。
+  en: Select what a script calls and what receives its messages, or go the other way and select callers and senders, one by one or all at once.
+- ja: 右クリックの一覧
+  en: The lists in the right-click menu
+- ja: 呼び出し側の選択を待つ
+  en: Wait for selecting the caller
+- ja: Ctrl（Macは⌘）を押しながら左上のスクリプトだけをクリックしよう。
+  en: Hold Ctrl (⌘ on a Mac) and click only the script at the top left.
+- ja: 関数の個別追加を待つ
+  en: Wait for adding the function
+- ja: 左上を右クリック→「関数呼び出し一覧」→「星を並べる」→「この関数を選択に追加」。
+  en: Right-click the top left → "Function calls" → "line up stars" → "Add this function to selection".
+- ja: 受信先の一括追加を待つ
+  en: Wait for adding all receivers
+- ja: 左上を右クリック→「メッセージ送信一覧」の最後で受信スクリプトをすべて選択に追加しよう。
+  en: Right-click the top left → at the end of "Message sends", add all the scripts that receive its messages to the selection.
+- ja: 呼び出し元を探す前の解除を待つ
+  en: Wait for clearing before callers
+- ja: コードの空白をクリックして、三つの青い輪郭を消そう。
+  en: Click an empty part of the code to clear the three blue outlines.
+- ja: 呼び出し元の個別追加を待つ
+  en: Wait for adding one caller
+- ja: 右上の定義を右クリック。「関数の呼び出し元一覧」→1番の項目→「この呼び出し元を選択に追加」を選ぼう。
+  en: Right-click the definition at the top right. Choose "Function callers" → item 1 → "Add this caller to selection".
+- ja: 呼び出し元の一括追加前の解除を待つ
+  en: Wait for clearing before all callers
+- ja: Ｇキーだけが青くなったら、空白をクリックして解除しよう。
+  en: When only the g key is blue, click an empty spot to clear it.
+- ja: 呼び出し元の一括追加を待つ
+  en: Wait for adding all callers
+- ja: 右上の定義を右クリック。「関数の呼び出し元一覧」の最後から、呼び出し元をすべて選択に追加しよう。
+  en: Right-click the definition at the top right. At the end of "Function callers", add all the callers to the selection.
+- ja: 送信元の個別追加前の解除を待つ
+  en: Wait for clearing before one sender
+- ja: 青い輪郭が二つ付いたね。空白をクリックして解除しよう。
+  en: Now there are two blue outlines. Click an empty spot to clear them.
+- ja: 送信元の個別追加を待つ
+  en: Wait for adding one sender
+- ja: 右下の受信ブロックを右クリック。「メッセージの送信元一覧」→Ｈキーの項目→「この送信元を選択に追加」を選ぼう。
+  en: Right-click the receiving block at the bottom right. Choose "Message senders" → the h key item → "Add this sender to selection".
+- ja: 送信元を探す前の解除を待つ
+  en: Wait for clearing before all senders
+- ja: Ｈキーだけが青くなったら、空白をクリックして解除しよう。
+  en: When only the h key is blue, click an empty spot to clear it.
+- ja: 送信元の一括追加を待つ
+  en: Wait for adding all senders
+- ja: 右下の受信ブロックを右クリック。「メッセージの送信元一覧」の最後から、送信元をすべて選択に追加しよう。
+  en: Right-click the receiving block at the bottom right. At the end of "Message senders", add all the senders to the selection.
+lines:
+  want:
+    ja: 星を並べるコードをまとめたいけど、どれが仲間かな？
+    en: I want to gather the code that lines up the stars, but which scripts belong together?
+  clarify:
+    ja: 左上から呼ぶ関数と、合図を受け取るスクリプトを集めようか。
+    en: Let's gather the function that the top left calls and the script that receives its signal.
+  answer:
+    ja: うん。関係のないものはそのままにしたいな。
+    en: Yes. And I want to leave the ones that have nothing to do with it.
+  capability:
+    ja: 右クリックの一覧では、行き先を一つずつ選ぶことも、一覧の最後からまとめて追加することもできるよ。
+    en:
+    - 'In the lists in the right-click menu, you can choose where they lead '
+    - span:
+        text: one by one
+        style: keyword
+    - ', or use the last item to '
+    - span:
+        text: add them all at once
+        style: keyword
+    - .
+    figure:
+      alt:
+        ja: 左上から定義と受信側を追加して計三つを選び、左下が選択に含まれないことを確かめる。
+        en: From the top left, add the definition and the receiver so that three are selected, and check that the bottom left is not one of them.
+      caption:
+        ja: 関連するスクリプトを集める
+        en: Gather related scripts
+  example:
+    ja: 選択に加えられるのは今のスプライトの中だけだよ。ジャンプと違って、選んでも表示位置は変わらないよ。
+    en: You can only add scripts in the current sprite to the selection. And unlike a jump, selecting doesn't move your view.
+  how:
+    ja: 仲間を増やしても、最初の一つは選んだまま？
+    en: If I add friends to the group, does the first one stay selected?
+  prepare:
+    ja: ステージをクリックして会話を一つ進めたら、「配置練習」の左上のスクリプトだけを選ぼう。
+    en: Click the stage to go one line further. Then select only the top-left script in "Layout practice".
+    figure:
+      alt:
+        ja: 上に G キー、下に H キーのスクリプト。最初に選ぶ G キーに赤枠。
+        en: The g key script is at the top and the h key script is below. The g key, the first one to select, is marked in red.
+      caption:
+        ja: 追加前　左上の G キーから始めよう
+        en: 'Before adding: start with the g key at the top left'
+  entry:
+    ja: キーを離して左上を右クリック。「関数呼び出し一覧」から「星を並べる」の定義を選択に加えよう。
+    en: Release the key and right-click the top left. From "Function calls", add the definition of "line up stars" to the selection.
+    figure:
+      alt:
+        ja: 左上の G キーを選択して右クリックすると、「関数呼び出し一覧」の右に「星を並べる」が出る。
+        en: With the g key script selected at the top left, right-clicking shows "line up stars" to the right of "Function calls".
+      caption:
+        ja: 一本選んだ後　「関数呼び出し一覧」を開こう
+        en: 'After selecting one: open "Function calls"'
+  try:
+    ja: 左上をもう一度右クリック。「メッセージ送信一覧」の最後で受信スクリプトをすべて選択に追加するね。
+    en: I right-click the top left once more. At the end of "Message sends", I add all the scripts that receive the message.
+    figure:
+      alt:
+        ja: 左上の呼び出し元と右上の定義が選択されている。次は左上の送信ブロックから受信先を加える。
+        en: The caller at the top left and the definition at the top right are selected. Next, add the receiver from the sending block at the top left.
+      caption:
+        ja: 定義を加えた後　上の二本に青い輪郭
+        en: 'After adding the definition: blue outlines on the two at the top'
+  check:
+    ja: 左上のＧキーと左下のＨキー、どちらも同じ関数を呼び、同じメッセージを送るよ。一つずつ選ぶときと、まとめて選ぶときの違いを見よう。
+    en: The g key at the top left and the h key at the bottom left both call the same function and send the same message. See how selecting one by one differs from selecting them all.
+    figure:
+      alt:
+        ja: 上の二本と右の受信側が青く縁取られ、左下の H キーには輪郭がない。
+        en: The two at the top and the receiver on the right have a blue outline. The h key at the bottom left does not.
+      caption:
+        ja: 受信先も加えた後　選んだのは三本
+        en: 'After adding the receiver too: three are selected'
+  review:
+    ja: 一つを指定すると青い輪郭は一本。「すべて」を選ぶと、ＧキーとＨキーの両方に付いたね！
+    en: When I pick one, there's one blue outline. When I choose "all", both the g key and the h key get one!
+    figure:
+      alt:
+        ja: 送る側の G キーと H キーが青く縁取られ、受信スクリプトと定義には輪郭がない。
+        en: The senders, the g key and the h key, have a blue outline. The receiving script and the definition do not.
+      caption:
+        ja: 送信元をすべて選んだ後　G キーと H キーの二本
+        en: 'After selecting all senders: the g key and the h key scripts'

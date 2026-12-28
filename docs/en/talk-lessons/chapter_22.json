@@ -1,0 +1,356 @@
+{
+  "version": 1,
+  "id": "chapter_22",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Merge variables or lists",
+  "summary": "Merge variables or lists that do the same job into one you already have.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "\"score\" and \"points\" do the same job, but now I have both! And there's a \"total\", too. I named the same thing three times.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "When you make two of them into one, whose value do you want to keep?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "I want to keep the value of \"points\", and make the blocks that use \"score\" use points, too.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can merge variables or lists that do the same job into one you already have.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can ",
+            {
+              "span": {
+                "text": "merge",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " variables or lists that do the same job into one you already have."
+          ],
+          "figure": {
+            "asset": "figure_chapter_22",
+            "alt": "Merge variables or lists: from, an item with the same job → the blocks switch to the other one → the other one keeps its value",
+            "caption": "Merge variables or lists",
+            "src": "assets/figure_chapter_22.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "The blocks switch over to the one you merge into, and that one keeps its value. A list you merge into keeps its contents, too.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "What should I check before I merge two variables into one?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "A value can be lost, so set up two variables in a practice copy and think it through there.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "palette.variables",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Right-click \"score\", choose \"Rename variable\" and change it to \"points\", which you already have. When you use a name that's taken, \"Merge variables\" opens. Check which value will be kept, and press \"Merge\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "palette.variables",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#variable-merge"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/search/index.en.html#search-scope"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_22_entry",
+            "alt": "A note that the value 10 of \"points\" is kept and the value 3 of \"score\" is discarded is outlined in red.",
+            "caption": "\"Merge variables\" asks you to confirm: it says which value is kept and which is discarded",
+            "src": "assets/result_chapter_22_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "If \"score\" is 3 and \"points\" is 10, what's the value after I merge score into points? I'll think about it.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "What's left is 10. If you need the value or the list items that will be removed, keep a copy somewhere before you merge.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So merging doesn't add up the values. It makes all the blocks refer to one variable.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#variable-merge"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/search/index.en.html#search-scope"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Merge variables or lists",
+      "description": "Merge variables or lists that do the same job into one you already have.",
+      "src": "assets/diagram-chapter_22-0.gif",
+      "captions": [
+        "score is 3, points is 10",
+        "Blocks using score switch to points",
+        "The value 10 of points stays"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Merging variables",
+      "description": "Making blocks of two variables use one. The one you merge into keeps its value.",
+      "src": "assets/diagram-chapter_22-1.gif",
+      "captions": [
+        "What is merging variables?",
+        "Making blocks of two variables use one",
+        "The one you merge into keeps its value"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Merge variables or lists: what to do",
+      "description": "Rename \"score\" to \"points\" → Check what stays in \"Merge variables\" → Note any value you need, press \"Merge\"",
+      "src": "assets/diagram-chapter_22-2.gif",
+      "captions": [
+        "Rename \"score\" to \"points\"",
+        "Check what stays in \"Merge variables\"",
+        "Note any value you need, press \"Merge\""
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Does merging 3 and 10 make 13?",
+      "description": "Merging doesn't add up the values. If you need the 3, note it down first.",
+      "src": "assets/diagram-chapter_22-3.gif",
+      "captions": [
+        "Does merging 3 and 10 make 13?",
+        "Merging doesn't add up the values",
+        "If you need the 3, note it down first"
+      ]
+    }
+  ]
+}

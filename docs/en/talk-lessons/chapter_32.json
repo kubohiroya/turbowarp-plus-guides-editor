@@ -1,0 +1,370 @@
+{
+  "version": 1,
+  "id": "chapter_32",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Edit project documents and code side by side",
+  "summary": "Edit a document in your project next to the code, and check where it's saved.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I want to compare my Kamishibai script with the code that calls it.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Is the script you want to change inside the project? Or in a separate file on your computer?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "First I want to edit the one inside the project. And I want to know how it differs from a separate file.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can edit documents and code in a project side by side, and check where they're saved.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can edit ",
+            {
+              "span": {
+                "text": "documents and code",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " in a project side by side, and check ",
+            {
+              "span": {
+                "text": "where they're saved",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "A document in the project and the source text outside it are saved in different places. To use VS Code (software for writing code) with the browser version, you run the \"local companion\" on your computer, and it connects the editor and VS Code.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I fix the script and the code while I look at both?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Open a practice copy that has a document in the project. If you're going to edit a separate file, check where that's saved, too.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Open the YAML tab of the document. YAML is a way of writing documents in the form \"name: value\". Split the panes and put it next to the code. If the script can be shown as blocks, you can switch between text and blocks even while the project is running.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.sourceTab",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/documents/index.en.html#documents"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/documents/index.en.html#yaml-tabs"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/documents/index.en.html#vscode"
+            },
+            {
+              "label": "Keep the state of sprites in a document",
+              "url": "../../features/documents/index.en.html#actor-state"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "First I'll decide which one I want to change, the script in the SB3 or the file on my computer. Building something with the instructions beside me is like making a model kit. ...A model Moko?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Check where it's saved before you edit. The Desktop version is an editor you install on your computer. If your version supports editing outside the app, you can open VS Code from it. With the browser version, start the \"local companion\" with Node.js (the software that runs it), and open the editor from there.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "A document in the project and a separate file are saved in different places, so first I check which one I'm editing.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/documents/index.en.html#documents"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/documents/index.en.html#yaml-tabs"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/documents/index.en.html#vscode"
+            },
+            {
+              "label": "Keep the state of sprites in a document",
+              "url": "../../features/documents/index.en.html#actor-state"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Edit project documents and code side by side",
+      "description": "Edit a document in your project next to the code, and check where it's saved.",
+      "src": "assets/diagram-chapter_32-0.gif",
+      "captions": [
+        "The project has a script in it",
+        "Open the script and the code separately",
+        "Fix them while you compare"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Project document",
+      "description": "A document saved inside the SB3. It isn't saved with your own files.",
+      "src": "assets/diagram-chapter_32-1.gif",
+      "captions": [
+        "What is a project document?",
+        "A document saved inside the SB3",
+        "It isn't saved with your own files"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Edit project documents and code side by side: what to do",
+      "description": "Open the YAML tab of the document → Split the editor panel → Compare with the code beside it and fix",
+      "src": "assets/diagram-chapter_32-2.gif",
+      "captions": [
+        "Open the YAML tab of the document",
+        "Split the editor panel",
+        "Compare with the code beside it and fix"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Does the file on my computer change, too?",
+      "description": "The two are separate. First check which one you want to fix.",
+      "src": "assets/diagram-chapter_32-3.gif",
+      "captions": [
+        "Does the file on my computer change, too?",
+        "The two are separate",
+        "First check which one you want to fix"
+      ]
+    }
+  ]
+}

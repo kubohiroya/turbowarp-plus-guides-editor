@@ -1,0 +1,387 @@
+{
+  "version": 1,
+  "id": "chapter_16",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Tidy up code and comments",
+  "summary": "Align code and comments. When you arrange scripts by how they're linked, you can preview the result before you apply it.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "If I tidy up, the comments I took the trouble to write might land on top of the code next door.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "So you want to keep your comments and put them beside the code they belong to?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. I want a layout that shows which code each note is about.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can align code and comments. When you arrange by how things are linked, you can preview it before you apply it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can ",
+            {
+              "span": {
+                "text": "align",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " code and comments. When you arrange by how things are linked, you can ",
+            {
+              "span": {
+                "text": "preview",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " it before you apply it."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "There's a preview when you arrange scripts in the order they're linked by functions and messages (signals sent between sprites and the Stage).",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I align my code, or arrange it by how it's linked?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "In \"Function practice\", right-click the red \"line up stars\". Choose \"Add Comment\" and write \"make stars\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "panel.code",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_16_prepare",
+            "alt": "The yellow note next to \"line up stars\" says \"make stars\".",
+            "caption": "After writing the comment: \"line up stars\" has a note, \"make stars\"",
+            "src": "assets/result_chapter_16_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "\"Code\" → \"Align scripts in columns\" aligns them right away. Check where the comment went, then go back for now with \"Edit\" → \"Undo\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/blocks/index.en.html#clean-up-comments"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/screen/index.en.html#code-menu"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/blocks/index.en.html#arrange"
+            },
+            {
+              "label": "Search for similar code",
+              "url": "../../features/blocks/index.en.html#duplicate-code"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I look at the preview of \"Code\" → \"Arrange scripts by calls and messages…\" and \"Cancel\" it. Next, in \"Arrange scripts in one row or column…\", I compare a column with a row.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_16_try",
+            "alt": "\"Read current positions\" and \"New layout\" are at the top of the preview, and \"Cancel\" and \"Rearrange\" at the bottom.",
+            "caption": "The preview of \"Arrange scripts in one row or column…\": choose a column or a row in \"New layout\"",
+            "src": "assets/result_chapter_16_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "After you apply it with \"Rearrange\", one \"Undo\" takes you back to the layout you had. The layout doesn't decide the order in which scripts run.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So I can check a new layout in the preview before I decide, and layout and running order are separate things. That's probably the third comment where I wrote \"fix this later\".",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/blocks/index.en.html#clean-up-comments"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/screen/index.en.html#code-menu"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/blocks/index.en.html#arrange"
+            },
+            {
+              "label": "Search for similar code",
+              "url": "../../features/blocks/index.en.html#duplicate-code"
+            },
+            {
+              "label": "Check for unused blocks and variables and clear them away",
+              "url": "../../features/screen/index.en.html#delete-unused"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Tidy up code and comments",
+      "description": "Align code and comments. When you arrange scripts by how they're linked, you can preview the result before you apply it.",
+      "src": "assets/diagram-chapter_16-0.gif",
+      "captions": [
+        "Align code that is scattered",
+        "Scripts near each other form columns",
+        "Their comments move along"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Aligning",
+      "description": "Lining things up so they're easy to read. The blocks stay connected.",
+      "src": "assets/diagram-chapter_16-1.gif",
+      "captions": [
+        "What is aligning?",
+        "Lining things up so they're easy to read",
+        "The blocks stay connected"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Tidy up code and comments: what to do",
+      "description": "Open \"Code\" → Choose \"Align scripts in columns\" → Check where the comments are, too",
+      "src": "assets/diagram-chapter_16-2.gif",
+      "captions": [
+        "Open \"Code\"",
+        "Choose \"Align scripts in columns\"",
+        "Check where the comments are, too"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "What can I try before applying?",
+      "description": "Arranging in one row or column,. and by calls and messages.",
+      "src": "assets/diagram-chapter_16-3.gif",
+      "captions": [
+        "What can I try before applying?",
+        "Arranging in one row or column,",
+        "and by calls and messages"
+      ]
+    }
+  ]
+}

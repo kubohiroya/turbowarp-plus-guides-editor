@@ -1,0 +1,59 @@
+# 「ハットと関数の一覧からコードを開く」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: ハットと関数の一覧からコードを開く
+  en: Open code from the list of hats and functions
+- ja: ハットと関数の一覧から、処理の入口と定義へ移動できます。
+  en: Go from the list of hats and functions to where code starts and to definitions.
+lines:
+  want:
+    ja: 星を並べる処理は、どのブロックから始まるの？
+    en: Which block does lining up the stars start from?
+  clarify:
+    ja: 出来事から始まる処理と、呼び出される関数を区別して見たい？
+    en: Do you want to tell apart the code that starts from an event and the function that gets called?
+  answer:
+    ja: Gキーから始まる処理と「星を並べる」の定義を、それぞれ探したい。Gキーの『G』は『がんばる』のG……じゃないよね。
+    en: I want to find the code that starts with the G key and the definition of "line up stars". The G stands for "Go, go, go"... or does it?
+  capability:
+    ja: ハットと関数の一覧から、処理の入口と定義へ移動できるよ。
+    en:
+    - 'From the '
+    - span:
+        text: list of hats and functions
+        style: keyword
+    - ', you can go to where code starts and to definitions.'
+  example:
+    ja: ハットブロックは、イベントが起きたときに処理を始めるブロックだよ。関数の定義も同じ一覧から探せるんだ。
+    en: A hat block is a block that starts the code below it when an event happens. You can find function definitions in the same list.
+  how:
+    ja: イベントや関数の定義を一覧で探すには、どこを開くの？
+    en: What do I open to find events and function definitions in a list?
+  prepare:
+    ja: 「関数練習」のコードを開いて、左端のアイコンを見よう。
+    en: Open the code of "Function practice" and look at the icons on the left edge.
+  entry:
+    ja: 編集パネル（コードを編集する画面）の左端に並ぶボタンから、「ハット・関数一覧」を開くよ。項目をクリックすると、そのスクリプトが右側に開くよ。
+    en: Among the buttons on the left edge of the editor panel (where you edit code), open "Hats and functions". Click an item, and its script opens on the right.
+    figure:
+      alt:
+        ja: 左端の二つ目のアイコンが赤い枠で囲まれ、一覧に「gキーが押されたとき」「クローンされたとき」「星を並べる」がある。
+        en: The second icon on the left edge is outlined in red, and the list has "when g key pressed", "when I start as a clone" and "line up stars".
+      caption:
+        ja: 「ハット・関数一覧」を開いた画面：ハットと関数が分かれて並ぶ
+        en: '"Hats and functions" open: hats and functions are listed separately'
+  try:
+    ja: 「関数練習」で、「gキーが押されたとき」と「星を並べる」の定義を一覧から探してみるね。
+    en: In "Function practice", I'll look in the list for "when g key pressed" and the definition of "line up stars".
+    figure:
+      alt:
+        ja: 上は「gキーが押されたとき」の台本、下は「星を並べる」の定義の台本です。ハットブロックと定義ブロックが赤い枠で囲まれています。
+        en: Above is the "when g key pressed" script, and below is the definition of "line up stars". The hat block and the definition block are outlined in red.
+      caption:
+        ja: 一覧から探す二つの入口（赤い枠：gキーのハットと「星を並べる」の定義）
+        en: 'Two starting points to find in the list (in red: the g key hat and the definition of "line up stars")'
+  check:
+    ja: ハットは出来事の入口で、定義は呼び出されて働く処理だよ。
+    en: A hat is where code starts when something happens. A definition is code that works when it's called.
+  review:
+    ja: ハットは処理が始まるきっかけ、関数の定義は呼び出される処理なんだね。
+    en: So a hat is what gets the code going, and a function definition is the code that gets called.

@@ -1,0 +1,65 @@
+# 「ミニマップとズームでコードを見渡す」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: ミニマップとズームでコードを見渡す
+  en: Get an overview with the minimap and zoom
+- ja: ミニマップと表示倍率で、長いコードの全体と細部を確認できます。
+  en: Use the minimap and the zoom to see all of a long piece of code, and its details.
+- ja: ミニマップの大きさと位置を変える
+  en: Change the minimap's size and position
+lines:
+  want:
+    ja: スクリプトが増えて、画面の端に何があるか分からない！
+    en: I have so many scripts now that I don't know what's at the edge of the screen!
+  clarify:
+    ja: コードの位置を保存し直したい？ 今は表示する範囲だけを変えたい？
+    en: Do you want to change where the code is saved? Or just which part you see for now?
+  answer:
+    ja: まず表示範囲だけを変えて、画面の外にあるスクリプトを見たい。
+    en: Just which part I see. I want to look at the scripts that are off the screen.
+  capability:
+    ja: ミニマップと表示倍率を使うと、長いコードの全体も細部も確かめられるよ。
+    en:
+    - 'With the '
+    - span:
+        text: minimap
+        style: keyword
+    - ' and the '
+    - span:
+        text: zoom
+        style: keyword
+    - ', you can check both the whole of a long piece of code and its details.'
+  example:
+    ja: 「配置どおりに表示」は保存した位置で見る通常配置。「行順で縦に表示（Z）」は上の段から左→右に読むZ配置。「列順で縦に表示（N）」は左の列から上→下に読むN配置だよ。どれを選んでも、作品に保存した位置は変わらないよ。
+    en: '"Show actual positions" is the normal view, with scripts where they were saved. "View by row (Z)" reads left to right, starting with the top row. "View by column (N)" reads top to bottom, starting with the left column. Whichever you choose, the positions saved in your project stay the same.'
+  how:
+    ja: コードが多いとき、ミニマップとズームはどう使うの？
+    en: When there's a lot of code, how do I use the minimap and the zoom?
+  prepare:
+    ja: 「関数練習」のコード画面にポインターを置いて、右下のミニマップとズームを探そう。
+    en: Move the pointer over the code of "Function practice", and look for the minimap and the zoom buttons at the bottom right.
+  entry:
+    ja: コード領域の右下にあるミニマップで表示範囲を動かして、拡大・縮小のボタンで表示倍率を切り替えるんだ。
+    en: Move the visible area with the minimap at the bottom right of the code area, and change the zoom with the zoom in and zoom out buttons.
+    figure:
+      alt:
+        ja: コード領域の右下に、全体を小さく写したミニマップと三つの丸いボタンがある。
+        en: At the bottom right of the code area there is a minimap, a small picture of all the code, and three round buttons.
+      caption:
+        ja: 右下のミニマップと、その下の縮小・拡大・等倍のボタン
+        en: 'The minimap at the bottom right, and the buttons below it: zoom out, zoom in and actual size'
+  try:
+    ja: 縮小して全体を見てから、ミニマップでスクリプトが集まっている場所へ移動してみるね。画面に映る場所だけが変わるんだね。小さく見ると、ぼくのコードって星座みたい。
+    en: I zoom out to see everything, then use the minimap to go where the scripts are crowded. Only the part I see on the screen changes. When it's this small, my code looks like a constellation.
+  check:
+    ja: コード領域の空白を右クリックして「コードの表示方法」を開こう。「行順で縦に表示（Z）」で順番に読めて、「配置どおりに表示」で元に戻せるよ。作品に保存される位置を変える「再配置」とは別の操作だよ。
+    en: Right-click an empty part of the code area and open "Code layout". "View by row (Z)" lets you read in order, and "Show actual positions" takes you back. It's different from "Rearrange", which changes the positions saved in your project.
+    figure:
+      alt:
+        ja: 「配置どおりに表示」に印が付き、下に「行順で縦に表示（Z）」「列順で縦に表示（N）」が並ぶ。
+        en: '"Show actual positions" is checked, with "View by row (Z)" and "View by column (N)" below it.'
+      caption:
+        ja: 空白を右クリックして「コードの表示方法」を開いた画面
+        en: Right-click an empty spot and open "Code layout"
+  review:
+    ja: ミニマップの枠を動かしても、ブロックそのものの位置は変わらないんだね。
+    en: Even when I move the frame in the minimap, the blocks themselves stay where they are.

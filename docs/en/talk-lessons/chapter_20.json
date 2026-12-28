@@ -1,0 +1,359 @@
+{
+  "version": 1,
+  "id": "chapter_20",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "See who sends and who receives a message",
+  "summary": "From the message graph, check the code that sends a message and the code that receives it.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I'm sending \"game over\", but who receives it again? I'm not the one who sent it. ...I think.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "What are you looking for, the code that sends the message? Or what happens after it's received?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "I want to see both, linked together. And I want to find messages nobody receives.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "From the message graph, you can check the code of the senders and receivers.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "From the ",
+            {
+              "span": {
+                "text": "message graph",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", you can check the code of the ",
+            {
+              "span": {
+                "text": "senders and receivers",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ],
+          "figure": {
+            "asset": "figure_chapter_20",
+            "alt": "See who sends and who receives a message: sender, sends a message → linked by the message name → receiver, gets it and acts",
+            "caption": "See who sends and who receives a message",
+            "src": "assets/figure_chapter_20.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "You can jump to the code at the other end. Warnings also show you messages that are only sent or only received.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "What do I open to look up senders and receivers together?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "In a practice copy, set up a block that sends a message and a block that receives one with the same name.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "palette.events",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Open \"Messages\" on the left edge of the editor panel, and switch between Sent and Received. Click a name or a block in the graph to go to its code.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "panel.messages",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#messages"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_20_entry",
+            "alt": "Below the \"Sent\" and \"Received\" switch, an arrow runs from the sending block in \"Layout practice\", through \"stars ready\", to \"Layout practice\" as the receiver.",
+            "caption": "An example of the Messages view: a line links the sender on the left to the receiver on the right",
+            "src": "assets/result_chapter_20_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll place a sending block and a receiving block with the same name, \"game over\", and look up where each one is in the Messages panel.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "If you rename a message, the blocks that send and receive it change along with it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So the graph shows me the blocks that send and receive a message with the same name.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#messages"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "See who sends and who receives a message",
+      "description": "From the message graph, check the code that sends a message and the code that receives it.",
+      "src": "assets/diagram-chapter_20-0.gif",
+      "captions": [
+        "Some code sends \"game over\"",
+        "The message with that name arrives",
+        "The code that receives it starts"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Message",
+      "description": "A named signal sent between scripts. Several scripts can receive the same one.",
+      "src": "assets/diagram-chapter_20-1.gif",
+      "captions": [
+        "What is a message?",
+        "A named signal sent between scripts",
+        "Several scripts can receive the same one"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "See who sends and who receives a message: what to do",
+      "description": "Open the Messages panel → Switch between Sent and Received → Click a name or a block in the graph",
+      "src": "assets/diagram-chapter_20-2.gif",
+      "captions": [
+        "Open the Messages panel",
+        "Switch between Sent and Received",
+        "Click a name or a block in the graph"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "You send it, but nothing happens?",
+      "description": "The receiver needs a hat with that name. Compare the names in the graph.",
+      "src": "assets/diagram-chapter_20-3.gif",
+      "captions": [
+        "You send it, but nothing happens?",
+        "The receiver needs a hat with that name",
+        "Compare the names in the graph"
+      ]
+    }
+  ]
+}

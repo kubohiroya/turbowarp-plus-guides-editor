@@ -40,13 +40,13 @@ export async function localeGlossary(root, locale, pages, lessons, style) {
             const articles = sorted.map(term => {
                 const rows = lessons.flatMap(({entry, manifest}, i) => {
                     const places = uses.get(term.id).filter(p => p.unit === entry.id);
-                    return places.length ? [`<li>Unit ${i + 1}, "${escape(manifest.title)}": ${places.map(link).join(', ')}</li>`] : [];
+                    return places.length ? [`<li>Unit ${entry.number ?? i + 1}, "${escape(manifest.title)}": ${places.map(link).join(', ')}</li>`] : [];
                 });
                 const first = explained.get(term.id);
                 return `<article id="term-${term.id}"><h2>${escape(term.name)}${term.japanese ? ` <small lang="ja">${escape(term.japanese)}</small>` : ''}</h2><p>${escape(term.text)}</p>${first ? `<p>First explained: ${link(first)}</p>` : ''}<p>Where it appears:</p><ul>${rows.join('')}</ul></article>`;
             });
             return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Glossary | ${escape(title)}</title><style>${style}${targetStyle}article{margin:1.5rem 0}h2 small{font-weight:400;font-size:.8em}nav.terms{line-height:2}</style></head>
-<body><main><header><h1>Glossary</h1><p><a href="index.html">${escape(title)}</a></p><p>The ${terms.length} terms used in units 1 to ${lessons.length}, in alphabetical order. The links open the line of the conversation where the term appears.</p></header>
+<body><main><header><h1>Glossary</h1><p><a href="index.html">${escape(title)}</a></p><p>The ${terms.length} terms used in units 1 to ${lessons.at(-1).entry.number ?? lessons.length}, in alphabetical order. The links open the line of the conversation where the term appears.</p></header>
 <nav class="terms" aria-label="Terms">${sorted.map(t => `<a href="#term-${t.id}">${escape(t.name)}</a>`).join(' · ')}</nav>
 ${articles.join('\n')}</main>${targetScript}</body></html>\n`;
         }};

@@ -1,0 +1,52 @@
+# 「スクリプトを個別の画面で編集する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: スクリプトを個別の画面で編集する
+  en: Edit one script in its own view
+- ja: 1つのスクリプトを個別の画面で開き、処理に集中できます。
+  en: Open a single script in its own view and concentrate on it.
+lines:
+  want:
+    ja: ほかの処理が多くて、いま見ているスクリプトが埋もれる。
+    en: There's so much other code that the script I'm reading gets lost in it.
+  clarify:
+    ja: ほかのコードを削除したいのではなく、注目する部分を別に見たいんだね？
+    en: So you don't want to delete the other code, just see the part you're working on separately?
+  answer:
+    ja: うん。ほかの処理は残して、今読むスクリプトだけに集中したい。
+    en: Yes. I want to keep the rest, and concentrate on the script I'm reading now.
+  capability:
+    ja: 1つのスクリプトを個別の画面で開いて、その処理に集中できるよ。
+    en:
+    - 'You can open '
+    - span:
+        text: one script
+        style: keyword
+    - ' in its own view and concentrate on it.'
+  example:
+    ja: 注目するかたまりを、周りのコードと分けて読めるよ。開いた画面でそのまま編集もできる。
+    en: You read the cluster you're interested in apart from the code around it. You can edit it right there, too.
+  how:
+    ja: 一つのスクリプトだけを表示するには、どこを押せばいい？
+    en: What do I press to see just one script?
+  prepare:
+    ja: 「関数練習」でGキーの処理を探そう。「行順で縦に表示（Z）」と「列順で縦に表示（N）」では個別に編集できないよ。空白を右クリックして「コードの表示方法」→「配置どおりに表示」を選んでね。
+    en: Find the G key script in "Function practice". You can't edit a script separately in "View by row (Z)" or "View by column (N)". Right-click an empty spot and choose "Code layout" → "Show actual positions".
+  entry:
+    ja: ブロックを右クリックして「スクリプト全体」→「分割ペインで編集」を選ぼう。画面を分けた一つひとつの区画をペインと呼ぶよ。
+    en: Right-click a block and choose "Entire Script" → "Edit in Split Pane". Each part of a divided screen is called a pane.
+    figure:
+      alt:
+        ja: 左の一覧で「gキーが押されたとき」に色が付き、右のペインにそのスクリプトだけが大きく出ている。
+        en: '"when g key pressed" is highlighted in the list on the left, and the pane on the right shows just that script, nice and big.'
+      caption:
+        ja: 「分割ペインで編集」を選んだ後：左に一覧、右に選んだスクリプトだけが出る
+        en: 'After choosing "Edit in Split Pane": the list on the left, and only the chosen script on the right'
+  try:
+    ja: 「gキーが押されたとき」のかたまりを右クリックして、個別の画面で開いてみるね。左に一覧、右にそのスクリプトだけが出るんだね。
+    en: I'll right-click the "when g key pressed" cluster and open it in its own view. The list is on the left and just that script is on the right.
+  check:
+    ja: 個別の画面で開いても、見る画面が変わるだけだよ。スクリプトが動くきっかけや、ほかのスクリプトは変わらないよ。
+    en: Opening a script in its own view only changes what you see. What starts the script stays the same, and so do the other scripts.
+  review:
+    ja: 個別表示は編集画面を絞るだけで、他のスクリプトを消すわけではないんだね。ぼくにも集中モードがほしい。
+    en: So this view just narrows down what I'm editing, and doesn't remove the other scripts. I could use a focus mode myself.

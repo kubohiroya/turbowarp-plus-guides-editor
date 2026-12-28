@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "id": "chapter_11_10",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Follow extension block references",
+  "summary": "Use the name of a Kamishibai scene as your clue, and hide and show the reference arrow.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "It says to go to \"Starry Sky\". Where does the Starry Sky story begin?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Let's compare the block that says where to go with the block that makes the scene.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "They both say \"Starry Sky\"! So these two are linked.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Some extension blocks, like the ones in Kamishibai, use a name to say where to go. This link is called a reference.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "An arrow runs from the block that goes to \"Starry Sky\" to the \"Starry Sky\" scene.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "If I hide this arrow, does the name of the place disappear, too?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Basic practice",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "First, hold Ctrl (⌘ on a Mac) and click the block that goes to \"Starry Sky\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "sceneGo"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_10_prepare",
+            "alt": "The command at the top left and the scene at the bottom right have the same name.",
+            "caption": "Before selecting: find the block that goes to Starry Sky",
+            "src": "assets/result_chapter_11_10_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Right-click an empty spot and open \"Show arrows\". Uncheck \"Extension block references\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "sceneGo"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Video: choose which arrows to show",
+              "url": "../../features/blocks/index.en.html#demo-arrows"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_10_entry",
+            "alt": "An empty spot was right-clicked. Choose Extension block references in Show arrows.",
+            "caption": "After selecting the block: open Show arrows",
+            "src": "assets/result_chapter_11_10_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "The line is gone, but it still says \"Starry Sky\"! I'll check it again in the same menu.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "sceneTarget"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_10_try",
+            "alt": "Only the line between the two blocks has disappeared.",
+            "caption": "With the reference hidden: both names are still Starry Sky",
+            "src": "assets/result_chapter_11_10_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More practice",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Now you know where the arrow leads. Hold Ctrl (⌘ on a Mac) and click the scene it points to as well, to add it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "sceneTarget"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_10_check",
+            "alt": "An arrow runs from the top left to the purple scene at the bottom right.",
+            "caption": "With the arrow back: find where it leads",
+            "src": "assets/result_chapter_11_10_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "Both have a blue outline now. Even if I change which arrows I see, the block still goes to the scene with the same name.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "sceneGo"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Video: choose which arrows to show",
+              "url": "../../features/blocks/index.en.html#demo-arrows"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_10_review",
+            "alt": "The block that goes to Starry Sky and the Starry Sky scene both have a blue outline.",
+            "caption": "After selecting both ends",
+            "src": "assets/result_chapter_11_10_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Follow extension block references",
+      "description": "Use the name of a Kamishibai scene as your clue, and hide and show the reference arrow.",
+      "src": "assets/diagram-chapter_11_10-0.gif",
+      "captions": [
+        "A block goes to Starry Sky",
+        "Where does it lead?",
+        "Look for the same name"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Extension block reference",
+      "description": "An arrow starts at the block. The scene is at its end.",
+      "src": "assets/diagram-chapter_11_10-1.gif",
+      "captions": [
+        "What is an extension block reference?",
+        "An arrow starts at the block",
+        "The scene is at its end"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Follow extension block references: what to do",
+      "description": "Select the block that goes there → Hide the reference in Show arrows → Look at the name of the place",
+      "src": "assets/diagram-chapter_11_10-2.gif",
+      "captions": [
+        "Select the block that goes there",
+        "Hide the reference in Show arrows",
+        "Look at the name of the place"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "What if you check it again?",
+      "description": "Select the end of the arrow, too. Compare the names at both ends.",
+      "src": "assets/diagram-chapter_11_10-3.gif",
+      "captions": [
+        "What if you check it again?",
+        "Select the end of the arrow, too",
+        "Compare the names at both ends"
+      ]
+    }
+  ]
+}

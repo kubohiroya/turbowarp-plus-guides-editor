@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "id": "chapter_11_7",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Choose how much to copy",
+  "summary": "Copy from a block in the middle down to the end, or the entire script from its top.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I'd like to use the part that lines up the stars and sends the signal with another key, too.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Do you also need the block for pressing the key, and the block that sets the position?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "No. Just the last two of the script at the top left.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Right-click a block in the middle and choose \"From Here Down\" → \"Copy\", and you copy from that block to the end.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "With \"Entire Script\" → \"Copy\", you get the script from its very top, whichever block you right-click.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "I can copy different amounts from the same block? I want to try!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Basic practice",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Look at the top left of \"Layout practice\". Right-click the red \"line up stars\" and choose \"From Here Down\" → \"Copy\". You don't need to paste.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_7_prepare",
+            "alt": "The red call and the yellow broadcast at the top left are boxed. Choose Copy in From Here Down.",
+            "caption": "Two blocks, from the red one down",
+            "src": "assets/result_chapter_11_7_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "You copied two blocks, the red one and the yellow one. From the same red block, now choose \"Entire Script\" → \"Copy\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Video: choose how much to copy",
+              "url": "../../features/blocks/index.en.html#demo-scope"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_7_entry",
+            "alt": "The same red block was right-clicked. Choose Copy in Entire Script.",
+            "caption": "Still from the red one: four blocks, with the top",
+            "src": "assets/result_chapter_11_7_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I got four, starting with the key! If I use \"From Here Down\" on the blue position block, will it be three?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_7_try",
+            "alt": "From the blue position block to the broadcast at the end. Choose Copy in From Here Down.",
+            "caption": "Three blocks, from the blue one down",
+            "src": "assets/result_chapter_11_7_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More practice",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "That's right. Blue, red and yellow. From the same blue block, now copy the whole script, key and all.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "position"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_7_check",
+            "alt": "The blue block was right-clicked. Choose Copy in Entire Script.",
+            "caption": "Still from the blue one: four blocks, with the top",
+            "src": "assets/result_chapter_11_7_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "Four again, from the top. If I only want the rest, it's \"From Here Down\". If I also want what starts it, it's \"Entire Script\"!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Video: choose how much to copy",
+              "url": "../../features/blocks/index.en.html#demo-scope"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_7_review",
+            "alt": "Four blocks, from \"when g key pressed\" to the broadcast. The definition at the top right is a separate script.",
+            "caption": "How far the whole script goes",
+            "src": "assets/result_chapter_11_7_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Choose how much to copy",
+      "description": "Copy from a block in the middle down to the end, or the entire script from its top.",
+      "src": "assets/diagram-chapter_11_7-0.gif",
+      "captions": [
+        "I want to line up stars and signal",
+        "I don't need the blocks before",
+        "Copy only the last two"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "From Here Down",
+      "description": "From the chosen block to the end. Entire Script copies from the top.",
+      "src": "assets/diagram-chapter_11_7-1.gif",
+      "captions": [
+        "What is From Here Down?",
+        "From the chosen block to the end",
+        "Entire Script copies from the top"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Choose how much to copy: what to do",
+      "description": "Right-click the red block → From Here Down gives two → Entire Script gives four",
+      "src": "assets/diagram-chapter_11_7-2.gif",
+      "captions": [
+        "Right-click the red block",
+        "From Here Down gives two",
+        "Entire Script gives four"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "And from the blue position block?",
+      "description": "From Here Down gives three. Entire Script still gives four.",
+      "src": "assets/diagram-chapter_11_7-3.gif",
+      "captions": [
+        "And from the blue position block?",
+        "From Here Down gives three",
+        "Entire Script still gives four"
+      ]
+    }
+  ]
+}

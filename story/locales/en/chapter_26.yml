@@ -1,0 +1,56 @@
+# 「コスチュームと音を並べて編集する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: コスチュームと音を並べて編集する
+  en: Edit costumes and sounds side by side
+- ja: コスチュームと音の編集パネルを、分割して並べられます。
+  en: Split the editor panel to put costumes and sounds next to each other.
+lines:
+  want:
+    ja: 音が鳴るのに、どの絵を使っているか見たい。
+    en: A sound plays, but I also want to see which picture I'm using.
+  clarify:
+    ja: 同じスプライトの絵と音を、切り替えずに見比べたいのかな？
+    en: So you want to compare the pictures and sounds of the same sprite without switching back and forth?
+  answer:
+    ja: うん。どの絵とどの音を組み合わせるか、同時に確認したい。
+    en: Yes. I want to check at the same time which picture goes with which sound.
+  capability:
+    ja: コスチュームと音の編集パネルを、分割して並べられるよ。
+    en:
+    - 'You can '
+    - span:
+        text: split
+        style: keyword
+    - ' the editor panel and put '
+    - span:
+        text: costumes and sounds
+        style: keyword
+    - ' side by side.'
+  example:
+    ja: 操作しているペイン（分割した画面の1つ1つの区画）が編集画面になって、もう片方は見るだけの表示になるよ。見るだけの側を操作すると、そちらが編集画面に切り替わるんだ。
+    en: The pane you're using (one part of the divided screen) is the one you edit in, and the other one is just for viewing. If you use the viewing side, it becomes the one you edit in.
+  how:
+    ja: 絵と音の編集画面を左右に並べるには？
+    en: How do I put the picture editor and the sound editor side by side?
+  prepare:
+    ja: 「関数練習」を選び、編集パネルを二つに分けられるようにしよう。
+    en: Choose "Function practice", and get ready to split the editor panel in two.
+  entry:
+    ja: 「編集パネルのレイアウト」→「パネルを横に分割」で2つに分けてから、片方で「コスチューム」、もう片方で「音」を開こう。
+    en: Split it in two with "Editor panel layout" → "Split right". Then open "Costumes" on one side and "Sounds" on the other.
+    figure:
+      alt:
+        ja: 左のペインに星のコスチュームの絵、右のペインに音の一覧が出ている。まだ音はない。
+        en: The left pane shows the picture of the star costume, and the right pane shows the list of sounds. There are no sounds yet.
+      caption:
+        ja: 二つに分けて、左で「コスチューム」、右で「音」を開いた画面
+        en: Split in two, with "Costumes" open on the left and "Sounds" on the right
+  try:
+    ja: 「関数練習」のコスチュームと音を左右で開いて、両方のペインを順に操作してみるね。操作した側が編集画面になるんだね。
+    en: I'll open the costumes and sounds of "Function practice" side by side, and use one pane after the other. The one I use becomes the one I edit in.
+  check:
+    ja: 録音を始めた後で対象を切り替えても、録音した音は録音を始めたスプライトに入るよ。
+    en: If you switch to another sprite after you start recording, the sound still goes into the sprite where you started.
+  review:
+    ja: 左右の編集対象を確認しておけば、違うスプライトの素材を間違えて編集しにくいね。見た目と音を並べると、星がしゃべってるみたい。キラーン。
+    en: If I check what's open on the left and on the right, I'm less likely to edit the wrong sprite's assets. With the look and the sound side by side, it's as if the star were talking. Twinkle!

@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "id": "chapter_12",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Copy scripts to another sprite or the Stage",
+  "summary": "Copy the scripts you selected to another sprite or to the Stage.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I'd like another character to move like the star does. And I want to keep the original code.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Do you want to go on using the original code? Or may it disappear from there once it's moved?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "I want to keep the original and use the same code in another sprite.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can copy the scripts you selected to another sprite or the Stage.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can copy the scripts you selected to ",
+            {
+              "span": {
+                "text": "another sprite or the Stage",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "The scripts you selected are copied with the same spacing. The block groups they use show up in the palette of the sprite you copy to, all by themselves.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I copy to another sprite and keep the original code?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "In the practice project, choose the scripts to copy and where to copy them. Save your own project first.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Select scripts in the free layout, and drag them to the tile you want to copy to in the sprite list. A tile is one of the squares in the list, one for each sprite and one for the Stage.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "sprite.list",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/blocks/index.en.html#arrange"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/blocks/index.en.html#copy-palette-groups"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_12_entry",
+            "alt": "\"Copied the script to the Stage.\" appears at the bottom of the screen, and the Stage tile in the list on the left is outlined.",
+            "caption": "After dragging to the Stage tile: the name of the place you copied to and \"Undo\" appear",
+            "src": "assets/result_chapter_12_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "Which one should I open after copying, the original or the copy? I'll open the one I copied to, and check the scripts there and what they refer to.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "If a script depends on its own sprite's variables or functions, check that you can use them in the sprite you copied to.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So where I copied to, I check not only the code but also which variables and functions it refers to. I wish I could copy snacks, too.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/blocks/index.en.html#arrange"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/blocks/index.en.html#copy-palette-groups"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Copy scripts to another sprite or the Stage",
+      "description": "Copy the scripts you selected to another sprite or to the Stage.",
+      "src": "assets/diagram-chapter_12-0.gif",
+      "captions": [
+        "Choose the original cluster",
+        "Give a copy to another sprite",
+        "The other sprite gets new code"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "New place",
+      "description": "It's where the copied code goes. It can be a sprite or the Stage.",
+      "src": "assets/diagram-chapter_12-1.gif",
+      "captions": [
+        "What is the new place?",
+        "It's where the copied code goes",
+        "It can be a sprite or the Stage"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Copy scripts to another sprite or the Stage: what to do",
+      "description": "Select scripts in the free layout → Drag them to the tile you want → Check there what they refer to",
+      "src": "assets/diagram-chapter_12-2.gif",
+      "captions": [
+        "Select scripts in the free layout",
+        "Drag them to the tile you want",
+        "Check there what they refer to"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Does the copy work differently?",
+      "description": "Each sprite has its own variables and assets. Check names and references there.",
+      "src": "assets/diagram-chapter_12-3.gif",
+      "captions": [
+        "Does the copy work differently?",
+        "Each sprite has its own variables and assets",
+        "Check names and references there"
+      ]
+    }
+  ]
+}

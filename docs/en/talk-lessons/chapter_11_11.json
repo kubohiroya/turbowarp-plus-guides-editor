@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "id": "chapter_11_11",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Find out why deleting a function was undone",
+  "summary": "Read the warning you get when a caller would be left behind, then delete the caller and the definition together and bring them back.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "If I delete the red definition at the top right, what happens to the stars when I press the g key?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "The top left calls that function. It'd be a problem if only the thing it calls disappeared, wouldn't it?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Then I want to use the practice project to find out what happens when I try to delete it.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "If you try to delete several scripts and that would leave a caller without its definition, the deletion is undone.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "The other script you selected with it comes back, too. Try it in \"Layout practice\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "So even for deleting two scripts, the result depends on which two I select?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Basic practice",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Hold Ctrl (⌘ on a Mac) and click the definition at the top right, then the orange hat at the bottom left. Leave out the top left.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "def"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_11_prepare",
+            "alt": "The definition at the top right and the clone script at the bottom left are the ones to use. The call stays at the top left.",
+            "caption": "Before deleting: find the two that are diagonal from each other",
+            "src": "assets/result_chapter_11_11_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Right-click the bottom left and choose \"Delete 2 selected scripts\". Read the reason under \"The deletion was undone\" and press OK.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "cloned"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Video: delete two scripts and undo",
+              "url": "../../features/blocks/index.en.html#demo-delete"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_11_entry",
+            "alt": "Only the top right and the bottom left are blue. The red call at the top left is marked in red.",
+            "caption": "After selecting: the caller at the top left stays",
+            "src": "assets/result_chapter_11_11_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "Both came back! I click an empty spot, and this time select the definition at the top right and the g key script at the top left.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_11_try",
+            "alt": "The warning about a function that is in use, and the four scripts after the deletion was undone.",
+            "caption": "When you close the warning, both are back",
+            "src": "assets/result_chapter_11_11_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More practice",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Now the caller is selected, too. If only the two at the top have a blue outline, delete them with Delete or Backspace. Then press Ctrl+Z (⌘+Z on a Mac) right away.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_11_check",
+            "alt": "Both the caller and the definition are selected.",
+            "caption": "After selecting again: only the two at the top are blue",
+            "src": "assets/result_chapter_11_11_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "If a place that uses the definition is left, the deletion is undone. From now on I'll look for callers before I delete.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "def"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "Video: delete two scripts and undo",
+              "url": "../../features/blocks/index.en.html#demo-delete"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_11_review",
+            "alt": "After deleting, only the two at the bottom are left. One undo brings back all four.",
+            "caption": "This time, undo it yourself",
+            "src": "assets/result_chapter_11_11_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Find out why deleting a function was undone",
+      "description": "Read the warning you get when a caller would be left behind, then delete the caller and the definition together and bring them back.",
+      "src": "assets/diagram-chapter_11_11-0.gif",
+      "captions": [
+        "If you leave the caller",
+        "and delete the definition it uses,",
+        "what happens?"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Undoing a deletion",
+      "description": "To keep what the caller needs,. all you deleted together comes back.",
+      "src": "assets/diagram-chapter_11_11-1.gif",
+      "captions": [
+        "Why is a deletion undone?",
+        "To keep what the caller needs,",
+        "all you deleted together comes back"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Find out why deleting a function was undone: what to do",
+      "description": "Select top right and bottom left → Delete, and read the reason → Did both come back?",
+      "src": "assets/diagram-chapter_11_11-2.gif",
+      "captions": [
+        "Select top right and bottom left",
+        "Delete, and read the reason",
+        "Did both come back?"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "What if you select the top two?",
+      "description": "Delete the caller and the definition. Undo it once right away.",
+      "src": "assets/diagram-chapter_11_11-3.gif",
+      "captions": [
+        "What if you select the top two?",
+        "Delete the caller and the definition",
+        "Undo it once right away"
+      ]
+    }
+  ]
+}

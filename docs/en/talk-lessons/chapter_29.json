@@ -1,0 +1,361 @@
+{
+  "version": 1,
+  "id": "chapter_29",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Add extensions from the extension library",
+  "summary": "Look for a feature in the extension library, and add its blocks to your project.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "How do I add blocks for something that isn't in the palette?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "So it isn't assets you want more of, but \"Test\" blocks, which check automatically that your project works as expected?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. I want to read the descriptions and choose an extension for writing tests.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can look for a feature in the extension library and add its blocks to your project. The \"TurboWarp Plus\" tab of the library lists the extensions in the catalog (a list of extensions and fonts you can add).",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can look for a feature in the ",
+            {
+              "span": {
+                "text": "extension library",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " and add its blocks to your project. The \"TurboWarp Plus\" tab of the library lists the extensions in the catalog (a list of extensions and fonts you can add)."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "When you add an extension, a category with its blocks appears in the palette. If it needs other extensions to work, they may be chosen along with it automatically.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Can an extension make my ears longer, too? ...I guess not. Where in the library do I look for the extension for tests?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Open the extension library in your practice project. Before you add anything, check who provides it and its terms of use.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Choose \"Edit\" from the ▼ in the palette, and press the ⚙️ (Manage extension set) to the right of \"Available groups\". The \"TurboWarp Plus\" tab lists the extensions in the catalog. Check the name, the description and the terms of use.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "palette.menu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/open/index.en.html#extensions"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/feature-map/index.en.html#catalog"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/blocks/index.en.html#palette-add-extension"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_29_entry",
+            "alt": "In the window for editing the block palette, the ⚙️ to the right of \"Available groups\" is outlined in red.",
+            "caption": "The window that opens with ▼ → \"Edit\": press the ⚙️ to choose extensions",
+            "src": "assets/result_chapter_29_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll look for the extension for writing tests by reading the descriptions in the \"TurboWarp Plus\" tab.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "What you were looking for is TurboWarp-Test. A version is the state of software or a project at a certain point in time. Read what it needs and which versions it works with before you add it. If a \"Test\" category appears in the palette, you've done it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So I don't decide by the name alone. I read the description and the terms, and choose the extension I need.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/open/index.en.html#extensions"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/feature-map/index.en.html#catalog"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/blocks/index.en.html#palette-add-extension"
+            },
+            {
+              "label": "Add extensions that aren't in the catalog from npm or GitHub",
+              "url": "../../features/open/index.en.html#published-extension"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Add extensions from the extension library",
+      "description": "Look for a feature in the extension library, and add its blocks to your project.",
+      "src": "assets/diagram-chapter_29-0.gif",
+      "captions": [
+        "Look for an extension in the catalog",
+        "Check what it does and its terms",
+        "You can use the blocks you added"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Extension",
+      "description": "A way to add features to your project. You can add blocks for tests, too.",
+      "src": "assets/diagram-chapter_29-1.gif",
+      "captions": [
+        "What is an extension?",
+        "A way to add features to your project",
+        "You can add blocks for tests, too"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Add extensions from the extension library: what to do",
+      "description": "Open the extension library → Look for the test extension → Read the description and terms, then add",
+      "src": "assets/diagram-chapter_29-2.gif",
+      "captions": [
+        "Open the extension library",
+        "Look for the test extension",
+        "Read the description and terms, then add"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Are there extensions with similar names?",
+      "description": "Their makers or uses may differ. Read the creator and description, too.",
+      "src": "assets/diagram-chapter_29-3.gif",
+      "captions": [
+        "Are there extensions with similar names?",
+        "Their makers or uses may differ",
+        "Read the creator and description, too"
+      ]
+    }
+  ]
+}

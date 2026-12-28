@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "id": "chapter_28",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Bring bundled assets into your project",
+  "summary": "Bring in pictures and sounds bundled with a project as backdrops, costumes or sounds.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "Do I have to draw every backdrop and record every sound effect myself?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "How do you want to show that a star was hit, with a picture? Or with a sound?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "First I want to add a sound effect for when a star is hit. Where do I put it?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can bring in pictures and sounds bundled with a project as backdrops, costumes or sounds.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can bring in pictures and sounds bundled with a project as ",
+            {
+              "span": {
+                "text": "backdrops, costumes or sounds",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "You can check what you brought in, in the list of the sprite or the Stage, and choose again to suit your project.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Can I choose which sprite or the Stage it goes into?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Open a practice copy of a project that has bundled assets. If there's nothing to choose from in this lesson, look up the steps in the feature guide.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Go to \"File\" → \"Project Settings\" → \"Project Data…\" → \"Add Bundle Material to Project…\", and choose the material, what to add it as, and where to add it. When you press \"Add to project\", it joins the list there.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/reuse/index.en.html#bundle-assets"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/sprites/index.en.html#backdrop"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_28_entry",
+            "alt": "Above is \"Project Data…\" inside \"Project Settings\" in the File menu, and below is the window with the \"Add Bundle Material to Project…\" button.",
+            "caption": "\"Project Data…\" open: choose material from \"Add Bundle Material to Project…\"",
+            "src": "assets/result_chapter_28_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "The sound effect for when a star is hit: do I add it as a costume, a backdrop or a sound?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "A sound effect is a sound. If you also use what you added somewhere else, check where it's kept and its terms of use.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So what matters is choosing the kind of asset and where to add it. Assets that are already in there are like candy with a free toy.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/reuse/index.en.html#bundle-assets"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/sprites/index.en.html#backdrop"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Bring bundled assets into your project",
+      "description": "Bring in pictures and sounds bundled with a project as backdrops, costumes or sounds.",
+      "src": "assets/diagram-chapter_28-0.gif",
+      "captions": [
+        "Choose from assets that are ready",
+        "Set the kind, such as picture or sound",
+        "It's added to what you chose"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Bundle material",
+      "description": "Bundled assets you can add to a project. You can bring in just the sound you need.",
+      "src": "assets/diagram-chapter_28-1.gif",
+      "captions": [
+        "What is bundle material?",
+        "Bundled assets you can add to a project",
+        "You can bring in just the sound you need"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Bring bundled assets into your project: what to do",
+      "description": "Open \"Project Data…\" from \"File\" → Choose \"Add Bundle Material to Project…\" → Set the material, kind and place",
+      "src": "assets/diagram-chapter_28-2.gif",
+      "captions": [
+        "Open \"Project Data…\" from \"File\"",
+        "Choose \"Add Bundle Material to Project…\"",
+        "Set the material, kind and place"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Where does the star's sound go?",
+      "description": "The kind decides where it goes. Choose sound, and add it where it plays.",
+      "src": "assets/diagram-chapter_28-3.gif",
+      "captions": [
+        "Where does the star's sound go?",
+        "The kind decides where it goes",
+        "Choose sound, and add it where it plays"
+      ]
+    }
+  ]
+}

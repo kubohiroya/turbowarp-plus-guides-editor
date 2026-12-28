@@ -1,0 +1,389 @@
+{
+  "version": 1,
+  "id": "chapter_19",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "See what calls a function",
+  "summary": "From the function graph, find the code of the callers and the definition.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "If I change \"line up stars\", which code will it affect?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "So you want to look up where the function is called, and learn how far your fix reaches?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. I want to check the code that calls \"line up stars\", both in a picture and in the code.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "From the function graph, you can get to the code of the callers and the definition.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "From the ",
+            {
+              "span": {
+                "text": "function graph",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", you can get to the code of the ",
+            {
+              "span": {
+                "text": "callers and the definition",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ],
+          "figure": {
+            "asset": "figure_chapter_19",
+            "alt": "See what calls a function: caller A → function F, caller B → function F → open the definition to check",
+            "caption": "See what calls a function",
+            "src": "assets/figure_chapter_19.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "You can see what is called from where. If you read the places that call it first, it's easier to imagine what your fix will do.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I see in a picture which code calls a function?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Open the code of \"Function practice\". Look for the call and the definition of \"line up stars\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "blocks_block_chapter_19_call",
+            "alt": "Above is the \"when g key pressed\" script, with the call \"line up stars 5 60\" outlined in red. Below is the definition of \"line up stars\", with the definition block outlined in red.",
+            "caption": "The call (red outline above) and the definition (red outline below)",
+            "src": "assets/blocks_block_chapter_19_call.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Open the graph with \"Calls\" on the left edge of the editor panel. It shows where each function is called from. Choose the definition or a caller in the graph to see its code.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "panel.calls",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#functions"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/blocks/index.en.html#context-menu"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/sprites/index.en.html#call-graph"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_19_entry",
+            "alt": "An arrow runs from the \"when g key pressed\" box to the \"line up stars\" box.",
+            "caption": "\"Calls\" open: the arrow runs from the caller to the definition",
+            "src": "assets/result_chapter_19_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll follow the arrow from \"when g key pressed\" to the definition of \"line up stars\". When I choose something in the graph, its code opens.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "blocks_block_chapter_19_call",
+            "alt": "Above is the \"when g key pressed\" script, with the call \"line up stars 5 60\" outlined in red. Below is the definition of \"line up stars\", with the definition block outlined in red.",
+            "caption": "The call (red outline above) and the definition (red outline below)",
+            "src": "assets/blocks_block_chapter_19_call.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "You can learn more about building programs with functions in \"Functions\", another course with Pura and Moko.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So I can go from the caller to the definition and read what the function really does. I bet I could make a graph of who calls whom in my family.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#functions"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/blocks/index.en.html#context-menu"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/sprites/index.en.html#call-graph"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "See what calls a function",
+      "description": "From the function graph, find the code of the callers and the definition.",
+      "src": "assets/diagram-chapter_19-0.gif",
+      "captions": [
+        "The G key starts the code",
+        "An arrow points to what it calls",
+        "The definition says how to line up stars"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Calls",
+      "description": "They show which code uses which function. Follow the arrow to the definition.",
+      "src": "assets/diagram-chapter_19-1.gif",
+      "captions": [
+        "What are calls?",
+        "They show which code uses which function",
+        "Follow the arrow to the definition"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "See what calls a function: what to do",
+      "description": "Open \"Calls\" on the left edge → Follow the arrow from the G key → Choose \"line up stars\" and read it",
+      "src": "assets/diagram-chapter_19-2.gif",
+      "captions": [
+        "Open \"Calls\" on the left edge",
+        "Follow the arrow from the G key",
+        "Choose \"line up stars\" and read it"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Want to see who uses a function?",
+      "description": "Several scripts can call one definition. Follow the arrow backwards to a caller.",
+      "src": "assets/diagram-chapter_19-3.gif",
+      "captions": [
+        "Want to see who uses a function?",
+        "Several scripts can call one definition",
+        "Follow the arrow backwards to a caller"
+      ]
+    }
+  ]
+}

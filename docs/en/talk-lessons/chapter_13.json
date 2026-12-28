@@ -1,0 +1,352 @@
+{
+  "version": 1,
+  "id": "chapter_13",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Reuse code or the Stage in another project",
+  "summary": "Save scripts or the assets of the Stage to a file, and hand them to another project.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I want to take the code that lines up stars to another game, too.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Is it only the code you want in the other project? Or do you need the backdrop and sounds as well?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "First, just the code that lines up stars. And I want to know how that differs from taking the assets along.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can save to a file scripts or the assets of the Stage, and hand them to another project.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can ",
+            {
+              "span": {
+                "text": "save to a file",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " scripts or the assets of the Stage, and hand them to another project."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "Copy and paste works, too. If both projects are open in the same browser, right-click a block and choose \"Entire Script\" → \"Copy\", then right-click an empty part of the other project's code area (the place where you put scripts together) and choose \"Paste\". Save to a file when the project is in another browser or on another computer, or when you want to keep the code for later.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I hand just the code I need to another project?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "If you're really going to open another project, save the one you have now, and try it in a practice copy.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Right-click a block and choose \"Entire Script\" → \"Save to File…\". In the other project, right-click an empty part of the code area and choose \"Load from File…\". For the Stage, right-click its tile and use \"Export Stage\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/reuse/index.en.html#transfer"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/sprites/index.en.html#backdrop"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_13_entry",
+            "alt": "Above, \"Save to File…\" inside \"Entire Script\" is outlined in red. Below, so is \"Load from File…\", which appears on an empty part of the code area.",
+            "caption": "The right-click menus for saving and for loading",
+            "src": "assets/result_chapter_13_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll work out which one to use when I want to hand over just the code, and which one when I want the backdrop and sounds, too.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Use a script for a small piece of code, and Export Stage for the whole Stage. You can load a Stage only in the Scratch layout. Check the variables and extensions you need, too.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So it's a script for the code alone, and Export Stage when the backdrop and sounds go along. My own backpack holds nothing but snacks, though.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/reuse/index.en.html#transfer"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/sprites/index.en.html#backdrop"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Reuse code or the Stage in another project",
+      "description": "Save scripts or the assets of the Stage to a file, and hand them to another project.",
+      "src": "assets/diagram-chapter_13-0.gif",
+      "captions": [
+        "Choose the code to reuse",
+        "Turn the cluster into a file",
+        "You can load it in another project"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Cluster",
+      "description": "A set of blocks snapped together. You can hand over just what you need.",
+      "src": "assets/diagram-chapter_13-1.gif",
+      "captions": [
+        "What is a cluster?",
+        "A set of blocks snapped together",
+        "You can hand over just what you need"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Reuse code or the Stage in another project: what to do",
+      "description": "Right-click a block → \"Entire Script\" → \"Save to File…\" → In the other project, choose \"Load from File…\"",
+      "src": "assets/diagram-chapter_13-2.gif",
+      "captions": [
+        "Right-click a block",
+        "\"Entire Script\" → \"Save to File…\"",
+        "In the other project, choose \"Load from File…\""
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Want to hand over backdrops and sounds?",
+      "description": "A saved cluster has only code. Save the backdrops and sounds separately.",
+      "src": "assets/diagram-chapter_13-3.gif",
+      "captions": [
+        "Want to hand over backdrops and sounds?",
+        "A saved cluster has only code",
+        "Save the backdrops and sounds separately"
+      ]
+    }
+  ]
+}

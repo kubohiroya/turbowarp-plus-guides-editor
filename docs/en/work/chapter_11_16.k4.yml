@@ -1,0 +1,314 @@
+# Keep the script you locked
+# Generated from the Japanese source story/lessons/chapter_11_16.k4.yml and story/locales/en/chapter_11_16.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Keep the script you locked
+  summary: Select a locked script and an unlocked one together, check how many will be deleted, and undo.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Basic practice
+  more_title: More practice
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: Can I select two and keep one of them? The one at the top is important, so I don't want to delete it.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Then let's put a padlock on the g key hat first. We'll leave the one at the bottom left as it is.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: If it has a padlock, does it still get a blue outline?
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: You can select a locked script, too. The blue outline shows that it's selected, and the padlock shows that it's protected from changes.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: When you right-click, the "Delete" item in the menu shows a number. It counts only the scripts that can be deleted.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: If I select the two on the left, what number will it show? I want to check before I delete anything.
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: key
+        text: Right-click the g key hat at the top left of the practice project. In "Entire Script", choose "Lock Changes".
+        figure:
+          asset: result_chapter_11_16_prepare
+          alt: Lock changes from the g key hat at the top left. Leave the script below as it is.
+          caption: Protect only the one at the top
+        waitFor: advance
+    - broadcastMessageAndWait: Lock the top one
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point:
+          block: cloned
+        text: Only the top one has a padlock. I hold Ctrl (⌘ on a Mac) and click the top left and the bottom left to select both.
+        figure:
+          asset: result_chapter_11_16_entry
+          alt: Only the top one has a padlock. Both the top and the bottom have a blue outline.
+          caption: You can select a script with a padlock, too
+        waitFor: advance
+    - broadcastMessageAndWait: Select the top one
+    - broadcastMessageAndWait: Select the bottom one, too
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point:
+          block: cloned
+        text: Two blue outlines. Release the key and right-click the bottom left. Check that it says "Delete 1 selected script", and choose it.
+        figure:
+          asset: result_chapter_11_16_try
+          alt: Right-clicking the bottom left shows "Delete 1 selected script".
+          caption: Two are selected, but only one can be deleted
+        waitFor: advance
+    - broadcastMessageAndWait: Delete only the bottom one
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        point:
+          block: key
+        text: The top one with the padlock stayed, and only the bottom one is gone! Press Ctrl+Z (⌘+Z on a Mac) once to bring back the bottom left.
+        figure:
+          asset: result_chapter_11_16_check
+          alt: Only the script at the bottom left is gone, and the hat at the top still has its padlock.
+          caption: The one at the top, with the padlock, is still here
+        waitFor: advance
+    - broadcastMessageAndWait: Bring back the bottom one
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        point:
+          block: cloned
+        text: The bottom left is back, and the top one still has its padlock. Before I delete, I'll compare the blue outlines, the padlocks and the number in the menu!
+        figure:
+          asset: result_chapter_11_16_review
+          alt: Undoing puts the script at the bottom left back in its place. The padlock at the top doesn't come off.
+          caption: The bottom one is back, and the top is still locked
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_11_16_review:
+    kind: image
+    file: figures/results/chapter_11_16-review.svg
+    delivery: embedded
+  result_chapter_11_16_check:
+    kind: image
+    file: figures/results/chapter_11_16-check.svg
+    delivery: embedded
+  result_chapter_11_16_try:
+    kind: image
+    file: figures/results/chapter_11_16-try.svg
+    delivery: embedded
+  result_chapter_11_16_entry:
+    kind: image
+    file: figures/results/chapter_11_16-entry.svg
+    delivery: embedded
+  result_chapter_11_16_prepare:
+    kind: image
+    file: figures/results/chapter_11_16-prepare.svg
+    delivery: embedded
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: null
+      ArrowUp: history.previousScene
+      ArrowDown: null

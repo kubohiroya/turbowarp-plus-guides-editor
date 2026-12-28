@@ -1,0 +1,333 @@
+# Move scripts together
+# Generated from the Japanese source story/lessons/chapter_11_2.k4.yml and story/locales/en/chapter_11_2.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Move scripts together
+  summary: Move scripts from any block in the middle, keeping them connected and the same distance apart.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Basic practice
+  more_title: More practice
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I pulled the middle of a long script, and only the bottom part came off!
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Do you want to move it together with the script next to it, without going back up to the top block?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Yes. And I want to keep the same space between the two.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "When you hold Shift, what happens depends on "
+          - span:
+              text: where you start dragging
+              style: keyword
+          - ". From an empty spot you select an area. From a block you "
+          - span:
+              text: move whole scripts
+              style: keyword
+          - .
+        figure:
+          asset: figure_chapter_11_2
+          alt: Move a selected script and another one together from a block in the middle, then put them back with one undo, still connected.
+          caption: Move scripts together
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: The hat-shaped block at the top is called a hat block. When the zoom is 75% or less, hold Shift and point at a script, and only its hat is shown at full size.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: So I can tell whose hat it is, even when everything is small. Which one shall we move?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: code.zoom
+        text: Click the stage to go one line further. Then, in "Layout practice", show the top of the top-left script at full size.
+        figure:
+          asset: result_chapter_11_2_prepare
+          alt: Above, the code is small. Below, the pointer is over the blue block. Only the yellow hat is at full size, and the blocks under it stay the same size.
+          caption: "Hold Shift and point at a script: only its top block gets bigger"
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for the big hat
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point:
+          block: position
+        text: Only the top got bigger. Now select the bottom-left script, grab the blue block at the top left, and move the two together.
+        figure:
+          asset: result_chapter_11_2_entry
+          alt: The bottom left has a blue outline. Hold Shift and drag from the blue block outlined in red.
+          caption: "Before moving: select the bottom left, then grab the middle of the top left"
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for the bottom left
+    - broadcastMessageAndWait: Wait for moving together
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point:
+          block: key
+        text: The top-left one wasn't selected yet, but it moved together with the bottom left. And the block in the middle didn't come off.
+        figure:
+          asset: result_chapter_11_2_try
+          alt: The two on the left moved with the same space between them, and the block in the middle of the top left is still connected.
+          caption: "After moving: the two on the left went the same distance to the right"
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        point: editor.editMenu
+        text: Put the two back with "Edit" → "Undo". Then select the two at the bottom, and copy them to "Partner" in the list on the left.
+        figure:
+          asset: result_chapter_11_2_check
+          alt: Only the two at the bottom have a blue outline. The place to copy to, in the list on the left, is marked in red.
+          caption: 'Before copying: drag the two at the bottom to "Partner"'
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for undoing the move
+    - broadcastMessageAndWait: Wait for clearing before the copy
+    - broadcastMessageAndWait: Wait for the bottom left to copy
+    - broadcastMessageAndWait: Wait for the bottom right to copy
+    - broadcastMessageAndWait: Wait for copying the two
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        point: sprite.list
+        text: '"Partner" has two more scripts! "Layout practice" still has its four. After looking at the copies, I can come back with the "Run view" tab.'
+        figure:
+          asset: result_chapter_11_2_review
+          alt: '"when I start as a clone" and "when I receive stars ready" are lined up in the sprite they were copied to.'
+          caption: 'After copying: two scripts in "Partner"'
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_11_2_review:
+    kind: image
+    file: figures/results/chapter_11_2-review.svg
+    delivery: embedded
+  result_chapter_11_2_check:
+    kind: image
+    file: figures/results/chapter_11_2-check.svg
+    delivery: embedded
+  result_chapter_11_2_try:
+    kind: image
+    file: figures/results/chapter_11_2-try.svg
+    delivery: embedded
+  result_chapter_11_2_entry:
+    kind: image
+    file: figures/results/chapter_11_2-entry.svg
+    delivery: embedded
+  result_chapter_11_2_prepare:
+    kind: image
+    file: figures/results/chapter_11_2-prepare.svg
+    delivery: embedded
+  figure_chapter_11_2:
+    kind: image
+    file: figures/chapter-11-2.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: null
+      ArrowUp: history.previousScene
+      ArrowDown: null

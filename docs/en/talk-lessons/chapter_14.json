@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "id": "chapter_14",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Undo an edit you got wrong",
+  "summary": "Undo edits for each thing you're editing, and get back a sprite you deleted.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I fixed the star's code and then opened another sprite. Can't I go back anymore? While I'm at it, I'd like to undo what I said in my sleep.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "What do you want to undo, an edit to the code? Or did you delete a sprite?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "I want to undo my edit to the star's code. And I want to know how to get a sprite back if I delete it.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can undo edits separately for each thing you edit, and restore a sprite you deleted.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can ",
+            {
+              "span": {
+                "text": "undo edits",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " separately for each thing you edit, and ",
+            {
+              "span": {
+                "text": "restore",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " a sprite you deleted."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "You can get back deleted sprites with \"Edit\" → \"Restore Sprite\", starting with the last one you deleted.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I put code back the way it was, or bring back a sprite I deleted?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Use a practice copy. Change the code a little, and note which sprite you were editing.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Go back to that sprite and use \"Undo\" in its code view (it cancels your last step and puts things back as they were). Each thing you edit keeps its own undo history.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/screen/index.en.html#target-undo"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/screen/index.en.html#sprite-restore"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/blocks/index.en.html#delete-preview"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll look in the Edit menu for the item that undoes a code edit and the item that brings back a deleted sprite.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": "editor.editMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_14_try",
+            "alt": "The Edit menu is open, and \"Restore\" and \"Undo\" are outlined in red.",
+            "caption": "The Edit menu: \"Restore\" at the top is for deleted sprites, \"Undo\" below it is for code",
+            "src": "assets/result_chapter_14_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "The history isn't saved in the SB3. If the code was changed somewhere else, such as in another window, the old history may be dropped.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So undoing code and restoring a sprite are two different things.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/screen/index.en.html#target-undo"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/screen/index.en.html#sprite-restore"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/blocks/index.en.html#delete-preview"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Undo an edit you got wrong",
+      "description": "Undo edits for each thing you're editing, and get back a sprite you deleted.",
+      "src": "assets/diagram-chapter_14-0.gif",
+      "captions": [
+        "Your edits stay in the history",
+        "Each sprite has its own history",
+        "Go back to that sprite to undo"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Undo history",
+      "description": "A record of edits, for undoing them. It stays when you switch sprites.",
+      "src": "assets/diagram-chapter_14-1.gif",
+      "captions": [
+        "What is the undo history?",
+        "A record of edits, for undoing them",
+        "It stays when you switch sprites"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Undo an edit you got wrong: what to do",
+      "description": "Go back to the sprite you edited → Choose \"Undo\" in the code view → Check that the last change is gone",
+      "src": "assets/diagram-chapter_14-2.gif",
+      "captions": [
+        "Go back to the sprite you edited",
+        "Choose \"Undo\" in the code view",
+        "Check that the last change is gone"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Did other code get undone?",
+      "description": "Undo uses the history of what's open. Choose the sprite you edited first.",
+      "src": "assets/diagram-chapter_14-3.gif",
+      "captions": [
+        "Did other code get undone?",
+        "Undo uses the history of what's open",
+        "Choose the sprite you edited first"
+      ]
+    }
+  ]
+}

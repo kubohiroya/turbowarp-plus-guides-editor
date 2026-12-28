@@ -1,0 +1,358 @@
+{
+  "version": 1,
+  "id": "chapter_23",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Change who shares a variable or list",
+  "summary": "Choose whether a variable or list is for the whole project or for one sprite only.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I meant each star to have its own time left, but they were all sharing one.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Is there one time left for the whole project? Or a different value for each star?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "A different value for each star. The score is shared by everyone, so I want to keep that apart.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can choose whether a variable or list is for the whole project or for one sprite only.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can choose whether a variable or list is for the ",
+            {
+              "span": {
+                "text": "whole project",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " or ",
+            {
+              "span": {
+                "text": "for one sprite only",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ],
+          "figure": {
+            "asset": "figure_chapter_23",
+            "alt": "Change who shares a variable or list: whole project, anyone can use it → for one sprite only, belongs to that sprite",
+            "caption": "Change who shares a variable or list",
+            "src": "assets/figure_chapter_23.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "If another sprite or the Stage uses a variable, you can't make it for one sprite only. When a variable is for one sprite only, each clone has its own value.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I switch a variable between the whole project and one sprite?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "In a practice copy, think of a scene where a score is shared and one where each star has its own value.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Choose the sprite, right-click a variable in the palette, and choose \"Make it a global variable\" or \"Make it a sprite variable\". Read the message, and press \"Change\" to confirm.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "palette.variables",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#variable-merge"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_23_entry",
+            "alt": "Above is the right-click menu of a variable, and below is the message for \"Make it a global variable\". It warns that the clones will all share one value.",
+            "caption": "Right-click a variable, choose \"Make it a global variable\", and you're asked to confirm",
+            "src": "assets/result_chapter_23_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "The score and the time left of each star: which one suits the whole project, and which one a single sprite? I'll think about it.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "It's natural to have the score for the whole project, and the time left, which differs from star to star, for one sprite only. Before you change it, check the blocks that use the variable and how the value changes in each clone.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So I choose by whether everyone uses the same value, or each one has its own. My snacks are for one sprite only, of course.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#variable-merge"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Change who shares a variable or list",
+      "description": "Choose whether a variable or list is for the whole project or for one sprite only.",
+      "src": "assets/diagram-chapter_23-0.gif",
+      "captions": [
+        "Everyone shares the score",
+        "The whole project reads one value",
+        "Each star can have its own time left"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Global variable",
+      "description": "A variable the whole project shares. Every sprite reads the same score.",
+      "src": "assets/diagram-chapter_23-1.gif",
+      "captions": [
+        "What is a global variable?",
+        "A variable the whole project shares",
+        "Every sprite reads the same score"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Change who shares a variable or list: what to do",
+      "description": "Open the variable's menu in the palette → Check the code that uses it → Choose everyone or one sprite only",
+      "src": "assets/diagram-chapter_23-2.gif",
+      "captions": [
+        "Open the variable's menu in the palette",
+        "Check the code that uses it",
+        "Choose everyone or one sprite only"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Want a time left for each star?",
+      "description": "If shared, all use the same value. Make it star only and watch the clones.",
+      "src": "assets/diagram-chapter_23-3.gif",
+      "captions": [
+        "Want a time left for each star?",
+        "If shared, all use the same value",
+        "Make it star only and watch the clones"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "version": 1,
+  "id": "chapter_26",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Edit costumes and sounds side by side",
+  "summary": "Split the editor panel to put costumes and sounds next to each other.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "A sound plays, but I also want to see which picture I'm using.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "So you want to compare the pictures and sounds of the same sprite without switching back and forth?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. I want to check at the same time which picture goes with which sound.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can split the editor panel and put costumes and sounds side by side.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can ",
+            {
+              "span": {
+                "text": "split",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " the editor panel and put ",
+            {
+              "span": {
+                "text": "costumes and sounds",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " side by side."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "The pane you're using (one part of the divided screen) is the one you edit in, and the other one is just for viewing. If you use the viewing side, it becomes the one you edit in.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I put the picture editor and the sound editor side by side?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Choose \"Function practice\", and get ready to split the editor panel in two.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "sprite.list",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Split it in two with \"Editor panel layout\" → \"Split right\". Then open \"Costumes\" on one side and \"Sounds\" on the other.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "panel.layout",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#media-panes"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/workspace/index.en.html#split-panes"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_26_entry",
+            "alt": "The left pane shows the picture of the star costume, and the right pane shows the list of sounds. There are no sounds yet.",
+            "caption": "Split in two, with \"Costumes\" open on the left and \"Sounds\" on the right",
+            "src": "assets/result_chapter_26_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll open the costumes and sounds of \"Function practice\" side by side, and use one pane after the other. The one I use becomes the one I edit in.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": "panel.sounds",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "If you switch to another sprite after you start recording, the sound still goes into the sprite where you started.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "If I check what's open on the left and on the right, I'm less likely to edit the wrong sprite's assets. With the look and the sound side by side, it's as if the star were talking. Twinkle!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#media-panes"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/workspace/index.en.html#split-panes"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Edit costumes and sounds side by side",
+      "description": "Split the editor panel to put costumes and sounds next to each other.",
+      "src": "assets/diagram-chapter_26-0.gif",
+      "captions": [
+        "Split the editor in two",
+        "Check the picture on one side",
+        "Match the sound on the other"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Pane",
+      "description": "One work area of a divided screen. Left and right can show different things.",
+      "src": "assets/diagram-chapter_26-1.gif",
+      "captions": [
+        "What is a pane?",
+        "One work area of a divided screen",
+        "Left and right can show different things"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Edit costumes and sounds side by side: what to do",
+      "description": "Split the panel of the practice sprite → Open \"Costumes\" on the left → Open \"Sounds\" on the right and listen",
+      "src": "assets/diagram-chapter_26-2.gif",
+      "captions": [
+        "Split the panel of the practice sprite",
+        "Open \"Costumes\" on the left",
+        "Open \"Sounds\" on the right and listen"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Are two different sprites open?",
+      "description": "Each pane can have its own sprite. Check the names on both tabs.",
+      "src": "assets/diagram-chapter_26-3.gif",
+      "captions": [
+        "Are two different sprites open?",
+        "Each pane can have its own sprite",
+        "Check the names on both tabs"
+      ]
+    }
+  ]
+}

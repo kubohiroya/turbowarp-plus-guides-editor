@@ -1,0 +1,316 @@
+# Delete two scripts together and bring them back
+# Generated from the Japanese source story/lessons/chapter_11_8.k4.yml and story/locales/en/chapter_11_8.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Delete two scripts together and bring them back
+  summary: Delete just the two scripts you selected in one go, and get both back with a single "Undo".
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Basic practice
+  more_title: More practice
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I'd like to try deleting the two at the bottom together, but what if I need them later?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Let's use the practice project to find out how many undos it takes to get back two scripts you deleted together.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: If I deleted them one by one, it'd be two, I guess. If I delete them together, is one enough?
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: When you delete the selected scripts together, it's recorded as one step.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: Before you delete, check both the blue outlines and the number in the menu. If they're wrong, click the background and select again.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: So in "Layout practice", I select only the two at the bottom?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: cloned
+        text: Hold Ctrl (⌘ on a Mac) and click the orange hat at the bottom left, then the yellow hat at the bottom right.
+        figure:
+          asset: result_chapter_11_8_prepare
+          alt: The clone script at the bottom left and the receiver at the bottom right are the ones to use.
+          caption: "Before selecting: find the two at the bottom"
+        waitFor: advance
+    - broadcastMessageAndWait: Select only the bottom left
+    - broadcastMessageAndWait: Select the bottom right, too
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point:
+          block: cloned
+        text: Only the two at the bottom have a blue outline. Release the key, right-click the bottom left and choose "Delete 2 selected scripts".
+        figure:
+          asset: result_chapter_11_8_entry
+          alt: The two at the bottom are selected. Check "Delete 2 selected scripts" in the right-click menu at the bottom left.
+          caption: "Before deleting: compare the blue outlines with the number"
+        waitFor: advance
+    - broadcastMessageAndWait: Delete the two at the bottom
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point: code.workspace
+        text: The two at the top are still here! Before I edit anything else, I press Ctrl+Z (⌘+Z on a Mac) once.
+        figure:
+          asset: result_chapter_11_8_try
+          alt: The places of the two at the bottom are empty. Undo before any other edit.
+          caption: "After deleting: only the two at the top are left"
+        waitFor: advance
+    - broadcastMessageAndWait: Bring the two back
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        point:
+          block: receiver
+        text: Both came back. Select the bottom left and the bottom right again, and delete them with Delete or Backspace this time. Then undo once right away.
+        figure:
+          asset: result_chapter_11_8_check
+          alt: The bottom left and the bottom right, back after one undo, are selected again. Check the blue outlines.
+          caption: "After undoing: select the two once more"
+        waitFor: advance
+    - broadcastMessageAndWait: Select the bottom left again
+    - broadcastMessageAndWait: Add the bottom right again
+    - broadcastMessageAndWait: Delete with a key
+    - broadcastMessageAndWait: Bring them back once more
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        point:
+          block: cloned
+        text: Both are back in their places. If I delete them together, one undo brings them back together.
+        figure:
+          asset: result_chapter_11_8_review
+          alt: All four scripts are here again, with the bottom left and the bottom right in their old places.
+          caption: Deleted with a key and brought back with one undo
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_11_8_review:
+    kind: image
+    file: figures/results/chapter_11_8-review.svg
+    delivery: embedded
+  result_chapter_11_8_check:
+    kind: image
+    file: figures/results/chapter_11_8-check.svg
+    delivery: embedded
+  result_chapter_11_8_try:
+    kind: image
+    file: figures/results/chapter_11_8-try.svg
+    delivery: embedded
+  result_chapter_11_8_entry:
+    kind: image
+    file: figures/results/chapter_11_8-entry.svg
+    delivery: embedded
+  result_chapter_11_8_prepare:
+    kind: image
+    file: figures/results/chapter_11_8-prepare.svg
+    delivery: embedded
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: null
+      ArrowUp: history.previousScene
+      ArrowDown: null

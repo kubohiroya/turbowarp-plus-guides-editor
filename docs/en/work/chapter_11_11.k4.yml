@@ -1,0 +1,315 @@
+# Find out why deleting a function was undone
+# Generated from the Japanese source story/lessons/chapter_11_11.k4.yml and story/locales/en/chapter_11_11.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Find out why deleting a function was undone
+  summary: Read the warning you get when a caller would be left behind, then delete the caller and the definition together and bring them back.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Basic practice
+  more_title: More practice
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: If I delete the red definition at the top right, what happens to the stars when I press the g key?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: The top left calls that function. It'd be a problem if only the thing it calls disappeared, wouldn't it?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Then I want to use the practice project to find out what happens when I try to delete it.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: If you try to delete several scripts and that would leave a caller without its definition, the deletion is undone.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: The other script you selected with it comes back, too. Try it in "Layout practice".
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: So even for deleting two scripts, the result depends on which two I select?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: def
+        text: Hold Ctrl (⌘ on a Mac) and click the definition at the top right, then the orange hat at the bottom left. Leave out the top left.
+        figure:
+          asset: result_chapter_11_11_prepare
+          alt: The definition at the top right and the clone script at the bottom left are the ones to use. The call stays at the top left.
+          caption: "Before deleting: find the two that are diagonal from each other"
+        waitFor: advance
+    - broadcastMessageAndWait: Select the definition
+    - broadcastMessageAndWait: Add the clone script
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point:
+          block: cloned
+        text: Right-click the bottom left and choose "Delete 2 selected scripts". Read the reason under "The deletion was undone" and press OK.
+        figure:
+          asset: result_chapter_11_11_entry
+          alt: Only the top right and the bottom left are blue. The red call at the top left is marked in red.
+          caption: "After selecting: the caller at the top left stays"
+        waitFor: advance
+    - broadcastMessageAndWait: Read the warning
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point:
+          block: key
+        text: Both came back! I click an empty spot, and this time select the definition at the top right and the g key script at the top left.
+        figure:
+          asset: result_chapter_11_11_try
+          alt: The warning about a function that is in use, and the four scripts after the deletion was undone.
+          caption: When you close the warning, both are back
+        waitFor: advance
+    - broadcastMessageAndWait: Select the definition again
+    - broadcastMessageAndWait: Add the caller
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        point: code.workspace
+        text: Now the caller is selected, too. If only the two at the top have a blue outline, delete them with Delete or Backspace. Then press Ctrl+Z (⌘+Z on a Mac) right away.
+        figure:
+          asset: result_chapter_11_11_check
+          alt: Both the caller and the definition are selected.
+          caption: "After selecting again: only the two at the top are blue"
+        waitFor: advance
+    - broadcastMessageAndWait: Delete the two at the top
+    - broadcastMessageAndWait: Bring back the two at the top
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        point:
+          block: def
+        text: If a place that uses the definition is left, the deletion is undone. From now on I'll look for callers before I delete.
+        figure:
+          asset: result_chapter_11_11_review
+          alt: After deleting, only the two at the bottom are left. One undo brings back all four.
+          caption: This time, undo it yourself
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_11_11_review:
+    kind: image
+    file: figures/results/chapter_11_11-review.svg
+    delivery: embedded
+  result_chapter_11_11_check:
+    kind: image
+    file: figures/results/chapter_11_11-check.svg
+    delivery: embedded
+  result_chapter_11_11_try:
+    kind: image
+    file: figures/results/chapter_11_11-try.svg
+    delivery: embedded
+  result_chapter_11_11_entry:
+    kind: image
+    file: figures/results/chapter_11_11-entry.svg
+    delivery: embedded
+  result_chapter_11_11_prepare:
+    kind: image
+    file: figures/results/chapter_11_11-prepare.svg
+    delivery: embedded
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: null
+      ArrowUp: history.previousScene
+      ArrowDown: null

@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "id": "chapter_11_9",
+  "sprite": "assets/layout-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Lock changes to a script",
+  "summary": "Lock a finished script, check the padlock, and unlock it again.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I like how the stars line up now. But I might change a number by mistake while I fix the script next to it.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "So you want to leave the finished script alone and work on another part.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. But if I want a different number of stars later, I'd like to be able to edit it again.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Use \"Lock Changes\". It keeps the numbers from being changed and the blocks from being taken off.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "You can still run a locked script and move the whole of it. You can't choose \"Cut Block\", but you can copy.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Where do I look to see which script is locked?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Basic practice",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Right-click the g key hat at the top left. In \"Entire Script\", choose \"Lock Changes\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_9_prepare",
+            "alt": "Choose Lock Changes in Entire Script.",
+            "caption": "Before locking: right-click the hat at the top left",
+            "src": "assets/result_chapter_11_9_prepare.svg"
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "A padlock appeared to the right of the hat. Right-click the same hat, and in \"Entire Script\" choose \"Unlock Changes\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "How to lock and unlock changes",
+              "url": "../../features/blocks/index.en.html#script-lock"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_9_entry",
+            "alt": "You can see a padlock to the right of the g key hat.",
+            "caption": "After locking: a padlock at the top left",
+            "src": "assets/result_chapter_11_9_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "The padlock is gone. This time I'll right-click the orange hat at the bottom left and lock only that one.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "cloned"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_9_try",
+            "alt": "The padlock at the top left is gone. The hat at the bottom left is the next target.",
+            "caption": "After unlocking: try the bottom left next",
+            "src": "assets/result_chapter_11_9_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More practice",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Only the bottom left has a padlock. Unlock it from its hat.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "cloned"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_11_9_check",
+            "alt": "Only the clone hat has a padlock.",
+            "caption": "After locking only the bottom left",
+            "src": "assets/result_chapter_11_9_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "No padlock on either one. Next time I'll unlock just the script I want to fix, and edit it once I see that the padlock is gone.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Steps and videos for the free layout",
+              "url": "../../features/blocks/index.en.html#script-selection"
+            },
+            {
+              "label": "How to lock and unlock changes",
+              "url": "../../features/blocks/index.en.html#script-lock"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_11_9_review",
+            "alt": "There is no padlock to the right of the hats at the top left and the bottom left.",
+            "caption": "After unlocking both",
+            "src": "assets/result_chapter_11_9_review.svg"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Lock changes to a script",
+      "description": "Lock a finished script, check the padlock, and unlock it again.",
+      "src": "assets/diagram-chapter_11_9-0.gif",
+      "captions": [
+        "Protect a finished script",
+        "So that the numbers don't change,",
+        "put a padlock on it"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Lock Changes",
+      "description": "You can't change it by mistake,. but you can move the whole script.",
+      "src": "assets/diagram-chapter_11_9-1.gif",
+      "captions": [
+        "What is Lock Changes?",
+        "You can't change it by mistake,",
+        "but you can move the whole script"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Lock changes to a script: what to do",
+      "description": "Right-click the top-left hat → Lock from Entire Script → See the padlock, then unlock",
+      "src": "assets/diagram-chapter_11_9-2.gif",
+      "captions": [
+        "Right-click the top-left hat",
+        "Lock from Entire Script",
+        "See the padlock, then unlock"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Now try only the bottom left",
+      "description": "Where did the padlock appear? Unlock and check the mark.",
+      "src": "assets/diagram-chapter_11_9-3.gif",
+      "captions": [
+        "Now try only the bottom left",
+        "Where did the padlock appear?",
+        "Unlock and check the mark"
+      ]
+    }
+  ]
+}

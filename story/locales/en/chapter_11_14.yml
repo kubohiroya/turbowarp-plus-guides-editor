@@ -1,0 +1,97 @@
+# 「ロック中と解除後の操作を比べる」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: ロック中と解除後の操作を比べる
+  en: Compare what you can do locked and unlocked
+- ja: 同じブロックで、ロック中のコピーと解除後の切り取りを試します。
+  en: With the same block, try copying while it's locked and cutting after you unlock it.
+- ja: ロックと切り取りの手順
+  en: How to lock and cut
+- ja: 変更を防ぐ
+  en: Prevent changes
+- ja: 左上のGキーのハットを右クリック →「スクリプト全体」→「変更をロック」。
+  en: Right-click the g key hat at the top left → "Entire Script" → "Lock Changes".
+- ja: 錠付きでコピー
+  en: Copy with the padlock
+- ja: 錠を付けたまま、左上の青を右クリック →「ブロックをコピー」。切り取りは選べないね。
+  en: Leave the padlock on, and right-click the blue block at the top left → "Copy Block". You can't choose Cut, can you?
+- ja: 変更を許す
+  en: Allow changes
+- ja: 左上のGキーのハットを右クリック →「スクリプト全体」→「ロックを解除」。
+  en: Right-click the g key hat at the top left → "Entire Script" → "Unlock Changes".
+- ja: 解除して切る
+  en: Unlocked, now cut
+- ja: 左上の同じ青を右クリック →「ブロックを切り取り」。
+  en: Right-click the same blue block at the top left → "Cut Block".
+- ja: 最後に戻す
+  en: Undo at the end
+- ja: 青がなくなったね。Ctrl＋Z（Macは⌘＋Z）を一回押して元に戻そう。
+  en: The blue one is gone. Press Ctrl+Z (⌘+Z on a Mac) once to undo.
+lines:
+  want:
+    ja: できあがった星のプログラムから、場所を決める青いブロックを一つだけ借りたいな。
+    en: I'd like to borrow just the blue block that sets the position from my finished star program.
+  clarify:
+    ja: 元の一本を変えたくないんだね。ロックしたまま、コピーできるか試してみよう。
+    en: And you don't want to change the original. Let's see whether you can copy it while it's locked.
+  answer:
+    ja: 錠が付くと、右クリックのメニューも全部使えなくなるのかな？
+    en: With a padlock on it, does everything in the right-click menu stop working?
+  capability:
+    ja: ロックしても「ブロックをコピー」は使えるよ。「ブロックを切り取り」は薄く表示されて選べないんだ。
+    en: You can still use "Copy Block" when it's locked. "Cut Block" is dimmed, and you can't choose it.
+  example:
+    ja: コピーなら元のブロックは残るよ。切り取ると、元の一本の並びが変わるね。
+    en: If you copy, the original block stays. If you cut, the original script changes.
+  how:
+    ja: 同じ青を右クリックしたら、錠があるときとないときで何が違うの？
+    en: So if I right-click the same blue block, what's different with and without the padlock?
+  prepare:
+    ja: 左上のGキーのハットを右クリックして、「スクリプト全体」から「変更をロック」を選ぼう。
+    en: Right-click the g key hat at the top left, and in "Entire Script" choose "Lock Changes".
+    figure:
+      alt:
+        ja: Gキーのハットを右クリックする。
+        en: Right-click the g key hat.
+      caption:
+        ja: 左上の一本をロックする
+        en: Lock the script at the top left
+  entry:
+    ja: 錠が付いたね。青を右クリックして、切り取りが薄いのを確かめたら「ブロックをコピー」を選ぼう。
+    en: There's the padlock. Right-click the blue block, check that Cut is dimmed, and choose "Copy Block".
+    figure:
+      alt:
+        ja: 切り取りは薄い文字。すぐ下の「ブロックをコピー」を選ぶ。
+        en: Cut Block is dimmed. Choose "Copy Block" right below it.
+      caption:
+        ja: ロック中はコピーを選べる
+        en: You can copy while it's locked
+  try:
+    ja: コピーしても青は残っているよ。Gキーのハットを右クリックして、「スクリプト全体」からロックを解除するね。
+    en: I copied it, and the blue one is still there. I right-click the g key hat, and in "Entire Script" I unlock it.
+    figure:
+      alt:
+        ja: ハットの右の錠を確認し、同じ一本のロックを解除する。
+        en: Check the padlock to the right of the hat, and unlock the same script.
+      caption:
+        ja: コピー後も青と錠が残る
+        en: After copying, the blue block and the padlock are still there
+  check:
+    ja: 同じ青を右クリック。今度は「ブロックを切り取り」を選べるよ。切り取ったら、元に戻すところまで試そう。
+    en: Right-click the same blue block. Now you can choose "Cut Block". Cut it, and then undo as well.
+    figure:
+      alt:
+        ja: 同じ青を右クリックすると「ブロックを切り取り」が有効になった。
+        en: Right-clicking the same blue block shows that "Cut Block" is now available.
+      caption:
+        ja: 解除後は切り取りも選べる
+        en: After unlocking, you can cut, too
+  review:
+    ja: 錠があるときはコピー、外すと切り取りもできたよ。青も元どおり。これなら元の一本を守れるね！
+    en: With the padlock I could copy, and without it I could cut, too. The blue one is back where it was. This way I can keep the original safe!
+    figure:
+      alt:
+        ja: 切り取ると赤がハットにつながり、元に戻すと青が間に入る。
+        en: After the cut, the red block is connected to the hat. After undoing, the blue one is in between again.
+      caption:
+        ja: 切り取りと取り消しを比べる
+        en: Compare cutting with undoing

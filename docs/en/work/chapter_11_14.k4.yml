@@ -1,0 +1,314 @@
+# Compare what you can do locked and unlocked
+# Generated from the Japanese source story/lessons/chapter_11_14.k4.yml and story/locales/en/chapter_11_14.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Compare what you can do locked and unlocked
+  summary: With the same block, try copying while it's locked and cutting after you unlock it.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Basic practice
+  more_title: More practice
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I'd like to borrow just the blue block that sets the position from my finished star program.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: And you don't want to change the original. Let's see whether you can copy it while it's locked.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: With a padlock on it, does everything in the right-click menu stop working?
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: You can still use "Copy Block" when it's locked. "Cut Block" is dimmed, and you can't choose it.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: If you copy, the original block stays. If you cut, the original script changes.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: So if I right-click the same blue block, what's different with and without the padlock?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: key
+        text: Right-click the g key hat at the top left, and in "Entire Script" choose "Lock Changes".
+        figure:
+          asset: result_chapter_11_14_prepare
+          alt: Right-click the g key hat.
+          caption: Lock the script at the top left
+        waitFor: advance
+    - broadcastMessageAndWait: Prevent changes
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point:
+          block: position
+        text: There's the padlock. Right-click the blue block, check that Cut is dimmed, and choose "Copy Block".
+        figure:
+          asset: result_chapter_11_14_entry
+          alt: Cut Block is dimmed. Choose "Copy Block" right below it.
+          caption: You can copy while it's locked
+        waitFor: advance
+    - broadcastMessageAndWait: Copy with the padlock
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point:
+          block: key
+        text: I copied it, and the blue one is still there. I right-click the g key hat, and in "Entire Script" I unlock it.
+        figure:
+          asset: result_chapter_11_14_try
+          alt: Check the padlock to the right of the hat, and unlock the same script.
+          caption: After copying, the blue block and the padlock are still there
+        waitFor: advance
+    - broadcastMessageAndWait: Allow changes
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        point:
+          block: position
+        text: Right-click the same blue block. Now you can choose "Cut Block". Cut it, and then undo as well.
+        figure:
+          asset: result_chapter_11_14_check
+          alt: Right-clicking the same blue block shows that "Cut Block" is now available.
+          caption: After unlocking, you can cut, too
+        waitFor: advance
+    - broadcastMessageAndWait: Unlocked, now cut
+    - broadcastMessageAndWait: Undo at the end
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        point:
+          block: position
+        text: With the padlock I could copy, and without it I could cut, too. The blue one is back where it was. This way I can keep the original safe!
+        figure:
+          asset: result_chapter_11_14_review
+          alt: After the cut, the red block is connected to the hat. After undoing, the blue one is in between again.
+          caption: Compare cutting with undoing
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_11_14_review:
+    kind: image
+    file: figures/results/chapter_11_14-review.svg
+    delivery: embedded
+  result_chapter_11_14_check:
+    kind: image
+    file: figures/results/chapter_11_14-check.svg
+    delivery: embedded
+  result_chapter_11_14_try:
+    kind: image
+    file: figures/results/chapter_11_14-try.svg
+    delivery: embedded
+  result_chapter_11_14_entry:
+    kind: image
+    file: figures/results/chapter_11_14-entry.svg
+    delivery: embedded
+  result_chapter_11_14_prepare:
+    kind: image
+    file: figures/results/chapter_11_14-prepare.svg
+    delivery: embedded
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: null
+      ArrowUp: history.previousScene
+      ArrowDown: null

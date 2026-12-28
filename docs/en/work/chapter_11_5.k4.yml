@@ -1,0 +1,339 @@
+# Arrange scripts while they move
+# Generated from the Japanese source story/lessons/chapter_11_5.k4.yml and story/locales/en/chapter_11_5.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Arrange scripts while they move
+  summary: Adjust the automatic layout by hand, and check the result before you apply it to your project.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Basic practice
+  more_title: More practice
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I want to put the script that sends the star signal and the one that receives it where they're easy to read.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Would you like to watch how they're linked, and move only the ones you want to place yourself?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Yes. I want the code at the bottom left to stay where it is.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "Drag a script during the automatic layout to "
+          - span:
+              text: pin
+              style: keyword
+          - " it. Press "
+          - span:
+              text: Rearrange
+              style: keyword
+          - " to put the new positions into your project."
+        figure:
+          asset: figure_chapter_11_5
+          alt: Leave out the bottom left, try pinning and unpinning, pausing and resuming, then apply the layout and undo it once.
+          caption: Arrange scripts while they move
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: "\"Add neighbors\" adds the scripts that are one arrow away from the ones you've selected."
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: So I catch moving stars? May I stop them while I think?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: key
+        text: Click the stage to go one line further, and select only the top left in "Layout practice". Open "Code" → "Arrange scripts interactively…" and add its neighbors, too.
+        figure:
+          asset: result_chapter_11_5_prepare
+          alt: Only the g key at the top left is selected, and "Add neighbors" is in the bar at the top.
+          caption: "Before arranging: add friends to the one at the top left"
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for the script to start from
+    - broadcastMessageAndWait: Wait for adding neighbors
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point: code.workspace
+        text: Leave the bottom left and move the other three. Drag the definition to pin it, then click it again to unpin it.
+        figure:
+          asset: result_chapter_11_5_entry
+          alt: Only the clone script at the bottom left is dimmed, and the other three are selected. The button marked in red starts the layout.
+          caption: "After adding: three will move, and the bottom left stays"
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for the layout to start
+    - broadcastMessageAndWait: Wait for pinning the definition
+    - broadcastMessageAndWait: Wait for unpinning
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point: code.workspace
+        text: I pause it and check that the bottom left hasn't moved. Then I resume, and when nothing overlaps I press "Rearrange".
+        figure:
+          asset: result_chapter_11_5_try
+          alt: An example after the definition was unpinned. Check with "Pause" at the top and finish with "Rearrange" at the bottom right.
+          caption: "While it moves: unpin and pause"
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for a pause
+    - broadcastMessageAndWait: Wait for resuming
+    - broadcastMessageAndWait: Wait for applying the layout
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        point: editor.editMenu
+        text: Go back to the positions you had before with "Edit" → "Undo". This time, move all four, pin two of them, and unpin both at once.
+        figure:
+          asset: result_chapter_11_5_check
+          alt: The layout bar has closed and the three linked scripts have new positions. The hat of the clone script at the bottom left is marked in red.
+          caption: "An example after applying: the bottom left is still where it was"
+        waitFor: advance
+    - broadcastMessageAndWait: Wait for undoing the layout
+    - broadcastMessageAndWait: Wait for starting with all scripts
+    - broadcastMessageAndWait: Wait for pinning the key
+    - broadcastMessageAndWait: Wait for the second pin
+    - broadcastMessageAndWait: Wait for unpinning both
+    - broadcastMessageAndWait: Wait for canceling the layout
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        point:
+          block: cloned
+        text: '"Rearrange" changes my project, but with "Cancel" it stays as it was. So I can try a layout first and then decide!'
+        figure:
+          asset: result_chapter_11_5_review
+          alt: The view with two scripts pinned, and the code after canceling, with all four back where they were.
+          caption: After unpinning everything and canceling
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_11_5_review:
+    kind: image
+    file: figures/results/chapter_11_5-review.svg
+    delivery: embedded
+  result_chapter_11_5_check:
+    kind: image
+    file: figures/results/chapter_11_5-check.svg
+    delivery: embedded
+  result_chapter_11_5_try:
+    kind: image
+    file: figures/results/chapter_11_5-try.svg
+    delivery: embedded
+  result_chapter_11_5_entry:
+    kind: image
+    file: figures/results/chapter_11_5-entry.svg
+    delivery: embedded
+  result_chapter_11_5_prepare:
+    kind: image
+    file: figures/results/chapter_11_5-prepare.svg
+    delivery: embedded
+  figure_chapter_11_5:
+    kind: image
+    file: figures/chapter-11-5.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: null
+      ArrowUp: history.previousScene
+      ArrowDown: null

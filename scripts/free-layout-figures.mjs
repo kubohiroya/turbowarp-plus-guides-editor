@@ -2,7 +2,7 @@
 // The renderer reuses the same project as the dialogue progresses.
 import assert from 'node:assert/strict';
 
-export function layoutScreens({lower, script, frame, item, over, choose, topMenu, rest, pause}) {
+export function layoutScreens({t, lower, script, frame, item, over, choose, topMenu, rest, pause}) {
     const leftFrames = new WeakMap();
     let movementFrame, hatFrame, deleteFrame;
     const shot = (caption, alt, steps) => ({caption, alt, steps});
@@ -44,7 +44,7 @@ export function layoutScreens({lower, script, frame, item, over, choose, topMenu
         return {clip: [block(p, id), frame(p, name)], pad: 10, marks: [item(p, name)], text: [name]};
     };
     const panel = p => p.locator('.tw-live-layout');
-    const action = (p, name) => panel(p).getByRole('button', {name, exact: true});
+    const action = (p, name) => panel(p).getByRole('button', {name: t(name), exact: true});
     const openLayout = async p => {
         await topMenu(p, 'コード');
         await choose(p, 'スクリプトを動かしながら配置する…');
@@ -127,7 +127,7 @@ export function layoutScreens({lower, script, frame, item, over, choose, topMenu
                 const tile = item(p, '練習相手'), dest = await tile.boundingBox();
                 const b = await block(p, 'cloned').boundingBox();
                 await drag(p, b.x + 20, b.y + 14, dest.x + dest.width / 2, dest.y - 20);
-                await p.waitForFunction(() => window.vm.runtime.targets.find(t => t.getName() === '練習相手').blocks.getScripts().length === 2);
+                await p.waitForFunction(name => window.vm.runtime.targets.find(t => t.getName() === name).blocks.getScripts().length === 2, t('練習相手'));
                 await tile.click();
                 await pause(p);
                 return {clip: [script(p, 'クローンされたとき'), script(p, '受け取ったとき')], pad: 10,
@@ -578,7 +578,7 @@ export function layoutScreens({lower, script, frame, item, over, choose, topMenu
     async function cutMenu(p, locked) {
         await click(p, 'position', 'right');
         const cut = 'ブロックを切り取り', copy = 'ブロックをコピー';
-        const command = p.getByRole('menuitem', {name: cut, exact: true});
+        const command = p.getByRole('menuitem', {name: t(cut), exact: true});
         await command.waitFor();
         assert.equal(await command.isDisabled(), locked);
         return {clip: [frame(p, cut)], marks: [item(p, locked ? copy : cut)], pad: 8, text: [cut, copy]};
@@ -617,7 +617,7 @@ export function layoutScreens({lower, script, frame, item, over, choose, topMenu
                 if (await item(p, 'コピー').isVisible()) await choose(p, 'コピー');
                 const ids = ['key', 'position', 'call', 'send'];
                 const range = ids.slice(whole ? 0 : ids.indexOf(id)).map(name => block(p, name));
-                return {label: 'コピーする範囲（' + range.length + '個）', clip: [script(p, 'gキー')],
+                return {label: t('コピーする範囲（{n}個）', {n: range.length}), clip: [script(p, 'gキー')],
                     marks: [range], pad: 12, text: ['星を並べる']};
             },
             async p => {
@@ -654,7 +654,7 @@ export function layoutScreens({lower, script, frame, item, over, choose, topMenu
         const name = 'メッセージの受信先へジャンプ';
         await click(p, 'send', 'right');
         await over(p, name);
-        const target = new RegExp('^\\d+\\. ' + sprite + ' ');
+        const target = new RegExp('^\\d+\\. ' + t(sprite) + ' ');
         return {clip: [frame(p, name), frame(p, target)], pad: 8, marks: [item(p, name), item(p, target)],
             text: [name, '配置練習', '練習相手']};
     }

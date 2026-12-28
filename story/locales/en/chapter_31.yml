@@ -1,0 +1,45 @@
+# 「フォームで複雑な値を編集する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: フォームで複雑な値を編集する
+  en: Edit complex values in a form
+- ja: 対応する機能拡張のフォームで、項目名と型を確認しながら値を編集できます。
+  en: In the form of an extension that has one, check the names and types of the items while you edit their values.
+lines:
+  want:
+    ja: 長い設定が1つの引数に詰まっていて、どこを書けばいいか分からない。
+    en: There are lots of settings packed into one argument, and I don't know where to write what.
+  clarify:
+    ja: 1つの文字列ではなく、設定項目ごとに入力内容を確かめたいのかな？
+    en: So instead of one long string, you want to check what goes into each setting?
+  answer:
+    ja: うん。回数を入れる欄と、セリフを入れる欄を区別したい。
+    en: Yes. I want to tell the box for a number of times from the box for a line of speech.
+  capability:
+    ja: 対応する機能拡張のフォームで、項目名と型を確かめながら値を編集できるよ。
+    en:
+    - 'In the form of an extension that has one, you can check '
+    - span:
+        text: the names and types of the items
+        style: keyword
+    - ' while you edit their values.'
+  example:
+    ja: 必須項目や型に誤りがあれば、その場で分かるよ。入れ子（項目の中にさらに項目が入っている形）の編集を用意している機能拡張もあるんだ。
+    en: If a required item is missing or a type is wrong, you find out right there. Some extensions also let you edit nested items (items inside an item).
+  how:
+    ja: 項目ごとに値を入力するフォームは、どうやって開くの？
+    en: How do I open a form where I can type a value for each item?
+  prepare:
+    ja: フォームに対応する機能拡張のブロックを用意しよう。用意できない場合は機能ガイドの例を見てね。
+    en: Get a block ready from an extension that has a form. If you can't, look at the example in the feature guide.
+  entry:
+    ja: 対応する機能拡張のブロックからフォームを開いて、項目名を見ながら入力しよう。
+    en: Open the form from a block of that extension, and fill it in while you read the names of the items.
+  try:
+    ja: 場面の登場回数に「たくさん」と入れちゃった。数値が必要なら、どう直せばいいのかな？
+    en: I typed "lots" for how many times a scene appears. If it needs a number, how do I fix it?
+  check:
+    ja: 項目が指定する型に合わせて、回数を数字で入れよう。フォームは、対応している機能拡張で使えるよ。
+    en: Match the type the item asks for, and type the number of times in digits. You can use a form with extensions that have one.
+  review:
+    ja: 項目によって入力できる値の種類が違うんだね。回数なら数値を使おう。アンケートの『好きな食べもの：全部』は、数値じゃないから入らないね。
+    en: 'So the kind of value you can type depends on the item. For a number of times, I use a number. "Favorite food: all of it" in a survey isn''t a number, so it won''t go in.'

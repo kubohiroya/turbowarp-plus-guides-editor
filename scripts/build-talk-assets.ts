@@ -8,10 +8,11 @@ import {pathToFileURL} from 'node:url';
 import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 import {type Catalog, localizeSprite} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
 
+const hash = (bytes: Uint8Array) => createHash('md5').update(bytes).digest('hex');
+
 export async function buildTalkAssets(root: string, course: any, lessons: any[]) {
     const output = path.join(root, 'docs/talk-lessons'), assets = path.join(output, 'assets');
     await mkdir(assets, {recursive: true});
-    const hash = (bytes: Uint8Array) => createHash('md5').update(bytes).digest('hex');
     const zip = (files: any) => zipSync(files, {mtime: new Date(1980, 0, 1)});
     for (const [actor, name, initial] of [['Pura', 'プラ（講座）', 'Explain'], ['Moko', 'モコ（講座）', 'Think']]) {
         const files: Record<string, Uint8Array> = {};
@@ -69,7 +70,17 @@ export async function translateTalkAssets(root: string, locale: string, lessons:
     await mkdir(path.join(to, 'assets'), {recursive: true});
     for (const file of new Set(['assets/pura.sprite3', 'assets/moko.sprite3', ...lessons.map(({manifest}) => manifest.sprite)])) {
         const archive = unzipSync(await readFile(path.join(from, file)));
-        archive['sprite.json'] = strToU8(JSON.stringify(localizeSprite(JSON.parse(strFromU8(archive['sprite.json'])), catalog)));
+        const sprite = localizeSprite(JSON.parse(strFromU8(archive['sprite.json'])), catalog);
+        // 文字を描いたコスチュームは、文字を訳して別の素材にする。
+        for (const costume of sprite.costumes.filter((c: any) => c.dataFormat === 'svg')) {
+            const drawing = strFromU8(archive[costume.md5ext]);
+            const translated = drawing.replace(/(<text\b[^>]*>)([^<]*)(<\/text>)/g, (_, open, text, close) => open + catalog.text(text) + close);
+            if (translated === drawing) continue;
+            delete archive[costume.md5ext];
+            const data = strToU8(translated);
+            costume.assetId = hash(data); costume.md5ext = costume.assetId + '.svg'; archive[costume.md5ext] = data;
+        }
+        archive['sprite.json'] = strToU8(JSON.stringify(sprite));
         await writeFile(path.join(to, file), zipSync(archive, {mtime: new Date(1980, 0, 1)}));
     }
     for (const file of ['pura-explain.svg', 'moko-think.svg', 'moko-celebrate.svg']) await copyFile(path.join(from, 'assets', file), path.join(to, 'assets', file));
