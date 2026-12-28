@@ -1,0 +1,61 @@
+# 「Gitのブランチで別の変更を試す」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: Gitのブランチで別の変更を試す
+  en: Try another change on a Git branch
+- ja: Gitのブランチで別の変更を試し、取り込む条件を決められます。
+  en: Try another change on a Git branch, and decide what it takes to bring it in.
+- ja: 変更がぶつかったらマージプランで試す
+  en: If changes clash, try a merge plan
+lines:
+  want:
+    ja: 星以外に月も入れたい。でも動いている版は保ちたい。
+    en: I want to add a moon as well as stars. But I want to keep the version that works.
+  clarify:
+    ja: 今動く版を保ちながら、月を追加する案を試したいのかな？
+    en: So you want to try adding a moon while you keep the version that works now?
+  answer:
+    ja: そう。何を確認できたら取り込めるかも、先に決めたい。
+    en: Right. And I want to decide first what I have to check before I bring it in.
+  capability:
+    ja: Gitのブランチで別の変更を試して、取り込む条件を決められるよ。
+    en:
+    - 'You can try another change on a Git '
+    - span:
+        text: branch
+        style: keyword
+    - ', and decide what it takes to bring it in.'
+    figure:
+      alt:
+        ja: Gitのブランチで別の変更を試す：基準の履歴 → ブランチ：別の変更を試す → 確認して取り込むか判断
+        en: 'Try another change on a Git branch: the history you start from → a branch for trying another change → check, then decide whether to bring it in'
+      caption:
+        ja: Gitのブランチで別の変更を試す
+        en: Try another change on a Git branch
+  example:
+    ja: 別の変更を独立して試して、確認できたら取り込む、という計画にできるんだ。
+    en: 'You can plan it like this: try another change on its own, and bring it in once you''ve checked it.'
+  how:
+    ja: 元の版を残して月を追加するには、どうブランチを作るの？
+    en: How do I make a branch, so I can add a moon and keep the original version?
+  prepare:
+    ja: Git管理された練習用コピーで、現在のブランチと未保存・未コミットの変更を確かめよう。
+    en: In a practice copy managed with Git, check which branch you're on, and whether you have changes you haven't saved or committed.
+  entry:
+    ja: Gitの作品フォルダを開くと、右上にブランチのボタン「main ▾」が出るよ。押して「新しいブランチ…」を選ぼう。名前には試す内容を短く書いてね。
+    en: When you open a project folder with Git, the branch button "main ▾" appears at the top right. Press it and choose "New Branch…". For the name, write what you're going to try in a word or two.
+    figure:
+      alt:
+        ja: 上は右上の「main ▾」から開いたメニューで「新しいブランチ…」が赤い枠で囲まれている。下は名前を入れる画面。
+        en: At the top, the menu that opens from "main ▾" at the top right, with "New Branch…" outlined in red. Below it, the box for the name.
+      caption:
+        ja: 「main ▾」のメニューと、新しいブランチの名前を入れる画面
+        en: The "main ▾" menu, and the box for the name of the new branch
+  try:
+    ja: 「月を追加」にはどんな完了条件を1つ書けば、あとで確認できる？
+    en: For "add a moon", what's one thing I could write down now, so I can check later that it's done?
+  check:
+    ja: たとえば「星の出現を維持し、月を取ると得点が2増える」と書けるよ。未保存の編集や未コミットの変更があるとブランチを切り替えられないから、先に保存してコミットしておこう。
+    en: You could write "Stars still appear, and catching a moon adds 2 points". You can't switch branches while you have changes you haven't saved or committed, so save and commit first.
+  review:
+    ja: 基準の版を残し、別のブランチで試して、取り込む前に条件を確かめるんだね。本流をこわさずに寄り道できる道。ぼくの帰り道みたい。
+    en: I keep the version I started from, try things on another branch, and check my conditions before I bring it in. It's a path for side trips that doesn't break the main road. Just like my walk home.

@@ -97,7 +97,7 @@ npm run build
 
 ## 英語版
 
-[英語版を開く](https://kubohiroya.github.io/turbowarp-plus-guides-editor/en/)（いまは第1〜32単元）
+[英語版を開く](https://kubohiroya.github.io/turbowarp-plus-guides-editor/en/)（いまは第1〜49単元）
 
 英語版は、日本語の正本に `story/locales/en/` の訳を当てて `npm run build` の最後に作ります（英語版だけなら `npm run build:locales`）。`docs/en/` を直接編集しません。英語版のないページへのリンクは日本語版を開き、「(in Japanese)」と付きます。
 

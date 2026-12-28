@@ -1,0 +1,369 @@
+{
+  "version": 1,
+  "id": "chapter_44",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Check changes from outside the project folder",
+  "summary": "Check the files in your project folder and changes from outside, and handle edits that clash.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "What happens if I fix the same text in the editor and in VS Code? If the folder changes by itself, I'll think it's a ghost.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "So the file changed outside while you still had unsaved changes in the editor?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Right. I don't want to lose either change, so I want to compare them and then choose.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can check the files in your project folder and changes from outside, and deal with edits that clash.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can check the files in your project folder and ",
+            {
+              "span": {
+                "text": "changes from outside",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", and deal with edits that ",
+            {
+              "span": {
+                "text": "clash",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ],
+          "figure": {
+            "asset": "figure_chapter_44",
+            "alt": "Check changes from outside the project folder: unsaved edits in the editor → files changed outside → compare and choose what to take in",
+            "caption": "Check changes from outside the project folder",
+            "src": "assets/figure_chapter_44.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "When a file changes outside, \"External changes detected.\" appears at the bottom right. If you have unsaved edits, it doesn't mix them in by itself. Compare them with \"Compare and Choose…\", then choose \"Keep My Edits\" or \"Discard Edits and Load from Folder\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "If I edit a file with another tool, where in the editor can I tell?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Open a practice project folder, and save first. If you use \"Edit in VSCode\" in a file tab, save in VS Code, then press \"Finish and import edits\". Check the content in the tab, and then press \"Save file\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Open the panel for the project folder with the \"Project folder\" button at the top left. A \"*\" after a file name means you haven't saved your edits in the editor yet, and it goes away when you save. When something changes outside, \"External changes detected.\" appears at the bottom right. If sprites or assets changed as well, press \"Reload Whole Project\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "drawer.projectFolder",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/git/index.en.html#project-folder"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/git/index.en.html#external-changes"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/git/index.en.html#folder-files"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "Say I changed the README (the file that explains a project) in VS Code. Is it OK to just save the old text that's still open in the editor? Let me think.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Before you save it, compare it with the change from outside in \"Compare and Choose…\". It also helps to save in the editor before you edit outside. If sprites or assets changed as well, press \"Reload Whole Project\". Where you open VS Code from depends on the version you use.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "If there's a change from outside, I check before I apply anything, so I don't overwrite it with the old text in my tab.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/git/index.en.html#project-folder"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/git/index.en.html#external-changes"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/git/index.en.html#folder-files"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Check changes from outside the project folder",
+      "description": "Check the files in your project folder and changes from outside, and handle edits that clash.",
+      "src": "assets/diagram-chapter_44-0.gif",
+      "captions": [
+        "A document is changed outside",
+        "Your open tab no longer matches it",
+        "The mark tells you about the change"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Outside change",
+      "description": "A change made outside this editor. It may differ from your old tab.",
+      "src": "assets/diagram-chapter_44-1.gif",
+      "captions": [
+        "What is an outside change?",
+        "A change made outside this editor",
+        "It may differ from your old tab"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Check changes from outside the project folder: what to do",
+      "description": "Open the project folder panel → Look at the marks on the file names → Look for \"External changes detected.\"",
+      "src": "assets/diagram-chapter_44-2.gif",
+      "captions": [
+        "Open the project folder panel",
+        "Look at the marks on the file names",
+        "Look for \"External changes detected.\""
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Is it OK to just save the old tab?",
+      "description": "You might overwrite the outside change. Check both versions before you save.",
+      "src": "assets/diagram-chapter_44-3.gif",
+      "captions": [
+        "Is it OK to just save the old tab?",
+        "You might overwrite the outside change",
+        "Check both versions before you save"
+      ]
+    }
+  ]
+}

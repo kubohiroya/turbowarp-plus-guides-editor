@@ -1,0 +1,376 @@
+{
+  "version": 1,
+  "id": "chapter_37",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Choose between saving and saving a copy",
+  "summary": "Save to where your project is kept now, or save a copy somewhere else.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I want to make big changes for practice. But I want to keep my original Star Collecting.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Do you want to update this project? Or keep it, and save your experiment separately?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "I want to keep the original Star Collecting, and save my experiment in another file.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can choose between saving to the current place and saving a copy somewhere else.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can choose between ",
+            {
+              "span": {
+                "text": "saving to the current place",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " and ",
+            {
+              "span": {
+                "text": "saving a copy",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " somewhere else."
+          ],
+          "figure": {
+            "asset": "figure_chapter_37",
+            "alt": "Choose between saving and saving a copy: saving updates the current place → saving a copy goes to another place",
+            "caption": "Choose between saving and saving a copy",
+            "src": "assets/figure_chapter_37.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "If you have changes you haven't saved, a \"*\" appears after the project name in the menu bar and after the tab names. It goes away when you save, so it tells you whether you did. The save shortcut (Ctrl+S, or ⌘S on a Mac) saves either the whole project or just the file in the tab you're on, depending on the panel at the left. Look next to the menu item to see which.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.projectTitle",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I save a copy for my experiment and keep the original project?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Before you open the File menu, check which project you're editing and where it's saved.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "To keep the original version, start with \"Save a Copy of the Project…\". It doesn't overwrite the original. To work in the copy, choose \"Open the saved copy\" after you save. If you downloaded an SB3, drag that file into Plus Editor.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/save/index.en.html#save"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/screen/index.en.html#file-menu"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/save/index.en.html#rename"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_37_entry",
+            "alt": "At the top, \"Save a Copy of the Project…\" in the File menu. Below it, the window for the name and the place to save, with the name \"Star Collecting experiment\".",
+            "caption": "The window \"Save a Copy of the Project…\" opens: choose a name and where to save",
+            "src": "assets/result_chapter_37_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll look for the command that keeps my experiment in another file. When I've seen the menu, I'll close it and come back to the lesson.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "When you save a copy, check the place and the name so you can tell it from the original. Changing the project title (the name people see) and renaming where it's saved are separate steps. In the browser, you can rename a project folder, but not the folder on your computer that you chose. In Desktop (the editor you install on your computer), save your changes before you rename. On GitHub (a service for keeping and sharing projects online), you rename it yourself on its settings page. See the feature guide on saving for details.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "\"Keep editing the original\" means I edit the original, and \"Open the saved copy\" means I edit the experiment. If I practice in the copy and mess up, the real one is safe. It's like a stunt double.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/save/index.en.html#save"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/screen/index.en.html#file-menu"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/save/index.en.html#rename"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Choose between saving and saving a copy",
+      "description": "Save to where your project is kept now, or save a copy somewhere else.",
+      "src": "assets/diagram-chapter_37-0.gif",
+      "captions": [
+        "Save a copy while you edit the original",
+        "Another file keeps how it is now",
+        "You're still editing the original"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Saving a copy",
+      "description": "Keeping your project in another file, too. Saving doesn't change what you're editing.",
+      "src": "assets/diagram-chapter_37-1.gif",
+      "captions": [
+        "What is saving a copy?",
+        "Keeping your project in another file, too",
+        "Saving doesn't change what you're editing"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Choose between saving and saving a copy: what to do",
+      "description": "Open the \"File\" menu → Choose \"Save a Copy of the Project…\" → Give it a name, and check what's open",
+      "src": "assets/diagram-chapter_37-2.gif",
+      "captions": [
+        "Open the \"File\" menu",
+        "Choose \"Save a Copy of the Project…\"",
+        "Give it a name, and check what's open"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Want to experiment in the copy?",
+      "description": "Saving now would change the original. Open the saved copy before you edit.",
+      "src": "assets/diagram-chapter_37-3.gif",
+      "captions": [
+        "Want to experiment in the copy?",
+        "Saving now would change the original",
+        "Open the saved copy before you edit"
+      ]
+    }
+  ]
+}

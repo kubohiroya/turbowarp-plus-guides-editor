@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "id": "chapter_39",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Set the title, author and description of your project",
+  "summary": "Fill in the title, author and description in the project information, and check the save name.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I have so many files with the same name. Which project is this, and whose is it?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "You want to sort out the name people see and the name of the file separately?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Right. I want the person who gets it to know the project, the version and who made it.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "In the project information, you can fill in the title, author and description, and check the save name, too.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "In the project information, you can fill in the ",
+            {
+              "span": {
+                "text": "title, author and description",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", and check the ",
+            {
+              "span": {
+                "text": "save name",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", too."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "The project title is the name people see. The save name is used for the project folder and for the GitHub repository (the place that keeps a project with its history), which you'll learn about in a later unit. So use letters, digits, \"-\", \"_\" and \".\" for it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Where do I set the project information and the save name?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "In a practice project, look at the title on the screen and the name of the file.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.projectTitle",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Go to \"File\" → \"Project Settings\" → \"Project Properties\", and fill in the project title, the description, the author name (the name recorded as the person who made it) and the save name. People who get the SB3 can see the author name and the contact, so use a nickname, not your real name or email.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/save/index.en.html#project-properties"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/save/index.en.html#project-uri"
+            },
+            {
+              "label": "Allow dragging and selecting while running, in the project settings",
+              "url": "../../features/save/index.en.html#running-stage-options"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_39_entry",
+            "alt": "At the top, \"Project Properties\" under \"Project Settings\" in the File menu. Below it, the form, with the project title \"Star Collecting 2\" and the save name \"hoshi-v2\".",
+            "caption": "The \"Project Properties\" window: fill in the project title, the save name and the author name",
+            "src": "assets/result_chapter_39_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll think of a pair: the title \"Star Collecting 2\" and a save name to go with it. For the author name, maybe \"Moko, best in the world\".",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "How about \"Star Collecting 2\" and \"star-catch-v2\"? That way, the people you share it with can easily tell which project it is and who made it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So the title on the screen and the save name are separate. And I won't put personal information in a project I share.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/save/index.en.html#project-properties"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/save/index.en.html#project-uri"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Set the title, author and description of your project",
+      "description": "Fill in the title, author and description in the project information, and check the save name.",
+      "src": "assets/diagram-chapter_39-0.gif",
+      "captions": [
+        "Fill in the project information",
+        "People see the project title",
+        "Files use the save name"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Properties",
+      "description": "A project's title, author and so on. Title and save name can be different.",
+      "src": "assets/diagram-chapter_39-1.gif",
+      "captions": [
+        "What are project properties?",
+        "A project's title, author and so on",
+        "Title and save name can be different"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Set the title, author and description of your project: what to do",
+      "description": "Open \"Project Properties\" from \"File\" → Fill in the title, description, author → Check the save name and what others see",
+      "src": "assets/diagram-chapter_39-2.gif",
+      "captions": [
+        "Open \"Project Properties\" from \"File\"",
+        "Fill in the title, description, author",
+        "Check the save name and what others see"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Do I write my real name?",
+      "description": "People who get it see the information. Use a nickname, and leave out the contact.",
+      "src": "assets/diagram-chapter_39-3.gif",
+      "captions": [
+        "Do I write my real name?",
+        "People who get it see the information",
+        "Use a nickname, and leave out the contact"
+      ]
+    }
+  ]
+}

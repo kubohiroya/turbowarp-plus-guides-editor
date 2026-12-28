@@ -1,0 +1,65 @@
+# 「変更を目的ごとにコミットする」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: 変更を目的ごとにコミットする
+  en: Commit changes by purpose
+- ja: 変更内容と作者を確認し、目的ごとにローカルのGit履歴へ記録できます。
+  en: Check what changed and who the author is, and record changes in your local Git history by purpose.
+- ja: 二人の作業をコミットする
+  en: Commit the work of two people
+- ja: 誰が送信するか確認する
+  en: Check who will push
+- ja: 作品だけを保存してコミットする
+  en: Save and commit only the project
+lines:
+  want:
+    ja: 保存したのに「コミット」も必要なの？
+    en: I saved it already. Do I still have to "commit"?
+  clarify:
+    ja: 保存済みの変更を全部記録する？ 今回の目的に合う変更だけ残す？
+    en: Do you want to record all the changes you saved? Or only the ones for this purpose?
+  answer:
+    ja: 星を出すブロックの個数を5から6に変えたから、まずその変更だけ記録したい。
+    en: I changed the count in the block that makes the stars from 5 to 6, so I want to record just that change first.
+  capability:
+    ja: 変更内容と作者を確かめて、目的ごとにローカルのGit履歴へ記録できるよ。
+    en:
+    - 'You can check what changed and who the author is, and record changes in your '
+    - span:
+        text: local Git history
+        style: keyword
+    - ', one purpose at a time.'
+    figure:
+      alt:
+        ja: 変更を目的ごとにコミットする：作品を保存 → 変更内容を確認 → Gitへコミット
+        en: 'Commit changes by purpose: save your project → check what changed → commit to Git'
+      caption:
+        ja: 変更を目的ごとにコミットする
+        en: Commit changes by purpose
+  example:
+    ja: 「Gで出す星の個数を5から6に変更」のように、コードの何を変えたか書こう。実行中に今いくつ見えるかは、別に動かして確かめよう。
+    en: Write what you changed in the code, like "Change the stars made with G from 5 to 6". How many you can see while it runs is something to check separately, by running it.
+  how:
+    ja: 二つの修正を別々に記録するには、どう選ぶの？
+    en: If I fixed two things, how do I choose what to record in each commit?
+  prepare:
+    ja: Git管理された練習用コピーで、保存済みの変更と記録したい変更を確認しよう。
+    en: In a practice copy managed with Git, check the changes you saved and the ones you want to record.
+  entry:
+    ja: 「ローカル Git」のタブで「コミット」を開くよ。記録する変更にチェックを付けて、「コミットメッセージ」（何を変えたかの説明文）を書いたら「コミットの実行」を押そう。「コミットの作者」を聞かれたら、本名ではない名前を入れてね。
+    en: Open "Commit" in the "Local Git" tab. Check the boxes of the changes you want to record, write a "Commit message" (text that says what you changed), and press "Run commit". If it asks for the "Commit author", type a name that isn't your real one.
+    figure:
+      alt:
+        ja: 「コード」にチェックが付き、コミットメッセージに「Gで出す星の個数を5から6に変更」と入っている。「コミットの実行」が赤い枠で囲まれている。
+        en: '"Code" is checked, and the commit message is "Change the stars made with G from 5 to 6". "Run commit" is outlined in red.'
+      caption:
+        ja: チェックと説明文を入れた画面：「コミットの実行」を押すと記録される
+        en: 'After checking the box and writing the message: "Run commit" makes the record'
+  try:
+    ja: 星の数の修正とREADMEの誤字修正があるね。星の変更だけの履歴に含めるのはどっちかな？ついでに説明は『いろいろ直した』で……だめ？
+    en: I fixed the number of stars, and a typo in the README. Which one goes in the history of the star change? And for the message, "Fixed lots of stuff"... no good?
+  check:
+    ja: 星の変更だけを選んで記録しよう。作者の名前とメールは、選んでいるアカウントかGitの設定から入るよ。プッシュ（push：手元の履歴をGitHubへ送ること）すると、公開されることがあるんだ。メールはGitHubのnoreplyアドレスにすると安心だね。これは本当のメールの代わりにGitHubが用意する、返信を受け付けないアドレスだよ。コミットとプッシュは別の操作なんだ。
+    en: Choose only the star change, and record that. The author name and email come from the account you've chosen or from your Git settings. When you push (send the history on your computer to GitHub), they may become public. For the email, it's safer to use GitHub's noreply address. GitHub provides it to use in place of your real one, and it doesn't take replies. Committing and pushing are separate steps.
+  review:
+    ja: 一つの目的に関係する変更を選び、内容が伝わるメッセージで記録するんだね。
+    en: I choose the changes that belong to one purpose, and record them with a message that says what they are.

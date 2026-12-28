@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "id": "chapter_46",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Commit changes by purpose",
+  "summary": "Check what changed and who the author is, and record changes in your local Git history by purpose.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I saved it already. Do I still have to \"commit\"?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Do you want to record all the changes you saved? Or only the ones for this purpose?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "I changed the count in the block that makes the stars from 5 to 6, so I want to record just that change first.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can check what changed and who the author is, and record changes in your local Git history, one purpose at a time.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can check what changed and who the author is, and record changes in your ",
+            {
+              "span": {
+                "text": "local Git history",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", one purpose at a time."
+          ],
+          "figure": {
+            "asset": "figure_chapter_46",
+            "alt": "Commit changes by purpose: save your project → check what changed → commit to Git",
+            "caption": "Commit changes by purpose",
+            "src": "assets/figure_chapter_46.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "Write what you changed in the code, like \"Change the stars made with G from 5 to 6\". How many you can see while it runs is something to check separately, by running it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "If I fixed two things, how do I choose what to record in each commit?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "In a practice copy managed with Git, check the changes you saved and the ones you want to record.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Open \"Commit\" in the \"Local Git\" tab. Check the boxes of the changes you want to record, write a \"Commit message\" (text that says what you changed), and press \"Run commit\". If it asks for the \"Commit author\", type a name that isn't your real one.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/git/index.en.html#local-git"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/github/index.en.html#edit"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/github/index.en.html#commit"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/github/index.en.html#commit-author"
+            },
+            {
+              "label": "Commit the work of two people",
+              "url": "../../features/pair/index.en.html#commit"
+            },
+            {
+              "label": "Check who will push",
+              "url": "../../features/pair/index.en.html#push"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_46_entry",
+            "alt": "\"Code\" is checked, and the commit message is \"Change the stars made with G from 5 to 6\". \"Run commit\" is outlined in red.",
+            "caption": "After checking the box and writing the message: \"Run commit\" makes the record",
+            "src": "assets/result_chapter_46_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I fixed the number of stars, and a typo in the README. Which one goes in the history of the star change? And for the message, \"Fixed lots of stuff\"... no good?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Choose only the star change, and record that. The author name and email come from the account you've chosen or from your Git settings. When you push (send the history on your computer to GitHub), they may become public. For the email, it's safer to use GitHub's noreply address. GitHub provides it to use in place of your real one, and it doesn't take replies. Committing and pushing are separate steps.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "I choose the changes that belong to one purpose, and record them with a message that says what they are.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/git/index.en.html#local-git"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/github/index.en.html#edit"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/github/index.en.html#commit"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/github/index.en.html#commit-author"
+            },
+            {
+              "label": "Commit the work of two people",
+              "url": "../../features/pair/index.en.html#commit"
+            },
+            {
+              "label": "Check who will push",
+              "url": "../../features/pair/index.en.html#push"
+            },
+            {
+              "label": "Save and commit only the project",
+              "url": "../../features/github/index.en.html#save-and-commit"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Commit changes by purpose",
+      "description": "Check what changed and who the author is, and record changes in your local Git history by purpose.",
+      "src": "assets/diagram-chapter_46-0.gif",
+      "captions": [
+        "Changes pile up as you work",
+        "Choose only changes for one purpose",
+        "Record them with a message"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Commit",
+      "description": "A record of chosen changes, and a message. You can see later what you fixed.",
+      "src": "assets/diagram-chapter_46-1.gif",
+      "captions": [
+        "What is a commit?",
+        "A record of chosen changes, and a message",
+        "You can see later what you fixed"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Commit changes by purpose: what to do",
+      "description": "Open \"Commit\" in Local Git → Check the boxes and write a message → Check the diff and press \"Run commit\"",
+      "src": "assets/diagram-chapter_46-2.gif",
+      "captions": [
+        "Open \"Commit\" in Local Git",
+        "Check the boxes and write a message",
+        "Check the diff and press \"Run commit\""
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Add the typo in the README, too?",
+      "description": "Mixed purposes are hard to look up later. Record the star change and typo apart.",
+      "src": "assets/diagram-chapter_46-3.gif",
+      "captions": [
+        "Add the typo in the README, too?",
+        "Mixed purposes are hard to look up later",
+        "Record the star change and typo apart"
+      ]
+    }
+  ]
+}

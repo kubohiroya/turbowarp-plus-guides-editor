@@ -1,0 +1,359 @@
+{
+  "version": 1,
+  "id": "chapter_40",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Choose between including data in your project and linking to it",
+  "summary": "Choose whether extensions and assets go inside your project or are linked, and check what it needs to run.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "Can people open my project with just the file I give them? Or do they need other assets and extensions, too?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Can the person who gets it use the internet? Will they open it with only the saved file?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "They'll open it in a place with no internet. I want to check which assets and extensions they need.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can choose whether extensions and assets are included or linked, and check what your project needs to run.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can choose whether extensions and assets are ",
+            {
+              "span": {
+                "text": "included or linked",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", and check what your project needs to run."
+          ],
+          "figure": {
+            "asset": "figure_chapter_40",
+            "alt": "Choose between including data in your project and linking to it: include puts the data in the project → link gets it from outside",
+            "caption": "Choose between including data in your project and linking to it",
+            "src": "assets/figure_chapter_40.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "If an extension is linked, the people who open your project may need the internet, too. And even if you include the code, an extension that uses an outside service still needs the network.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I check whether it works in a place with no internet?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Look at how things are stored in a practice project that uses extensions and assets.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Go to \"File\" → \"Project Settings\", and open \"Extensions…\" and \"Project Data…\". Look at how the extension code, the assets and the source data are stored. Source data means original documents, such as YAML in the project. How something is stored means whether it's inside the project or read from the internet.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/save/index.en.html#storage"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/save/index.en.html#payload-formats"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_40_entry",
+            "alt": "At the top, \"Extensions…\" and \"Project Data…\" under \"Project Settings\" in the File menu. Below it, the screen that shows how each asset is stored.",
+            "caption": "The window \"Project Data…\" opens: choose how each asset is stored",
+            "src": "assets/result_chapter_40_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "If I'm going to open it in a place with no internet, what do I check before I save and share it?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Check that the extension code and the assets are inside the project. An extension that uses an outside service needs the internet even if you include it or make an HTML file. Open the saved file again with the internet off, and try it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "I tell the data inside the project from the data it gets from outside, and try playing it under the same conditions as the people I share it with. Take everything along, or go and get it when you need it. It's like a packed lunch and the cafeteria.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/save/index.en.html#storage"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/save/index.en.html#payload-formats"
+            },
+            {
+              "label": "Publish assets to GitHub Pages and link to them",
+              "url": "../../features/save/index.en.html#publish-assets"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Choose between including data in your project and linking to it",
+      "description": "Choose whether extensions and assets go inside your project or are linked, and check what it needs to run.",
+      "src": "assets/diagram-chapter_40-0.gif",
+      "captions": [
+        "Included assets go along with the project",
+        "Linked ones are read from somewhere else",
+        "Conditions for playing depend on the place"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Linking",
+      "description": "Pointing to data outside the project. Playing may need a connection to it.",
+      "src": "assets/diagram-chapter_40-1.gif",
+      "captions": [
+        "What is linking?",
+        "Pointing to data outside the project",
+        "Playing may need a connection to it"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Choose between including data in your project and linking to it: what to do",
+      "description": "See how extensions and assets are stored → Choose what data to include → Open it in the same conditions as players",
+      "src": "assets/diagram-chapter_40-2.gif",
+      "captions": [
+        "See how extensions and assets are stored",
+        "Choose what data to include",
+        "Open it in the same conditions as players"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Does it open without the internet?",
+      "description": "Outside assets may not load. Check where data is stored, and play it.",
+      "src": "assets/diagram-chapter_40-3.gif",
+      "captions": [
+        "Does it open without the internet?",
+        "Outside assets may not load",
+        "Check where data is stored, and play it"
+      ]
+    }
+  ]
+}

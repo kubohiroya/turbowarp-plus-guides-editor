@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "id": "chapter_36",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Fix the code of a failed test and run it again",
+  "summary": "Go from the test results to the block of the failed check, fix the code, and run the test again.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "The test is red... and so is my face. It just says \"failed\". What am I supposed to fix?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "You want to see where the check failed, together with the expected value and the actual one?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Right. And after I fix it, I want the same test to tell me whether it works.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "From the test results, you can go to the block of the failed check, fix the code, and run the test again.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "From the test results, you can go to ",
+            {
+              "span": {
+                "text": "the block of the failed check",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", fix the code, and run the test again."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "If the expected value is 10 and the actual one is 8, \"Show block\" on the failure takes you back to the block that checked it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I open the place where a test failed, and try again after I fix it?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Open a practice project that has tests. If you don't have one, read the example of a failure in the feature guide and think it through.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Open the test run view from the menu for the run view, and run all the tests or just one.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.displayMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/testing/index.en.html#run"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/testing/index.en.html#results"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/testing/index.en.html#isolation"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/testing/index.en.html#workflow"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_36_entry",
+            "alt": "\"Open the test run view\", at the bottom of the menu, is outlined in red.",
+            "caption": "Choose \"Open the test run view\" from the ▼ next to \"Open run view\"",
+            "src": "assets/result_chapter_36_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "Once I've fixed what made it 8, should I look at the old result, or run the test again?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Run it again. The old result belongs to the code before your fix. Tests run in a copy of your project, so also run the project normally to check how it works with the green flag, and extensions that use the network.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "After I fix the code, I run the same test again and check the new result.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/testing/index.en.html#run"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/testing/index.en.html#results"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/testing/index.en.html#isolation"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/testing/index.en.html#workflow"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Fix the code of a failed test and run it again",
+      "description": "Go from the test results to the block of the failed check, fix the code, and run the test again.",
+      "src": "assets/diagram-chapter_36-0.gif",
+      "captions": [
+        "The expected and actual values differ",
+        "Follow the failed code and fix it",
+        "Try again under the same conditions"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Run again",
+      "description": "Doing the test again after a fix. The new result shows if the fix worked.",
+      "src": "assets/diagram-chapter_36-1.gif",
+      "captions": [
+        "What is running again?",
+        "Doing the test again after a fix",
+        "The new result shows if the fix worked"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Fix the code of a failed test and run it again: what to do",
+      "description": "Open the test run view from the menu → Look at the code from the failed test → Fix it, and run the same test again",
+      "src": "assets/diagram-chapter_36-2.gif",
+      "captions": [
+        "Open the test run view from the menu",
+        "Look at the code from the failed test",
+        "Fix it, and run the same test again"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Fixed, but the result is old?",
+      "description": "That result is from before the fix. Choose the test and run it again.",
+      "src": "assets/diagram-chapter_36-3.gif",
+      "captions": [
+        "Fixed, but the result is old?",
+        "That result is from before the fix",
+        "Choose the test and run it again"
+      ]
+    }
+  ]
+}

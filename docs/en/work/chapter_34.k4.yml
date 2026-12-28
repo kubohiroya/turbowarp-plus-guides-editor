@@ -1,0 +1,300 @@
+# Pause with the debugger and investigate
+# Generated from the Japanese source story/lessons/chapter_34.k4.yml and story/locales/en/chapter_34.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Pause with the debugger and investigate
+  summary: With the debugger, you can pause a project and check what it's doing and the values of its variables.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: A star suddenly disappears. I can't see which part of the code does it just by running the project.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: You want to stop right before the star disappears, and look at the values at that moment?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Right. I want to go one step at a time, and see which block changes the value.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "With the "
+          - span:
+              text: debugger
+              style: keyword
+          - ", you can "
+          - span:
+              text: pause
+              style: keyword
+          - " the project and check what it's doing and the values of its variables."
+        figure:
+          asset: figure_chapter_34
+          alt: "Pause with the debugger and investigate: stop at a breakpoint → look at the code and the variables → resume after checking"
+          caption: Pause with the debugger and investigate
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: When it stops, check which block it paused at, and which threads are running. A thread is the flow of one of the scripts running at the same time. If stepping is supported, you can go on one block at a time. At the end, press "Resume", and the project carries on.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: How do I stop partway through the code and see the values of the variables?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        text: Use a practice copy. When the debugger stops the project, our conversation stops, too, so check how to resume first.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point:
+          block: repeat
+        text: Addons add features to the editor, and you turn them on or off in the settings. A breakpoint is a mark that pauses the project when it reaches that block. Go to "TurboWarp Plus" → "Addons", and turn on "Debugger". Then right-click the block you want to investigate, and choose "Add Breakpoint to This Block". When it stops, look at the values in the variable panel.
+        figure:
+          asset: result_chapter_34_entry
+          alt: At the top, the addons screen with "Debugger" turned on. Below it, the menu from right-clicking the "repeat" block, with "Add Breakpoint to This Block" outlined in red.
+          caption: After you turn on "Debugger", the right-click menu gets "Add Breakpoint to This Block"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point:
+          block: repeat
+        text: It stopped! ...Wait, so did I. It stopped at the "repeat" block in "line up stars". To see the values from the first star on, what do I press next?
+        figure:
+          asset: blocks_block_chapter_34_repeat
+          alt: 'The script that defines "line up stars". It repeats "count" times: it creates a clone, changes x by "gap", and waits 0.3 seconds. The "repeat" block is outlined in red.'
+          caption: The "repeat" block where it stopped (outlined in red)
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        text: Press "Step" to go on one block at a time, and watch the values change in the variable panel. When you've seen enough, press "Resume". Remember that a pause stops the whole project, and this lesson with it.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        text: If I match the place where it stopped with the values of the variables, I can find out what's going on in the middle of the code.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_34_entry:
+    kind: image
+    file: figures/results/chapter_34-entry.svg
+    delivery: embedded
+  blocks_block_chapter_34_repeat:
+    kind: image
+    file: figures/block-chapter-34-repeat.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_chapter_34:
+    kind: image
+    file: figures/chapter-34.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

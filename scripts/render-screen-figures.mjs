@@ -68,7 +68,7 @@ try{
     const clip=await around(s.clip,s.pad??0),marks=await Promise.all((s.marks??[]).map(m=>around(m)));
     const r=await page.evaluate(screen,{clip,marks});if(process.env.FIGURE_CHECK)await page.screenshot({path:process.env.FIGURE_CHECK+'/'+id+'-'+anchor+'-'+parts.length+'.png',clip});
     if(r.skipped.length)console.log('  写せない部品:',[...new Set(r.skipped)].join(' / '));
-    const plain=r.svg.replace(/<[^>]*>/g,'');for(const x of s.text??[])assert.ok(plain.includes(t(x)),`${id} ${anchor}: 「${t(x)}」がない`);
+    const solid=x=>x.replace(/\s/g,''),plain=solid(r.svg.replace(/<[^>]*>/g,''));for(const x of s.text??[])assert.ok(plain.includes(solid(t(x))),`${id} ${anchor}: 「${t(x)}」がない`);
     parts.push({...r,label:s.label&&t(s.label)});
    }
    let y=0,body='';const w=Math.ceil(Math.max(...parts.map(p=>p.width))+8);

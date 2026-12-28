@@ -1,0 +1,375 @@
+{
+  "version": 1,
+  "id": "chapter_47",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Try another change on a Git branch",
+  "summary": "Try another change on a Git branch, and decide what it takes to bring it in.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I want to add a moon as well as stars. But I want to keep the version that works.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "So you want to try adding a moon while you keep the version that works now?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Right. And I want to decide first what I have to check before I bring it in.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can try another change on a Git branch, and decide what it takes to bring it in.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can try another change on a Git ",
+            {
+              "span": {
+                "text": "branch",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", and decide what it takes to bring it in."
+          ],
+          "figure": {
+            "asset": "figure_chapter_47",
+            "alt": "Try another change on a Git branch: the history you start from → a branch for trying another change → check, then decide whether to bring it in",
+            "caption": "Try another change on a Git branch",
+            "src": "assets/figure_chapter_47.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "You can plan it like this: try another change on its own, and bring it in once you've checked it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I make a branch, so I can add a moon and keep the original version?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "In a practice copy managed with Git, check which branch you're on, and whether you have changes you haven't saved or committed.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "When you open a project folder with Git, the branch button \"main ▾\" appears at the top right. Press it and choose \"New Branch…\". For the name, write what you're going to try in a word or two.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "drawer.projectFolder",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/github/index.en.html#flow"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/github/index.en.html#issue"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/github/index.en.html#branch"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/git/index.en.html#local-git"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_47_entry",
+            "alt": "At the top, the menu that opens from \"main ▾\" at the top right, with \"New Branch…\" outlined in red. Below it, the box for the name.",
+            "caption": "The \"main ▾\" menu, and the box for the name of the new branch",
+            "src": "assets/result_chapter_47_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "For \"add a moon\", what's one thing I could write down now, so I can check later that it's done?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "You could write \"Stars still appear, and catching a moon adds 2 points\". You can't switch branches while you have changes you haven't saved or committed, so save and commit first.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "I keep the version I started from, try things on another branch, and check my conditions before I bring it in. It's a path for side trips that doesn't break the main road. Just like my walk home.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/github/index.en.html#flow"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/github/index.en.html#issue"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/github/index.en.html#branch"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/git/index.en.html#local-git"
+            },
+            {
+              "label": "If changes clash, try a merge plan",
+              "url": "../../features/git/index.en.html#merge-plan"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Try another change on a Git branch",
+      "description": "Try another change on a Git branch, and decide what it takes to bring it in.",
+      "src": "assets/diagram-chapter_47-0.gif",
+      "captions": [
+        "Start from the current version",
+        "Switch to a branch for trying things",
+        "Grow the version with a moon separately"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Branch",
+      "description": "A way to split your line of work. Try another idea and keep main as it is.",
+      "src": "assets/diagram-chapter_47-1.gif",
+      "captions": [
+        "What is a branch?",
+        "A way to split your line of work",
+        "Try another idea and keep main as it is"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Try another change on a Git branch: what to do",
+      "description": "Open a project folder with Git → Choose \"New Branch…\" from \"main ▾\" → Give it a short name for what you'll try",
+      "src": "assets/diagram-chapter_47-2.gif",
+      "captions": [
+        "Open a project folder with Git",
+        "Choose \"New Branch…\" from \"main ▾\"",
+        "Give it a short name for what you'll try"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Which branch am I working on?",
+      "description": "Your changes go to the branch you're on. Check the name at the top right first.",
+      "src": "assets/diagram-chapter_47-3.gif",
+      "captions": [
+        "Which branch am I working on?",
+        "Your changes go to the branch you're on",
+        "Check the name at the top right first"
+      ]
+    }
+  ]
+}

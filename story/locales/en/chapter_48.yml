@@ -1,0 +1,58 @@
+# 「GitHubに接続して作品を管理する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: GitHubに接続して作品を管理する
+  en: Connect to GitHub and manage your project
+- ja: 接続方法と権限を確認し、作品をGitHubのリポジトリで管理できます。
+  en: Check how you connect and what you're allowed to do, and manage your project in a GitHub repository.
+- ja: GitHubのページを開く
+  en: Open GitHub pages
+lines:
+  want:
+    ja: 手元の星集めを、チームにも見える場所へ置きたい。
+    en: I want to put my Star Collecting where my team can see it, too.
+  clarify:
+    ja: チームに見せるリポジトリの公開範囲（誰が見られるか）と、自分の権限（見る・書き込むなど、何をしてよいかの許可）は決まっている？
+    en: Have you decided who can see the repository you'll show your team? And do you know your permissions, such as whether you may only look or also write?
+  answer:
+    ja: その2つを確かめてから、作品を共有できる場所へ移したい。
+    en: I want to check those two first, and then move my project to a place where we can share it.
+  capability:
+    ja: 接続方法と権限を確かめて、作品をGitHubのリポジトリで管理できるよ。
+    en:
+    - 'Check '
+    - span:
+        text: how you connect and your permissions
+        style: keyword
+    - ', and you can manage your project in a GitHub '
+    - span:
+        text: repository
+        style: keyword
+    - .
+    figure:
+      alt:
+        ja: GitHubに接続して作品を管理する：接続と権限を確認 → リポジトリを選ぶ → 編集するコピーを作る
+        en: 'Connect to GitHub and manage your project: check the connection and permissions → choose a repository → make a copy to edit'
+      caption:
+        ja: GitHubに接続して作品を管理する
+        en: Connect to GitHub and manage your project
+  example:
+    ja: 「ファイル」→「書き出し・公開」→「GitHub のページを開く…」で、まず「使い方」を読んでみよう。一覧を開いても作品は送られないよ。GitHubから作品を開くときは、リポジトリを選んで、編集するコピーの保存先を決めるんだ。
+    en: Go to "File" → "Export and Publish" → "Open GitHub pages…", and read "How to use" first. Opening the list doesn't send your project. When you open a project from GitHub, you choose the repository, then where to save the copy you'll edit.
+  how:
+    ja: 接続する前に、リポジトリと権限をどう確かめればいい？
+    en: Before I connect, how do I check the repository and my permissions?
+  prepare:
+    ja: アカウントや許可がなければ、ここでは認証しないでね。機能ガイドの「GitHubと同期する」から、Git講座の「一人二役」で送る人と受け取る人の両方を試せるよ。
+    en: If you don't have an account or permission, don't sign in here. From "Sync with GitHub" in the feature guide, you can open the Git course and play both roles, the one who sends and the one who receives.
+  entry:
+    ja: まず学校や家のルールと、GitHubを使える年齢の条件を確かめよう。そのあと機能ガイドで接続方法を選んで、リポジトリと権限を確認してから認証してね。認証は、使っている人が本人だと確かめて、エディターがGitHubを使えるように許可する手続きだよ。
+    en: First, check the rules at your school and at home, and how old you have to be to use GitHub. Then choose how to connect in the feature guide, check the repository and your permissions, and sign in. Signing in shows that it's really you, and lets the editor use GitHub.
+  try:
+    ja: 共有する前に、リポジトリの公開範囲と自分の権限をどこで確かめればいいのかな？本人の証拠なら、この耳を見せればいい？
+    en: Before I share, where can I check who can see the repository and what I'm allowed to do? If they need proof that it's me, can I show them these ears?
+  check:
+    ja: GitHubの設定とエディターの接続情報を見よう。Desktopのデバイスコードは、接続を許可するための短いコードだよ。自分のエディターに出たものだけをGitHubに入力してね。承認待ちで画面が開かなければ、「認証画面が開かない場合」を見てね。
+    en: Look at the settings on GitHub and the connection details in the editor. In Desktop, the device code is a short code that allows the connection. Only type the code that appears in your own editor into GitHub. If it's waiting for GitHub and no page opens, look at "Page didn't open?".
+  review:
+    ja: 接続できることと、書き込みや公開の権限があることは別なんだね。
+    en: So being able to connect is one thing, and being allowed to write or publish is another.
