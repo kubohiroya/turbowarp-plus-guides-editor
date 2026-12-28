@@ -48,6 +48,7 @@
 <li><a href="#minimap">6.7 ミニマップとズームで長いコードを移動する</a></li>
 <li class="subsection"><a href="#minimap-menu">ミニマップの大きさと位置を変える</a></li>
 <li><a href="#context-menu">6.8 右クリックメニューで操作する</a></li>
+<li class="subsection"><a href="#argument-layout">引数をブロックの中に並べるか、右につなぐかを選ぶ</a></li>
 <li class="subsection"><a href="#script-lock">スクリプトの変更をロックする</a></li>
 <li class="subsection"><a href="#clean-up-comments">コメントを含めて列にそろえる</a></li>
 <li><a href="#arrange">6.9 コードを並べ替える・別のスプライトへコピーする</a></li>
@@ -179,6 +180,17 @@
 <p>コードの並びの見え方の切り替えと、別のスプライトへのコピーは<a href="#arrange">コードを並べ替える・別のスプライトへコピーする</a>で説明しています。</p>
 
 
+<h3 id="argument-layout">引数をブロックの中に並べるか、右につなぐかを選ぶ</h3>
+<p><a class="term" data-glossary href="../../glossary.html#term-argument" title="索引：引数">引数</a>に計算などを入れて横に長くなった<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>は、引数を1行に1つずつ右につなぐ形で表示できます。ブロックを右クリックし、「引数の表示」から選びます。変わるのは見た目だけで、動作は同じです。</p>
+<figure class="guide-detail"><a href="../images/argument-layout.png"><img src="../images/argument-layout.png" width="720" height="420" alt="コード領域に「1 秒でx座標を x座標 + 50 に、y座標を y座標 * 2 に変える」が2つ。上は引数がブロックの中に1行で並び、下は引数が1行に1つずつ右側につながっている。" loading="lazy"></a><figcaption>同じブロックの2つの表示。上は「Scratch式（ブロックの中）」、下は「右につなぐ」。</figcaption></figure>
+<ul><li><strong><a class="term" data-glossary href="../../glossary.html#term-scratch" title="索引：Scratch">Scratch</a>式（ブロックの中）</strong>：引数をブロックの中に並べます。最初はこの表示です。</li>
+<li><strong>自動</strong>：引数が4つ以上のとき、値のブロックが3段以上<a class="term" data-glossary href="../../glossary.html#term-nesting" title="索引：入れ子">入れ子</a>になったとき、または横に長くなりすぎるときだけ、右につなぎます。</li>
+<li><strong>右につなぐ</strong>：いつも右につなぎます。</li></ul>
+<figure class="guide-detail"><a href="../images/argument-layout-menu.png"><img src="../images/argument-layout-menu.png" width="900" height="560" alt="ブロックの右クリックメニューで「引数の表示」を開いたところ。「Scratch式（ブロックの中）」にチェックが付き、その下に「自動」「右につなぐ」が並ぶ。" loading="lazy"></a><figcaption>ブロックの右クリックメニューの「引数の表示」。</figcaption></figure>
+<p><a class="term" data-glossary href="../../glossary.html#term-script" title="索引：スクリプト">スクリプト</a>に置いたブロックで選ぶと、そのブロックだけが変わります。同じ種類のブロックをまとめて変えるときは、<a class="term" data-glossary href="../../glossary.html#term-palette" title="索引：パレット（ブロックパレット）">パレット</a>のブロックを右クリックします。「引数の表示」で表示を選び、続けて適用する範囲を選びます。</p>
+<ul><li><strong>作品内の既存のブロックすべてに適用</strong>：すべての<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>に置いてある同じ種類のブロックを変えます。</li>
+<li><strong>これから置くブロックに適用</strong>：これからパレットから出すブロックの表示を決めます。この設定はブラウザーに保存されます。</li></ul>
+<p>置いたブロックの表示は作品に保存され、ブロックをコピーしても引き継がれます。「<a class="term" data-glossary href="../../glossary.html#term-undo" title="索引：元に戻す（Undo）">元に戻す</a>」で変更前の表示に戻せます。</p>
 <h3 id="script-lock">スクリプトの変更をロックする</h3>
 <p>完成した<a class="term" data-glossary href="../../glossary.html#term-script" title="索引：スクリプト">スクリプト</a>をうっかり変えないようにするには、<a class="term" data-glossary href="../../glossary.html#term-hat-block" title="索引：ハット（ハットブロック）">ハットブロック</a>を右クリックし、「スクリプト全体」→「変更をロック」を選びます。ハットの右に錠の印が付きます。ロック中は、値の編集、<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>の削除や取り外し、別のブロックの接続ができません。ハットをドラッグしてスクリプト全体を動かすことと、折りたたみ、実行はできます。</p>
 <p>ロック中は「ブロックを切り取り」を選べません。「ブロックをコピー」は使えます。編集を再開するには、「スクリプト全体」→「ロックを解除」を選びます。</p>

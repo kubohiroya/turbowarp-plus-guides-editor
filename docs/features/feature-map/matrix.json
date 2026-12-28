@@ -1,6 +1,6 @@
 {
   "summary": {
-    "sections": 161,
+    "sections": 163,
     "introduction": 72,
     "specialists": 17,
     "specialistUnits": 161,
@@ -10,11 +10,11 @@
     "integrations": 30,
     "addons": 81,
     "extensions": 46,
-    "images": 161,
+    "images": 167,
     "currentImages": 4,
     "comparedImages": 156,
     "externalImages": 1,
-    "reviewImages": 0,
+    "reviewImages": 6,
     "unknownImages": 0,
     "build": {
       "app": "4.0.135",
@@ -22,6 +22,10 @@
     },
     "warnings": [
       "節への直接参照なし sprites/#named-functions",
+      "実装候補なし sprites/#array-functions",
+      "節への直接参照なし sprites/#array-functions",
+      "実装候補なし blocks/#argument-layout",
+      "節への直接参照なし blocks/#argument-layout",
       "節への直接参照なし git/#playtest-pair",
       "節への直接参照なし github/#delete-branch",
       "節への直接参照なし github/#partial-commit",
@@ -2961,6 +2965,18 @@
       "connections": []
     },
     {
+      "key": "sprites/#array-functions",
+      "ja": "配列の全項目に関数を使う",
+      "en": "Use a function on every item of an array",
+      "images": [
+        "array-functions.png",
+        "en/array-functions.png"
+      ],
+      "lessons": [],
+      "evidence": [],
+      "connections": []
+    },
+    {
       "key": "sprites/#call-graph",
       "ja": "関数の呼び出し関係を図で見る",
       "en": "Seeing which function calls which",
@@ -3869,6 +3885,20 @@
           ]
         }
       ],
+      "connections": []
+    },
+    {
+      "key": "blocks/#argument-layout",
+      "ja": "引数をブロックの中に並べるか、右につなぐかを選ぶ",
+      "en": "Show inputs inside a block or connected on the right",
+      "images": [
+        "argument-layout-menu.png",
+        "argument-layout.png",
+        "en/argument-layout-menu.png",
+        "en/argument-layout.png"
+      ],
+      "lessons": [],
+      "evidence": [],
       "connections": []
     },
     {
@@ -7853,6 +7883,24 @@
   ],
   "images": [
     {
+      "file": "argument-layout-menu.png",
+      "sha256": "97da78919b367c8a0c19abe261c885b5a7e12466e29f9d035ad941c6c5a7b452",
+      "revision": "81a7f8d5d21174c06785ea2636bb9db85ab6ede1",
+      "status": "review"
+    },
+    {
+      "file": "argument-layout.png",
+      "sha256": "080e4e1e27a71705e8c2c2df1ec24a6bceecefe45e39f16a503bc7754476bffc",
+      "revision": "81a7f8d5d21174c06785ea2636bb9db85ab6ede1",
+      "status": "review"
+    },
+    {
+      "file": "array-functions.png",
+      "sha256": "00657e77b9e2bbe79d470dc1b0f6a47ddf8e2c925dea3a444d5844b80d03c690",
+      "revision": "81a7f8d5d21174c06785ea2636bb9db85ab6ede1",
+      "status": "review"
+    },
+    {
       "file": "asset-preview-development.png",
       "sha256": "7b79a25b8acfa5789e623c3463eed5d10ac1181fbf6585af62f99c4661f5b39e",
       "revision": "d5e3e0feafcb098f6f3dfcca20c3f098c80627a4",
@@ -8049,6 +8097,24 @@
       "sha256": "d0960354a416b7649e19ba4f6c676d3959627653e07f05521f6deda691ff8c6f",
       "revision": "29ea6b05ae04d07e9a4cab2128eeba11d3cd7044",
       "status": "compared"
+    },
+    {
+      "file": "en/argument-layout-menu.png",
+      "sha256": "f1aba8d4e70d6d86dd8002534467ec873d59394858fa4a4dc8410868139be809",
+      "revision": "81a7f8d5d21174c06785ea2636bb9db85ab6ede1",
+      "status": "review"
+    },
+    {
+      "file": "en/argument-layout.png",
+      "sha256": "c78ff427540e153cd1791f7ace6728f34c187e82d18940c2884e5d9157cac526",
+      "revision": "81a7f8d5d21174c06785ea2636bb9db85ab6ede1",
+      "status": "review"
+    },
+    {
+      "file": "en/array-functions.png",
+      "sha256": "aa94d7b4b13559ce72340444fd090de9b80d0ebb9a58578ec9f26450b6c73c8e",
+      "revision": "81a7f8d5d21174c06785ea2636bb9db85ab6ede1",
+      "status": "review"
     },
     {
       "file": "en/block-context-menu.png",

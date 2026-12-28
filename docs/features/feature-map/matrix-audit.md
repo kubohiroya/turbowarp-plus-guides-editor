@@ -5,13 +5,17 @@
 - [機械可読の対応表](matrix.json) ・ [固定入力と更新手順](https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/main/docs/guide-audit.md)
 - Plus Editor 固定版 ea4d2fa36a440506a30cb03ae9c7cf34d1abc22b ・ 公開版 ea4d2fa36a440506a30cb03ae9c7cf34d1abc22b
 - 固定 GUI 38d5ec39e767d6e38cd601f3a4f2aa07c137f5cb ・ アドオン 81 件 ・ カタログ 46 件（2026-12-28T12:40:46.804Z）
-- 入門 72 単元から 161 節中 146 節に直接参照あり。専門 17 講座 161 単元を収録。
+- 入門 72 単元から 163 節中 146 節に直接参照あり。専門 17 講座 161 単元を収録。
 - 旧ガイド参照 0 単元。章全体へのリンクと旧ガイドへのリンクは個別の節への参照に数えません。
-- 本編の掲載画像 161 件。撮影版と画像ハッシュの一致 4 件、固定版と照合済み 156 件、外部サイトの撮影記録を確認 1 件、別版の例など要確認 0 件、版不明 0 件。[撮影・比較記録](../images/capture.json)
+- 本編の掲載画像 167 件。撮影版と画像ハッシュの一致 4 件、固定版と照合済み 156 件、外部サイトの撮影記録を確認 1 件、別版の例など要確認 6 件、版不明 0 件。[撮影・比較記録](../images/capture.json)
 
 ## 再確認する箇所
 
 - 節への直接参照なし sprites/#named-functions
+- 実装候補なし sprites/#array-functions
+- 節への直接参照なし sprites/#array-functions
+- 実装候補なし blocks/#argument-layout
+- 節への直接参照なし blocks/#argument-layout
 - 節への直接参照なし git/#playtest-pair
 - 節への直接参照なし github/#delete-branch
 - 節への直接参照なし github/#partial-commit
@@ -125,6 +129,7 @@ site の直接参照と別パッケージからの参照が見つからなかっ
 | [3.2 スプライトのタブと編集パネルのアイコン](../sprites/#sprite-tabs) ・ [EN](../sprites/index.en.html#sprite-tabs) | workbench [drawer-views](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/db447519b1f28c900103172eedb0b24daa177aa1/test/drawer-views.test.ts), [sprite-tabs](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/db447519b1f28c900103172eedb0b24daa177aa1/test/sprite-tabs.test.ts) / workbench [gui-containers](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/db447519b1f28c900103172eedb0b24daa177aa1/test/gui-containers.test.ts) | 1 |
 | [3.3 ハットと関数を一覧する・呼び出し関係を見る](../sprites/#functions) ・ [EN](../sprites/index.en.html#functions) | sprite-panes [sprite-function-pane](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/8b07806b2b7a41f5d9a5af79e553d70c52875131/test/sprite-function-pane.browser.ts), [sprite-function-pane](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/8b07806b2b7a41f5d9a5af79e553d70c52875131/test/sprite-function-pane.test.ts) / named-functions [composition](https://github.com/kubohiroya/turbowarp-named-functions/blob/dcab06741aad6afd431001dbdb79945592120efc/tests/composition.test.ts) / code-views [procedure-editor](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/2c33af351d7cb2cb57542f413dae10202e7e0a8e/test/procedure-editor.browser.ts) | 11 |
 | [引数のある名前付き関数を作って呼び出す](../sprites/#named-functions) ・ [EN](../sprites/index.en.html#named-functions) | code-views [named-call-alignment](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/2c33af351d7cb2cb57542f413dae10202e7e0a8e/test/named-call-alignment.browser.ts) / extension-data-editor [fixed-fields](https://github.com/kubohiroya/turbowarp-extension-data-editor/blob/16d2dd0d645dde1e833cf2f9a26d339d8a2af485/test/fixed-fields.test.ts) | 0 |
+| [配列の全項目に関数を使う](../sprites/#array-functions) ・ [EN](../sprites/index.en.html#array-functions) |  | 0 |
 | [関数の呼び出し関係を図で見る](../sprites/#call-graph) ・ [EN](../sprites/index.en.html#call-graph) | sprite-panes [message-call-graph](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/8b07806b2b7a41f5d9a5af79e553d70c52875131/test/message-call-graph.test.ts) | 2 |
 | [純粋関数の印を見る](../sprites/#pure-functions) ・ [EN](../sprites/index.en.html#pure-functions) | code-views [function-purity](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/2c33af351d7cb2cb57542f413dae10202e7e0a8e/test/function-purity.browser.ts), [function-purity](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/2c33af351d7cb2cb57542f413dae10202e7e0a8e/test/function-purity.test.ts) | 2 |
 | [3.4 コスチュームと音を編集する](../sprites/#media-panes) ・ [EN](../sprites/index.en.html#media-panes) | sprite-panes [sprite-asset-pane](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/8b07806b2b7a41f5d9a5af79e553d70c52875131/test/sprite-asset-pane.browser.ts) / code-views [asset-edit-session](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/2c33af351d7cb2cb57542f413dae10202e7e0a8e/test/asset-edit-session.test.ts) / workbench [gui-containers](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/db447519b1f28c900103172eedb0b24daa177aa1/test/gui-containers.test.ts) | 1 |
@@ -163,6 +168,7 @@ site の直接参照と別パッケージからの参照が見つからなかっ
 | [6.7 ミニマップとズームで長いコードを移動する](../blocks/#minimap) ・ [EN](../blocks/index.en.html#minimap) | code-views [workspace-overview](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/2c33af351d7cb2cb57542f413dae10202e7e0a8e/test/workspace-overview.browser.ts) / workbench [workspace-navigation](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/db447519b1f28c900103172eedb0b24daa177aa1/test/workspace-navigation.test.ts) | 2 |
 | [ミニマップの大きさと位置を変える](../blocks/#minimap-menu) ・ [EN](../blocks/index.en.html#minimap-menu) | code-views [workspace-overview](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/2c33af351d7cb2cb57542f413dae10202e7e0a8e/test/workspace-overview.browser.ts) | 1 |
 | [6.8 右クリックメニューで操作する](../blocks/#context-menu) ・ [EN](../blocks/index.en.html#context-menu) | code-views [script-editor-menu](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/2c33af351d7cb2cb57542f413dae10202e7e0a8e/test/script-editor-menu.browser.ts), [context-menu-icons](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/2c33af351d7cb2cb57542f413dae10202e7e0a8e/test/context-menu-icons.test.ts) | 4 |
+| [引数をブロックの中に並べるか、右につなぐかを選ぶ](../blocks/#argument-layout) ・ [EN](../blocks/index.en.html#argument-layout) |  | 0 |
 | [スクリプトの変更をロックする](../blocks/#script-lock) ・ [EN](../blocks/index.en.html#script-lock) | code-views [script-lock](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/2c33af351d7cb2cb57542f413dae10202e7e0a8e/test/script-lock.browser.ts) | 4 |
 | [コメントを含めて列にそろえる](../blocks/#clean-up-comments) ・ [EN](../blocks/index.en.html#clean-up-comments) | code-views [clean-up-comments](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/2c33af351d7cb2cb57542f413dae10202e7e0a8e/test/clean-up-comments.test.ts) | 1 |
 | [6.9 コードを並べ替える・別のスプライトへコピーする](../blocks/#arrange) ・ [EN](../blocks/index.en.html#arrange) | code-views [semantic-layout](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/2c33af351d7cb2cb57542f413dae10202e7e0a8e/test/semantic-layout.browser.ts), [serial-layout](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/2c33af351d7cb2cb57542f413dae10202e7e0a8e/test/serial-layout.browser.ts), [workspace-tidy](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/2c33af351d7cb2cb57542f413dae10202e7e0a8e/test/workspace-tidy.test.ts) | 4 |
