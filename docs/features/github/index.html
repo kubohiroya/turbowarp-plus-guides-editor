@@ -11,7 +11,7 @@
 <header><a href="https://kubohiroya.github.io/turbowarp-plus-editor/">TurboWarp Plus Editor</a><a href="https://github.com/kubohiroya/turbowarp-plus-editor">GitHub</a></header>
 <main>
 <p class="breadcrumb"><a href="../">機能ガイド</a> › 12. GitHubで作品を開発する · <a href="index.en.html" hreflang="en" lang="en">English</a></p>
-<p class="eyebrow">機能ガイド 12/15 · 2026年12月27日更新</p>
+<p class="eyebrow">機能ガイド 12/15 · 2026年12月29日更新</p>
 <h1>GitHubで作品を開発する</h1>
 <p class="lead"><a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">作品フォルダ</a>を<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>で管理し、<a class="term" data-glossary href="../../glossary.html#term-issue" title="索引：Issue">issue</a>と作業<a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>を使って編集・<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>・<a class="term" data-glossary href="../../glossary.html#term-review" title="索引：レビュー">レビュー</a>を進めます。エディターで作品の<a class="term" data-glossary href="../../glossary.html#term-diff" title="索引：差分">差分</a>を確かめてコミットし、<a class="term" data-glossary href="../../glossary.html#term-pull-request" title="索引：PR（プルリクエスト）">プルリクエスト</a>はGitHubの画面か、<dfn data-glossary id="dfn-published-editor"><a class="term" data-glossary href="../../glossary.html#term-published-editor" title="索引：公開版とGitHub接続付きのエディター">GitHub接続付きのエディター</a></dfn>（接続先を設定したWeb版や対応する<a class="term" data-glossary href="../../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a>版）で作ります。</p><p class="guide-lesson-link"><a href="../../talk-lessons/index.html">プラとモコの講座を選ぶ</a></p>
 <nav class="topic-nav" aria-label="機能ガイドの分野">
@@ -61,7 +61,7 @@
 </ol>
 </nav>
 
-<p class="guide-note">図<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>はエディターとGitHubの画面全体です。エディターの画面は2026年12月28日に撮影しました。<a class="term" data-glossary href="../../glossary.html#term-merge" title="索引：マージ">マージ</a>状況の図版は、検証用の模擬接続で撮影したものです。画像を選ぶと原寸で開けます。</p>
+<p class="guide-note">図<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>はエディターとGitHubの画面全体です。エディターの画面は2026年12月28日と29日に撮影しました。<a class="term" data-glossary href="../../glossary.html#term-merge" title="索引：マージ">マージ</a>状況の図版は、検証用の模擬接続で撮影したものです。画像を選ぶと原寸で開けます。</p>
 <section id="migrate">
 
 <h2>12.1 作品をGitHubに置く</h2>
@@ -192,7 +192,7 @@
 <li>最初のコミットでは、作品全体を記録します。作品全体を選ぶときは、「ファイル単位の一覧」で<code>project.source.json</code>にチェックを付けます。</li>
 </ul>
 <h3 id="amend-commit">直前のコミットを修正する（Amend）</h3>
-<p><a class="term" data-glossary href="../../glossary.html#term-commit-message" title="索引：コミットメッセージ">コミットメッセージ</a>の書き間違いや、ファイルの入れ忘れは、<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>に送る前なら直せます。<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>欄の「直前のコミットを修正（Amend）」にチェックを付けると、直前のコミットメッセージが入ります。<a class="term" data-glossary href="../../glossary.html#term-message" title="索引：メッセージ（送る・受け取る）">メッセージ</a>を直し、加えたいファイルがあればチェックを付けて、「コミットを修正」を押します。コミットは増えず、直前のコミットが置き換わります。作者と作成日時は変わりません。</p>
+<p><a class="term" data-glossary href="../../glossary.html#term-commit-message" title="索引：コミットメッセージ">コミットメッセージ</a>の書き間違いや、ファイルの入れ忘れは、<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>に送る前なら直せます。<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>欄の「そのほかの操作」を開き、「直前のコミットを修正（Amend）」にチェックを付けると、直前のコミットメッセージが入ります。<a class="term" data-glossary href="../../glossary.html#term-message" title="索引：メッセージ（送る・受け取る）">メッセージ</a>を直し、加えたいファイルがあればチェックを付けて、「コミットを修正」を押します。コミットは増えず、直前のコミットが置き換わります。作者と作成日時は変わりません。</p>
 <p>次のコミットは修正できません。代わりに、新しいコミットを追加します。</p>
 <ul>
 <li>GitHubに送ったコミット。送ったかどうかを確認できていないときは、「最新情報を取得（<a class="term" data-glossary href="../../glossary.html#term-fetch" title="索引：フェッチ（fetch）">fetch</a>）」を押してからもう一度試します。</li>
@@ -200,11 +200,36 @@
 <li>終わっていない「保存してコミット…」が使っているコミット。先にその処理を終えると修正できます。</li>
 </ul>
 <h3 id="discard-changes">コミットしていない変更を破棄する</h3>
-<p><code>README.md</code>など「その他のファイル」の変更は、直前の<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>の状態に戻せます。作品の実行を止め、未保存の編集を保存するか取り消してから、「コミット」でファイル名を選び、<a class="term" data-glossary href="../../glossary.html#term-diff" title="索引：差分">差分</a>の「変更を破棄…」を押します。まとめて戻すときは、ファイルにチェックを付けて「選んだ変更を破棄…」を押します。<strong>破棄した変更は元に戻せません。</strong>確認の画面で対象のファイルを確かめてください。</p>
+<p>保存したあとで、直前の<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>の状態に戻したくなった変更は、「コミット」の「変更の取り消し」から破棄できます。始める前に作品の実行を止め、未保存の編集を保存するか取り消します。</p>
+<h4>作品の変更を項目ごとに戻す</h4>
+<ol>
+<li>「<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>と<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>」で、戻したい「<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>」や<a class="term" data-glossary href="../../glossary.html#term-costume" title="索引：コスチューム">コスチューム</a>、<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>などの項目を選びます。</li>
+<li><a class="term" data-glossary href="../../glossary.html#term-diff" title="索引：差分">差分</a>の下の「変更の取り消し」を開き、「変更を破棄…」を押します。</li>
+<li>確認の画面で項目を確かめ、「破棄する」を押します。選んだ項目だけが直前のコミットの状態に戻り、ほかの変更は残ります。</li>
+<li>「作品を再読込」が表示されたら、押すと戻したあとの作品が開きます。</li>
+</ol>
+<figure>
+<a href="../images/git-discard-item.png"><img src="../images/git-discard-item.png" width="1440" height="960" alt="ネコのコードを選んで「変更を破棄…」を押した画面。確認の画面に、戻す項目と「破棄する」が表示されている。" loading="lazy"></a>
+<figcaption>ネコの「コード」だけを直前のコミットに戻す前の確認。破棄する前の状態に戻す方法も書かれています。</figcaption>
+</figure>
+<ul>
+<li>戻したコードが使う変数・<a class="term" data-glossary href="../../glossary.html#term-list" title="索引：リスト">リスト</a>・<a class="term" data-glossary href="../../glossary.html#term-message" title="索引：メッセージ（送る・受け取る）">メッセージ</a>の<a class="term" data-glossary href="../../glossary.html#term-definition" title="索引：定義（関数の定義）">定義</a>と<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>は、必要なら一緒に戻ります。</li>
+<li>その項目だけを戻すと作品として開けなくなるときは、理由が表示され、何も変わりません。関係する項目を先に戻すか、作品全体を戻します。</li>
+</ul>
+<h4>作品全体を直前のコミットに戻す</h4>
+<p>左の一覧の「変更の取り消し」を開き、「作品を直前のコミットに戻す…」を押します。作品のファイルがまとめて戻ります。<a class="term" data-glossary href="../../glossary.html#term-readme" title="索引：README">README</a>など、作品以外のファイルは変わりません。</p>
+<h4>破棄する前の状態に戻す</h4>
+<p>作品の変更は、破棄したあとでも戻せます。左の一覧の「変更の取り消し」を開き、「破棄する前の状態に戻す…」を押します。戻せるのは最後に破棄した1回分です。そのあとでコミットしたり、作品の別の編集を保存したりすると、戻せなくなります。</p>
+<figure>
+<a href="../images/git-discard-undo.png"><img src="../images/git-discard-undo.png" width="1440" height="960" alt="ネコの変更を破棄したあとの画面。左の「変更の取り消し」に「破棄する前の状態に戻す…」、下に「作品を再読込」が表示されている。" loading="lazy"></a>
+<figcaption>破棄した直後。「ステージとスプライト」の変更がなくなり、ほかのファイルの変更は残っています。</figcaption>
+</figure>
+<h4>そのほかのファイルの変更を破棄する</h4>
+<p><code>README.md</code>など「その他のファイル」は、ファイル名を選び、差分の下の「変更の取り消し」から「変更を破棄…」を押します。まとめて戻すときは、ファイルにチェックを付け、左の一覧の「変更の取り消し」から「選んだ変更を破棄…」を押します。<strong>こちらの変更は、破棄すると元に戻せません。</strong>確認の画面で対象のファイルを確かめてください。</p>
 <ul>
 <li><code>git add</code>した変更も戻ります。ほかの道具で削除したファイルは復元されます。</li>
 <li>直前のコミットにない新しいファイルは削除されます。削除の前に、もう一度確認が出ます。</li>
-<li>作品のデータ（<code>project.source.json</code>など）と、作品が使っている<a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a>や<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>は、この操作では戻せません。戻せない理由が画面に表示されます。エディターで編集を取り消して、保存し直します。</li>
+<li>作品のデータ（<code>project.source.json</code>など）と、作品が使っている<a class="term" data-glossary href="../../glossary.html#term-asset" title="索引：素材">素材</a>や機能拡張は、ファイル単位では戻せません。上の「項目ごと」か「作品全体」の方法を使います。</li>
 </ul>
 <h3 id="commit-author">コミットの作者を設定する</h3>
 <p>一人で選んだ<a href="../pair/#accounts">アカウント</a>の名前とメール、ペアでは<a href="../pair/#commit">確定した代表者</a>が優先されます。従来の<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a>設定だけを変えても、選択中の人は変わりません。</p>
@@ -231,10 +256,10 @@ git config --local user.email "you@example.com"</code></pre>
 
 
 <p><a class="term" data-glossary href="../../glossary.html#term-published-editor" title="索引：公開版とGitHub接続付きのエディター">GitHub接続付きのエディター</a>では、エディターから<dfn data-glossary id="dfn-push-push"><a class="term" data-glossary href="../../glossary.html#term-push" title="索引：プッシュ（push）">push</a></dfn>・<a class="term" data-glossary href="../../glossary.html#term-pull" title="索引：プル（pull）">pull</a>できます。既定の接続方式は、リポジトリを開く前に、左<a class="term" data-glossary href="../../glossary.html#term-drawer" title="索引：ドロワー">ドロワー</a>の「Git <a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>」の「Git の設定」→「接続方式…」で選びます。</p>
-<ol><li>「Git 履歴」の履歴のグラフの上、または<a class="term" data-glossary href="../../glossary.html#term-local-git" title="索引：ローカル Git（画面）">ローカルGit</a>の先頭行にある「<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a> に接続…」を開きます。接続先を確認します。Web版では「接続」を一度押し、開いた画面でGitHubの<a class="term" data-glossary href="../../glossary.html#term-authentication" title="索引：認証">認証</a>を進めます。画面が開かず「GitHub の認証を開く」が表示されたら、そのリンクを押します。<a class="term" data-glossary href="../../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a>では<a href="../git/#connection-methods">選んだ接続方式の手順</a>に従います。</li><li>接続後に「GitHubへ送る」を開き、「未送信<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>」を確かめて「GitHubへ送る（push）」を押します。強制pushは行いません。</li><li>GitHubの変更を取り込むときは、右上の「最新情報を取得（<a class="term" data-glossary href="../../glossary.html#term-fetch" title="索引：フェッチ（fetch）">fetch</a>）」と「変更を取り込む（pull）」を使います。pullは<a class="term" data-glossary href="../../glossary.html#term-fast-forward" title="索引：早送り（Fast-forward）">fast-forward</a>できる場合だけ行い、取り込んだあとは「作品を再読込」で開き直します。</li></ol>
+<ol><li>「Git 履歴」の履歴のグラフの上、または<a class="term" data-glossary href="../../glossary.html#term-local-git" title="索引：ローカル Git（画面）">ローカルGit</a>の先頭行にある「<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a> に接続…」を開きます。接続先を確認します。Web版では「接続」を一度押し、開いた画面でGitHubの<a class="term" data-glossary href="../../glossary.html#term-authentication" title="索引：認証">認証</a>を進めます。画面が開かず「GitHub の認証を開く」が表示されたら、そのリンクを押します。<a class="term" data-glossary href="../../glossary.html#term-desktop" title="索引：Desktop（デスクトップ版）">Desktop</a>では<a href="../git/#connection-methods">選んだ接続方式の手順</a>に従います。</li><li>接続後に「GitHubへ送る」を開き、「未送信<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>」を確かめて「GitHubへ送る（push）」を押します。強制pushは行いません。</li><li>GitHubの変更を取り込むときは、「履歴」を開き、右の「最新情報を取得（<a class="term" data-glossary href="../../glossary.html#term-fetch" title="索引：フェッチ（fetch）">fetch</a>）」と「変更を取り込む（pull）」を使います。pullは<a class="term" data-glossary href="../../glossary.html#term-fast-forward" title="索引：早送り（Fast-forward）">fast-forward</a>できる場合だけ行い、取り込んだあとは「作品を再読込」で開き直します。</li></ol>
 <p>接続には、エディターの接続先が使う<a class="term" data-glossary href="../../glossary.html#term-github-app" title="索引：GitHub App">GitHub App</a>を、対象のリポジトリに<a href="../git/#connection-methods">インストール</a>し、書き込みの<a class="term" data-glossary href="../../glossary.html#term-permission" title="索引：権限">権限</a>を認めておく必要があります。公開リポジトリでは、これらが足りなくても「接続済み」と表示されることがあります。その場合は、送るときに<code>FORBIDDEN</code>と表示されて失敗します。</p>
 <figure>
-<a href="../images/current-git-send.png"><img src="../images/current-git-send.png" width="1440" height="960" alt="「GitHubへ送る」に並ぶ3件のコミットと、GitHubへの接続前の送信先欄。" loading="lazy"></a>
+<a href="../images/current-git-send.png"><img src="../images/current-git-send.png" width="1440" height="960" alt="GitHubに接続する前の「GitHubへ送る」。右に送信先のブランチと「GitHub に接続…」がある。" loading="lazy"></a>
 <figcaption>GitHubに接続する前の「GitHubへ送る」。「GitHub に接続…」から接続し、「最新情報を取得（fetch）」を押すと、未送信のコミットが左に並びます。</figcaption>
 </figure>
 <h3 id="push-without-connection">接続がない場合</h3>
@@ -302,15 +327,15 @@ git config --local user.email "you@example.com"</code></pre>
 
 <h2>12.10 リリースして配る</h2>
 
-<p>「ファイル」→「<a class="term" data-glossary href="../../glossary.html#term-export" title="索引：書き出し">書き出</a>し・公開」→「<a class="term" data-glossary href="../../glossary.html#term-release" title="索引：リリース">リリース</a>…」から、公開するものに応じて次の操作に進みます。</p>
+<p>「ファイル」→「<a class="term" data-glossary href="../../glossary.html#term-export" title="索引：書き出し">書き出</a>し・公開」→「<a class="term" data-glossary href="../../glossary.html#term-release" title="索引：リリース">リリース</a>…」を選び、公開するものに合わせて次の操作に進みます。<a class="term" data-glossary href="../../glossary.html#term-npm" title="索引：npm">npm</a>パッケージと<a class="term" data-glossary href="../../glossary.html#term-github-pages" title="索引：GitHub Pages">GitHub Pages</a>の操作は、見出しを押すと開きます。</p>
 <ul>
-<li><strong><a class="term" data-glossary href="../../glossary.html#term-npm" title="索引：npm">npm</a>パッケージ。</strong>「確認コマンドをコピー」を押し、パッケージのディレクトリで<code>npm publish --dry-run</code>を実行します。公開するファイルを確かめてから「公開コマンドをコピー」を押し、<a class="term" data-glossary href="../../glossary.html#term-authentication" title="索引：認証">認証</a>済みの端末で<code>npm publish</code>を実行します。</li>
+<li><strong>npmパッケージ。</strong>「確認コマンドをコピー」を押し、パッケージのディレクトリで<code>npm publish --dry-run</code>を実行します。公開するファイルを確かめてから「公開コマンドをコピー」を押し、<a class="term" data-glossary href="../../glossary.html#term-authentication" title="索引：認証">認証</a>済みの端末で<code>npm publish</code>を実行します。</li>
 <li><strong><a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>のリビジョン<dfn data-glossary id="dfn-tag"><a class="term" data-glossary href="../../glossary.html#term-tag" title="索引：タグ">タグ</a></dfn>。</strong>「対象<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>」を確かめ、「タグ名」（例：<code>v1.0.0</code>）を入れます。<a class="term" data-glossary href="../../glossary.html#term-push" title="索引：プッシュ（push）">push</a>できるGitHub接続があれば「タグを GitHub に送る」を押します。接続がない場合は、タグを送る<code>git push origin …</code>のコマンドが表示されるので、<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>の端末で実行します。</li>
-<li><strong><a class="term" data-glossary href="../../glossary.html#term-github-pages" title="索引：GitHub Pages">GitHub Pages</a>。</strong>「<a class="term" data-glossary href="../../glossary.html#term-packager" title="索引：Packager（パッケージャー）">Packager</a> で <a class="term" data-glossary href="../../glossary.html#term-html" title="索引：HTML">HTML</a> を書き出す」で、単一のHTMLファイルを生成します。「Pages の公開設定を開く」で、公開元が「Deploy from a branch」になっていることと、その<a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>・フォルダを確かめます。GitHubに接続していれば、エディターに戻って「公開先のブランチを取得」を押し、ブランチ、フォルダ（<code>/</code>または<code>/docs</code>）、HTMLを選びます。「HTML を GitHub に送る」を押すと、選んだ場所の<code>index.html</code>だけを更新するコミットが送られます。接続がない場合は「GitHub でファイルを追加」からGitHubの画面でアップロードします。<dfn data-glossary id="dfn-deploy"><a class="term" data-glossary href="../../glossary.html#term-deploy" title="索引：デプロイ">デプロイ</a></dfn>（作ったものをWebサイトに配置して、見られる状態にすること）の状況はGitHubのPages設定で確認できます。<a href="https://docs.github.com/ja/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHubの公開元設定ガイド</a></li>
+<li><strong>GitHub Pages。</strong>「<a class="term" data-glossary href="../../glossary.html#term-packager" title="索引：Packager（パッケージャー）">Packager</a> で <a class="term" data-glossary href="../../glossary.html#term-html" title="索引：HTML">HTML</a> を書き出す」で、単一のHTMLファイルを生成します。「Pages の公開設定を開く」で、公開元が「Deploy from a branch」になっていることと、その<a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>・フォルダを確かめます。GitHubに接続していれば、エディターに戻って「公開先のブランチを取得」を押し、ブランチ、フォルダ（<code>/</code>または<code>/docs</code>）、HTMLを選びます。「HTML を GitHub に送る」を押すと、選んだ場所の<code>index.html</code>だけを更新するコミットが送られます。接続がない場合は「GitHub でファイルを追加」からGitHubの画面でアップロードします。<dfn data-glossary id="dfn-deploy"><a class="term" data-glossary href="../../glossary.html#term-deploy" title="索引：デプロイ">デプロイ</a></dfn>（作ったものをWebサイトに配置して、見られる状態にすること）の状況はGitHubのPages設定で確認できます。<a href="https://docs.github.com/ja/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHubの公開元設定ガイド</a></li>
 </ul>
 <figure>
 <a href="../images/current-git-release-workflow.png"><img src="../images/current-git-release-workflow.png" width="1440" height="960" alt="「リリース」にnpmパッケージ、リビジョンタグ、GitHub PagesへのHTML公開の項目が並ぶ。" loading="lazy"></a>
-<figcaption>GitHubに接続せずに「リリース…」を開いたところ。タグ名の入力欄と「GitHub でファイルを追加」のリンクが表示されます。</figcaption>
+<figcaption>GitHubに接続せずに「リリース…」を開いたところ。リビジョンタグの欄は最初から開き、npmパッケージとGitHub Pagesの項目は見出しを押すと開きます。</figcaption>
 </figure>
 <h3>作品をGitHub Releasesで配布する</h3>
 <ol><li>エディターの「ファイル」→「書き出し・公開」→「リリース…」で「GitHub Releases を開く」を選ぶと、GitHubのリリース一覧が開きます。「Draft a new release」を押します。</li><li>「Choose a tag」で、公開するコミットに付けたタグ（例：<code>v1.0.0</code>）を選びます。ここでタグを作る場合は、名前を入れて「Create new tag on publish」を選び、対象のブランチを指定します。</li><li>「Generate release notes」を押すと、<a class="term" data-glossary href="../../glossary.html#term-merge" title="索引：マージ">マージ</a>した<a class="term" data-glossary href="../../glossary.html#term-pull-request" title="索引：PR（プルリクエスト）">プルリクエスト</a>の一覧が入ります。遊ぶ人向けの説明を書き足します。</li><li>「Publish release」を押します。コマンドでは<code>gh release create v1.0.0 --generate-notes</code>で作れます。</li></ol>
