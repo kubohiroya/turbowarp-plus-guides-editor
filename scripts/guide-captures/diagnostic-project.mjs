@@ -10,8 +10,10 @@ Scratch.extensions.register({
 });`;
 const ball=unzipSync(await fs.readFile(REPO+'/docs/features/ball-demo/Ball Demo Plus.sb3'));
 export const digest=createHash('sha256').update(source).digest('hex');
-function make(sha256){const files={...ball},p=JSON.parse(strFromU8(files['project.json']));delete files['tw-plus/workspace.json'];
- const s=p.targets[1];s.blocks={fixture:{opcode:'plusfixture_value',next:null,parent:null,inputs:{},fields:{},shadow:false,topLevel:true,x:40,y:40}};s.comments={};p.monitors=[];
- p.extensions=['plusfixture'];p.extensionURLs={};p.turboWarpPlus={schemaVersion:1,extensions:[{id:'plusfixture',execution:'unsandboxed',sha256,source:{type:'embedded-file',path:'extensions/plusfixture.js'}}]};
- files['project.json']=strToU8(JSON.stringify(p));files['extensions/plusfixture.js']=strToU8(source);return zipSync(files)}
+/** 拡張を1つ埋め込み、そのブロックを1つだけ置いた作品。 */
+export function embedded(id,code,block,name='fixture',sha256=createHash('sha256').update(code).digest('hex')){const files={...ball},p=JSON.parse(strFromU8(files['project.json']));delete files['tw-plus/workspace.json'];
+ const s=p.targets[1];s.blocks={[name]:{next:null,parent:null,inputs:{},fields:{},shadow:false,topLevel:true,x:40,y:40,...block}};s.comments={};p.monitors=[];
+ p.extensions=[id];p.extensionURLs={};p.turboWarpPlus={schemaVersion:1,extensions:[{id,execution:'unsandboxed',sha256,source:{type:'embedded-file',path:`extensions/${id}.js`}}]};
+ files['project.json']=strToU8(JSON.stringify(p));files[`extensions/${id}.js`]=strToU8(code);return zipSync(files)}
+const make=sha256=>embedded('plusfixture',source,{opcode:'plusfixture_value'},'fixture',sha256);
 export const project=()=>make(digest),bad=()=>make('0'.repeat(64));

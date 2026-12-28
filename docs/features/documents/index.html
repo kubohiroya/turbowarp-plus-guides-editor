@@ -61,6 +61,8 @@
 <h3>入れ子のブロックを編集する</h3>
 <p>機能拡張が親子のブロックを<a class="term" data-glossary href="../../glossary.html#term-edit-target" title="索引：編集対象">編集対象</a>に登録していれば、同じフォームでそれぞれの値を変えられます。数値・文字列・選択肢の固定入力も、対応していれば専用の欄で編集できます。</p>
 <p>固定入力の専用の欄など、<a class="term" data-glossary href="../../glossary.html#term-nesting" title="索引：入れ子">入れ子</a>のブロックを扱わないフォームでは、ボタンは「すべて保存」ではなく「保存」です。値が<a class="term" data-glossary href="../../glossary.html#term-palette" title="索引：パレット（ブロックパレット）">パレット</a>から置いたときの<a class="term" data-glossary href="../../glossary.html#term-initial-value" title="索引：初期値">初期値</a>と違うブロックでは「更新」になり、何も変えていないあいだは押せず、「変更はありません」と表示されます。</p>
+<p>JSONを入れる固定入力には、編集方法を切り替えるボタンが付くことがあります。「名前」では<a class="term" data-glossary href="../../glossary.html#term-definition" title="索引：定義（関数の定義）">定義</a>済みの名前を選び、「基本」では項目ごとの欄に入力し、「詳細」ではJSONをそのまま書きます。「基本」で表しきれない内容は表示だけになるので、「詳細」で編集します。</p>
+<p>失敗したときの動作を選べる機能拡張もあります。「構造化データ」（TurboWarp-Structured-Data）のブロックでは、フォームの「失敗したとき」で「失敗しても続行する」か「失敗したら止める」を選びます。最初は「失敗しても続行する」で、失敗はブロックの吹き出しと画面下の通知で分かります。</p>
 <div class="flow" role="img" aria-label="ブロックの値から下書きを開き、検証に成功したら保存。キャンセルなら元のブロックは変えない。最後にSB3を別途保存する。"><div>ブロックの値</div><span>→</span><div>フォームの下書き<br><small>変更・検証・取消</small></div><span>→</span><div>すべて保存<br><small>ブロックへ反映／元に戻す</small></div><span>→</span><div>ファイルから保存<br><small><a class="term" data-glossary href="../../glossary.html#term-sb3" title="索引：SB3">SB3</a>を手元へ</small></div></div>
 <p>機能拡張の作者向けの入口とサンプルは<a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/docs/block-editor.md">フォームでブロックを編集する機能の仕様</a>にあります。</p>
 
