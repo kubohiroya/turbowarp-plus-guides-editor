@@ -1,0 +1,52 @@
+# 「パレットでブロックを検索する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: パレットでブロックを検索する
+  en: Search the palette for blocks
+- ja: パレットから、名前にキーワードを含むブロックを探せます。
+  en: Find blocks in the palette by a word in their name.
+lines:
+  want:
+    ja: 「跳ね返る」と「もし」、色を覚えていないと見つからない？
+    en: '"if on edge, bounce" and "if"... Can''t I find them unless I remember their colors?'
+  clarify:
+    ja: これから置くブロックを探したい？ すでに作品に置いたブロックを探したい？
+    en: Are you looking for a block you're about to place, or for blocks already in your project?
+  answer:
+    ja: これから置く「もし」のブロックを、カテゴリ（「動き」「見た目」など、色分けされたブロックのまとまり）を覚えていなくても探したい。
+    en: One I'm about to place. I want to find an "if" block without remembering its category (blocks are grouped by color into "Motion", "Looks" and so on).
+  capability:
+    ja: パレットから、名前にキーワードを含むブロックを探せるよ。
+    en:
+    - 'In the palette, you can find blocks whose names contain a '
+    - span:
+        text: keyword
+        style: keyword
+    - .
+  example:
+    ja: 今開いているカテゴリ以外でも、表示対象のカテゴリなら候補に出るよ。そのままコードへドラッグできる。
+    en: You'll get results from other categories too, not only the open one, as long as the palette shows them. You can drag a result straight into your code.
+  how:
+    ja: 追加したいブロックを名前で探すには、どこに入力するの？
+    en: Where do I type to find a block by name?
+  prepare:
+    ja: 「関数練習」のコード画面（ブロックを並べて組み立てるコード領域）でブロックパレットを開こう。
+    en: Open the block palette in the code area of "Function practice". The code area is where you line up blocks and put them together.
+  entry:
+    ja: パレットでカテゴリをクリックして小窓を開き、上部の「ブロックを検索」に語句を入れよう。名前にその語句を含むブロックが並ぶよ。
+    en: Click a category in the palette to open its flyout, and type in "Search blocks" at the top. The blocks with that word in their names are listed.
+  try:
+    ja: 「もし」で検索して、別々のカテゴリの候補が並ぶか確かめてみるね。『もしもモコが天才だったら』は……出てこないよね。
+    en: I'll search for "if" and see whether results from different categories are listed together. "If Moko were a genius"... isn't there, is it?
+    figure:
+      alt:
+        ja: ブロックの小窓の検索欄に「もし」と入り、「動き」の「もし端に着いたら、跳ね返る」と「制御」の「もし…なら」が並んでいる。
+        en: '"if" is typed in the search box of the block flyout, and "if on edge, bounce" from Motion and "if … then" from Control are listed.'
+      caption:
+        ja: 「もし」で検索した結果：「動き」と「制御」のブロックが一緒に並ぶ
+        en: 'The results for "if": blocks from Motion and Control are listed together'
+  check:
+    ja: パレット検索は、これから作品へ置くブロックを探す機能なんだ。作品全体からのキーワード検索は、作品内ですでに使われている場所を探す機能だよ。
+    en: Searching the palette finds blocks you're going to put in your project. Searching the whole project finds the places where blocks are already used.
+  review:
+    ja: 新しく置くブロックはパレット検索、すでに作品にあるブロックは作品全体の検索だね。
+    en: So the palette search is for new blocks, and the project search is for blocks that are already there.

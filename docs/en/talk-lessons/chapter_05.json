@@ -1,0 +1,388 @@
+{
+  "version": 1,
+  "id": "chapter_05",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Change where the run view appears",
+  "summary": "Open the run view of your project and look at it next to the code.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I want lots of room for code. But I want to see it running, too.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Do you want to see the project and its code on the same screen, or on separate ones?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "On the same screen first. I'd like the code and the running project side by side.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can open the run view of your project and look at it next to the code.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can open the ",
+            {
+              "span": {
+                "text": "run view",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " of your project and look at it next to the code."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "When you want to watch the project while you read our conversation, the drawer is handy, because it opens on the same screen. Even with an IME on (the tool people use to type languages such as Japanese), the keys for your project still work.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Where do I click to open the run view while I look at the code?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Look for \"Open run view\" at the top right. If it's already open, check how it's being shown.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.runView",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Use \"Open run view\" in the menu bar (the long strip at the very top) and the ▾ beside it to open the run view in the drawer, in a tab or in a separate window. With the drawer, you can drag its edge to change the width.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.runMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/stage/index.en.html#stage-open"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/stage/index.en.html#stage-controls"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/stage/index.en.html#stage-menu"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/stage/index.en.html#dock"
+            },
+            {
+              "label": "Detailed steps 5",
+              "url": "../../features/stage/index.en.html#ime-keys"
+            },
+            {
+              "label": "Set the size and shape of the stage",
+              "url": "../../features/stage/index.en.html#stage-settings"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_05_entry",
+            "alt": "Under \"Open run view\" are \"Show in a separate window\", \"Show in a tab\" and \"Show in the drawer\".",
+            "caption": "Press the ▾ to the right of \"Open run view\" to choose how to open it",
+            "src": "assets/result_chapter_05_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll move the left edge of the drawer a little and compare how much code and how much stage I can see. I'd better not make the stage so wide that the code plays hide and seek.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_05_try",
+            "alt": "The code is on the left and the run view is on the right. The left edge of the run view is marked in red.",
+            "caption": "After choosing \"Show in the drawer\": the running project appears to the right of the code",
+            "src": "assets/result_chapter_05_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "When a text box has the focus (it's the place receiving what you type), typing comes first. Click an empty part of the stage before you try your project's keys.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So I can balance the room for code and the room for the run view. I want to try the separate tab and the separate window, too.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/stage/index.en.html#stage-open"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/stage/index.en.html#stage-controls"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/stage/index.en.html#stage-menu"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/stage/index.en.html#dock"
+            },
+            {
+              "label": "Detailed steps 5",
+              "url": "../../features/stage/index.en.html#ime-keys"
+            },
+            {
+              "label": "Put a character at the edge, whatever the stage size",
+              "url": "../../features/stage/index.en.html#stage-size-blocks"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Change where the run view appears",
+      "description": "Open the run view of your project and look at it next to the code.",
+      "src": "assets/diagram-chapter_05-0.gif",
+      "captions": [
+        "The stage shows the project running",
+        "Choose the drawer, a tab or a window",
+        "See the code and the result together"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Drawer",
+      "description": "An area you open and close at the edge of the screen. Move its edge to change the width.",
+      "src": "assets/diagram-chapter_05-1.gif",
+      "captions": [
+        "What is the drawer?",
+        "An area you open and close at the edge of the screen",
+        "Move its edge to change the width"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Change where the run view appears: what to do",
+      "description": "Open the run view in the drawer → Drag its left edge → Compare the room for code and stage",
+      "src": "assets/diagram-chapter_05-2.gif",
+      "captions": [
+        "Open the run view in the drawer",
+        "Drag its left edge",
+        "Compare the room for code and stage"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Want more room for code?",
+      "description": "The drawer and the editor share the width. Move the edge right, or use a separate window.",
+      "src": "assets/diagram-chapter_05-3.gif",
+      "captions": [
+        "Want more room for code?",
+        "The drawer and the editor share the width",
+        "Move the edge right, or use a separate window"
+      ]
+    }
+  ]
+}

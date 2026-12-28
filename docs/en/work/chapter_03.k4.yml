@@ -1,0 +1,293 @@
+# Get to know the editor screen
+# Generated from the Japanese source story/lessons/chapter_03.k4.yml and story/locales/en/chapter_03.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Get to know the editor screen
+  summary: Find the menus, the search box, the sprite list, the editor panels and more, and see what each one is for.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: The screen isn't laid out like Scratch. Where are the sprites and the settings?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Are you looking for the place to change your project's code, or for the display settings?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: The code first. I also want to tell where the language and the theme are set.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "There are two ways to arrange the panels (the screen layout): the Plus layout, and the Scratch layout, which is closer to Scratch. In the Plus layout, the "
+          - span:
+              text: menus and the search box
+              style: keyword
+          - " are at the top, the "
+          - span:
+              text: sprite list
+              style: keyword
+          - " (your project's sprites and the Stage) is on the left, and the "
+          - span:
+              text: editor panel
+              style: keyword
+          - " is in the middle. The feature guide has a picture of the screen, too."
+        figure:
+          asset: figure_chapter_03
+          alt: "The screen in the Plus layout: the logo, the menus, the search box, the sprite list, the editor tabs, the block palette, the editor panel and the run view button."
+          caption: Get to know the editor screen
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        point: editor.logo
+        text: The logo at the top left opens the language, the theme and the runtime settings. The editor panel in the middle is where you edit code, pictures and sounds. "Open run view" at the top right opens the run view, where your project runs.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: Where should I look first?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        text: Start with the Plus layout. Compare the picture of the screen, in the feature guide or in this conversation, with the editor you're using.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point: sprite.list
+        text: Find "File", "Edit" and the search box in the top row. Then choose "Function practice" in the list on the left, and check that its name appears on a tab in the middle.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point: editor.logo
+        text: I'll open the settings from the logo at the top left. After I close them, I'll choose "Function practice" and look for the tab in the middle and the run view button at the top right.
+        figure:
+          asset: result_chapter_03_try
+          alt: In the menu that came out of the logo at the top left, "Display settings" is open, and to its right are "Language", "Switch To Dark Mode", "Block Colors" and "Accent".
+          caption: After pressing the logo and opening "Display settings"
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        text: The Plus layout and the Scratch layout have things in different places. This unit explains the Plus layout.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        text: The menus at the top are for the project and the settings, the list on the left is for choosing a sprite or the Stage, and the tabs in the middle are for editing what I chose. ...It's much tidier than my desk.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_03_try:
+    kind: image
+    file: figures/results/chapter_03-try.svg
+    delivery: embedded
+  figure_chapter_03:
+    kind: image
+    file: figures/chapter-03.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

@@ -1,0 +1,170 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+/* Shared source: turbowarp-plus-guides-editor. See story/diagrams.md. */
+#diagram-index {
+    --di-accent: #5937a6;
+    --di-tint: #efeaff;
+    --di-border: #d2daea;
+    color-scheme: light;
+    color: #233753;
+    margin: 1.2rem auto 2rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    max-width: none;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+#diagram-index * { box-sizing: border-box }
+#diagram-index [hidden] { display: none !important }
+#diagram-index :focus-visible { outline: 3px solid #216ac8; outline-offset: 3px }
+#diagram-index :is(button,select,input) {
+    background: white;
+    color: #233753;
+    border: 1px solid var(--di-border);
+    border-radius: 9px;
+    font: inherit;
+    font-size: .92rem;
+    padding: .48rem .72rem;
+    min-height: 40px;
+    cursor: pointer;
+    max-width: 100%;
+}
+#diagram-index :is(button,select):hover { background: var(--di-tint) }
+#diagram-index button[aria-pressed="true"] {
+    color: white;
+    background: var(--di-accent);
+    border-color: var(--di-accent);
+    font-weight: 650;
+}
+#diagram-index h2, #diagram-index .di-tools { color: var(--ink, #233753) }
+#diagram-index :is(.di-tabs,.di-filter,.di-sub) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem;
+}
+#diagram-index h2 { margin: 0 0 .8rem; font-size: 1.4rem; line-height: 1.35 }
+#diagram-index .di-tabs button { font-weight: 650; min-width: 5em }
+#diagram-index .di-filter { margin-top: .7rem; font-size: .9rem }
+#diagram-index .di-filter input { flex: 1 1 14rem; cursor: text }
+#diagram-index .di-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,345px),1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+    margin: 1.1rem 0;
+}
+#diagram-index .di-card {
+    background: white;
+    border: 1px solid var(--di-border);
+    border-radius: 16px;
+    box-shadow: 0 4px 11px #25396509;
+    padding: clamp(10px,2vw,18px);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    position: relative;
+    max-width: 560px;
+}
+#diagram-index .di-sub { font-size: .82rem; font-weight: 650; color: #526580 }
+#diagram-index .di-sub span { color: var(--di-accent); background: var(--di-tint); border-radius: 7px; padding: .15em .55em; font-variant-numeric: tabular-nums }
+#diagram-index h3 { color: #233753; font-size: 1.11rem; margin: .4rem 0 .75rem; line-height: 1.4 }
+#diagram-index .di-view {
+    background: #f6f8ff;
+    border: 1px solid #dfe6f5;
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 680 / 364;
+    display: grid;
+    place-items: center;
+}
+#diagram-index :is(img,canvas) { width: 100%; height: auto; display: block; margin: 0; border: 0; border-radius: 0 }
+#diagram-index .di-desc { font-size: .96rem; margin: .75em 0 1em }
+#diagram-index ol { color: #415777; font-size: .9rem; margin: .25em 0 .9em; padding-left: 1.5rem }
+#diagram-index .di-card > .di-unit, #diagram-index .di-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .35rem 1rem;
+    margin-top: auto;
+    padding-top: .8rem;
+    border-top: 1px solid #e0e7f4;
+}
+/* Keep the optional reading link above the stretched lesson link. */
+#diagram-index .di-details { position: relative; color: #415777; font-size: .9rem; margin-left: auto; text-underline-offset: .2em }
+#diagram-index .di-unit { display: block; color: var(--di-accent); text-decoration: none; font-weight: 700; font-size: .95rem }
+#diagram-index .di-unit::after { content: ""; position: absolute; inset: 0; border-radius: 16px }
+#diagram-index .di-card:has(.di-unit:hover) { border-color: var(--di-accent) }
+#diagram-index .di-unit:hover { text-decoration: underline }
+@media(max-width: 520px) {
+    #diagram-index .di-tools .di-tabs { display: grid; grid-template-columns: 1.55fr 1fr }
+    #diagram-index .di-tabs button { padding-inline: .2rem; font-size: .85rem }
+    #diagram-index .di-filter label { width: 100%; display: flex; align-items: center; gap: .4rem }
+    #diagram-index select { min-width: 0; flex: 1 }
+}
+
+/* Use the same frame on the course home and the conversation index. */
+body:has(main > #diagram-index) {
+    background: var(--page, #edf3fb);
+    color: var(--ink, #242e49);
+    font: 16px/1.8 system-ui, sans-serif;
+}
+main:has(> #diagram-index) {
+    box-sizing: content-box;
+    max-width: 1760px;
+    margin: auto;
+    padding: clamp(16px, 4vw, 40px);
+}
+main:has(> #diagram-index) > [data-guide-up] a {
+    color: var(--link, #3f399e);
+    text-underline-offset: .2em;
+}
+main:has(> #diagram-index) > header {
+    text-align: center;
+    text-wrap: balance;
+    background: url("assets/pura-explain.svg") left center no-repeat,
+        url("assets/moko-think.svg") right center no-repeat;
+    background-size: clamp(60px,10vw,100px) auto;
+    padding: .65rem clamp(62px,10vw,112px);
+    box-sizing: border-box;
+    /* The characters stay beside the title when the frame grows. */
+    max-width: 850px;
+    margin: 0 auto;
+    border: none;
+    border-radius: 0;
+}
+main:has(> #diagram-index) > header .series { display: none }
+main:has(> #diagram-index) > header h1 { margin: .2em 0; font-size: clamp(1.16rem,3vw,1.75rem); line-height: 1.4 }
+main:has(> #diagram-index) > header p { margin: .35rem 0; font-size: .96rem }
+main:has(> #diagram-index) > header + nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .2rem 1rem;
+    margin: .35rem 0;
+    font-size: .92rem;
+}
+main:has(> #diagram-index) > header + nav a { color: var(--link, #3f399e); text-underline-offset: .2em }
+@media (max-width: 620px) {
+    main:has(> #diagram-index) > header {
+        background-size: 42px auto;
+        background-position: left 10px, right 10px;
+        padding: .55rem 46px;
+    }
+    main:has(> #diagram-index) > header p { margin: .8em -46px 0 }
+}
+
+/* Follow the reader's dark setting; the figures keep their light canvas. */
+@media (prefers-color-scheme: dark) {
+    #diagram-index { --di-tint: #3e386b; --di-border: #465676; color-scheme: dark; color: #edf2ff }
+    #diagram-index :is(button,select,input) { background: #222e47; color: #edf2ff }
+    /* The tabs set a dark accent; lighten it wherever it colors text. */
+    #diagram-index :is(.di-unit,.di-sub span) { color: color-mix(in srgb, var(--di-accent) 40%, white) }
+    #diagram-index .di-sub span, #diagram-index :is(button,select):hover:not([aria-pressed="true"]) { background: color-mix(in srgb, var(--di-accent) 35%, #222e47) }
+    #diagram-index :is(h2,h3,.di-tools) { color: #edf2ff }
+    #diagram-index .di-card { background: #222e47; box-shadow: none }
+    #diagram-index :is(.di-sub,ol,.di-details) { color: #ccd3eb }
+    #diagram-index .di-links { border-top-color: #3a4866 }
+}

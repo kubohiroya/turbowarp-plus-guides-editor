@@ -1,0 +1,370 @@
+{
+  "version": 1,
+  "id": "chapter_04",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Choose what to edit in the sprite list",
+  "summary": "Find what you want to edit in the sprite list, and open its code and assets.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I have more stars and more backdrops (the pictures on the stage) than before. Whose code am I looking at? The stars all have the same face.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Are you looking for a sprite by name, or for a stage backdrop?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "I want to open the code of a star sprite. I'd also like to see how that differs from a backdrop.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "In the sprite list you find what you want to edit and open its code and assets.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "sprite.list",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "In the ",
+            {
+              "span": {
+                "text": "sprite list",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " you find what you want to edit and open its ",
+            {
+              "span": {
+                "text": "code and assets",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "You can pin the list in place. Choose the Stage to open the backdrops and the global variables. A variable is a box for keeping a number or some text, and every sprite can use a global variable.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "If I know a sprite's name, how do I find it in the list?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Open the sprite list on the left and look for the practice sprite, \"Function practice\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "sprite.list",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Search for the name in the list on the left and click the sprite. The tabs and the icons on the left switch between its code, costumes, sounds and more.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "sprite.search",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#sprite-drawer"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/sprites/index.en.html#sprite-tabs"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/sprites/index.en.html#backdrop"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_04_entry",
+            "alt": "\"function\" is typed in the search box of the list on the left. Below it is the \"Function practice\" tile, and the tab on the right says \"Function practice\" too.",
+            "caption": "After searching by name: only the matching sprite is left, and clicking it puts its name on the tab in the middle",
+            "src": "assets/result_chapter_04_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll look for \"Function practice\" in the list and see if the name on the tab changes.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "If you can tell the Stage from the sprites when you choose, you're less likely to change the wrong one.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So choosing a sprite in the list is one thing, and choosing to edit its code, costumes or sounds is another.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/sprites/index.en.html#sprite-drawer"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/sprites/index.en.html#sprite-tabs"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/sprites/index.en.html#backdrop"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Choose what to edit in the sprite list",
+      "description": "Find what you want to edit in the sprite list, and open its code and assets.",
+      "src": "assets/diagram-chapter_04-0.gif",
+      "captions": [
+        "Search the list by name",
+        "Choose the sprite you want",
+        "Its code opens"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Sprite",
+      "description": "A character or thing that moves in a project. Each has its own costumes, sounds and code.",
+      "src": "assets/diagram-chapter_04-1.gif",
+      "captions": [
+        "What is a sprite?",
+        "A character or thing that moves in a project",
+        "Each has its own costumes, sounds and code"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Choose what to edit in the sprite list: what to do",
+      "description": "Search for \"Function practice\" on the left → Click its name → See costumes and sounds with the left icons",
+      "src": "assets/diagram-chapter_04-2.gif",
+      "captions": [
+        "Search for \"Function practice\" on the left",
+        "Click its name",
+        "See costumes and sounds with the left icons"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "I want its costume, but I get code?",
+      "description": "You choose the sprite and what to edit separately. Choose the sprite, then switch to costumes.",
+      "src": "assets/diagram-chapter_04-3.gif",
+      "captions": [
+        "I want its costume, but I get code?",
+        "You choose the sprite and what to edit separately",
+        "Choose the sprite, then switch to costumes"
+      ]
+    }
+  ]
+}

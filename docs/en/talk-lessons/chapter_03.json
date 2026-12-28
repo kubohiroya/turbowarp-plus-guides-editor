@@ -1,0 +1,449 @@
+{
+  "version": 1,
+  "id": "chapter_03",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Get to know the editor screen",
+  "summary": "Find the menus, the search box, the sprite list, the editor panels and more, and see what each one is for.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "The screen isn't laid out like Scratch. Where are the sprites and the settings?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Are you looking for the place to change your project's code, or for the display settings?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "The code first. I also want to tell where the language and the theme are set.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "There are two ways to arrange the panels (the screen layout): the Plus layout, and the Scratch layout, which is closer to Scratch. In the Plus layout, the menus and the search box are at the top, the sprite list (your project's sprites and the Stage) is on the left, and the editor panel is in the middle. The feature guide has a picture of the screen, too.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/editor-screen-annotated.svg",
+            "alt": "The screen in the Plus layout: the logo, the menus, the search box, the sprite list, the editor tabs, the block palette, the editor panel and the run view button."
+          },
+          "links": [
+            {
+              "label": "Enlarge the picture of the screen",
+              "url": "assets/editor-screen-annotated.svg"
+            },
+            {
+              "label": "Choose where panels appear in the \"Panels\" menu",
+              "url": "../../features/screen/index.en.html#panel-menu"
+            }
+          ],
+          "textRuns": [
+            "There are two ways to arrange the panels (the screen layout): the Plus layout, and the Scratch layout, which is closer to Scratch. In the Plus layout, the ",
+            {
+              "span": {
+                "text": "menus and the search box",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " are at the top, the ",
+            {
+              "span": {
+                "text": "sprite list",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " (your project's sprites and the Stage) is on the left, and the ",
+            {
+              "span": {
+                "text": "editor panel",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " is in the middle. The feature guide has a picture of the screen, too."
+          ],
+          "figure": {
+            "asset": "figure_chapter_03",
+            "alt": "The screen in the Plus layout: the logo, the menus, the search box, the sprite list, the editor tabs, the block palette, the editor panel and the run view button.",
+            "caption": "Get to know the editor screen",
+            "src": "assets/figure_chapter_03.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "The logo at the top left opens the language, the theme and the runtime settings. The editor panel in the middle is where you edit code, pictures and sounds. \"Open run view\" at the top right opens the run view, where your project runs.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.logo",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Where should I look first?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Start with the Plus layout. Compare the picture of the screen, in the feature guide or in this conversation, with the editor you're using.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Find \"File\", \"Edit\" and the search box in the top row. Then choose \"Function practice\" in the list on the left, and check that its name appears on a tab in the middle.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "sprite.list",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/screen/index.en.html#menu-bar"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/screen/index.en.html#plus-menu"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/screen/index.en.html#file-menu"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/screen/index.en.html#edit-menu"
+            },
+            {
+              "label": "Detailed steps 5",
+              "url": "../../features/screen/index.en.html#extension-controls"
+            },
+            {
+              "label": "Detailed steps 6",
+              "url": "../../features/screen/index.en.html#layout"
+            },
+            {
+              "label": "Where the pair button and the accounts are",
+              "url": "../../features/screen/index.en.html#pair-programming"
+            },
+            {
+              "label": "Start working in a pair on the same screen",
+              "url": "../../features/pair/index.en.html#start"
+            },
+            {
+              "label": "Choose an account to use on your own",
+              "url": "../../features/pair/index.en.html#accounts"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll open the settings from the logo at the top left. After I close them, I'll choose \"Function practice\" and look for the tab in the middle and the run view button at the top right.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": "editor.logo",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_03_try",
+            "alt": "In the menu that came out of the logo at the top left, \"Display settings\" is open, and to its right are \"Language\", \"Switch To Dark Mode\", \"Block Colors\" and \"Accent\".",
+            "caption": "After pressing the logo and opening \"Display settings\"",
+            "src": "assets/result_chapter_03_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "The Plus layout and the Scratch layout have things in different places. This unit explains the Plus layout.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "The menus at the top are for the project and the settings, the list on the left is for choosing a sprite or the Stage, and the tabs in the middle are for editing what I chose. ...It's much tidier than my desk.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/screen/index.en.html#menu-bar"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/screen/index.en.html#plus-menu"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/screen/index.en.html#file-menu"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/screen/index.en.html#edit-menu"
+            },
+            {
+              "label": "Detailed steps 5",
+              "url": "../../features/screen/index.en.html#extension-controls"
+            },
+            {
+              "label": "Detailed steps 6",
+              "url": "../../features/screen/index.en.html#layout"
+            },
+            {
+              "label": "Where the pair button and the accounts are",
+              "url": "../../features/screen/index.en.html#pair-programming"
+            },
+            {
+              "label": "Start working in a pair on the same screen",
+              "url": "../../features/pair/index.en.html#start"
+            },
+            {
+              "label": "Choose an account to use on your own",
+              "url": "../../features/pair/index.en.html#accounts"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Get to know the editor screen",
+      "description": "Find the menus, the search box, the sprite list, the editor panels and more, and see what each one is for.",
+      "src": "assets/diagram-chapter_03-0.gif",
+      "captions": [
+        "Work with the project in the menus at the top",
+        "Choose what to edit in the list on the left",
+        "Its code appears on a tab"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Editor tab",
+      "description": "A label for switching between open sprites. Its name tells you what you're editing.",
+      "src": "assets/diagram-chapter_03-1.gif",
+      "captions": [
+        "What is an editor tab?",
+        "A label for switching between open sprites",
+        "Its name tells you what you're editing"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Get to know the editor screen: what to do",
+      "description": "Find \"File\" and the search box at the top → Choose a sprite in the list on the left → Check the name on the tab that opens",
+      "src": "assets/diagram-chapter_03-2.gif",
+      "captions": [
+        "Find \"File\" and the search box at the top",
+        "Choose a sprite in the list on the left",
+        "Check the name on the tab that opens"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Whose code am I looking at?",
+      "description": "Each sprite has its own code. Match the list on the left with the tab name.",
+      "src": "assets/diagram-chapter_03-3.gif",
+      "captions": [
+        "Whose code am I looking at?",
+        "Each sprite has its own code",
+        "Match the list on the left with the tab name"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,406 @@
+{
+  "version": 1,
+  "id": "chapter_01",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Pura and Moko, and how the course works",
+  "summary": "Meet Pura and Moko, your guides, and learn how the course works and how to move through the conversations.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "Hi, I'm Moko. I want to try this editor, but where do I start?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "I'm Pura. I'll show you around the editor in this course. What do you want to know first, Moko: how the course works, or what the editor can do?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "How the course works, please. I want to read our conversations and try the editor myself along the way.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "plus-explain",
+          "actor": "pura",
+          "text": "TurboWarp Plus is an editor that opens Scratch projects just as they are and gives you more ways to work on them. Scratch is a tool for making projects by putting instruction pieces together.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "The course has 72 units. Each one goes through four scenes: \"Motivation\", \"What it does\", \"Try it\" and \"More\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "The course has 72 units. Each one goes through four scenes: \"",
+            {
+              "span": {
+                "text": "Motivation",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "\", \"",
+            {
+              "span": {
+                "text": "What it does",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "\", \"",
+            {
+              "span": {
+                "text": "Try it",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "\" and \"",
+            {
+              "span": {
+                "text": "More",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "\"."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "In \"Motivation\", Moko says what they want to do. In \"What it does\", I introduce the feature for it. In \"Try it\", you work in the editor yourself, and \"More\" sums up what to watch out for and how to check your work.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I move the conversation along? What do I press?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "This conversation is a kamishibai playing on the stage, the place where your project moves and appears. A kamishibai tells a story by showing pictures and lines in order. Click the stage to go on to the next line. The Space key pauses and plays, and the ← and → keys take you back and forward. In the unit 11 practices, → and ↓ are switched off, so click the stage to go on.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.stage",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "The \"Try it\" scene tells you where in the editor to work. Once you've read it, try it for real in the editor next to the stage. On the course index page you can read each unit's conversation, and the feature guide has the detailed steps. Each unit's project has a practice sprite (a character or thing that moves on the stage) along with Moko and me. The practice sprite is called \"Function practice\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "sprite.list",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/editor-guide/index.en.html#talk-lesson"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/screen/index.en.html#layout"
+            },
+            {
+              "label": "Choose the playback and the view when a project opens",
+              "url": "../../features/open/index.en.html#startup-playback"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll click the stage to go on to the next line. Then I'll try stopping with the Space key and going back one line with the ← key.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": "editor.stage",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Before you switch to your own project, save what you're working on. Reading the conversation doesn't finish the practice. In units with \"Practice ↗\", keep the conversation open while you practice, then come back and read the question. In the kamishibai too, pressing \"Continue the conversation →\" takes you to the next line.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "Read the conversation, try it yourself, check the result. I'll go in that order, starting with the next unit, \"Open a Scratch project\". If the ← key can take me back a line, I wish it could give me another go at yesterday's homework.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko, who now knows how the course works"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/editor-guide/index.en.html#talk-lesson"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/screen/index.en.html#layout"
+            },
+            {
+              "label": "Choose the playback and the view when a project opens",
+              "url": "../../features/open/index.en.html#startup-playback"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Pura and Moko, and how the course works",
+      "description": "Meet Pura and Moko, your guides, and learn how the course works and how to move through the conversations.",
+      "src": "assets/diagram-chapter_01-0.gif",
+      "captions": [
+        "Moko says what they want to do",
+        "Pura explains how to do it",
+        "Try it at your own pace"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Kamishibai",
+      "description": "A lesson told as a conversation on the stage. Go back and forward with the ← and → keys.",
+      "src": "assets/diagram-chapter_01-1.gif",
+      "captions": [
+        "What is a kamishibai?",
+        "A lesson told as a conversation on the stage",
+        "Go back and forward with the ← and → keys"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Pura and Moko, and how the course works: what to do",
+      "description": "Open the kamishibai of the unit → Click the stage to go on → Press Space to pause and play",
+      "src": "assets/diagram-chapter_01-2.gif",
+      "captions": [
+        "Open the kamishibai of the unit",
+        "Click the stage to go on",
+        "Press Space to pause and play"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "What if I missed a line?",
+      "description": "The ← key takes the kamishibai back. In the chat view, scroll up.",
+      "src": "assets/diagram-chapter_01-3.gif",
+      "captions": [
+        "What if I missed a line?",
+        "The ← key takes the kamishibai back",
+        "In the chat view, scroll up"
+      ]
+    }
+  ]
+}

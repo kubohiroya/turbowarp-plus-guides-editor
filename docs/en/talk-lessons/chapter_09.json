@@ -1,0 +1,381 @@
+{
+  "version": 1,
+  "id": "chapter_09",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Choose which block groups to show",
+  "summary": "For each sprite or the Stage, choose which block groups the palette shows.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I added more extensions, and now the tools I want are buried.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Do you want to remove extensions from the project, or hide the groups you don't use in the palette?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "I want to keep the extensions in the project and only tidy up the groups in the palette.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "For each thing you edit, you can choose the block groups the palette shows.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "For each thing you edit, you can choose the ",
+            {
+              "span": {
+                "text": "block groups",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " the palette shows."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "The \"Standard\" palette has a lock and can't be changed, so you make a new palette. Drag only the groups you use into it, and the palette changes right away.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Where do I choose which groups to show?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "First, choose \"Function practice\" and open the block palette.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "sprite.list",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Press ▼ at the end of the categories and choose \"Edit\". The \"Edit the block palette\" screen opens.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "palette.menu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/blocks/index.en.html#palette-groups"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_09_entry",
+            "alt": "A menu is open under the ▼ at the end of the palette, and \"Edit\" is outlined in red.",
+            "caption": "The menu under ▼: choose \"Edit\"",
+            "src": "assets/result_chapter_09_entry.svg"
+          }
+        },
+        {
+          "id": "build",
+          "actor": "pura",
+          "text": "Make a new palette with the \"+\" to the right of the \"Groups to use\" tabs. Then drag the groups you use in from \"Available groups\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_09_build",
+            "alt": "The \"Edit the block palette\" screen. \"Available groups\" is on the left, \"Groups to use\" in the middle and \"Block palette\" on the right. The \"+\" in the middle and the three groups that were added are outlined in red.",
+            "caption": "Events, Motion and Control added to the new \"Palette 2\": the same groups appear under \"Block palette\" on the right",
+            "src": "assets/result_chapter_09_build.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I pressed \"Done\", and only the groups I added are in the palette!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": "palette.categories",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_09_try",
+            "alt": "The palette above the code has only Events, Motion and Control.",
+            "caption": "After pressing \"Done\": the palette has only the groups you added",
+            "src": "assets/result_chapter_09_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "To get every group back, choose \"Standard\" under \"Switch the block palette\" in the ▼ menu. Hiding a group doesn't remove the blocks in your project or the extensions you added.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "palette.menu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_09_check",
+            "alt": "Next to \"Switch the block palette\" in the ▼ menu are \"Standard\" and \"Palette 2\", and \"Standard\" is outlined in red.",
+            "caption": "Choose \"Standard\" under \"Switch the block palette\" in the ▼ menu to get every group back",
+            "src": "assets/result_chapter_09_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So hiding a group doesn't delete the blocks I've already placed. I wish I could hide my homework like this.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/blocks/index.en.html#palette-groups"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Choose which block groups to show",
+      "description": "For each sprite or the Stage, choose which block groups the palette shows.",
+      "src": "assets/diagram-chapter_09-0.gif",
+      "captions": [
+        "Open the palette editor",
+        "Choose what to show, group by group",
+        "See only the blocks you need"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Block group",
+      "description": "A set of blocks you show or hide together. Hiding it leaves your project's code as it is.",
+      "src": "assets/diagram-chapter_09-1.gif",
+      "captions": [
+        "What is a block group?",
+        "A set of blocks you show or hide together",
+        "Hiding it leaves your project's code as it is"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Choose which block groups to show: what to do",
+      "description": "Press ▼ after the categories and choose \"Edit\" → Make a new palette with \"+\" → Drag in the groups you use",
+      "src": "assets/diagram-chapter_09-2.gif",
+      "captions": [
+        "Press ▼ after the categories and choose \"Edit\"",
+        "Make a new palette with \"+\"",
+        "Drag in the groups you use"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Can't find a block you know?",
+      "description": "Its group may be hidden. Switch to the \"Standard\" palette with ▼.",
+      "src": "assets/diagram-chapter_09-3.gif",
+      "captions": [
+        "Can't find a block you know?",
+        "Its group may be hidden",
+        "Switch to the \"Standard\" palette with ▼"
+      ]
+    }
+  ]
+}

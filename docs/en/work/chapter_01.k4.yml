@@ -1,0 +1,286 @@
+# Pura and Moko, and how the course works
+# Generated from the Japanese source story/lessons/chapter_01.k4.yml and story/locales/en/chapter_01.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Pura and Moko, and how the course works
+  summary: Meet Pura and Moko, your guides, and learn how the course works and how to move through the conversations.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: Hi, I'm Moko. I want to try this editor, but where do I start?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: "I'm Pura. I'll show you around the editor in this course. What do you want to know first, Moko: how the course works, or what the editor can do?"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: How the course works, please. I want to read our conversations and try the editor myself along the way.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: plus-explain
+        text: TurboWarp Plus is an editor that opens Scratch projects just as they are and gives you more ways to work on them. Scratch is a tool for making projects by putting instruction pieces together.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - 'The course has 72 units. Each one goes through four scenes: "'
+          - span:
+              text: Motivation
+              style: keyword
+          - '", "'
+          - span:
+              text: What it does
+              style: keyword
+          - '", "'
+          - span:
+              text: Try it
+              style: keyword
+          - '" and "'
+          - span:
+              text: More
+              style: keyword
+          - '".'
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: In "Motivation", Moko says what they want to do. In "What it does", I introduce the feature for it. In "Try it", you work in the editor yourself, and "More" sums up what to watch out for and how to check your work.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: How do I move the conversation along? What do I press?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: editor.stage
+        text: This conversation is a kamishibai playing on the stage, the place where your project moves and appears. A kamishibai tells a story by showing pictures and lines in order. Click the stage to go on to the next line. The Space key pauses and plays, and the ← and → keys take you back and forward. In the unit 11 practices, → and ↓ are switched off, so click the stage to go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point: sprite.list
+        text: The "Try it" scene tells you where in the editor to work. Once you've read it, try it for real in the editor next to the stage. On the course index page you can read each unit's conversation, and the feature guide has the detailed steps. Each unit's project has a practice sprite (a character or thing that moves on the stage) along with Moko and me. The practice sprite is called "Function practice".
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point: editor.stage
+        text: I'll click the stage to go on to the next line. Then I'll try stopping with the Space key and going back one line with the ← key.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        point: editor.fileMenu
+        text: Before you switch to your own project, save what you're working on. Reading the conversation doesn't finish the practice. In units with "Practice ↗", keep the conversation open while you practice, then come back and read the question. In the kamishibai too, pressing "Continue the conversation →" takes you to the next line.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        text: Read the conversation, try it yourself, check the result. I'll go in that order, starting with the next unit, "Open a Scratch project". If the ← key can take me back a line, I wish it could give me another go at yesterday's homework.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

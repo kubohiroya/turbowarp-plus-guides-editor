@@ -1,0 +1,65 @@
+# 「編集パネルを分割して見比べる」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: 編集パネルを分割して見比べる
+  en: Split the editor panel and compare
+- ja: 編集パネルを分割し、複数のコードや素材を並べて確認できます。
+  en: Split the editor panel to look at several pieces of code or assets side by side.
+lines:
+  want:
+    ja: 関数（ブロックをまとめて名前を付けた自作ブロック）の呼び出しと定義（関数の中身を書いた部分）を、何度も往復しているよ。
+    en: I keep going back and forth between where I call a function (my own block, made by giving a group of blocks a name) and its definition (the part that says what the function does).
+  clarify:
+    ja: 並べて見たいのは、同じ関数の呼び出しと定義かな？
+    en: Do you want the call and the definition of the same function side by side?
+  answer:
+    ja: そう。呼び出しと定義を同時に見ながら、引数（関数に渡す値を入れる欄）の意味を確かめたい。
+    en: Yes. I want to see both at once and check what the arguments mean (the slots for the values I pass to the function).
+  capability:
+    ja: 編集パネルを分割して、複数のコードや素材を並べて確かめられるよ。
+    en:
+    - span:
+        text: Split the editor panel
+        style: keyword
+    - ' to check several pieces of code or assets side by side.'
+    figure:
+      alt:
+        ja: 編集パネルを分割して見比べる：編集パネルを分割 → 一方：コード → もう一方：素材
+        en: 'Split the editor panel and compare: split the editor panel → one side, code → other side, assets'
+      caption:
+        ja: 編集パネルを分割して見比べる
+        en: Split the editor panel and compare
+  example:
+    ja: 片方でコード、もう片方で素材を見ることもできるよ。作品に記録した配置は、次に開くときに戻せる。
+    en: You can have code on one side and assets on the other. The layout is recorded in the project, so it can come back the next time you open it.
+  how:
+    ja: 左右にコードを並べるには、どうすればいい？
+    en: How do I put code on the left and on the right?
+  prepare:
+    ja: 「関数練習」のコードを開いて、編集パネルのレイアウトを探そう。
+    en: Open the code of "Function practice" and look for the editor panel layout button.
+  entry:
+    ja: 編集パネル右上の「編集パネルのレイアウト」から、「パネルを横に分割」か「パネルを縦に分割」を選ぼう。同じスプライトの編集画面が、右か下にもう1つ開くよ。
+    en: From "Editor panel layout" at the top right of the editor panel, choose "Split right" or "Split below". A second editor for the same sprite opens to the right or below.
+    figure:
+      alt:
+        ja: 「パネルを横に分割」と「パネルを縦に分割」が赤い枠で囲まれている。
+        en: '"Split right" and "Split below" are outlined in red.'
+      caption:
+        ja: 右上の「編集パネルのレイアウト」のメニュー
+        en: The "Editor panel layout" menu at the top right
+  try:
+    ja: 横に分割して、一方に「星を並べる」の呼び出し、もう一方に定義を表示してみるね。二つの場所を読み比べよう。
+    en: I'll split it to the right and show the "line up stars" call on one side and the definition on the other. Then I'll read the two together.
+    figure:
+      alt:
+        ja: 同じスプライトの画面が左右に二つ並び、左の「星を並べる」の呼び出しと右の定義が赤い枠で囲まれている。
+        en: Two views of the same sprite are side by side. The "line up stars" call on the left and the definition on the right are outlined in red.
+      caption:
+        ja: 横に分割した後：左に呼び出し、右に定義を出して見比べる
+        en: 'After splitting to the right: compare the call on the left with the definition on the right'
+  check:
+    ja: 大きな作業では、編集パネルや一覧を別ウィンドウに出すこともできるよ。使える配置はホスト（Web版のブラウザーやパソコンに入れて使うアプリなど、エディターを動かしている環境）によって違うんだ。
+    en: For bigger jobs, you can move editor panels and lists to separate windows. Which layouts you can use depends on the host, the environment that runs the editor, such as a browser for the web version or an app installed on a computer.
+  review:
+    ja: 左右で別々の場所を選べるから、関数の呼び出しと定義を見比べられるね。二つ並べると、間違い探しみたいで楽しいね。
+    en: Each side can show a different place, so I can compare the call with the definition. With the two next to each other, it's fun, like a spot-the-difference puzzle.

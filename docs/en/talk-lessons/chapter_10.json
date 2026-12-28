@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "id": "chapter_10",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Enter long lines and numbers",
+  "summary": "You can put long text and numbers in the arguments of blocks.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I wrote a long line for a speech bubble, and now the block is hard to read.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Do you want to edit a long line while you read it? Do you want to try entering numbers, too?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Both. First, I want to tell the box I type in from the value that's saved.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can put long text or numbers in a block's arguments.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can put long text or numbers in a block's ",
+            {
+              "span": {
+                "text": "arguments",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "Even if a block shows a shortened text, the value stays whole. In a box for numbers only, full-width digits, the wide kind used in Japanese typing, are changed to ordinary ones.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I use the box for long text and the box for numbers?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Open the code of \"Function practice\". Find a box for a string (a run of characters) and a box for a number.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Click a long text argument and \"Edit text\" opens. From a short text box, press Shift+Enter to start a new line and keep writing.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/blocks/index.en.html#argument-text"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/blocks/index.en.html#palette"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_10_entry",
+            "alt": "The \"Edit text\" screen has two lines in its box: \"My favorite foods\" and \"Curry\".",
+            "caption": "After pressing Shift+Enter in a text box: write the rest in the big \"Edit text\" box",
+            "src": "assets/result_chapter_10_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll put a \"say\" block in the practice copy and type something long. I'll change the count in \"line up stars\" too, and compare the values I typed with what I see. If I typed my whole \"List of my favorite foods\", the sun would go down.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "blocks_block_chapter_10_inputs",
+            "alt": "The \"when g key pressed\" script. After x is set to -160 and y to 0, \"line up stars 5 60\" is outlined in red. The number boxes are 5 for the count and 60 for the gap.",
+            "caption": "The count and the gap of \"line up stars\" are number boxes (outlined in red)",
+            "src": "assets/blocks_block_chapter_10_inputs.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Tidying up digits is something only number boxes do. After you change the practice block, check that the count you typed is still in the code. Moving the conversation along doesn't check whether what you typed is right.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So long text keeps its value even when the block shows less of it, and in a number box I just check the digits.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/blocks/index.en.html#argument-text"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/blocks/index.en.html#palette"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Enter long lines and numbers",
+      "description": "You can put long text and numbers in the arguments of blocks.",
+      "src": "assets/diagram-chapter_10-0.gif",
+      "captions": [
+        "A block has boxes for passing values",
+        "Text changes what is said",
+        "A number changes how many stars line up"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Argument",
+      "description": "A value you pass to a block, like text or a number. You can pass a count to \"line up stars\".",
+      "src": "assets/diagram-chapter_10-1.gif",
+      "captions": [
+        "What is an argument?",
+        "A value you pass to a block, like text or a number",
+        "You can pass a count to \"line up stars\""
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Enter long lines and numbers: what to do",
+      "description": "Click the box with the long line → Change the text in \"Edit text\" → Change the count in \"line up stars\", too",
+      "src": "assets/diagram-chapter_10-2.gif",
+      "captions": [
+        "Click the box with the long line",
+        "Change the text in \"Edit text\"",
+        "Change the count in \"line up stars\", too"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "How do I add a line in a short box?",
+      "description": "You can turn it into long text at any point. Press Shift and Enter together.",
+      "src": "assets/diagram-chapter_10-3.gif",
+      "captions": [
+        "How do I add a line in a short box?",
+        "You can turn it into long text at any point",
+        "Press Shift and Enter together"
+      ]
+    }
+  ]
+}
