@@ -1,0 +1,291 @@
+# Guide people with Editor Guide blocks
+# Generated from the Japanese source story/lessons/chapter_54.k4.yml and story/locales/en/chapter_54.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Guide people with Editor Guide blocks
+  summary: Set a place and the action to wait for with the Guide blocks, and carry on depending on the result.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I want my own project to be able to say "Change this part"!
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Do you want to wait for a change in the code? Or check that the answer is right, too?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: First I just want to wait until the code changes. Checking the answer is something separate, isn't it?
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "With the "
+          - span:
+              text: '"Plus Editor Guide"'
+              style: keyword
+          - " blocks, you can set the place to show and "
+          - span:
+              text: the action to wait for
+              style: keyword
+          - ", and carry on depending on the result."
+        figure:
+          asset: figure_chapter_54
+          alt: "Guide people with Editor Guide blocks: set the place to show → wait for the action you need → go on depending on the result"
+          caption: Guide people with Editor Guide blocks
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: Being told that something changed isn't the same as knowing the answer is right. Prepare a way to go on and a way to try again, depending on the result.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: How do I set the place, and what has to happen before it goes on?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: palette.guide
+        text: In a practice copy, check that you can use the "Plus Editor Guide" category.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point: code.workspace
+        text: In a "Plus Editor Guide" block, set the name of the place to show (the target) and the action to wait for. To wait for a change in the code, use code.workspace (the code area) as the target and event:workspace.changed as the action. You choose the target from a fixed set of names. The list of names is in the feature guide, on the page "Guide editor actions with a sprite".
+        figure:
+          asset: result_chapter_54_entry
+          alt: The small palette of "Plus Editor Guide", with its purple guide blocks.
+          caption: 'The "Plus Editor Guide" blocks: choose the name of the place and the action to wait for'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        point:
+          block: call
+          input: count
+        text: I'll put a "Plus Editor Guide" block in a practice sprite, and set the target and the action the same way. Then I'll run the guide block, change a value in a practice block, and see whether the guide closes.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        text: "Handle the result of the guide by its three values: completed (the action happened), cancelled (it was closed partway) and unavailable (the place can't be used). Go on only when it's completed. You can show a button for the next lesson, too, but pressing it doesn't mean the task is done. When you stop or switch the project, the guide goes away."
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        text: An action happening and a right answer are two different things, so I guide people differently depending on the result. Now it's my turn to be the guide. You may call me "Professor Moko".
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_54_entry:
+    kind: image
+    file: figures/results/chapter_54-entry.svg
+    delivery: embedded
+  figure_chapter_54:
+    kind: image
+    file: figures/chapter-54.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

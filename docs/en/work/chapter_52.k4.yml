@@ -1,0 +1,287 @@
+# Publish a release of your project
+# Generated from the Japanese source story/lessons/chapter_52.k4.yml and story/locales/en/chapter_52.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Publish a release of your project
+  summary: Decide which commit to share, and publish the project files with a version name and notes on what changed.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: My team can see the latest version. But which version do I give to players?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Up to which change should the version for players go?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: The version where I checked that six stars appear. I want to add a version name and say what changed, too.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "You can decide "
+          - span:
+              text: which commit to share
+              style: keyword
+          - ", and publish the project files with a "
+          - span:
+              text: version name
+              style: keyword
+          - " and notes on what changed."
+        figure:
+          asset: figure_chapter_52
+          alt: "Publish a release of your project: choose the commit to publish → add a version name and notes on what changed → share the project files"
+          caption: Publish a release of your project
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: With a version name, the people who get it can tell it from earlier versions. Say how to play as well (which keys or buttons to use), and even people new to it won't get lost.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: Once I've decided which version to give players, what do I get ready?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        text: A release means choosing a version to share, and publishing it with a version name and notes on what changed. You don't have to publish anything now. Start by thinking about the commit, the version name, the project files, the notes and how to play.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        text: When you've decided on the version, check that the SB3 or HTML made from that commit works the way you expect.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        text: "\"Six Stars Deluxe: Ultimate Edition\"... too long, I guess. I'll think of a short note for \"the version with six stars\", and what format to share it in."
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        point: editor.fileMenu
+        text: For example, the version name could be "v1.1.0", the note "Changed the number of stars from 5 to 6", and how to play "Press the g key to line up stars". Open GitHub Releases from "File" → "Export and Publish" → "Releases…", and add the HTML for players and the SB3 for editing.
+        figure:
+          asset: result_chapter_52_check
+          alt: At the top, "Releases…" under "Export and Publish" in the File menu. Below it, the "Release" window.
+          caption: The window "Releases…" opens
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        text: I make sure the version name and the notes show which commit I shared.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_52_check:
+    kind: image
+    file: figures/results/chapter_52-check.svg
+    delivery: embedded
+  figure_chapter_52:
+    kind: image
+    file: figures/chapter-52.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

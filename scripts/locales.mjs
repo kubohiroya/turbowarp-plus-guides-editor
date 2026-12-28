@@ -42,7 +42,7 @@ export async function buildLocale(locale, {draft = false} = {}) {
     const output = path.join(docs, locale), talk = path.join(output, 'talk-lessons'), folder = path.join(root, 'story/locales', locale);
     const read = async file => YAML.parse(await text(path.join(folder, 'practice', file + '.yml')), {uniqueKeys: true});
     const {course, lessons: source} = await readCourse(root), t = translator(locale);
-    await Promise.all(['work', 'talk-lessons/assets'].map(name => mkdir(path.join(output, name), {recursive: true})));
+    await Promise.all(['work', 'talk-lessons/assets', 'programming'].map(name => mkdir(path.join(output, name), {recursive: true})));
 
     // 文字の入った絵。会話で使う絵は、台本と同じ置き方で story/locales/<言語>/figures に作る。
     const drawings = await read('drawings');
@@ -97,6 +97,7 @@ export async function buildLocale(locale, {draft = false} = {}) {
     for (const [i, {entry, document, manifest}] of lessons.entries()) {
         const before = source[i].manifest, last = manifest.sections.find(s => s.id === 'practice').steps.at(-1).text;
         add(before.sections.find(s => s.id === 'practice').steps.at(-1).text, last);
+        add(before.title, document.variables.title);
         same(entry.id, 'check', assessments[entry.id]);
         for (const name of ['task', 'record']) same(entry.id, name, transfer[entry.id]?.[name]);
         const fill = (template, {title, summary}) => template.replace(/\{(\w+)\}/g, (_, key) => ({number: String(number(i)), title: escape(title), summary: escape(summary)})[key]);
@@ -131,6 +132,10 @@ export async function buildLocale(locale, {draft = false} = {}) {
         };
         const absolute = url => {
             const plainUrl = url.replaceAll('&amp;', '&');
+            // 英語版のある別の講座と機能ガイドは、英語のページへ。
+            if (plainUrl === site + 'features/') return {url: url + 'index.en.html'};
+            const other = /^(https:\/\/kubohiroya\.github\.io\/turbowarp-plus-guides-(?:state-design|functions|debugging)\/)talk-lessons\/$/.exec(plainUrl);
+            if (other) return {url: `${other[1]}${locale}/`};
             if (!plainUrl.includes('/turbowarp-plus-editor/editor.html?')) return {url};
             const link = new URL(plainUrl);
             for (const name of ['project_url', 'twPlusLesson']) {
@@ -161,19 +166,19 @@ export async function buildLocale(locale, {draft = false} = {}) {
         if (hasJapanese(rest)) problems.push(`${page}: Japanese left: ${rest.match(/[^\n<>"]*[\u3000-\u9fff\uff01-\uff60][^\n<>"]*/g).slice(0, 5).join(' / ')}`);
         return html;
     };
-    const next = source[lessons.length];
+    const next = source[lessons.length], diagramPages = ['index.html', 'talk-lessons/index.html'];
     for (const page of localePages) {
         let html = original[page];
         // 共通の案内は最後に英語で付け直す。図解の目次は訳した図解から作る。
         html = html.replace(/<div role="navigation" aria-label="[^"]*" data-guide-up[^>]*>.*?<\/div>/gs, '')
             .replace(/<turbowarp-plus-header family-only.*?<\/turbowarp-plus-header><script type="module" data-guide-family[^>]*><\/script>/gs, '').replace(/<p data-language[^>]*>.*?<\/p>/g, '');
         const cut = (pattern, value) => { assert.match(html, pattern, `${page}: ${pattern}`); html = html.replace(pattern, value); };
-        cut(/<link rel="stylesheet" href="[^"]*diagram-index\.css">\s*<section id="diagram-index"[\s\S]*?<\/section>\s*<script defer src="[^"]*diagram-index\.js"><\/script>/,
+        if (diagramPages.includes(page)) cut(/<link rel="stylesheet" href="[^"]*diagram-index\.css">\s*<section id="diagram-index"[\s\S]*?<\/section>\s*<script defer src="[^"]*diagram-index\.js"><\/script>/,
             () => (whole ? '' : `<p>${escape(pages.progress.replace('{last}', number(lessons.length - 1)))} <a href="${page === 'index.html' ? '' : '../'}talk-lessons/index.html" data-japanese>${escape(pages.others.replace('{next}', number(lessons.length)))}</a></p>`) +
                 '\u0001');
         // 機能ガイドの英語版へは、訳した案内のリンクでつながる。
         html = html.replace(/ <a href="features\/index\.en\.html" lang="en"[^>]*>[^<]*<\/a>/, '');
-        if (page !== 'index.html') {
+        if (page === 'talk-lessons/index.html') {
             for (const [i, {entry}] of source.entries()) {
                 const id = chapter(number(i)), article = new RegExp(`<article id="${id}">[\\s\\S]*?</article>\\n?`), item = new RegExp(`<li><a href="#${id}">[\\s\\S]*?</li>`);
                 if (i >= lessons.length) { cut(article, ''); cut(item, ''); continue; }

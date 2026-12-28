@@ -97,12 +97,12 @@ npm run build
 
 ## 英語版
 
-[英語版を開く](https://kubohiroya.github.io/turbowarp-plus-guides-editor/en/)（いまは第1〜49単元）
+[英語版を開く](https://kubohiroya.github.io/turbowarp-plus-guides-editor/en/)（全72単元と共通ページ）
 
-英語版は、日本語の正本に `story/locales/en/` の訳を当てて `npm run build` の最後に作ります（英語版だけなら `npm run build:locales`）。`docs/en/` を直接編集しません。英語版のないページへのリンクは日本語版を開き、「(in Japanese)」と付きます。
+英語版は、日本語の正本に `story/locales/en/` の訳を当てて `npm run build` の最後に作ります（英語版だけなら `npm run build:locales`）。`docs/en/` を直接編集しません。英語版のないページへのリンクは日本語版を開き、「(in Japanese)」と付きます。40分のプログラミング教材（`programming/`）の作品は、日英とも `python3 scripts/build-stars.py` で作ります。
 
 - `<単元ID>.yml`: 会話の訳。単元のファイルを講座の順に足すと、その単元が英語版に加わります。`common.yml` は全単元で共通の訳、`course.yml` は講座名と用語索引。
-- `practice/`: `pages.yml` は講座トップと会話のページ、`checks.yml` は確認課題と応用課題、`diagrams.yml` は動く図解、`drawings.yml` は文字の入った絵、`sprites.yml` は練習用スプライト、`figures.yml` は操作後の図を作るときの画面の言葉。
+- `practice/`: `pages.yml` は講座トップと会話のページ、練習環境・確認票、学習の道しるべ、プログラミング教材のページ、`checks.yml` は確認課題と応用課題、`diagrams.yml` は動く図解、`drawings.yml` は文字の入った絵、`sprites.yml` は練習用スプライト、`figures.yml` は操作後の図を作るときの画面の言葉。
 - `figures/`: 操作後の図とブロックの図は `npm run figures:screens -- --locale=en` と `npm run figures:blocks -- --locale=en` で、英語のエディターと英語の作品から作ります。文字の入った絵はビルドが作ります。
 - `assets/editor-screen-annotated.svg`: 英語の画面の写真に、部品の名前を付けた図。画面が変わったら日本語版と一緒に作り直します。
 - `diagram-frames.json`: 動く図解の英語版の記録。訳を直したら `npm run build:diagrams:locales` で作り直します。

@@ -1,0 +1,65 @@
+# 「作品のリリース版を公開する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: 作品のリリース版を公開する
+  en: Publish a release of your project
+- ja: 配布するコミットを決め、版名・変更説明と作品ファイルを公開できます。
+  en: Decide which commit to share, and publish the project files with a version name and notes on what changed.
+- ja: 作品を紹介する動画やGIFを録画する
+  en: Record a video or GIF that shows your project
+lines:
+  want:
+    ja: チームには最新版が見えるけど、遊ぶ人に配る版はどれ？
+    en: My team can see the latest version. But which version do I give to players?
+  clarify:
+    ja: 遊ぶ人に配りたいのは、どの変更までを含む版かな？
+    en: Up to which change should the version for players go?
+  answer:
+    ja: 星が6個出ることを確認した版だよ。版の名前と変更の説明も添えたい。
+    en: The version where I checked that six stars appear. I want to add a version name and say what changed, too.
+  capability:
+    ja: 配布するコミットを決めて、版名や変更の説明と一緒に作品ファイルを公開できるよ。
+    en:
+    - 'You can decide '
+    - span:
+        text: which commit to share
+        style: keyword
+    - ', and publish the project files with a '
+    - span:
+        text: version name
+        style: keyword
+    - ' and notes on what changed.'
+    figure:
+      alt:
+        ja: 作品のリリース版を公開する：公開するコミットを選ぶ → 版名・変更説明を付ける → 作品ファイルを配る
+        en: 'Publish a release of your project: choose the commit to publish → add a version name and notes on what changed → share the project files'
+      caption:
+        ja: 作品のリリース版を公開する
+        en: Publish a release of your project
+  example:
+    ja: 版名があると、受け取った人は以前の版と区別できるんだ。遊び方（どのキーやボタンで動かすか）も添えると、初めての人も迷わないよ。
+    en: With a version name, the people who get it can tell it from earlier versions. Say how to play as well (which keys or buttons to use), and even people new to it won't get lost.
+  how:
+    ja: 遊ぶ人に渡す版を決めたら、何を用意するの？
+    en: Once I've decided which version to give players, what do I get ready?
+  prepare:
+    ja: リリースは、配布する版を決めて、版名や変更説明と一緒に公開することだよ。公開せずに、配布するコミット、版名、作品ファイル、変更説明、遊び方を考えることから始めよう。
+    en: A release means choosing a version to share, and publishing it with a version name and notes on what changed. You don't have to publish anything now. Start by thinking about the commit, the version name, the project files, the notes and how to play.
+  entry:
+    ja: 渡す版を決めたら、そのコミットのSB3やHTMLが期待どおりに動くか確かめよう。
+    en: When you've decided on the version, check that the SB3 or HTML made from that commit works the way you expect.
+  try:
+    ja: 『星6個デラックス・究極版』……は長すぎるか。「星が6個に増えた版」につける短い変更説明と配布形式を考えてみるね。
+    en: '"Six Stars Deluxe: Ultimate Edition"... too long, I guess. I''ll think of a short note for "the version with six stars", and what format to share it in.'
+  check:
+    ja: たとえば版名は「v1.1.0」、説明は「星の数を5→6に変更」、遊び方は「gキーで星が並ぶ」にできるね。「ファイル」→「書き出し・公開」→「リリース…」からGitHub Releasesを開いて、遊ぶ人向けのHTMLや編集用のSB3を添えよう。
+    en: For example, the version name could be "v1.1.0", the note "Changed the number of stars from 5 to 6", and how to play "Press the g key to line up stars". Open GitHub Releases from "File" → "Export and Publish" → "Releases…", and add the HTML for players and the SB3 for editing.
+    figure:
+      alt:
+        ja: 上はファイルメニューの「書き出し・公開」の中の「リリース…」、下は「リリース」の画面。
+        en: At the top, "Releases…" under "Export and Publish" in the File menu. Below it, the "Release" window.
+      caption:
+        ja: 「リリース…」を開いた画面
+        en: The window "Releases…" opens
+  review:
+    ja: どのコミットを配ったか、版名と変更説明から分かるようにするんだね。
+    en: I make sure the version name and the notes show which commit I shared.

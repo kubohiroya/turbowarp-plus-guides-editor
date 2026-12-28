@@ -1,0 +1,395 @@
+{
+  "version": 1,
+  "id": "chapter_54",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Guide people with Editor Guide blocks",
+  "summary": "Set a place and the action to wait for with the Guide blocks, and carry on depending on the result.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I want my own project to be able to say \"Change this part\"!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Do you want to wait for a change in the code? Or check that the answer is right, too?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "First I just want to wait until the code changes. Checking the answer is something separate, isn't it?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "With the \"Plus Editor Guide\" blocks, you can set the place to show and the action to wait for, and carry on depending on the result.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "With the ",
+            {
+              "span": {
+                "text": "\"Plus Editor Guide\"",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " blocks, you can set the place to show and ",
+            {
+              "span": {
+                "text": "the action to wait for",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", and carry on depending on the result."
+          ],
+          "figure": {
+            "asset": "figure_chapter_54",
+            "alt": "Guide people with Editor Guide blocks: set the place to show → wait for the action you need → go on depending on the result",
+            "caption": "Guide people with Editor Guide blocks",
+            "src": "assets/figure_chapter_54.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "Being told that something changed isn't the same as knowing the answer is right. Prepare a way to go on and a way to try again, depending on the result.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I set the place, and what has to happen before it goes on?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "In a practice copy, check that you can use the \"Plus Editor Guide\" category.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "palette.guide",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "In a \"Plus Editor Guide\" block, set the name of the place to show (the target) and the action to wait for. To wait for a change in the code, use code.workspace (the code area) as the target and event:workspace.changed as the action. You choose the target from a fixed set of names. The list of names is in the feature guide, on the page \"Guide editor actions with a sprite\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/editor-guide/index.en.html#targets"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/editor-guide/index.en.html#blocks"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/editor-guide/index.en.html#results"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/editor-guide/index.en.html#editing"
+            },
+            {
+              "label": "Detailed steps 5",
+              "url": "../../features/editor-guide/index.en.html#next-lesson"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_54_entry",
+            "alt": "The small palette of \"Plus Editor Guide\", with its purple guide blocks.",
+            "caption": "The \"Plus Editor Guide\" blocks: choose the name of the place and the action to wait for",
+            "src": "assets/result_chapter_54_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I'll put a \"Plus Editor Guide\" block in a practice sprite, and set the target and the action the same way. Then I'll run the guide block, change a value in a practice block, and see whether the guide closes.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Handle the result of the guide by its three values: completed (the action happened), cancelled (it was closed partway) and unavailable (the place can't be used). Go on only when it's completed. You can show a button for the next lesson, too, but pressing it doesn't mean the task is done. When you stop or switch the project, the guide goes away.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "An action happening and a right answer are two different things, so I guide people differently depending on the result. Now it's my turn to be the guide. You may call me \"Professor Moko\".",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/editor-guide/index.en.html#targets"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/editor-guide/index.en.html#blocks"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/editor-guide/index.en.html#results"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/editor-guide/index.en.html#editing"
+            },
+            {
+              "label": "Detailed steps 5",
+              "url": "../../features/editor-guide/index.en.html#next-lesson"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Guide people with Editor Guide blocks",
+      "description": "Set a place and the action to wait for with the Guide blocks, and carry on depending on the result.",
+      "src": "assets/diagram-chapter_54-0.gif",
+      "captions": [
+        "Decide where the guide appears",
+        "The user does something there",
+        "It notices the action and goes on"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Action wait",
+      "description": "Waiting until a set action happens. Just reading doesn't count as doing it.",
+      "src": "assets/diagram-chapter_54-1.gif",
+      "captions": [
+        "What is waiting for an action?",
+        "Waiting until a set action happens",
+        "Just reading doesn't count as doing it"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Guide people with Editor Guide blocks: what to do",
+      "description": "Place a \"Plus Editor Guide\" block → Set the target to code.workspace → Set action to event:workspace.changed",
+      "src": "assets/diagram-chapter_54-2.gif",
+      "captions": [
+        "Place a \"Plus Editor Guide\" block",
+        "Set the target to code.workspace",
+        "Set action to event:workspace.changed"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Read it all, but it's not finished?",
+      "description": "It's waiting for the code to change. Edit a practice block where it points.",
+      "src": "assets/diagram-chapter_54-3.gif",
+      "captions": [
+        "Read it all, but it's not finished?",
+        "It's waiting for the code to change",
+        "Edit a practice block where it points"
+      ]
+    }
+  ]
+}

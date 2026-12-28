@@ -1,0 +1,391 @@
+{
+  "version": 1,
+  "id": "chapter_50",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Ask for a review of your change with a PR",
+  "summary": "Show what you changed and the result you checked in a PR, and get a review of the diff.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "If I only say \"I'm done!\", nobody knows what I want them to look at.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "You want them to check the part you changed, and what else? What should happen when it runs?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "I want them to check that six stars appear, and that the clones of the star (copies made while it runs) disappear afterwards.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "With a PR, you can show what you changed and the result you checked, and get a review of the diff.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "With a ",
+            {
+              "span": {
+                "text": "PR",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", you can show what you changed and the result you checked, and get a ",
+            {
+              "span": {
+                "text": "review",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " of the diff."
+          ],
+          "figure": {
+            "asset": "figure_chapter_50",
+            "alt": "Ask for a review of your change with a PR: the PR proposes a change → review the diff and how it works → ask for fixes if needed",
+            "caption": "Ask for a review of your change with a PR",
+            "src": "assets/figure_chapter_50.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "The reviewer reads the diff and the check results (from checks that run automatically on GitHub), and opens the SB3 to try it if they need to. Sending a review is one thing, and merging the change (taking the changes on one branch into another) is another.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Make a link that opens the block you want reviewed",
+              "url": "../../features/open/index.en.html#focus-link"
+            }
+          ]
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "What should I write in a PR to make it easy to check?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "This unit uses the example of changing the number of stars from 5 to 6. You can think up the request without signing in.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "In the PR, write the code you changed, what you did to check it, and the result you expect. Before you send it, check the repository, the branch that takes in the change (often main), and your permissions, too.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/github/index.en.html#pull-request"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/git/index.en.html#pull-request-review"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/git/index.en.html#send-review"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/github/index.en.html#check-project"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "For the change to the number of stars, I'll add one thing I want the reviewer to check.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "For example, \"Six stars appear each time, and the clones disappear at the end\". That makes your request easy to check.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Share the settings for recording a check in a link",
+              "url": "../../features/stage/index.en.html#record-link"
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So I tell them what I changed, how I tried it, and what result to look for. If they praise me, I'll take a photo before we merge.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/github/index.en.html#pull-request"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/git/index.en.html#pull-request-review"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/git/index.en.html#send-review"
+            },
+            {
+              "label": "Detailed steps 4",
+              "url": "../../features/github/index.en.html#check-project"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Ask for a review of your change with a PR",
+      "description": "Show what you changed and the result you checked in a PR, and get a review of the diff.",
+      "src": "assets/diagram-chapter_50-0.gif",
+      "captions": [
+        "Share the branch you worked on",
+        "Explain the change you want taken in",
+        "Have others look at the diff and try it"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Pull request",
+      "description": "A way to ask for a check and a merge. A PR lets you talk while seeing the diff.",
+      "src": "assets/diagram-chapter_50-1.gif",
+      "captions": [
+        "What is a pull request?",
+        "A way to ask for a check and a merge",
+        "A PR lets you talk while seeing the diff"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Ask for a review of your change with a PR: what to do",
+      "description": "Check the branch it's from and goes into → Write what changed and what you tried → Add the result you expect, and open the PR",
+      "src": "assets/diagram-chapter_50-2.gif",
+      "captions": [
+        "Check the branch it's from and goes into",
+        "Write what changed and what you tried",
+        "Add the result you expect, and open the PR"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "What do I write to ask for a check?",
+      "description": "Steps and results make it easy to try. Try \"Six stars line up with the G key\".",
+      "src": "assets/diagram-chapter_50-3.gif",
+      "captions": [
+        "What do I write to ask for a check?",
+        "Steps and results make it easy to try",
+        "Try \"Six stars line up with the G key\""
+      ]
+    }
+  ]
+}

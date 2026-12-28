@@ -1,0 +1,369 @@
+{
+  "version": 1,
+  "id": "chapter_56",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Find features in the feature directory and the addon settings",
+  "summary": "Look up features that suit your purpose, and what they need, in the feature directory and the addon settings.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "There must be features I don't know yet. How do I find the ones that suit me?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "What do you want to improve in your next project? How fast you make it? How you check that it works?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "First I want to choose one feature that helps me check things, and try it in my own project.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "In the feature directory and the addon settings, you can look up features that suit your purpose, and what you need to use them.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "In the ",
+            {
+              "span": {
+                "text": "feature directory",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " and the ",
+            {
+              "span": {
+                "text": "addon settings",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", you can look up features that suit your purpose, and what you need to use them."
+          ]
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "Built-in features, addons from TurboWarp, and extensions that a project adds are opened in different places, and need different things.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I find features that help with checking, by name or by what they do?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Think of one thing that gave you trouble and that you want to fix in your next project. Then open the feature directory or the addon settings.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "tutorial.references",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Open the \"TurboWarp Plus\" menu from the logo at the top left. In \"Addons\", search by name or by what you want to do, and read the description and the settings.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.logo",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/screen/index.en.html#plus-menu"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/feature-map/index.en.html#addons"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/feature-map/index.en.html#catalog"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_56_entry",
+            "alt": "\"Search\" is typed in the search box of the addons screen, and the addons that match are listed.",
+            "caption": "The \"Addons\" screen: type what you want to do in the search box at the top",
+            "src": "assets/result_chapter_56_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "From the \"Feature directory and availability\" page of the feature guide, I'll choose just one feature to try in my next project.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Take one thing you tried in Star Collecting back to your own project. You can always come back here from the contents.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "Built-in features, addons and extensions are opened in different places and need different things. I'll choose what suits my purpose. That's all 72 units! I'll probably forget half of it by tomorrow... but there's a directory, so I'm fine.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/screen/index.en.html#plus-menu"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/feature-map/index.en.html#addons"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/feature-map/index.en.html#catalog"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Find features in the feature directory and the addon settings",
+      "description": "Look up features that suit your purpose, and what they need, in the feature directory and the addon settings.",
+      "src": "assets/diagram-chapter_56-0.gif",
+      "captions": [
+        "Put your problem into words",
+        "Look for a feature that fits",
+        "Try one at a time to see what it does"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Addons",
+      "description": "A way to add features to the editor. Read about each, and choose what you need.",
+      "src": "assets/diagram-chapter_56-1.gif",
+      "captions": [
+        "What is an addon?",
+        "A way to add features to the editor",
+        "Read about each, and choose what you need"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Find features in the feature directory and the addon settings: what to do",
+      "description": "Open \"Addons\" from the logo → Type a name or what you want to do → Read about it, and try one",
+      "src": "assets/diagram-chapter_56-2.gif",
+      "captions": [
+        "Open \"Addons\" from the logo",
+        "Type a name or what you want to do",
+        "Read about it, and try one"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Not sure what to choose?",
+      "description": "Each feature needs different things. See \"Feature directory\" in the guide.",
+      "src": "assets/diagram-chapter_56-3.gif",
+      "captions": [
+        "Not sure what to choose?",
+        "Each feature needs different things",
+        "See \"Feature directory\" in the guide"
+      ]
+    }
+  ]
+}

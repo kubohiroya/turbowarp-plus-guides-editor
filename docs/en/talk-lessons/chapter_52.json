@@ -1,0 +1,378 @@
+{
+  "version": 1,
+  "id": "chapter_52",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Publish a release of your project",
+  "summary": "Decide which commit to share, and publish the project files with a version name and notes on what changed.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "My team can see the latest version. But which version do I give to players?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Up to which change should the version for players go?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "The version where I checked that six stars appear. I want to add a version name and say what changed, too.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can decide which commit to share, and publish the project files with a version name and notes on what changed.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "You can decide ",
+            {
+              "span": {
+                "text": "which commit to share",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", and publish the project files with a ",
+            {
+              "span": {
+                "text": "version name",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " and notes on what changed."
+          ],
+          "figure": {
+            "asset": "figure_chapter_52",
+            "alt": "Publish a release of your project: choose the commit to publish → add a version name and notes on what changed → share the project files",
+            "caption": "Publish a release of your project",
+            "src": "assets/figure_chapter_52.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "With a version name, the people who get it can tell it from earlier versions. Say how to play as well (which keys or buttons to use), and even people new to it won't get lost.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Once I've decided which version to give players, what do I get ready?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "A release means choosing a version to share, and publishing it with a version name and notes on what changed. You don't have to publish anything now. Start by thinking about the commit, the version name, the project files, the notes and how to play.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "When you've decided on the version, check that the SB3 or HTML made from that commit works the way you expect.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/github/index.en.html#release"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/github/index.en.html#trouble"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/save/index.en.html#packager"
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "\"Six Stars Deluxe: Ultimate Edition\"... too long, I guess. I'll think of a short note for \"the version with six stars\", and what format to share it in.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "For example, the version name could be \"v1.1.0\", the note \"Changed the number of stars from 5 to 6\", and how to play \"Press the g key to line up stars\". Open GitHub Releases from \"File\" → \"Export and Publish\" → \"Releases…\", and add the HTML for players and the SB3 for editing.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_52_check",
+            "alt": "At the top, \"Releases…\" under \"Export and Publish\" in the File menu. Below it, the \"Release\" window.",
+            "caption": "The window \"Releases…\" opens",
+            "src": "assets/result_chapter_52_check.svg"
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "I make sure the version name and the notes show which commit I shared.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps 1",
+              "url": "../../features/github/index.en.html#release"
+            },
+            {
+              "label": "Detailed steps 2",
+              "url": "../../features/github/index.en.html#trouble"
+            },
+            {
+              "label": "Detailed steps 3",
+              "url": "../../features/save/index.en.html#packager"
+            },
+            {
+              "label": "Record a video or GIF that shows your project",
+              "url": "../../features/stage/index.en.html#screen-recording"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Publish a release of your project",
+      "description": "Decide which commit to share, and publish the project files with a version name and notes on what changed.",
+      "src": "assets/diagram-chapter_52-0.gif",
+      "captions": [
+        "Choose the record you want to share",
+        "Mark the version",
+        "Share the files and what changed"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Release",
+      "description": "Sharing a certain version with users. It shows changes and files together.",
+      "src": "assets/diagram-chapter_52-1.gif",
+      "captions": [
+        "What is a release?",
+        "Sharing a certain version with users",
+        "It shows changes and files together"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Publish a release of your project: what to do",
+      "description": "Check the commit of the version to share → Try the SB3 or HTML of that version → Put the notes and files in a release",
+      "src": "assets/diagram-chapter_52-2.gif",
+      "captions": [
+        "Check the commit of the version to share",
+        "Try the SB3 or HTML of that version",
+        "Put the notes and files in a release"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Hard to tell which version it is?",
+      "description": "A name alone doesn't say what's different. Add \"Now lines up 6 stars\".",
+      "src": "assets/diagram-chapter_52-3.gif",
+      "captions": [
+        "Hard to tell which version it is?",
+        "A name alone doesn't say what's different",
+        "Add \"Now lines up 6 stars\""
+      ]
+    }
+  ]
+}

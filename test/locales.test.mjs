@@ -40,7 +40,7 @@ test('links to Japanese pages say so, and projects open in English', async () =>
             if (!url.pathname.startsWith('/en/') && url.pathname.endsWith('.html') && !url.pathname.endsWith('.en.html')) assert.match(link, /in Japanese|hreflang="ja"/i, `${page}: ${href}`);
         } else if (url.searchParams.has('project_url')) {
             assert.equal(url.searchParams.get('lang'), 'en', href);
-            assert.match(url.searchParams.get('project_url'), /\/en\/work\//, href);
+            assert.match(url.searchParams.get('project_url'), /\/en\/(?:work|programming)\//, href);
         }
     }
     for (const lesson of lessons) for (const {links = []} of lesson.sections.flatMap(s => s.steps)) for (const {url} of links)
