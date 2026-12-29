@@ -43,6 +43,7 @@
 <li class="subsection"><a href="#array-functions">配列の全項目に関数を使う</a></li>
 <li class="subsection"><a href="#for-each-item">配列の項目ごとにブロックを繰り返す</a></li>
 <li class="subsection"><a href="#function-values">関数を変数に入れて渡す</a></li>
+<li class="subsection"><a href="#anonymous-functions">名前のない関数をその場に書く</a></li>
 <li class="subsection"><a href="#array-methods">配列を並べ替える・探す・取り出す</a></li>
 <li class="subsection"><a href="#call-graph">関数の呼び出し関係を図で見る</a></li>
 <li class="subsection"><a href="#pure-functions">純粋関数の印を見る</a></li>
@@ -51,6 +52,8 @@
 <li class="subsection"><a href="#variable-panel">変数一覧で値を見る</a></li>
 <li class="subsection"><a href="#list-table">リストを表やツリーで編集する</a></li>
 <li class="subsection"><a href="#list-schema">リストの項目の型を宣言する</a></li>
+<li class="subsection"><a href="#list-choices">セルの値を選択肢から選ぶ</a></li>
+<li class="subsection"><a href="#choices">選択肢に名前を付け、ブロックで選ぶ</a></li>
 <li class="subsection"><a href="#actor-switch">クローンをアクター名で選ぶ</a></li>
 <li><a href="#messages">3.6 メッセージの送受信を確かめる</a></li>
 <li><a href="#backdrop">3.7 ステージを編集する</a></li>
@@ -125,6 +128,19 @@
 <ul><li><strong>使える場所</strong>：「関数 ( ) を<a class="term" data-glossary href="../../glossary.html#term-argument" title="索引：引数">引数</a> ( ) で呼び出す」や、次の節の配列のブロックなど、関数を選ぶ欄に差し込めます。</li>
 <li><strong>ほかの<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>に渡す</strong>：<a class="term" data-glossary href="../../glossary.html#term-definition" title="索引：定義（関数の定義）">定義</a>の「範囲」が「すべてのスプライト」の関数を使います。「このスプライトのみ」の関数は、ほかのスプライトからは呼び出せず、エラーになります。</li>
 <li><strong>名前を変えたとき</strong>：変数の中の値は、前の名前のままです。「関数 ( )」のブロックで選び直し、もう一度変数に入れます。範囲が「このスプライトのみ」の関数では、スプライトの名前を変えたときも同じです。</li></ul>
+<h3 id="anonymous-functions">名前のない関数をその場に書く</h3>
+<p>1か所でしか使わない短い<a class="term" data-glossary href="../../glossary.html#term-function" title="索引：関数">関数</a>は、名前を付けて<a class="term" data-glossary href="../../glossary.html#term-definition" title="索引：定義（関数の定義）">定義</a>しなくても、使う場所にそのまま書けます。「無名関数 <a class="term" data-glossary href="../../glossary.html#term-argument" title="索引：引数">引数</a> ( )」の<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>を、関数を選ぶ欄に差し込みます。ほかのプログラミング言語で「ラムダ」と呼ばれるものです。TurboWarp-Named-Functions の0.21.0以降で使えます。</p>
+<figure class="guide-detail"><a href="../images/anonymous-function.png"><img src="../images/anonymous-function.png" width="720" height="360" alt="緑の旗の下で、変数「結果」を「[1,2,3] の map 関数」の結果にするスクリプト。関数の欄に「無名関数 引数 x」が差し込まれ、その中で、関数の引数 x の2倍を返している。" loading="lazy"></a><figcaption>それぞれの数を2倍にするスクリプト。「結果」は [2,4,6] になります。</figcaption></figure>
+<ol>
+<li>「無名関数 引数 ( )」に、引数の名前を書きます。2つ以上あるときは、<code>a,b</code>のようにカンマで区切ります。</li>
+<li>中に、関数の処理を入れます。引数の値は「関数の引数 ( )」で読み、結果は「( ) を返す」で返します。</li>
+<li>関数を使うブロックの、関数を選ぶ欄に差し込みます。</li>
+</ol>
+<ul><li><strong>中のブロックが動くとき</strong>：関数として呼び出されたときに動きます。無名関数のブロックは、関数そのものを値として返すだけです。</li>
+<li><strong>外側の値を使うとき</strong>：外側の関数の引数や「現在の項目」は、中からは読めません。先に<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>に入れておきます。</li>
+<li><strong>変数に入れるとき</strong>：作品を保存して開き直すと、変数に残っている無名関数は使えなくなります。<a class="term" data-glossary href="../../glossary.html#term-green-flag" title="索引：緑の旗">緑の旗</a>を押したときなどに、もう一度変数に入れます。</li>
+<li><strong><a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>に⚠が出たとき</strong>：無名関数を置いた<a class="term" data-glossary href="../../glossary.html#term-script" title="索引：スクリプト">スクリプト</a>は、高速化のための変換ができないので、⚠が出ます。結果は変わりませんが、そのスクリプトは遅くなります。何度も繰り返す処理では、名前付きの関数を使います。</li></ul>
+<p>同じ関数を何か所かで使うときや、<a class="term" data-glossary href="../../glossary.html#term-call-graph" title="索引：呼び出し関係（図）">呼び出し関係</a>を図で確かめたいときは、<a href="#named-functions">名前付き関数</a>にします。</p>
 <h3 id="array-methods">配列を並べ替える・探す・取り出す</h3>
 <p>同じ<a class="term" data-glossary href="../../glossary.html#term-palette" title="索引：パレット（ブロックパレット）">パレット</a>には、JavaScriptの配列の機能を使う<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>もあります。ブロックのメニューから機能の名前を選びます。よく使うものは次のとおりです。</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="よく使う配列の機能"><table><thead><tr><th scope="col">したいこと</th><th scope="col">選ぶ名前</th><th scope="col">例</th></tr></thead><tbody>
@@ -229,16 +245,43 @@
 <li><strong>止める働きはありません</strong>：宣言は印を付けるだけです。合わない値も入れられ、プログラムの動きも変わりません。</li>
 <li><strong>Schemaの名前を変えたとき</strong>：宣言のブロックの名前は変わりません。同じ名前に書き直します。Schemaが見つからないと、理由と、中身から推定した型が表示されます。</li>
 </ul>
+<h3 id="list-choices">セルの値を選択肢から選ぶ</h3>
+<p>入れてよい値が「草・炎・水」のように決まっているときは、その値を宣言しておくと、表のセルをメニューから選べます。書き間違いを防げます。</p>
+<ol>
+<li><a href="#list-schema">リストの項目の型を宣言</a>します。</li>
+<li>値を決めたい<a class="term" data-glossary href="../../glossary.html#term-property" title="索引：プロパティ">プロパティ</a>の<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>のすぐ下に、Named-Functionsの「許可する値 ( )」をつなげ、値をカンマで区切って書きます。</li>
+<li>表のセルを押し、メニューから値を選んで、Enterキーを押します。やめるときはEscキーを押します。</li>
+</ol>
+<figure><a href="../images/list-choices.png"><img src="../images/list-choices.png" width="1440" height="1000" alt="左のコードで、Schema「Enemy」のプロパティ「属性」の下に「許可する値 草, 炎, 水」がつながっている。右の表では、ゴーレムの「属性」のセルが開き、「石（選択肢にない値）」と表示されたメニューがある。" loading="lazy"></a><figcaption>「属性」を3つの値に決め、右の表でゴーレムの「属性」のセルを開いたところ。</figcaption></figure>
+<ul>
+<li><strong>選択肢にない値</strong>：「石（選択肢にない値）」のように表示されます。別の値を選ぶまで、<a class="term" data-glossary href="../../glossary.html#term-list" title="索引：リスト">リスト</a>の中身は変わりません。</li>
+<li><strong>メニューにない値を入れる</strong>：「ほかの値を入力…」を選ぶと、自由に入力できます。その値には、合わないことを示す印が付きます。</li>
+<li><strong>「キーなし」</strong>：必須（required）にしていないプロパティでは、「キーなし」も選べます。選ぶと、その項目からキーが消えます。</li>
+</ul>
+<h3 id="choices">選択肢に名前を付け、ブロックで選ぶ</h3>
+<p>「北・東・南・西」のような決まった値の集まりに名前を付け、<a class="term" data-glossary href="../../glossary.html#term-script" title="索引：スクリプト">スクリプト</a>の中でメニューから選べます。ほかのプログラミング言語で「列挙型」や「enum」と呼ばれるものです。<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>「TurboWarp-Named-Values」の<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>を使います。</p>
+<figure class="guide-detail"><a href="../images/choices.png"><img src="../images/choices.png" width="720" height="480" alt="選択肢「方向」を「北,東,南,西」と決めるブロックと、変数「向き」の値は「方向」から選ぶというブロックがある。その下のスクリプトは、緑の旗が押されたとき、「向き」を「方向：東」にし、「向き」が「方向」のどれかなら「方向として正しい」と言う。" loading="lazy"></a><figcaption>上の2つが宣言、下がそれを使うスクリプト。「方向：東」はメニューから選びます。</figcaption></figure>
+<ol>
+<li>「選択肢 ( ) = ( ) を ( ) で区切る」を置き、名前、値の並び、区切りの文字を書きます。</li>
+<li>値を使う場所に、「方向：東」のように表示されるブロックを差し込み、メニューから値を選びます。</li>
+</ol>
+<ul>
+<li><strong>宣言を置く場所</strong>：どこに置いてもかまいません。ほかのブロックにつながず、実行もしなくても、作品全体で使えます。</li>
+<li><strong>値を確かめる</strong>：「( ) は ( ) のどれか」で、<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>の値が選択肢に入っているかを調べます。「( ) の値は ( ) から選ぶ」は、変数がどの選択肢を使うかを書いておくブロックで、ほかの値を入れることは止めません。</li>
+<li><strong>順に取り出す</strong>：「( ) の ( ) 番目」と「( ) の個数」を使います。番号は1から数えます。</li>
+<li><strong>名前や値を変えたとき</strong>：選択肢の名前を変えたり値を消したりしたら、使っているブロックのメニューで選び直します。選び直すまで、値のブロックは空の文字を返し、「( ) は ( ) のどれか」は偽になります。</li>
+</ul>
+<p>ここで名前を付けた選択肢は、表のセルのメニューには出ません。表で選ぶ値は、<a href="#list-choices">「許可する値 ( )」</a>で決めます。</p>
 <h3>変数やリストを作る・名前を変える・削除する</h3>
-<p>パネル左下の「新しい<a class="term" data-glossary href="../../glossary.html#term-sprite-variable" title="索引：スプライト変数（スプライト専用の変数）">スプライト変数</a>を追加」（<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>では「新しい<a class="term" data-glossary href="../../glossary.html#term-global-variable" title="索引：グローバル変数">グローバル変数</a>を追加」）を押すと、作成のダイアログが開きます。上部の「<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>」「リスト」のタブで、作るものを選んで名前を入力し、「作成」を押します。グローバル変数を作るときは、「<a class="term" data-glossary href="../../glossary.html#term-cloud-variable" title="索引：クラウド変数">クラウド変数</a>」も選べます。</p>
+<p>パネル左下の「新しい<a class="term" data-glossary href="../../glossary.html#term-sprite-variable" title="索引：スプライト変数（スプライト専用の変数）">スプライト変数</a>を追加」（<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>では「新しい<a class="term" data-glossary href="../../glossary.html#term-global-variable" title="索引：グローバル変数">グローバル変数</a>を追加」）を押すと、作成のダイアログが開きます。上部の「変数」「<a class="term" data-glossary href="../../glossary.html#term-list" title="索引：リスト">リスト</a>」のタブで、作るものを選んで名前を入力し、「作成」を押します。グローバル変数を作るときは、「<a class="term" data-glossary href="../../glossary.html#term-cloud-variable" title="索引：クラウド変数">クラウド変数</a>」も選べます。</p>
 <p>変数の行にポインターを重ねるか、キーボードで<a class="term" data-glossary href="../../glossary.html#term-focus" title="索引：フォーカス">フォーカス</a>すると、「操作」の列に「変数名を変更」と「変数を削除」のボタンが表示されます。</p>
 <ul><li>名前が空のときや、同じ名前がすでに使われているときは、理由が表示されて確定できません。スプライト変数は、その<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>の変数とグローバル変数の名前と比べます。グローバル変数は、すべてのスプライトの変数とグローバル変数の名前と比べます。リストはリスト同士で比べます。</li><li>削除の前には確認が表示されます。ブロックで使用中の変数は削除できません。「読み取り」「変更」の件数が両方とも0になるように、先に参照を外します。</li></ul>
 <h3>クローンごとの値を確認する</h3>
-<p>実行中に<a class="term" data-glossary href="../../glossary.html#term-sprite-clone" title="索引：クローン（スプライトの分身）">クローン</a>が作られると、「プロパティ」の見出しの右側で、表示する個体を選べます。5体までは番号を直接選び、6体以上では左右の矢印で移動するか、中央の一覧から番号を選びます。選んだクローンの位置、向き、大きさ、表示、回転方法と、スプライト変数の値を編集できます。スプライト名は読み取り専用です。プロパティと値の変更はその実行中だけ有効で、選んでいたクローンが消えると元のスプライトの表示に戻ります。</p>
+<p>実行中に<a class="term" data-glossary href="../../glossary.html#term-sprite-clone" title="索引：クローン（スプライトの分身）">クローン</a>が作られると、「<a class="term" data-glossary href="../../glossary.html#term-property" title="索引：プロパティ">プロパティ</a>」の見出しの右側で、表示する個体を選べます。5体までは番号を直接選び、6体以上では左右の矢印で移動するか、中央の一覧から番号を選びます。選んだクローンの位置、向き、大きさ、表示、回転方法と、スプライト変数の値を編集できます。スプライト名は読み取り専用です。プロパティと値の変更はその実行中だけ有効で、選んでいたクローンが消えると元のスプライトの表示に戻ります。</p>
 <p>クローンを選んでいるときも、「読み取り」「変更」の件数は元のスプライトの<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>から数え、件数から使用箇所を検索できます。変数の追加・名前の変更・削除は、元のスプライトとすべてのクローンに反映されます。<a class="term" data-glossary href="../../glossary.html#term-run-screen" title="索引：実行画面">実行画面</a>への表示をオンにすると、表示されるのは元のスプライトの値です。</p>
 <h3>一時変数を確かめる</h3>
 <p>この項は、一時変数の機能拡張を使う人向けの、上級者向けの内容です。</p>
-<p>一時変数機能拡張（Temporary Variables）を読み込んでいるか、そのブロックを使っているときは、変数と定数の一覧の下に「<a class="term" data-glossary href="../../glossary.html#term-thread" title="索引：スレッド">スレッド</a>変数」の表が加わります。スレッド変数は、その<a class="term" data-glossary href="../../glossary.html#term-script" title="索引：スクリプト">スクリプト</a>が動いている間だけ使える変数です。ステージの「プロパティ」には「ランタイム変数」の表も加わります。ランタイム変数は、作品の実行中だけ使え、作品には保存されない変数です。表には、コード中で名前を固定テキストで書いた変数と、その変数に値を入れる<a class="term" data-glossary href="../../glossary.html#term-function" title="索引：関数">関数</a>（「定義した関数」）が並びます。ランタイム変数では、読み取る関数（「参照している関数」）と書き換える関数（「書き換えている関数」）も件数付きで並びます。</p>
+<p>一時変数機能拡張（Temporary Variables）を読み込んでいるか、そのブロックを使っているときは、変数と定数の一覧の下に「<a class="term" data-glossary href="../../glossary.html#term-thread" title="索引：スレッド">スレッド</a>変数」の表が加わります。スレッド変数は、そのスクリプトが動いている間だけ使える変数です。ステージの「プロパティ」には「ランタイム変数」の表も加わります。ランタイム変数は、作品の実行中だけ使え、作品には保存されない変数です。表には、コード中で名前を固定テキストで書いた変数と、その変数に値を入れる<a class="term" data-glossary href="../../glossary.html#term-function" title="索引：関数">関数</a>（「<a class="term" data-glossary href="../../glossary.html#term-definition" title="索引：定義（関数の定義）">定義</a>した関数」）が並びます。ランタイム変数では、読み取る関数（「参照している関数」）と書き換える関数（「書き換えている関数」）も件数付きで並びます。</p>
 <p>値は、<a class="term" data-glossary href="../../glossary.html#term-debugger" title="索引：デバッガー">デバッガー</a>で作品を一時停止したときに「値」の列に表示されます。スレッド変数の値には、どのスプライト（クローン）のどのスレッドの値かが添えられます。関数名や<a class="term" data-glossary href="../../glossary.html#term-hat-block" title="索引：ハット（ハットブロック）">ハット</a>の絵を押すと、その関数やスクリプトがコードの中央に表示されます。</p>
 
 <h3 id="actor-switch">クローンをアクター名で選ぶ</h3>

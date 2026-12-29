@@ -1,5 +1,18 @@
 # 機能ガイドと講座の検証記録
 
+## 名前のない関数と、選択肢（2026-12-29、ローカル）
+
+日英の第3章に「[名前のない関数をその場に書く](../docs/features/sprites/index.html#anonymous-functions)」「[セルの値を選択肢から選ぶ](../docs/features/sprites/index.html#list-choices)」「[選択肢に名前を付け、ブロックで選ぶ](../docs/features/sprites/index.html#choices)」の3節を加え、図6枚を公開版 [617787a](https://github.com/kubohiroya/turbowarp-plus-editor/commit/617787a3a9981d9adf5e55ff06315451c35553ca) で撮影しました。
+
+固定版は 0914741 のままです。`list-choices` は固定版にない Variable Table 0.3.0 の機能で、ほかの図も同じ公開版で撮ったため、6枚とも対応表で「要確認」になります。
+
+**確認した範囲**
+
+- 無名関数：`map` に差し込み、結果が [2,4,6] になること、実行するとメニューバーに⚠が出て、結果は正しく返ることを確かめました。
+- 表の選択肢：メニューの中身、開いて閉じただけでは値が変わらないこと、選んだ値がリストに入り、印が消えることを日英で確かめました。
+- 名前付きの選択肢：メニューで選んだ値が変数に入り、「のどれか」が真になることを日英で確かめました。
+- 保存後に変数の無名関数が使えなくなること、外側の引数を読めないこと、「キーなし」と「ほかの値を入力…」の動作、選択肢の名前を変えたときの動作は、配布元の説明とテストに基づきます。
+
 ## リストの項目の型の宣言（2026-12-29、ローカル）
 
 [リストの項目の型を宣言する](../docs/features/sprites/index.html#list-schema)を日英で加え、図を `list-schema`（日英）として公開版 [68fd12c](https://github.com/kubohiroya/turbowarp-plus-editor/commit/68fd12c5e6c4b76a2f7e4d90110942a3a26e7935) で撮影しました。用語「型」の説明の場所にも、この節を加えました。

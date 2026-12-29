@@ -43,6 +43,7 @@
 <li class="subsection"><a href="#array-functions">Use a function on every item of an array</a></li>
 <li class="subsection"><a href="#for-each-item">Repeat blocks for each item of an array</a></li>
 <li class="subsection"><a href="#function-values">Put a function in a variable and pass it on</a></li>
+<li class="subsection"><a href="#anonymous-functions">Write a function in place, without a name</a></li>
 <li class="subsection"><a href="#array-methods">Sort, search and take items from an array</a></li>
 <li class="subsection"><a href="#call-graph">See which function calls which</a></li>
 <li class="subsection"><a href="#pure-functions">Recognize pure functions</a></li>
@@ -51,6 +52,8 @@
 <li class="subsection"><a href="#variable-panel">Watching values in the variable list</a></li>
 <li class="subsection"><a href="#list-table">Edit a list as a table or a tree</a></li>
 <li class="subsection"><a href="#list-schema">Declare the type of the items in a list</a></li>
+<li class="subsection"><a href="#list-choices">Choose the value of a cell from a menu</a></li>
+<li class="subsection"><a href="#choices">Name a set of choices and pick from it in blocks</a></li>
 <li class="subsection"><a href="#actor-switch">Choose a clone by actor name</a></li>
 <li><a href="#messages">3.6 Check who sends and receives messages</a></li>
 <li><a href="#backdrop">3.7 Edit the Stage</a></li>
@@ -125,6 +128,19 @@
 <ul><li><strong>Where you can use it</strong>: plug it into a field that chooses a function, such as in "call function ( ) with ( )" or the array blocks in the next section.</li>
 <li><strong>Pass it to another sprite</strong>: use a function whose "SCOPE" is "all sprites". A function for "this sprite only" cannot be called from another sprite and gives an error.</li>
 <li><strong>After renaming</strong>: the value in the variable still has the old name. Choose the function again in the "function ( )" block and set the variable again. For a function for "this sprite only", do the same after renaming the sprite.</li></ul>
+<h3 id="anonymous-functions">Write a function in place, without a name</h3>
+<p>A short function that you use in only one place does not need a name or a definition. Write it right where you use it: plug the "anonymous function ( )" block into a field that chooses a function. Other programming languages call this a "lambda". It needs TurboWarp-Named-Functions 0.21.0 or later.</p>
+<figure class="guide-detail"><a href="../images/en/anonymous-function.png"><img src="../images/en/anonymous-function.png" width="720" height="360" alt="Under when green flag clicked, set result to [1,2,3] map with a function. An anonymous function with the argument x is plugged in, and inside it returns function argument x times 2." loading="lazy"></a><figcaption>A script that doubles each number. "result" becomes [2,4,6].</figcaption></figure>
+<ol>
+<li>Write the names of the arguments in "anonymous function ( )". Separate two or more with commas, as in <code>a,b</code>.</li>
+<li>Put the blocks of the function inside. Read an argument with "function argument ( )" and give the result with "return ( )".</li>
+<li>Plug it into the field that chooses a function, in a block that uses one.</li>
+</ol>
+<ul><li><strong>When the blocks inside run</strong>: they run when the function is called. The anonymous function block itself only reports the function as a value.</li>
+<li><strong>Using values from outside</strong>: the blocks inside cannot read the arguments of a function around them, or "current item". Put the value in a variable first.</li>
+<li><strong>Keeping it in a variable</strong>: after you save and reopen the project, an anonymous function left in a variable no longer works. Set the variable again, for example when the green flag is clicked.</li>
+<li><strong>If ⚠ appears in the menu bar</strong>: a script that holds an anonymous function cannot be converted to run faster, so ⚠ appears. The result is the same, but that script runs more slowly. For work that repeats many times, use a named function.</li></ul>
+<p>To use the same function in several places, or to see it in the call graph, make a <a href="#named-functions">named function</a>.</p>
 <h3 id="array-methods">Sort, search and take items from an array</h3>
 <p>The same palette has blocks that use the array features of JavaScript. Choose the name of the feature from the menu in the block. These are the ones you will use most.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Common array features"><table><thead><tr><th scope="col">What you want</th><th scope="col">Name to choose</th><th scope="col">Example</th></tr></thead><tbody>
@@ -229,6 +245,33 @@
 <li><strong>Nothing is blocked</strong>: a declaration only adds marks. You can still put in a value that does not fit, and the project runs the same way.</li>
 <li><strong>After renaming a schema</strong>: the name in the declaration block does not change. Write the new name there too. When the schema is not found, the tab shows the reason and the type guessed from the items.</li>
 </ul>
+<h3 id="list-choices">Choose the value of a cell from a menu</h3>
+<p>When only certain values are allowed, such as grass, fire and water, declare them. You can then choose the value of a cell from a menu in the table, which prevents typing mistakes.</p>
+<ol>
+<li><a href="#list-schema">Declare the type of the items</a> in the list.</li>
+<li>Right under the property whose values you want to fix, attach the "allowed values ( )" block of Named-Functions. Write the values separated by commas.</li>
+<li>Click a cell in the table, choose a value from the menu and press Enter. To cancel, press Esc.</li>
+</ol>
+<figure><a href="../images/en/list-choices.png"><img src="../images/en/list-choices.png" width="1440" height="1000" alt="In the code on the left, allowed values grass, fire, water is attached under the property kind of the schema Enemy. In the table on the right, the kind cell of golem is open and its menu shows stone (not one of the choices)." loading="lazy"></a><figcaption>"kind" is fixed to three values, and the "kind" cell of golem is open in the table on the right.</figcaption></figure>
+<ul>
+<li><strong>A value that is not a choice</strong>: it is shown as in "stone (not one of the choices)". The list does not change until you choose another value.</li>
+<li><strong>Entering a value that is not in the menu</strong>: choose "Enter another value…" to type freely. That value gets the mark for values that do not fit.</li>
+<li><strong>"No key"</strong>: for a property that is not required, you can also choose "No key". This removes the key from the item.</li>
+</ul>
+<h3 id="choices">Name a set of choices and pick from it in blocks</h3>
+<p>You can give a name to a fixed set of values, such as north, east, south and west, and pick one from a menu in your scripts. Other programming languages call this an "enumeration" or "enum". Use the blocks of the extension "TurboWarp-Named-Values".</p>
+<figure class="guide-detail"><a href="../images/en/choices.png"><img src="../images/en/choices.png" width="720" height="480" alt="One block defines the choices direction as north,east,south,west, and another says that the value of heading is one of direction. In the script below, when green flag clicked, heading is set to direction: east, and if heading is one of direction, it says a valid direction." loading="lazy"></a><figcaption>The top two blocks are declarations, and the script below uses them. "direction: east" is picked from a menu.</figcaption></figure>
+<ol>
+<li>Place "define choices ( ) as ( ) split by ( )" and write the name, the values and the character that separates them.</li>
+<li>Where you need a value, plug in the block that looks like "direction: east" and pick a value from its menu.</li>
+</ol>
+<ul>
+<li><strong>Where to put the declarations</strong>: anywhere. They work in the whole project without being attached to other blocks or run.</li>
+<li><strong>Checking a value</strong>: "( ) is one of ( )?" tells whether the value of a variable is one of the choices. "value of ( ) is one of ( )" only records which choices a variable uses. It does not stop other values.</li>
+<li><strong>Taking them in order</strong>: use "item ( ) of ( )" and "number of choices in ( )". Items are counted from 1.</li>
+<li><strong>After changing a name or a value</strong>: when you rename the choices or remove a value, pick again in the menus of the blocks that use it. Until then a block that reports a value gives empty text, and "( ) is one of ( )?" is false.</li>
+</ul>
+<p>Choices named here do not appear in the menu of a table cell. Set the values for a table with <a href="#list-choices">"allowed values ( )"</a>.</p>
 <h3>Creating, renaming, and deleting variables and lists</h3>
 <p>Press "Add a new sprite variable" ("Add a new global variable" for the Stage) at the bottom left of the panel to open the creation dialog. Choose what to create with the "Variable" and "List" tabs at the top, enter a name, and press "Create". When creating a global variable, you can also choose "Cloud variable".</p>
 <p>Hover over a variable's row, or focus it with the keyboard, to show the "Rename variable" and "Delete variable" buttons in the "Actions" column.</p>
