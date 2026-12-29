@@ -262,6 +262,56 @@
               "side": "bottom"
             }
           }
+        },
+        {
+          "id": "table-open",
+          "actor": "pura",
+          "text": "次は、リストを表で編集しよう。「関数練習」の「プロパティ」で「新しいスプライト変数を追加」を押し、「リスト」を選んで「買い物」という名前で作る。名前の左のチェックを入れると「変数一覧」に出るから、その行の表のアイコン「タブで編集」を押そう。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "リストを表やツリーで編集する",
+              "url": "../features/sprites/#list-table"
+            }
+          ]
+        },
+        {
+          "id": "table-edit",
+          "actor": "moko",
+          "text": "「行を追加」を押して、セルを押して「りんご」と書いて、Enterキー。もう1行足して「牛乳」。リストに2つ、順番に入った！",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_21_table_edit",
+            "alt": "右のタブで、リスト「買い物」の1番目に「りんご」、2番目に「牛乳」が入った表。「行を追加」のボタンが赤い枠で囲まれている。",
+            "caption": "「買い物」を表で開き、2項目を入れた後",
+            "src": "assets/result_chapter_21_table_edit.svg"
+          }
         }
       ]
     },
@@ -287,6 +337,31 @@
               "side": "bottom"
             }
           }
+        },
+        {
+          "id": "table-choice",
+          "actor": "pura",
+          "text": "入れてよい値が決まっているリストなら、セルの値をメニューから選ぶ方法もあるよ。詳しくは参考の機能ガイドを見てね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "セルの値を選択肢から選ぶ",
+              "url": "../features/sprites/#list-choices"
+            }
+          ]
         },
         {
           "id": "review",

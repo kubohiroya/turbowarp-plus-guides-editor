@@ -190,6 +190,22 @@ scenes:
         anchor: try
         text: I'll open the variables of "Function practice" and the global variables of the Stage, and compare who they belong to and their values. When there aren't any, the list is just empty. My score is still 0... oh, I haven't caught a single star yet.
         waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: table-open
+        text: Next, let's edit a list as a table. In "Properties" of "Function practice", press "Add a new sprite variable", choose "List" and name it "shopping". Tick the box to the left of the name, and the list appears in the variable list. On its row, press the table icon (Edit in a tab).
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: table-edit
+        text: I press "Add row", click the cell, type "apple" and press Enter. One more row, "milk". Now the list has two items, in order!
+        figure:
+          asset: result_chapter_21_table_edit
+          alt: In the tab on the right, a table shows the list "shopping" with "apple" first and "milk" second. The "Add row" button is outlined in red.
+          caption: '"shopping" opened as a table, after two items were added'
+        waitFor: advance
     - goto: more
   more:
     - stage: board
@@ -225,6 +241,12 @@ scenes:
         anchor: check
         text: A sprite variable and a global variable can't have the same name. Don't go by the name alone. Check where the variable belongs, and its value.
         waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: table-choice
+        text: If only certain values may go into a list, you can also pick the value of a cell from a menu. See the feature guide in the references for details.
+        waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
@@ -244,6 +266,10 @@ textStyles:
     size: 115
     align: center
 assets:
+  result_chapter_21_table_edit:
+    kind: image
+    file: figures/results/chapter_21-table-edit.svg
+    delivery: embedded
   result_chapter_21_entry:
     kind: image
     file: figures/results/chapter_21-entry.svg
