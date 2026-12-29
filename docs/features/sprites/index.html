@@ -151,7 +151,7 @@
 <li>関数を使うブロックの、関数を選ぶ欄に差し込みます。</li>
 </ol>
 <ul><li><strong>中のブロックが動くとき</strong>：関数として呼び出されたときに動きます。無名関数のブロックは、関数そのものを値として返すだけです。</li>
-<li><strong>外側の値を使うとき</strong>：外側の関数の引数や「現在の項目」は、中からは読めません。先に<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>に入れておきます。</li>
+<li><strong>外側の値を使うとき</strong>：TurboWarp-Named-Functions の0.27.0以降では、外側の関数の引数や「現在の項目」も、中から読めます。読めるのは、無名関数のブロックを実行した時点の値です。それより古いものでは、先に<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>に入れておきます。<a class="term" data-glossary href="../../glossary.html#term-scratch" title="索引：Scratch">Scratch</a>標準の「ブロック定義」の引数は、どの<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>でも読めないので、変数に入れます。</li>
 <li><strong>変数に入れるとき</strong>：作品を保存して開き直すと、変数に残っている無名関数は使えなくなります。<a class="term" data-glossary href="../../glossary.html#term-green-flag" title="索引：緑の旗">緑の旗</a>を押したときなどに、もう一度変数に入れます。</li>
 <li><strong><a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>に⚠が出たとき</strong>：無名関数を置いた<a class="term" data-glossary href="../../glossary.html#term-script" title="索引：スクリプト">スクリプト</a>は、高速化のための変換ができないので、⚠が出ます。結果は変わりませんが、そのスクリプトは遅くなります。何度も繰り返す処理では、名前付きの関数を使います。</li></ul>
 <p>同じ関数を何か所かで使うときや、<a class="term" data-glossary href="../../glossary.html#term-call-graph" title="索引：呼び出し関係（図）">呼び出し関係</a>を図で確かめたいときは、<a href="#named-functions">名前付き関数</a>にします。</p>

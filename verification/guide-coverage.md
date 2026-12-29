@@ -1,5 +1,13 @@
 # 機能ガイドと講座の検証記録
 
+## 機能索引のカタログの更新（2026-12-30、ローカル）
+
+[機能索引](../docs/features/feature-map/index.html#catalog)の日英を、2026-12-29T23:24:20.184Z 時点の公開カタログ（50件）に合わせました。Plus Editor の固定版は 9275250 のままです。
+
+- OpenAI Realtime API 0.7.6 と Voice Chat 0.6.5 が掲載されたので、表に戻し、掲載されていないという説明を消しました。
+- Named Functions 0.27.0、Named Values 0.4.1、Document Data 0.10.3、HTTP Server 0.14.3、紙芝居の2項目 4.0.140 に版を直しました。
+- Named Functions 0.27.0 で[無名関数](../docs/features/sprites/index.html#anonymous-functions)が外側の引数を読めるようになったので、日英の説明を直しました。根拠は配布元の README とソースで、画面では操作していません。
+
 ## 使えないブロックの印と検索（2026-12-30、ローカル）
 
 [使えないブロックに印を付けて探す](../docs/features/save/index.html#environment-marks)を日英で加え、[この作品を開ける環境を確かめる](../docs/features/save/index.html#openability)に「開けないことがある」と表示される場合を加えました。固定版（9275250）より新しい Plus Editor [92f455c](https://github.com/kubohiroya/turbowarp-plus-editor/commit/92f455cf36c3203da84b0ec1cc0c20022f204720)（Workbench 0.101.0、Code Views 0.52.0、Project Model 0.4.3）の機能です。
