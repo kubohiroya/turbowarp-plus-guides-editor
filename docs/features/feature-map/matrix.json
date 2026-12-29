@@ -1,6 +1,6 @@
 {
   "summary": {
-    "sections": 173,
+    "sections": 174,
     "introduction": 72,
     "specialists": 17,
     "specialistUnits": 161,
@@ -10,11 +10,11 @@
     "integrations": 30,
     "addons": 81,
     "extensions": 46,
-    "images": 193,
+    "images": 195,
     "currentImages": 23,
     "comparedImages": 137,
     "externalImages": 1,
-    "reviewImages": 32,
+    "reviewImages": 34,
     "unknownImages": 0,
     "build": {
       "app": "4.0.135",
@@ -36,6 +36,8 @@
       "実装候補なし sprites/#choices",
       "節への直接参照なし sprites/#choices",
       "節への直接参照なし blocks/#argument-layout",
+      "実装候補なし save/#openability",
+      "節への直接参照なし save/#openability",
       "実装候補なし git/#start-git",
       "節への直接参照なし git/#start-git",
       "実装候補なし git/#git-destination",
@@ -4713,6 +4715,18 @@
       "connections": []
     },
     {
+      "key": "save/#openability",
+      "ja": "この作品を開ける環境を確かめる",
+      "en": "Check where the project opens",
+      "images": [
+        "en/openability-dialog.png",
+        "openability-dialog.png"
+      ],
+      "lessons": [],
+      "evidence": [],
+      "connections": []
+    },
+    {
       "key": "save/#payload-formats",
       "ja": "10.6 ソースデータと素材の格納方式を選ぶ",
       "en": "10.6 Choose the storage format for source data and assets",
@@ -8673,6 +8687,12 @@
       "status": "compared"
     },
     {
+      "file": "en/openability-dialog.png",
+      "sha256": "9903f465ba0160f48eee63a23619fd195694d8790c8218f9fbfaf53c61760035",
+      "revision": "70760fd237d4ec69af19d226d9e2fa7097e26dde",
+      "status": "review"
+    },
+    {
       "file": "en/pair-start.png",
       "sha256": "edd349b37658c735ef6c4ac0fe785e01839e65fe98bae74482514d4c14cdee5a",
       "revision": "29ea6b05ae04d07e9a4cab2128eeba11d3cd7044",
@@ -9039,6 +9059,12 @@
       "sha256": "372c372f6db9a6343e0337307e20fbf1edae47b215e4260e9b866cb506600b4e",
       "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
       "status": "compared"
+    },
+    {
+      "file": "openability-dialog.png",
+      "sha256": "49ae91af6ae1f5ef61011b38278c27f94e93281175500544651ba65d78c7b653",
+      "revision": "70760fd237d4ec69af19d226d9e2fa7097e26dde",
+      "status": "review"
     },
     {
       "file": "pair-start.png",

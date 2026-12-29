@@ -5,9 +5,9 @@
 - [機械可読の対応表](matrix.json) ・ [固定入力と更新手順](https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/main/docs/guide-audit.md)
 - Plus Editor 固定版 091474190992d8cc065d47d196e212fab07e29c0 ・ 公開版 091474190992d8cc065d47d196e212fab07e29c0
 - 固定 GUI 4f3672929abde89623c8969ce302d2347c34a7d9 ・ アドオン 81 件 ・ カタログ 46 件（2026-12-28T15:03:14.055Z）
-- 入門 72 単元から 173 節中 148 節に直接参照あり。専門 17 講座 161 単元を収録。
+- 入門 72 単元から 174 節中 148 節に直接参照あり。専門 17 講座 161 単元を収録。
 - 旧ガイド参照 0 単元。章全体へのリンクと旧ガイドへのリンクは個別の節への参照に数えません。
-- 本編の掲載画像 193 件。撮影版と画像ハッシュの一致 23 件、固定版と照合済み 137 件、外部サイトの撮影記録を確認 1 件、別版の例など要確認 32 件、版不明 0 件。[撮影・比較記録](../images/capture.json)
+- 本編の掲載画像 195 件。撮影版と画像ハッシュの一致 23 件、固定版と照合済み 137 件、外部サイトの撮影記録を確認 1 件、別版の例など要確認 34 件、版不明 0 件。[撮影・比較記録](../images/capture.json)
 
 ## 再確認する箇所
 
@@ -26,6 +26,8 @@
 - 実装候補なし sprites/#choices
 - 節への直接参照なし sprites/#choices
 - 節への直接参照なし blocks/#argument-layout
+- 実装候補なし save/#openability
+- 節への直接参照なし save/#openability
 - 実装候補なし git/#start-git
 - 節への直接参照なし git/#start-git
 - 実装候補なし git/#git-destination
@@ -218,6 +220,7 @@ site の直接参照と別パッケージからの参照が見つからなかっ
 | [再生中のスプライトのドラッグと選択を許可する](../save/#running-stage-options) ・ [EN](../save/index.en.html#running-stage-options) | workbench [project-properties](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/1ecec1e0d24b895c31fce7fdbc3238d18557196d/test/project-properties.test.ts) | 1 |
 | [10.4 作品のURIを指定してキャッシュを分ける](../save/#project-uri) ・ [EN](../save/index.en.html#project-uri) | extension-loader [editor-project-uri](https://github.com/kubohiroya/turbowarp-extension-loader/blob/09868fb82a9847b6f70129557bf92c95acab1a75/test/scratch-vm/editor-project-uri.test.ts) | 1 |
 | [10.5 機能拡張のコードの格納方式を選ぶ](../save/#storage) ・ [EN](../save/index.en.html#storage) | project-folder [browser-storage-mode](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/19f5a9de14b7dfe5b7315ca84c726d2636355aae/test/browser-storage-mode.test.js), [folder-destinations](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/19f5a9de14b7dfe5b7315ca84c726d2636355aae/test/folder-destinations.test.js) | 1 |
+| [この作品を開ける環境を確かめる](../save/#openability) ・ [EN](../save/index.en.html#openability) |  | 0 |
 | [10.6 ソースデータと素材の格納方式を選ぶ](../save/#payload-formats) ・ [EN](../save/index.en.html#payload-formats) | sb3-save-format [dialog-model](https://github.com/kubohiroya/turbowarp-sb3-save-format/blob/28506708a60d026f90022c26278679bf295647a4/tests/dialog-model.test.ts), [sb3-save-format](https://github.com/kubohiroya/turbowarp-sb3-save-format/blob/28506708a60d026f90022c26278679bf295647a4/tests/sb3-save-format.test.ts), [writer](https://github.com/kubohiroya/turbowarp-sb3-save-format/blob/28506708a60d026f90022c26278679bf295647a4/tests/writer.test.ts) / workbench [project-save-format](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/1ecec1e0d24b895c31fce7fdbc3238d18557196d/test/project-save-format.test.ts), [project-payload-approval](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/1ecec1e0d24b895c31fce7fdbc3238d18557196d/test/project-payload-approval.test.ts) / extension-manifest [distribution](https://github.com/kubohiroya/turbowarp-extension-manifest/blob/e454ff5da68bd4dd82ed57b656ceaed9b9cd9e9b/tests/distribution.test.ts) | 1 |
 | [素材をGitHub Pagesに公開して参照にする](../save/#publish-assets) ・ [EN](../save/index.en.html#publish-assets) | workbench [asset-publication](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/1ecec1e0d24b895c31fce7fdbc3238d18557196d/test/asset-publication.browser.ts), [asset-publication](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/1ecec1e0d24b895c31fce7fdbc3238d18557196d/test/asset-publication.test.ts), [editor-asset-publication](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/1ecec1e0d24b895c31fce7fdbc3238d18557196d/test/editor-asset-publication.browser.ts) / git [pages-asset-publication](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/9208df858f2a464f78a50f837a55117c899485fb/test/pages-asset-publication.test.js) | 1 |
 | [10.7 作品を書き出して単一HTMLで配布する](../save/#packager) ・ [EN](../save/index.en.html#packager) | extension-loader [packager-handoff](https://github.com/kubohiroya/turbowarp-extension-loader/blob/09868fb82a9847b6f70129557bf92c95acab1a75/test/packager-handoff.test.ts), [packager-page](https://github.com/kubohiroya/turbowarp-extension-loader/blob/09868fb82a9847b6f70129557bf92c95acab1a75/test/packager-page.test.ts) | 3 |
