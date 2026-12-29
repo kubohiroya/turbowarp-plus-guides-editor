@@ -1,6 +1,6 @@
 {
   "summary": {
-    "sections": 168,
+    "sections": 170,
     "introduction": 72,
     "specialists": 17,
     "specialistUnits": 161,
@@ -10,11 +10,11 @@
     "integrations": 30,
     "addons": 81,
     "extensions": 46,
-    "images": 183,
-    "currentImages": 43,
+    "images": 187,
+    "currentImages": 23,
     "comparedImages": 137,
     "externalImages": 1,
-    "reviewImages": 2,
+    "reviewImages": 26,
     "unknownImages": 0,
     "build": {
       "app": "4.0.135",
@@ -33,6 +33,10 @@
       "節への直接参照なし sprites/#list-table",
       "節への直接参照なし sprites/#list-schema",
       "節への直接参照なし blocks/#argument-layout",
+      "実装候補なし git/#start-git",
+      "節への直接参照なし git/#start-git",
+      "実装候補なし git/#git-destination",
+      "節への直接参照なし git/#git-destination",
       "節への直接参照なし git/#playtest-pair",
       "節への直接参照なし github/#delete-branch",
       "節への直接参照なし github/#partial-commit",
@@ -4965,6 +4969,18 @@
       "connections": []
     },
     {
+      "key": "git/#start-git",
+      "ja": "今の作品でGitを始める",
+      "en": "Start Git for the project you are working on",
+      "images": [
+        "en/git-start.png",
+        "git-start.png"
+      ],
+      "lessons": [],
+      "evidence": [],
+      "connections": []
+    },
+    {
       "key": "git/#block-diff",
       "ja": "11.4 作品の変更をブロックで比べる",
       "en": "11.4 Compare project changes as blocks",
@@ -5076,6 +5092,18 @@
           ]
         }
       ],
+      "connections": []
+    },
+    {
+      "key": "git/#git-destination",
+      "ja": "GitHubの送信先を設定する",
+      "en": "Set the GitHub destination",
+      "images": [
+        "en/git-destination.png",
+        "git-destination.png"
+      ],
+      "lessons": [],
+      "evidence": [],
       "connections": []
     },
     {
@@ -8064,21 +8092,21 @@
     },
     {
       "file": "current-git-blocks.png",
-      "sha256": "c707a08f7afcefd1778e1e55f1e1ad30ac6fd8561ecbcaec60bffc5bce08acaa",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "5067d8c9e2be1613d629937e3495f5770833b4711519bbe23ac0d605f7c618eb",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "current-git-commit.png",
-      "sha256": "10102a951493f9653adb38b344e54d9da6b9c7f2020529fe0209653f13e4b4d9",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "25e09d27647fd46ad996e46ee43c79b36fd1ab18ff1fa4172959522b0d1cb9d7",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "current-git-create-pr.png",
-      "sha256": "8966105b68cf491fa809a054b190733504d8272afb2c2240064db08acc73786b",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "4d91c948a68fb9c0322da33c143a7fc58d57a3ee34712f23d7758d0a3c9d9f60",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "current-git-file-window.png",
@@ -8088,21 +8116,21 @@
     },
     {
       "file": "current-git-file.png",
-      "sha256": "7709f675184021fb1ec090611c7a618c4ec577eccc352c5e104d6bb310f170a8",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "79f5dcc6b284f15a932dfe6a656f83e02d2b520db022054722a0c7cfa58eb68d",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "current-git-history.png",
-      "sha256": "a7acd2924dbc73a7cbc00614a3f677b6a7f4e06038c07d98a68ce58c946bf615",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "7ebf50d921a787e50498db9599cce464589a6bf5a7d58c175330f247c09a3b97",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "current-git-merge-ready.png",
-      "sha256": "60660a4ee1a0cc00b5ad1fc6b97c3fbd64ab93667a5fb52000c33b92539cb549",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "1efe8c25b6a62a215baaad7e39bc75372e3ec2e1bba81bc5d19b1ac078a75ad7",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "current-git-release-workflow.png",
@@ -8118,15 +8146,15 @@
     },
     {
       "file": "current-git-send.png",
-      "sha256": "61b10a748e0732b56be63185a8de32df30699798d0345b636a4c6df5a1bd1ad7",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "ba60298bb662da70df2adb87f1e69ba4b3a43b01b0ae20c9e0093f8779c16688",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "current-git-unsaved.png",
-      "sha256": "1b45d5076893ef99dbb6e3db893e39cc0a8be7c95bd17c4a00370de1f8215ec8",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "66408e842252312cbf16933530ab91207a31095d54e7fff045dd2cff0f9c0c9b",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "current-open-folder.png",
@@ -8274,21 +8302,21 @@
     },
     {
       "file": "en/current-git-blocks.png",
-      "sha256": "a55ef87e2a15915879a8556e60e1d2041cee17feffc3a9cd87110be85a894e9d",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "d09f4025d64681a2f741ad9c33e352d3d383b36060ea5110abd06fa6feab768e",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "en/current-git-commit.png",
-      "sha256": "d64eb8ffe08549e05879e15fb9518629cc332e147b5e73d39f8aab694181ff84",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "87a208a757ba7bafeee137df604733cb6836281aaf0ec222c1b39b7092ff289e",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "en/current-git-create-pr.png",
-      "sha256": "dd564a1144d3b661308ea694322ee921c4029a7d9f4d09113bb5ceb9c3dbab17",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "f57bb2615e4811793d4fa32a8ef3e20c068c9a6fda4dac30135efc42ed789ac2",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "en/current-git-file-window.png",
@@ -8298,21 +8326,21 @@
     },
     {
       "file": "en/current-git-file.png",
-      "sha256": "e39d0d7c6bba004ea38bff0a66b77c86da63843f78ec9ef1f4dc502eb4942224",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "fa18d5d7f6fa40c8749fbb1ac44928d4d0552d0076f2c630ef50cc35f5f08d04",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "en/current-git-history.png",
-      "sha256": "57af65ad27e6bc2c4fae997b8dfab5dcc139cf845e8e525520e73590782aadf1",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "e8bcec4357a34698037beb1ae57a91f90147e0e78dd81a97bf8a9fae33a53d20",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "en/current-git-merge-ready.png",
-      "sha256": "1829a8517a40fd1d3c99bce2b07bd62abaed4d77deda0a121f4173acd69574c4",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "306b40a6a9206a301b8c42154df45250931041232f47e6c47782ec90205f880c",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "en/current-git-release-workflow.png",
@@ -8328,15 +8356,15 @@
     },
     {
       "file": "en/current-git-send.png",
-      "sha256": "25d441ba6bc6f3d2e6231b6529aa2cb9b7f7ad7b9525aa504a53ca7e05af64ee",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "da6548ce4517ef4dcea55ce3ec8b162ba9d324b51ac5ffe4e68f62bf68e82a37",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "en/current-git-unsaved.png",
-      "sha256": "e1a4385a6eb947dd1316e323b21b8c5fc3af50ec4a88545968027ef98ebe2299",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "e9c226b997a12f89badc66fd6245225843c9dc17b89119429979fa6bf10ab284",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "en/current-open-folder.png",
@@ -8447,16 +8475,28 @@
       "status": "compared"
     },
     {
+      "file": "en/git-destination.png",
+      "sha256": "036302d6162202087318b48fb3aa3de3136bedb96ed2cdbce45fd9bc52442d88",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
+    },
+    {
       "file": "en/git-discard-item.png",
-      "sha256": "0585e4777e3c82c6159dd8d2402e016361808c8432e95965306bfeea8fd5867b",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "51be0007dfb0509493ace39ae85b193574814d07dffcc0586717418dd03b955d",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "en/git-discard-undo.png",
-      "sha256": "15de6571e0e072d7c5ef2fc790c221fa5066465e966f94e054ee772ab259f654",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "ea3d2d656a0ac982db2f4b88b0af1541e3fea376ae1447b974cffdf2015ac146",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
+    },
+    {
+      "file": "en/git-start.png",
+      "sha256": "59fcf8f1923e5ba47f8735d4961ae689f99eb3bc17a96b52dde153115b38b21f",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "en/github-links.png",
@@ -8789,16 +8829,28 @@
       "status": "compared"
     },
     {
+      "file": "git-destination.png",
+      "sha256": "1cae23fdff1916b3f13253d3f39cca88c58134c03924f5c9040f3af05c03fee8",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
+    },
+    {
       "file": "git-discard-item.png",
-      "sha256": "5dafe882b85a6405b9c1b4ea9f74bc2c78cdba5c0aa21d20c8667f7d95310285",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "e1faaddec38319fee6723585e90152a622c996f8db34c6ed78a84f2e296dcd8a",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "git-discard-undo.png",
-      "sha256": "cf3e99d9cdbe436204d4d2ee3cfa255d34d414f2cb4d55f2aeb676bab31dc93b",
-      "revision": "091474190992d8cc065d47d196e212fab07e29c0",
-      "status": "matched"
+      "sha256": "a0f9e85be8d0f75874bfce43d1ee067e46dfb072f838001629331ae00e527700",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
+    },
+    {
+      "file": "git-start.png",
+      "sha256": "455bde0e36601555a21707166099119c578c31b618e5a80ece93a003f08b7cd9",
+      "revision": "e701fd828f4d7a9479a6bbc4180203d3ab7b6b99",
+      "status": "review"
     },
     {
       "file": "github-files-changed.png",

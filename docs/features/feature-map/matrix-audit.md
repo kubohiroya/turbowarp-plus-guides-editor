@@ -5,9 +5,9 @@
 - [機械可読の対応表](matrix.json) ・ [固定入力と更新手順](https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/main/docs/guide-audit.md)
 - Plus Editor 固定版 091474190992d8cc065d47d196e212fab07e29c0 ・ 公開版 091474190992d8cc065d47d196e212fab07e29c0
 - 固定 GUI 4f3672929abde89623c8969ce302d2347c34a7d9 ・ アドオン 81 件 ・ カタログ 46 件（2026-12-28T15:03:14.055Z）
-- 入門 72 単元から 168 節中 146 節に直接参照あり。専門 17 講座 161 単元を収録。
+- 入門 72 単元から 170 節中 146 節に直接参照あり。専門 17 講座 161 単元を収録。
 - 旧ガイド参照 0 単元。章全体へのリンクと旧ガイドへのリンクは個別の節への参照に数えません。
-- 本編の掲載画像 183 件。撮影版と画像ハッシュの一致 43 件、固定版と照合済み 137 件、外部サイトの撮影記録を確認 1 件、別版の例など要確認 2 件、版不明 0 件。[撮影・比較記録](../images/capture.json)
+- 本編の掲載画像 187 件。撮影版と画像ハッシュの一致 23 件、固定版と照合済み 137 件、外部サイトの撮影記録を確認 1 件、別版の例など要確認 26 件、版不明 0 件。[撮影・比較記録](../images/capture.json)
 
 ## 再確認する箇所
 
@@ -23,6 +23,10 @@
 - 節への直接参照なし sprites/#list-table
 - 節への直接参照なし sprites/#list-schema
 - 節への直接参照なし blocks/#argument-layout
+- 実装候補なし git/#start-git
+- 節への直接参照なし git/#start-git
+- 実装候補なし git/#git-destination
+- 節への直接参照なし git/#git-destination
 - 節への直接参照なし git/#playtest-pair
 - 節への直接参照なし github/#delete-branch
 - 節への直接参照なし github/#partial-commit
@@ -219,10 +223,12 @@ site の直接参照と別パッケージからの参照が見つからなかっ
 | [画像や音声のファイルをタブで編集する](../git/#media-files) ・ [EN](../git/index.en.html#media-files) | project-folder [media-file](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/19f5a9de14b7dfe5b7315ca84c726d2636355aae/test/media-file.browser.js) / media-editor [audio-ops](https://github.com/kubohiroya/turbowarp-plus-editor-media-editor/blob/f6e870444876d1c65e9857a7f4e27c8b64d71605/test/audio-ops.test.js), [audio](https://github.com/kubohiroya/turbowarp-plus-editor-media-editor/blob/f6e870444876d1c65e9857a7f4e27c8b64d71605/test/audio.browser.js), [bitmap](https://github.com/kubohiroya/turbowarp-plus-editor-media-editor/blob/f6e870444876d1c65e9857a7f4e27c8b64d71605/test/bitmap.browser.js), [svg](https://github.com/kubohiroya/turbowarp-plus-editor-media-editor/blob/f6e870444876d1c65e9857a7f4e27c8b64d71605/test/svg.browser.js) | 1 |
 | [ブラウザーに保存したフォルダの控えを取る・削除する](../git/#browser-folder-backup) ・ [EN](../git/index.en.html#browser-folder-backup) | project-folder [browser-projects](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/19f5a9de14b7dfe5b7315ca84c726d2636355aae/test/browser-projects.browser.js), [browser-project-details](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/19f5a9de14b7dfe5b7315ca84c726d2636355aae/test/browser-project-details.browser.js) | 1 |
 | [11.3 ローカルGitで変更と履歴を確かめる](../git/#local-git) ・ [EN](../git/index.en.html#local-git) | git [local-operations](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/9208df858f2a464f78a50f837a55117c899485fb/test/local-operations.test.js), [history](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/9208df858f2a464f78a50f837a55117c899485fb/test/history.test.js), [save-commit-workflows](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/9208df858f2a464f78a50f837a55117c899485fb/test/save-commit-workflows.test.ts) | 9 |
+| [今の作品でGitを始める](../git/#start-git) ・ [EN](../git/index.en.html#start-git) |  | 0 |
 | [11.4 作品の変更をブロックで比べる](../git/#block-diff) ・ [EN](../git/index.en.html#block-diff) | git [project-comparison](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/9208df858f2a464f78a50f837a55117c899485fb/test/project-comparison.test.js), [project-source-diff](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/9208df858f2a464f78a50f837a55117c899485fb/test/project-source-diff.test.js) / block-guides [block-guides](https://github.com/kubohiroya/turbowarp-plus-editor-block-guides/blob/ace6d165347a3c55f4f49b1828ed2a3311363ee1/test/block-guides.browser.ts), [block-guides](https://github.com/kubohiroya/turbowarp-plus-editor-block-guides/blob/ace6d165347a3c55f4f49b1828ed2a3311363ee1/test/block-guides.test.ts) | 4 |
 | [11.5 GitHubと同期する（fetch・pull・push）](../git/#github-sync) ・ [EN](../git/index.en.html#github-sync) | git [remote-operations](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/9208df858f2a464f78a50f837a55117c899485fb/test/remote-operations.test.js) / git [connection-settings](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/9208df858f2a464f78a50f837a55117c899485fb/test/connection-settings.browser.js) | 3 |
 | [GitHubのページを開く](../git/#github-links) ・ [EN](../git/index.en.html#github-links) | git [github-links](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/9208df858f2a464f78a50f837a55117c899485fb/test/github-links.browser.js), [github-links](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/9208df858f2a464f78a50f837a55117c899485fb/test/github-links.test.js) | 1 |
 | [接続方式を選ぶ](../git/#connection-methods) ・ [EN](../git/index.en.html#connection-methods) | auth [connection-settings](https://github.com/kubohiroya/turbowarp-plus-editor-auth/blob/067167a0051f782eb1fb3c7446d59e9289097f60/test/connection-settings.test.mjs), [desktop-auth-methods](https://github.com/kubohiroya/turbowarp-plus-editor-auth/blob/067167a0051f782eb1fb3c7446d59e9289097f60/test/desktop-auth-methods.test.mjs) / host [verify](https://github.com/kubohiroya/turbowarp-plus-editor-host/blob/00e7f9cd0e4132e92423fd4effeac464bcece996/test/verify.test.ts) / git [connection-settings](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/9208df858f2a464f78a50f837a55117c899485fb/test/connection-settings.browser.js) | 1 |
+| [GitHubの送信先を設定する](../git/#git-destination) ・ [EN](../git/index.en.html#git-destination) |  | 0 |
 | [11.6 プルリクエストをスクリプト単位でレビューする](../git/#pull-request-review) ・ [EN](../git/index.en.html#pull-request-review) | git [github-review-api](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/9208df858f2a464f78a50f837a55117c899485fb/test/github-review-api.test.js), [pull-request-fetch](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/9208df858f2a464f78a50f837a55117c899485fb/test/pull-request-fetch.test.js) | 2 |
 | [レビューを送信する](../git/#send-review) ・ [EN](../git/index.en.html#send-review) | git [review-submit](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/9208df858f2a464f78a50f837a55117c899485fb/test/review-submit.test.js) | 1 |
 | [11.7 マージプランで競合を解消する](../git/#merge-plan) ・ [EN](../git/index.en.html#merge-plan) | git [merge-plan](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/9208df858f2a464f78a50f837a55117c899485fb/test/merge-plan.browser.js), [merge-plan](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/9208df858f2a464f78a50f837a55117c899485fb/test/merge-plan.test.js) | 1 |
