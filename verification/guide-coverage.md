@@ -1,5 +1,26 @@
 # 機能ガイドと講座の検証記録
 
+## 公開中の案内と動画への入口・固定版の更新（2026-12-30、ローカル）
+
+プラとモコの案内10本と、トップページの動画6本への入口を、日英のガイドに加えました。あわせて、固定版を edf8704 から公開版 [9275250](https://github.com/kubohiroya/turbowarp-plus-editor/commit/927525026f0904457ae9e3f3e45872e9aaef82fc) に更新しました（[差分](https://github.com/kubohiroya/turbowarp-plus-editor/compare/edf8704660319061e0a55d07958463c34e9f111b...927525026f0904457ae9e3f3e45872e9aaef82fc)）。
+
+| 変更 | ガイドへの反映 |
+| --- | --- |
+| 公開中の案内 | [公開中の案内を見る](../docs/features/editor-guide/index.html#published-tours)に10本の一覧を加え、対応する機能の節に「動画を見る」「案内を開く」を置きました。 |
+| Variable Table 0.7.1 表の下に「項目の持ち方」が加わり、「型の宣言」が開閉式になった | 説明は反映済みでした。表が写る図5種（日英10枚）を撮り直しました。 |
+| Workbench 0.100.0、Document Editor 0.4.16、Document Data 0.10.3、Workspace Hub 0.2.8、scratch-gui 5b864781 | 説明の変更はありません。 |
+
+**確認した範囲**
+
+- 撮影の場面がある図は、公開版で日英とも撮り、今の図と画素で比べました。撮り直した10枚のほかは一致しました（時刻などの違いを除く）。照合は 146307d で行い、その後に公開された 9275250 では、撮り直した10枚と `data-inspector`、`screen-recording` を撮りました。
+- 撮影の場面がない図は、今の図を目で見て判断しました。画像ごとの根拠は[撮影記録](../docs/features/images/capture.json)の `revisionComparisons` にあります。
+
+**残っているもの**
+
+- 操作の動画（`demo-*`、`free-layout-*`）は撮り直していません。
+- チャット（Chat 0.2.0）は固定版に入っていますが、中継先が設定されておらず画面に出ないため、説明を加えていません。
+- 機能索引のカタログは 2026-12-29T19:20:50.985Z 時点のままです。その後の公開カタログからは、Named Functions の版の範囲が合わない HTTP Server 0.14.1 が外れています。HTTP Server の対応版が出てから更新します。
+
 ## リストの持ち方の切り替え（2026-12-30、ローカル）
 
 [オブジェクトや配列の持ち方を選ぶ](../docs/features/sprites/index.html#list-storage)を日英で加えました。固定版より新しい Plus Editor の公開版 [eff18b3](https://github.com/kubohiroya/turbowarp-plus-editor/commit/eff18b328114798dd88c9665dbb945638dd4facc)（Variable Table 0.7.0）と、公開中のカタログの Named Values 0.4.0 の機能です。
