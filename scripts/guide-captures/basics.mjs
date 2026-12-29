@@ -37,7 +37,13 @@ export const capture=async(wanted,langs)=>{await prepare();await run(wanted,lang
   await shown(p,'plusfixture').last().click();await W(p,800);await shot(p,l,'project-diagnostics');
   const q=await open(await context(b,l),l,bad());await run(q);await q.getByRole('button',{name:ja?'詳細ログを表示':'View detailed log'}).click();await W(q,1200);
   await q.locator('dialog[open],[role=dialog]').last().locator('li summary').first().click();await W(q,500);await shot(q,l,'project-diagnostics-failure')},
+ // 変数に値を入れるブロックの直前で止め、「スレッド」を表示する。ブロックの並びが出るように、コンパイラーを切る。
+ async debugger(c){if(l!=='ja')return;const p=await open(c,l,await fs.readFile(REPO+'/docs/features/samples/editor-guide.sb3'));await p.setViewportSize({width:1440,height:960});await ready(p);
+  await p.evaluate(()=>vm.setCompilerOptions({enabled:false}));await shown(p,s.panel).first().click();await W(p,500);await shown(p,'デバッガー').first().hover();await W(p,700);await shown(p,s.tab).last().click();await W(p,2500);
+  const at=await p.evaluate(()=>{const ws=(window.Blockly||window.ScratchBlocks).getMainWorkspace(),r=ws.getTopBlocks(true).find(b=>b.type==='event_whenflagclicked').getNextBlock().getSvgRoot().getBoundingClientRect();return [r.x+12,r.y+40]});
+  await p.mouse.click(...at,{button:'right'});await W(p);await shown(p,'このブロックにブレークポイントを設定').last().click();await W(p);await p.evaluate(()=>vm.greenFlag());await W(p,2000);await shown(p,'スレッド').first().click();await W(p,1000);
+  await p.mouse.move(760,20);await W(p,700);await shot(p,l,'debugger-tab-046')},
  };
  return Object.fromEntries(Object.entries(S).map(([k,f])=>[k,async()=>{const c=await context(b,l);await f(c);await c.close()}]));
 })};
-export const scenes=['minimap','messages','calls','functions','media','ball','props','varpanel','menu','guide','diag'];
+export const scenes=['minimap','messages','calls','functions','media','ball','props','varpanel','menu','guide','diag','debugger'];

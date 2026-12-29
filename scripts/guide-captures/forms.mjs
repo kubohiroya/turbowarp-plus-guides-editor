@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // ブロックのフォームと、名前付き関数の場面。form は PLUS_EDITOR_ROOT のサンプル拡張 examples/extensions/block-editor.ts を作品に埋め込む。
 import {run,context,open,ready,shot,REPO,WORK,zipSync,unzipSync,strToU8,strFromU8} from './browser.mjs';import {prepare,sample} from './samples.mjs';import {embedded} from './diagnostic-project.mjs';import {film} from './film.mjs';import fs from 'node:fs/promises';import path from 'node:path';
-const X={ja:{enable:'すべて有効にして実行',save:/^(保存|更新)$/,layout:'引数の表示',external:'右につなぐ',only:'このブロックだけ',table:'表',add:'行を追加'},en:{enable:'Enable all and run',save:/^(Save|Update)$/,layout:'Argument layout',external:'Connected on the right',only:'This block only',table:'Table',add:'Add a row'}};
+const X={ja:{enable:'すべて有効にして実行',save:/^(保存|更新)$/,layout:'引数の表示',external:'右につなぐ',inline:'Scratch式（ブロックの中）',only:'このブロックだけ',table:'表',add:'行を追加'},en:{enable:'Enable all and run',save:/^(Save|Update)$/,layout:'Argument layout',external:'Connected on the right',inline:'Inside the block (Scratch style)',only:'This block only',table:'Table',add:'Add a row'}};
 const CATALOG='https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json',ARRAYS='https://kubohiroya.github.io/turbowarp-named-functions/samples/map-filter-reduce.sb3';
 /** 操作動画 demo-form の機能拡張。登場人物の設定を1つの JSON で受け取り、フォームで編集できる。 */
 const F={ja:{sprite:'ボール',block:'登場人物の設定',name:'名前',mood:'気分',moods:['ふつう','うれしい','かなしい'],speed:'速さ（1〜10）',jump:'ジャンプできる',from:'プラ',to:'モコ',save:'すべて保存'},
@@ -16,6 +16,8 @@ export const capture=async(wanted,langs)=>{await prepare();await run(wanted,lang
  /** コード領域で n 番目のブロックの編集アイコンを押す。 */
  const edit=async(p,n=0)=>{const at=await p.evaluate(n=>{const r=[...document.querySelectorAll('.blocklyBlockCanvas image')].filter(e=>!e.closest('.blocklyFlyout')&&e.getBoundingClientRect().width)[n].getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]},n);await p.mouse.click(...at);await dialog(p).waitFor();await W(p,1500)};
  /** スクリプトの左上を、コード領域の左上から少し空けた位置に置く。 */
+ // 縦に伸びたスクリプトが下のスクリプトに重なるときは、下のスクリプトを離す。
+ const spread=async p=>{await p.evaluate(()=>{const B=window.Blockly||window.ScratchBlocks,ws=B.getMainWorkspace();let end=-Infinity;for(const t of ws.getTopBlocks().sort((a,b)=>a.getRelativeToSurfaceXY().y-b.getRelativeToSurfaceXY().y)){const y=t.getRelativeToSurfaceXY().y,h=t.getHeightWidth().height;const to=Math.max(y,end+32);if(to>y)t.moveBy(0,to-y);end=to+h}});await W(p)};
  const place=async p=>{await p.evaluate(()=>{const ws=(window.Blockly||window.ScratchBlocks).getMainWorkspace(),m=ws.getMetrics(),r=ws.getBlocksBoundingBox();ws.scrollbar.set(r.x*ws.scale-m.contentLeft-30,r.y*ws.scale-m.contentTop-30)});await W(p)};
  /** カタログの Named Functions を読み込む。 */
  const functions=async p=>{const ext=(await (await fetch(CATALOG)).json()).extensions.find(e=>e.id==='kubohiroyanamedfunctions');console.log('named-functions',ext.version);await p.evaluate(u=>vm.extensionManager.loadExtensionURL(u),ext.extensionURL??ext.url);await W(p,2500)};
@@ -68,7 +70,7 @@ export const capture=async(wanted,langs)=>{await prepare();await run(wanted,lang
   if(l==='ja')for(const x of Object.values(j.targets[0].blocks)){const i=x.mutation?.blockInfo;if(i?.namedDefinition)i.text=i.text.replace('define','関数')+' を定義する'}
   z['project.json']=strToU8(JSON.stringify(j));const c=await context(b,l),p=await open(c,l,zipSync(z));await ready(p);
   await p.evaluate(()=>vm.greenFlag());await W(p,1500);const got=await p.evaluate(()=>Object.values(vm.runtime.getTargetForStage().variables).map(v=>String(v.value)).join(' '));if(got!=='[4,5] [8,10] 18')throw Error('結果が違う: '+got);
-  await place(p);await p.mouse.move(1000,900);await W(p);await shot(p,l,'array-functions',{clip:{x:116,y:48,width:720,height:640}});await c.close()},
+  await spread(p);await place(p);await p.mouse.move(1000,900);await W(p);await shot(p,l,'array-functions',{clip:{x:116,y:48,width:720,height:680}});await c.close()},
 // 関数を作らずに、囲んだブロックを項目ごとに繰り返す。実行した結果を確かめてから撮る。
  async 'for-each'(){const c=await context(b,l),p=await open(c,l,sample('media',l));await ready(p);await functions(p);const name=l==='ja'?'結果':'result';
   await p.evaluate(name=>{const B=window.Blockly||window.ScratchBlocks,ws=B.getMainWorkspace(),ID='kubohiroyanamedfunctions_',id=ws.createVariable(name,'').getId(),text=v=>`<shadow type="text"><field name="TEXT">${v}</field></shadow>`,num=v=>`<shadow type="math_number"><field name="NUM">${v}</field></shadow>`,item=`<block type="${ID}currentItem"></block>`;
@@ -101,7 +103,7 @@ export const capture=async(wanted,langs)=>{await prepare();await run(wanted,lang
   await add('hat');await W(p);await edit(p);const d=dialog(p);await d.locator('textarea:visible').first().fill('total');await d.getByText(s.table,{exact:true}).filter({visible:true}).first().click();await W(p);
   await d.locator('tr[data-schema-row] input[type=text]').first().fill('n');await d.locator('tr[data-schema-row]').last().getByRole('button').last().click();await W(p);
   await d.getByRole('button',{name:s.save}).click();await W(p,2500);await add('rest',name);await W(p,1500);
-  await expect(p,[name],['15']);await place(p);await p.mouse.move(1000,900);await W(p);await shot(p,l,'recursion',{clip:{x:116,y:48,width:720,height:460}});
+  await expect(p,[name],['15']);await spread(p);await place(p);await p.mouse.move(1000,900);await W(p);await shot(p,l,'recursion',{clip:{x:116,y:48,width:720,height:490}});
   const from=n=>p.evaluate(n=>{const top=(window.Blockly||window.ScratchBlocks).getMainWorkspace().getTopBlocks().find(b=>b.type==='event_whenflagclicked');top.getDescendants().find(b=>b.type==='math_number').setFieldValue(String(n),'NUM')},n);
   // Named Functions 0.24.2 以降は、128段より深い呼び出しも、1段ごとの更新を待たずに続けて計算する。
   const steps=n=>p.evaluate(async([n,name])=>{const v=vm.runtime.targets.flatMap(t=>Object.values(t.variables)).find(v=>v.name===name),step=vm.runtime._step;let count=0;v.value='';vm.runtime._step=function(){count++;return step.apply(this,arguments)};const start=performance.now();vm.greenFlag();for(let i=0;i<1500&&v.value==='';i++)await new Promise(r=>setTimeout(r,10));vm.runtime._step=step;if(Number(v.value)!==n*(n+1)/2)throw Error(n+' の結果が違う: '+v.value);return [count,Math.round(performance.now()-start)]},[n,name]);
@@ -124,7 +126,7 @@ export const capture=async(wanted,langs)=>{await prepare();await run(wanted,lang
   await d.locator('tr[data-schema-row] input[type=text]').first().fill('n');await d.locator('tr[data-schema-row]').last().getByRole('button').last().click();await W(p);
   await d.getByRole('button',{name:s.save}).click();await W(p,2500);await add('body');await W(p,1500);const unused=await marks();
   await add('start');await W(p,1500);await place(p);await p.mouse.move(1000,900);await W(p);const used=await marks(),random=await p.evaluate(()=>(window.Blockly||window.ScratchBlocks).getMainWorkspace().getAllBlocks().find(x=>x.type==='operator_random').id);console.log('compute-mark',l,JSON.stringify({unused,used,random}));
-  if(unused.length||used.length!==1||!used[0].startsWith(random+' '))throw Error('印の付き方が説明と違う');await shot(p,l,'compute-mark',{clip:{x:116,y:48,width:900,height:400}});
+  if(unused.length||used.length!==1||!used[0].startsWith(random+' '))throw Error('印の付き方が説明と違う');await shot(p,l,'compute-mark',{clip:{x:116,y:48,width:900,height:480}});
   await p.evaluate(()=>(window.Blockly||window.ScratchBlocks).getMainWorkspace().getAllBlocks().find(x=>x.type==='operator_random').dispose());await W(p,1500);if((await marks()).length)throw Error('直しても印が残る');await c.close()},
 // 名前のない関数を map の関数の欄に差し込む。実行した結果を確かめてから撮る。
  async 'anonymous-function'(){const c=await context(b,l),p=await open(c,l,sample('media',l));await ready(p);await functions(p);const name=l==='ja'?'結果':'result';
@@ -137,10 +139,12 @@ export const capture=async(wanted,langs)=>{await prepare();await run(wanted,lang
  async 'argument-layout'(){const c=await context(b,l),p=await open(c,l,sample('media',l));await ready(p);
   await p.evaluate(()=>{const B=window.Blockly||window.ScratchBlocks,ws=B.getMainWorkspace(),n=v=>`<shadow type="math_number"><field name="NUM">${v}</field></shadow>`,op=(t,x,y)=>`<block type="operator_${t}"><value name="NUM1">${x}</value><value name="NUM2">${y}</value></block>`;
    const one=y=>`<block type="motion_glidesecstoxy" x="60" y="${y}"><value name="SECS">${n(1)}</value><value name="X">${n(0)}${op('add',n(0)+'<block type="motion_xposition"></block>',n(50))}</value><value name="Y">${n(0)}${op('multiply',n(0)+'<block type="motion_yposition"></block>',n(2))}</value></block>`;
-   B.Xml.domToWorkspace(new DOMParser().parseFromString(`<xml xmlns="http://www.w3.org/1999/xhtml">${one(80)}${one(180)}</xml>`,'text/xml').documentElement,ws)});
-  await W(p);await place(p);const at=await p.evaluate(()=>{const r=(window.Blockly||window.ScratchBlocks).getMainWorkspace().getTopBlocks(true)[1].getSvgRoot().getBoundingClientRect();return [r.x+14,r.y+12]});
-  await p.mouse.click(...at,{button:'right'});await W(p);await p.getByText(s.layout,{exact:true}).filter({visible:true}).last().hover();await W(p);await shot(p,l,'argument-layout-menu',{clip:{x:116,y:48,width:900,height:560}});
-  await p.getByText(s.external,{exact:true}).filter({visible:true}).last().hover();await W(p);await p.getByText(s.only,{exact:true}).filter({visible:true}).last().click();await W(p,1200);await p.mouse.move(1000,900);await W(p);await shot(p,l,'argument-layout',{clip:{x:116,y:48,width:720,height:420}});await c.close()},
+   B.Xml.domToWorkspace(new DOMParser().parseFromString(`<xml xmlns="http://www.w3.org/1999/xhtml">${one(80)}${one(300)}</xml>`,'text/xml').documentElement,ws)});
+  await W(p);await place(p);const menu=async i=>{const at=await p.evaluate(i=>{const r=(window.Blockly||window.ScratchBlocks).getMainWorkspace().getTopBlocks(true)[i].getSvgRoot().getBoundingClientRect();return [r.x+14,r.y+12]},i);
+   await p.mouse.click(...at,{button:'right'});await W(p);await p.getByText(s.layout,{exact:true}).filter({visible:true}).last().hover();await W(p)};
+  const choose=async name=>{await p.getByText(name,{exact:true}).filter({visible:true}).last().hover();await W(p);await p.getByText(s.only,{exact:true}).filter({visible:true}).last().click();await W(p,1200)};
+  await menu(1);await shot(p,l,'argument-layout-menu',{clip:{x:116,y:48,width:900,height:560}});await choose(s.external);await menu(0);await choose(s.inline);
+  await p.mouse.move(1000,900);await W(p);await shot(p,l,'argument-layout',{clip:{x:116,y:48,width:720,height:420}});await c.close()},
 // 引数 a と b の関数「add」の定義を開き、「引数の Schema」を表で編集する。
  async 'schema-table'(){const c=await context(b,l,{width:1440,height:1150}),p=await open(c,l,sample('media',l));await ready(p);
   const ext=(await (await fetch(CATALOG)).json()).extensions.find(e=>e.id==='kubohiroyanamedfunctions');console.log('named-functions',ext.version);
