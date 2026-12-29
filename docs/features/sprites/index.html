@@ -48,6 +48,7 @@
 <li class="subsection"><a href="#array-methods">配列を並べ替える・探す・取り出す</a></li>
 <li class="subsection"><a href="#call-graph">関数の呼び出し関係を図で見る</a></li>
 <li class="subsection"><a href="#pure-functions">純粋関数の印を見る</a></li>
+<li class="subsection"><a href="#compute-marks">計算用に変換できないブロックの印を見る</a></li>
 <li><a href="#media-panes">3.4 コスチュームと音を編集する</a></li>
 <li><a href="#variable-pane">3.5 プロパティ・変数・リストを編集する</a></li>
 <li class="subsection"><a href="#variable-panel">変数一覧で値を見る</a></li>
@@ -179,6 +180,17 @@
 <h3 id="pure-functions">純粋関数の印を見る</h3>
 <p><a class="term" data-glossary href="../../glossary.html#term-function" title="索引：関数">関数</a>の<a class="term" data-glossary href="../../glossary.html#term-definition" title="索引：定義（関数の定義）">定義</a>と、その関数を呼ぶ<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>に、緑のチェックが付くことがあります。同じ<a class="term" data-glossary href="../../glossary.html#term-argument" title="索引：引数">引数</a>なら同じ結果になり、<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>や見た目などを変えない「純粋関数」とエディターが確かめた印です。</p>
 <p>計算、条件分岐、回数の決まった繰り返し、値を返すブロックと、ほかの純粋関数の呼び出しだけでできている場合に付きます。変数の読み書き、動き、見た目、乱数などを使う関数には付きません。印がなくても、間違いではありません。</p>
+<h3 id="compute-marks">計算用に変換できないブロックの印を見る</h3>
+<p><a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>「TurboWarp-Compute」は、<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>で作った<a class="term" data-glossary href="../../glossary.html#term-function" title="索引：関数">関数</a>を計算用のプログラムに変換し、たくさんの数をまとめて計算します。変換できないブロックが関数の中にあると、そのブロックに赤い「!」の印が付きます。</p>
+<figure class="guide-detail"><a href="../images/compute-mark.png"><img src="../images/compute-mark.png" width="900" height="400" alt="「関数 wobble (n) を定義する」の下の「n + 1 から 10 までの乱数 を返す」で、乱数のブロックに赤い「!」の印が付いている。下に「計算を開始 関数 wobble を 0 から 1000 個の番号に」のブロックがある。" loading="lazy"></a><figcaption>乱数は計算用に変換できないので、印が付いています。</figcaption></figure>
+<ol>
+<li>印にポインターを重ねると、「関数 wobble を計算用に変換できません」のように理由が表示されます。</li>
+<li>印の付いたブロックを外すか、変換できるブロックに置き換えます。直すと印が消えます。</li>
+</ol>
+<ul>
+<li><strong>変換できるブロック</strong>：数の計算、比較、条件分岐、回数を決めた繰り返しなどです。<a class="term" data-glossary href="../../glossary.html#term-list" title="索引：リスト">リスト</a>、<a class="term" data-glossary href="../../glossary.html#term-string" title="索引：文字列">文字列</a>、乱数、<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>の変更、<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>の操作は変換できません。くわしくは<a href="https://kubohiroya.github.io/turbowarp-compute/">TurboWarp-Computeの説明</a>を見てください。</li>
+<li><strong>印が付く関数</strong>：「計算を開始」などのブロックに名前を書いた関数だけです。ふつうに呼び出すだけの関数は、変換できなくてもそのまま使えるので、印は付きません。</li>
+</ul>
 </section>
 
 <section id="media-panes">
@@ -228,7 +240,7 @@
 <p><a class="term" data-glossary href="../../glossary.html#term-list" title="索引：リスト">リスト</a>の1項目には、<code>{"名前":"スライム","体力":10}</code>のように、名前と値の組をまとめたデータ（オブジェクト）も入れられます。こうしたリストは、1項目を1行にした表で編集できます。項目が配列のリストや、ふつうのリストでも使えます。</p>
 <ol>
 <li>リストを<a href="#variable-panel">「変数一覧」</a>に表示します。</li>
-<li>リストの行の、個数の右にある表のアイコン（「タブで編集」）を押します。リストの名前のタブが開きます。</li>
+<li>リストの行の、個数の右にある表のアイコン（「タブで編集」）を押します。リストの名前のタブが開きます。スマートフォンなどの狭い画面では、<a href="#list-table-phone">表が画面いっぱいに開きます</a>。</li>
 <li>セルを押し、値を書き換えてEnterキーを押します。変更はすぐリストに入ります。やめるときはEscキーを押します。</li>
 </ol>
 <figure><a href="../images/list-table.png"><img src="../images/list-table.png" width="1440" height="1000" alt="右のタブで、リスト「敵の一覧」が「名前」「体力」「ボス」「持ち物」の列を持つ3行の表になっている。" loading="lazy"></a><figcaption>項目がオブジェクトのリストを表で開いたところ。オブジェクトの名前（キー）が列になります。下の「変数に入る項目」は、選んだ行の実際の中身です。</figcaption></figure>
@@ -242,6 +254,8 @@
 <p>セルに<code>[2]</code>や<code>{3}</code>と出ているときは、その中に配列やオブジェクトが入っています。押すと「ツリー」に切り替わり、中の値を編集できます。「＋」で要素やキーを加え、「×」で消します。</p>
 <figure><a href="../images/list-tree.png"><img src="../images/list-tree.png" width="1440" height="1000" alt="ツリーで3番目の項目が開き、「持ち物」の下に「剣」と「宝石」が並んでいる。" loading="lazy"></a><figcaption>ドラゴンの「持ち物」のセルを押し、ツリーで開いたところ。</figcaption></figure>
 <p>作品の実行中も編集できます。編集している項目をプログラムが先に変えたときは、「入力した値で上書き」か「今の値を残す」を選びます。このタブは作品に保存されません。作品を開き直したら、「<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>一覧」からもう一度開きます。</p>
+<p id="list-table-phone"><strong>狭い画面で編集する</strong>：スマートフォンなどの狭い画面では、<a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>の「パネル」→「変数一覧」→「<a class="term" data-glossary href="../../glossary.html#term-stage-drawer" title="索引：引出し（実行画面）">引出し</a>で表示」で「変数一覧」を開き、同じ表のアイコンを押します。表が画面いっぱいに開き、使い方はタブと同じです。右上の「閉じる」を押すと「変数一覧」に戻ります。</p>
+<figure class="guide-detail"><a href="../images/list-phone.png"><img src="../images/list-phone.png" width="390" height="844" alt="縦長の狭い画面いっぱいに「敵の一覧」の表が開いている。右上に「閉じる」、下に「行を追加」「列を追加」「削除」のボタンがある。" loading="lazy"></a><figcaption>幅390ピクセルの画面で「敵の一覧」を開いたところ。</figcaption></figure>
 <h3 id="list-schema">リストの項目の型を宣言する</h3>
 <p><a class="term" data-glossary href="../../glossary.html#term-list" title="索引：リスト">リスト</a>の1項目に入れるキー（名前）と、その値の<dfn data-glossary id="dfn-data-type"><a class="term" data-glossary href="../../glossary.html#term-data-type" title="索引：型">型</a></dfn>（数値や<a class="term" data-glossary href="../../glossary.html#term-string" title="索引：文字列">文字列</a>などの種類）を、作品の中で宣言できます。宣言すると、合わない値に印が付き、入れ間違いを見つけやすくなります。値の決まりをまとめたものを「Schema」と呼びます。<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>「TurboWarp-Named-Functions」（0.20.0以降）と「TurboWarp-Named-Values」（0.3.0以降）を使います。</p>
 <p><strong>表から作る</strong>：項目がすでにあるリストなら、中身から推定した型で宣言できます。<a href="#list-table">表のタブ</a>の下にある「型の宣言」を開き、「推定した型で宣言する…」を押します。型、作る<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>、置き場所を確かめて「宣言を作る」を押すと、<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>の一番上に宣言のブロックができます。取り消すときは、表の「<a class="term" data-glossary href="../../glossary.html#term-undo" title="索引：元に戻す（Undo）">元に戻す</a>」を押します。Named-Valuesがなければ、作品に加わります。Schemaは、ブロックの中に<dfn data-glossary id="dfn-json"><a class="term" data-glossary href="../../glossary.html#term-json" title="索引：JSON">JSON</a></dfn>（データを文字で書き表すための書き方の一つ）で書き込まれるので、Named-Functionsは要りません。</p>

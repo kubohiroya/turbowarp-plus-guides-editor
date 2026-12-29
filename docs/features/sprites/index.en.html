@@ -48,6 +48,7 @@
 <li class="subsection"><a href="#array-methods">Sort, search and take items from an array</a></li>
 <li class="subsection"><a href="#call-graph">See which function calls which</a></li>
 <li class="subsection"><a href="#pure-functions">Recognize pure functions</a></li>
+<li class="subsection"><a href="#compute-marks">Find blocks that cannot be converted for computing</a></li>
 <li><a href="#media-panes">3.4 Edit costumes and sounds</a></li>
 <li><a href="#variable-pane">3.5 Edit properties, variables and lists</a></li>
 <li class="subsection"><a href="#variable-panel">Watching values in the variable list</a></li>
@@ -179,6 +180,17 @@
 <h3 id="pure-functions">Recognize pure functions</h3>
 <p>A green check may appear on a function definition and its calls. It means the editor has confirmed a “pure function”: the same arguments give the same result, and the function does not change things such as variables or appearance.</p>
 <p>The check appears when the function uses only calculations, conditions, counted loops, return blocks and other pure functions. Functions that read or write variables or use motion, looks or random numbers do not get one. A missing check does not mean something is wrong.</p>
+<h3 id="compute-marks">Find blocks that cannot be converted for computing</h3>
+<p>The extension "TurboWarp-Compute" converts a function made of blocks into a program for computing, and works on many numbers at once. A block in the function that cannot be converted gets a red "!" mark.</p>
+<figure class="guide-detail"><a href="../images/en/compute-mark.png"><img src="../images/en/compute-mark.png" width="900" height="400" alt="Under define wobble (n), the block returns n + pick random 1 to 10, and the random block has a red &quot;!&quot; mark. Below is a block that starts computing wobble for 1000 numbers from 0." loading="lazy"></a><figcaption>The random block is marked because it cannot be converted for computing.</figcaption></figure>
+<ol>
+<li>Point to the mark to see the reason, such as "wobble cannot be converted for computing".</li>
+<li>Remove the marked block, or replace it with one that can be converted. The mark then goes away.</li>
+</ol>
+<ul>
+<li><strong>Blocks that can be converted</strong>: calculations with numbers, comparisons, conditions, counted loops and similar blocks. Lists, text, random numbers, changing a variable and controlling a sprite cannot be converted. For details, see <a href="https://kubohiroya.github.io/turbowarp-compute/">the TurboWarp-Compute page</a>.</li>
+<li><strong>Functions that get marks</strong>: only those whose name is written in a block such as "start computing". A function that you only call in the usual way works without being converted, so it gets no mark.</li>
+</ul>
 </section>
 
 <section id="media-panes">
@@ -228,7 +240,7 @@
 <p>An item of a list can hold an object, a set of names and values such as <code>{"name":"slime","health":10}</code>. You can edit such a list as a table with one row for each item. It also works for a list of arrays and for a plain list.</p>
 <ol>
 <li>Show the list in the <a href="#variable-panel">"Variable list"</a>.</li>
-<li>In the row of the list, press the table icon ("Edit … in a tab") to the right of the number of items. A tab with the name of the list opens.</li>
+<li>In the row of the list, press the table icon ("Edit … in a tab") to the right of the number of items. A tab with the name of the list opens. On a narrow screen such as a phone, <a href="#list-table-phone">the table fills the screen</a>.</li>
 <li>Click a cell, change the value and press Enter. The change goes into the list at once. Press Esc to leave the cell without changing it.</li>
 </ol>
 <figure><a href="../images/en/list-table.png"><img src="../images/en/list-table.png" width="1440" height="1000" alt="In the tab on the right, the list &quot;enemies&quot; is a table of three rows with the columns name, health, boss and items." loading="lazy"></a><figcaption>A list of objects opened as a table. The names (keys) in the objects become the columns. "Item in the variable" at the bottom is what the selected row really holds.</figcaption></figure>
@@ -242,6 +254,8 @@
 <p>A cell that shows <code>[2]</code> or <code>{3}</code> has an array or an object in it. Click it to switch to "Tree" and edit the values inside. Press "＋" to add an element or a key, and "×" to delete one.</p>
 <figure><a href="../images/en/list-tree.png"><img src="../images/en/list-tree.png" width="1440" height="1000" alt="The tree with the third item open. &quot;sword&quot; and &quot;gem&quot; are under &quot;items&quot;." loading="lazy"></a><figcaption>The "items" cell of the dragon opened in the tree.</figcaption></figure>
 <p>You can edit while the project runs. If the project changes the item you are editing first, choose "Overwrite with mine" or "Keep the current value". The tab is not saved in the project. After you reopen the project, open it again from the "Variable list".</p>
+<p id="list-table-phone"><strong>Edit on a narrow screen</strong>: on a narrow screen such as a phone, open the list from "Panels" → "Variable list" → "Show in the drawer" in the menu bar, and press the same table icon. The table fills the screen and works like the tab. Press "Close" at the top right to go back to the "Variable list".</p>
+<figure class="guide-detail"><a href="../images/en/list-phone.png"><img src="../images/en/list-phone.png" width="390" height="844" alt="The table of &quot;enemies&quot; fills a tall, narrow screen. &quot;Close&quot; is at the top right, and &quot;Add row&quot;, &quot;Add column&quot; and &quot;Delete&quot; are at the bottom." loading="lazy"></a><figcaption>"enemies" opened on a screen 390 pixels wide.</figcaption></figure>
 <h3 id="list-schema">Declare the type of the items in a list</h3>
 <p>You can declare in the project which names (keys) and values an item of a list holds. Values that do not fit are then marked, so mistakes are easier to find. A set of such rules is called a "schema". This uses the extensions "TurboWarp-Named-Functions" (0.20.0 or later) and "TurboWarp-Named-Values" (0.3.0 or later).</p>
 <p><strong>From the table</strong>: when the list already has items, you can declare the type guessed from them. Open "Declared type" at the bottom of the <a href="#list-table">table tab</a> and press "Declare the guessed type…". Check the type, the block and its place, and press "Make the declaration". The block appears at the top of the code. To take it back, press "Undo" in the table. Named-Values is added if the project does not have it. The schema is written in the block as JSON, a way to write data as text, so Named-Functions is not needed.</p>
