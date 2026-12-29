@@ -120,7 +120,7 @@
 <li>返ってきた値を使って、答えを返します。図では n を足します。</li>
 </ol>
 <ul><li><strong>終わらなくなったとき</strong>：図の関数に -1 を渡すと、n が 0 にならないので、呼び出しが終わりません。時間がたっても自動では止まらず、だんだん重くなります。<a class="term" data-glossary href="../../glossary.html#term-run-screen" title="索引：実行画面">実行画面</a>の停止ボタンで止めます。</li>
-<li><strong>呼び出しが深いとき</strong>：呼び出しの重なりが128段までなら、続けて計算します。それより深いと、1段ごとに画面の更新を1回ほど待つので、急に遅くなります。図の関数に 200 を渡すと、7秒ほどかかります。同じことを何百回も繰り返すときは、「( ) 回繰り返す」などの<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>を使います。</li>
+<li><strong>呼び出しが深いとき</strong>：TurboWarp-Named-Functions の0.24.2以降なら、深い呼び出しも続けて計算します。図の関数に 1000 を渡しても、1秒かかりません。それより前の版では、呼び出しの重なりが128段を超えると急に遅くなり、200 を渡すと7秒ほどかかります。</li>
 <li><strong>標準の TurboWarp で開くとき</strong>：TurboWarp-Named-Functions の0.23.0以降なら動きます。ただし、どの呼び出しも画面の更新を待つので、Plus Editor より時間がかかります。</li></ul>
 <h3 id="array-functions">配列の全項目に関数を使う</h3>
 <p>作った<a class="term" data-glossary href="../../glossary.html#term-function" title="索引：関数">関数</a>を、<code>[1,2,3,4,5]</code>のような配列の項目ごとに順に呼び出せます。「TurboWarp-Named-Functions」の<a class="term" data-glossary href="../../glossary.html#term-palette" title="索引：パレット（ブロックパレット）">パレット</a>にある次の3つの<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>を使い、関数はメニューから選びます。</p>

@@ -103,12 +103,12 @@ export const capture=async(wanted,langs)=>{await prepare();await run(wanted,lang
   await d.getByRole('button',{name:s.save}).click();await W(p,2500);await add('rest',name);await W(p,1500);
   await expect(p,[name],['15']);await place(p);await p.mouse.move(1000,900);await W(p);await shot(p,l,'recursion',{clip:{x:116,y:48,width:720,height:460}});
   const from=n=>p.evaluate(n=>{const top=(window.Blockly||window.ScratchBlocks).getMainWorkspace().getTopBlocks().find(b=>b.type==='event_whenflagclicked');top.getDescendants().find(b=>b.type==='math_number').setFieldValue(String(n),'NUM')},n);
-  // 128段までは1回の更新で終わる。それより深い呼び出しは、1段ごとに1回ほどの更新を待つ。
-  const steps=n=>p.evaluate(async([n,name])=>{const v=vm.runtime.targets.flatMap(t=>Object.values(t.variables)).find(v=>v.name===name),step=vm.runtime._step;let count=0;v.value='';vm.runtime._step=function(){count++;return step.apply(this,arguments)};vm.greenFlag();for(let i=0;i<1500&&v.value==='';i++)await new Promise(r=>setTimeout(r,10));vm.runtime._step=step;if(Number(v.value)!==n*(n+1)/2)throw Error(n+' の結果が違う: '+v.value);return count},[n,name]);
-  await from(127);const shallow=await steps(127);await from(200);const deep=await steps(200);if(shallow>3||deep<150)throw Error('更新の回数が説明と違う: '+shallow+' '+deep);
+  // Named Functions 0.24.2 以降は、128段より深い呼び出しも、1段ごとの更新を待たずに続けて計算する。
+  const steps=n=>p.evaluate(async([n,name])=>{const v=vm.runtime.targets.flatMap(t=>Object.values(t.variables)).find(v=>v.name===name),step=vm.runtime._step;let count=0;v.value='';vm.runtime._step=function(){count++;return step.apply(this,arguments)};const start=performance.now();vm.greenFlag();for(let i=0;i<1500&&v.value==='';i++)await new Promise(r=>setTimeout(r,10));vm.runtime._step=step;if(Number(v.value)!==n*(n+1)/2)throw Error(n+' の結果が違う: '+v.value);return [count,Math.round(performance.now()-start)]},[n,name]);
+  await from(127);const shallow=await steps(127);await from(1000);const deep=await steps(1000);if(shallow[0]>3||deep[1]>1000)throw Error('計算の速さが説明と違う: '+shallow+' '+deep);
   await from(-1);await p.evaluate(()=>vm.greenFlag());await W(p,1500);const running=()=>p.evaluate(()=>vm.runtime.threads.filter(t=>!t.updateMonitor).length);
   const frames=await p.evaluate(()=>new Promise(r=>{let n=0;const f=()=>{n++;requestAnimationFrame(f)};f();setTimeout(()=>r(n),1000)})),before=await running();
-  const opened=c.waitForEvent('page');await p.locator('button:visible',{hasText:l==='ja'?'実行画面を開く':/Open Run View/i}).first().click();const view=await opened;await view.locator('[class*=stop-all_stop-all]').filter({visible:true}).first().click();await W(p,1500);const after=await running();console.log('recursion',l,'steps',shallow,deep,'frames',frames,'threads',before,after);
+  const opened=c.waitForEvent('page');await p.locator('button:visible',{hasText:l==='ja'?'実行画面を開く':/Open Run View/i}).first().click();const view=await opened;await view.locator('[class*=stop-all_stop-all]').filter({visible:true}).first().click();await W(p,1500);const after=await running();console.log('recursion',l,'更新の回数・ミリ秒',shallow,deep,'frames',frames,'threads',before,after);
   if(!before||after)throw Error('終わらない関数を止められない');await c.close()},
 // 計算用に変換できない関数の印。乱数のブロックに印が付き、計算を開始するブロックがないときと、乱数を外したときは付かないことも確かめる。
  async 'compute-mark'(){const c=await context(b,l),p=await open(c,l,sample('media',l));await ready(p);await functions(p);
