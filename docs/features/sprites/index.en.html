@@ -120,7 +120,7 @@
 <li>Use the value that comes back to return the answer. In the picture, it adds n.</li>
 </ol>
 <ul><li><strong>If it never ends</strong>: give the function in the picture -1, and n never becomes 0, so the calls never end. They do not stop by themselves after a while, and the project gets slower and slower. Press the stop button in the run view.</li>
-<li><strong>Deep calls</strong>: up to 128 calls inside one another are worked out in one go. Deeper than that, each level waits for about one screen update, so the function suddenly becomes slow. The function in the picture takes about 7 seconds with 200. To repeat the same thing hundreds of times, use a block such as "repeat ( )".</li>
+<li><strong>Deep calls</strong>: with TurboWarp-Named-Functions 0.24.2 or later, deep calls are also worked out without a break. Even with 1000, the function in the picture takes less than a second. Earlier versions suddenly become slow with more than 128 calls inside one another, and take about 7 seconds with 200.</li>
 <li><strong>Opening the project in standard TurboWarp</strong>: it works with TurboWarp-Named-Functions 0.23.0 or later. Every call waits for a screen update, though, so it takes longer than in Plus Editor.</li></ul>
 <h3 id="array-functions">Use a function on every item of an array</h3>
 <p>You can call your function for each item of an array such as <code>[1,2,3,4,5]</code>, in order. Use these three blocks in the "TurboWarp-Named-Functions" palette and choose the function from the menu.</p>
