@@ -55,6 +55,7 @@
 <li class="subsection"><a href="#list-table">リストを表やツリーで編集する</a></li>
 <li class="subsection"><a href="#list-schema">リストの項目の型を宣言する</a></li>
 <li class="subsection"><a href="#list-choices">セルの値を選択肢から選ぶ</a></li>
+<li class="subsection"><a href="#list-storage">オブジェクトや配列の持ち方を選ぶ</a></li>
 <li class="subsection"><a href="#choices">選択肢に名前を付け、ブロックで選ぶ</a></li>
 <li class="subsection"><a href="#actor-switch">クローンをアクター名で選ぶ</a></li>
 <li><a href="#messages">3.6 メッセージの送受信を確かめる</a></li>
@@ -287,6 +288,25 @@
 <li><strong>選択肢にない値</strong>：「石（選択肢にない値）」のように表示されます。別の値を選ぶまで、<a class="term" data-glossary href="../../glossary.html#term-list" title="索引：リスト">リスト</a>の中身は変わりません。</li>
 <li><strong>メニューにない値を入れる</strong>：「ほかの値を入力…」を選ぶと、自由に入力できます。その値には、合わないことを示す印が付きます。</li>
 <li><strong>「キーなし」</strong>：必須（required）にしていないプロパティでは、「キーなし」も選べます。選ぶと、その項目からキーが消えます。</li>
+</ul>
+<h3 id="list-storage">オブジェクトや配列の持ち方を選ぶ</h3>
+<p><a class="term" data-glossary href="../../glossary.html#term-list" title="索引：リスト">リスト</a>にオブジェクトや配列を入れる方法は2つあります。リストごとに選べて、後から切り替えられます。迷ったら「<a class="term" data-glossary href="../../glossary.html#term-json" title="索引：JSON">JSON</a>の<a class="term" data-glossary href="../../glossary.html#term-string" title="索引：文字列">文字列</a>」のままで使います。</p>
+<ul>
+<li><strong>JSONの文字列</strong>：<code>{"名前":"スライム"}</code>という文字として入れます。何も選ばなければ、こちらになります。</li>
+<li><strong>値のまま</strong>：オブジェクトや配列を、そのままデータとして入れます。項目がとても多いときや、「{」で始まるふつうの文字とデータを区別したいときに向いています。</li>
+</ul>
+<ol>
+<li><a href="#list-table">表のタブ</a>の下にある「項目の持ち方」を開き、「値のままに切り替える…」を押します。</li>
+<li>変わる項目の数と、<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>に置く<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>を確かめて、「切り替える」を押します。</li>
+<li>取り消すときは、表の「<a class="term" data-glossary href="../../glossary.html#term-undo" title="索引：元に戻す（Undo）">元に戻す</a>」を1回押します。項目とブロックの両方が元に戻ります。JSONの文字列にも、同じ場所から切り替えられます。</li>
+</ol>
+<ul>
+<li><strong>使う<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a></strong>：「TurboWarp-Named-Values」の0.4.0以降を使います。作品になければ、切り替えるときに加わります。</li>
+<li><strong>ブロックで値を追加する</strong>：Named-Valuesの「JSON ( ) の値」を、「( ) を ( ) に追加する」の中に入れます。JSONの文字列をそのまま追加すると、値のままのリストでも文字として入ります。</li>
+<li><strong>文字が必要なブロック</strong>：「( ) と ( )」や「( ) = ( )」などでは、値がJSONの文字列として扱われます。</li>
+<li><strong>残った文字列を値に変える</strong>：値のままのリストにJSONの文字列が残っていると、「残っているJSONの文字列を、値に変える…」が出ます。</li>
+<li><strong>アクターの状態に保存したとき</strong>：<a href="../documents/#actor-state">スプライトの状態</a>には、JSONの文字列として保存されます。状態を戻すと、リストの項目もJSONの文字列になります。値にするには、上の方法で変えます。</li>
+<li><strong>ほかの環境で開く</strong>：持ち方を選ぶブロックを置いた作品は、<a class="term" data-glossary href="../../glossary.html#term-scratch" title="索引：Scratch">Scratch</a>では開けません。標準のTurboWarpで開くには、<a href="../save/#openability">機能拡張の保存形式</a>を「作品 JSON 内のデータ」にします。</li>
 </ul>
 <h3 id="choices">選択肢に名前を付け、ブロックで選ぶ</h3>
 <p>「北・東・南・西」のような決まった値の集まりに名前を付け、<a class="term" data-glossary href="../../glossary.html#term-script" title="索引：スクリプト">スクリプト</a>の中でメニューから選べます。ほかのプログラミング言語で「列挙型」や「enum」と呼ばれるものです。<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>「TurboWarp-Named-Values」の<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>を使います。</p>

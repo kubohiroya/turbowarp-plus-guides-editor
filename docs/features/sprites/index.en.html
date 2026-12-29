@@ -55,6 +55,7 @@
 <li class="subsection"><a href="#list-table">Edit a list as a table or a tree</a></li>
 <li class="subsection"><a href="#list-schema">Declare the type of the items in a list</a></li>
 <li class="subsection"><a href="#list-choices">Choose the value of a cell from a menu</a></li>
+<li class="subsection"><a href="#list-storage">Choose how a list holds objects and arrays</a></li>
 <li class="subsection"><a href="#choices">Name a set of choices and pick from it in blocks</a></li>
 <li class="subsection"><a href="#actor-switch">Choose a clone by actor name</a></li>
 <li><a href="#messages">3.6 Check who sends and receives messages</a></li>
@@ -287,6 +288,25 @@
 <li><strong>A value that is not a choice</strong>: it is shown as in "stone (not one of the choices)". The list does not change until you choose another value.</li>
 <li><strong>Entering a value that is not in the menu</strong>: choose "Enter another value…" to type freely. That value gets the mark for values that do not fit.</li>
 <li><strong>"No key"</strong>: for a property that is not required, you can also choose "No key". This removes the key from the item.</li>
+</ul>
+<h3 id="list-storage">Choose how a list holds objects and arrays</h3>
+<p>A list can hold objects and arrays in two ways. You choose one for each list and can switch later. If you are not sure, stay with "JSON text".</p>
+<ul>
+<li><strong>JSON text</strong>: an item is text such as <code>{"name":"slime"}</code>. A list uses this way unless you choose the other.</li>
+<li><strong>values</strong>: an item is the object or array itself. This suits a list with a great many items, and a list where ordinary text that starts with "{" must be told apart from data.</li>
+</ul>
+<ol>
+<li>Open "Items are held as" at the bottom of the <a href="#list-table">table tab</a> and press "Switch to values…".</li>
+<li>Check how many items change and which block is added to the code, and press "Switch".</li>
+<li>To take it back, press "Undo" in the table once. Both the items and the block go back. You can switch to JSON text in the same place.</li>
+</ol>
+<ul>
+<li><strong>The extension</strong>: this uses "TurboWarp-Named-Values" 0.4.0 or later. It is added when you switch if the project does not have it.</li>
+<li><strong>Add a value with blocks</strong>: put the block "value of JSON ( )" of Named-Values in "add ( ) to ( )". JSON text that you add as it is stays text, even in a list that holds values.</li>
+<li><strong>Blocks that need text</strong>: "join ( ) ( )", "( ) = ( )" and so on use the JSON text of a value.</li>
+<li><strong>Turn text that is left into values</strong>: when a list that holds values still has JSON text, "Turn the remaining JSON text into values…" appears.</li>
+<li><strong>Saving the state of an actor</strong>: the <a href="../documents/index.en.html#actor-state">state of a sprite</a> keeps the items as JSON text. After you restore the state, the items of the list are JSON text too. Turn them into values as above.</li>
+<li><strong>Opening the project elsewhere</strong>: Scratch cannot open a project with the block that chooses the way. For the standard TurboWarp, set the <a href="../save/index.en.html#openability">storage format of the extension</a> to "Data in the project JSON".</li>
 </ul>
 <h3 id="choices">Name a set of choices and pick from it in blocks</h3>
 <p>You can give a name to a fixed set of values, such as north, east, south and west, and pick one from a menu in your scripts. Other programming languages call this an "enumeration" or "enum". Use the blocks of the extension "TurboWarp-Named-Values".</p>

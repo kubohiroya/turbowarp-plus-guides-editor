@@ -1,5 +1,22 @@
 # 機能ガイドと講座の検証記録
 
+## リストの持ち方の切り替え（2026-12-30、ローカル）
+
+[オブジェクトや配列の持ち方を選ぶ](../docs/features/sprites/index.html#list-storage)を日英で加えました。固定版より新しい Plus Editor の公開版 [eff18b3](https://github.com/kubohiroya/turbowarp-plus-editor/commit/eff18b328114798dd88c9665dbb945638dd4facc)（Variable Table 0.7.0）と、公開中のカタログの Named Values 0.4.0 の機能です。
+
+公開版の2つのパッケージを組み込んで手元でビルドした画面で、次のことを確かめました。
+
+- 切り替え、元に戻す、やり直す、逆向きの切り替え、保存、開き直し
+- 標準の TurboWarp（手元でビルドした 1d25ab0）と、パッケージした作品での実行。URLで参照した機能拡張はサンドボックスに入るため、標準の TurboWarp では開けませんでした。
+- 作品フォルダの往復、Git の差分と統合の処理では、値の形が変わらないこと
+- アクターの状態の処理では、値がJSONの文字列に変わること（パッケージの関数で確認）
+
+**残っているもの**
+
+- 同じ作品を2つのタブで開くと、Named Values 0.4.0 と Variable Table 0.7.0 では、もう一方のタブで値が `[object Object]` として扱われ、持ち方のブロックの選択の変更も届きません。直した版が公開されるまで残ります。
+- 図は加えていません。表の下に「項目の持ち方」の行が増えたので、`list-table` などの図は、固定版を更新するときに撮り直します。
+- 公開サイトと実物のスマートフォンでは操作していません。
+
 ## 固定版の更新と引数の自動表示（2026-12-30、ローカル）
 
 固定版を 549876d から公開版 [edf8704](https://github.com/kubohiroya/turbowarp-plus-editor/commit/edf8704660319061e0a55d07958463c34e9f111b) に更新し、[差分](https://github.com/kubohiroya/turbowarp-plus-editor/compare/549876d2cf065d8290420521b6b407c2d0ea48a3...edf8704660319061e0a55d07958463c34e9f111b)に合わせて日英のガイドを直しました。
