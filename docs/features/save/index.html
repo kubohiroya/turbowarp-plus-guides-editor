@@ -43,6 +43,7 @@
 <li class="subsection"><a href="#running-stage-options">再生中のスプライトのドラッグと選択を許可する</a></li>
 <li><a href="#project-uri">10.4 作品のURIを指定してキャッシュを分ける</a></li>
 <li><a href="#storage">10.5 機能拡張のコードの格納方式を選ぶ</a></li>
+<li class="subsection"><a href="#openability">この作品を開ける環境を確かめる</a></li>
 <li><a href="#payload-formats">10.6 ソースデータと素材の格納方式を選ぶ</a></li>
 <li class="subsection"><a href="#publish-assets">素材をGitHub Pagesに公開して参照にする</a></li>
 <li><a href="#packager">10.7 作品を書き出して単一HTMLで配布する</a></li>
@@ -133,12 +134,27 @@
 <tr><th scope="row">作品の中の <a class="term" data-glossary href="../../glossary.html#term-data-url" title="索引：data URL">data: アドレス</a>から<br><small>記録名：<code>embedded-data</code></small></th><td>作品<a class="term" data-glossary href="../../glossary.html#term-json" title="索引：JSON">JSON</a>内のデータ</td><td>コードをdata URL（データそのものを文字に置き換えて、アドレスの形で書いたもの）にして、作品のJSON（<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>や設定を書いた作品データ）の中に直接書き込みます。標準のTurboWarpでもコードを読み込める形式です。</td></tr>
 </tbody></table></div>
 <h3>追加済みの機能拡張の格納方式を変える</h3>
-<p>「ファイル」→「作品の設定」→「機能拡張…」を開くと、作品で使っている機能拡張ごとに現在の格納方式が表示されます。配信元のURLが記録されている機能拡張では、格納方式を選び直せます。選び直したら「格納方式を適用」を押し、SB3を保存します。機能拡張を使っていない作品では「使用中の機能拡張はありません。」と表示されます。</p>
+<p>「ファイル」→「作品の設定」→「機能拡張…」を開くと、作品で使っている機能拡張ごとに現在の格納方式が表示されます。配信元のURLが記録されている機能拡張では、格納方式を選び直せます。選び直したら「変更内容を確認」、「適用」の順に押し、SB3を保存します。機能拡張を使っていない作品では「使用中の機能拡張はありません。」と表示されます。</p>
 <div class="flow" role="img" aria-label="配信元から取得する格納方式はSB3にURLを記録し配信元からコードを読む。作品に同梱する格納方式はSB3にコードを同梱する。"><div>配信元から取得<br><small>キャッシュを残す・毎回取得する<br>SB3：URL＋ハッシュ</small></div><span>→</span><div>配信元から読込<br><small>内容を照合</small></div><span class="divider">／</span><div>作品に同梱<br><small>作品の中から（data: アドレスを含む）<br>SB3：コード＋ハッシュ</small></div><span>→</span><div>作品内から読込<br><small>内容を照合</small></div></div>
 <p>配信元から取得する格納方式では、URLが同じでも内容が変わると照合に失敗します。通信なしで開けるかどうかは、必要なコードやデータが手元にそろっているかで決まります。コードを同梱しても、機能拡張が外部の<dfn data-glossary id="dfn-api"><a class="term" data-glossary href="../../glossary.html#term-api" title="索引：API">API</a></dfn>（ほかのサービスの機能を、プログラムから呼び出すための窓口）や画像などを取得するなら通信が必要です。</p>
 <p>キャッシュを作品ごとに分けるには、<a href="#project-uri">作品のURI</a>を使います。細かな制約・互換性は<a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/docs/sb3-save-format.md">SB3保存形式</a>と<a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/docs/extension-authoring-ui.md">機能拡張一覧の仕様</a>を参照してください。</p>
 
-<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Fwork%2Fchapter_40-4.0.sb3">プラとモコの講座「作品へのデータの同梱と外部参照を選ぶ」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-40">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_40.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_40-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Ftalk-lessons%2Fchapter_40.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
+<!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Fwork%2Fchapter_40-4.0.sb3">プラとモコの講座「作品へのデータの同梱と外部参照を選ぶ」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-40">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_40.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_40-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Ftalk-lessons%2Fchapter_40.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --><h3 id="openability">この作品を開ける環境を確かめる</h3>
+<p>作品を人に渡す前に、相手の環境で開けるかを確かめられます。<a class="term" data-glossary href="../../glossary.html#term-sb3" title="索引：SB3">SB3</a>を保存したとき、本家の<a class="term" data-glossary href="../../glossary.html#term-scratch" title="索引：Scratch">Scratch</a>か標準のTurboWarpで開けない作品なら、画面の下に「保存しました。この作品は、本家Scratchでは開けません。」のような知らせが出ます。作品は保存されているので、そのまま作業を続けられます。</p>
+<ol>
+<li>知らせの「くわしく」を押します。知らせがないときも、「ファイル」→「作品の設定」→「この作品を開ける環境…」で同じ画面を開けます。</li>
+<li>環境ごとに、開けるかどうかと、開けない原因の<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>を確かめます。</li>
+<li>標準のTurboWarpで開けるようにするには、「<a class="term" data-glossary href="../../glossary.html#term-storage-method" title="索引：格納方式">格納方式</a>を変える…」を押し、原因の機能拡張の「保存形式」で「作品 <a class="term" data-glossary href="../../glossary.html#term-json" title="索引：JSON">JSON</a> 内のデータ」を選びます。「変更内容を確認」、「適用」の順に押してから、SB3を保存します。</li>
+</ol>
+<figure class="guide-detail"><a href="../images/openability-dialog.png"><img src="../images/openability-dialog.png" width="576" height="618" alt="「この作品を開ける環境」の画面。Plus Editorと書き出したHTMLは開ける。標準のTurboWarpと本家Scratchは開けず、原因はどちらも Kamishibai DSL 4.0 Runtime のブロック3個。標準のTurboWarpの欄に「格納方式を変える…」のボタンがある。" loading="lazy"></a><figcaption>紙芝居の機能拡張を使う作品の例。機能拡張のコードを配信元から取得する形で保存しているので、標準のTurboWarpでも開けません。</figcaption></figure>
+<ul>
+<li><strong>本家のScratch</strong>：Scratchにない機能拡張の<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>があると、格納方式を変えても開けません。Scratchは理由を表示せず、読み込み中のまま止まります。相手がScratchを使うなら、そのブロックを使わない作品にするか、<a href="#packager">HTMLに書き出して</a>渡します。</li>
+<li><strong>標準のTurboWarp</strong>：開くときに、機能拡張の実行の許可を求められます。「<a class="term" data-glossary href="../../glossary.html#term-sandbox" title="索引：サンドボックス">サンドボックス</a>なし」での実行が必要な機能拡張もあります。</li>
+<li><strong>「開ける」の意味</strong>：作品を読み込めるという意味です。Plusだけの機能を使っていると、開けても同じようには動かないことがあります。</li>
+<li><strong>知らせの回数</strong>：同じ作品では1回だけ出ます。開けない環境が増えると、もう一度出ます。「この作品では出さない」を押すと、このブラウザーではその作品の知らせが出なくなります。<a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">作品フォルダ</a>への保存では出ません。</li>
+</ul>
+
+</section>
 
 <section id="payload-formats">
 

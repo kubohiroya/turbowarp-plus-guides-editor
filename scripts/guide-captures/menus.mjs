@@ -15,8 +15,12 @@ export const capture=(wanted,langs)=>run(wanted,langs,(b,l)=>{const j=l==='ja',t
  'extensions-dialog':async p=>{await menu(p,F);await sub(p,t('作品の設定','Project Settings'));await pick(p,t('機能拡張…','Extensions…'));return dlg(p)},
  'project-data-dialog':async p=>{await menu(p,F);await sub(p,t('作品の設定','Project Settings'));await pick(p,t('組み込みデータ…','Project Data…'));return dlg(p)},
  'export-dialog':async p=>{await menu(p,F);await sub(p,t('書き出し・公開','Export and Publish'));await pick(p,t('書き出し…','Export…'));return dlg(p)},
+ 'openability-dialog':async p=>{await p.waitForFunction(()=>window.vm.runtime._blockInfo.some(x=>x.id==='kubohiroyakamishibai4'),null,{timeout:60000});await W(p,3000);
+  await menu(p,F);await sub(p,t('作品の設定','Project Settings'));await pick(p,t('この作品を開ける環境…','Where This Project Opens…'));const d=dlg(p);await d.locator('li[data-environment="turbowarp"][data-opens="false"]').waitFor();return d},
  };
- return Object.fromEntries(Object.entries(S).map(([n,f])=>[n,async()=>{const {viewport,clip}=records[(j?'':'en/')+n+'.png'];const c=await context(b,l,viewport),p=await open(c,l);await ready(p);const d=await f(p);
+ // 作品を開いて撮る場面。第1単元の機能拡張は配信元から取得する形で保存してある。カタログで信頼済みなら、許可の確認は出ない。
+ const works={'openability-dialog':t('docs/work/','docs/en/work/')+'chapter_01-4.0.sb3'};
+ return Object.fromEntries(Object.entries(S).map(([n,f])=>[n,async()=>{const {viewport,clip}=records[(j?'':'en/')+n+'.png'];const c=await context(b,l,viewport),p=await open(c,l,works[n]&&await fs.readFile(REPO+'/'+works[n]));if(works[n])await p.getByRole('button',{name:t('すべて有効にして実行','Enable all and run'),exact:true}).click({timeout:20000}).catch(()=>{});await ready(p);const d=await f(p);
   await shot(d??p,l,n,d||!clip?{}:{clip});await c.close()}]));
 });
-export const scenes=['plus-workspace-current','code-menu','edit-menu','plus-menu','record-menu','stage-menu-current','layout-menu','panel-menu','new-project-dialog','save-as-dialog','extensions-dialog','project-data-dialog','export-dialog'];
+export const scenes=['plus-workspace-current','code-menu','edit-menu','plus-menu','record-menu','stage-menu-current','layout-menu','panel-menu','new-project-dialog','save-as-dialog','extensions-dialog','project-data-dialog','export-dialog','openability-dialog'];

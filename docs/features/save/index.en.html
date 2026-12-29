@@ -43,6 +43,7 @@
 <li class="subsection"><a href="#running-stage-options">Allow dragging and selecting sprites while running</a></li>
 <li><a href="#project-uri">10.4 Set the project URI to keep caches separate</a></li>
 <li><a href="#storage">10.5 Choose the storage format for extension code</a></li>
+<li class="subsection"><a href="#openability">Check where the project opens</a></li>
 <li><a href="#payload-formats">10.6 Choose the storage format for source data and assets</a></li>
 <li class="subsection"><a href="#publish-assets">Publish assets to GitHub Pages and reference them</a></li>
 <li><a href="#packager">10.7 Export a project as a single HTML file</a></li>
@@ -133,10 +134,25 @@
 <tr><th scope="row">In the project, as a data address<br><code>embedded-data</code></th><td>Data in the project JSON</td><td>Embeds the code as a data URL in the project JSON, the data that describes the blocks and settings. A data URL contains the data itself encoded as text. Standard TurboWarp can also load code in this form.</td></tr>
 </tbody></table></div>
 <h3>Change the storage format of an extension you already added</h3>
-<p>Open "File" → "Project Settings" → "Extensions…" to see the current storage format of each extension used in the project. For extensions with a recorded source URL, you can choose the storage format again. After choosing, click "Apply Storage Settings" and save the SB3. A project that uses no extensions shows "No extensions in use."</p>
+<p>Open "File" → "Project Settings" → "Extensions…" to see the current storage format of each extension used in the project. For extensions with a recorded source URL, you can choose the storage format again. After choosing, click "Check Changes", then "Apply", and save the SB3. A project that uses no extensions shows "No extensions in use."</p>
 <div class="flow" role="img" aria-label="Storage formats that fetch from a server record the URL in the SB3 and read the code from the server. Storage formats that bundle the code put it in the SB3."><div>Fetch from a server<br><small>Keep a copy / Fetch each time<br>SB3: URL + hash</small></div><span>→</span><div>Load from the server<br><small>verify the content</small></div><span class="divider">/</span><div>Bundle in the project<br><small>In the project (including as a data address)<br>SB3: code + hash</small></div><span>→</span><div>Load from the project<br><small>verify the content</small></div></div>
 <p>With storage formats that fetch from a server, verification fails if the content changes, even when the URL stays the same. Whether the project opens without a network depends on whether the code and data it needs are available locally. Even with bundled code, an extension that fetches external APIs or images needs a network.</p>
 <p>To keep caches separate for each project, use the <a href="#project-uri">project URI</a>. For detailed constraints and compatibility, see the <a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/docs/sb3-save-format.md">SB3 save format</a> and the <a href="https://github.com/kubohiroya/turbowarp-plus-editor/blob/main/docs/extension-authoring-ui.md">extension list specification</a>.</p>
+
+<h3 id="openability">Check where the project opens</h3>
+<p>Before you give a project to someone, you can check whether it opens in the editor they use. When you save an SB3 that does not open in the official Scratch or in standard TurboWarp, a message such as "Saved. This project does not open in the official Scratch." appears at the bottom of the window. The project is already saved, so you can keep working.</p>
+<ol>
+<li>Press "Details" in the message. You can open the same view at any time with "File" → "Project Settings" → "Where This Project Opens…".</li>
+<li>For each environment, check whether the project opens and which extensions keep it from opening.</li>
+<li>To make it open in standard TurboWarp, press "Change How They Are Stored…" and choose "Data in the project JSON" as the storage format of those extensions. Press "Check Changes", then "Apply", and save the SB3.</li>
+</ol>
+<figure class="guide-detail"><a href="../images/en/openability-dialog.png"><img src="../images/en/openability-dialog.png" width="576" height="618" alt="The Where This Project Opens view. TurboWarp Plus Editor and the exported HTML open the project. Standard TurboWarp and the official Scratch do not, both because of three blocks of Kamishibai DSL 4.0 Runtime. The standard TurboWarp entry has a Change How They Are Stored… button." loading="lazy"></a><figcaption>A project that uses the Kamishibai extension. Its code is fetched from a server, so standard TurboWarp cannot open the project either.</figcaption></figure>
+<ul>
+<li><strong>The official Scratch</strong>: A project with blocks of extensions that Scratch does not have never opens there, whatever the storage format. Scratch gives no reason and stays on its loading screen. For someone who uses Scratch, make the project without those blocks, or <a href="#packager">export it as HTML</a>.</li>
+<li><strong>Standard TurboWarp</strong>: It asks for permission to run the extensions when the project is opened. Some extensions also have to run without the sandbox.</li>
+<li><strong>What "opens" means</strong>: The project can be loaded. If it uses features that only Plus has, it may still not work the same way.</li>
+<li><strong>How often the message appears</strong>: Once per project, and again if it stops opening in another environment. Press "Don’t show for this project" to turn it off for that project in this browser. Saving into a project folder does not show it.</li>
+</ul>
 
 </section>
 
