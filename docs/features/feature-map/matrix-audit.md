@@ -5,7 +5,7 @@
 - [機械可読の対応表](matrix.json) ・ [固定入力と更新手順](https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/main/docs/guide-audit.md)
 - Plus Editor 固定版 927525026f0904457ae9e3f3e45872e9aaef82fc ・ 公開版 927525026f0904457ae9e3f3e45872e9aaef82fc
 - 固定 GUI 5b8647810331a80b40e920ac064ba46d23db2cd6 ・ アドオン 81 件 ・ カタログ 48 件（2026-12-29T19:20:50.985Z）
-- 入門 72 単元から 178 節中 164 節に直接参照あり。専門 17 講座 161 単元を収録。
+- 入門 72 単元から 179 節中 164 節に直接参照あり。専門 17 講座 161 単元を収録。
 - 旧ガイド参照 0 単元。章全体へのリンクと旧ガイドへのリンクは個別の節への参照に数えません。
 - 本編の掲載画像 201 件。撮影版と画像ハッシュの一致 10 件、固定版と照合済み 190 件、外部サイトの撮影記録を確認 1 件、別版の例など要確認 0 件、版不明 0 件。[撮影・比較記録](../images/capture.json)
 
@@ -23,6 +23,8 @@
 - 実装候補なし sprites/#choices
 - 節への直接参照なし blocks/#argument-layout
 - 実装候補なし save/#openability
+- 実装候補なし save/#environment-marks
+- 節への直接参照なし save/#environment-marks
 - 実装候補なし git/#start-git
 - 実装候補なし git/#git-destination
 - 節への直接参照なし editor-guide/#published-tours
@@ -216,6 +218,7 @@ site の直接参照と別パッケージからの参照が見つからなかっ
 | [10.4 作品のURIを指定してキャッシュを分ける](../save/#project-uri) ・ [EN](../save/index.en.html#project-uri) | extension-loader [editor-project-uri](https://github.com/kubohiroya/turbowarp-extension-loader/blob/09868fb82a9847b6f70129557bf92c95acab1a75/test/scratch-vm/editor-project-uri.test.ts) | 1 |
 | [10.5 機能拡張のコードの格納方式を選ぶ](../save/#storage) ・ [EN](../save/index.en.html#storage) | project-folder [browser-storage-mode](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/19f5a9de14b7dfe5b7315ca84c726d2636355aae/test/browser-storage-mode.test.js), [folder-destinations](https://github.com/kubohiroya/turbowarp-plus-editor-project-folder/blob/19f5a9de14b7dfe5b7315ca84c726d2636355aae/test/folder-destinations.test.js) | 1 |
 | [この作品を開ける環境を確かめる](../save/#openability) ・ [EN](../save/index.en.html#openability) |  | 1 |
+| [使えないブロックに印を付けて探す](../save/#environment-marks) ・ [EN](../save/index.en.html#environment-marks) |  | 0 |
 | [10.6 ソースデータと素材の格納方式を選ぶ](../save/#payload-formats) ・ [EN](../save/index.en.html#payload-formats) | sb3-save-format [dialog-model](https://github.com/kubohiroya/turbowarp-sb3-save-format/blob/28506708a60d026f90022c26278679bf295647a4/tests/dialog-model.test.ts), [sb3-save-format](https://github.com/kubohiroya/turbowarp-sb3-save-format/blob/28506708a60d026f90022c26278679bf295647a4/tests/sb3-save-format.test.ts), [writer](https://github.com/kubohiroya/turbowarp-sb3-save-format/blob/28506708a60d026f90022c26278679bf295647a4/tests/writer.test.ts) / workbench [project-save-format](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/e1d784ca83610ae610c164bfb63d894b27b2cab0/test/project-save-format.test.ts), [project-payload-approval](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/e1d784ca83610ae610c164bfb63d894b27b2cab0/test/project-payload-approval.test.ts) / extension-manifest [distribution](https://github.com/kubohiroya/turbowarp-extension-manifest/blob/e454ff5da68bd4dd82ed57b656ceaed9b9cd9e9b/tests/distribution.test.ts) | 1 |
 | [素材をGitHub Pagesに公開して参照にする](../save/#publish-assets) ・ [EN](../save/index.en.html#publish-assets) | workbench [asset-publication](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/e1d784ca83610ae610c164bfb63d894b27b2cab0/test/asset-publication.browser.ts), [asset-publication](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/e1d784ca83610ae610c164bfb63d894b27b2cab0/test/asset-publication.test.ts), [editor-asset-publication](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/e1d784ca83610ae610c164bfb63d894b27b2cab0/test/editor-asset-publication.browser.ts) / git [pages-asset-publication](https://github.com/kubohiroya/turbowarp-plus-editor-git/blob/fd03db14ecbb47528b3e92f6a5e66b1b2d6f1f63/test/pages-asset-publication.test.js) | 1 |
 | [10.7 作品を書き出して単一HTMLで配布する](../save/#packager) ・ [EN](../save/index.en.html#packager) | extension-loader [packager-handoff](https://github.com/kubohiroya/turbowarp-extension-loader/blob/09868fb82a9847b6f70129557bf92c95acab1a75/test/packager-handoff.test.ts), [packager-page](https://github.com/kubohiroya/turbowarp-extension-loader/blob/09868fb82a9847b6f70129557bf92c95acab1a75/test/packager-page.test.ts) | 3 |
