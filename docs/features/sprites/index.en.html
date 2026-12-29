@@ -242,8 +242,10 @@
 <ul>
 <li><strong>What gets a mark</strong>: a value of another type, a value outside the limits or the allowed values, a required key that is missing, and a key that is not declared. A key that is not declared gets a mark only when the schema does not allow undeclared properties. The tree shows the marks too.</li>
 <li><strong>New rows</strong>: "Add row" makes a row with all the required keys. A list with no items also shows the declared columns.</li>
+<li><strong>Write the schema as JSON</strong>: instead of the name of a schema, you can write JSON such as <code>{"type":"object","properties":{"health":{"type":"number"}}}</code>. This works without Named-Functions.</li>
 <li><strong>Nothing is blocked</strong>: a declaration only adds marks. You can still put in a value that does not fit, and the project runs the same way.</li>
 <li><strong>After renaming a schema</strong>: the name in the declaration block does not change. Write the new name there too. When the schema is not found, the tab shows the reason and the type guessed from the items.</li>
+<li><strong>Scratch cannot open the project</strong>: Scratch cannot load these extensions, so it cannot open a project that has a declaration block. Do not add a declaration to a project that must also open in Scratch.</li>
 </ul>
 <h3 id="list-choices">Choose the value of a cell from a menu</h3>
 <p>When only certain values are allowed, such as grass, fire and water, declare them. You can then choose the value of a cell from a menu in the table, which prevents typing mistakes.</p>
