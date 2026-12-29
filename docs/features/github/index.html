@@ -175,7 +175,7 @@
 <p>保存すると編集内容が<a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">作品フォルダ</a>に書き込まれ、<dfn data-glossary id="dfn-commit"><a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a></dfn>すると選んだファイルの変更が手元の<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a><a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>に加わります。<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>に送るには<dfn data-glossary id="dfn-push"><a class="term" data-glossary href="../../glossary.html#term-push" title="索引：プッシュ（push）">push</a></dfn>を使います。</p>
 <ol>
 <li>「ファイルの保存」を開きます。未保存のファイル名を選ぶと、右側で最新コミット（<a class="term" data-glossary href="../../glossary.html#term-head" title="索引：HEAD（ヘッド）">HEAD</a>）との<a class="term" data-glossary href="../../glossary.html#term-diff" title="索引：差分">差分</a>を確認できます。「未保存のファイルを保存」を押すと編集内容が作品フォルダに書き込まれます。</li>
-<li>横の「コミット」に切り替えます。ファイル名を押すと、中央で差分を確認できます。作品の<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>は<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>や<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>の「コード」を選ぶと、変更前と変更後の<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>で比較できます。</li>
+<li>横の「コミット」に切り替えます。左の「変更されているもの」には、変更の種類を示す M（変更）・A（追加）・D（削除）・U（新しいファイル）の印が付きます。ファイル名を押すと、中央で差分を確認できます。作品の<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>は<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>や<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>の「コード」を選ぶと、変更前と変更後の<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>で比較できます。</li>
 <li>コミットする項目やファイルにチェックを付けます。差分を開き、その下の「コミットに含める」で選ぶこともできます。右のコミット欄で選択件数を確かめ、「<dfn data-glossary id="dfn-commit-message"><a class="term" data-glossary href="../../glossary.html#term-commit-message" title="索引：コミットメッセージ">コミットメッセージ</a></dfn>」に変更内容（例：<code>ネコが進む歩数を変更 (#12)</code>）を入力して「コミットの実行」を押します。</li>
 <li>画面左上の「Git 履歴」で作ったコミットを選ぶと、含まれた変更を確認できます。</li>
 </ol>
@@ -192,7 +192,7 @@
 <li>最初のコミットでは、作品全体を記録します。作品全体を選ぶときは、「ファイル単位の一覧」で<code>project.source.json</code>にチェックを付けます。</li>
 </ul>
 <h3 id="amend-commit">直前のコミットを修正する（Amend）</h3>
-<p><a class="term" data-glossary href="../../glossary.html#term-commit-message" title="索引：コミットメッセージ">コミットメッセージ</a>の書き間違いや、ファイルの入れ忘れは、<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>に送る前なら直せます。<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>欄の「そのほかの操作」を開き、「直前のコミットを修正（Amend）」にチェックを付けると、直前のコミットメッセージが入ります。<a class="term" data-glossary href="../../glossary.html#term-message" title="索引：メッセージ（送る・受け取る）">メッセージ</a>を直し、加えたいファイルがあればチェックを付けて、「コミットを修正」を押します。コミットは増えず、直前のコミットが置き換わります。作者と作成日時は変わりません。</p>
+<p><a class="term" data-glossary href="../../glossary.html#term-commit-message" title="索引：コミットメッセージ">コミットメッセージ</a>の書き間違いや、ファイルの入れ忘れは、<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>に送る前なら直せます。<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>欄の「コミットの実行」の右の▼を押し、「コミットの実行（Amend）」を選ぶと、直前のコミットメッセージが入ります。<a class="term" data-glossary href="../../glossary.html#term-message" title="索引：メッセージ（送る・受け取る）">メッセージ</a>を直し、加えたいファイルがあればチェックを付けて、「コミットの実行（Amend）」を押します。コミットは増えず、直前のコミットが置き換わります。作者と作成日時は変わりません。</p>
 <p>次のコミットは修正できません。代わりに、新しいコミットを追加します。</p>
 <ul>
 <li>GitHubに送ったコミット。送ったかどうかを確認できていないときは、「最新情報を取得（<a class="term" data-glossary href="../../glossary.html#term-fetch" title="索引：フェッチ（fetch）">fetch</a>）」を押してからもう一度試します。</li>
@@ -200,11 +200,11 @@
 <li>終わっていない「保存してコミット…」が使っているコミット。先にその処理を終えると修正できます。</li>
 </ul>
 <h3 id="discard-changes">コミットしていない変更を破棄する</h3>
-<p>保存したあとで、直前の<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>の状態に戻したくなった変更は、「コミット」の「変更の取り消し」から破棄できます。始める前に作品の実行を止め、未保存の編集を保存するか取り消します。</p>
+<p>保存したあとで、直前の<a class="term" data-glossary href="../../glossary.html#term-commit" title="索引：コミット">コミット</a>の状態に戻したくなった変更は、「コミット」で破棄できます。始める前に作品の実行を止め、未保存の編集を保存するか取り消します。</p>
 <h4>作品の変更を項目ごとに戻す</h4>
 <ol>
 <li>「<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>と<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>」で、戻したい「<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>」や<a class="term" data-glossary href="../../glossary.html#term-costume" title="索引：コスチューム">コスチューム</a>、<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>などの項目を選びます。</li>
-<li><a class="term" data-glossary href="../../glossary.html#term-diff" title="索引：差分">差分</a>の下の「変更の取り消し」を開き、「変更を破棄…」を押します。</li>
+<li><a class="term" data-glossary href="../../glossary.html#term-diff" title="索引：差分">差分</a>の下の左端にある「変更を破棄…」を押します。</li>
 <li>確認の画面で項目を確かめ、「破棄する」を押します。選んだ項目だけが直前のコミットの状態に戻り、ほかの変更は残ります。</li>
 <li>「作品を再読込」が表示されたら、押すと戻したあとの作品が開きます。</li>
 </ol>
@@ -225,7 +225,7 @@
 <figcaption>破棄した直後。「ステージとスプライト」の変更がなくなり、ほかのファイルの変更は残っています。</figcaption>
 </figure>
 <h4>そのほかのファイルの変更を破棄する</h4>
-<p><code>README.md</code>など「その他のファイル」は、ファイル名を選び、差分の下の「変更の取り消し」から「変更を破棄…」を押します。まとめて戻すときは、ファイルにチェックを付け、左の一覧の「変更の取り消し」から「選んだ変更を破棄…」を押します。<strong>こちらの変更は、破棄すると元に戻せません。</strong>確認の画面で対象のファイルを確かめてください。</p>
+<p><code>README.md</code>など「その他のファイル」は、ファイル名を選び、差分の下の「変更を破棄…」を押します。まとめて戻すときは、ファイルにチェックを付け、左の一覧の「変更の取り消し」から「選んだ変更を破棄…」を押します。<strong>こちらの変更は、破棄すると元に戻せません。</strong>確認の画面で対象のファイルを確かめてください。</p>
 <ul>
 <li><code>git add</code>した変更も戻ります。ほかの道具で削除したファイルは復元されます。</li>
 <li>直前のコミットにない新しいファイルは削除されます。削除の前に、もう一度確認が出ます。</li>

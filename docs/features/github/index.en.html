@@ -192,7 +192,7 @@
 <li>The first commit records the whole project. To choose the whole project later, check <code>project.source.json</code> in "List by file".</li>
 </ul>
 <h3 id="amend-commit">Correct the last commit (Amend)</h3>
-<p>You can fix a mistake in a commit message, or add a file you forgot, as long as the commit has not been sent to GitHub. Open "More options" in the commit box and check "Correct the last commit (Amend)" to load the last commit message. Edit the message, check any files you want to add, and click "Correct commit". The last commit is replaced and no commit is added. Its author and creation time stay the same.</p>
+<p>You can fix a mistake in a commit message, or add a file you forgot, as long as the commit has not been sent to GitHub. In the commit box, click ▼ beside "Run commit" and choose "Run commit (Amend)" to load the last commit message. Edit the message, check any files you want to add, and click "Run commit (Amend)". The last commit is replaced and no commit is added. Its author and creation time stay the same.</p>
 <p>These commits cannot be corrected. Add a new commit instead.</p>
 <ul>
 <li>A commit already sent to GitHub. If the editor cannot tell whether it was sent, click "Get latest information (fetch)" and try again.</li>
@@ -200,11 +200,11 @@
 <li>A commit used by an unfinished "Save and Commit…". You can correct it once that has finished.</li>
 </ul>
 <h3 id="discard-changes">Discard uncommitted changes</h3>
-<p>If you saved a change and want to go back to the last commit, discard it under "Undo changes" in "Commit". First stop the project, and save or undo any unsaved edits.</p>
+<p>If you saved a change and want to go back to the last commit, discard it in "Commit". First stop the project, and save or undo any unsaved edits.</p>
 <h4>Put back one part of the project</h4>
 <ol>
 <li>Under "Stage and sprites", select the part to put back, such as "Code", a costume or variables.</li>
-<li>Open "Undo changes" below the diff and click "Discard Changes…".</li>
+<li>Click "Discard Changes…" at the left below the diff.</li>
 <li>Check the part in the confirmation and click "Discard". Only that part goes back to the last commit. The other changes stay.</li>
 <li>If "Reload Project" appears, click it to open the project as it is now.</li>
 </ol>
@@ -225,7 +225,7 @@
 <figcaption>Right after discarding. The change under "Stage and sprites" is gone, and the changes to other files remain.</figcaption>
 </figure>
 <h4>Discard changes to other files</h4>
-<p>For <code>README.md</code> and the like under "Other files", select the file name, open "Undo changes" below its diff and click "Discard Changes…". To put back several files at once, check them, open "Undo changes" in the list on the left and click "Discard Selected Changes…". <strong>These changes cannot be brought back once discarded.</strong> Check the files listed in the confirmation.</p>
+<p>For <code>README.md</code> and the like under "Other files", select the file name and click "Discard Changes…" below its diff. To put back several files at once, check them, open "Undo changes" in the list on the left and click "Discard Selected Changes…". <strong>These changes cannot be brought back once discarded.</strong> Check the files listed in the confirmation.</p>
 <ul>
 <li>Changes added with <code>git add</code> are put back too. Files deleted with another tool are restored.</li>
 <li>New files that are not in the last commit are deleted. You are asked again before they are deleted.</li>
