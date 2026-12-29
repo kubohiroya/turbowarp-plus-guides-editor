@@ -1,5 +1,23 @@
 # 機能ガイドと講座の検証記録
 
+## 配列の繰り返し・関数の値・配列の機能（2026-12-29、ローカル）
+
+カタログの Named Functions 0.17.0〜0.19.0 で加わった機能を、日英の第3章に3つの節で加えました。固定版は 0914741 のままで、図は公開版 [b005f7c](https://github.com/kubohiroya/turbowarp-plus-editor/commit/b005f7cf4271fca2acedf735612f370b275a8347) で撮影しました。
+
+| 節 | 内容 |
+| --- | --- |
+| [配列の項目ごとにブロックを繰り返す](../docs/features/sprites/index.html#for-each-item) | 囲む形の for each、「現在の項目」「現在の番号」。図は `for-each`（日英）。 |
+| [関数を変数に入れて渡す](../docs/features/sprites/index.html#function-values) | 「関数 ( )」の値と、sort への受け渡し。図は `function-value`（日英）。 |
+| [配列を並べ替える・探す・取り出す](../docs/features/sprites/index.html#array-methods) | よく使う12の機能と、元の配列が変わらないこと、数の並べ替え。残りは配布元の README に案内。 |
+
+**確認した範囲**
+
+- 2つの図のスクリプトを公開版で実行し、結果が [8,10] と [4,30,100] になることを、撮影の場面の中で日英とも確かめました。
+- 表の例のうち length、at（-1）、slice、join、includes、indexOf（ないとき）、find、some、every、reverse と、関数を選ばない sort を公開版で実行しました。push は図のスクリプトで確かめました。
+- 2,500件の配列で、囲む形の繰り返しが最後まで進むことと、length の結果を確かめました。
+- 入れ子の繰り返し、呼び出した関数の中での「現在の項目」、「このスプライトのみ」の関数をほかのスプライトに渡したときのエラー、名前を変えたあとの値、find で見つからないときの結果は、配布元の説明に基づきます。
+- 関数の型（`x-function`）は説明していません。
+
 ## 引数の表示と配列の関数の図6枚の照合（2026-12-29、ローカル）
 
 対応表で要確認だった `argument-layout`、`argument-layout-menu`、`array-functions`（日英）を、公開版 [25de6bf](https://github.com/kubohiroya/turbowarp-plus-editor/commit/25de6bf9ee619e3bf8034aa690e7e494d9db864e) で同じ場面から撮り直しました。6枚とも元の画像とバイト単位で一致したため、画像は差し替えず、照合の記録だけを加えました。固定版は 0914741 のままです。
