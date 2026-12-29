@@ -17,10 +17,17 @@ async function game(s){
  return zipSync({...files,'project.json':strToU8(JSON.stringify({targets,monitors:[],extensions:[],meta:{semver:'3.0.0',vm:'0.2.0',agent:''}}))});
 }
 // 項目がオブジェクトのリスト。「持ち物」は入れ子の配列にする。
-const L={ja:{list:'敵の一覧',rows:[['スライム',10,false,['草']],['コウモリ',14,false,[]],['ドラゴン',80,true,['剣','宝石']]],keys:['名前','体力','ボス','持ち物'],edit:n=>`「${n}」をタブで編集`,nested:'[2]'},
-en:{list:'enemies',rows:[['slime',10,false,['herb']],['bat',14,false,[]],['dragon',80,true,['sword','gem']]],keys:['name','health','boss','items'],edit:n=>`Edit ${n} in a tab`,nested:'[2]'}};
+const L={ja:{list:'敵の一覧',rows:[['スライム',10,false,['草']],['コウモリ',14,false,[]],['ドラゴン',80,true,['剣','宝石']]],keys:['名前','体力','ボス','持ち物'],edit:n=>`「${n}」をタブで編集`,nested:'[2]',free:'自由配置',bad:[[['名前','スライム'],['体力',10],['ボス',false]],[['名前','コウモリ'],['体力',150],['ボス',false]],[['名前','ドラゴン'],['体力','強い'],['ボス',true]],[['名前','幽霊'],['体力',5],['色','白']]]},
+en:{list:'enemies',rows:[['slime',10,false,['herb']],['bat',14,false,[]],['dragon',80,true,['sword','gem']]],keys:['name','health','boss','items'],edit:n=>`Edit ${n} in a tab`,nested:'[2]',free:'Free layout',bad:[[['name','slime'],['health',10],['boss',false]],[['name','bat'],['health',150],['boss',false]],[['name','dragon'],['health','strong'],['boss',true]],[['name','ghost'],['health',5],['color','white']]]}};
 async function enemies(l){const {list,rows,keys}=L[l],z=unzipSync(await game(X[l])),j=JSON.parse(strFromU8(z['project.json']));j.targets[0].variables={};j.targets[0].blocks={};
  j.targets[0].lists={enemies:[list,rows.map(r=>JSON.stringify(Object.fromEntries(keys.map((k,i)=>[k,r[i]]))))]};z['project.json']=strToU8(JSON.stringify(j));return zipSync(z)}
+// 同じリストに、項目の型の宣言と、それに合わない値を加える。
+async function declared(l){const {list,keys,bad}=L[l],z=unzipSync(await enemies(l)),j=JSON.parse(strFromU8(z['project.json'])),stage=j.targets[0],F='kubohiroyanamedfunctions',N='kubohiroyanamedvalues',all=(await (await fetch('https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json')).json()).extensions,ext=[F,N].map(id=>all.find(e=>e.id===id));
+ console.log(ext.map(e=>e.name+' '+e.version).join(', '));const text=v=>[1,[10,v]],chain=(x,y,...list)=>list.forEach(([id,opcode,inputs={},fields={}],i)=>{stage.blocks[id]={opcode,inputs,fields:Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,[v,null]])),shadow:false,topLevel:!i,parent:list[i-1]?.[0]??null,next:list[i+1]?.[0]??null,...(i?{}:{x,y})}});
+ const property=(i,type)=>['p'+i,F+'_schemaProperty',{NAME:text(keys[i])},{TYPE:type,PRESENCE:'required'}];
+ chain(40,40,['schema',F+'_defineSchema',{NAME:text('Enemy'),VERSION:text('1.0.0')}],property(0,'string'),property(1,'number'),['limit',F+'_schemaConstraint',{VALUE:[1,[4,'100']]},{KEYWORD:'maximum'}],property(2,'boolean'),['closed',F+'_schemaAdditionalProperties',{},{ALLOW:'no'}]);
+ chain(40,460,['declare',N+'_declareList',{LIST:[3,[13,list,'enemies'],[10,'']],SCHEMA:text('Enemy')}]);
+ stage.lists.enemies[1]=bad.map(r=>JSON.stringify(Object.fromEntries(r)));j.extensions=[F,N];j.extensionURLs=Object.fromEntries(ext.map(e=>[e.id,e.extensionURL??e.url]));z['project.json']=strToU8(JSON.stringify(j));return zipSync(z)}
 export const capture=(wanted,langs)=>run(wanted,langs,(b,l)=>{const s=X[l],W=(p,ms=900)=>p.waitForTimeout(ms);return {
  async 'demo-variables'(){const c=await context(b,l,{width:1200,height:800}),p=await open(c,l,await game(s));await ready(p);
   await p.locator('button:visible',{hasText:s.stage}).last().click();await W(p);await p.getByRole('tab',{name:s.props,exact:true}).filter({visible:true}).first().click();await W(p,1500);
@@ -36,5 +43,12 @@ export const capture=(wanted,langs)=>run(wanted,langs,(b,l)=>{const s=X[l],W=(p,
   await p.locator('button:visible',{hasText:s.stage}).last().click();await W(p);await p.getByRole('tab',{name:s.props,exact:true}).filter({visible:true}).first().click();await W(p,1500);
   await p.locator(`input[aria-label="${s.inList(t.list)}"]:visible`).first().click();await W(p,1500);await btn(p,t.edit(t.list)).click();await W(p,1800);await p.mouse.move(700,980);await W(p);await shot(p,l,'list-table');
   await shown(p,t.nested).first().click();await W(p,1500);await p.mouse.move(700,980);await W(p);await shot(p,l,'list-tree');await c.close()},
+// 左のコードで項目の型を宣言し、右の表で合わない値の印を見る。拡張はカタログの版を使う。
+ async 'list-schema'(){const t=L[l],c=await context(b,l),p=await open(c,l,await declared(l));await ready(p);
+  await p.waitForFunction(()=>vm.runtime.ext_kubohiroyanamedvalues?.getListDeclaration(vm.runtime.getTargetForStage().id,'enemies')?.schema,null,{timeout:30000});
+  await p.locator('button:visible',{hasText:s.stage}).last().click();await W(p);const pane=p.getByRole('tab',{name:s.props,exact:true}).filter({visible:true}).first();await pane.click();await W(p,1500);
+  await p.locator(`input[aria-label="${s.inList(t.list)}"]:visible`).first().click();await W(p,1500);await btn(p,t.edit(t.list)).click();await W(p,1800);
+  const marks=await p.locator('.tw-variable-table [aria-invalid=true]').count();if(marks!==4)throw Error('印の数: '+marks);
+  await p.getByRole('tab',{name:t.free,exact:true}).filter({visible:true}).first().click();await W(p,2000);await p.mouse.move(700,980);await W(p);await shot(p,l,'list-schema');await c.close()},
 }},2);
-export const scenes=['demo-variables','list-table'];
+export const scenes=['demo-variables','list-table','list-schema'];
