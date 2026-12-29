@@ -4,8 +4,8 @@ import {run,context,open,ready,shot,REPO,WORK,zipSync,unzipSync,strToU8,strFromU
 const X={ja:{enable:'すべて有効にして実行',save:/^(保存|更新)$/,layout:'引数の表示',external:'右につなぐ',table:'表',add:'行を追加'},en:{enable:'Enable all and run',save:/^(Save|Update)$/,layout:'Argument layout',external:'Connected on the right',table:'Table',add:'Add a row'}};
 const CATALOG='https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json',ARRAYS='https://kubohiroya.github.io/turbowarp-named-functions/samples/map-filter-reduce.sb3';
 /** 操作動画 demo-form の機能拡張。登場人物の設定を1つの JSON で受け取り、フォームで編集できる。 */
-const F={ja:{block:'登場人物の設定',name:'名前',mood:'気分',moods:['ふつう','うれしい','かなしい'],speed:'速さ（1〜10）',jump:'ジャンプできる',from:'プラ',to:'モコ',save:'すべて保存'},
- en:{block:'set up character',name:'Name',mood:'Mood',moods:['normal','happy','sad'],speed:'Speed (1–10)',jump:'Can jump',from:'Pura',to:'Moko',save:'Save all'}};
+const F={ja:{sprite:'ボール',block:'登場人物の設定',name:'名前',mood:'気分',moods:['ふつう','うれしい','かなしい'],speed:'速さ（1〜10）',jump:'ジャンプできる',from:'プラ',to:'モコ',save:'すべて保存'},
+ en:{sprite:'Ball',block:'set up character',name:'Name',mood:'Mood',moods:['normal','happy','sad'],speed:'Speed (1–10)',jump:'Can jump',from:'Pura',to:'Moko',save:'Save all'}};
 const character=t=>`(function (Scratch) {
 const icon='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="14" r="7" fill="#fff"/><path fill="#fff" d="M7 33c0-14 26-14 26 0z"/></svg>');
 Scratch.gui?.blockEditors?.register({apiVersion:1,extensionId:'characterdemo',editorId:'settings',opcodes:['characterdemo_setup'],argument:'SETTINGS',schema:${JSON.stringify({type:'object',properties:{name:{type:'string',title:t.name,minLength:1},mood:{type:'string',title:t.mood,enum:t.moods},speed:{type:'number',title:t.speed,minimum:1,maximum:10},jump:{type:'boolean',title:t.jump}},required:['name','mood','speed'],additionalProperties:false})},uiSchema:{'ui:order':['name','mood','speed','jump']}});
@@ -32,7 +32,7 @@ export const capture=async(wanted,langs)=>{await prepare();await run(wanted,lang
   await dialog(p).locator('input:visible').first().fill('');clip=await whole();console.log('clip',l,'validation-dialog',JSON.stringify(clip));await shot(p,l,'validation-dialog',{clip});await c.close()},
 // フォームで値を変え、範囲外の値のエラーを直して保存する操作動画。
  async 'demo-form'(){const t=F[l],c=await context(b,l,{width:1200,height:800},2),value=v=>[1,[10,JSON.stringify(v)]];
-  const z=unzipSync(embedded('characterdemo',character(t),{opcode:'characterdemo_setup',inputs:{SETTINGS:value({name:t.from,mood:t.moods[0],speed:3,jump:false})}},'setup')),j=JSON.parse(strFromU8(z['project.json'])),blocks=j.targets[1].blocks;
+  const z=unzipSync(embedded('characterdemo',character(t),{opcode:'characterdemo_setup',inputs:{SETTINGS:value({name:t.from,mood:t.moods[0],speed:3,jump:false})}},'setup')),j=JSON.parse(strFromU8(z['project.json'])),blocks=j.targets[1].blocks;j.targets[1].name=t.sprite;
   Object.assign(blocks.setup,{parent:'flag',next:'show',topLevel:false});blocks.flag={opcode:'event_whenflagclicked',next:'setup',parent:null,inputs:{},fields:{},shadow:false,topLevel:true,x:40,y:40};blocks.show={opcode:'looks_show',next:null,parent:'setup',inputs:{},fields:{},shadow:false,topLevel:false};z['project.json']=strToU8(JSON.stringify(j));
   const p=await open(c,l,zipSync(z));await p.getByRole('button',{name:s.enable,exact:true}).click();await ready(p);await place(p);
   const area={x:120,y:48,width:720,height:480},f=await film(p,WORK+'/film-form-'+l,area);await f.hold(1.4);
