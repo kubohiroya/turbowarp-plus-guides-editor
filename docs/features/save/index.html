@@ -44,6 +44,7 @@
 <li><a href="#project-uri">10.4 作品のURIを指定してキャッシュを分ける</a></li>
 <li><a href="#storage">10.5 機能拡張のコードの格納方式を選ぶ</a></li>
 <li class="subsection"><a href="#openability">この作品を開ける環境を確かめる</a></li>
+<li class="subsection"><a href="#environment-marks">使えないブロックに印を付けて探す</a></li>
 <li><a href="#payload-formats">10.6 ソースデータと素材の格納方式を選ぶ</a></li>
 <li class="subsection"><a href="#publish-assets">素材をGitHub Pagesに公開して参照にする</a></li>
 <li><a href="#packager">10.7 作品を書き出して単一HTMLで配布する</a></li>
@@ -149,9 +150,23 @@
 <figure class="guide-detail"><a href="../images/openability-dialog.png"><img src="../images/openability-dialog.png" width="576" height="622" alt="「この作品を開ける環境」の画面。Plus Editorと書き出したHTMLは開ける。標準のTurboWarpと本家Scratchは開けず、原因はどちらも Kamishibai DSL 4.0 Runtime のブロック3個。標準のTurboWarpの欄に「格納方式を変える…」のボタンがある。" loading="lazy"></a><figcaption>紙芝居の機能拡張を使う作品の例。機能拡張のコードを配信元から取得する形で保存しているので、標準のTurboWarpでも開けません。</figcaption></figure>
 <ul>
 <li><strong>本家のScratch</strong>：Scratchにない機能拡張の<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>があると、格納方式を変えても開けません。Scratchは理由を表示せず、読み込み中のまま止まります。相手がScratchを使うなら、そのブロックを使わない作品にするか、<a href="#packager">HTMLに書き出して</a>渡します。</li>
-<li><strong>標準のTurboWarp</strong>：開くときに、機能拡張の実行の許可を求められます。「<a class="term" data-glossary href="../../glossary.html#term-sandbox" title="索引：サンドボックス">サンドボックス</a>なし」での実行が必要な機能拡張もあります。</li>
+<li><strong>標準のTurboWarp</strong>：開くときに、機能拡張の実行の許可を求められます。「<a class="term" data-glossary href="../../glossary.html#term-sandbox" title="索引：サンドボックス">サンドボックス</a>なし」での実行が必要な機能拡張もあります。インターネットのアドレス（URL）から読み込む形で保存した機能拡張は、標準のTurboWarpでは必ずサンドボックスの中で動きます。そのため「開けないことがある」と表示されることがあります。上の手順で「作品 JSON 内のデータ」に変えると、開く人が「サンドボックスなし」を選べるようになります。</li>
 <li><strong>「開ける」の意味</strong>：作品を読み込めるという意味です。Plusだけの機能を使っていると、開けても同じようには動かないことがあります。</li>
 <li><strong>知らせの回数</strong>：同じ作品では1回だけ出ます。開けない環境が増えると、もう一度出ます。「この作品では出さない」を押すと、このブラウザーではその作品の知らせが出なくなります。<a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">作品フォルダ</a>への保存では出ません。</li>
+</ul>
+<h3 id="environment-marks">使えないブロックに印を付けて探す</h3>
+<p>標準のTurboWarpや本家の<a class="term" data-glossary href="../../glossary.html#term-scratch" title="索引：Scratch">Scratch</a>で使えない<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>に「!」の印を付け、どこにあるかを一覧で見られます。相手の環境に合わせて作品を直すときに使います。</p>
+<ol>
+<li>「ファイル」→「作品の設定」→「この作品を開ける環境…」を開きます。</li>
+<li>相手が使う環境の欄にある「使えないブロックを探す」を押します。ブロックに「!」が付き、<a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>の検索欄に、すべての<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>から集めた一覧が開きます。</li>
+<li>一覧の項目を押すと、そのブロックへ移動します。印にポインターを重ねると、理由が表示されます。</li>
+</ol>
+<ul>
+<li><strong>印の色</strong>：赤い丸の「!」は使えないブロック、白い丸の「!」は使えないことがあるブロックです。</li>
+<li><strong>印を消す</strong>：同じ画面の「ブロックの印を消す」を押します。印は作品に保存されず、別の作品を開いたときにも消えます。</li>
+<li><strong><a class="term" data-glossary href="../../glossary.html#term-storage-method" title="索引：格納方式">格納方式</a>を変えたとき</strong>：<a class="term" data-glossary href="../../glossary.html#term-sb3" title="索引：SB3">SB3</a>を保存すると印が付け直され、使えるようになったブロックの印は消えます。</li>
+<li><strong>調べる範囲</strong>：<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>が使えるかどうかだけを調べます。使えるのに動き方が違うブロックには、印は付きません。</li>
+<li><strong>計算用の印</strong>：<a href="../sprites/#compute-marks">計算用に変換できないブロック</a>にも同じ「!」が付きます。両方に当てはまるブロックの印は1つで、理由が両方表示されます。検索欄では、どちらの一覧を見るかを選べます。</li>
 </ul>
 
 </section>

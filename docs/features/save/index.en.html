@@ -44,6 +44,7 @@
 <li><a href="#project-uri">10.4 Set the project URI to keep caches separate</a></li>
 <li><a href="#storage">10.5 Choose the storage format for extension code</a></li>
 <li class="subsection"><a href="#openability">Check where the project opens</a></li>
+<li class="subsection"><a href="#environment-marks">Mark and find blocks that do not work elsewhere</a></li>
 <li><a href="#payload-formats">10.6 Choose the storage format for source data and assets</a></li>
 <li class="subsection"><a href="#publish-assets">Publish assets to GitHub Pages and reference them</a></li>
 <li><a href="#packager">10.7 Export a project as a single HTML file</a></li>
@@ -149,9 +150,23 @@
 <figure class="guide-detail"><a href="../images/en/openability-dialog.png"><img src="../images/en/openability-dialog.png" width="576" height="622" alt="The Where This Project Opens view. TurboWarp Plus Editor and the exported HTML open the project. Standard TurboWarp and the official Scratch do not, both because of three blocks of Kamishibai DSL 4.0 Runtime. The standard TurboWarp entry has a Change How They Are Stored… button." loading="lazy"></a><figcaption>A project that uses the Kamishibai extension. Its code is fetched from a server, so standard TurboWarp cannot open the project either.</figcaption></figure>
 <ul>
 <li><strong>The official Scratch</strong>: A project with blocks of extensions that Scratch does not have never opens there, whatever the storage format. Scratch gives no reason and stays on its loading screen. For someone who uses Scratch, make the project without those blocks, or <a href="#packager">export it as HTML</a>.</li>
-<li><strong>Standard TurboWarp</strong>: It asks for permission to run the extensions when the project is opened. Some extensions also have to run without the sandbox.</li>
+<li><strong>Standard TurboWarp</strong>: It asks for permission to run the extensions when the project is opened. Some extensions also have to run without the sandbox. Standard TurboWarp always runs an extension stored as a web address (URL) in the sandbox, so the view may say "may not open". Choose "Data in the project JSON" as above, and the person who opens the project can choose to run it without the sandbox.</li>
 <li><strong>What "opens" means</strong>: The project can be loaded. If it uses features that only Plus has, it may still not work the same way.</li>
 <li><strong>How often the message appears</strong>: Once per project, and again if it stops opening in another environment. Press "Don’t show for this project" to turn it off for that project in this browser. Saving into a project folder does not show it.</li>
+</ul>
+<h3 id="environment-marks">Mark and find blocks that do not work elsewhere</h3>
+<p>You can mark the blocks that do not work in standard TurboWarp or the official Scratch with "!" and see a list of where they are. Use it to change a project for the editor someone else uses.</p>
+<ol>
+<li>Open "File" → "Project Settings" → "Where This Project Opens…".</li>
+<li>Press "Find These Blocks" for the environment that person uses. The blocks get a "!", and the search box in the menu bar opens a list of them from all sprites.</li>
+<li>Press an item in the list to go to that block. Point to a mark to see the reason.</li>
+</ol>
+<ul>
+<li><strong>Colors</strong>: a "!" on a red circle does not work there, and a "!" on a white circle may not work.</li>
+<li><strong>Removing the marks</strong>: press "Remove the Marks" in the same view. The marks are not saved with the project, and they also go away when you open another project.</li>
+<li><strong>After changing the storage format</strong>: the marks are updated when you save the SB3, and blocks that now work lose their marks.</li>
+<li><strong>What is checked</strong>: only whether the extension can be used. A block that works in a different way gets no mark.</li>
+<li><strong>Marks for computing</strong>: <a href="../sprites/index.en.html#compute-marks">blocks that cannot be converted for computing</a> get the same "!". A block with both problems has one mark that shows both reasons. The search box lets you choose which list to see.</li>
 </ul>
 
 </section>
