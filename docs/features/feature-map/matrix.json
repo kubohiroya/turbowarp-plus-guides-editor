@@ -1,6 +1,6 @@
 {
   "summary": {
-    "sections": 175,
+    "sections": 176,
     "introduction": 72,
     "specialists": 17,
     "specialistUnits": 161,
@@ -10,8 +10,8 @@
     "integrations": 30,
     "addons": 81,
     "extensions": 48,
-    "images": 197,
-    "currentImages": 50,
+    "images": 201,
+    "currentImages": 54,
     "comparedImages": 146,
     "externalImages": 1,
     "reviewImages": 0,
@@ -28,6 +28,7 @@
       "実装候補なし sprites/#function-values",
       "実装候補なし sprites/#anonymous-functions",
       "実装候補なし sprites/#array-methods",
+      "節への直接参照なし sprites/#compute-marks",
       "実装候補なし sprites/#choices",
       "節への直接参照なし blocks/#argument-layout",
       "実装候補なし save/#openability",
@@ -733,6 +734,7 @@
         "sprites/#functions",
         "sprites/#named-functions",
         "sprites/#pure-functions",
+        "sprites/#compute-marks",
         "sprites/#media-panes",
         "sprites/#backdrop",
         "sprites/#variable-merge",
@@ -1678,6 +1680,7 @@
         "sprites/#sprite-tabs",
         "sprites/#media-panes",
         "sprites/#variable-panel",
+        "sprites/#list-table",
         "sprites/#messages",
         "stage/#stage-open",
         "stage/#stage-controls",
@@ -3132,6 +3135,25 @@
       "connections": []
     },
     {
+      "key": "sprites/#compute-marks",
+      "ja": "計算用に変換できないブロックの印を見る",
+      "en": "Find blocks that cannot be converted for computing",
+      "images": [
+        "compute-mark.png",
+        "en/compute-mark.png"
+      ],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-code-views",
+          "tests": [
+            "test/conversion-notes.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
       "key": "sprites/#media-panes",
       "ja": "3.4 コスチュームと音を編集する",
       "en": "3.4 Edit costumes and sounds",
@@ -3231,8 +3253,10 @@
       "ja": "リストを表やツリーで編集する",
       "en": "Edit a list as a table or a tree",
       "images": [
+        "en/list-phone.png",
         "en/list-table.png",
         "en/list-tree.png",
+        "list-phone.png",
         "list-table.png",
         "list-tree.png"
       ],
@@ -3245,6 +3269,13 @@
           "tests": [
             "test/model.test.ts",
             "test/variable-table.browser.ts"
+          ]
+        },
+        {
+          "package": "turbowarp-plus-editor-workbench",
+          "tests": [
+            "test/screen-sheet.browser.ts",
+            "test/variable-panel.test.ts"
           ]
         }
       ],
@@ -8233,6 +8264,12 @@
       "status": "compared"
     },
     {
+      "file": "compute-mark.png",
+      "sha256": "359bd6058e5f4c60a1ce388c83a51b4e7d8b283b3165330eb1ecebcc562c9d61",
+      "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
+      "status": "matched"
+    },
+    {
       "file": "current-git-blocks.png",
       "sha256": "4f8f87d086391c594b2140d97f0b2b71069b13e0312628b7453da706d926f4dd",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
@@ -8455,6 +8492,12 @@
       "status": "compared"
     },
     {
+      "file": "en/compute-mark.png",
+      "sha256": "16fd8d8e35a7d7a66a3d9726f9e1786e627a9a9790273ca405e954646e42e7c3",
+      "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
+      "status": "matched"
+    },
+    {
       "file": "en/current-git-blocks.png",
       "sha256": "b4eceebbb7cccdd73d541b8ac81747bfbf5d987407b479a9ebc3ac2faa784af6",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
@@ -8669,6 +8712,12 @@
       "sha256": "37e6cc515bd4480abd6be509faf9b410836bfb4b60479387c4dfee33cea41646",
       "revision": "617787a3a9981d9adf5e55ff06315451c35553ca",
       "status": "compared"
+    },
+    {
+      "file": "en/list-phone.png",
+      "sha256": "85eeec57f18b38557764b3ea44e0bdf4e8516da597cae35c582cdf0e1ed2ae23",
+      "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
+      "status": "matched"
     },
     {
       "file": "en/list-schema.png",
@@ -9049,6 +9098,12 @@
       "sha256": "62b2a61e6b834d6b35d6ce58db6ef3f1f56077f3e067a6f4272af66c46b9ede1",
       "revision": "617787a3a9981d9adf5e55ff06315451c35553ca",
       "status": "compared"
+    },
+    {
+      "file": "list-phone.png",
+      "sha256": "48cb3674659f2387359b358e7baebafc60a76abefcaf25ce6651905ba616bcb2",
+      "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
+      "status": "matched"
     },
     {
       "file": "list-schema.png",

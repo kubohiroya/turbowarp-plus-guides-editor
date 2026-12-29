@@ -63,6 +63,13 @@ export const capture=(wanted,langs)=>run(wanted,langs,(b,l)=>{const s=X[l],W=(p,
   await p.locator('button:visible',{hasText:s.stage}).last().click();await W(p);await p.getByRole('tab',{name:s.props,exact:true}).filter({visible:true}).first().click();await W(p,1500);
   await p.locator(`input[aria-label="${s.inList(t.list)}"]:visible`).first().click();await W(p,1500);await btn(p,t.edit(t.list)).click();await W(p,1800);await p.mouse.move(700,980);await W(p);await shot(p,l,'list-table');
   await shown(p,t.nested).first().click();await W(p,1500);await p.mouse.move(700,980);await W(p);await shot(p,l,'list-tree');await c.close()},
+// スマートフォンの画面で、「変数一覧」からリストの表を画面いっぱいに開く。閉じて「変数一覧」に戻ることも確かめる。
+ async 'list-phone'(){const t=L[l],ja=l==='ja',c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:ja?'ja-JP':'en-US',timezoneId:'Asia/Tokyo'});c.setDefaultTimeout(15000);
+  const p=await open(c,l,await enemies(l));await ready(p);
+  await p.locator('button:visible',{hasText:s.stage}).last().tap();await W(p);await p.getByRole('tab',{name:s.props,exact:true}).filter({visible:true}).first().tap();await W(p);await p.getByText(s.props,{exact:true}).filter({visible:true}).last().tap();await W(p,1500);await p.locator(`input[aria-label="${s.inList(t.list)}"]:visible`).first().tap();await W(p,1500);
+  const menu=await p.evaluate(name=>{let e=[...document.querySelectorAll('body *')].find(e=>!e.children.length&&e.textContent.trim()===name);while(e&&!e.getBoundingClientRect().width)e=e.parentElement;const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]},ja?'パネル':'Panels');await p.touchscreen.tap(...menu);await W(p);await p.getByText(ja?/^変数一覧$/:/^Variable list$/i).filter({visible:true}).last().tap();await W(p);await p.getByText(s.drawer,{exact:true}).filter({visible:true}).last().tap();await W(p,1500);
+  await btn(p,ja?`「${t.list}」を編集`:`Edit ${t.list}`).tap();await W(p,1800);await shot(p,l,'list-phone');
+  await p.locator('[data-screen-sheet]').getByRole('button',{name:ja?'閉じる':'Close',exact:true}).first().tap();await W(p);if(await p.locator('[data-screen-sheet]').count()||!await btn(p,ja?`「${t.list}」を編集`:`Edit ${t.list}`).isVisible())throw Error('変数一覧に戻らない');await c.close()},
 // 左のコードで項目の型を宣言し、右の表で合わない値の印を見る。拡張はカタログの版を使う。
  async 'list-schema'(){const t=L[l],c=await context(b,l),p=await open(c,l,await misfits(l));await ready(p);
   await p.waitForFunction(()=>vm.runtime.ext_kubohiroyanamedvalues?.getListDeclaration(vm.runtime.getTargetForStage().id,'enemies')?.schema,null,{timeout:30000});
@@ -86,4 +93,4 @@ export const capture=(wanted,langs)=>run(wanted,langs,(b,l)=>{const s=X[l],W=(p,
   const got=await p.evaluate(()=>[vm.runtime.getTargetForStage().variables.heading.value,vm.runtime.ext_kubohiroyanamedvalues.isChoice({VALUE:vm.runtime.getTargetForStage().variables.heading.value,CHOICES:vm.runtime.getTargetForStage().blocks._blocks.test.fields.CHOICES.value})].join());if(got!==t.pick+',true')throw Error('結果が違う: '+got);
   await p.mouse.move(1000,900);await W(p);await shot(p,l,'choices',{clip:{x:116,y:48,width:720,height:480}});await c.close()},
 }},2);
-export const scenes=['demo-variables','list-table','list-schema','list-choices','choices'];
+export const scenes=['demo-variables','list-table','list-phone','list-schema','list-choices','choices'];
