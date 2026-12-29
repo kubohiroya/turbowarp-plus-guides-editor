@@ -1,5 +1,14 @@
 # 機能ガイドと講座の検証記録
 
+## フォームの操作動画の撮り直し（2026-12-29、ローカル）
+
+日本語版の動画 `demo-form` を、公開版 [2f4b09f](https://github.com/kubohiroya/turbowarp-plus-editor/commit/2f4b09f448cc6a1f95372de97b1b91bbb1df4e1f) の画面で撮り直しました。
+
+- 見出しが今の表記（「登場人物の設定」を編集）になり、「1件の問題を直すと保存できます」の案内も写ります。
+- 撮影の場面 `demo-form` を `figures:guide` に加えました。範囲外の 20 では保存できないこと、8 に直すと保存できること、保存後のブロックの JSON が入力と一致することを、場面の中で検査します。
+- 気分の選択肢は、OS が描くメニューが撮影に写らないため、値の変化だけを写しています。
+- 英語版の動画は差し替えていません。今の画面では「Settings」と出る見出しが、動画では「設定」のままです。
+
 ## 名前のない関数と、選択肢（2026-12-29、ローカル）
 
 日英の第3章に「[名前のない関数をその場に書く](../docs/features/sprites/index.html#anonymous-functions)」「[セルの値を選択肢から選ぶ](../docs/features/sprites/index.html#list-choices)」「[選択肢に名前を付け、ブロックで選ぶ](../docs/features/sprites/index.html#choices)」の3節を加え、図6枚を公開版 [617787a](https://github.com/kubohiroya/turbowarp-plus-editor/commit/617787a3a9981d9adf5e55ff06315451c35553ca) で撮影しました。
@@ -134,7 +143,7 @@ Extension Loader、Document Editor、Document Data、Project Model、YAML/JSON �
 **残っているもの**
 
 - 名前付き関数を追加したときに機能拡張を初めて読み込むと、右側にコードではなく「コスチューム画像」が開きます。ガイドには、一覧で関数の名前を押す方法を書きました。
-- 動画 `demo-form` の日本語版は、見出しが「」の付かない前の表記です。
+- 動画 `demo-form` の日本語版は、見出しが「」の付かない前の表記です（2026-12-29 に撮り直しました）。
 
 ## 古いメニューバーが写る図の撮り直しと固定版の更新（2026-12-28、ローカル）
 
