@@ -1,6 +1,6 @@
 {
   "summary": {
-    "sections": 170,
+    "sections": 173,
     "introduction": 72,
     "specialists": 17,
     "specialistUnits": 161,
@@ -10,11 +10,11 @@
     "integrations": 30,
     "addons": 81,
     "extensions": 46,
-    "images": 187,
+    "images": 193,
     "currentImages": 23,
     "comparedImages": 137,
     "externalImages": 1,
-    "reviewImages": 26,
+    "reviewImages": 32,
     "unknownImages": 0,
     "build": {
       "app": "4.0.135",
@@ -28,10 +28,15 @@
       "節への直接参照なし sprites/#for-each-item",
       "実装候補なし sprites/#function-values",
       "節への直接参照なし sprites/#function-values",
+      "実装候補なし sprites/#anonymous-functions",
+      "節への直接参照なし sprites/#anonymous-functions",
       "実装候補なし sprites/#array-methods",
       "節への直接参照なし sprites/#array-methods",
       "節への直接参照なし sprites/#list-table",
       "節への直接参照なし sprites/#list-schema",
+      "節への直接参照なし sprites/#list-choices",
+      "実装候補なし sprites/#choices",
+      "節への直接参照なし sprites/#choices",
       "節への直接参照なし blocks/#argument-layout",
       "実装候補なし git/#start-git",
       "節への直接参照なし git/#start-git",
@@ -1606,7 +1611,8 @@
       "listedInBuild": true,
       "sections": [
         "sprites/#list-table",
-        "sprites/#list-schema"
+        "sprites/#list-schema",
+        "sprites/#list-choices"
       ],
       "imports": [
         "."
@@ -3042,6 +3048,18 @@
       "connections": []
     },
     {
+      "key": "sprites/#anonymous-functions",
+      "ja": "名前のない関数をその場に書く",
+      "en": "Write a function in place, without a name",
+      "images": [
+        "anonymous-function.png",
+        "en/anonymous-function.png"
+      ],
+      "lessons": [],
+      "evidence": [],
+      "connections": []
+    },
+    {
       "key": "sprites/#array-methods",
       "ja": "配列を並べ替える・探す・取り出す",
       "en": "Sort, search and take items from an array",
@@ -3227,6 +3245,38 @@
           ]
         }
       ],
+      "connections": []
+    },
+    {
+      "key": "sprites/#list-choices",
+      "ja": "セルの値を選択肢から選ぶ",
+      "en": "Choose the value of a cell from a menu",
+      "images": [
+        "en/list-choices.png",
+        "list-choices.png"
+      ],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-variable-table",
+          "tests": [
+            "test/model.test.ts",
+            "test/variable-table.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "sprites/#choices",
+      "ja": "選択肢に名前を付け、ブロックで選ぶ",
+      "en": "Name a set of choices and pick from it in blocks",
+      "images": [
+        "choices.png",
+        "en/choices.png"
+      ],
+      "lessons": [],
+      "evidence": [],
       "connections": []
     },
     {
@@ -8037,6 +8087,12 @@
   ],
   "images": [
     {
+      "file": "anonymous-function.png",
+      "sha256": "4941de90594829abab4f4aec1de1734bceccbff97d7056cd3df5ab10ef2e7cad",
+      "revision": "617787a3a9981d9adf5e55ff06315451c35553ca",
+      "status": "review"
+    },
+    {
       "file": "argument-layout-menu.png",
       "sha256": "97da78919b367c8a0c19abe261c885b5a7e12466e29f9d035ad941c6c5a7b452",
       "revision": "81a7f8d5d21174c06785ea2636bb9db85ab6ede1",
@@ -8083,6 +8139,12 @@
       "sha256": "329924796407c9d63a33766c020574dfdb0ee8db3b1ad29f47c11390360c0080",
       "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
       "status": "compared"
+    },
+    {
+      "file": "choices.png",
+      "sha256": "e29ea376be2d21f338d277485140bac130c40c31329577bc378adaaea8a0b054",
+      "revision": "617787a3a9981d9adf5e55ff06315451c35553ca",
+      "status": "review"
     },
     {
       "file": "code-menu.png",
@@ -8253,6 +8315,12 @@
       "status": "compared"
     },
     {
+      "file": "en/anonymous-function.png",
+      "sha256": "6d0c51d97e9435945e3a52bd4591affce718a8efbffd98f45a1b9ce42126bc7a",
+      "revision": "617787a3a9981d9adf5e55ff06315451c35553ca",
+      "status": "review"
+    },
+    {
       "file": "en/argument-layout-menu.png",
       "sha256": "f1aba8d4e70d6d86dd8002534467ec873d59394858fa4a4dc8410868139be809",
       "revision": "81a7f8d5d21174c06785ea2636bb9db85ab6ede1",
@@ -8293,6 +8361,12 @@
       "sha256": "f34d7f3be92395c3942abab6915c188501e9ad529c6ed8b592f04fd489c42123",
       "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
       "status": "compared"
+    },
+    {
+      "file": "en/choices.png",
+      "sha256": "c59cfe84f137f2f776f41bcc8d989f3caa8e86cc16970684a4e7c3e9032aca16",
+      "revision": "617787a3a9981d9adf5e55ff06315451c35553ca",
+      "status": "review"
     },
     {
       "file": "en/code-menu.png",
@@ -8509,6 +8583,12 @@
       "sha256": "3b9f963d7c6984a48b0e574830b6717ae76352cdf7b5a2a6d1e727fd9f6c0269",
       "revision": "29ea6b05ae04d07e9a4cab2128eeba11d3cd7044",
       "status": "compared"
+    },
+    {
+      "file": "en/list-choices.png",
+      "sha256": "37e6cc515bd4480abd6be509faf9b410836bfb4b60479387c4dfee33cea41646",
+      "revision": "617787a3a9981d9adf5e55ff06315451c35553ca",
+      "status": "review"
     },
     {
       "file": "en/list-schema.png",
@@ -8871,6 +8951,12 @@
       "sha256": "3bdb0f6e56d23d151096c0b0a15fb823a2310800614185d238721b39c928d062",
       "revision": "29ea6b05ae04d07e9a4cab2128eeba11d3cd7044",
       "status": "compared"
+    },
+    {
+      "file": "list-choices.png",
+      "sha256": "62b2a61e6b834d6b35d6ce58db6ef3f1f56077f3e067a6f4272af66c46b9ede1",
+      "revision": "617787a3a9981d9adf5e55ff06315451c35553ca",
+      "status": "review"
     },
     {
       "file": "list-schema.png",

@@ -62,6 +62,13 @@ export const capture=async(wanted,langs)=>{await prepare();await run(wanted,lang
    const top=ws.getTopBlocks(),hat=top.find(x=>x.type===ID+'defineFunctionWithArguments'),ret=top.find(x=>x.type===ID+'returnValue');hat.nextConnection.connect(ret.previousConnection)},[kind,names]);
   await add('hat');await W(p);await edit(p);await dialog(p).locator('textarea:visible').first().fill('ascending');await dialog(p).getByRole('button',{name:s.save}).click();await W(p,2500);await add('rest',names);await W(p,1500);
   await expect(p,names,['{"$function":"ascending"}','[4,30,100]']);await place(p);await p.mouse.move(1000,900);await W(p);await shot(p,l,'function-value',{clip:{x:116,y:48,width:720,height:420}});await c.close()},
+// 名前のない関数を map の関数の欄に差し込む。実行した結果を確かめてから撮る。
+ async 'anonymous-function'(){const c=await context(b,l),p=await open(c,l,sample('media',l));await ready(p);await functions(p);const name=l==='ja'?'結果':'result';
+  await p.evaluate(name=>{const B=window.Blockly||window.ScratchBlocks,ws=B.getMainWorkspace(),ID='kubohiroyanamedfunctions_',id=ws.createVariable(name,'').getId(),text=v=>`<shadow type="text"><field name="TEXT">${v}</field></shadow>`,num=v=>`<shadow type="math_number"><field name="NUM">${v}</field></shadow>`;
+   const back=`<block type="${ID}returnValue"><value name="VALUE">${text('')}<block type="operator_multiply"><value name="NUM1">${num('')}<block type="${ID}functionArgument"><value name="PATH">${text('x')}</value></block></value><value name="NUM2">${num(2)}</value></block></value></block>`;
+   const map=`<block type="${ID}arrayWithFunction"><value name="LIST">${text('[1,2,3]')}</value><field name="METHOD">map</field><value name="FUNCTION"><shadow type="${ID}menu_functionValues"><field name="functionValues"></field></shadow><block type="${ID}anonymousFunction"><value name="PARAMETERS">${text('x')}</value><statement name="SUBSTACK">${back}</statement></block></value></block>`;
+   B.Xml.domToWorkspace(new DOMParser().parseFromString(`<xml xmlns="http://www.w3.org/1999/xhtml"><block type="event_whenflagclicked" x="60" y="80"><next><block type="data_setvariableto"><field name="VARIABLE" id="${id}">${name}</field><value name="VALUE">${text('')}${map}</value></block></next></block></xml>`,'text/xml').documentElement,ws)},name);
+  await expect(p,[name],['[2,4,6]']);await place(p);await p.mouse.move(1000,900);await W(p);await shot(p,l,'anonymous-function',{clip:{x:116,y:48,width:720,height:360}});await c.close()},
 // 同じブロックを2つ置き、下だけを「右につなぐ」にする。
  async 'argument-layout'(){const c=await context(b,l),p=await open(c,l,sample('media',l));await ready(p);
   await p.evaluate(()=>{const B=window.Blockly||window.ScratchBlocks,ws=B.getMainWorkspace(),n=v=>`<shadow type="math_number"><field name="NUM">${v}</field></shadow>`,op=(t,x,y)=>`<block type="operator_${t}"><value name="NUM1">${x}</value><value name="NUM2">${y}</value></block>`;
@@ -80,4 +87,4 @@ export const capture=async(wanted,langs)=>{await prepare();await run(wanted,lang
   await d.getByRole('button',{name:s.add,exact:true}).click();await d.locator('tr[data-schema-row] input[type=text]').last().fill('c');await d.locator('tr[data-schema-row] select').last().selectOption('string');await p.mouse.move(60,900);await W(p);
   const r=await d.boundingBox(),end=await d.getByRole('button',{name:s.add,exact:true}).boundingBox(),clip={x:Math.round(r.x),y:Math.round(r.y),width:Math.round(r.width),height:Math.round(end.y+end.height+16-r.y)};console.log('clip',l,'schema-table',JSON.stringify(clip));await shot(p,l,'schema-table',{clip});await c.close()},
  }},2)};
-export const scenes=['form','named-function','array-functions','for-each','function-value','argument-layout','schema-table'];
+export const scenes=['form','named-function','array-functions','for-each','function-value','anonymous-function','argument-layout','schema-table'];

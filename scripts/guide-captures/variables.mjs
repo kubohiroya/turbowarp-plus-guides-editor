@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // ステージの「プロパティ」で選んだ変数とリストを「変数一覧」に並べ、作品を動かす操作動画。
 import {run,context,open,ready,shot,shown,btn,md5,zipSync,unzipSync,strToU8,strFromU8,WORK,REPO} from './browser.mjs';import fs from 'node:fs/promises';import path from 'node:path';import {film} from './film.mjs';
-const X={ja:{props:'プロパティ',stage:'ステージ',open:'実行画面の開き方',drawer:'引出しで表示',score:'スコア',time:'残り時間',best:'ハイスコア',player:'プレイヤー',rank:'ランキング',pura:'プラ',moko:'モコ',star:'星',inList:n=>`「${n}」を「変数一覧」に表示`},
+export const X={ja:{props:'プロパティ',stage:'ステージ',open:'実行画面の開き方',drawer:'引出しで表示',score:'スコア',time:'残り時間',best:'ハイスコア',player:'プレイヤー',rank:'ランキング',pura:'プラ',moko:'モコ',star:'星',inList:n=>`「${n}」を「変数一覧」に表示`},
 en:{props:'Properties',stage:'Stage',open:'Run view opening options',drawer:'Show in the drawer',score:'score',time:'time left',best:'high score',player:'player',rank:'ranking',pura:'Pura',moko:'Moko',star:'Star',inList:n=>`Show ${n} in the variable list`}};
 const NIGHT='<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><path fill="#28286b" d="M0 0h480v360H0z"/><path fill="#2f8f63" d="M0 300q120-50 240-10t240-20v90H0z"/></svg>',STAR='<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><path fill="#ffc83d" stroke="#d99a1c" stroke-width="2" d="m30 4 8 17 18 2-13 13 3 19-16-9-16 9 3-19L4 23l18-2z"/></svg>';
 async function game(s){
@@ -17,17 +17,37 @@ async function game(s){
  return zipSync({...files,'project.json':strToU8(JSON.stringify({targets,monitors:[],extensions:[],meta:{semver:'3.0.0',vm:'0.2.0',agent:''}}))});
 }
 // 項目がオブジェクトのリスト。「持ち物」は入れ子の配列にする。
-const L={ja:{list:'敵の一覧',rows:[['スライム',10,false,['草']],['コウモリ',14,false,[]],['ドラゴン',80,true,['剣','宝石']]],keys:['名前','体力','ボス','持ち物'],edit:n=>`「${n}」をタブで編集`,nested:'[2]',free:'自由配置',bad:[[['名前','スライム'],['体力',10],['ボス',false]],[['名前','コウモリ'],['体力',150],['ボス',false]],[['名前','ドラゴン'],['体力','強い'],['ボス',true]],[['名前','幽霊'],['体力',5],['色','白']]]},
+export const L={ja:{list:'敵の一覧',rows:[['スライム',10,false,['草']],['コウモリ',14,false,[]],['ドラゴン',80,true,['剣','宝石']]],keys:['名前','体力','ボス','持ち物'],edit:n=>`「${n}」をタブで編集`,nested:'[2]',free:'自由配置',bad:[[['名前','スライム'],['体力',10],['ボス',false]],[['名前','コウモリ'],['体力',150],['ボス',false]],[['名前','ドラゴン'],['体力','強い'],['ボス',true]],[['名前','幽霊'],['体力',5],['色','白']]]},
 en:{list:'enemies',rows:[['slime',10,false,['herb']],['bat',14,false,[]],['dragon',80,true,['sword','gem']]],keys:['name','health','boss','items'],edit:n=>`Edit ${n} in a tab`,nested:'[2]',free:'Free layout',bad:[[['name','slime'],['health',10],['boss',false]],[['name','bat'],['health',150],['boss',false]],[['name','dragon'],['health','strong'],['boss',true]],[['name','ghost'],['health',5],['color','white']]]}};
 async function enemies(l){const {list,rows,keys}=L[l],z=unzipSync(await game(X[l])),j=JSON.parse(strFromU8(z['project.json']));j.targets[0].variables={};j.targets[0].blocks={};
  j.targets[0].lists={enemies:[list,rows.map(r=>JSON.stringify(Object.fromEntries(keys.map((k,i)=>[k,r[i]]))))]};z['project.json']=strToU8(JSON.stringify(j));return zipSync(z)}
-// 同じリストに、項目の型の宣言と、それに合わない値を加える。
-async function declared(l){const {list,keys,bad}=L[l],z=unzipSync(await enemies(l)),j=JSON.parse(strFromU8(z['project.json'])),stage=j.targets[0],F='kubohiroyanamedfunctions',N='kubohiroyanamedvalues',all=(await (await fetch('https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json')).json()).extensions,ext=[F,N].map(id=>all.find(e=>e.id===id));
- console.log(ext.map(e=>e.name+' '+e.version).join(', '));const text=v=>[1,[10,v]],chain=(x,y,...list)=>list.forEach(([id,opcode,inputs={},fields={}],i)=>{stage.blocks[id]={opcode,inputs,fields:Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,[v,null]])),shadow:false,topLevel:!i,parent:list[i-1]?.[0]??null,next:list[i+1]?.[0]??null,...(i?{}:{x,y})}});
- const property=(i,type)=>['p'+i,F+'_schemaProperty',{NAME:text(keys[i])},{TYPE:type,PRESENCE:'required'}];
- chain(40,40,['schema',F+'_defineSchema',{NAME:text('Enemy'),VERSION:text('1.0.0')}],property(0,'string'),property(1,'number'),['limit',F+'_schemaConstraint',{VALUE:[1,[4,'100']]},{KEYWORD:'maximum'}],property(2,'boolean'),['closed',F+'_schemaAdditionalProperties',{},{ALLOW:'no'}]);
- chain(40,460,['declare',N+'_declareList',{LIST:[3,[13,list,'enemies'],[10,'']],SCHEMA:text('Enemy')}]);
- stage.lists.enemies[1]=bad.map(r=>JSON.stringify(Object.fromEntries(r)));j.extensions=[F,N];j.extensionURLs=Object.fromEntries(ext.map(e=>[e.id,e.extensionURL??e.url]));z['project.json']=strToU8(JSON.stringify(j));return zipSync(z)}
+// 同じリストに、項目の型の宣言を加える。extra は宣言するプロパティのブロック、items はリストの項目。
+const F='kubohiroyanamedfunctions',N='kubohiroyanamedvalues',text=v=>[1,[10,v]];
+const property=(id,name,type)=>[id,F+'_schemaProperty',{NAME:text(name)},{TYPE:type,PRESENCE:'required'}];
+const putter=stage=>(x,y,...list)=>list.forEach(([id,opcode,inputs={},fields={}],i)=>{stage.blocks[id]={opcode,inputs,fields:Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,Array.isArray(v)?v:[v,null]])),shadow:false,topLevel:!i,parent:list[i-1]?.[0]??null,next:list[i+1]?.[0]??null,...(i?{}:{x,y})}});
+/** カタログの版の拡張を、作品に読み込ませる。 */
+async function extend(j,...ids){const all=(await (await fetch('https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json')).json()).extensions,ext=ids.map(id=>all.find(e=>e.id===id));
+ console.log(ext.map(e=>e.name+' '+e.version).join(', '));j.extensions=ids;j.extensionURLs=Object.fromEntries(ext.map(e=>[e.id,e.extensionURL??e.url]))}
+async function declared(l,items,...properties){const z=unzipSync(await enemies(l)),j=JSON.parse(strFromU8(z['project.json'])),stage=j.targets[0],chain=putter(stage);
+ chain(40,40,['schema',F+'_defineSchema',{NAME:text('Enemy'),VERSION:text('1.0.0')}],...properties,['closed',F+'_schemaAdditionalProperties',{},{ALLOW:'no'}]);
+ chain(40,460,['declare',N+'_declareList',{LIST:[3,[13,L[l].list,'enemies'],[10,'']],SCHEMA:text('Enemy')}]);
+ stage.lists.enemies[1]=items.map(r=>JSON.stringify(Object.fromEntries(r)));await extend(j,F,N);z['project.json']=strToU8(JSON.stringify(j));return zipSync(z)}
+/** 型違いの項目を持つリスト。 */
+const misfits=l=>{const {keys,bad}=L[l];return declared(l,bad,property('p0',keys[0],'string'),property('p1',keys[1],'number'),['limit',F+'_schemaConstraint',{VALUE:[1,[4,'100']]},{KEYWORD:'maximum'}],property('p2',keys[2],'boolean'))};
+// 「属性」の値を「許可する値」で3つに限る。最後の項目だけ、許可した値にない。
+export const K={ja:{key:'属性',values:['草','炎','水'],items:[['スライム','草',10],['コウモリ','炎',14],['ゴーレム','石',50]],keep:'石（選択肢にない値）',other:'ほかの値を入力…'},
+en:{key:'kind',values:['grass','fire','water'],items:[['slime','grass',10],['bat','fire',14],['golem','stone',50]],keep:'stone (not one of the choices)',other:'Enter another value…'}};
+export const limited=l=>{const {keys}=L[l],{key,values,items}=K[l];return declared(l,items.map(([n,k,h])=>[[keys[0],n],[key,k],[keys[1],h]]),property('p0',keys[0],'string'),property('p1',key,'string'),['allowed',F+'_schemaAllowedValues',{VALUES:text(values.join(', '))}],property('p2',keys[1],'number'))};
+// 選択肢に名前を付け、変数の値に選ぶ作品。
+const C={ja:{set:'方向',values:'北,東,南,西',pick:'東',variable:'向き',ok:'方向として正しい'},en:{set:'direction',values:'north,east,south,west',pick:'east',variable:'heading',ok:'a valid direction'}};
+async function chosen(l){const {set,values,pick,variable,ok}=C[l],z=unzipSync(await game(X[l])),j=JSON.parse(strFromU8(z['project.json'])),stage=j.targets[0],read=[3,[12,variable,'heading'],[10,'']];
+ stage.variables={heading:[variable,'']};stage.lists={};stage.blocks={};const chain=putter(stage);
+ chain(40,40,['choices',N+'_defineChoices',{NAME:text(set),TEXT:text(values),SEPARATOR:text(',')}]);
+ chain(40,120,['of',N+'_declareVariable',{VARIABLE:read},{CHOICES:set}]);
+ chain(40,260,['flag','event_whenflagclicked'],['set','data_setvariableto',{VALUE:[3,'pick',[10,'']]},{VARIABLE:[variable,'heading']}],['if','control_if',{CONDITION:[2,'test'],SUBSTACK:[2,'say']}]);
+ const inner=(id,parent,opcode,inputs,fields)=>{chain(0,0,[id,opcode,inputs,fields]);Object.assign(stage.blocks[id],{topLevel:false,parent})};
+ inner('pick','set',N+'_choice',{},{CHOICE:`${set}: ${pick}`});inner('test','if',N+'_isChoice',{VALUE:read},{CHOICES:set});inner('say','if','looks_say',{MESSAGE:text(ok)},{});
+ await extend(j,N);z['project.json']=strToU8(JSON.stringify(j));return zipSync(z)}
 export const capture=(wanted,langs)=>run(wanted,langs,(b,l)=>{const s=X[l],W=(p,ms=900)=>p.waitForTimeout(ms);return {
  async 'demo-variables'(){const c=await context(b,l,{width:1200,height:800}),p=await open(c,l,await game(s));await ready(p);
   await p.locator('button:visible',{hasText:s.stage}).last().click();await W(p);await p.getByRole('tab',{name:s.props,exact:true}).filter({visible:true}).first().click();await W(p,1500);
@@ -44,11 +64,26 @@ export const capture=(wanted,langs)=>run(wanted,langs,(b,l)=>{const s=X[l],W=(p,
   await p.locator(`input[aria-label="${s.inList(t.list)}"]:visible`).first().click();await W(p,1500);await btn(p,t.edit(t.list)).click();await W(p,1800);await p.mouse.move(700,980);await W(p);await shot(p,l,'list-table');
   await shown(p,t.nested).first().click();await W(p,1500);await p.mouse.move(700,980);await W(p);await shot(p,l,'list-tree');await c.close()},
 // 左のコードで項目の型を宣言し、右の表で合わない値の印を見る。拡張はカタログの版を使う。
- async 'list-schema'(){const t=L[l],c=await context(b,l),p=await open(c,l,await declared(l));await ready(p);
+ async 'list-schema'(){const t=L[l],c=await context(b,l),p=await open(c,l,await misfits(l));await ready(p);
   await p.waitForFunction(()=>vm.runtime.ext_kubohiroyanamedvalues?.getListDeclaration(vm.runtime.getTargetForStage().id,'enemies')?.schema,null,{timeout:30000});
   await p.locator('button:visible',{hasText:s.stage}).last().click();await W(p);const pane=p.getByRole('tab',{name:s.props,exact:true}).filter({visible:true}).first();await pane.click();await W(p,1500);
   await p.locator(`input[aria-label="${s.inList(t.list)}"]:visible`).first().click();await W(p,1500);await btn(p,t.edit(t.list)).click();await W(p,1800);
   const marks=await p.locator('.tw-variable-table [aria-invalid=true]').count();if(marks!==4)throw Error('印の数: '+marks);
   await p.getByRole('tab',{name:t.free,exact:true}).filter({visible:true}).first().click();await W(p,2000);await p.mouse.move(700,980);await W(p);await shot(p,l,'list-schema');await c.close()},
+// 許可した値を宣言した列のセルを開き、メニューから選ぶ。メニューの中身と、選んだ値がリストに入ることを確かめる。
+ async 'list-choices'(){const t=L[l],k=K[l],c=await context(b,l),p=await open(c,l,await limited(l));await ready(p);
+  await p.waitForFunction(()=>vm.runtime.ext_kubohiroyanamedvalues?.getListDeclaration(vm.runtime.getTargetForStage().id,'enemies')?.schema,null,{timeout:30000});
+  await p.locator('button:visible',{hasText:s.stage}).last().click();await W(p);await p.getByRole('tab',{name:s.props,exact:true}).filter({visible:true}).first().click();await W(p,1500);
+  await p.locator(`input[aria-label="${s.inList(t.list)}"]:visible`).first().click();await W(p,1500);await btn(p,t.edit(t.list)).click();await W(p,1800);
+  await p.getByRole('tab',{name:t.free,exact:true}).filter({visible:true}).first().click();await W(p,2000);
+  const cell=p.locator('.tw-variable-table [data-cell="2:1"]'),menu=p.locator('.tw-variable-table select.choice'),value=()=>p.evaluate(()=>JSON.parse(vm.runtime.getTargetForStage().variables.enemies.value[2]));
+  await cell.click();const names=await menu.locator('option').allInnerTexts();if(names.join()!==[k.keep,...k.values,k.other].join())throw Error('メニューが違う: '+names);
+  await p.mouse.move(700,980);await W(p);await shot(p,l,'list-choices');
+  await menu.selectOption({label:k.values[2]});await p.keyboard.press('Enter');await W(p);if((await value())[k.key]!==k.values[2])throw Error('値が入らない');await c.close()},
+// 選択肢に名前を付け、ブロックのメニューから選んだ値を変数に入れる。
+ async choices(){const t=C[l],c=await context(b,l),p=await open(c,l,await chosen(l));await ready(p);
+  await p.locator('button:visible',{hasText:s.stage}).last().click();await W(p,1500);await p.evaluate(()=>vm.greenFlag());await W(p,1500);
+  const got=await p.evaluate(()=>[vm.runtime.getTargetForStage().variables.heading.value,vm.runtime.ext_kubohiroyanamedvalues.isChoice({VALUE:vm.runtime.getTargetForStage().variables.heading.value,CHOICES:vm.runtime.getTargetForStage().blocks._blocks.test.fields.CHOICES.value})].join());if(got!==t.pick+',true')throw Error('結果が違う: '+got);
+  await p.mouse.move(1000,900);await W(p);await shot(p,l,'choices',{clip:{x:116,y:48,width:720,height:480}});await c.close()},
 }},2);
-export const scenes=['demo-variables','list-table','list-schema'];
+export const scenes=['demo-variables','list-table','list-schema','list-choices','choices'];
