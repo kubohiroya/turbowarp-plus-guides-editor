@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // ステージの「プロパティ」で選んだ変数とリストを「変数一覧」に並べ、作品を動かす操作動画。
 import {run,context,open,ready,shot,shown,btn,md5,zipSync,unzipSync,strToU8,strFromU8,WORK,REPO} from './browser.mjs';import fs from 'node:fs/promises';import path from 'node:path';import {film} from './film.mjs';
-const X={ja:{props:'プロパティ',stage:'ステージ',open:'実行画面の開き方',drawer:'引出しで表示',score:'スコア',time:'残り時間',best:'ハイスコア',player:'プレイヤー',rank:'ランキング',pura:'プラ',moko:'モコ',star:'星',inList:n=>`「${n}」を「変数一覧」に表示`},
+export const X={ja:{props:'プロパティ',stage:'ステージ',open:'実行画面の開き方',drawer:'引出しで表示',score:'スコア',time:'残り時間',best:'ハイスコア',player:'プレイヤー',rank:'ランキング',pura:'プラ',moko:'モコ',star:'星',inList:n=>`「${n}」を「変数一覧」に表示`},
 en:{props:'Properties',stage:'Stage',open:'Run view opening options',drawer:'Show in the drawer',score:'score',time:'time left',best:'high score',player:'player',rank:'ranking',pura:'Pura',moko:'Moko',star:'Star',inList:n=>`Show ${n} in the variable list`}};
 const NIGHT='<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><path fill="#28286b" d="M0 0h480v360H0z"/><path fill="#2f8f63" d="M0 300q120-50 240-10t240-20v90H0z"/></svg>',STAR='<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><path fill="#ffc83d" stroke="#d99a1c" stroke-width="2" d="m30 4 8 17 18 2-13 13 3 19-16-9-16 9 3-19L4 23l18-2z"/></svg>';
 async function game(s){
@@ -17,7 +17,7 @@ async function game(s){
  return zipSync({...files,'project.json':strToU8(JSON.stringify({targets,monitors:[],extensions:[],meta:{semver:'3.0.0',vm:'0.2.0',agent:''}}))});
 }
 // 項目がオブジェクトのリスト。「持ち物」は入れ子の配列にする。
-const L={ja:{list:'敵の一覧',rows:[['スライム',10,false,['草']],['コウモリ',14,false,[]],['ドラゴン',80,true,['剣','宝石']]],keys:['名前','体力','ボス','持ち物'],edit:n=>`「${n}」をタブで編集`,nested:'[2]',free:'自由配置',bad:[[['名前','スライム'],['体力',10],['ボス',false]],[['名前','コウモリ'],['体力',150],['ボス',false]],[['名前','ドラゴン'],['体力','強い'],['ボス',true]],[['名前','幽霊'],['体力',5],['色','白']]]},
+export const L={ja:{list:'敵の一覧',rows:[['スライム',10,false,['草']],['コウモリ',14,false,[]],['ドラゴン',80,true,['剣','宝石']]],keys:['名前','体力','ボス','持ち物'],edit:n=>`「${n}」をタブで編集`,nested:'[2]',free:'自由配置',bad:[[['名前','スライム'],['体力',10],['ボス',false]],[['名前','コウモリ'],['体力',150],['ボス',false]],[['名前','ドラゴン'],['体力','強い'],['ボス',true]],[['名前','幽霊'],['体力',5],['色','白']]]},
 en:{list:'enemies',rows:[['slime',10,false,['herb']],['bat',14,false,[]],['dragon',80,true,['sword','gem']]],keys:['name','health','boss','items'],edit:n=>`Edit ${n} in a tab`,nested:'[2]',free:'Free layout',bad:[[['name','slime'],['health',10],['boss',false]],[['name','bat'],['health',150],['boss',false]],[['name','dragon'],['health','strong'],['boss',true]],[['name','ghost'],['health',5],['color','white']]]}};
 async function enemies(l){const {list,rows,keys}=L[l],z=unzipSync(await game(X[l])),j=JSON.parse(strFromU8(z['project.json']));j.targets[0].variables={};j.targets[0].blocks={};
  j.targets[0].lists={enemies:[list,rows.map(r=>JSON.stringify(Object.fromEntries(keys.map((k,i)=>[k,r[i]]))))]};z['project.json']=strToU8(JSON.stringify(j));return zipSync(z)}
@@ -35,9 +35,9 @@ async function declared(l,items,...properties){const z=unzipSync(await enemies(l
 /** 型違いの項目を持つリスト。 */
 const misfits=l=>{const {keys,bad}=L[l];return declared(l,bad,property('p0',keys[0],'string'),property('p1',keys[1],'number'),['limit',F+'_schemaConstraint',{VALUE:[1,[4,'100']]},{KEYWORD:'maximum'}],property('p2',keys[2],'boolean'))};
 // 「属性」の値を「許可する値」で3つに限る。最後の項目だけ、許可した値にない。
-const K={ja:{key:'属性',values:['草','炎','水'],items:[['スライム','草',10],['コウモリ','炎',14],['ゴーレム','石',50]],keep:'石（選択肢にない値）',other:'ほかの値を入力…'},
+export const K={ja:{key:'属性',values:['草','炎','水'],items:[['スライム','草',10],['コウモリ','炎',14],['ゴーレム','石',50]],keep:'石（選択肢にない値）',other:'ほかの値を入力…'},
 en:{key:'kind',values:['grass','fire','water'],items:[['slime','grass',10],['bat','fire',14],['golem','stone',50]],keep:'stone (not one of the choices)',other:'Enter another value…'}};
-const limited=l=>{const {keys}=L[l],{key,values,items}=K[l];return declared(l,items.map(([n,k,h])=>[[keys[0],n],[key,k],[keys[1],h]]),property('p0',keys[0],'string'),property('p1',key,'string'),['allowed',F+'_schemaAllowedValues',{VALUES:text(values.join(', '))}],property('p2',keys[1],'number'))};
+export const limited=l=>{const {keys}=L[l],{key,values,items}=K[l];return declared(l,items.map(([n,k,h])=>[[keys[0],n],[key,k],[keys[1],h]]),property('p0',keys[0],'string'),property('p1',key,'string'),['allowed',F+'_schemaAllowedValues',{VALUES:text(values.join(', '))}],property('p2',keys[1],'number'))};
 // 選択肢に名前を付け、変数の値に選ぶ作品。
 const C={ja:{set:'方向',values:'北,東,南,西',pick:'東',variable:'向き',ok:'方向として正しい'},en:{set:'direction',values:'north,east,south,west',pick:'east',variable:'heading',ok:'a valid direction'}};
 async function chosen(l){const {set,values,pick,variable,ok}=C[l],z=unzipSync(await game(X[l])),j=JSON.parse(strFromU8(z['project.json'])),stage=j.targets[0],read=[3,[12,variable,'heading'],[10,'']];
