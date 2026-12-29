@@ -1,5 +1,11 @@
 # 機能ガイドと講座の検証記録
 
+## 表からの型の宣言（2026-12-29、ローカル）
+
+[リストの項目の型を宣言する](../docs/features/sprites/index.html#list-schema)に、表から宣言を作る方法を日英で加えました。
+
+Variable Table 0.4.0 を組み込んでビルドした Plus Editor で、拡張のない作品から宣言を作り、元に戻せることを、日英の画面で確かめました。カタログは公開中の Named Values 0.3.0 の項目を手元で再現しました。スマートフォンの幅では確かめていません。図は加えていません。
+
 ## フォームの操作動画の撮り直し（2026-12-29、ローカル）
 
 日英の動画 `demo-form` を、公開版 [2f4b09f](https://github.com/kubohiroya/turbowarp-plus-editor/commit/2f4b09f448cc6a1f95372de97b1b91bbb1df4e1f) の画面で撮り直しました。

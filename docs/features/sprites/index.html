@@ -232,9 +232,11 @@
 <p>作品の実行中も編集できます。編集している項目をプログラムが先に変えたときは、「入力した値で上書き」か「今の値を残す」を選びます。このタブは作品に保存されません。作品を開き直したら、「<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>一覧」からもう一度開きます。</p>
 <h3 id="list-schema">リストの項目の型を宣言する</h3>
 <p><a class="term" data-glossary href="../../glossary.html#term-list" title="索引：リスト">リスト</a>の1項目に入れるキー（名前）と、その値の<dfn data-glossary id="dfn-data-type"><a class="term" data-glossary href="../../glossary.html#term-data-type" title="索引：型">型</a></dfn>（数値や<a class="term" data-glossary href="../../glossary.html#term-string" title="索引：文字列">文字列</a>などの種類）を、作品の中で宣言できます。宣言すると、合わない値に印が付き、入れ間違いを見つけやすくなります。値の決まりをまとめたものを「Schema」と呼びます。<a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>「TurboWarp-Named-Functions」（0.20.0以降）と「TurboWarp-Named-Values」（0.3.0以降）を使います。</p>
+<p><strong>表から作る</strong>：項目がすでにあるリストなら、中身から推定した型で宣言できます。<a href="#list-table">表のタブ</a>の下にある「型の宣言」を開き、「推定した型で宣言する…」を押します。型、作る<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>、置き場所を確かめて「宣言を作る」を押すと、<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>の一番上に宣言のブロックができます。取り消すときは、表の「<a class="term" data-glossary href="../../glossary.html#term-undo" title="索引：元に戻す（Undo）">元に戻す</a>」を押します。Named-Valuesがなければ、作品に加わります。Schemaは、ブロックの中に<dfn data-glossary id="dfn-json"><a class="term" data-glossary href="../../glossary.html#term-json" title="索引：JSON">JSON</a></dfn>（データを文字で書き表すための書き方の一つ）で書き込まれるので、Named-Functionsは要りません。</p>
+<p><strong>ブロックで書く</strong>：値の範囲や、許可する値も決めるときは、次のように自分で組みます。</p>
 <ol>
 <li>2つの機能拡張を作品に追加します（<a href="../open/#extensions">機能拡張を追加する</a>）。</li>
-<li>Named-Functionsの「Schema ( ) <a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a> ( ) を<a class="term" data-glossary href="../../glossary.html#term-definition" title="索引：定義（関数の定義）">定義</a>する」の<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>に名前を付け、下に<a class="term" data-glossary href="../../glossary.html#term-property" title="索引：プロパティ">プロパティ</a>のブロックをつなげます。名前には英数字を使います。図では Enemy という名前で、体力の上限を100にしています。</li>
+<li>Named-Functionsの「Schema ( ) <a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a> ( ) を<a class="term" data-glossary href="../../glossary.html#term-definition" title="索引：定義（関数の定義）">定義</a>する」のブロックに名前を付け、下に<a class="term" data-glossary href="../../glossary.html#term-property" title="索引：プロパティ">プロパティ</a>のブロックをつなげます。名前には英数字を使います。図では Enemy という名前で、体力の上限を100にしています。</li>
 <li>Named-Valuesの「( ) の各項目は Schema ( ) に従う」を置きます。左にリストのブロックを入れ、右にSchemaの名前を書きます。このブロックは、実行しなくても働きます。</li>
 <li>リストを<a href="#list-table">表のタブ</a>で開きます。表の下に「型の宣言：Enemy」のように出ます。</li>
 </ol>
@@ -242,7 +244,7 @@
 <ul>
 <li><strong>印が付く値</strong>：種類が違う値、範囲や許可した値に入らない値、必須なのにないキー、宣言にないキーです。宣言にないキーに印が付くのは、Schemaで宣言していないプロパティを許可しないときだけです。ツリーにも印が付きます。</li>
 <li><strong>新しい行</strong>：「行を追加」を押すと、必須のキーがそろった行ができます。項目のないリストでも、宣言した列が表示されます。</li>
-<li><strong>Schemaを<dfn data-glossary id="dfn-json"><a class="term" data-glossary href="../../glossary.html#term-json" title="索引：JSON">JSON</a></dfn>で書く</strong>：Schemaの名前の代わりに、<code>{"type":"object","properties":{"体力":{"type":"number"}}}</code>のようなJSON（データを文字で書き表すための書き方の一つ）を直接書けます。この書き方なら、Named-Functionsがなくても働きます。</li>
+<li><strong>SchemaをJSONで書く</strong>：Schemaの名前の代わりに、<code>{"type":"object","properties":{"体力":{"type":"number"}}}</code>のようなJSONを直接書けます。この書き方なら、Named-Functionsがなくても働きます。</li>
 <li><strong>止める働きはありません</strong>：宣言は印を付けるだけです。合わない値も入れられ、プログラムの動きも変わりません。</li>
 <li><strong>Schemaの名前を変えたとき</strong>：宣言のブロックの名前は変わりません。同じ名前に書き直します。Schemaが見つからないと、理由と、中身から推定した型が表示されます。</li>
 <li><strong><a class="term" data-glossary href="../../glossary.html#term-scratch" title="索引：Scratch">Scratch</a>では開けません</strong>：宣言のブロックを置いた作品は、機能拡張を読み込めないScratchでは開けません。Scratchでも開く作品には、宣言を置かないでください。</li>
