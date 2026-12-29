@@ -1,8 +1,16 @@
 // SPDX-License-Identifier: MPL-2.0
 // ブロックのフォームと、名前付き関数の場面。form は PLUS_EDITOR_ROOT のサンプル拡張 examples/extensions/block-editor.ts を作品に埋め込む。
-import {run,context,open,ready,shot,REPO,zipSync,unzipSync,strToU8,strFromU8} from './browser.mjs';import {prepare,sample} from './samples.mjs';import {embedded} from './diagnostic-project.mjs';import fs from 'node:fs/promises';import path from 'node:path';
+import {run,context,open,ready,shot,REPO,WORK,zipSync,unzipSync,strToU8,strFromU8} from './browser.mjs';import {prepare,sample} from './samples.mjs';import {embedded} from './diagnostic-project.mjs';import {film} from './film.mjs';import fs from 'node:fs/promises';import path from 'node:path';
 const X={ja:{enable:'すべて有効にして実行',save:/^(保存|更新)$/,layout:'引数の表示',external:'右につなぐ',table:'表',add:'行を追加'},en:{enable:'Enable all and run',save:/^(Save|Update)$/,layout:'Argument layout',external:'Connected on the right',table:'Table',add:'Add a row'}};
 const CATALOG='https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json',ARRAYS='https://kubohiroya.github.io/turbowarp-named-functions/samples/map-filter-reduce.sb3';
+/** 操作動画 demo-form の機能拡張。登場人物の設定を1つの JSON で受け取り、フォームで編集できる。 */
+const F={ja:{sprite:'ボール',block:'登場人物の設定',name:'名前',mood:'気分',moods:['ふつう','うれしい','かなしい'],speed:'速さ（1〜10）',jump:'ジャンプできる',from:'プラ',to:'モコ',save:'すべて保存'},
+ en:{sprite:'Ball',block:'set up character',name:'Name',mood:'Mood',moods:['normal','happy','sad'],speed:'Speed (1–10)',jump:'Can jump',from:'Pura',to:'Moko',save:'Save all'}};
+const character=t=>`(function (Scratch) {
+const icon='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="14" r="7" fill="#fff"/><path fill="#fff" d="M7 33c0-14 26-14 26 0z"/></svg>');
+Scratch.gui?.blockEditors?.register({apiVersion:1,extensionId:'characterdemo',editorId:'settings',opcodes:['characterdemo_setup'],argument:'SETTINGS',schema:${JSON.stringify({type:'object',properties:{name:{type:'string',title:t.name,minLength:1},mood:{type:'string',title:t.mood,enum:t.moods},speed:{type:'number',title:t.speed,minimum:1,maximum:10},jump:{type:'boolean',title:t.jump}},required:['name','mood','speed'],additionalProperties:false})},uiSchema:{'ui:order':['name','mood','speed','jump']}});
+Scratch.extensions.register({getInfo:()=>({id:'characterdemo',name:${JSON.stringify(t.block)},color1:'#00876c',blockIconURI:icon,blocks:[{opcode:'setup',blockType:Scratch.BlockType.COMMAND,text:${JSON.stringify(t.block+' [SETTINGS]')},arguments:{SETTINGS:{type:Scratch.ArgumentType.STRING,defaultValue:'{}'}}}]}),setup(){}});
+})(Scratch);`;
 export const capture=async(wanted,langs)=>{await prepare();await run(wanted,langs,(b,l)=>{const s=X[l],W=(p,ms=900)=>p.waitForTimeout(ms);
  const dialog=p=>p.locator('dialog[open],[role=dialog]').filter({visible:true}).last();
  /** コード領域で n 番目のブロックの編集アイコンを押す。 */
@@ -22,6 +30,24 @@ export const capture=async(wanted,langs)=>{await prepare();await run(wanted,lang
   const whole=async()=>{await p.mouse.move(100,1100);await W(p);const r=await dialog(p).boundingBox();return {x:Math.round(r.x),y:Math.round(r.y),width:Math.round(r.width),height:Math.round(r.height)}};
   let clip=await whole();console.log('clip',l,'form-dialog',JSON.stringify(clip));await shot(p,l,'form-dialog',{clip});
   await dialog(p).locator('input:visible').first().fill('');clip=await whole();console.log('clip',l,'validation-dialog',JSON.stringify(clip));await shot(p,l,'validation-dialog',{clip});await c.close()},
+// フォームで値を変え、範囲外の値のエラーを直して保存する操作動画。
+ async 'demo-form'(){const t=F[l],c=await context(b,l,{width:1200,height:800},2),value=v=>[1,[10,JSON.stringify(v)]];
+  const z=unzipSync(embedded('characterdemo',character(t),{opcode:'characterdemo_setup',inputs:{SETTINGS:value({name:t.from,mood:t.moods[0],speed:3,jump:false})}},'setup')),j=JSON.parse(strFromU8(z['project.json'])),blocks=j.targets[1].blocks;j.targets[1].name=t.sprite;
+  Object.assign(blocks.setup,{parent:'flag',next:'show',topLevel:false});blocks.flag={opcode:'event_whenflagclicked',next:'setup',parent:null,inputs:{},fields:{},shadow:false,topLevel:true,x:40,y:40};blocks.show={opcode:'looks_show',next:null,parent:'setup',inputs:{},fields:{},shadow:false,topLevel:false};z['project.json']=strToU8(JSON.stringify(j));
+  const p=await open(c,l,zipSync(z));await p.getByRole('button',{name:s.enable,exact:true}).click();await ready(p);await place(p);
+  const area={x:120,y:48,width:720,height:480},f=await film(p,WORK+'/film-form-'+l,area);await f.hold(1.4);
+  /** 写す範囲を、なめらかに to へ動かす。 */
+  const look=async to=>{const from={...area};for(let i=1;i<=10;i++){const k=i/10,e=k*k*(3-2*k);for(const n of ['x','y','width','height'])area[n]=from[n]+(to[n]-from[n])*e;await f.hold(.05)}};
+  const icon=await p.evaluate(()=>{const r=[...document.querySelectorAll('.blocklyBlockCanvas image')].filter(e=>!e.closest('.blocklyFlyout')&&e.getBoundingClientRect().width&&/M7(%20|\s)33/.test(decodeURIComponent(e.getAttribute('xlink:href')??e.getAttribute('href')??'')))[0].getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}});
+  await f.press(icon);const d=dialog(p);await d.waitFor();await W(p,1500);const wide={...area},box=await d.boundingBox(),w=Math.min(1200,Math.max(box.width+60,(box.height+90)*1.5));
+  await look({x:Math.max(0,box.x+box.width/2-w/2),y:Math.max(0,Math.min(800-w/1.5,box.y-20)),width:w,height:w/1.5});await f.hold(1);
+  const field=n=>d.getByLabel(n).first(),set=async(n,v)=>{await f.click(field(n));await field(n).press('ControlOrMeta+A');await f.type(v);await W(p,600)};
+  await set(t.name,t.to);await f.hold(.5);const m=await field(t.mood).boundingBox();await f.go({x:m.x+60,y:m.y+m.height/2});await field(t.mood).selectOption({label:t.moods[1]});await W(p,400);await f.hold(.8);
+  const save=d.getByRole('button',{name:t.save,exact:true});await set(t.speed,'20');if(await save.isEnabled())throw Error('範囲外の値で保存できる');console.log('error',l,(await d.innerText()).split('\n').filter(x=>/10/.test(x)).join(' | '));await f.hold(2.2);
+  await set(t.speed,'8');if(!await save.isEnabled())throw Error('直しても保存できない');await f.hold(.6);await f.click(field(t.jump));await W(p,400);await f.hold(.8);
+  await f.click(save);await d.waitFor({state:'hidden'});await W(p,1200);await look(wide);await f.go({x:560,y:330});
+  const got=await p.evaluate(()=>Object.values(vm.editingTarget.blocks._blocks).map(x=>x.fields.TEXT?.value).find(x=>x?.includes('speed')));if(JSON.stringify(Object.entries(JSON.parse(got)).sort())!==JSON.stringify(Object.entries({name:t.to,mood:t.moods[1],speed:8,jump:true}).sort()))throw Error('保存した値が違う: '+got);
+  await f.hold(2.6);await f.save(path.join(WORK,'out',l==='en'?'en':''),'demo-form',8);await c.close()},
  async 'named-function'(){const c=await context(b,l),p=await open(c,l,sample('media',l));await ready(p);
   const ext=(await (await fetch(CATALOG)).json()).extensions.find(e=>e.id==='kubohiroyanamedfunctions');console.log('named-functions',ext.version);
   await p.evaluate(u=>vm.extensionManager.loadExtensionURL(u),ext.extensionURL??ext.url);await W(p,2500);
@@ -87,4 +113,4 @@ export const capture=async(wanted,langs)=>{await prepare();await run(wanted,lang
   await d.getByRole('button',{name:s.add,exact:true}).click();await d.locator('tr[data-schema-row] input[type=text]').last().fill('c');await d.locator('tr[data-schema-row] select').last().selectOption('string');await p.mouse.move(60,900);await W(p);
   const r=await d.boundingBox(),end=await d.getByRole('button',{name:s.add,exact:true}).boundingBox(),clip={x:Math.round(r.x),y:Math.round(r.y),width:Math.round(r.width),height:Math.round(end.y+end.height+16-r.y)};console.log('clip',l,'schema-table',JSON.stringify(clip));await shot(p,l,'schema-table',{clip});await c.close()},
  }},2)};
-export const scenes=['form','named-function','array-functions','for-each','function-value','anonymous-function','argument-layout','schema-table'];
+export const scenes=['form','demo-form','named-function','array-functions','for-each','function-value','anonymous-function','argument-layout','schema-table'];
