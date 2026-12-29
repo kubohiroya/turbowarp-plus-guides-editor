@@ -1,5 +1,11 @@
 # 機能ガイドと講座の検証記録
 
+## 表からの型の宣言（2026-12-29、ローカル）
+
+[リストの項目の型を宣言する](../docs/features/sprites/index.html#list-schema)に、表から宣言を作る方法を日英で加えました。
+
+Variable Table 0.4.0 を組み込んでビルドした Plus Editor で、拡張のない作品から宣言を作り、元に戻せることを、日英の画面で確かめました。カタログは公開中の Named Values 0.3.0 の項目を手元で再現しました。スマートフォンの幅では確かめていません。図は加えていません。
+
 ## この作品を開ける環境（2026-12-29、ローカル）
 
 [この作品を開ける環境を確かめる](../docs/features/save/index.html#openability)を日英の 10.5 に加え、図 `openability-dialog`（日英）を加えました。[turbowarp-plus-editor#1360](https://github.com/kubohiroya/turbowarp-plus-editor/issues/1360) の保存時の案内の説明です。リストの型の宣言の注意書きからも、この節を参照します。

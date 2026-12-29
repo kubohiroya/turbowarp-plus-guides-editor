@@ -232,6 +232,8 @@
 <p>You can edit while the project runs. If the project changes the item you are editing first, choose "Overwrite with mine" or "Keep the current value". The tab is not saved in the project. After you reopen the project, open it again from the "Variable list".</p>
 <h3 id="list-schema">Declare the type of the items in a list</h3>
 <p>You can declare in the project which names (keys) and values an item of a list holds. Values that do not fit are then marked, so mistakes are easier to find. A set of such rules is called a "schema". This uses the extensions "TurboWarp-Named-Functions" (0.20.0 or later) and "TurboWarp-Named-Values" (0.3.0 or later).</p>
+<p><strong>From the table</strong>: when the list already has items, you can declare the type guessed from them. Open "Declared type" at the bottom of the <a href="#list-table">table tab</a> and press "Declare the guessed type…". Check the type, the block and its place, and press "Make the declaration". The block appears at the top of the code. To take it back, press "Undo" in the table. Named-Values is added if the project does not have it. The schema is written in the block as JSON, a way to write data as text, so Named-Functions is not needed.</p>
+<p><strong>With blocks</strong>: to set limits or allowed values as well, build the declaration yourself.</p>
 <ol>
 <li>Add the two extensions to the project (<a href="../open/index.en.html#extensions">Add an extension</a>).</li>
 <li>Give a name to the "define schema" block of Named-Functions, and attach property blocks under it. Use letters and digits for the name. In the figure the name is Enemy, and health has a limit of 100.</li>
