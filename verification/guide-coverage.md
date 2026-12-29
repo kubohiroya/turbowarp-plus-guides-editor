@@ -1,5 +1,11 @@
 # 機能ガイドと講座の検証記録
 
+## 型の宣言をJSONで書く方法とScratchの制約（2026-12-29、ローカル）
+
+[リストの項目の型を宣言する](../docs/features/sprites/index.html#list-schema)に、SchemaをJSONで書く方法と、Scratchで開けない制約を日英で加えました。用語「JSON」の説明の場所にも、この節を加えました。
+
+Variable Table 0.3.1 を組み込んでビルドした Plus Editor で、日本語の画面を確かめました。JSONで書いた宣言は、Named Functions のない作品でも印が付きました。英語の画面は確かめていません。Scratchで開けないことは、機能拡張の仕組みによる制約で、実際には試していません。図は撮り直していません。
+
 ## 名前のない関数と、選択肢（2026-12-29、ローカル）
 
 日英の第3章に「[名前のない関数をその場に書く](../docs/features/sprites/index.html#anonymous-functions)」「[セルの値を選択肢から選ぶ](../docs/features/sprites/index.html#list-choices)」「[選択肢に名前を付け、ブロックで選ぶ](../docs/features/sprites/index.html#choices)」の3節を加え、図6枚を公開版 [617787a](https://github.com/kubohiroya/turbowarp-plus-editor/commit/617787a3a9981d9adf5e55ff06315451c35553ca) で撮影しました。
