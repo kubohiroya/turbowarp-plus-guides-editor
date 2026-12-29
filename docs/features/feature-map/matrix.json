@@ -6,13 +6,13 @@
     "specialistUnits": 161,
     "introLinked": 164,
     "legacyUnits": 0,
-    "packages": 38,
+    "packages": 39,
     "integrations": 30,
     "addons": 81,
     "extensions": 48,
     "images": 201,
-    "currentImages": 54,
-    "comparedImages": 146,
+    "currentImages": 24,
+    "comparedImages": 176,
     "externalImages": 1,
     "reviewImages": 0,
     "unknownImages": 0,
@@ -33,12 +33,13 @@
       "節への直接参照なし blocks/#argument-layout",
       "実装候補なし save/#openability",
       "実装候補なし git/#start-git",
-      "実装候補なし git/#git-destination"
+      "実装候補なし git/#git-destination",
+      "節未対応 turbowarp-plus-editor-chat"
     ]
   },
-  "sourcesDigest": "54d11ca108cf98589449b0c16b17905ac5412b2a3ae14da958c1996752fcc2a6",
-  "editorRevision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-  "publishedRevision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
+  "sourcesDigest": "6c9a380d194896be87f2a9f4379e4ceb273c68c03a40af2df5fe3cc84e2eecaa",
+  "editorRevision": "edf8704660319061e0a55d07958463c34e9f111b",
+  "publishedRevision": "edf8704660319061e0a55d07958463c34e9f111b",
   "specialistRevisions": [
     {
       "id": "functions",
@@ -185,8 +186,8 @@
           "entry": ".",
           "destination": "screen/#data-inspector",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L160",
-            "scripts/site/webpack.config.cts#L162"
+            "scripts/site/webpack.config.cts#L166",
+            "scripts/site/webpack.config.cts#L168"
           ]
         },
         {
@@ -390,7 +391,7 @@
           "entry": "./webpack4",
           "destination": "build",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L443"
+            "scripts/site/webpack.config.cts#L450"
           ]
         }
       ],
@@ -465,7 +466,7 @@
           "buildReferences": [
             "scripts/site/build-extension-runtime.cts#L19",
             "scripts/site/build-plus-packager.cts#L38",
-            "scripts/site/webpack.config.cts#L441"
+            "scripts/site/webpack.config.cts#L448"
           ]
         }
       ],
@@ -722,9 +723,39 @@
       "tests": 2
     },
     {
+      "repo": "turbowarp-plus-editor-chat",
+      "revision": "66de68cecc62d738abbf06f168393e6cbf6834b6",
+      "version": "0.1.2",
+      "listedInBuild": true,
+      "sections": [],
+      "imports": [
+        "./styles.css"
+      ],
+      "noDirectImport": [
+        ".",
+        "./relay"
+      ],
+      "indirect": [
+        {
+          "entry": ".",
+          "via": [
+            "turbowarp-plus-editor-workbench"
+          ]
+        }
+      ],
+      "excluded": [],
+      "review": [
+        {
+          "entry": "./relay",
+          "destination": "integration"
+        }
+      ],
+      "tests": 5
+    },
+    {
       "repo": "turbowarp-plus-editor-code-views",
-      "revision": "b90ef657b2fcab8ee4eda19f309b85a50346310b",
-      "version": "0.50.2",
+      "revision": "8193f2cbbe7d56d94e584c46e01976d388b31a84",
+      "version": "0.51.1",
       "listedInBuild": true,
       "sections": [
         "screen/#edit-menu",
@@ -963,7 +994,7 @@
           "entry": "./webpack4",
           "destination": "build",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L437"
+            "scripts/site/webpack.config.cts#L444"
           ]
         },
         {
@@ -1259,8 +1290,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-pair-programming",
-      "revision": "afddf54165aa4b0b0892641b1e3b8a071ee1d703",
-      "version": "0.2.1",
+      "revision": "882c477ec5fb9a6f13131fef4cacaad20b9e2563",
+      "version": "0.2.2",
       "listedInBuild": true,
       "sections": [
         "screen/#pair-programming",
@@ -1359,6 +1390,7 @@
         {
           "entry": "./project-focus",
           "via": [
+            "turbowarp-plus-editor-chat",
             "turbowarp-plus-editor-workbench"
           ]
         },
@@ -1527,7 +1559,7 @@
           "entry": "./operation-history",
           "destination": "screen/#data-inspector",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L161"
+            "scripts/site/webpack.config.cts#L167"
           ]
         }
       ],
@@ -1583,7 +1615,7 @@
           "entry": ".",
           "destination": "library",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L286"
+            "scripts/site/webpack.config.cts#L292"
           ]
         },
         {
@@ -1656,8 +1688,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-workbench",
-      "revision": "974399ea9ff76b823a0dc1850759aa0672a92824",
-      "version": "0.97.2",
+      "revision": "20b42fb1be0d22ed7d2628c23f8930f68bd7e3be",
+      "version": "0.99.1",
       "listedInBuild": true,
       "sections": [
         "open/#start",
@@ -1714,6 +1746,7 @@
         "./browser-tab-title",
         "./busy-cursor",
         "./cache-manager",
+        "./chat-panel",
         "./code-menu",
         "./debugger-breakpoints",
         "./debugger-panel",
@@ -1832,7 +1865,7 @@
           "entry": "./panel-host",
           "destination": "integration",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L178"
+            "scripts/site/webpack.config.cts#L184"
           ]
         },
         {
@@ -1895,12 +1928,12 @@
           ]
         }
       ],
-      "tests": 137
+      "tests": 138
     },
     {
       "repo": "turbowarp-plus-editor-workspace-hub",
-      "revision": "4a412b5572a7c6a3dfdb64cdf83f22c73e83fb7c",
-      "version": "0.2.6",
+      "revision": "3cda7423cde7f1740e69440c1a5d8cdae9adac52",
+      "version": "0.2.7",
       "listedInBuild": true,
       "sections": [
         "workspace/#workspace-restore",
@@ -1922,7 +1955,7 @@
           "entry": "./hub-worker.js",
           "destination": "integration",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L233"
+            "scripts/site/webpack.config.cts#L239"
           ]
         }
       ],
@@ -2095,7 +2128,7 @@
           "entry": "./playback",
           "destination": "screen/#data-inspector",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L163"
+            "scripts/site/webpack.config.cts#L169"
           ]
         },
         {
@@ -2136,8 +2169,8 @@
           "entry": ".",
           "destination": "library",
           "buildReferences": [
-            "scripts/site/webpack.config.cts#L453",
-            "scripts/site/webpack.config.cts#L456"
+            "scripts/site/webpack.config.cts#L460",
+            "scripts/site/webpack.config.cts#L463"
           ]
         },
         {
@@ -8199,27 +8232,27 @@
   "images": [
     {
       "file": "anonymous-function.png",
-      "sha256": "4941de90594829abab4f4aec1de1734bceccbff97d7056cd3df5ab10ef2e7cad",
-      "revision": "617787a3a9981d9adf5e55ff06315451c35553ca",
-      "status": "compared"
+      "sha256": "69e42e4e768811dc40df13ea8642481098b359227452261801b14f6a85208949",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
+      "status": "matched"
     },
     {
       "file": "argument-layout-menu.png",
-      "sha256": "f60f142951e923546fd57d1e9c27814e65bac6edf5905c23cd4683a88a8de7de",
-      "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
+      "sha256": "e4e6492d453705428d540230ba036af282c1dfeb6bd546f68aac37cdb3ed6543",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
       "status": "matched"
     },
     {
       "file": "argument-layout.png",
-      "sha256": "080e4e1e27a71705e8c2c2df1ec24a6bceecefe45e39f16a503bc7754476bffc",
-      "revision": "81a7f8d5d21174c06785ea2636bb9db85ab6ede1",
-      "status": "compared"
+      "sha256": "5fe9601d7794756f9e9420fd493af44e0d83b45c047f64e83e32eb9cf5cddaf1",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
+      "status": "matched"
     },
     {
       "file": "array-functions.png",
-      "sha256": "00657e77b9e2bbe79d470dc1b0f6a47ddf8e2c925dea3a444d5844b80d03c690",
-      "revision": "81a7f8d5d21174c06785ea2636bb9db85ab6ede1",
-      "status": "compared"
+      "sha256": "2b3d04f893a794d54a7c51b22803aec4ab1fc7fb0908169ea272b8f185683529",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
+      "status": "matched"
     },
     {
       "file": "asset-preview-development.png",
@@ -8265,75 +8298,75 @@
     },
     {
       "file": "compute-mark.png",
-      "sha256": "359bd6058e5f4c60a1ce388c83a51b4e7d8b283b3165330eb1ecebcc562c9d61",
-      "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
+      "sha256": "23a0f4fb3ec2550bc55faa8c77dfad0b670df227891611c224f969429938b2a5",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
       "status": "matched"
     },
     {
       "file": "current-git-blocks.png",
       "sha256": "4f8f87d086391c594b2140d97f0b2b71069b13e0312628b7453da706d926f4dd",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "current-git-commit.png",
       "sha256": "e4335a48723ae5d2f6352530870fd3af73b12524839364471007ca1b20afc39f",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "current-git-create-pr.png",
       "sha256": "e1ff874b629fc2faff70049d1571b4623b5a252a7ef478a68138a54c90dda6e3",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "current-git-file-window.png",
-      "sha256": "2593a7e35bf15b9b0a59980033404d413b589565b369898444b94fd4ed0e4f02",
-      "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
+      "sha256": "f06e9164026b56b6b8d7e1f59187cba2799fb4a207998691e0729162a31330d2",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
       "status": "matched"
     },
     {
       "file": "current-git-file.png",
       "sha256": "b501052cd5b565450ea06adb467cd984a31be75335dc6a7bcbb179ad0a6c24d7",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "current-git-history.png",
       "sha256": "299c90b82c40e445cd2a7136f4d476d558a5b1b9649d2c00c99c12526ec5a054",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "current-git-merge-ready.png",
       "sha256": "c4b58f5027993f785e69edff5e747c1b6cae9d112b2024b6b2086ed247646a75",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "current-git-release-workflow.png",
       "sha256": "be0d55e850329901e70fe69a1853d35de8d7b307c24bc152663c72e40f691388",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "current-git-remote.png",
       "sha256": "b4ff36b916fc649294792c794939e10e4b98cdfc4051340597872b162127ac17",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "current-git-send.png",
       "sha256": "48727e3e1fd085b13e789f58d7e418ba44fb28aa8e7ca026b8b1776fba2fe158",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "current-git-unsaved.png",
       "sha256": "e5b60882042a6f39bac0e0fa0ad741f95865bca0e7e5849621f917551f1c4960",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "current-open-folder.png",
@@ -8343,33 +8376,33 @@
     },
     {
       "file": "current-pr-blocks.png",
-      "sha256": "3bf71ac2a4ddcac170d56be8b0055dd49dc0c5837fd4dadf30f95bab5bc3e190",
-      "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
+      "sha256": "a949ebcc60bae7e238c5e9e2348f07a0d6798663850368d2a09090585f57b766",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
       "status": "matched"
     },
     {
       "file": "current-pr-checks.png",
       "sha256": "6f47477a40f8935bee39203e98657d2cc9c29d355253cfee864e7cd124278202",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "current-pr-commits.png",
       "sha256": "c2274257efb0e1d92f52a55d162326bbbc31d96cf8bc5f84472ae48504412471",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "current-pr-files-tab.png",
       "sha256": "d9958ea38450e9cfb5cfe87700d3f983966c8fa357723add9ead5ae5823bb7d4",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "current-pr-overview.png",
       "sha256": "2c516aac5e94b6d3319eec6afd6fd12d15b87c84543a9772b4604d54cbecf6d0",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "current-project-file-external.png",
@@ -8403,15 +8436,15 @@
     },
     {
       "file": "data-inspector.png",
-      "sha256": "35d52a6fc80af4ce9e6c8b6f4477b110ffefb7ca419454e48e3aab635c157b97",
-      "revision": "8307d5b6569eba93848c2642b52702b7043010d8",
-      "status": "compared"
+      "sha256": "39f590c97556a5a834fe912c56a8fd3f06863e7d95becd66ae81f0a0fb04c557",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
+      "status": "matched"
     },
     {
       "file": "debugger-tab-046.png",
-      "sha256": "5d37286b3fa7544922ae2b98e32e9eea786cb58e208dfd938a81dc08a44e2438",
-      "revision": "07356bf55275d534b710b53f349ea3a3eeea4d0f",
-      "status": "compared"
+      "sha256": "41e1a00884d12fcf71d89cf6a47f27f8a036856c37ce9359631facecf8ba7ae8",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
+      "status": "matched"
     },
     {
       "file": "edit-menu.png",
@@ -8421,39 +8454,39 @@
     },
     {
       "file": "editor-guide-search.png",
-      "sha256": "819a74b9d1f5960bf9c9398672ff5c89b2bd5c160381c0e453c88d5816fd3dfb",
-      "revision": "29ea6b05ae04d07e9a4cab2128eeba11d3cd7044",
-      "status": "compared"
+      "sha256": "4cc5e00df9d0ce45ff47862880c104884470635f5ea5b6076b776ea83492c30d",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
+      "status": "matched"
     },
     {
       "file": "editor-guide-workspace.png",
-      "sha256": "d0960354a416b7649e19ba4f6c676d3959627653e07f05521f6deda691ff8c6f",
-      "revision": "29ea6b05ae04d07e9a4cab2128eeba11d3cd7044",
-      "status": "compared"
+      "sha256": "cb22209cd65894d080186668725686375ac1dee0f831d85ae3f4195fe1f6d94b",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
+      "status": "matched"
     },
     {
       "file": "en/anonymous-function.png",
-      "sha256": "6d0c51d97e9435945e3a52bd4591affce718a8efbffd98f45a1b9ce42126bc7a",
-      "revision": "617787a3a9981d9adf5e55ff06315451c35553ca",
-      "status": "compared"
+      "sha256": "8297c76dfffc325e2853c9744fc30789702eac56848b34d9472cd4c9af58e691",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
+      "status": "matched"
     },
     {
       "file": "en/argument-layout-menu.png",
-      "sha256": "dc7cbc633b0bbb5d5cd9aaa38c57f36a633d5efe7698e0d6351548dd4973bbcf",
-      "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
+      "sha256": "5061b0b5a7d97c1404b43195b6a7872307a3a41484765eaa4ff69b01d5e71bf3",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
       "status": "matched"
     },
     {
       "file": "en/argument-layout.png",
-      "sha256": "c78ff427540e153cd1791f7ace6728f34c187e82d18940c2884e5d9157cac526",
-      "revision": "81a7f8d5d21174c06785ea2636bb9db85ab6ede1",
-      "status": "compared"
+      "sha256": "be7c9f6f3784ae46a1e400d089cbfa4925e3a742d5635bcd839eb2cf0c88b04a",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
+      "status": "matched"
     },
     {
       "file": "en/array-functions.png",
-      "sha256": "aa94d7b4b13559ce72340444fd090de9b80d0ebb9a58578ec9f26450b6c73c8e",
-      "revision": "81a7f8d5d21174c06785ea2636bb9db85ab6ede1",
-      "status": "compared"
+      "sha256": "c4feb25b5bff04309e330b95f3c04dbfacadf7ce4bb85b1716d1021babd4d634",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
+      "status": "matched"
     },
     {
       "file": "en/block-context-menu.png",
@@ -8493,75 +8526,75 @@
     },
     {
       "file": "en/compute-mark.png",
-      "sha256": "16fd8d8e35a7d7a66a3d9726f9e1786e627a9a9790273ca405e954646e42e7c3",
-      "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
+      "sha256": "2e970f1b7a217bddcf883a11b41f1b77cdf9306f1a2802c2ae0e82f421556e15",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
       "status": "matched"
     },
     {
       "file": "en/current-git-blocks.png",
       "sha256": "b4eceebbb7cccdd73d541b8ac81747bfbf5d987407b479a9ebc3ac2faa784af6",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/current-git-commit.png",
       "sha256": "aded9640faab4ab51dde37e661a50184c272d6bf21ad52db8c3fe12deaa57e85",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/current-git-create-pr.png",
       "sha256": "b605e59e56a224955926ab5ee2eb98bcd219146db931d43b45e7ea5672c88fd1",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/current-git-file-window.png",
-      "sha256": "4260cf465dc0a896c587f97e924431e8664d5911ef46ef5d01c85bad5d8a681f",
-      "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
+      "sha256": "fff4877bd2fbbd7567fe6ffd37f0e82f6bf21b68b1977a9bbead039655bb571e",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
       "status": "matched"
     },
     {
       "file": "en/current-git-file.png",
       "sha256": "d135360a35ecdee6edb39e1d05e68d5fe7f053cb4af72b262470fe838895dae5",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/current-git-history.png",
       "sha256": "c99b66fbbad777fd94dcc565e1246f7adac7b6905654c7a3e209e6ec19934ac6",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/current-git-merge-ready.png",
       "sha256": "d63719127eda7d99829a3442e3daee89a3820884e593251f66801727a16ee69a",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/current-git-release-workflow.png",
       "sha256": "9f3dba276832a6d0d2e2ec0287ee72e3dc9719b9aa16c1c28892000628cf2b80",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/current-git-remote.png",
       "sha256": "77a0a9a339ccf911a2b92cbc2daf0675783e77b976c41a0b1cc2478490c78907",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/current-git-send.png",
       "sha256": "2637ace03803f0e63590f5bd18330fc9607a93aa91a6d46ab78b5ab94ec8ee83",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/current-git-unsaved.png",
       "sha256": "579f5aec094df196639b1a4d1edd29ffd92c5db49566489836b76b6b36a20e65",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/current-open-folder.png",
@@ -8571,33 +8604,33 @@
     },
     {
       "file": "en/current-pr-blocks.png",
-      "sha256": "cee261a3d12f5e58bfec370d30946572e534dee30e37e17e309392769a3470c0",
-      "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
+      "sha256": "191f9487acd9f21fd28173f1f96deb02d57a4d52ef793bf9dd48bf22f67619d6",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
       "status": "matched"
     },
     {
       "file": "en/current-pr-checks.png",
       "sha256": "a97507046b3e5b1da71a26dfb143986dd24857e54955c2e63890cdd074dbc648",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/current-pr-commits.png",
       "sha256": "dee3db1a033188b05f6067755a23e9161ac2cc31a59b0fc203972cae22c3c452",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/current-pr-files-tab.png",
       "sha256": "14f44bca3d24990e0d3c1fe5191c2fe50cce1a51c7eaab25fe3a1d44962b3ef5",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/current-pr-overview.png",
       "sha256": "0a17af7080eff5dac69110584aed1ba9cf9595e7a2115a315c144b06340aff61",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/current-project-file-external.png",
@@ -8649,21 +8682,21 @@
     },
     {
       "file": "en/for-each.png",
-      "sha256": "c0b317295f02f66cfa8c9db3db38e784690f03260e29dbbe8bdbd07e5fd4cef3",
-      "revision": "b005f7cf4271fca2acedf735612f370b275a8347",
-      "status": "compared"
+      "sha256": "bfd349043da2a7ce63cd212512bd48b89485461bf92d6b5701cf583796c510ae",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
+      "status": "matched"
     },
     {
       "file": "en/form-dialog.png",
       "sha256": "0b456bb4f0364ce4d1c816d2564b2ff56cf4b2b724695092c69d291f8ebb5713",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/function-value.png",
-      "sha256": "8341c5cbffb49fb9eb568d39341cd12ebf18b53115b4968bcb767a6e7f4011b4",
-      "revision": "b005f7cf4271fca2acedf735612f370b275a8347",
-      "status": "compared"
+      "sha256": "1008532be65eeda912c1bc69b955ae56ae07888eb77b8ab51a0e6557e87b560e",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
+      "status": "matched"
     },
     {
       "file": "en/git-branch-workspace.png",
@@ -8675,25 +8708,25 @@
       "file": "en/git-destination.png",
       "sha256": "c83e4ae5e6d55b8e36820582e6808ffced4749ba9a096a78911e5ba35eeae46f",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/git-discard-item.png",
       "sha256": "720b8b851904c5b40ad51bd6765b5fc5123cbd894817fc5be0304679603712a0",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/git-discard-undo.png",
       "sha256": "16afa878df4c5731e02f8785505fcb174e0bd6b1b05cd43a3bd98f62e7a45c20",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/git-start.png",
       "sha256": "b313eb84d33279d9880ad67994fe1748ec9d9f52fb3756e3799ec6f5c3706a5b",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/github-links.png",
@@ -8717,7 +8750,7 @@
       "file": "en/list-phone.png",
       "sha256": "85eeec57f18b38557764b3ea44e0bdf4e8516da597cae35c582cdf0e1ed2ae23",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/list-schema.png",
@@ -8801,7 +8834,7 @@
       "file": "en/openability-dialog.png",
       "sha256": "fe746bd4050420606c18501dc18a7808def05e853fc4dcfc2bec86652e7a4ee0",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/pair-start.png",
@@ -8913,8 +8946,8 @@
     },
     {
       "file": "en/recursion.png",
-      "sha256": "dd01310dc1cd8185c11212b659373f6a6ccb36796bb499b607da88f98f6a38ee",
-      "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
+      "sha256": "99d2f6da6d08e79886b03c3b5f9b5a140d388f5184b53cf34695ace9f703a014",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
       "status": "matched"
     },
     {
@@ -8999,7 +9032,7 @@
       "file": "en/validation-dialog.png",
       "sha256": "e63ed43dd8a6c97d00c0bd9c7a7741f458abe3feedcf48673a33f573c51535ca",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "en/workspace-context-menu.png",
@@ -9027,21 +9060,21 @@
     },
     {
       "file": "for-each.png",
-      "sha256": "41fb41d1651b0a73d0fb2e5743a116e4674eb9d05f53561366a3562d8b558dd7",
-      "revision": "b005f7cf4271fca2acedf735612f370b275a8347",
-      "status": "compared"
+      "sha256": "3cbc06173731016c3989c66189cb3061e92c993b63a30b1b921bb7e260468a8d",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
+      "status": "matched"
     },
     {
       "file": "form-dialog.png",
       "sha256": "a8ae981f81d4bc8f563d86bc0a95c2922d3a32bd2e15b3c03b96a725eb4c09b3",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "function-value.png",
-      "sha256": "d27cd4b7bb13aeab899017654ca36e6f3e81b2b95aab1f52262fde533f2f714c",
-      "revision": "b005f7cf4271fca2acedf735612f370b275a8347",
-      "status": "compared"
+      "sha256": "e08e28d43ed16ddf98cfebb215db1242c1992d633906970164e373b9e7b8deb3",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
+      "status": "matched"
     },
     {
       "file": "git-branch-workspace.png",
@@ -9053,25 +9086,25 @@
       "file": "git-destination.png",
       "sha256": "1c4c5782e1c54317f1cf4e9382c1693e31c9943ca41986143358185191b3e5b9",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "git-discard-item.png",
       "sha256": "3515e70fd4ff3f047da32d3528699aecaa2c0b89fc947cceba64a1f036cd9555",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "git-discard-undo.png",
       "sha256": "2e42652a588cd2faa37332b2452acb19d2fa26d5119e3d65cc8724f78744c8af",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "git-start.png",
       "sha256": "f95ae260d83afafeb2a2df614f676606790f3303c6aa605c0b275c20db799574",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "github-files-changed.png",
@@ -9103,7 +9136,7 @@
       "file": "list-phone.png",
       "sha256": "48cb3674659f2387359b358e7baebafc60a76abefcaf25ce6651905ba616bcb2",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "list-schema.png",
@@ -9187,7 +9220,7 @@
       "file": "openability-dialog.png",
       "sha256": "59e7f72d4585dd323720b11d7861dab553ee3b653057f2c60d8e7609b4f17b6d",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "pair-start.png",
@@ -9299,8 +9332,8 @@
     },
     {
       "file": "recursion.png",
-      "sha256": "73100a92ae00cf5e45c543838a747eac6c2017d364699e409a433158ee230954",
-      "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
+      "sha256": "90dc454bbca692bf74a6d6775c3e6d0210ccbcd37a81123e45588f5048396623",
+      "revision": "edf8704660319061e0a55d07958463c34e9f111b",
       "status": "matched"
     },
     {
@@ -9385,7 +9418,7 @@
       "file": "validation-dialog.png",
       "sha256": "fb6b9231e47d788514340cce5a88873c5c6a880adab35c53c4068a64a58fe44b",
       "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "matched"
+      "status": "compared"
     },
     {
       "file": "variable-panel.png",

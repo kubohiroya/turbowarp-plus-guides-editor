@@ -113,7 +113,7 @@
 <li><strong>動きを見せる</strong>：ダイアログの「実行」は、最初は「一気に」です。関数の途中の動きを画面に見せたいときは「画面を更新しながら」を選びます。</li></ul>
 <h3 id="recursion">関数の中で自分自身を呼び出す（再帰）</h3>
 <p>名前付き<a class="term" data-glossary href="../../glossary.html#term-function" title="索引：関数">関数</a>は、<a href="#named-functions">定義</a>の中で自分自身を呼び出せます。これを「再帰」と呼びます。大きな問題を、同じ形の少し小さな問題に置き換えて解くときに使います。</p>
-<figure class="guide-detail"><a href="../images/recursion.png"><img src="../images/recursion.png" width="720" height="460" alt="「関数 total (n) を定義する」の下に「もし n = 0 なら、0 を返す。でなければ、n + 関数 total を呼び出す n (n - 1) を返す」。下のスクリプトは、緑の旗が押されたとき、合計を「関数 total を呼び出す n 5」にする。" loading="lazy"></a><figcaption>1から n までの数を足す関数「total」。5を渡すと 5+4+3+2+1 を計算し、「合計」は 15 になります。</figcaption></figure>
+<figure class="guide-detail"><a href="../images/recursion.png"><img src="../images/recursion.png" width="720" height="490" alt="「関数 total (n) を定義する」の下に「もし n = 0 なら、0 を返す。でなければ、n + 関数 total を呼び出す n (n - 1) を返す」。下のスクリプトは、緑の旗が押されたとき、合計を「関数 total を呼び出す n 5」にする。" loading="lazy"></a><figcaption>1から n までの数を足す関数「total」。5を渡すと 5+4+3+2+1 を計算し、「合計」は 15 になります。</figcaption></figure>
 <ol>
 <li>自分自身を呼び出さずに答えを返す場合を、先に決めます。図では、n が 0 のときに 0 を返します。</li>
 <li>それ以外の場合は、少し小さな値を渡して自分自身を呼び出します。図では n - 1 を渡します。</li>
@@ -127,7 +127,7 @@
 <ul><li><strong>「( ) から ( ) が真になる項目を選ぶ」（filter）</strong>：条件に合う項目だけの配列を返します。関数は真か偽を返すように作ります。</li>
 <li><strong>「( ) の各項目を ( ) で変換する」（map）</strong>：それぞれの項目を関数の結果に置き換えた配列を返します。</li>
 <li><strong>「( ) を ( ) で1つにまとめる」（reduce）</strong>：合計のように、全項目を1つの値にまとめます。関数の1番目の<a class="term" data-glossary href="../../glossary.html#term-argument" title="索引：引数">引数</a>にそれまでの結果、2番目の引数に項目が入ります。ブロックの最後の欄には、計算を始めるときの値（合計なら0）を入れます。</li></ul>
-<figure class="guide-detail"><a href="../images/array-functions.png"><img src="../images/array-functions.png" width="720" height="640" alt="緑の旗の下で、変数「1 filter」「2 map」「3 reduce」に、配列 1,2,3,4,5 から is_big で選んだ結果、それを double で変換した結果、add で1つにまとめた結果を順に入れるスクリプト。その下に関数 is_big、double、add の定義。" loading="lazy"></a><figcaption>3より大きい数を選び、2倍にして、合計するスクリプト。結果は順に [4,5]、[8,10]、18。</figcaption></figure>
+<figure class="guide-detail"><a href="../images/array-functions.png"><img src="../images/array-functions.png" width="720" height="680" alt="緑の旗の下で、変数「1 filter」「2 map」「3 reduce」に、配列 1,2,3,4,5 から is_big で選んだ結果、それを double で変換した結果、add で1つにまとめた結果を順に入れるスクリプト。その下に関数 is_big、double、add の定義。" loading="lazy"></a><figcaption>3より大きい数を選び、2倍にして、合計するスクリプト。結果は順に [4,5]、[8,10]、18。</figcaption></figure>
 <p><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-named-functions%2Fsamples%2Fmap-filter-reduce.sb3">このスクリプトをエディターで開く</a>と、<a class="term" data-glossary href="../../glossary.html#term-green-flag" title="索引：緑の旗">緑の旗</a>を押して結果を確かめられます。配列の件数に上限はありません。途中の項目で失敗すると空の文字を返し、「最後の関数のエラー」でその番号（0から数えます）と理由を確かめられます。</p>
 <h3 id="for-each-item">配列の項目ごとにブロックを繰り返す</h3>
 <p><a class="term" data-glossary href="../../glossary.html#term-function" title="索引：関数">関数</a>を作らずに、配列の項目ごとに同じ<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>を実行することもできます。「( ) の各項目について繰り返す」で、実行したいブロックを囲みます。</p>
@@ -182,7 +182,7 @@
 <p>計算、条件分岐、回数の決まった繰り返し、値を返すブロックと、ほかの純粋関数の呼び出しだけでできている場合に付きます。変数の読み書き、動き、見た目、乱数などを使う関数には付きません。印がなくても、間違いではありません。</p>
 <h3 id="compute-marks">計算用に変換できないブロックの印を見る</h3>
 <p><a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>「TurboWarp-Compute」は、<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>で作った<a class="term" data-glossary href="../../glossary.html#term-function" title="索引：関数">関数</a>を計算用のプログラムに変換し、たくさんの数をまとめて計算します。変換できないブロックが関数の中にあると、そのブロックに赤い「!」の印が付きます。</p>
-<figure class="guide-detail"><a href="../images/compute-mark.png"><img src="../images/compute-mark.png" width="900" height="400" alt="「関数 wobble (n) を定義する」の下の「n + 1 から 10 までの乱数 を返す」で、乱数のブロックに赤い「!」の印が付いている。下に「計算を開始 関数 wobble を 0 から 1000 個の番号に」のブロックがある。" loading="lazy"></a><figcaption>乱数は計算用に変換できないので、印が付いています。</figcaption></figure>
+<figure class="guide-detail"><a href="../images/compute-mark.png"><img src="../images/compute-mark.png" width="900" height="480" alt="「関数 wobble (n) を定義する」の下の「n + 1 から 10 までの乱数 を返す」で、乱数のブロックに赤い「!」の印が付いている。下に「計算を開始 関数 wobble を 0 から 1000 個の番号に」のブロックがある。" loading="lazy"></a><figcaption>乱数は計算用に変換できないので、印が付いています。</figcaption></figure>
 <ol>
 <li>印にポインターを重ねると、「関数 wobble を計算用に変換できません」のように理由が表示されます。</li>
 <li>印の付いたブロックを外すか、変換できるブロックに置き換えます。直すと印が消えます。</li>
