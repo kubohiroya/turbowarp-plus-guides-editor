@@ -108,6 +108,20 @@ scenes:
         anchor: try
         text: 「関数練習」の変数一覧とステージのグローバル変数一覧を開いて、変数の所属と値を見比べてみるね。項目がないときは、空の一覧になるんだね。得点がずっと0……あ、まだ星を一個も取ってなかった。
         waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: table-open
+        text: 次は、リストを表で編集しよう。「関数練習」の「プロパティ」で「新しいスプライト変数を追加」を押し、「リスト」を選んで「買い物」という名前で作る。名前の左のチェックを入れると「変数一覧」に出るから、その行の表のアイコン「タブで編集」を押そう。
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: table-edit
+        text: 「行を追加」を押して、セルを押して「りんご」と書いて、Enterキー。もう1行足して「牛乳」。リストに2つ、順番に入った！
+        figure:
+          asset: result_chapter_21_table_edit
+          alt: "右のタブで、リスト「買い物」の1番目に「りんご」、2番目に「牛乳」が入った表。「行を追加」のボタンが赤い枠で囲まれている。"
+          caption: "「買い物」を表で開き、2項目を入れた後"
+        waitFor: advance
     - goto: more
   more:
     # 4 補足
@@ -120,6 +134,11 @@ scenes:
         styles: [pura]
         anchor: check
         text: スプライト変数とグローバル変数に同じ名前は付けられないよ。名前だけで決めず、どこの変数かと値を確かめよう。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: table-choice
+        text: 入れてよい値が決まっているリストなら、セルの値をメニューから選ぶ方法もあるよ。詳しくは参考の機能ガイドを見てね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -135,6 +154,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_chapter_21_table_edit:
+    kind: image
+    file: figures/results/chapter_21-table-edit.svg
+    delivery: embedded
   result_chapter_21_entry:
     kind: image
     file: figures/results/chapter_21-entry.svg
