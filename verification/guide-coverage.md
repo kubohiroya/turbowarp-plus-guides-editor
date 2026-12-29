@@ -1,5 +1,28 @@
 # 機能ガイドと講座の検証記録
 
+## 固定版の更新と図の照合（2026-12-29、ローカル）
+
+固定版を 0914741 から公開版 [549876d](https://github.com/kubohiroya/turbowarp-plus-editor/commit/549876d2cf065d8290420521b6b407c2d0ea48a3) に更新し、[差分](https://github.com/kubohiroya/turbowarp-plus-editor/compare/091474190992d8cc065d47d196e212fab07e29c0...549876d2cf065d8290420521b6b407c2d0ea48a3)に合わせて日英のガイドを直しました。対応表の197枚は「要確認」が0枚になりました。
+
+| 変更 | ガイドへの反映 |
+| --- | --- |
+| Git 0.49.0〜0.51.2 ブランチの表示と、必要なときのログイン | Git のパネルが写る図20種（日英40枚）と動画2本（日英4本）を撮り直し。[push](../docs/features/github/index.html#push)、[PRの作成](../docs/features/github/index.html#pull-request)、[リリース](../docs/features/github/index.html#release)、[ローカルGit](../docs/features/git/index.html#local-git)に、接続前でも操作を始められ、ログイン後に続くことを書きました。 |
+| Code Views 0.50.1 引数の表示 | [引数を右につなぐ](../docs/features/blocks/index.html#argument-layout)のメニューの図、項目の順番、適用する範囲（このブロックだけ・中のすべて）を直しました。 |
+| Data Editor 0.13.7 エラー文 | フォームの図2種（日英4枚）を撮り直しました。 |
+| Workbench 0.96.0 この作品を開ける環境 | 手元のビルドで撮っていた図（日英2枚）を、公開版で撮り直しました。 |
+| カタログ | 索引を48項目に更新し、Named Values 0.3.0 と Compute 0.5.0 を加えました。 |
+
+**確認した範囲**
+
+- 撮影スクリプトの全場面（ペア作業の動画 `demo-pair` を除く）を公開版で日英とも撮り、今の図と画素で比べました。変わった48枚を差し替え、一致した図は残しました。入門の図34枚も一致しました。
+- 監査の模擬環境の Workbench 0.97.2・Auth 0.5.5・Pair Programming 0.2.1 を固定版にそろえました。
+- 撮影の場面がない図は、パッケージの差分で判断し、撮り比べていません。画像ごとの根拠は[撮影記録](../docs/features/images/capture.json)の `revisionComparisons` にあります。
+- GitHub に接続せずに「GitHubへ送る（push）」と「GitHub にログインして続ける」を押すと、ログイン画面が開くことを、公開版で日英とも確かめました。通信は止め、実際のログインと、その後の送信は試していません。続きはパッケージの説明に基づきます。
+
+**残っているもの**
+
+- 計算用に変換できないブロックに出る印（Code Views 0.50.0）と、狭い画面でリストの表が画面いっぱいに開くこと（Workbench 0.97.0）は、ガイドに説明がありません。
+
 ## 関数の再帰（2026-12-29、ローカル）
 
 日英の第3章に「[関数の中で自分自身を呼び出す（再帰）](../docs/features/sprites/index.html#recursion)」を加え、図2枚を公開版 [549876d](https://github.com/kubohiroya/turbowarp-plus-editor/commit/549876d2cf065d8290420521b6b407c2d0ea48a3) と Named Functions 0.23.0 で撮影しました。撮影の場面 `recursion` は `figures:guide` に加えました。

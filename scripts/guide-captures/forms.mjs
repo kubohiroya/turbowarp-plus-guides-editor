@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // ブロックのフォームと、名前付き関数の場面。form は PLUS_EDITOR_ROOT のサンプル拡張 examples/extensions/block-editor.ts を作品に埋め込む。
 import {run,context,open,ready,shot,REPO,WORK,zipSync,unzipSync,strToU8,strFromU8} from './browser.mjs';import {prepare,sample} from './samples.mjs';import {embedded} from './diagnostic-project.mjs';import {film} from './film.mjs';import fs from 'node:fs/promises';import path from 'node:path';
-const X={ja:{enable:'すべて有効にして実行',save:/^(保存|更新)$/,layout:'引数の表示',external:'右につなぐ',table:'表',add:'行を追加'},en:{enable:'Enable all and run',save:/^(Save|Update)$/,layout:'Argument layout',external:'Connected on the right',table:'Table',add:'Add a row'}};
+const X={ja:{enable:'すべて有効にして実行',save:/^(保存|更新)$/,layout:'引数の表示',external:'右につなぐ',only:'このブロックだけ',table:'表',add:'行を追加'},en:{enable:'Enable all and run',save:/^(Save|Update)$/,layout:'Argument layout',external:'Connected on the right',only:'This block only',table:'Table',add:'Add a row'}};
 const CATALOG='https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json',ARRAYS='https://kubohiroya.github.io/turbowarp-named-functions/samples/map-filter-reduce.sb3';
 /** 操作動画 demo-form の機能拡張。登場人物の設定を1つの JSON で受け取り、フォームで編集できる。 */
 const F={ja:{sprite:'ボール',block:'登場人物の設定',name:'名前',mood:'気分',moods:['ふつう','うれしい','かなしい'],speed:'速さ（1〜10）',jump:'ジャンプできる',from:'プラ',to:'モコ',save:'すべて保存'},
@@ -124,7 +124,7 @@ export const capture=async(wanted,langs)=>{await prepare();await run(wanted,lang
    B.Xml.domToWorkspace(new DOMParser().parseFromString(`<xml xmlns="http://www.w3.org/1999/xhtml">${one(80)}${one(180)}</xml>`,'text/xml').documentElement,ws)});
   await W(p);await place(p);const at=await p.evaluate(()=>{const r=(window.Blockly||window.ScratchBlocks).getMainWorkspace().getTopBlocks(true)[1].getSvgRoot().getBoundingClientRect();return [r.x+14,r.y+12]});
   await p.mouse.click(...at,{button:'right'});await W(p);await p.getByText(s.layout,{exact:true}).filter({visible:true}).last().hover();await W(p);await shot(p,l,'argument-layout-menu',{clip:{x:116,y:48,width:900,height:560}});
-  await p.getByText(s.external,{exact:true}).filter({visible:true}).last().click();await W(p,1200);await p.mouse.move(1000,900);await W(p);await shot(p,l,'argument-layout',{clip:{x:116,y:48,width:720,height:420}});await c.close()},
+  await p.getByText(s.external,{exact:true}).filter({visible:true}).last().hover();await W(p);await p.getByText(s.only,{exact:true}).filter({visible:true}).last().click();await W(p,1200);await p.mouse.move(1000,900);await W(p);await shot(p,l,'argument-layout',{clip:{x:116,y:48,width:720,height:420}});await c.close()},
 // 引数 a と b の関数「add」の定義を開き、「引数の Schema」を表で編集する。
  async 'schema-table'(){const c=await context(b,l,{width:1440,height:1150}),p=await open(c,l,sample('media',l));await ready(p);
   const ext=(await (await fetch(CATALOG)).json()).extensions.find(e=>e.id==='kubohiroyanamedfunctions');console.log('named-functions',ext.version);

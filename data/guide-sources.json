@@ -1,10 +1,10 @@
 {
   "editor": {
     "repo": "turbowarp-plus-editor",
-    "revision": "091474190992d8cc065d47d196e212fab07e29c0",
+    "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
     "version": "0.5.14",
     "guiRepository": "kubohiroya/scratch-gui",
-    "guiRevision": "4f3672929abde89623c8969ce302d2347c34a7d9",
+    "guiRevision": "cd1e9db0df84fd51441907b5b163941ba08d1e81",
     "vmRepository": "kubohiroya/scratch-vm",
     "vmRevision": "11fd2a293402f4a4fa4018f7a6b013db2be0f98f",
     "tests": [
@@ -372,9 +372,9 @@
   },
   "published": {
     "url": "https://kubohiroya.github.io/turbowarp-plus-editor/build-info.json",
-    "sha256": "7e3ae81441ff8c9745b984a603adf2bcd645d7e03446dbe481bbd10b92ce0828",
-    "siteRevision": "091474190992d8cc065d47d196e212fab07e29c0",
-    "guiRevision": "4f3672929abde89623c8969ce302d2347c34a7d9"
+    "sha256": "62ff30c349894bfdfb9c7945307ff5489ac8524d9ceb8e1ca1473be0563077ee",
+    "siteRevision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
+    "guiRevision": "cd1e9db0df84fd51441907b5b163941ba08d1e81"
   },
   "packages": [
     {
@@ -715,8 +715,8 @@
     },
     {
       "repo": "turbowarp-extension-data-editor",
-      "version": "0.13.6",
-      "revision": "7c6c3018d4449668a7e7b433d2eacc4028ea0012",
+      "version": "0.13.7",
+      "revision": "971f9496bb3e9143f1f3d017205a97bf2ece24fb",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -817,6 +817,7 @@
         "test/source-view.test.ts",
         "test/third-party-licenses.test.ts",
         "test/turbowarp.test.ts",
+        "test/validation-messages.test.ts",
         "test/webpack4.test.ts"
       ]
     },
@@ -1154,11 +1155,12 @@
     },
     {
       "repo": "turbowarp-named-functions",
-      "version": "0.6.4",
-      "revision": "dcab06741aad6afd431001dbdb79945592120efc",
+      "version": "0.19.1",
+      "revision": "a195f3636e5319ddbd33801cbb6f67c1d25ddb2f",
       "direct": false,
       "listedInBuild": true,
       "exports": [
+        "./bundle-module",
         "./composition",
         "./package.json",
         "./turbowarp-named-functions.js"
@@ -1187,7 +1189,13 @@
         }
       ],
       "tests": [
+        "tests/argument-blocks.test.ts",
+        "tests/array-functions.test.ts",
+        "tests/array-methods.test.ts",
+        "tests/bundle-module.test.ts",
+        "tests/call-inputs.test.ts",
         "tests/composition.test.ts",
+        "tests/definition-block.test.ts",
         "tests/extension-manifest.test.ts",
         "tests/extension.test.ts",
         "tests/finalize-release-tags.test.ts",
@@ -1195,7 +1203,10 @@
         "tests/function-dispatcher.test.ts",
         "tests/function-registry.test.ts",
         "tests/function-scopes.test.ts",
+        "tests/function-values.test.ts",
+        "tests/item-loop.test.ts",
         "tests/json-input-editors.test.ts",
+        "tests/recursion.vm.test.ts",
         "tests/schema-builder.test.ts",
         "tests/schema-reference.test.ts",
         "tests/schema-validator.test.ts",
@@ -1229,8 +1240,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-auth",
-      "version": "0.5.4",
-      "revision": "067167a0051f782eb1fb3c7446d59e9289097f60",
+      "version": "0.5.5",
+      "revision": "477897ac8f1e5e2ae3bfbcde07b718ebce736c9f",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -1267,8 +1278,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-code-views",
-      "version": "0.49.2",
-      "revision": "03f2669c7c7902426e170ac39c72d200968fa1fc",
+      "version": "0.50.2",
+      "revision": "b90ef657b2fcab8ee4eda19f309b85a50346310b",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -1429,6 +1440,12 @@
       ],
       "references": [
         {
+          "specifier": "turbowarp-compute/conversion-notes/v1",
+          "files": [
+            "src/conversion-notes.ts"
+          ]
+        },
+        {
           "specifier": "turbowarp-named-functions/call-blocks/v1",
           "files": [
             "src/named-call-alignment.ts"
@@ -1490,6 +1507,7 @@
         "test/code-session.test.ts",
         "test/code-zoom.test.ts",
         "test/context-menu-icons.test.ts",
+        "test/conversion-notes.test.ts",
         "test/function-purity.browser.ts",
         "test/function-purity.test.ts",
         "test/horizontal-block-palette-host.test.ts",
@@ -1678,8 +1696,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-git",
-      "version": "0.48.0",
-      "revision": "9208df858f2a464f78a50f837a55117c899485fb",
+      "version": "0.51.2",
+      "revision": "fd03db14ecbb47528b3e92f6a5e66b1b2d6f1f63",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -1784,6 +1802,7 @@
             "src/merge-conflict-comparison.tsx",
             "src/merge-plan-panel.tsx",
             "src/merge-playtest-record-dialog.ts",
+            "src/origin-settings-view.tsx",
             "src/playtest-pair-dialog.ts",
             "src/project-commit-dialog.ts",
             "src/project-comparison.tsx",
@@ -1827,7 +1846,9 @@
         "test/merge-playtest-acceptance.test.ts",
         "test/merge-playtest-observation.test.ts",
         "test/merge-screen.browser.js",
+        "test/origin-settings.test.js",
         "test/pages-asset-publication.test.js",
+        "test/pair-repository-read.test.js",
         "test/partial-commit.test.js",
         "test/playable-sound.test.js",
         "test/playtest-execution.test.ts",
@@ -1872,8 +1893,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-guide",
-      "version": "0.20.2",
-      "revision": "bc06fc2c35c36f7f724eb4affbf33e951ef8fbe4",
+      "version": "0.20.5",
+      "revision": "10b229e835dbe76141262ab2f324d7ad6b9e6ca0",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -1958,8 +1979,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-pair-programming",
-      "version": "0.2.0",
-      "revision": "a970a60c0ed07c7e18d89d6c6f1c5ce10cb26dd9",
+      "version": "0.2.1",
+      "revision": "afddf54165aa4b0b0892641b1e3b8a071ee1d703",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -2310,8 +2331,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-variable-table",
-      "version": "0.1.0",
-      "revision": "6e06206afbd171568aec7489eefe809e8af76b96",
+      "version": "0.5.0",
+      "revision": "3898f465fb014f75767c923c0beed76945bc7d20",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -2326,7 +2347,9 @@
       ],
       "references": [],
       "tests": [
+        "test/declare.test.ts",
         "test/model.test.ts",
+        "test/read-schema.test.ts",
         "test/variable-table.browser.ts"
       ]
     },
@@ -2401,8 +2424,8 @@
     },
     {
       "repo": "turbowarp-plus-editor-workbench",
-      "version": "0.93.4",
-      "revision": "1ecec1e0d24b895c31fce7fdbc3238d18557196d",
+      "version": "0.97.2",
+      "revision": "974399ea9ff76b823a0dc1850759aa0672a92824",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -2468,6 +2491,7 @@
         "./project-messages",
         "./project-notice",
         "./project-open-tabs",
+        "./project-openability",
         "./project-payload-approval",
         "./project-payload-forms",
         "./project-properties",
@@ -3316,6 +3340,7 @@
             "src/popup-layout.tsx",
             "src/project-catalog-dialog.ts",
             "src/project-file-dialogs.ts",
+            "src/project-openability.ts",
             "src/project-payload-forms.ts",
             "src/project-tools/dialog.ts",
             "src/project-tools/extension-update-form.ts",
@@ -3427,6 +3452,7 @@
         "test/new-project.test.ts",
         "test/next-work.test.ts",
         "test/paint-center.browser.ts",
+        "test/paint-conversion.browser.ts",
         "test/paint-conversion.test.ts",
         "test/pair-panel.test.ts",
         "test/palette-panel.test.ts",
@@ -3454,6 +3480,8 @@
         "test/project-notice.test.ts",
         "test/project-open-tabs.browser.ts",
         "test/project-open-tabs.test.cts",
+        "test/project-openability.browser.ts",
+        "test/project-openability.test.ts",
         "test/project-payload-approval.test.ts",
         "test/project-properties.test.ts",
         "test/project-restoration.test.ts",
@@ -3475,6 +3503,7 @@
         "test/restart-indicator.test.ts",
         "test/save-as-collect.test.ts",
         "test/saved-copy.test.ts",
+        "test/screen-sheet.browser.ts",
         "test/section-controls.test.ts",
         "test/sprite-tabs.test.ts",
         "test/stage-controls-view.test.ts",
@@ -3696,8 +3725,8 @@
     },
     {
       "repo": "turbowarp-structured-data",
-      "version": "0.17.1",
-      "revision": "4d2d345fa884883a04903e339a56b5dd8c0280b2",
+      "version": "0.18.1",
+      "revision": "7ebe793c6ebae6f1998b858c397b5d90b9b3f82d",
       "direct": true,
       "listedInBuild": true,
       "exports": [
@@ -4008,9 +4037,9 @@
   ],
   "catalog": {
     "url": "https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json",
-    "sha256": "b7e342a91db1388fd72e79e342025ba37107bb0b72b823d0c501d5d37e2de374",
-    "dashboardRevision": "0c2d459403599381162756ac57a6500b69cb698f",
-    "generatedAt": "2026-12-28T15:03:14.055Z",
+    "sha256": "9ce7aae9b9a057184edde6d929412258b51f005d4a795084d0896714c61028c7",
+    "dashboardRevision": "41768fd540dc5a32113d203a55a0e274ea80e556",
+    "generatedAt": "2026-12-29T10:39:10.974Z",
     "extensions": [
       {
         "id": "kubohiroyatest",
@@ -4044,8 +4073,14 @@
       },
       {
         "id": "kubohiroyanamedfunctions",
-        "version": "0.16.0",
+        "version": "0.23.0",
         "repository": "https://github.com/kubohiroya/turbowarp-named-functions",
+        "onDashboard": true
+      },
+      {
+        "id": "kubohiroyanamedvalues",
+        "version": "0.3.0",
+        "repository": "https://github.com/kubohiroya/turbowarp-named-values",
         "onDashboard": true
       },
       {
@@ -4073,8 +4108,14 @@
         "onDashboard": true
       },
       {
+        "id": "kubohiroyacompute",
+        "version": "0.5.0",
+        "repository": "https://github.com/kubohiroya/turbowarp-compute",
+        "onDashboard": true
+      },
+      {
         "id": "kubohiroyastructureddata",
-        "version": "0.17.1",
+        "version": "0.18.1",
         "repository": "https://github.com/kubohiroya/turbowarp-structured-data",
         "onDashboard": true
       },
@@ -4230,7 +4271,7 @@
       },
       {
         "id": "kubohiroyaturbowarphttpserver",
-        "version": "0.8.0",
+        "version": "0.10.1",
         "repository": "https://github.com/kubohiroya/turbowarp-http-server",
         "onDashboard": true
       },
@@ -4278,13 +4319,13 @@
       },
       {
         "id": "kubohiroyakamishibai4",
-        "version": "4.0.137",
+        "version": "4.0.138",
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "onDashboard": true
       },
       {
         "id": "kubohiroyakamishibaiauthoring4",
-        "version": "4.0.137",
+        "version": "4.0.138",
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "onDashboard": true
       }
@@ -4312,7 +4353,7 @@
   "courses": [
     {
       "id": "functions",
-      "revision": "f47197a075188a2921b6a3ddb91b1556c4839edd",
+      "revision": "0519714fd0d569638386e4ffa9f7de3c599a0954",
       "units": [
         {
           "id": "functions-role",
@@ -4334,6 +4375,7 @@
           "id": "functions-cohesion",
           "title": "関数：どう分ける？",
           "references": [
+            "sprites/#anonymous-functions",
             "sprites/#functions",
             "testing/#workflow"
           ]
@@ -4368,7 +4410,7 @@
     },
     {
       "id": "git",
-      "revision": "3bf25b9b7a982e4cab8f760af8aefc18bd1ae9a3",
+      "revision": "6618b614db6ab099ed63f1b1b9e95eb8a27de9d1",
       "units": [
         {
           "id": "git-repository",
@@ -4537,7 +4579,7 @@
     },
     {
       "id": "github",
-      "revision": "af307fa5e161963327ccfc0f0008a72a952d2e6a",
+      "revision": "4f5b33ccc831cf4dfd97130c4a8db1aa2a935497",
       "units": [
         {
           "id": "github-repository",
@@ -4883,7 +4925,7 @@
     },
     {
       "id": "extension-authoring",
-      "revision": "6883a0b66386fd659da899123f87b1214c25df3b",
+      "revision": "b86859c16d30e8dd8a18d4be3a4362b348c48d1c",
       "units": [
         {
           "id": "extension-authoring-first",
@@ -5207,12 +5249,14 @@
     },
     {
       "id": "state-design",
-      "revision": "b8b4124e6bf1ee755bdf0d916252aca24648ebc9",
+      "revision": "5866e45e5a4b8c463036358855e100365db5283e",
       "units": [
         {
           "id": "state-design-model",
           "title": "変数・リストと状態の設計：値は何を表す？",
           "references": [
+            "sprites/#choices",
+            "sprites/#list-choices",
             "sprites/#variable-merge",
             "sprites/#variable-pane"
           ]
