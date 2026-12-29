@@ -1,5 +1,13 @@
 # 機能ガイドと講座の検証記録
 
+## 機能索引のカタログの更新（2026-12-30、ローカル）
+
+[機能索引](../docs/features/feature-map/index.html#catalog)の日英を、2026-12-29T23:24:20.184Z 時点の公開カタログ（50件）に合わせました。Plus Editor の固定版は 9275250 のままです。
+
+- OpenAI Realtime API 0.7.6 と Voice Chat 0.6.5 が掲載されたので、表に戻し、掲載されていないという説明を消しました。
+- Named Functions 0.27.0、Named Values 0.4.1、Document Data 0.10.3、HTTP Server 0.14.3、紙芝居の2項目 4.0.140 に版を直しました。
+- Named Functions 0.27.0 で[無名関数](../docs/features/sprites/index.html#anonymous-functions)が外側の引数を読めるようになったので、日英の説明を直しました。根拠は配布元の README とソースで、画面では操作していません。
+
 ## 公開中の案内と動画への入口・固定版の更新（2026-12-30、ローカル）
 
 プラとモコの案内10本と、トップページの動画6本への入口を、日英のガイドに加えました。あわせて、固定版を edf8704 から公開版 [9275250](https://github.com/kubohiroya/turbowarp-plus-editor/commit/927525026f0904457ae9e3f3e45872e9aaef82fc) に更新しました（[差分](https://github.com/kubohiroya/turbowarp-plus-editor/compare/edf8704660319061e0a55d07958463c34e9f111b...927525026f0904457ae9e3f3e45872e9aaef82fc)）。
