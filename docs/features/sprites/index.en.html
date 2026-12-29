@@ -41,6 +41,9 @@
 <li><a href="#functions">3.3 List hats and functions and see their calls</a></li>
 <li class="subsection"><a href="#named-functions">Make and call a named function with inputs</a></li>
 <li class="subsection"><a href="#array-functions">Use a function on every item of an array</a></li>
+<li class="subsection"><a href="#for-each-item">Repeat blocks for each item of an array</a></li>
+<li class="subsection"><a href="#function-values">Put a function in a variable and pass it on</a></li>
+<li class="subsection"><a href="#array-methods">Sort, search and take items from an array</a></li>
 <li class="subsection"><a href="#call-graph">See which function calls which</a></li>
 <li class="subsection"><a href="#pure-functions">Recognize pure functions</a></li>
 <li><a href="#media-panes">3.4 Edit costumes and sounds</a></li>
@@ -109,6 +112,34 @@
 <li><strong>"reduce ( ) with ( ) from ( )"</strong>: combines all items into one value, such as a total. The first input of the function gets the result so far, and the second gets the item. In the last field, enter the value to start from, such as 0 for a total.</li></ul>
 <figure class="guide-detail"><a href="../images/en/array-functions.png"><img src="../images/en/array-functions.png" width="720" height="640" alt="A green flag script that sets the variables 1 filter, 2 map and 3 reduce to the items of 1,2,3,4,5 chosen with is_big, those items changed with double, and the result combined with add. The definitions of is_big, double and add are below it." loading="lazy"></a><figcaption>A script that picks the numbers over 3, doubles them, and adds them up. The results are [4,5], [8,10], and 18.</figcaption></figure>
 <p><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-named-functions%2Fsamples%2Fmap-filter-reduce.sb3">Open this script in the editor</a> and click the green flag to see the results. There is no limit on the number of items in an array. If an item fails, the block reports empty text, and "last function error" shows the number of the item (counted from 0) and the reason.</p>
+<h3 id="for-each-item">Repeat blocks for each item of an array</h3>
+<p>You can also run the same blocks for each item of an array without making a function. Wrap the blocks in "for each item of ( )".</p>
+<figure class="guide-detail"><a href="../images/en/for-each.png"><img src="../images/en/for-each.png" width="720" height="480" alt="Under when green flag clicked, set result to []. Then, inside for each item of [1,2,3,4,5], if current item is greater than 3, set result to result with current item times 2 pushed." loading="lazy"></a><figcaption>A script that doubles the numbers over 3 and collects them. "result" becomes [8,10].</figcaption></figure>
+<ul><li><strong>"current item"</strong>: the item being handled.</li>
+<li><strong>"current item number"</strong>: the number of that item, counted from 0.</li></ul>
+<p>Use these two inside the wrapped blocks. When you put one loop inside another, they give the item and number of the inner loop. To use the outer item as well, put it in a variable before the inner loop. They do not work in a named function called from the loop, so pass the item as an input.</p>
+<h3 id="function-values">Put a function in a variable and pass it on</h3>
+<p>The "function ( )" block does not run the function. It reports the function itself as a value. Put that value in a variable, and your script can switch which function to use.</p>
+<figure class="guide-detail"><a href="../images/en/function-value.png"><img src="../images/en/function-value.png" width="720" height="420" alt="Above, define ascending (a) (b) with return a − b. Below, when green flag clicked, set compare to function ascending, then set sorted to [30,4,100] sort with compare." loading="lazy"></a><figcaption>A script that puts "ascending", a function for sorting from small to large, in the variable "compare" and sorts with it. "sorted" becomes [4,30,100].</figcaption></figure>
+<ul><li><strong>Where you can use it</strong>: plug it into a field that chooses a function, such as in "call function ( ) with ( )" or the array blocks in the next section.</li>
+<li><strong>Pass it to another sprite</strong>: use a function whose "SCOPE" is "all sprites". A function for "this sprite only" cannot be called from another sprite and gives an error.</li>
+<li><strong>After renaming</strong>: the value in the variable still has the old name. Choose the function again in the "function ( )" block and set the variable again. For a function for "this sprite only", do the same after renaming the sprite.</li></ul>
+<h3 id="array-methods">Sort, search and take items from an array</h3>
+<p>The same palette has blocks that use the array features of JavaScript. Choose the name of the feature from the menu in the block. These are the ones you will use most.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Common array features"><table><thead><tr><th scope="col">What you want</th><th scope="col">Name to choose</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>Count the items</td><td><code>length</code></td><td>3 for <code>[5,6,7]</code></td></tr>
+<tr><td>Take an item by number</td><td><code>at</code></td><td>In <code>[5,6,7]</code>, 0 is 5 and -1 is the last item, 7</td></tr>
+<tr><td>Take a part</td><td><code>slice</code></td><td>From 0 to 2 of <code>[5,6,7]</code>, not including 2, is <code>[5,6]</code></td></tr>
+<tr><td>Add to the end</td><td><code>push</code></td><td>Adding 7 to <code>[5,6]</code> gives <code>[5,6,7]</code></td></tr>
+<tr><td>Join with text between</td><td><code>join</code></td><td>Joining <code>[5,6,7]</code> with - gives 5-6-7</td></tr>
+<tr><td>Look for a value</td><td><code>includes</code>, <code>indexOf</code></td><td><code>includes</code> tells whether it is there and <code>indexOf</code> gives its number, or -1 if it is not there</td></tr>
+<tr><td>Look for an item that matches</td><td><code>find</code></td><td>The first item for which the function returns true, or empty text if there is none</td></tr>
+<tr><td>Check whether items match</td><td><code>some</code>, <code>every</code></td><td><code>some</code> is true if at least one matches, and <code>every</code> if all of them match</td></tr>
+<tr><td>Change the order</td><td><code>sort</code>, <code>reverse</code></td><td><code>reverse</code> turns <code>[5,6,7]</code> into <code>[7,6,5]</code></td></tr>
+</tbody></table></div>
+<ul><li><strong>The original array does not change</strong>: every block reports its result as a new array or value. To change an array in a variable, set the variable to the result.</li>
+<li><strong>Sorting numbers</strong>: without a function, <code>sort</code> compares numbers as text, so <code>[10,9,1]</code> becomes <code>[1,10,9]</code>. Use a function that returns the difference of two items, as in the picture in the previous section.</li></ul>
+<p>For all the features and the details, see the <a href="https://github.com/kubohiroya/turbowarp-named-functions/blob/main/README.md">TurboWarp-Named-Functions documentation</a>.</p>
 <h3 id="call-graph">Seeing which function calls which</h3>
 <p>Open "Calls" to see a diagram with functions as boxes and calls as arrows. Hat scripts that call functions or receive messages appear as white boxes, with the name of their sprite or the Stage. A function called from a script that is not a function, such as a hat script, is marked with ▶. Global named functions defined in other sprites or the Stage appear as gray boxes, and the arrow carries a tag with the name of the function being called.</p>
 <figure class="demo"><video controls playsinline preload="none" width="960" height="640" poster="../images/en/demo-calls.jpg" aria-labelledby="demo-calls" src="../images/en/demo-calls.mp4"><a href="../images/en/demo-calls.mp4">Open "Calls", then click "jump" in the diagram to open its code. (MP4)</a></video><figcaption id="demo-calls">Open "Calls", then click "jump" in the diagram to open its code.</figcaption></figure>

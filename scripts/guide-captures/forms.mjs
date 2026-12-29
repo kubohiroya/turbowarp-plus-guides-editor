@@ -9,6 +9,11 @@ export const capture=async(wanted,langs)=>{await prepare();await run(wanted,lang
  const edit=async(p,n=0)=>{const at=await p.evaluate(n=>{const r=[...document.querySelectorAll('.blocklyBlockCanvas image')].filter(e=>!e.closest('.blocklyFlyout')&&e.getBoundingClientRect().width)[n].getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]},n);await p.mouse.click(...at);await dialog(p).waitFor();await W(p,1500)};
  /** スクリプトの左上を、コード領域の左上から少し空けた位置に置く。 */
  const place=async p=>{await p.evaluate(()=>{const ws=(window.Blockly||window.ScratchBlocks).getMainWorkspace(),m=ws.getMetrics(),r=ws.getBlocksBoundingBox();ws.scrollbar.set(r.x*ws.scale-m.contentLeft-30,r.y*ws.scale-m.contentTop-30)});await W(p)};
+ /** カタログの Named Functions を読み込む。 */
+ const functions=async p=>{const ext=(await (await fetch(CATALOG)).json()).extensions.find(e=>e.id==='kubohiroyanamedfunctions');console.log('named-functions',ext.version);await p.evaluate(u=>vm.extensionManager.loadExtensionURL(u),ext.extensionURL??ext.url);await W(p,2500)};
+ /** 緑の旗を押し、変数の値を確かめる。 */
+ const expect=async(p,names,values)=>{await p.evaluate(()=>vm.greenFlag());await W(p,1500);const got=await p.evaluate(names=>names.map(n=>String(vm.runtime.targets.flatMap(t=>Object.values(t.variables)).find(v=>v.name===n)?.value)),names);
+  if(!values.every((v,i)=>v===got[i]))throw Error('結果が違う: '+got.join(' '))};
  return {
  async form(){const c=await context(b,l,{width:1440,height:1150}),root=process.env.PLUS_EDITOR_ROOT||path.join(REPO,'../turbowarp-plus-editor');
   const code=await fs.readFile(root+'/examples/extensions/block-editor.ts','utf8');
@@ -38,6 +43,25 @@ export const capture=async(wanted,langs)=>{await prepare();await run(wanted,lang
   z['project.json']=strToU8(JSON.stringify(j));const c=await context(b,l),p=await open(c,l,zipSync(z));await ready(p);
   await p.evaluate(()=>vm.greenFlag());await W(p,1500);const got=await p.evaluate(()=>Object.values(vm.runtime.getTargetForStage().variables).map(v=>String(v.value)).join(' '));if(got!=='[4,5] [8,10] 18')throw Error('結果が違う: '+got);
   await place(p);await p.mouse.move(1000,900);await W(p);await shot(p,l,'array-functions',{clip:{x:116,y:48,width:720,height:640}});await c.close()},
+// 関数を作らずに、囲んだブロックを項目ごとに繰り返す。実行した結果を確かめてから撮る。
+ async 'for-each'(){const c=await context(b,l),p=await open(c,l,sample('media',l));await ready(p);await functions(p);const name=l==='ja'?'結果':'result';
+  await p.evaluate(name=>{const B=window.Blockly||window.ScratchBlocks,ws=B.getMainWorkspace(),ID='kubohiroyanamedfunctions_',id=ws.createVariable(name,'').getId(),text=v=>`<shadow type="text"><field name="TEXT">${v}</field></shadow>`,num=v=>`<shadow type="math_number"><field name="NUM">${v}</field></shadow>`,item=`<block type="${ID}currentItem"></block>`;
+   const set=(v,next='')=>`<block type="data_setvariableto" x="60" y="80"><field name="VARIABLE" id="${id}">${name}</field><value name="VALUE">${text('')}${v}</value>${next}</block>`,next=x=>`<next>${x}</next>`;
+   const push=`<block type="${ID}arrayWithValue"><value name="LIST">${text('[1,2,3]')}<block type="data_variable"><field name="VARIABLE" id="${id}">${name}</field></block></value><field name="METHOD">push</field><value name="VALUE">${text(2)}<block type="operator_multiply"><value name="NUM1">${num('')}${item}</value><value name="NUM2">${num(2)}</value></block></value></block>`;
+   const loop=`<block type="${ID}forEachItem"><value name="LIST">${text('[1,2,3,4,5]')}</value><statement name="SUBSTACK"><block type="control_if"><value name="CONDITION"><block type="operator_gt"><value name="OPERAND1">${text('')}${item}</value><value name="OPERAND2">${text(3)}</value></block></value><statement name="SUBSTACK">${set(push)}</statement></block></statement></block>`;
+   B.Xml.domToWorkspace(new DOMParser().parseFromString(`<xml xmlns="http://www.w3.org/1999/xhtml"><block type="event_whenflagclicked" x="60" y="80">${next(set(text('[]'),next(loop)))}</block></xml>`,'text/xml').documentElement,ws)},name);
+  await expect(p,[name],['[8,10]']);await place(p);await p.mouse.move(1000,900);await W(p);await shot(p,l,'for-each',{clip:{x:116,y:48,width:720,height:480}});await c.close()},
+// 関数 ascending を値として変数に入れ、sort に渡す。実行した結果を確かめてから撮る。
+ async 'function-value'(){const c=await context(b,l),p=await open(c,l,sample('media',l));await ready(p);await functions(p);const names=l==='ja'?['比べ方','並べた結果']:['compare','sorted'];
+  const add=(kind,names)=>p.evaluate(([kind,names])=>{const B=window.Blockly||window.ScratchBlocks,ws=B.getMainWorkspace(),ID='kubohiroyanamedfunctions_',info=vm.runtime._blockInfo.find(x=>x.id==='kubohiroyanamedfunctions').blocks,xml=(op,test=()=>true)=>info.filter(x=>x.info.opcode===op&&test(x.info)).at(-1).xml,put=t=>B.Xml.domToWorkspace(new DOMParser().parseFromString(`<xml xmlns="http://www.w3.org/1999/xhtml">${t}</xml>`,'text/xml').documentElement,ws);
+   if(kind==='hat')return void put(xml('defineFunctionWithArguments').replace('<block ','<block x="60" y="80" '));
+   const text=v=>`<shadow type="text"><field name="TEXT">${v}</field></shadow>`,num='<shadow type="math_number"><field name="NUM"></field></shadow>',arg=n=>xml('namedArgument',i=>i.argumentName===n),ids=names.map(n=>ws.createVariable(n,'').getId());
+   const set=(i,v,next='')=>`<block type="data_setvariableto"><field name="VARIABLE" id="${ids[i]}">${names[i]}</field><value name="VALUE">${text('')}${v}</value>${next}</block>`;
+   put(`<block type="${ID}returnValue" x="60" y="200"><value name="VALUE">${text('')}<block type="operator_subtract"><value name="NUM1">${num}${arg('a')}</value><value name="NUM2">${num}${arg('b')}</value></block></value></block>`+
+    `<block type="event_whenflagclicked" x="60" y="300"><next>${set(0,`<block type="${ID}functionReference"><field name="FUNCTION">ascending</field></block>`,`<next>${set(1,`<block type="${ID}arrayWithFunction"><value name="LIST">${text('[30,4,100]')}</value><field name="METHOD">toSorted</field><value name="FUNCTION"><shadow type="${ID}menu_functionValues"><field name="functionValues"></field></shadow><block type="data_variable"><field name="VARIABLE" id="${ids[0]}">${names[0]}</field></block></value></block>`)}</next>`)}</next></block>`);
+   const top=ws.getTopBlocks(),hat=top.find(x=>x.type===ID+'defineFunctionWithArguments'),ret=top.find(x=>x.type===ID+'returnValue');hat.nextConnection.connect(ret.previousConnection)},[kind,names]);
+  await add('hat');await W(p);await edit(p);await dialog(p).locator('textarea:visible').first().fill('ascending');await dialog(p).getByRole('button',{name:s.save}).click();await W(p,2500);await add('rest',names);await W(p,1500);
+  await expect(p,names,['{"$function":"ascending"}','[4,30,100]']);await place(p);await p.mouse.move(1000,900);await W(p);await shot(p,l,'function-value',{clip:{x:116,y:48,width:720,height:420}});await c.close()},
 // 同じブロックを2つ置き、下だけを「右につなぐ」にする。
  async 'argument-layout'(){const c=await context(b,l),p=await open(c,l,sample('media',l));await ready(p);
   await p.evaluate(()=>{const B=window.Blockly||window.ScratchBlocks,ws=B.getMainWorkspace(),n=v=>`<shadow type="math_number"><field name="NUM">${v}</field></shadow>`,op=(t,x,y)=>`<block type="operator_${t}"><value name="NUM1">${x}</value><value name="NUM2">${y}</value></block>`;
@@ -56,4 +80,4 @@ export const capture=async(wanted,langs)=>{await prepare();await run(wanted,lang
   await d.getByRole('button',{name:s.add,exact:true}).click();await d.locator('tr[data-schema-row] input[type=text]').last().fill('c');await d.locator('tr[data-schema-row] select').last().selectOption('string');await p.mouse.move(60,900);await W(p);
   const r=await d.boundingBox(),end=await d.getByRole('button',{name:s.add,exact:true}).boundingBox(),clip={x:Math.round(r.x),y:Math.round(r.y),width:Math.round(r.width),height:Math.round(end.y+end.height+16-r.y)};console.log('clip',l,'schema-table',JSON.stringify(clip));await shot(p,l,'schema-table',{clip});await c.close()},
  }},2)};
-export const scenes=['form','named-function','array-functions','argument-layout','schema-table'];
+export const scenes=['form','named-function','array-functions','for-each','function-value','argument-layout','schema-table'];
