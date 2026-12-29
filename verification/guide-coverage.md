@@ -1,5 +1,16 @@
 # 機能ガイドと講座の検証記録
 
+## 使えないブロックの印と検索（2026-12-30、ローカル）
+
+[使えないブロックに印を付けて探す](../docs/features/save/index.html#environment-marks)を日英で加え、[この作品を開ける環境を確かめる](../docs/features/save/index.html#openability)に「開けないことがある」と表示される場合を加えました。固定版（9275250）より新しい Plus Editor [92f455c](https://github.com/kubohiroya/turbowarp-plus-editor/commit/92f455cf36c3203da84b0ec1cc0c20022f204720)（Workbench 0.101.0、Code Views 0.52.0、Project Model 0.4.3）の機能です。
+
+npm の公開版を組み込んで手元でビルドした日本語の画面で、Named Values を使う作品について、2つの環境の印と理由、一覧からの移動、印の消去、別の作品を読み込んだときに消えることを確かめました。URLで参照した機能拡張がサンドボックスに入り、作品を開けないことは、手元でビルドした標準の TurboWarp（1d25ab0）で確かめました。保存後に印が付け直されること、計算用の印とまとまることは、各パッケージの自動テストで確かめています。
+
+**残っているもの**
+
+- 図は加えていません。`openability-dialog` の図には「使えないブロックを探す」のボタンがないので、固定版を更新するときに撮り直します。
+- 英語の画面と実物のスマートフォンでは操作していません。
+
 ## 公開中の案内と動画への入口・固定版の更新（2026-12-30、ローカル）
 
 プラとモコの案内10本と、トップページの動画6本への入口を、日英のガイドに加えました。あわせて、固定版を edf8704 から公開版 [9275250](https://github.com/kubohiroya/turbowarp-plus-editor/commit/927525026f0904457ae9e3f3e45872e9aaef82fc) に更新しました（[差分](https://github.com/kubohiroya/turbowarp-plus-editor/compare/edf8704660319061e0a55d07958463c34e9f111b...927525026f0904457ae9e3f3e45872e9aaef82fc)）。
