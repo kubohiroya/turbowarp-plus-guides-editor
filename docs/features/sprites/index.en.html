@@ -40,6 +40,7 @@
 <li><a href="#sprite-tabs">3.2 Sprite tabs and the editor panel icons</a></li>
 <li><a href="#functions">3.3 List hats and functions and see their calls</a></li>
 <li class="subsection"><a href="#named-functions">Make and call a named function with inputs</a></li>
+<li class="subsection"><a href="#recursion">Call a function from inside itself (recursion)</a></li>
 <li class="subsection"><a href="#array-functions">Use a function on every item of an array</a></li>
 <li class="subsection"><a href="#for-each-item">Repeat blocks for each item of an array</a></li>
 <li class="subsection"><a href="#function-values">Put a function in a variable and pass it on</a></li>
@@ -109,6 +110,17 @@
 <li><strong>Change the inputs</strong>: when you change the inputs of the definition, its call blocks in every sprite change to match. What you put in an input with the same name is kept, and a block plugged into a removed input stays next to the call. If you only rename an input, what you put in it in the calls is kept, and the input blocks used inside the definition change to the new name. A single "Undo" puts back the definition and the calls together.</li>
 <li><strong>Rename the function</strong>: the call blocks do not change. Replace them with new call blocks from the palette.</li>
 <li><strong>Show the movement</strong>: "RUN" in the form starts as "all at once". To show the movement inside the function on screen, choose "frame by frame".</li></ul>
+<h3 id="recursion">Call a function from inside itself (recursion)</h3>
+<p>A named function can call itself inside its own <a href="#named-functions">definition</a>. This is called "recursion". Use it to solve a big problem by turning it into a slightly smaller problem of the same shape.</p>
+<figure class="guide-detail"><a href="../images/en/recursion.png"><img src="../images/en/recursion.png" width="720" height="460" alt="Under define total (n): if n = 0 then return 0, else return n + call total n (n - 1). The script below, when green flag clicked, sets sum to call total n 5." loading="lazy"></a><figcaption>"total", a function that adds the numbers from 1 to n. With 5 it works out 5+4+3+2+1, and "sum" becomes 15.</figcaption></figure>
+<ol>
+<li>First decide when the function gives an answer without calling itself. In the picture, it returns 0 when n is 0.</li>
+<li>In every other case, call the function itself with a slightly smaller value. In the picture, it passes n - 1.</li>
+<li>Use the value that comes back to return the answer. In the picture, it adds n.</li>
+</ol>
+<ul><li><strong>If it never ends</strong>: give the function in the picture -1, and n never becomes 0, so the calls never end. They do not stop by themselves after a while, and the project gets slower and slower. Press the stop button in the run view.</li>
+<li><strong>Deep calls</strong>: up to 128 calls inside one another are worked out in one go. Deeper than that, each level waits for about one screen update, so the function suddenly becomes slow. The function in the picture takes about 7 seconds with 200. To repeat the same thing hundreds of times, use a block such as "repeat ( )".</li>
+<li><strong>Opening the project in standard TurboWarp</strong>: it works with TurboWarp-Named-Functions 0.23.0 or later. Every call waits for a screen update, though, so it takes longer than in Plus Editor.</li></ul>
 <h3 id="array-functions">Use a function on every item of an array</h3>
 <p>You can call your function for each item of an array such as <code>[1,2,3,4,5]</code>, in order. Use these three blocks in the "TurboWarp-Named-Functions" palette and choose the function from the menu.</p>
 <ul><li><strong>"filter ( ) with ( )"</strong>: reports an array of only the items that match. Make the function return true or false.</li>

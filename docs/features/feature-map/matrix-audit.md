@@ -5,12 +5,14 @@
 - [機械可読の対応表](matrix.json) ・ [固定入力と更新手順](https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/main/docs/guide-audit.md)
 - Plus Editor 固定版 091474190992d8cc065d47d196e212fab07e29c0 ・ 公開版 091474190992d8cc065d47d196e212fab07e29c0
 - 固定 GUI 4f3672929abde89623c8969ce302d2347c34a7d9 ・ アドオン 81 件 ・ カタログ 46 件（2026-12-28T15:03:14.055Z）
-- 入門 72 単元から 174 節中 164 節に直接参照あり。専門 17 講座 161 単元を収録。
+- 入門 72 単元から 175 節中 164 節に直接参照あり。専門 17 講座 161 単元を収録。
 - 旧ガイド参照 0 単元。章全体へのリンクと旧ガイドへのリンクは個別の節への参照に数えません。
-- 本編の掲載画像 195 件。撮影版と画像ハッシュの一致 23 件、固定版と照合済み 137 件、外部サイトの撮影記録を確認 1 件、別版の例など要確認 34 件、版不明 0 件。[撮影・比較記録](../images/capture.json)
+- 本編の掲載画像 197 件。撮影版と画像ハッシュの一致 23 件、固定版と照合済み 137 件、外部サイトの撮影記録を確認 1 件、別版の例など要確認 36 件、版不明 0 件。[撮影・比較記録](../images/capture.json)
 
 ## 再確認する箇所
 
+- 実装候補なし sprites/#recursion
+- 節への直接参照なし sprites/#recursion
 - 実装候補なし sprites/#array-functions
 - 実装候補なし sprites/#for-each-item
 - 実装候補なし sprites/#function-values
@@ -131,6 +133,7 @@ site の直接参照と別パッケージからの参照が見つからなかっ
 | [3.2 スプライトのタブと編集パネルのアイコン](../sprites/#sprite-tabs) ・ [EN](../sprites/index.en.html#sprite-tabs) | workbench [drawer-views](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/1ecec1e0d24b895c31fce7fdbc3238d18557196d/test/drawer-views.test.ts), [sprite-tabs](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/1ecec1e0d24b895c31fce7fdbc3238d18557196d/test/sprite-tabs.test.ts) / workbench [gui-containers](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/1ecec1e0d24b895c31fce7fdbc3238d18557196d/test/gui-containers.test.ts) | 1 |
 | [3.3 ハットと関数を一覧する・呼び出し関係を見る](../sprites/#functions) ・ [EN](../sprites/index.en.html#functions) | sprite-panes [sprite-function-pane](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/f814a40e956f150431fc4af0cc209dde837a0de8/test/sprite-function-pane.browser.ts), [sprite-function-pane](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/f814a40e956f150431fc4af0cc209dde837a0de8/test/sprite-function-pane.test.ts) / named-functions [composition](https://github.com/kubohiroya/turbowarp-named-functions/blob/dcab06741aad6afd431001dbdb79945592120efc/tests/composition.test.ts) / code-views [procedure-editor](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/03f2669c7c7902426e170ac39c72d200968fa1fc/test/procedure-editor.browser.ts) | 11 |
 | [引数のある名前付き関数を作って呼び出す](../sprites/#named-functions) ・ [EN](../sprites/index.en.html#named-functions) | code-views [named-call-alignment](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/03f2669c7c7902426e170ac39c72d200968fa1fc/test/named-call-alignment.browser.ts) / extension-data-editor [fixed-fields](https://github.com/kubohiroya/turbowarp-extension-data-editor/blob/7c6c3018d4449668a7e7b433d2eacc4028ea0012/test/fixed-fields.test.ts) | 1 |
+| [関数の中で自分自身を呼び出す（再帰）](../sprites/#recursion) ・ [EN](../sprites/index.en.html#recursion) |  | 0 |
 | [配列の全項目に関数を使う](../sprites/#array-functions) ・ [EN](../sprites/index.en.html#array-functions) |  | 1 |
 | [配列の項目ごとにブロックを繰り返す](../sprites/#for-each-item) ・ [EN](../sprites/index.en.html#for-each-item) |  | 1 |
 | [関数を変数に入れて渡す](../sprites/#function-values) ・ [EN](../sprites/index.en.html#function-values) |  | 1 |
