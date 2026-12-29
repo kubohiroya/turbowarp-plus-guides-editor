@@ -226,8 +226,11 @@
 <ul>
 <li><strong>印が付く値</strong>：種類が違う値、範囲や許可した値に入らない値、必須なのにないキー、宣言にないキーです。宣言にないキーに印が付くのは、Schemaで宣言していないプロパティを許可しないときだけです。ツリーにも印が付きます。</li>
 <li><strong>新しい行</strong>：「行を追加」を押すと、必須のキーがそろった行ができます。項目のないリストでも、宣言した列が表示されます。</li>
+<li><strong>値をメニューから選ぶ</strong>：プロパティのブロックのすぐ下に「許可する値 ( )」のブロックをつなげ、<code>草,炎,水</code>のように書きます。セルを押すと、その値がメニューに並びます。今の値が並んでいないときは「（選択肢にない値）」と付いて残り、選び直すまで変わりません。「ほかの値を入力…」を選ぶと、自由に入力できます。</li>
+<li><strong>Schemaを<dfn data-glossary id="dfn-json"><a class="term" data-glossary href="../../glossary.html#term-json" title="索引：JSON">JSON</a></dfn>で書く</strong>：Schemaの名前の代わりに、<code>{"type":"object","properties":{"体力":{"type":"number"}}}</code>のようなJSON（データを文字で書き表すための書き方の一つ）を直接書けます。この書き方なら、Named-Functionsがなくても働きます。</li>
 <li><strong>止める働きはありません</strong>：宣言は印を付けるだけです。合わない値も入れられ、プログラムの動きも変わりません。</li>
 <li><strong>Schemaの名前を変えたとき</strong>：宣言のブロックの名前は変わりません。同じ名前に書き直します。Schemaが見つからないと、理由と、中身から推定した型が表示されます。</li>
+<li><strong><a class="term" data-glossary href="../../glossary.html#term-scratch" title="索引：Scratch">Scratch</a>では開けません</strong>：宣言のブロックを置いた作品は、機能拡張を読み込めないScratchでは開けません。Scratchでも開く作品には、宣言を置かないでください。</li>
 </ul>
 <h3>変数やリストを作る・名前を変える・削除する</h3>
 <p>パネル左下の「新しい<a class="term" data-glossary href="../../glossary.html#term-sprite-variable" title="索引：スプライト変数（スプライト専用の変数）">スプライト変数</a>を追加」（<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>では「新しい<a class="term" data-glossary href="../../glossary.html#term-global-variable" title="索引：グローバル変数">グローバル変数</a>を追加」）を押すと、作成のダイアログが開きます。上部の「<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>」「リスト」のタブで、作るものを選んで名前を入力し、「作成」を押します。グローバル変数を作るときは、「<a class="term" data-glossary href="../../glossary.html#term-cloud-variable" title="索引：クラウド変数">クラウド変数</a>」も選べます。</p>

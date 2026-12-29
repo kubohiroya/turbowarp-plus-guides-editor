@@ -1,5 +1,11 @@
 # 機能ガイドと講座の検証記録
 
+## 型を宣言したリストの選択肢とJSONのSchema（2026-12-29、ローカル）
+
+[リストの項目の型を宣言する](../docs/features/sprites/index.html#list-schema)に、値をメニューから選ぶ操作、SchemaをJSONで書く方法、Scratchで開けない制約を日英で加えました。用語「JSON」の説明の場所にも、この節を加えました。
+
+Variable Table 0.3.1 を組み込んでビルドした Plus Editor で、日本語の画面を確かめました。「許可する値」のブロックで書いた値がメニューに並び、並んでいない今の値は「（選択肢にない値）」と付いて残りました。JSONで書いた宣言は、Named Functions のない作品でも印が付きました。英語の画面は、表示する文をソースで照合しただけです。Scratchで開けないことは、機能拡張の仕組みによる制約で、実際には試していません。図は撮り直していません。
+
 ## リストの項目の型の宣言（2026-12-29、ローカル）
 
 [リストの項目の型を宣言する](../docs/features/sprites/index.html#list-schema)を日英で加え、図を `list-schema`（日英）として公開版 [68fd12c](https://github.com/kubohiroya/turbowarp-plus-editor/commit/68fd12c5e6c4b76a2f7e4d90110942a3a26e7935) で撮影しました。用語「型」の説明の場所にも、この節を加えました。
