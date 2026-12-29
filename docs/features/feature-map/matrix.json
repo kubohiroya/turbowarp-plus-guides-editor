@@ -1,6 +1,6 @@
 {
   "summary": {
-    "sections": 174,
+    "sections": 175,
     "introduction": 72,
     "specialists": 17,
     "specialistUnits": 161,
@@ -10,17 +10,19 @@
     "integrations": 30,
     "addons": 81,
     "extensions": 46,
-    "images": 195,
+    "images": 197,
     "currentImages": 23,
     "comparedImages": 137,
     "externalImages": 1,
-    "reviewImages": 34,
+    "reviewImages": 36,
     "unknownImages": 0,
     "build": {
       "app": "4.0.135",
       "artifacts": 73
     },
     "warnings": [
+      "実装候補なし sprites/#recursion",
+      "節への直接参照なし sprites/#recursion",
       "実装候補なし sprites/#array-functions",
       "実装候補なし sprites/#for-each-item",
       "実装候補なし sprites/#function-values",
@@ -2995,6 +2997,18 @@
           ]
         }
       ],
+      "connections": []
+    },
+    {
+      "key": "sprites/#recursion",
+      "ja": "関数の中で自分自身を呼び出す（再帰）",
+      "en": "Call a function from inside itself (recursion)",
+      "images": [
+        "en/recursion.png",
+        "recursion.png"
+      ],
+      "lessons": [],
+      "evidence": [],
       "connections": []
     },
     {
@@ -8833,6 +8847,12 @@
       "status": "compared"
     },
     {
+      "file": "en/recursion.png",
+      "sha256": "dd01310dc1cd8185c11212b659373f6a6ccb36796bb499b607da88f98f6a38ee",
+      "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
+      "status": "review"
+    },
+    {
       "file": "en/review-dialog.png",
       "sha256": "b6eaf9001b387296cffc5d61f04acaf91efbf48b8082bf821b08ea5c8b986c26",
       "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
@@ -9205,6 +9225,12 @@
       "sha256": "7546e13b337d3904ed7ebef9ffe7ed0d0c320a17ca5a6c45cbb0724c64ee9e48",
       "revision": "29ea6b05ae04d07e9a4cab2128eeba11d3cd7044",
       "status": "compared"
+    },
+    {
+      "file": "recursion.png",
+      "sha256": "73100a92ae00cf5e45c543838a747eac6c2017d364699e409a433158ee230954",
+      "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
+      "status": "review"
     },
     {
       "file": "review-dialog.png",
