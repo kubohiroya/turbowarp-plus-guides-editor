@@ -50,6 +50,7 @@
 <li><a href="#variable-pane">3.5 Edit properties, variables and lists</a></li>
 <li class="subsection"><a href="#variable-panel">Watching values in the variable list</a></li>
 <li class="subsection"><a href="#list-table">Edit a list as a table or a tree</a></li>
+<li class="subsection"><a href="#list-schema">Declare the type of the items in a list</a></li>
 <li class="subsection"><a href="#actor-switch">Choose a clone by actor name</a></li>
 <li><a href="#messages">3.6 Check who sends and receives messages</a></li>
 <li><a href="#backdrop">3.7 Edit the Stage</a></li>
@@ -213,6 +214,21 @@
 <p>A cell that shows <code>[2]</code> or <code>{3}</code> has an array or an object in it. Click it to switch to "Tree" and edit the values inside. Press "＋" to add an element or a key, and "×" to delete one.</p>
 <figure><a href="../images/en/list-tree.png"><img src="../images/en/list-tree.png" width="1440" height="1000" alt="The tree with the third item open. &quot;sword&quot; and &quot;gem&quot; are under &quot;items&quot;." loading="lazy"></a><figcaption>The "items" cell of the dragon opened in the tree.</figcaption></figure>
 <p>You can edit while the project runs. If the project changes the item you are editing first, choose "Overwrite with mine" or "Keep the current value". The tab is not saved in the project. After you reopen the project, open it again from the "Variable list".</p>
+<h3 id="list-schema">Declare the type of the items in a list</h3>
+<p>You can declare in the project which names (keys) and values an item of a list holds. Values that do not fit are then marked, so mistakes are easier to find. A set of such rules is called a "schema". This uses the extensions "TurboWarp-Named-Functions" (0.20.0 or later) and "TurboWarp-Named-Values" (0.3.0 or later).</p>
+<ol>
+<li>Add the two extensions to the project (<a href="../open/index.en.html#extensions">Add an extension</a>).</li>
+<li>Give a name to the "define schema" block of Named-Functions, and attach property blocks under it. Use letters and digits for the name. In the figure the name is Enemy, and health has a limit of 100.</li>
+<li>Place the block "each item of ( ) follows schema ( )" of Named-Values. Put the block of the list on the left and write the name of the schema on the right. The block works without being run.</li>
+<li>Open the list in its <a href="#list-table">table tab</a>. "Declared type: Enemy" appears below the table.</li>
+</ol>
+<figure><a href="../images/en/list-schema.png"><img src="../images/en/list-schema.png" width="1440" height="1000" alt="The code on the left defines the schema Enemy and declares that the list &quot;enemies&quot; follows it. In the table on the right, the health values 150 and &quot;strong&quot;, an empty boss cell and &quot;white&quot; in the color column have red marks." loading="lazy"></a><figcaption>Declared on the left and checked in the table on the right. Point at a red mark to see the reason.</figcaption></figure>
+<ul>
+<li><strong>What gets a mark</strong>: a value of another type, a value outside the limits or the allowed values, a required key that is missing, and a key that is not declared. A key that is not declared gets a mark only when the schema does not allow undeclared properties. The tree shows the marks too.</li>
+<li><strong>New rows</strong>: "Add row" makes a row with all the required keys. A list with no items also shows the declared columns.</li>
+<li><strong>Nothing is blocked</strong>: a declaration only adds marks. You can still put in a value that does not fit, and the project runs the same way.</li>
+<li><strong>After renaming a schema</strong>: the name in the declaration block does not change. Write the new name there too. When the schema is not found, the tab shows the reason and the type guessed from the items.</li>
+</ul>
 <h3>Creating, renaming, and deleting variables and lists</h3>
 <p>Press "Add a new sprite variable" ("Add a new global variable" for the Stage) at the bottom left of the panel to open the creation dialog. Choose what to create with the "Variable" and "List" tabs at the top, enter a name, and press "Create". When creating a global variable, you can also choose "Cloud variable".</p>
 <p>Hover over a variable's row, or focus it with the keyboard, to show the "Rename variable" and "Delete variable" buttons in the "Actions" column.</p>

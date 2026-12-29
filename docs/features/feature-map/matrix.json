@@ -1,6 +1,6 @@
 {
   "summary": {
-    "sections": 167,
+    "sections": 168,
     "introduction": 72,
     "specialists": 17,
     "specialistUnits": 161,
@@ -10,11 +10,11 @@
     "integrations": 30,
     "addons": 81,
     "extensions": 46,
-    "images": 181,
+    "images": 183,
     "currentImages": 43,
     "comparedImages": 137,
     "externalImages": 1,
-    "reviewImages": 0,
+    "reviewImages": 2,
     "unknownImages": 0,
     "build": {
       "app": "4.0.135",
@@ -31,6 +31,7 @@
       "実装候補なし sprites/#array-methods",
       "節への直接参照なし sprites/#array-methods",
       "節への直接参照なし sprites/#list-table",
+      "節への直接参照なし sprites/#list-schema",
       "節への直接参照なし blocks/#argument-layout",
       "節への直接参照なし git/#playtest-pair",
       "節への直接参照なし github/#delete-branch",
@@ -1600,7 +1601,8 @@
       "version": "0.1.0",
       "listedInBuild": true,
       "sections": [
-        "sprites/#list-table"
+        "sprites/#list-table",
+        "sprites/#list-schema"
       ],
       "imports": [
         "."
@@ -3190,6 +3192,26 @@
         "en/list-tree.png",
         "list-table.png",
         "list-tree.png"
+      ],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-variable-table",
+          "tests": [
+            "test/model.test.ts",
+            "test/variable-table.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "sprites/#list-schema",
+      "ja": "リストの項目の型を宣言する",
+      "en": "Declare the type of the items in a list",
+      "images": [
+        "en/list-schema.png",
+        "list-schema.png"
       ],
       "lessons": [],
       "evidence": [
@@ -8449,6 +8471,12 @@
       "status": "compared"
     },
     {
+      "file": "en/list-schema.png",
+      "sha256": "0ada12994978264f19e40cc8237e60039b86163a11c142311fca1bca55eb867d",
+      "revision": "68fd12c5e6c4b76a2f7e4d90110942a3a26e7935",
+      "status": "review"
+    },
+    {
       "file": "en/list-table.png",
       "sha256": "ca720bf8b55c68f3ff22a0a848f0454aa8b219fc7366d7abb0bcd00130f29114",
       "revision": "1b4964420440db490fa4cbccdf2341672ddcaf81",
@@ -8791,6 +8819,12 @@
       "sha256": "3bdb0f6e56d23d151096c0b0a15fb823a2310800614185d238721b39c928d062",
       "revision": "29ea6b05ae04d07e9a4cab2128eeba11d3cd7044",
       "status": "compared"
+    },
+    {
+      "file": "list-schema.png",
+      "sha256": "684b8a0fd47578b5ea23edb206995ceb561f766dd6868f1d3cf30ddea2ab1b68",
+      "revision": "68fd12c5e6c4b76a2f7e4d90110942a3a26e7935",
+      "status": "review"
     },
     {
       "file": "list-table.png",
