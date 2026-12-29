@@ -1,6 +1,6 @@
 {
   "summary": {
-    "sections": 163,
+    "sections": 164,
     "introduction": 72,
     "specialists": 17,
     "specialistUnits": 161,
@@ -10,9 +10,9 @@
     "integrations": 30,
     "addons": 81,
     "extensions": 46,
-    "images": 171,
+    "images": 177,
     "currentImages": 43,
-    "comparedImages": 121,
+    "comparedImages": 127,
     "externalImages": 1,
     "reviewImages": 6,
     "unknownImages": 0,
@@ -24,13 +24,13 @@
       "節への直接参照なし sprites/#named-functions",
       "実装候補なし sprites/#array-functions",
       "節への直接参照なし sprites/#array-functions",
+      "節への直接参照なし sprites/#list-table",
       "節への直接参照なし blocks/#argument-layout",
       "節への直接参照なし git/#playtest-pair",
       "節への直接参照なし github/#delete-branch",
       "節への直接参照なし github/#partial-commit",
       "節への直接参照なし github/#amend-commit",
-      "節への直接参照なし github/#discard-changes",
-      "節未対応 turbowarp-plus-editor-variable-table"
+      "節への直接参照なし github/#discard-changes"
     ]
   },
   "sourcesDigest": "aaa95a29b54be43a8e1879429413222310e2c2d98dd94f630787e73bc172a8d6",
@@ -1593,7 +1593,9 @@
       "revision": "6e06206afbd171568aec7489eefe809e8af76b96",
       "version": "0.1.0",
       "listedInBuild": true,
-      "sections": [],
+      "sections": [
+        "sprites/#list-table"
+      ],
       "imports": [
         "."
       ],
@@ -2970,7 +2972,9 @@
       "en": "Make and call a named function with inputs",
       "images": [
         "en/named-function.png",
-        "named-function.png"
+        "en/schema-table.png",
+        "named-function.png",
+        "schema-table.png"
       ],
       "lessons": [],
       "evidence": [
@@ -3137,6 +3141,28 @@
       "connections": [
         "connectVariablePanel"
       ]
+    },
+    {
+      "key": "sprites/#list-table",
+      "ja": "リストを表やツリーで編集する",
+      "en": "Edit a list as a table or a tree",
+      "images": [
+        "en/list-table.png",
+        "en/list-tree.png",
+        "list-table.png",
+        "list-tree.png"
+      ],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-variable-table",
+          "tests": [
+            "test/model.test.ts",
+            "test/variable-table.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
     },
     {
       "key": "sprites/#actor-switch",
@@ -8372,6 +8398,18 @@
       "status": "compared"
     },
     {
+      "file": "en/list-table.png",
+      "sha256": "ca720bf8b55c68f3ff22a0a848f0454aa8b219fc7366d7abb0bcd00130f29114",
+      "revision": "1b4964420440db490fa4cbccdf2341672ddcaf81",
+      "status": "compared"
+    },
+    {
+      "file": "en/list-tree.png",
+      "sha256": "5250024ccdcb8ae39990bb0c57399c9f7cd6de9eb27a1f4b40bab0411a28eca2",
+      "revision": "1b4964420440db490fa4cbccdf2341672ddcaf81",
+      "status": "compared"
+    },
+    {
       "file": "en/local-media-panes.png",
       "sha256": "eab07c6804aa9ffc9b5c44053827643d6a63503157cbedf54981c3bb90b91e89",
       "revision": "29ea6b05ae04d07e9a4cab2128eeba11d3cd7044",
@@ -8558,6 +8596,12 @@
       "status": "compared"
     },
     {
+      "file": "en/schema-table.png",
+      "sha256": "dc5e2e8f3684e0e966aca6f28e63033d1896285340ada04e95ac54affcc92171",
+      "revision": "1b4964420440db490fa4cbccdf2341672ddcaf81",
+      "status": "compared"
+    },
+    {
       "file": "en/screen-recording.png",
       "sha256": "2546f748f4bf0414a70a24b3d0690a495ca92f8a9f84cc0a3c2d76972de6573a",
       "revision": "29ea6b05ae04d07e9a4cab2128eeba11d3cd7044",
@@ -8683,6 +8727,18 @@
       "file": "layout-menu.png",
       "sha256": "3bdb0f6e56d23d151096c0b0a15fb823a2310800614185d238721b39c928d062",
       "revision": "29ea6b05ae04d07e9a4cab2128eeba11d3cd7044",
+      "status": "compared"
+    },
+    {
+      "file": "list-table.png",
+      "sha256": "9a53f8dd17e1a03505ae150fba2b327dcc6689554d2c38e5b9aee06ed2655241",
+      "revision": "1b4964420440db490fa4cbccdf2341672ddcaf81",
+      "status": "compared"
+    },
+    {
+      "file": "list-tree.png",
+      "sha256": "b4279097a59036357e4a0f19251de4290d74ebe288de2c983e31807ece500d80",
+      "revision": "1b4964420440db490fa4cbccdf2341672ddcaf81",
       "status": "compared"
     },
     {
@@ -8869,6 +8925,12 @@
       "file": "saved-copy-choice.png",
       "sha256": "8e04961e6391abceaae50ddce19a3a188549bb1f951485c089fe7ae0c9c87b26",
       "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
+      "status": "compared"
+    },
+    {
+      "file": "schema-table.png",
+      "sha256": "1d7291ec1bf318ce050c9472b6af71153e154d278dda6171e47df757936911c4",
+      "revision": "1b4964420440db490fa4cbccdf2341672ddcaf81",
       "status": "compared"
     },
     {

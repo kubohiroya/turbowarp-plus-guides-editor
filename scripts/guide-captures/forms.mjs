@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // ブロックのフォームと、名前付き関数の場面。form は PLUS_EDITOR_ROOT のサンプル拡張 examples/extensions/block-editor.ts を作品に埋め込む。
 import {run,context,open,ready,shot,REPO,zipSync,unzipSync,strToU8,strFromU8} from './browser.mjs';import {prepare,sample} from './samples.mjs';import {embedded} from './diagnostic-project.mjs';import fs from 'node:fs/promises';import path from 'node:path';
-const X={ja:{enable:'すべて有効にして実行',save:/^(保存|更新)$/,layout:'引数の表示',external:'右につなぐ'},en:{enable:'Enable all and run',save:/^(Save|Update)$/,layout:'Argument layout',external:'Connected on the right'}};
+const X={ja:{enable:'すべて有効にして実行',save:/^(保存|更新)$/,layout:'引数の表示',external:'右につなぐ',table:'表',add:'行を追加'},en:{enable:'Enable all and run',save:/^(Save|Update)$/,layout:'Argument layout',external:'Connected on the right',table:'Table',add:'Add a row'}};
 const CATALOG='https://kubohiroya.github.io/turbowarp-plus-packages/extensions-v1.json',ARRAYS='https://kubohiroya.github.io/turbowarp-named-functions/samples/map-filter-reduce.sb3';
 export const capture=async(wanted,langs)=>{await prepare();await run(wanted,langs,(b,l)=>{const s=X[l],W=(p,ms=900)=>p.waitForTimeout(ms);
  const dialog=p=>p.locator('dialog[open],[role=dialog]').filter({visible:true}).last();
@@ -46,5 +46,14 @@ export const capture=async(wanted,langs)=>{await prepare();await run(wanted,lang
   await W(p);await place(p);const at=await p.evaluate(()=>{const r=(window.Blockly||window.ScratchBlocks).getMainWorkspace().getTopBlocks(true)[1].getSvgRoot().getBoundingClientRect();return [r.x+14,r.y+12]});
   await p.mouse.click(...at,{button:'right'});await W(p);await p.getByText(s.layout,{exact:true}).filter({visible:true}).last().hover();await W(p);await shot(p,l,'argument-layout-menu',{clip:{x:116,y:48,width:900,height:560}});
   await p.getByText(s.external,{exact:true}).filter({visible:true}).last().click();await W(p,1200);await p.mouse.move(1000,900);await W(p);await shot(p,l,'argument-layout',{clip:{x:116,y:48,width:720,height:420}});await c.close()},
+// 引数 a と b の関数「add」の定義を開き、「引数の Schema」を表で編集する。
+ async 'schema-table'(){const c=await context(b,l,{width:1440,height:1150}),p=await open(c,l,sample('media',l));await ready(p);
+  const ext=(await (await fetch(CATALOG)).json()).extensions.find(e=>e.id==='kubohiroyanamedfunctions');console.log('named-functions',ext.version);
+  await p.evaluate(u=>vm.extensionManager.loadExtensionURL(u),ext.extensionURL??ext.url);await W(p,2500);
+  await p.evaluate(()=>{const xml=vm.runtime._blockInfo.find(x=>x.id==='kubohiroyanamedfunctions').blocks.filter(x=>x.info.opcode==='defineFunctionWithArguments').at(-1).xml,B=window.Blockly||window.ScratchBlocks;
+   B.Xml.domToWorkspace(new DOMParser().parseFromString(`<xml xmlns="http://www.w3.org/1999/xhtml">${xml.replace('<block ','<block x="60" y="80" ')}</xml>`,'text/xml').documentElement,B.getMainWorkspace())});await W(p);await edit(p);
+  const d=dialog(p);await d.locator('textarea:visible').first().fill('add');await d.getByText(s.table,{exact:true}).filter({visible:true}).first().click();await W(p);
+  await d.getByRole('button',{name:s.add,exact:true}).click();await d.locator('tr[data-schema-row] input[type=text]').last().fill('c');await d.locator('tr[data-schema-row] select').last().selectOption('string');await p.mouse.move(60,900);await W(p);
+  const r=await d.boundingBox(),end=await d.getByRole('button',{name:s.add,exact:true}).boundingBox(),clip={x:Math.round(r.x),y:Math.round(r.y),width:Math.round(r.width),height:Math.round(end.y+end.height+16-r.y)};console.log('clip',l,'schema-table',JSON.stringify(clip));await shot(p,l,'schema-table',{clip});await c.close()},
  }},2)};
-export const scenes=['form','named-function','array-functions','argument-layout'];
+export const scenes=['form','named-function','array-functions','argument-layout','schema-table'];
