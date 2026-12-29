@@ -1,6 +1,6 @@
 {
   "summary": {
-    "sections": 176,
+    "sections": 177,
     "introduction": 72,
     "specialists": 17,
     "specialistUnits": 161,
@@ -29,6 +29,7 @@
       "実装候補なし sprites/#anonymous-functions",
       "実装候補なし sprites/#array-methods",
       "節への直接参照なし sprites/#compute-marks",
+      "節への直接参照なし sprites/#list-storage",
       "実装候補なし sprites/#choices",
       "節への直接参照なし blocks/#argument-layout",
       "実装候補なし save/#openability",
@@ -1637,7 +1638,8 @@
       "sections": [
         "sprites/#list-table",
         "sprites/#list-schema",
-        "sprites/#list-choices"
+        "sprites/#list-choices",
+        "sprites/#list-storage"
       ],
       "imports": [
         "."
@@ -3348,6 +3350,23 @@
         "intro/chapter_21",
         "state-design/state-design-model"
       ],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-variable-table",
+          "tests": [
+            "test/model.test.ts",
+            "test/variable-table.browser.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "sprites/#list-storage",
+      "ja": "オブジェクトや配列の持ち方を選ぶ",
+      "en": "Choose how a list holds objects and arrays",
+      "images": [],
+      "lessons": [],
       "evidence": [
         {
           "package": "turbowarp-plus-editor-variable-table",
