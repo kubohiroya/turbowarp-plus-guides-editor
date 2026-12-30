@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "id": "chapter_21_2",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "placement": {
+    "pura": {
+      "target": "sprite.list",
+      "side": "bottom"
+    },
+    "moko": {
+      "target": "sprite.list",
+      "side": "bottom"
+    }
+  },
+  "annotations": {
+    "want": {
+      "stamp": {
+        "src": "assets/moko-think.svg",
+        "alt": "やりたいことを考えるモコ"
+      }
+    },
+    "clarify": {},
+    "answer": {},
+    "capability": {},
+    "example": {},
+    "how": {},
+    "prepare": {},
+    "fill": {
+      "links": [
+        {
+          "label": "リストを表やツリーで編集する",
+          "url": "../features/sprites/#list-table"
+        }
+      ]
+    },
+    "entry": {
+      "links": [
+        {
+          "label": "リストの項目の型を宣言する",
+          "url": "../features/sprites/#list-schema"
+        }
+      ]
+    },
+    "try": {},
+    "mark": {},
+    "check": {},
+    "review": {
+      "stamp": {
+        "src": "assets/moko-celebrate.svg",
+        "alt": "確認するポイントを整理したモコ"
+      },
+      "links": [
+        {
+          "label": "リストの項目の型を宣言する",
+          "url": "../features/sprites/#list-schema"
+        },
+        {
+          "label": "セルの値を選択肢から選ぶ",
+          "url": "../features/sprites/#list-choices"
+        }
+      ]
+    }
+  },
+  "operationWaits": {}
+}

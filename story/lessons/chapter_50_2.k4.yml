@@ -1,0 +1,166 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ステージをクリックして進みます。Space で一時停止・再生します。操作の指示が出たら、その操作を行ってください。
+
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
+variables:
+  title: マージの前に2つの版を並べて試す
+  summary: 同じところを変えた2つのブランチから候補を作り、並べて動かして選びます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        anchor: want
+        text: mainでは星を5個、別のブランチでは8個にしちゃった。どっちが楽しいかな？
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: clarify
+        text: 同じところを別々に変えたんだね。1つにまとめる前に、動かして比べたい？
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: answer
+        text: うん。数字を見ても、楽しさは分からないもん。
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: capability
+        text:
+          - {span: {text: "「マージプラン」", style: keyword}}
+          - "なら、今の作品を変えずに候補を作って、2つの版を"
+          - {span: {text: "並べて試遊", style: keyword}}
+          - "できるよ。"
+        figure:
+          asset: figure_chapter_50_2
+          alt: "マージの前に2つの版を並べて試す：2つのブランチから候補を作る → 選び方ごとに世代を残す → 並べて動かして選ぶ"
+          caption: "マージの前に2つの版を並べて試す"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: example
+        text: 選び方を変えて保存するたびに、「世代」という途中の版が残る。5個の世代と8個の世代を作れば、比べられるね。
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: how
+        text: 2つの世代は、どこで作るの？
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: prepare
+        point: drawer.projectFolder
+        text: 練習用のコピーで、mainともう1つのブランチの同じ数を別々に変えて、それぞれコミットしておこう。最後はmainに切り替えてね。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: entry
+        point: drawer.gitHistory
+        text: "「ローカル Git」のタブで「マージプラン」を押そう。「取り込み元」にもう1つのブランチを選んで「候補を作成」。「競合箇所の採用元を選ぶ」で「取り込み元」を選び、「新しい世代として保存」を押すよ。"
+        figure:
+          asset: result_chapter_50_2_entry
+          alt: "「取り込み元」のブランチから作った候補で、競合箇所の採用元に「取り込み元」を選んでいる。「新しい世代として保存」のボタンが赤い枠で囲まれている。"
+          caption: "「マージプラン」の例：採用する側を選んで、世代として保存する"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: second
+        text: 次は「取り込み先」を選んで、もう一度保存。これで8個の世代と5個の世代ができた！
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: try
+        text: "「世代・テスト・そのほかの操作」を開いて、「比べる世代」で相手を選び、「並べて試遊」を押そう。片方の旗を押すと、両方が同時に始まるよ。"
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: check
+        text: キーやマウスの操作も両方に届くよ。音は片方だけ。ここで試した編集は保存されないから、直すときは「試遊」で1つの世代を開いてね。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles: [moko]
+        anchor: review
+        text: 並べて遊んでから、残すほうを選べるんだね。8個のほうが楽しい！　……でも、つかまえるのは5個が限界。
+        waitFor: advance
+bubbleStyles:
+  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+  pura: { fillColor: '#cfe2ff' }
+  moko: { fillColor: '#d3f1c8' }
+textStyles:
+  # 上部の見出し。単元名と場面名は variables から表示します。
+  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+assets:
+  result_chapter_50_2_entry:
+    kind: image
+    file: figures/results/chapter_50_2-entry.svg
+    delivery: embedded
+  figure_chapter_50_2:
+    kind: image
+    file: figures/chapter-50-2.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  board: { kind: backdrop, name: board }
+  Heading: { kind: costume, target: Heading, name: Heading }
+actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+cover: { backdrop: board }
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

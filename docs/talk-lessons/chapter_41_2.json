@@ -1,0 +1,377 @@
+{
+  "version": 1,
+  "id": "chapter_41_2",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "操作を録画して見せる",
+  "summary": "エディターの画面の一部を、動画やGIFアニメに録画して保存します。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "星の増やし方を友だちに聞かれたけど、文字で書くと長くなっちゃう。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "ブロックを動かすところを、そのまま見せたいのかな？",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "うん。でも、画面の関係ないところは見せたくないな。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "エディターの中で、枠で囲んだ範囲だけを動画やGIFアニメに録画できるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "エディターの中で、枠で囲んだ範囲だけを",
+            {
+              "span": {
+                "text": "動画",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "や",
+            {
+              "span": {
+                "text": "GIFアニメ",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "に録画できるよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_41_2",
+            "alt": "操作を録画して見せる：録画する範囲を選ぶ → 操作しながら録画 → 見て確かめて保存",
+            "caption": "操作を録画して見せる",
+            "src": "assets/figure_chapter_41_2.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "短い手順を繰り返し見せるならGIFアニメ、長めの説明や音も入れるなら動画がいいよ。GIFアニメは60秒まで、動画は10分まで録れる。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "録画のボタンはどこ？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "パソコンのChromeかEdgeを使おう。見せたい操作を、先に1回やってみてね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "メニューバー右側の🎥（録画）→「画面の一部を録画」を選ぼう。「録画する範囲」を「コード」にして、「保存する形式」で「GIFアニメ」を選ぶよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "画面の一部を動画やGIFアニメに録画する",
+              "url": "../features/stage/#screen-recording"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_41_2_entry",
+            "alt": "「録画する範囲」に「ステージ」「コード」「画面全体」が並び、「保存する形式」で「GIFアニメ」が選ばれている。下の「録画を始める」のボタンが赤い枠で囲まれている。",
+            "caption": "「画面の一部を録画」の設定",
+            "src": "assets/result_chapter_41_2_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "「録画を始める」を押すと、ブラウザーが共有してよいか聞いてきた。「このタブ」を選んで許可して、ブロックを1つ動かして……停止！",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "保存する前に見直そう。枠の中に名前やメールアドレスは写っていない？　うまくいかなかったら「録り直す」。録画はパソコンの中だけで作られて、どこにも送られないよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "stage",
+          "actor": "pura",
+          "text": "作品が動くところだけでいいなら、🎥の「ステージを録画」も使えるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "見せたいところだけを録って、見直してから渡すんだね。3回録り直したことは、友だちにはないしょ。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "画面の一部を動画やGIFアニメに録画する",
+              "url": "../features/stage/#screen-recording"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "操作を録画して見せる",
+      "description": "エディターの画面の一部を、動画やGIFアニメに録画して保存します。",
+      "src": "assets/diagram-chapter_41_2-0.gif",
+      "captions": [
+        "見せる範囲を枠で囲む",
+        "操作しながら録画する",
+        "見直してから保存する"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "GIFアニメ",
+      "description": "短い動きを繰り返す画像。60秒まで録れて音は入らない。",
+      "src": "assets/diagram-chapter_41_2-1.gif",
+      "captions": [
+        "GIFアニメとは？",
+        "短い動きを繰り返す画像",
+        "60秒まで録れて音は入らない"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "操作を録画して見せる（操作手順）",
+      "description": "「画面の一部を録画」を選ぶ → 範囲と形式を選ぶ → 「録画を始める」を押す",
+      "src": "assets/diagram-chapter_41_2-2.gif",
+      "captions": [
+        "「画面の一部を録画」を選ぶ",
+        "範囲と形式を選ぶ",
+        "「録画を始める」を押す"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "録画はどこかに送られる？",
+      "description": "パソコンの中だけで作られる。名前が写っていないか見直そう。",
+      "src": "assets/diagram-chapter_41_2-3.gif",
+      "captions": [
+        "録画はどこかに送られる？",
+        "パソコンの中だけで作られる",
+        "名前が写っていないか見直そう"
+      ]
+    }
+  ]
+}

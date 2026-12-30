@@ -1,0 +1,388 @@
+{
+  "version": 1,
+  "id": "chapter_50_2",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Try two versions side by side before merging",
+  "summary": "Make candidates from two branches that changed the same place, run them side by side, and choose one.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I made 5 stars in main and 8 in the other branch. Which is more fun?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "You changed the same place in two ways. Do you want to run and compare them before you put them together?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. I can't tell which is fun from the numbers.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "With a \"merge plan\", you can make a candidate without changing your project, and play two versions side by side.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "With a ",
+            {
+              "span": {
+                "text": "\"merge plan\"",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", you can make a candidate without changing your project, and ",
+            {
+              "span": {
+                "text": "play two versions side by side",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ],
+          "figure": {
+            "asset": "figure_chapter_50_2",
+            "alt": "Try two versions side by side before merging: Make a candidate from two branches → Keep a generation for each choice → Run them side by side and choose",
+            "caption": "Try two versions side by side before merging",
+            "src": "assets/figure_chapter_50_2.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "Each time you save a different choice, a version called a \"generation\" is kept. Make one generation with 5 stars and one with 8, and you can compare them.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Where do I make the two generations?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "In a practice copy, change the same number differently in main and in another branch, and commit each one. Switch to main at the end.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "drawer.projectFolder",
+          "placement": {
+            "pura": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "In the \"Local Git\" tab, press \"Merge plans\". Choose the other branch under \"Bring in from\" and press \"Create candidate\". Open \"Choose versions for conflicting changes\", choose \"Incoming\" and press \"Save as new generation\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "drawer.gitHistory",
+          "placement": {
+            "pura": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Resolve conflicts with a merge plan",
+              "url": "../../features/git/index.en.html#merge-plan"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_50_2_entry",
+            "alt": "In a candidate made from another branch, \"Incoming\" is chosen for the conflict. The \"Save as new generation\" button is outlined in red.",
+            "caption": "Example of a merge plan: choose which side to keep, and save it as a generation",
+            "src": "assets/result_chapter_50_2_entry.svg"
+          }
+        },
+        {
+          "id": "second",
+          "actor": "moko",
+          "text": "Next I choose \"Current\" and save again. Now I have a generation with 8 stars and one with 5!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "try",
+          "actor": "pura",
+          "text": "Open \"Generations, tests and other options\", choose the other one in \"Compare with\", and press \"Playtest side by side\". Press the flag on one side, and both start together.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Play two generations side by side",
+              "url": "../../features/git/index.en.html#playtest-pair"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Keys and the mouse also reach both. Sound comes from one side only. Edits you try here are not saved, so to make changes, open one generation with \"Playtest\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So I can play both side by side and then choose the one to keep. 8 is more fun! ...But 5 is the most I can catch.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "drawer.projectFolder",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Resolve conflicts with a merge plan",
+              "url": "../../features/git/index.en.html#merge-plan"
+            },
+            {
+              "label": "Play two generations side by side",
+              "url": "../../features/git/index.en.html#playtest-pair"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Try two versions side by side before merging",
+      "description": "Make candidates from two branches that changed the same place, run them side by side, and choose one.",
+      "src": "assets/diagram-chapter_50_2-0.gif",
+      "captions": [
+        "Two branches changed one place",
+        "Keep a generation for each choice",
+        "Run them side by side and choose"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Generation",
+      "description": "A version of a candidate on the way. Older ones stay, so you can go back.",
+      "src": "assets/diagram-chapter_50_2-1.gif",
+      "captions": [
+        "What is a generation?",
+        "A version of a candidate on the way",
+        "Older ones stay, so you can go back"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Try two versions side by side before merging: what to do",
+      "description": "Make a candidate with \"Merge plans\" → Save two different choices → Press \"Playtest side by side\"",
+      "src": "assets/diagram-chapter_50_2-2.gif",
+      "captions": [
+        "Make a candidate with \"Merge plans\"",
+        "Save two different choices",
+        "Press \"Playtest side by side\""
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Does my project change?",
+      "description": "Not until you confirm. Try both without worry.",
+      "src": "assets/diagram-chapter_50_2-3.gif",
+      "captions": [
+        "Does my project change?",
+        "Not until you confirm",
+        "Try both without worry"
+      ]
+    }
+  ]
+}

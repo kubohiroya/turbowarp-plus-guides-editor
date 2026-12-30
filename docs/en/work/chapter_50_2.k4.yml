@@ -1,0 +1,294 @@
+# Try two versions side by side before merging
+# Generated from the Japanese source story/lessons/chapter_50_2.k4.yml and story/locales/en/chapter_50_2.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Try two versions side by side before merging
+  summary: Make candidates from two branches that changed the same place, run them side by side, and choose one.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I made 5 stars in main and 8 in the other branch. Which is more fun?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: You changed the same place in two ways. Do you want to run and compare them before you put them together?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Yes. I can't tell which is fun from the numbers.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "With a "
+          - span:
+              text: '"merge plan"'
+              style: keyword
+          - ", you can make a candidate without changing your project, and "
+          - span:
+              text: play two versions side by side
+              style: keyword
+          - .
+        figure:
+          asset: figure_chapter_50_2
+          alt: "Try two versions side by side before merging: Make a candidate from two branches → Keep a generation for each choice → Run them side by side and choose"
+          caption: Try two versions side by side before merging
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: Each time you save a different choice, a version called a "generation" is kept. Make one generation with 5 stars and one with 8, and you can compare them.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: Where do I make the two generations?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: drawer.projectFolder
+        text: In a practice copy, change the same number differently in main and in another branch, and commit each one. Switch to main at the end.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        point: drawer.gitHistory
+        text: In the "Local Git" tab, press "Merge plans". Choose the other branch under "Bring in from" and press "Create candidate". Open "Choose versions for conflicting changes", choose "Incoming" and press "Save as new generation".
+        figure:
+          asset: result_chapter_50_2_entry
+          alt: In a candidate made from another branch, "Incoming" is chosen for the conflict. The "Save as new generation" button is outlined in red.
+          caption: "Example of a merge plan: choose which side to keep, and save it as a generation"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: second
+        text: Next I choose "Current" and save again. Now I have a generation with 8 stars and one with 5!
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: try
+        text: Open "Generations, tests and other options", choose the other one in "Compare with", and press "Playtest side by side". Press the flag on one side, and both start together.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        text: Keys and the mouse also reach both. Sound comes from one side only. Edits you try here are not saved, so to make changes, open one generation with "Playtest".
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        text: So I can play both side by side and then choose the one to keep. 8 is more fun! ...But 5 is the most I can catch.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_50_2_entry:
+    kind: image
+    file: figures/results/chapter_50_2-entry.svg
+    delivery: embedded
+  figure_chapter_50_2:
+    kind: image
+    file: figures/chapter-50-2.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene
