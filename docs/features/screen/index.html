@@ -52,6 +52,8 @@
 <li class="subsection"><a href="#delete-unused">使っていないブロックと変数を片付ける</a></li>
 <li><a href="#data-inspector">2.10 データ構造の観察で配列の変化を追う</a></li>
 <li><a href="#panel-menu">2.11 「パネル」メニューで表示する場所を選ぶ</a></li>
+<li><a href="#problems">2.12 作品のエラーと警告を一覧で見る</a></li>
+<li><a href="#server-program">2.13 ブロックで作った返事をサーバーで動かす</a></li>
 </ol>
 </nav>
 
@@ -241,13 +243,13 @@
 <!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Fwork%2Fchapter_16_2-4.0.sb3">プラとモコの講座「データ構造の観察で配列の変化を追う」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-16-2">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_16_2.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_16_2-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Ftalk-lessons%2Fchapter_16_2.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 <section id="panel-menu">
 <h2>2.11 「パネル」メニューで表示する場所を選ぶ</h2>
-<p><a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>の「パネル」では、次の10個をどこに表示するかを選びます。</p>
+<p><a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>の「パネル」では、次の12個をどこに表示するかを選びます。</p>
 <ul>
 <li>「<a href="../stage/#stage-open">実行画面</a>」：全画面で表示している間は、場所を変えられません。</li>
 <li>「<a href="../sprites/#variable-panel">変数一覧</a>」：選んだ<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>と<a class="term" data-glossary href="../../glossary.html#term-list" title="索引：リスト">リスト</a>の値が並びます。</li>
 <li>「<a href="#debugger">デバッガー</a>」：無効のときは、表示する場所を選ぶと有効になります。次に開いたときも有効のままです。</li>
-<li>「エラー・警告」：作品全体のエラーと警告を一覧で見られます。行を押すと、その<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>へ移動します。</li>
-<li>「サーバー用プログラム」：HTTPの要求に答える<a class="term" data-glossary href="../../glossary.html#term-script" title="索引：スクリプト">スクリプト</a>を、サーバーで動くプログラムに変換します。</li>
+<li>「<a href="#problems">エラー・警告</a>」：作品全体のエラーと警告を一覧で見られます。行を押すと、その<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>へ移動します。</li>
+<li>「<a href="#server-program">サーバー用プログラム</a>」：HTTPの要求に答える<a class="term" data-glossary href="../../glossary.html#term-script" title="索引：スクリプト">スクリプト</a>を、サーバーで動くプログラムに変換します。</li>
 <li>「<a href="#data-inspector">データ構造の観察</a>」：配列の変化を追います。</li>
 <li>「<a href="../sprites/#sprite-drawer">スプライト一覧</a>」「<a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">プロジェクトフォルダ</a>」「<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a> <a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>」「<a class="term" data-glossary href="../../glossary.html#term-ai-agent" title="索引：AIエージェント">AI エージェント</a>」：ふだんは左の<a class="term" data-glossary href="../../glossary.html#term-stage-drawer" title="索引：引出し（実行画面）">引出し</a>にあります。</li>
 <li>「<a href="../blocks/#palette-groups">ブロックパレットエディタ</a>」：自分用の<a class="term" data-glossary href="../../glossary.html#term-palette" title="索引：パレット（ブロックパレット）">パレット</a>を作ります。</li>
@@ -256,6 +258,50 @@
 <p>表示する場所は「引出しで表示」「タブで表示」「別ウィンドウで表示」から選びます。閉じるときは「表示しない」を選びます。いまの場所にはチェックが付きます。</p>
 <p><a class="term" data-glossary href="../../glossary.html#term-sprite-list" title="索引：スプライト一覧">スプライト一覧</a>、プロジェクトフォルダ、Git 履歴、AI エージェントをタブで開いたときは、タブを閉じると左の引出しに戻ります。エディターを開き直したときも、左の引出しに戻ります。</p>
 <figure class="guide-detail"><a href="../images/panel-menu.png"><img src="../images/panel-menu.png" width="700" height="505" alt="「パネル」メニューの「デバッガー」を開き、引出し・タブ・別ウィンドウ・表示しないの4つから選ぶ。" loading="lazy"></a><figcaption>「パネル」→「デバッガー」を開いたところ。</figcaption></figure>
+</section>
+<section id="problems">
+<h2>2.12 作品のエラーと警告を一覧で見る</h2>
+<p>「エラー・警告」では、すべての<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>と<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>から、直したほうがよい<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>を集めて見られます。</p>
+<ol>
+<li>「パネル」→「エラー・警告」を開き、表示する場所を選びます。</li>
+<li>一覧から直したいものを押します。<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>エリアがそのブロックへ移動し、黄色い帯で場所を示します。</li>
+<li>名前の下に書かれた理由を読んで直します。直したものは一覧から消えます。</li>
+</ol>
+<figure><a href="../images/problems-panel.png"><img src="../images/problems-panel.png" width="1440" height="1000" alt="右のタブに「エラー 1」「警告 1」と、ネコの2件が並ぶ。上の「1 から 10 までの乱数」が選ばれ、左のコードではそのブロックが黄色い帯で示されている。" loading="lazy"></a><figcaption>一覧の「1 から 10 までの乱数」を押したところ。</figcaption></figure>
+<ul>
+<li><strong>エラー</strong>：赤い丸の「!」が付きます。次の3種類があります。<ul><li><a href="../sprites/#compute-marks">計算用に変換できないブロック</a></li><li><a href="../save/#environment-marks">標準のTurboWarpなどで使えないブロック</a>（印を付けているときだけ）</li><li>作品を動かしたときに、速く動かすための変換ができなかった<a class="term" data-glossary href="../../glossary.html#term-script" title="索引：スクリプト">スクリプト</a>。遅くなりますが、動きます。</li></ul></li>
+<li><strong>警告</strong>：白い丸の「!」が付きます。間違いとは限らないので、理由を読んで決めます。上の図の「x を 1 ずつ変える」では、<a class="term" data-glossary href="../../glossary.html#term-function" title="索引：関数">関数</a>の<a class="term" data-glossary href="../../glossary.html#term-argument" title="索引：引数">引数</a>と同じ名前の<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>を変えています。</li>
+<li><strong>種類を絞る</strong>：上の「エラー」「警告」を押すと、その種類を隠せます。もう一度押すと戻ります。</li>
+</ul>
+<p><a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>の読み込みの失敗は、ここには出ません。<a href="../open/#project-diagnostics">作品の診断</a>で確かめます。</p>
+</section>
+<section id="server-program">
+<h2>2.13 ブロックで作った返事をサーバーで動かす</h2>
+<p><a class="term" data-glossary href="../../glossary.html#term-extension" title="索引：機能拡張">機能拡張</a>「TurboWarp-HTTP-Server」を使うと、Webブラウザーなどから届いたアクセスに、<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>で返事ができます。「サーバー用プログラム」は、その<a class="term" data-glossary href="../../glossary.html#term-script" title="索引：スクリプト">スクリプト</a>をCloudflare Workers（自分のプログラムをインターネットで動かせるサービス）用に変換します。</p>
+<h3>変換する</h3>
+<ol>
+<li>「when HTTP … is requested」から始まり、「respond with text …」などで返事をするスクリプトを作ります。</li>
+<li>「パネル」→「サーバー用プログラム」を開き、表示する場所を選びます。</li>
+<li>「アプリの名前」を英小文字・数字・ハイフンで入力し、「変換する」を押します。</li>
+<li>「直すところ」が出たら、「ブロックを表示」でそのブロックへ移動して直し、もう一度「変換する」を押します。</li>
+<li>「変換できました。」と出たら、「<a class="term" data-glossary href="../../glossary.html#term-zip" title="索引：ZIP">ZIP</a> で保存」を押します。</li>
+</ol>
+<figure><a href="../images/server-program-problem.png"><img src="../images/server-program-problem.png" width="1440" height="900" alt="右のタブに「変換できないところが 1 件あります。」と、サーバーには画面やスプライトがないので使えないという理由がある。左のコードでは「こんにちは！ と言う」が黄色い帯で示されている。" loading="lazy"></a><figcaption>「ブロックを表示」を押したところ。サーバーには画面がないので、「と言う」は使えません。</figcaption></figure>
+<figure><a href="../images/server-program.png"><img src="../images/server-program.png" width="1440" height="900" alt="「と言う」を外したあとの画面。右に「変換できました。」、できたファイルの中身、「ZIP で保存」のボタン、公開に使うコマンドが並ぶ。" loading="lazy"></a><figcaption>「と言う」を外して変換できたところ。</figcaption></figure>
+<p>変換はブラウザーの中で行います。作品は送信されず、この画面からは公開もされません。変換したあとで作品を変えたときは、もう一度変換します。<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>の値は次のアクセスまで残りません。残したい値は、機能拡張「TurboWarp-KVS」のブロックで保存します。</p>
+<h3>公開する</h3>
+<p>公開には、Cloudflareのアカウントと、パソコンに入れた<dfn data-glossary id="dfn-nodejs"><a class="term" data-glossary href="../../glossary.html#term-nodejs" title="索引：Node.js">Node.js</a></dfn> 24以降が必要です。Node.jsは、JavaScriptをブラウザーの外で動かすソフトウェアで、<a href="https://nodejs.org/">公式サイト</a>から入手できます。</p>
+<ol>
+<li>保存したZIPを展開し、その場所でターミナルを開きます。</li>
+<li>画面の下に出たコマンドを実行します。名前が <code>hello-app</code> なら、<code>npx @kubohiroya/turbowarp-http-server deploy --directory hello-app</code> です。</li>
+<li>「Wrangler is not signed in to Cloudflare.」と出たら、<code>hello-app</code> フォルダに移って <code>npx wrangler login</code> でサインインします。元の場所に戻り、手順2のコマンドをもう一度実行します。</li>
+<li>作られるものと公開先のアカウントが表示されます。確かめてから公開を続けます。</li>
+</ol>
+<ul>
+<li><strong>公開したあと</strong>：アドレスを知っている人は誰でも使えます。Cloudflareの契約によっては料金がかかります。</li>
+<li><strong>直して公開し直すとき</strong>：同じ名前で変換し、コマンドの最後に <code>--update</code> を付けます。前のものと置き換わります。</li>
+<li><strong>名前の付け方</strong>：作品ごとに別の名前にします。同じ名前にすると、別の作品を置き換えてしまうことがあります。</li>
+</ul>
 </section>
 <nav class="pager" aria-label="前後のページ">
 <a class="prev" href="../open/"><small>前のページ</small>1. 作品を開き、機能拡張を準備する</a>
