@@ -1,6 +1,6 @@
 {
   "summary": {
-    "sections": 179,
+    "sections": 180,
     "introduction": 75,
     "specialists": 17,
     "specialistUnits": 161,
@@ -10,17 +10,19 @@
     "integrations": 30,
     "addons": 81,
     "extensions": 50,
-    "images": 201,
+    "images": 203,
     "currentImages": 10,
-    "comparedImages": 190,
+    "comparedImages": 182,
     "externalImages": 1,
-    "reviewImages": 0,
+    "reviewImages": 10,
     "unknownImages": 0,
     "build": {
       "app": "4.0.135",
       "artifacts": 76
     },
     "warnings": [
+      "実装候補なし open/#no-blocks",
+      "節への直接参照なし open/#no-blocks",
       "実装候補なし sprites/#recursion",
       "節への直接参照なし sprites/#recursion",
       "実装候補なし sprites/#array-functions",
@@ -2368,6 +2370,18 @@
           ]
         }
       ],
+      "connections": []
+    },
+    {
+      "key": "open/#no-blocks",
+      "ja": "追加してもブロックが出ない機能拡張を使う",
+      "en": "Use an extension that shows no blocks when you add it",
+      "images": [
+        "catalog-startup.png",
+        "en/catalog-startup.png"
+      ],
+      "lessons": [],
+      "evidence": [],
       "connections": []
     },
     {
@@ -8359,9 +8373,15 @@
     },
     {
       "file": "catalog-current.png",
-      "sha256": "329924796407c9d63a33766c020574dfdb0ee8db3b1ad29f47c11390360c0080",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "d13d56e656931bf3ea8faa9f94daa3c37296487907534312e120faf39caabd0f",
+      "revision": "3ec127d66f8237bacbce210c7bd0e03911270e47",
+      "status": "review"
+    },
+    {
+      "file": "catalog-startup.png",
+      "sha256": "3a3efd7cb561c1b386829c0babd9d1802b43c24bef8c0747f4a177f5ed213ea3",
+      "revision": "3ec127d66f8237bacbce210c7bd0e03911270e47",
+      "status": "review"
     },
     {
       "file": "choices.png",
@@ -8587,9 +8607,15 @@
     },
     {
       "file": "en/catalog-current.png",
-      "sha256": "f34d7f3be92395c3942abab6915c188501e9ad529c6ed8b592f04fd489c42123",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "88a54887040842bbbdeeeb7a0b14623514803f5255d2404ee03bdeb9c8e3badf",
+      "revision": "3ec127d66f8237bacbce210c7bd0e03911270e47",
+      "status": "review"
+    },
+    {
+      "file": "en/catalog-startup.png",
+      "sha256": "e7e5078eec0d0cba2a65f434ef8b4b17af5e90058efe893933b76b9b71d5dc05",
+      "revision": "3ec127d66f8237bacbce210c7bd0e03911270e47",
+      "status": "review"
     },
     {
       "file": "en/choices.png",
@@ -8911,9 +8937,9 @@
     },
     {
       "file": "en/openability-dialog.png",
-      "sha256": "fe746bd4050420606c18501dc18a7808def05e853fc4dcfc2bec86652e7a4ee0",
-      "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "compared"
+      "sha256": "69301fc4e10f2294e28a55ee66f7d964e90f6dd91358fe5da7bc8aa6c68b2ffd",
+      "revision": "3ec127d66f8237bacbce210c7bd0e03911270e47",
+      "status": "review"
     },
     {
       "file": "en/pair-start.png",
@@ -8953,9 +8979,9 @@
     },
     {
       "file": "en/panel-menu.png",
-      "sha256": "6297f30c53ae08778de48fc7ca837ab5200e44225f9f9ec0a842930600ab9591",
-      "revision": "29ea6b05ae04d07e9a4cab2128eeba11d3cd7044",
-      "status": "compared"
+      "sha256": "999b1ab6d86f4831f39cceb3e2a7a1d0a253c78c1a64433401ceddaf2c026f61",
+      "revision": "3ec127d66f8237bacbce210c7bd0e03911270e47",
+      "status": "review"
     },
     {
       "file": "en/playtest-pair.png",
@@ -9031,9 +9057,9 @@
     },
     {
       "file": "en/review-dialog.png",
-      "sha256": "b6eaf9001b387296cffc5d61f04acaf91efbf48b8082bf821b08ea5c8b986c26",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "d5cc8d73bd00d23a44ac8b7dca186021275c4858c95d4a008a3ce76343c5566d",
+      "revision": "3ec127d66f8237bacbce210c7bd0e03911270e47",
+      "status": "review"
     },
     {
       "file": "en/save-as-dialog.png",
@@ -9297,9 +9323,9 @@
     },
     {
       "file": "openability-dialog.png",
-      "sha256": "59e7f72d4585dd323720b11d7861dab553ee3b653057f2c60d8e7609b4f17b6d",
-      "revision": "549876d2cf065d8290420521b6b407c2d0ea48a3",
-      "status": "compared"
+      "sha256": "7becf92a1ffe8fe731fc3f93296718cf67b1b807830fdaeb2920da041e05cbe6",
+      "revision": "3ec127d66f8237bacbce210c7bd0e03911270e47",
+      "status": "review"
     },
     {
       "file": "pair-start.png",
@@ -9339,9 +9365,9 @@
     },
     {
       "file": "panel-menu.png",
-      "sha256": "44ad5a98e417908ffce9d1424acfe0949a9ca24f09568aa12941933d09595312",
-      "revision": "29ea6b05ae04d07e9a4cab2128eeba11d3cd7044",
-      "status": "compared"
+      "sha256": "93f1466c7c9978cfebd80c78c942251c0eccfffdceb097e806327809972123f6",
+      "revision": "3ec127d66f8237bacbce210c7bd0e03911270e47",
+      "status": "review"
     },
     {
       "file": "playtest-pair.png",
@@ -9417,9 +9443,9 @@
     },
     {
       "file": "review-dialog.png",
-      "sha256": "df02357d0641eb5ba97ec832bf5f671b1cb7c6dfd37b1166ed925e9ebd0239cb",
-      "revision": "f2ffd90266264467be3e2f7cb514c75ff03fe8b7",
-      "status": "compared"
+      "sha256": "30fa0c676cdfdcfd97b948b1613cebfedcd6ed369f332be05e3287906f1aefa0",
+      "revision": "3ec127d66f8237bacbce210c7bd0e03911270e47",
+      "status": "review"
     },
     {
       "file": "save-as-dialog.png",
