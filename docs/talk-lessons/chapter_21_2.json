@@ -1,0 +1,412 @@
+{
+  "version": 1,
+  "id": "chapter_21_2",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "リストに型を決めて入れ間違いを見つける",
+  "summary": "リストの列ごとに値の種類を決め、合わない値を赤い印で見つけます。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "買い物リストの牛乳の個数が「たくさん」になってる。これじゃ合計できないよ。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "個数の列には数だけを入れる、と決めておきたい？",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "うん。まちがえたら、すぐ気づけるようにしたい。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "リストの列に型（数や文字列などの、値の種類）を決めると、合わない値に赤い印が付くよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "リストの列に",
+            {
+              "span": {
+                "text": "型",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "（数や文字列などの、値の種類）を決めると、合わない値に",
+            {
+              "span": {
+                "text": "赤い印",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "が付くよ。"
+          ],
+          "figure": {
+            "asset": "figure_chapter_21_2",
+            "alt": "リストに型を決めて入れ間違いを見つける：表に1項目を入れる → 中身から型を決める → 合わない値に赤い印",
+            "caption": "リストに型を決めて入れ間違いを見つける",
+            "src": "assets/figure_chapter_21_2.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "「品物」は文字列、「個数」は数。1つ入れておけば、中身から型を考えてくれるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "名前と個数の2つを、リストの1項目に入れられるの？",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "入れられるよ。「関数練習」の「プロパティ」で「新しいスプライト変数を追加」を押し、「リスト」を選んで「買い物メモ」という名前で作ろう。名前の左のチェックを入れたら「変数一覧」に出るから、「タブで編集」を押してね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "sprite.list",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "fill",
+          "actor": "pura",
+          "text": "「行を追加」を押して、セルに {\"品物\":\"りんご\",\"個数\":3} と書いてEnterキー。すると表に「品物」と「個数」の列ができるよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "リストを表やツリーで編集する",
+              "url": "../features/sprites/#list-table"
+            }
+          ]
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "表の下の「型の宣言」を開いて、「推定した型で宣言する…」を押そう。「品物」が文字列、「個数」が数値になっているのを確かめたら「宣言を作る」。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "リストの項目の型を宣言する",
+              "url": "../features/sprites/#list-schema"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_21_2_entry",
+            "alt": "表の下の「型の宣言」に、「品物」は文字列、「個数」は数値と出ている。「宣言を作る」のボタンが赤い枠で囲まれている。",
+            "caption": "「買い物メモ」の型を決める画面",
+            "src": "assets/result_chapter_21_2_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "行を足したら、個数は初めから0だ。そこに「たくさん」と書くと、「数値として読めません」って止められた！",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "mark",
+          "actor": "pura",
+          "text": "右のメニューを「文字列」に変えてEnterキーを押すと、入れることはできる。でも、合わない値だと分かる赤い印が付くよ。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_21_2_mark",
+            "alt": "「買い物メモ」の表の2行目で、「牛乳」の「個数」に「たくさん」と入り、セルに赤い印が付いている。",
+            "caption": "合わない値に、赤い印が付いたところ",
+            "src": "assets/result_chapter_21_2_mark.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "印は知らせるだけで、作品の動きは止めないよ。それから、宣言のブロックを置いた作品はScratchでは開けないから、Scratchでも使う作品には置かないでね。",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "先に「ここは数だけ」と決めておくと、まちがいが赤く光るんだね。牛乳は2本に直したよ。……「たくさん」飲みたかったけど。",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "リストの項目の型を宣言する",
+              "url": "../features/sprites/#list-schema"
+            },
+            {
+              "label": "セルの値を選択肢から選ぶ",
+              "url": "../features/sprites/#list-choices"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "仕組み",
+      "title": "リストに型を決めて入れ間違いを見つける",
+      "description": "リストの列ごとに値の種類を決め、合わない値を赤い印で見つけます。",
+      "src": "assets/diagram-chapter_21_2-0.gif",
+      "captions": [
+        "1項目を表に入れる",
+        "列ごとに型を決める",
+        "合わない値に赤い印が付く"
+      ]
+    },
+    {
+      "category": "用語",
+      "title": "型",
+      "description": "値の種類のこと。数の列には数だけを入れる。",
+      "src": "assets/diagram-chapter_21_2-1.gif",
+      "captions": [
+        "型とは？",
+        "値の種類のこと",
+        "数の列には数だけを入れる"
+      ]
+    },
+    {
+      "category": "Plus Editorの操作",
+      "title": "リストに型を決めて入れ間違いを見つける（操作手順）",
+      "description": "「行を追加」で1項目を入れる → 「推定した型で宣言する…」を押す → 合わない値の赤い印を探す",
+      "src": "assets/diagram-chapter_21_2-2.gif",
+      "captions": [
+        "「行を追加」で1項目を入れる",
+        "「推定した型で宣言する…」を押す",
+        "合わない値の赤い印を探す"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "印が付くと動かない？",
+      "description": "作品はそのまま動く。印を見て正しい値に直そう。",
+      "src": "assets/diagram-chapter_21_2-3.gif",
+      "captions": [
+        "印が付くと動かない？",
+        "作品はそのまま動く",
+        "印を見て正しい値に直そう"
+      ]
+    }
+  ]
+}

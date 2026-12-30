@@ -1,0 +1,307 @@
+# Set types for a list to catch wrong values
+# Generated from the Japanese source story/lessons/chapter_21_2.k4.yml and story/locales/en/chapter_21_2.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Set types for a list to catch wrong values
+  summary: Decide the kind of value for each column of a list, and find the values that do not fit by their red marks.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: The number of milks on my shopping list says "lots". I can't add that up!
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Do you want to decide that the count column takes only numbers?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Yes. I want to notice right away when I make a mistake.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "If you set a "
+          - span:
+              text: type
+              style: keyword
+          - " (a kind of value, such as a number or text) for a column of a list, wrong values get a "
+          - span:
+              text: red mark
+              style: keyword
+          - .
+        figure:
+          asset: figure_chapter_21_2
+          alt: "Set types for a list to catch wrong values: Put one item in the table → Set the types from it → Red marks on wrong values"
+          caption: Set types for a list to catch wrong values
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: '"item" is text and "count" is a number. Put in one item, and the editor works out the types from it.'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: Can one item of a list hold both a name and a count?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: sprite.list
+        text: It can. In "Properties" of "Function practice", press "Add a new sprite variable", choose "List" and name it "shopping note". Tick the box to the left of the name, and it appears in the variable list. On its row, press the table icon (Edit in a tab).
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: fill
+        text: Press "Add row", type {"item":"apple","count":3} in the cell and press Enter. The table then gets the columns "item" and "count".
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        text: Open "Declared type" at the bottom of the table and press "Declare the guessed type…". Check that "item" is Text and "count" is Number, then press "Make the declaration".
+        figure:
+          asset: result_chapter_21_2_entry
+          alt: '"Declared type" below the table shows Text for "item" and Number for "count". The "Make the declaration" button is outlined in red.'
+          caption: Setting the types of "shopping note"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: try
+        text: 'I added a row, and the count was 0 from the start. When I typed "lots" there, it stopped me: "Not a number"!'
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: mark
+        text: If you change the menu on the right to "Text" and press Enter, the value goes in. But it gets a red mark, which tells you that it does not fit.
+        figure:
+          asset: result_chapter_21_2_mark
+          alt: In the second row of the "shopping note" table, the "count" of "milk" is "lots", and the cell has a red mark.
+          caption: A red mark on the value that does not fit
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        text: The mark only tells you; it does not stop the project. Also, a project with the declaration block does not open in Scratch, so leave it out of projects you use there.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        text: So if I decide "numbers only" first, mistakes show up in red. I changed the milk to 2. ...Though I did want lots.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_21_2_mark:
+    kind: image
+    file: figures/results/chapter_21_2-mark.svg
+    delivery: embedded
+  result_chapter_21_2_entry:
+    kind: image
+    file: figures/results/chapter_21_2-entry.svg
+    delivery: embedded
+  figure_chapter_21_2:
+    kind: image
+    file: figures/chapter-21-2.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

@@ -1,0 +1,412 @@
+{
+  "version": 1,
+  "id": "chapter_21_2",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Set types for a list to catch wrong values",
+  "summary": "Decide the kind of value for each column of a list, and find the values that do not fit by their red marks.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "The number of milks on my shopping list says \"lots\". I can't add that up!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Do you want to decide that the count column takes only numbers?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. I want to notice right away when I make a mistake.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "If you set a type (a kind of value, such as a number or text) for a column of a list, wrong values get a red mark.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "If you set a ",
+            {
+              "span": {
+                "text": "type",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " (a kind of value, such as a number or text) for a column of a list, wrong values get a ",
+            {
+              "span": {
+                "text": "red mark",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ],
+          "figure": {
+            "asset": "figure_chapter_21_2",
+            "alt": "Set types for a list to catch wrong values: Put one item in the table → Set the types from it → Red marks on wrong values",
+            "caption": "Set types for a list to catch wrong values",
+            "src": "assets/figure_chapter_21_2.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "\"item\" is text and \"count\" is a number. Put in one item, and the editor works out the types from it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Can one item of a list hold both a name and a count?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "It can. In \"Properties\" of \"Function practice\", press \"Add a new sprite variable\", choose \"List\" and name it \"shopping note\". Tick the box to the left of the name, and it appears in the variable list. On its row, press the table icon (Edit in a tab).",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "sprite.list",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "fill",
+          "actor": "pura",
+          "text": "Press \"Add row\", type {\"item\":\"apple\",\"count\":3} in the cell and press Enter. The table then gets the columns \"item\" and \"count\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Edit a list as a table or a tree",
+              "url": "../../features/sprites/index.en.html#list-table"
+            }
+          ]
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Open \"Declared type\" at the bottom of the table and press \"Declare the guessed type…\". Check that \"item\" is Text and \"count\" is Number, then press \"Make the declaration\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Declare the types of list items",
+              "url": "../../features/sprites/index.en.html#list-schema"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_21_2_entry",
+            "alt": "\"Declared type\" below the table shows Text for \"item\" and Number for \"count\". The \"Make the declaration\" button is outlined in red.",
+            "caption": "Setting the types of \"shopping note\"",
+            "src": "assets/result_chapter_21_2_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I added a row, and the count was 0 from the start. When I typed \"lots\" there, it stopped me: \"Not a number\"!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "mark",
+          "actor": "pura",
+          "text": "If you change the menu on the right to \"Text\" and press Enter, the value goes in. But it gets a red mark, which tells you that it does not fit.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "figure": {
+            "asset": "result_chapter_21_2_mark",
+            "alt": "In the second row of the \"shopping note\" table, the \"count\" of \"milk\" is \"lots\", and the cell has a red mark.",
+            "caption": "A red mark on the value that does not fit",
+            "src": "assets/result_chapter_21_2_mark.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "The mark only tells you; it does not stop the project. Also, a project with the declaration block does not open in Scratch, so leave it out of projects you use there.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So if I decide \"numbers only\" first, mistakes show up in red. I changed the milk to 2. ...Though I did want lots.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Declare the types of list items",
+              "url": "../../features/sprites/index.en.html#list-schema"
+            },
+            {
+              "label": "Choose a cell value from a menu",
+              "url": "../../features/sprites/index.en.html#list-choices"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Set types for a list to catch wrong values",
+      "description": "Decide the kind of value for each column of a list, and find the values that do not fit by their red marks.",
+      "src": "assets/diagram-chapter_21_2-0.gif",
+      "captions": [
+        "Put one item in the table",
+        "Set a type for each column",
+        "Wrong values get a red mark"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Type",
+      "description": "It is a kind of value. A number column takes only numbers.",
+      "src": "assets/diagram-chapter_21_2-1.gif",
+      "captions": [
+        "What is a type?",
+        "It is a kind of value",
+        "A number column takes only numbers"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Set types for a list to catch wrong values: what to do",
+      "description": "Add one item with \"Add row\" → Press \"Declare the guessed type…\" → Look for red marks on wrong values",
+      "src": "assets/diagram-chapter_21_2-2.gif",
+      "captions": [
+        "Add one item with \"Add row\"",
+        "Press \"Declare the guessed type…\"",
+        "Look for red marks on wrong values"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Does a mark stop the project?",
+      "description": "The project still runs. Look at the mark and fix the value.",
+      "src": "assets/diagram-chapter_21_2-3.gif",
+      "captions": [
+        "Does a mark stop the project?",
+        "The project still runs",
+        "Look at the mark and fix the value"
+      ]
+    }
+  ]
+}

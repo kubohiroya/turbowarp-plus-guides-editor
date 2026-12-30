@@ -1,0 +1,377 @@
+{
+  "version": 1,
+  "id": "chapter_41_2",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Record your steps to show them",
+  "summary": "Record a part of the editor screen as a video or an animated GIF, and save it.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "A friend asked how I make more stars, but it gets so long when I write it down.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Do you want to show how you move the blocks, just as you do it?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. But I don't want to show the rest of my screen.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "In the editor, you can record just the area inside a frame as a video or an animated GIF.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "In the editor, you can record just the area inside a frame as a ",
+            {
+              "span": {
+                "text": "video",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " or an ",
+            {
+              "span": {
+                "text": "animated GIF",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            "."
+          ],
+          "figure": {
+            "asset": "figure_chapter_41_2",
+            "alt": "Record your steps to show them: Choose the area to record → Record while you work → Watch it and save",
+            "caption": "Record your steps to show them",
+            "src": "assets/figure_chapter_41_2.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "An animated GIF is good for short steps that repeat. A video is good for longer explanations, or with sound. A GIF can be up to 60 seconds and a video up to 10 minutes.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Where is the button to record?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Use Chrome or Edge on a computer. First, try once the steps you want to show.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": "code.workspace",
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Choose 🎥 (Record) on the right of the menu bar → \"Record part of the screen\". Set \"Area to record\" to \"Code\", and choose \"Animated GIF\" in \"Save as\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Record part of the screen as a video or animated GIF",
+              "url": "../../features/stage/index.en.html#screen-recording"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_41_2_entry",
+            "alt": "\"Area to record\" offers \"Stage\", \"Code\" and \"Whole page\", and \"Animated GIF\" is chosen under \"Save as\". The \"Start recording\" button below is outlined in red.",
+            "caption": "The settings of \"Record part of the screen\"",
+            "src": "assets/result_chapter_41_2_entry.svg"
+          }
+        },
+        {
+          "id": "try",
+          "actor": "moko",
+          "text": "I pressed \"Start recording\", and the browser asked what to share. I chose \"This tab\" and allowed it, moved one block, and... stop!",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "Watch it before you save it. Is there a name or an e-mail address in the frame? If it did not go well, press \"Record again\". The recording is made on your computer and is not sent anywhere.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "stage",
+          "actor": "pura",
+          "text": "If you only need the project running, you can also use \"Record stage\" in the 🎥 menu.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "So I record only the part I want to show, and watch it before I share it. That it took me three tries is a secret.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Record part of the screen as a video or animated GIF",
+              "url": "../../features/stage/index.en.html#screen-recording"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Record your steps to show them",
+      "description": "Record a part of the editor screen as a video or an animated GIF, and save it.",
+      "src": "assets/diagram-chapter_41_2-0.gif",
+      "captions": [
+        "Put a frame around the area",
+        "Record while you work",
+        "Watch it, then save it"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Animated GIF",
+      "description": "A picture that repeats a short motion. Up to 60 seconds, with no sound.",
+      "src": "assets/diagram-chapter_41_2-1.gif",
+      "captions": [
+        "What is an animated GIF?",
+        "A picture that repeats a short motion",
+        "Up to 60 seconds, with no sound"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Record your steps to show them: what to do",
+      "description": "Choose \"Record part of the screen\" → Choose the area and the format → Press \"Start recording\"",
+      "src": "assets/diagram-chapter_41_2-2.gif",
+      "captions": [
+        "Choose \"Record part of the screen\"",
+        "Choose the area and the format",
+        "Press \"Start recording\""
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Is the recording sent anywhere?",
+      "description": "It is made only on your computer. Check that no names are in it.",
+      "src": "assets/diagram-chapter_41_2-3.gif",
+      "captions": [
+        "Is the recording sent anywhere?",
+        "It is made only on your computer",
+        "Check that no names are in it"
+      ]
+    }
+  ]
+}

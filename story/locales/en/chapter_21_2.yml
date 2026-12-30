@@ -1,0 +1,82 @@
+# 「リストに型を決めて入れ間違いを見つける」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: リストに型を決めて入れ間違いを見つける
+  en: "Set types for a list to catch wrong values"
+- ja: リストの列ごとに値の種類を決め、合わない値を赤い印で見つけます。
+  en: "Decide the kind of value for each column of a list, and find the values that do not fit by their red marks."
+- ja: リストの項目の型を宣言する
+  en: "Declare the types of list items"
+- ja: リストを表やツリーで編集する
+  en: "Edit a list as a table or a tree"
+- ja: セルの値を選択肢から選ぶ
+  en: "Choose a cell value from a menu"
+lines:
+  want:
+    ja: '買い物リストの牛乳の個数が「たくさん」になってる。これじゃ合計できないよ。'
+    en: 'The number of milks on my shopping list says "lots". I can''t add that up!'
+  clarify:
+    ja: '個数の列には数だけを入れる、と決めておきたい？'
+    en: 'Do you want to decide that the count column takes only numbers?'
+  answer:
+    ja: 'うん。まちがえたら、すぐ気づけるようにしたい。'
+    en: 'Yes. I want to notice right away when I make a mistake.'
+  capability:
+    ja: 'リストの列に型（数や文字列などの、値の種類）を決めると、合わない値に赤い印が付くよ。'
+    en:
+    - 'If you set a '
+    - span:
+        text: 'type'
+        style: keyword
+    - ' (a kind of value, such as a number or text) for a column of a list, wrong values get a '
+    - span:
+        text: 'red mark'
+        style: keyword
+    - '.'
+    figure:
+      alt:
+        ja: 'リストに型を決めて入れ間違いを見つける：表に1項目を入れる → 中身から型を決める → 合わない値に赤い印'
+        en: 'Set types for a list to catch wrong values: Put one item in the table → Set the types from it → Red marks on wrong values'
+      caption:
+        ja: 'リストに型を決めて入れ間違いを見つける'
+        en: 'Set types for a list to catch wrong values'
+  example:
+    ja: '「品物」は文字列、「個数」は数。1つ入れておけば、中身から型を考えてくれるよ。'
+    en: '"item" is text and "count" is a number. Put in one item, and the editor works out the types from it.'
+  how:
+    ja: '名前と個数の2つを、リストの1項目に入れられるの？'
+    en: 'Can one item of a list hold both a name and a count?'
+  prepare:
+    ja: '入れられるよ。「関数練習」の「プロパティ」で「新しいスプライト変数を追加」を押し、「リスト」を選んで「買い物メモ」という名前で作ろう。名前の左のチェックを入れたら「変数一覧」に出るから、「タブで編集」を押してね。'
+    en: 'It can. In "Properties" of "Function practice", press "Add a new sprite variable", choose "List" and name it "shopping note". Tick the box to the left of the name, and it appears in the variable list. On its row, press the table icon (Edit in a tab).'
+  fill:
+    ja: '「行を追加」を押して、セルに {"品物":"りんご","個数":3} と書いてEnterキー。すると表に「品物」と「個数」の列ができるよ。'
+    en: 'Press "Add row", type {"item":"apple","count":3} in the cell and press Enter. The table then gets the columns "item" and "count".'
+  entry:
+    ja: '表の下の「型の宣言」を開いて、「推定した型で宣言する…」を押そう。「品物」が文字列、「個数」が数値になっているのを確かめたら「宣言を作る」。'
+    en: 'Open "Declared type" at the bottom of the table and press "Declare the guessed type…". Check that "item" is Text and "count" is Number, then press "Make the declaration".'
+    figure:
+      alt:
+        ja: '表の下の「型の宣言」に、「品物」は文字列、「個数」は数値と出ている。「宣言を作る」のボタンが赤い枠で囲まれている。'
+        en: '"Declared type" below the table shows Text for "item" and Number for "count". The "Make the declaration" button is outlined in red.'
+      caption:
+        ja: '「買い物メモ」の型を決める画面'
+        en: 'Setting the types of "shopping note"'
+  try:
+    ja: '行を足したら、個数は初めから0だ。そこに「たくさん」と書くと、「数値として読めません」って止められた！'
+    en: 'I added a row, and the count was 0 from the start. When I typed "lots" there, it stopped me: "Not a number"!'
+  mark:
+    ja: '右のメニューを「文字列」に変えてEnterキーを押すと、入れることはできる。でも、合わない値だと分かる赤い印が付くよ。'
+    en: 'If you change the menu on the right to "Text" and press Enter, the value goes in. But it gets a red mark, which tells you that it does not fit.'
+    figure:
+      alt:
+        ja: '「買い物メモ」の表の2行目で、「牛乳」の「個数」に「たくさん」と入り、セルに赤い印が付いている。'
+        en: 'In the second row of the "shopping note" table, the "count" of "milk" is "lots", and the cell has a red mark.'
+      caption:
+        ja: '合わない値に、赤い印が付いたところ'
+        en: 'A red mark on the value that does not fit'
+  check:
+    ja: '印は知らせるだけで、作品の動きは止めないよ。それから、宣言のブロックを置いた作品はScratchでは開けないから、Scratchでも使う作品には置かないでね。'
+    en: 'The mark only tells you; it does not stop the project. Also, a project with the declaration block does not open in Scratch, so leave it out of projects you use there.'
+  review:
+    ja: '先に「ここは数だけ」と決めておくと、まちがいが赤く光るんだね。牛乳は2本に直したよ。……「たくさん」飲みたかったけど。'
+    en: 'So if I decide "numbers only" first, mistakes show up in red. I changed the milk to 2. ...Though I did want lots.'
