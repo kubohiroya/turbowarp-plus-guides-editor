@@ -52,6 +52,8 @@
 <li class="subsection"><a href="#delete-unused">Remove unattached blocks and unused variables</a></li>
 <li><a href="#data-inspector">2.10 Trace an array in the Data Structure Inspector</a></li>
 <li><a href="#panel-menu">2.11 Choose where panels appear</a></li>
+<li><a href="#problems">2.12 List the errors and warnings of a project</a></li>
+<li><a href="#server-program">2.13 Run the replies you made with blocks on a server</a></li>
 </ol>
 </nav>
 
@@ -241,13 +243,13 @@
 </section>
 <section id="panel-menu">
 <h2>2.11 Choose where panels appear</h2>
-<p>The “Panels” menu on the menu bar sets where each of these ten views appears.</p>
+<p>The “Panels” menu on the menu bar sets where each of these twelve views appears.</p>
 <ul>
 <li>“<a href="../stage/index.en.html#stage-open">Run view</a>”: you cannot move it while it is full screen.</li>
 <li>“<a href="../sprites/index.en.html#variable-panel">Variable list</a>”: the values of the variables and lists you choose.</li>
 <li>“<a href="#debugger">Debugger</a>”: if it is off, choosing a place turns it on, and it stays on the next time you open the editor.</li>
-<li>“Errors and warnings”: lists the errors and warnings of the whole project. Press a row to go to its block.</li>
-<li>“Server program”: turns scripts that answer HTTP requests into a program that runs on a server.</li>
+<li>“<a href="#problems">Errors and warnings</a>”: lists the errors and warnings of the whole project. Press a row to go to its block.</li>
+<li>“<a href="#server-program">Server program</a>”: turns scripts that answer HTTP requests into a program that runs on a server.</li>
 <li>“<a href="#data-inspector">Data Structure Inspector</a>”: traces the changes to an array.</li>
 <li>“<a href="../sprites/index.en.html#sprite-drawer">Sprite list</a>”, “Project folder”, “Git history” and “AI agents”: usually in the left drawer.</li>
 <li>“<a href="../blocks/index.en.html#palette-groups">Block palette editor</a>”: makes your own palette.</li>
@@ -256,6 +258,50 @@
 <p>Choose “Show in the drawer”, “Show in a tab” or “Show in a separate window”. To close the view, choose “Do not show”. A check mark shows the current place.</p>
 <p>When you close the tab of the sprite list, project folder, Git history or AI agents, the view returns to the left drawer. It also returns there when you reopen the editor.</p>
 <figure class="guide-detail"><a href="../images/en/panel-menu.png"><img src="../images/en/panel-menu.png" width="700" height="505" alt="The Panels menu with Debugger open, listing the drawer, a tab, a separate window and Do not show." loading="lazy"></a><figcaption>“Panels” → “Debugger”.</figcaption></figure>
+</section>
+<section id="problems">
+<h2>2.12 List the errors and warnings of a project</h2>
+<p>“Errors and warnings” gathers the blocks that need attention from the Stage and every sprite.</p>
+<ol>
+<li>Open “Panels” → “Errors and warnings” and choose where to show it.</li>
+<li>Press an item in the list. The code area moves to its block, and yellow bands show where it is.</li>
+<li>Read the reason below the name and correct the block. The item then leaves the list.</li>
+</ol>
+<figure><a href="../images/en/problems-panel.png"><img src="../images/en/problems-panel.png" width="1440" height="1000" alt="The tab on the right shows Errors 1, Warnings 1 and two items under Cat. The first, pick random 1 to 10, is selected, and yellow bands mark that block in the code on the left." loading="lazy"></a><figcaption>After pressing “pick random 1 to 10” in the list.</figcaption></figure>
+<ul>
+<li><strong>Errors</strong> have “!” in a red circle. There are three kinds:<ul><li><a href="../sprites/index.en.html#compute-marks">blocks that cannot be converted for computing</a></li><li><a href="../save/index.en.html#environment-marks">blocks that cannot be used in standard TurboWarp and other places</a>, only while you have them marked</li><li>scripts that could not be converted to run fast when you ran the project. They still work, but more slowly.</li></ul></li>
+<li><strong>Warnings</strong> have “!” in a white circle. They are not always mistakes, so read the reason and decide. In the figure, “change x by 1” changes a variable with the same name as an argument of the function.</li>
+<li><strong>Choosing the kinds</strong>: press “Errors” or “Warnings” at the top to hide that kind. Press it again to bring it back.</li>
+</ul>
+<p>Extensions that fail to load are not listed here. See the <a href="../open/index.en.html#project-diagnostics">project diagnostics</a>.</p>
+</section>
+<section id="server-program">
+<h2>2.13 Run the replies you made with blocks on a server</h2>
+<p>With the “TurboWarp-HTTP-Server” extension, blocks can answer requests from web browsers and other programs. “Server program” converts those scripts for Cloudflare Workers, a service that runs your programs on the internet.</p>
+<h3>Convert</h3>
+<ol>
+<li>Make a script that starts with “when HTTP … is requested” and replies with a block such as “respond with text …”.</li>
+<li>Open “Panels” → “Server program” and choose where to show it.</li>
+<li>Enter the “Name of the application” in lowercase letters, digits and hyphens, and press “Convert”.</li>
+<li>If something is listed under “To correct”, press “Show the block”, correct the block and press “Convert” again.</li>
+<li>When you see “The project was converted.”, press “Save as ZIP”.</li>
+</ol>
+<figure><a href="../images/en/server-program-problem.png"><img src="../images/en/server-program-problem.png" width="1440" height="900" alt="The tab on the right says that 1 problem prevents the conversion, because the looks_say block does not run on a server. Yellow bands mark the say Hello! block in the code on the left." loading="lazy"></a><figcaption>After pressing “Show the block”. A server has no screen, so “say” cannot be used.</figcaption></figure>
+<figure><a href="../images/en/server-program.png"><img src="../images/en/server-program.png" width="1440" height="900" alt="After the say block was removed. The right side shows The project was converted, the content of a generated file, the Save as ZIP button and the command for publishing." loading="lazy"></a><figcaption>Converted after removing “say”.</figcaption></figure>
+<p>The conversion runs in your browser. The project is not sent anywhere, and nothing is published from this view. If you change the project afterwards, convert it again. The values of variables are not kept for the next request. Save the values you want to keep with the blocks of the “TurboWarp-KVS” extension.</p>
+<h3>Publish</h3>
+<p>You need a Cloudflare account and Node.js 24 or later on your computer. Node.js runs JavaScript outside a browser; get it from <a href="https://nodejs.org/">its website</a>.</p>
+<ol>
+<li>Unpack the ZIP and open a terminal in that place.</li>
+<li>Run the command shown at the bottom of the view. For the name <code>hello-app</code> it is <code>npx @kubohiroya/turbowarp-http-server deploy --directory hello-app</code>.</li>
+<li>If you see “Wrangler is not signed in to Cloudflare.”, go to the <code>hello-app</code> folder and sign in with <code>npx wrangler login</code>. Then go back and run the command of step 2 again.</li>
+<li>The command shows the account and what it will create. Check them before you continue.</li>
+</ol>
+<ul>
+<li><strong>After publishing</strong>: anyone who knows the address can use it. Cloudflare may charge for it, depending on your plan.</li>
+<li><strong>Publishing again after a change</strong>: convert with the same name and add <code>--update</code> to the end of the command. It replaces the earlier one.</li>
+<li><strong>Names</strong>: give each project its own name. With the same name, one project can replace another.</li>
+</ul>
 </section>
 <nav class="pager" aria-label="Previous and next pages">
 <a class="prev" href="../open/index.en.html"><small>Previous</small>1. Open projects and prepare extensions</a>

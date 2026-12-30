@@ -1,6 +1,6 @@
 {
   "summary": {
-    "sections": 180,
+    "sections": 182,
     "introduction": 75,
     "specialists": 17,
     "specialistUnits": 161,
@@ -10,11 +10,11 @@
     "integrations": 30,
     "addons": 81,
     "extensions": 50,
-    "images": 203,
+    "images": 209,
     "currentImages": 10,
     "comparedImages": 182,
     "externalImages": 1,
-    "reviewImages": 10,
+    "reviewImages": 16,
     "unknownImages": 0,
     "build": {
       "app": "4.0.135",
@@ -23,6 +23,10 @@
     "warnings": [
       "実装候補なし open/#no-blocks",
       "節への直接参照なし open/#no-blocks",
+      "実装候補なし screen/#problems",
+      "節への直接参照なし screen/#problems",
+      "実装候補なし screen/#server-program",
+      "節への直接参照なし screen/#server-program",
       "実装候補なし sprites/#recursion",
       "節への直接参照なし sprites/#recursion",
       "実装候補なし sprites/#array-functions",
@@ -2941,6 +2945,32 @@
       "connections": [
         "renderPanelMenu"
       ]
+    },
+    {
+      "key": "screen/#problems",
+      "ja": "2.12 作品のエラーと警告を一覧で見る",
+      "en": "2.12 List the errors and warnings of a project",
+      "images": [
+        "en/problems-panel.png",
+        "problems-panel.png"
+      ],
+      "lessons": [],
+      "evidence": [],
+      "connections": []
+    },
+    {
+      "key": "screen/#server-program",
+      "ja": "2.13 ブロックで作った返事をサーバーで動かす",
+      "en": "2.13 Run the replies you made with blocks on a server",
+      "images": [
+        "en/server-program-problem.png",
+        "en/server-program.png",
+        "server-program-problem.png",
+        "server-program.png"
+      ],
+      "lessons": [],
+      "evidence": [],
+      "connections": []
     },
     {
       "key": "sprites/#sprite-drawer",
@@ -9002,6 +9032,12 @@
       "status": "compared"
     },
     {
+      "file": "en/problems-panel.png",
+      "sha256": "dd7525ab63fa5dd6c23d6931b5ce8db80adb31f224336a343d464a1aa3bbed6c",
+      "revision": "3ec127d66f8237bacbce210c7bd0e03911270e47",
+      "status": "review"
+    },
+    {
       "file": "en/project-data-dialog.png",
       "sha256": "2412d906c67aa77255d240a8c83aeb7b2ee9e000c7d7ce1001fa501862646002",
       "revision": "29ea6b05ae04d07e9a4cab2128eeba11d3cd7044",
@@ -9084,6 +9120,18 @@
       "sha256": "2546f748f4bf0414a70a24b3d0690a495ca92f8a9f84cc0a3c2d76972de6573a",
       "revision": "29ea6b05ae04d07e9a4cab2128eeba11d3cd7044",
       "status": "compared"
+    },
+    {
+      "file": "en/server-program-problem.png",
+      "sha256": "b7b3328f5b2879953afe4a413217af53613a051ff1f31e8019e3df1f5f9c7440",
+      "revision": "3ec127d66f8237bacbce210c7bd0e03911270e47",
+      "status": "review"
+    },
+    {
+      "file": "en/server-program.png",
+      "sha256": "ab8e6581db04aa0d8dc665e28766e8e251409b7b1d64f02dedf93e99e4d8fe84",
+      "revision": "3ec127d66f8237bacbce210c7bd0e03911270e47",
+      "status": "review"
     },
     {
       "file": "en/sprite-context-menu.png",
@@ -9388,6 +9436,12 @@
       "status": "compared"
     },
     {
+      "file": "problems-panel.png",
+      "sha256": "4a9a1a17302b501d1487eae0576fe71bcab68c6b1ecb3116e93c7214468cc975",
+      "revision": "3ec127d66f8237bacbce210c7bd0e03911270e47",
+      "status": "review"
+    },
+    {
       "file": "project-data-dialog.png",
       "sha256": "0449c5bc96d3c1589738452fa46b0aaf06569c2e93d7924fd7d6a27a1bfd659c",
       "revision": "29ea6b05ae04d07e9a4cab2128eeba11d3cd7044",
@@ -9470,6 +9524,18 @@
       "sha256": "25cd3358c81c7d571a038f3f6f3e12ab0543589fee2738e4798206c1b453efc6",
       "revision": "29ea6b05ae04d07e9a4cab2128eeba11d3cd7044",
       "status": "compared"
+    },
+    {
+      "file": "server-program-problem.png",
+      "sha256": "b63c5decee42201aa1b842f342e839888855ce8b9262130b115595f5a261ef2b",
+      "revision": "3ec127d66f8237bacbce210c7bd0e03911270e47",
+      "status": "review"
+    },
+    {
+      "file": "server-program.png",
+      "sha256": "bc56619aec22690899359209fb32c094d6180958a79349ae51980d4783f396dd",
+      "revision": "3ec127d66f8237bacbce210c7bd0e03911270e47",
+      "status": "review"
     },
     {
       "file": "sprite-context-menu.png",

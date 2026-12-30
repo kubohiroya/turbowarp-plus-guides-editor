@@ -15,7 +15,8 @@ import * as forms from './forms.mjs';
 import * as variables from './variables.mjs';
 import * as clips from './clips.mjs';
 import * as extensions from './extensions.mjs';
-const groups=[basics,menus,folder,connected,pair,tutorial,palette,forms,variables,clips,extensions],args=process.argv.slice(2),all=groups.flatMap(g=>g.scenes);
+import * as panels from './panels.mjs';
+const groups=[basics,menus,folder,connected,pair,tutorial,palette,forms,variables,clips,extensions,panels],args=process.argv.slice(2),all=groups.flatMap(g=>g.scenes);
 if(args.includes('--list')){console.log(all.join('\n'));process.exit()}
 const unknown=args.filter(a=>!all.includes(a));if(unknown.length)throw Error('場面がない: '+unknown.join(', '));
 const langs=(process.env.LANGS||'ja,en').split(',');
