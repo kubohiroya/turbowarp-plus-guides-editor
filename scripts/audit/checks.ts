@@ -82,8 +82,10 @@ export function checkIndexes(html: string, sources: any, file: string) {
     same(rows.length, sources.catalog.extensions.length, 'catalog size');
     for (const [, id, row] of rows) {
         const entry = sources.catalog.extensions.find(item => item.id === id);
+        const repo = entry?.repository.split('/').pop();
         if (!entry || !row.includes('<code>' + id + '</code> · ' + entry.version + '</small>') ||
-            !row.includes('https://kubohiroya.github.io/' + entry.repository.split('/').pop() + '/'))
+            // 専用ページがまだない拡張は、カタログのページの該当箇所につなぐ。
+            !['"https://kubohiroya.github.io/' + repo + '/', '"https://kubohiroya.github.io/turbowarp-plus-packages/extensions.html#package-' + repo + '"'].some(url => row.includes(url)))
             throw new Error('Stale catalog entry: ' + file + ' ' + id);
     }
 }

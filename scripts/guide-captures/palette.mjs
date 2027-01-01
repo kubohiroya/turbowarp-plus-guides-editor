@@ -7,6 +7,7 @@ export const capture=(wanted,langs)=>run(wanted,langs,(b,l)=>{const s=X[l],W=(p,
  async 'palette-popout'(){const c=await context(b,l),p=await open(c,l);await ready(p);await shown(p,s.panel).first().click();await W(p,500);await shown(p,s.editor).last().click();await W(p,600);
   const [w]=await Promise.all([c.waitForEvent('page'),shown(p,s.window).last().click()]);await w.setViewportSize({width:795,height:710});await W(w,3500);await w.locator('[data-group-id=motion]:visible,[title="'+s.groups[0]+'"]:visible,[aria-label="'+s.groups[0]+'"]:visible').last().click();await W(w,1500);await w.mouse.move(700,690);await W(w,500);await shot(w,l,'palette-popout');await c.close()},
 // 自分のパレットを足し、4つのグループをドラッグして、右のパレットで制御を開く。
+ async 'palette-menu'(){const c=await context(b,l),p=await open(c,l);await ready(p);await p.locator('.tw-palette-menu-button:visible').first().click();await W(p,600);await shown(p,l==='ja'?'ブロックパレットを切り替える':'Switch the block palette').last().hover();await W(p,800);await shot(p,l,'palette-menu',{clip:{x:780,y:55,width:660,height:570}});await c.close()},
  async 'block-palette-editor'(){const c=await context(b,l),p=await open(c,l);await ready(p);await p.locator('.tw-palette-menu-button:visible').first().click();await W(p,600);await shown(p,s.edit).last().click();await W(p,1500);
   await p.locator('.tw-bpe-add-tab:visible').first().click();await W(p);
   const list=p.locator('.tw-bpe-tab-content:visible .tw-bpe-layout');
@@ -16,4 +17,4 @@ export const capture=(wanted,langs)=>run(wanted,langs,(b,l)=>{const s=X[l],W=(p,
 // 「動き」の小窓で「もし」を検索する。
  async 'palette-search'(){const c=await context(b,l),p=await open(c,l);await ready(p);await shown(p,s.groups[0]).first().click();await W(p,1500);const q=p.getByPlaceholder(s.search).filter({visible:true}).last();await q.fill(s.word);await W(p,1500);await shot(p,l,'palette-search',{clip:{x:100,y:50,width:660,height:555}});await c.close()},
 }},2);
-export const scenes=['palette-popout','block-palette-editor','palette-search'];
+export const scenes=['palette-popout','palette-menu','block-palette-editor','palette-search'];

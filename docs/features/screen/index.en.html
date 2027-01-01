@@ -243,7 +243,7 @@
 </section>
 <section id="panel-menu">
 <h2>2.11 Choose where panels appear</h2>
-<p>The “Panels” menu on the menu bar sets where each of these twelve views appears.</p>
+<p>The “Panels” menu on the menu bar sets where each of these fourteen views appears.</p>
 <ul>
 <li>“<a href="../stage/index.en.html#stage-open">Run view</a>”: you cannot move it while it is full screen.</li>
 <li>“<a href="../sprites/index.en.html#variable-panel">Variable list</a>”: the values of the variables and lists you choose.</li>
@@ -254,10 +254,12 @@
 <li>“<a href="../sprites/index.en.html#sprite-drawer">Sprite list</a>”, “Project folder”, “Git history” and “AI agents”: usually in the left drawer.</li>
 <li>“<a href="../blocks/index.en.html#palette-groups">Block palette editor</a>”: makes your own palette.</li>
 <li>“<a href="../pair/index.en.html#start">Pair programming</a>”: swap roles and record the work. It needs a project folder under Git.</li>
+<li>“Make together with a friend”: two people in the same room connect their devices by showing each other QR codes, and make one project together.</li>
+<li>“Chat”: talk with people in other places, in a room they enter with an invitation link. The project itself is not shared.</li>
 </ul>
 <p>Choose “Show in the drawer”, “Show in a tab” or “Show in a separate window”. To close the view, choose “Do not show”. A check mark shows the current place.</p>
 <p>When you close the tab of the sprite list, project folder, Git history or AI agents, the view returns to the left drawer. It also returns there when you reopen the editor.</p>
-<figure class="guide-detail"><a href="../images/en/panel-menu.png"><img src="../images/en/panel-menu.png" width="700" height="505" alt="The Panels menu with Debugger open, listing the drawer, a tab, a separate window and Do not show." loading="lazy"></a><figcaption>“Panels” → “Debugger”.</figcaption></figure>
+<figure class="guide-detail"><a href="../images/en/panel-menu.png"><img src="../images/en/panel-menu.png" width="700" height="550" alt="The Panels menu with Debugger open, listing the drawer, a tab, a separate window and Do not show." loading="lazy"></a><figcaption>“Panels” → “Debugger”.</figcaption></figure>
 </section>
 <section id="problems">
 <h2>2.12 List the errors and warnings of a project</h2>
@@ -287,10 +289,22 @@
 <li>When you see “The project was converted.”, press “Save as ZIP”.</li>
 </ol>
 <figure><a href="../images/en/server-program-problem.png"><img src="../images/en/server-program-problem.png" width="1440" height="900" alt="The tab on the right says that 1 problem prevents the conversion, because the looks_say block does not run on a server. Yellow bands mark the say Hello! block in the code on the left." loading="lazy"></a><figcaption>After pressing “Show the block”. A server has no screen, so “say” cannot be used.</figcaption></figure>
-<figure><a href="../images/en/server-program.png"><img src="../images/en/server-program.png" width="1440" height="900" alt="After the say block was removed. The right side shows The project was converted, the content of a generated file, the Save as ZIP button and the command for publishing." loading="lazy"></a><figcaption>Converted after removing “say”.</figcaption></figure>
+<figure><a href="../images/en/server-program.png"><img src="../images/en/server-program.png" width="1440" height="900" alt="After the say block was removed. The right side shows The project was converted, the content of a generated file, the Save as ZIP button and the start of Publish from GitHub." loading="lazy"></a><figcaption>Converted after removing “say”.</figcaption></figure>
 <p>The conversion runs in your browser. The project is not sent anywhere, and nothing is published from this view. If you change the project afterwards, convert it again. The values of variables are not kept for the next request. Save the values you want to keep with the blocks of the “TurboWarp-KVS” extension.</p>
 <h3>Publish</h3>
-<p>You need a Cloudflare account and Node.js 24 or later on your computer. Node.js runs JavaScript outside a browser; get it from <a href="https://nodejs.org/">its website</a>.</p>
+<p>You need a Cloudflare account. There are two ways, and the view shows the steps of both after a conversion.</p>
+<h4>Publish from GitHub</h4>
+<p>Once it is set up, GitHub converts and publishes the project every time you push it. You do not need Node.js.</p>
+<ol>
+<li>Save the project as a project folder at the top of a GitHub repository and push it to the <code>main</code> branch.</li>
+<li>Enter the name of the repository in the “Server program” view.</li>
+<li>Open the API tokens of Cloudflare from the view and create a token from the template “Edit Cloudflare Workers”. Add the account permission “D1: Edit”.</li>
+<li>Open the secrets of the repository from the view and add <code>CLOUDFLARE_API_TOKEN</code> (the token) and <code>CLOUDFLARE_ACCOUNT_ID</code> (the ID of your account). Do not write the token anywhere else, such as in the project or a chat.</li>
+<li>Press “Add the file on GitHub” and add the file shown to the <code>main</code> branch. This starts publishing.</li>
+<li>Open GitHub Actions from the view to see the result. The address is at the end of the “Publish” step.</li>
+</ol>
+<h4>Publish from your computer</h4>
+<p>This way uses Node.js 24 or later on your computer. Node.js runs JavaScript outside a browser; get it from <a href="https://nodejs.org/">its website</a>.</p>
 <ol>
 <li>Unpack the ZIP and open a terminal in that place.</li>
 <li>Run the command shown at the bottom of the view. For the name <code>hello-app</code> it is <code>npx @kubohiroya/turbowarp-http-server deploy --directory hello-app</code>.</li>
@@ -299,8 +313,9 @@
 </ol>
 <ul>
 <li><strong>After publishing</strong>: anyone who knows the address can use it. Cloudflare may charge for it, depending on your plan.</li>
-<li><strong>Publishing again after a change</strong>: convert with the same name and add <code>--update</code> to the end of the command. It replaces the earlier one.</li>
-<li><strong>Names</strong>: give each project its own name. With the same name, one project can replace another.</li>
+<li><strong>Publishing again after a change</strong>: from GitHub, push the project and it is replaced. From your computer, convert with the same name and add <code>--update</code> to the end of the command.</li>
+<li><strong>Names</strong>: give each project its own name. With the same name, one project can replace another. Publishing from GitHub does not ask before it replaces one.</li>
+<li><strong>Applications that check a sign-in</strong>: publish the first time from your computer, passing the settings with <code>--secrets-file</code>.</li>
 </ul>
 </section>
 <nav class="pager" aria-label="Previous and next pages">

@@ -42,7 +42,9 @@
 <li class="subsection"><a href="#agent">Ask a coding agent to run Git and GitHub operations</a></li>
 <li><a href="#issue">12.3 Write tasks as issues</a></li>
 <li><a href="#branch">12.4 Create a working branch</a></li>
+<li class="subsection"><a href="#rename-branch">Rename a branch</a></li>
 <li class="subsection"><a href="#delete-branch">Delete a branch you no longer need</a></li>
+<li class="subsection"><a href="#delete-remote-branch">Delete a branch on GitHub</a></li>
 <li><a href="#edit">12.5 Edit and save the project</a></li>
 <li><a href="#commit">12.6 Review changes and commit locally</a></li>
 <li class="subsection"><a href="#partial-commit">Commit only part of the project changes</a></li>
@@ -147,14 +149,19 @@
 <p>Before you create a branch, bring your local <code>main</code> up to date with GitHub (pull in <a href="#push">12.7</a>). Then create a branch in the editor.</p>
 <ol><li>Choose "File" → "Open from Another Location" → "Open Folder…" and select the root folder of the repository. The project opens and Git is bound.</li><li>Stop the project, save all edits, and commit the changes you need. You cannot switch branches while there are unsaved edits or uncommitted changes.</li><li>Click the branch button in the menu bar, choose "New Branch…", and in "New branch name" enter a name that shows the issue number and what it is about (for example <code>12-cat-walk</code>). Check "Switch to it" and click "Create Branch".</li></ol>
 <figure>
-<a href="../images/en/git-branch-workspace.png"><img src="../images/en/git-branch-workspace.png" width="1440" height="960" alt="The branch menu marks 12-neko-walk as current and lists main, New Branch and Delete Branch." loading="lazy"></a>
+<a href="../images/en/git-branch-workspace.png"><img src="../images/en/git-branch-workspace.png" width="1440" height="960" alt="The branch menu marks 12-neko-walk as current and lists main, New Branch, Rename Branch and Delete Branch." loading="lazy"></a>
 <figcaption>Clicking the branch name in the menu bar lists the current branch (checked) and the branches you can switch to. Create a branch with "New Branch…".</figcaption>
 </figure>
 <p>To branch off from an earlier commit, choose "⋯" → "Create branch here…" on the commit in "Git history".</p>
 <p>If you created the branch with "Development" → "Create a branch" on a GitHub issue, fetch locally and then open the branch button in the menu bar and choose "Create and switch to" that branch. If you created it with "New branch" in GitHub Desktop or with <code>git switch -c 12-cat-walk</code>, click "Refresh local status" in Local Git. If needed, reopen the same folder with "File" → "Open from Another Location" → "Open Folder…".</p>
+<h3 id="rename-branch">Rename a branch</h3>
+<p>Open the branch button in the menu bar, choose "Rename Branch…", enter the new name and click "Rename". To rename a branch you are not on, use the "⋯" menu of a commit in "Git history". Only the local branch is renamed; the branch on GitHub keeps its name. The dialog shows where your next push will go, so check it first. To go back to the old name, click "Undo" in the notification that appears right after.</p>
 <h3 id="delete-branch">Delete a branch you no longer need</h3>
-<p>Open the branch button in the menu bar, choose "Delete Branch…", and select the branch to delete. You can also delete it from a commit's "⋯" menu in "Git history". Only the local branch is deleted; the branch on GitHub stays. You cannot delete the branch you are on, or a branch used by another working tree added with git worktree.</p>
+<p>Open the branch button in the menu bar, choose "Delete Branch…", and select the branch to delete. You can also delete it from a commit's "⋯" menu in "Git history". Deleting a local branch leaves the branch on GitHub. You cannot delete the branch you are on, or a branch used by another working tree added with git worktree.</p>
 <p>If the branch has commits that are not on the current branch, <code>main</code>, or the branch of the same name on GitHub, the dialog shows how many there are and the latest one. Make sure you do not need them before you click "Delete Anyway". A branch whose commits were combined into one when merged on GitHub is also reported this way. If you delete a branch by mistake, click "Undo" in the notification that appears right after.</p>
+<h3 id="delete-remote-branch">Delete a branch on GitHub</h3>
+<p>While you are connected to GitHub, you can also delete a branch there. Choose it under "Delete Branch…", or choose "Delete (branch name) on GitHub…" in the "⋯" menu of a commit in "Git history". Check the repository and the latest commit, and click "Delete on GitHub".</p>
+<ul><li><strong>Effect on others</strong>: the branch disappears for everyone who uses the repository. A local branch of the same name stays.</li><li><strong>Branches you cannot delete</strong>: the default branch on GitHub, a branch used by an open PR, and a branch that changed on GitHub after you last fetched it.</li><li><strong>If you made a mistake</strong>: click "Undo" in the notification that appears right after. The branch is created on GitHub again at the same commit.</li></ul>
 
 </section>
 
