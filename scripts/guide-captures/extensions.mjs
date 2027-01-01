@@ -10,7 +10,7 @@ export const capture=(wanted,langs)=>run(wanted,langs,(b,l)=>{const s=X[l],W=(p,
  const choice=(p,id)=>p.locator(`.twextsec-choice-row[data-id="${id}"]`);
  return {
 // 一覧から Markdown を選ぶ。追加はしない。
- async 'catalog-current'(){const {c,p}=await library();await choice(p,'kubohiroyamarkdown').locator('input').check();await choice(p,'kubohiroyahtml').scrollIntoViewIfNeeded();await p.getByRole('button',{name:s.next}).scrollIntoViewIfNeeded();await W(p,1500);await p.mouse.move(60,900);await W(p);await shot(p,l,'catalog-current');await c.close()},
+ async 'catalog-current'(){const {c,p}=await library();await choice(p,'kubohiroyamarkdown').locator('input').check();await choice(p,'kubohiroyahtml').scrollIntoViewIfNeeded();await W(p,1500);await p.mouse.move(60,900);await W(p);await shot(p,l,'catalog-current');await c.close()},
 // 既定ではブロックが出ない Document Data で、有効にした版を選ぶ。
  async 'catalog-startup'(){const {c,p}=await library();await choice(p,'kubohiroyadocumentdata').locator('input').check();await p.getByRole('button',{name:s.next}).click();const r=p.locator('.twextsec-row').filter({has:p.getByText('kubohiroyadocumentdata',{exact:true})}).last();await r.waitFor();await r.getByText(s.on,{exact:true}).click();await p.locator('.twextsec-warning-close:visible').click().catch(()=>{});await r.scrollIntoViewIfNeeded();await W(p,1200);await p.mouse.move(60,900);await W(p);await shot(r,l,'catalog-startup');await c.close()},
 // 説明用の拡張を埋め込んだ作品を開き、個別確認モードにする。
