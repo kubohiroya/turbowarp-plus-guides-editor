@@ -243,7 +243,7 @@
 <!-- lesson-block:start --><div class="guide-lesson"><p><a class="guide-lesson-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Fwork%2Fchapter_16_2-4.0.sb3">プラとモコの講座「データ構造の観察で配列の変化を追う」を開いて始める</a> · <a href="../../talk-lessons/index.html#chapter-16-2">会話と解説</a></p><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="../../work/chapter_16_2.k4.yml">DSL台本</a></li><li><a href="../../work/chapter_16_2-4.0.sb3" download>作品を保存</a></li><li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-editor%2Ftalk-lessons%2Fchapter_16_2.json">今の作品で会話ガイドを開く</a></li></ul></details></div><!-- lesson-block:end --></section>
 <section id="panel-menu">
 <h2>2.11 「パネル」メニューで表示する場所を選ぶ</h2>
-<p><a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>の「パネル」では、次の12個をどこに表示するかを選びます。</p>
+<p><a class="term" data-glossary href="../../glossary.html#term-menu-bar" title="索引：メニューバー">メニューバー</a>の「パネル」では、次の14個をどこに表示するかを選びます。</p>
 <ul>
 <li>「<a href="../stage/#stage-open">実行画面</a>」：全画面で表示している間は、場所を変えられません。</li>
 <li>「<a href="../sprites/#variable-panel">変数一覧</a>」：選んだ<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>と<a class="term" data-glossary href="../../glossary.html#term-list" title="索引：リスト">リスト</a>の値が並びます。</li>
@@ -254,10 +254,12 @@
 <li>「<a href="../sprites/#sprite-drawer">スプライト一覧</a>」「<a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">プロジェクトフォルダ</a>」「<a class="term" data-glossary href="../../glossary.html#term-git" title="索引：Git">Git</a> <a class="term" data-glossary href="../../glossary.html#term-history" title="索引：履歴">履歴</a>」「<a class="term" data-glossary href="../../glossary.html#term-ai-agent" title="索引：AIエージェント">AI エージェント</a>」：ふだんは左の<a class="term" data-glossary href="../../glossary.html#term-stage-drawer" title="索引：引出し（実行画面）">引出し</a>にあります。</li>
 <li>「<a href="../blocks/#palette-groups">ブロックパレットエディタ</a>」：自分用の<a class="term" data-glossary href="../../glossary.html#term-palette" title="索引：パレット（ブロックパレット）">パレット</a>を作ります。</li>
 <li>「<a href="../pair/#start">ペアプログラミング</a>」：役割の交代や作業の記録をします。Gitで管理する作品フォルダを開いて使います。</li>
+<li>「友だちといっしょに作る」：同じ部屋にいる2人が、画面のQR<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>を見せ合って端末をつなぎ、1つの作品をいっしょに作ります。</li>
+<li>「チャット」：離れた場所にいる人と、招待リンクで入る部屋で話します。作品は共有されません。</li>
 </ul>
 <p>表示する場所は「引出しで表示」「タブで表示」「別ウィンドウで表示」から選びます。閉じるときは「表示しない」を選びます。いまの場所にはチェックが付きます。</p>
 <p><a class="term" data-glossary href="../../glossary.html#term-sprite-list" title="索引：スプライト一覧">スプライト一覧</a>、プロジェクトフォルダ、Git 履歴、AI エージェントをタブで開いたときは、タブを閉じると左の引出しに戻ります。エディターを開き直したときも、左の引出しに戻ります。</p>
-<figure class="guide-detail"><a href="../images/panel-menu.png"><img src="../images/panel-menu.png" width="700" height="505" alt="「パネル」メニューの「デバッガー」を開き、引出し・タブ・別ウィンドウ・表示しないの4つから選ぶ。" loading="lazy"></a><figcaption>「パネル」→「デバッガー」を開いたところ。</figcaption></figure>
+<figure class="guide-detail"><a href="../images/panel-menu.png"><img src="../images/panel-menu.png" width="700" height="550" alt="「パネル」メニューの「デバッガー」を開き、引出し・タブ・別ウィンドウ・表示しないの4つから選ぶ。" loading="lazy"></a><figcaption>「パネル」→「デバッガー」を開いたところ。</figcaption></figure>
 </section>
 <section id="problems">
 <h2>2.12 作品のエラーと警告を一覧で見る</h2>
@@ -287,10 +289,22 @@
 <li>「変換できました。」と出たら、「<a class="term" data-glossary href="../../glossary.html#term-zip" title="索引：ZIP">ZIP</a> で保存」を押します。</li>
 </ol>
 <figure><a href="../images/server-program-problem.png"><img src="../images/server-program-problem.png" width="1440" height="900" alt="右のタブに「変換できないところが 1 件あります。」と、サーバーには画面やスプライトがないので使えないという理由がある。左のコードでは「こんにちは！ と言う」が黄色い帯で示されている。" loading="lazy"></a><figcaption>「ブロックを表示」を押したところ。サーバーには画面がないので、「と言う」は使えません。</figcaption></figure>
-<figure><a href="../images/server-program.png"><img src="../images/server-program.png" width="1440" height="900" alt="「と言う」を外したあとの画面。右に「変換できました。」、できたファイルの中身、「ZIP で保存」のボタン、公開に使うコマンドが並ぶ。" loading="lazy"></a><figcaption>「と言う」を外して変換できたところ。</figcaption></figure>
+<figure><a href="../images/server-program.png"><img src="../images/server-program.png" width="1440" height="900" alt="「と言う」を外したあとの画面。右に「変換できました。」、できたファイルの中身、「ZIP で保存」のボタン、「GitHub から公開する」の説明が並ぶ。" loading="lazy"></a><figcaption>「と言う」を外して変換できたところ。</figcaption></figure>
 <p>変換はブラウザーの中で行います。作品は送信されず、この画面からは公開もされません。変換したあとで作品を変えたときは、もう一度変換します。<a class="term" data-glossary href="../../glossary.html#term-variable" title="索引：変数">変数</a>の値は次のアクセスまで残りません。残したい値は、機能拡張「TurboWarp-KVS」のブロックで保存します。</p>
 <h3>公開する</h3>
-<p>公開には、Cloudflareのアカウントと、パソコンに入れた<dfn data-glossary id="dfn-nodejs"><a class="term" data-glossary href="../../glossary.html#term-nodejs" title="索引：Node.js">Node.js</a></dfn> 24以降が必要です。Node.jsは、JavaScriptをブラウザーの外で動かすソフトウェアで、<a href="https://nodejs.org/">公式サイト</a>から入手できます。</p>
+<p>公開には、Cloudflareのアカウントが必要です。方法は2つあります。変換できると、どちらの手順も画面の下に表示されます。</p>
+<h4>GitHubから公開する</h4>
+<p>一度用意すると、作品を<a class="term" data-glossary href="../../glossary.html#term-push" title="索引：プッシュ（push）">プッシュ</a>するたびに、<a class="term" data-glossary href="../../glossary.html#term-github" title="索引：GitHub">GitHub</a>が変換して公開します。<dfn data-glossary id="dfn-nodejs"><a class="term" data-glossary href="../../glossary.html#term-nodejs" title="索引：Node.js">Node.js</a></dfn>は要りません。</p>
+<ol>
+<li>作品を、GitHubの<a class="term" data-glossary href="../../glossary.html#term-repository" title="索引：リポジトリ">リポジトリ</a>のいちばん上に<a class="term" data-glossary href="../../glossary.html#term-project-folder" title="索引：作品フォルダ">作品フォルダ</a>として保存し、<code>main</code><a class="term" data-glossary href="../../glossary.html#term-branch" title="索引：ブランチ">ブランチ</a>にプッシュします。</li>
+<li>「サーバー用プログラム」の「GitHub のリポジトリ」に、リポジトリの名前を入れます。</li>
+<li>「Cloudflare の <dfn data-glossary id="dfn-api"><a class="term" data-glossary href="../../glossary.html#term-api" title="索引：API">API</a></dfn> <dfn data-glossary id="dfn-token"><a class="term" data-glossary href="../../glossary.html#term-token" title="索引：トークン">トークン</a></dfn>を開く」を押し、テンプレート「Edit Cloudflare Workers」からトークンを作ります。APIはプログラムがサービスの機能を呼び出すための窓口、トークンはそのときパスワードの代わりに使う<a class="term" data-glossary href="../../glossary.html#term-string" title="索引：文字列">文字列</a>です。アカウントの<a class="term" data-glossary href="../../glossary.html#term-permission" title="索引：権限">権限</a>「D1: 編集」も加えます。</li>
+<li>「リポジトリのシークレットを開く」を押し、<code>CLOUDFLARE_API_TOKEN</code>（トークン）と<code>CLOUDFLARE_ACCOUNT_ID</code>（アカウントのID）を登録します。トークンは、作品やチャットなど、ほかの場所に書きません。</li>
+<li>「GitHub でファイルを加える」を押し、表示されたファイルを<code>main</code>ブランチに加えます。加えると公開が始まります。</li>
+<li>「<dfn data-glossary id="dfn-github-actions"><a class="term" data-glossary href="../../glossary.html#term-github-actions" title="索引：GitHub Actions">GitHub Actions</a></dfn> を開く」を押して結果を確かめます。GitHub Actionsは、公開などの処理をGitHub上で自動で動かす機能です。公開先のアドレスは「Publish」の最後に出ます。</li>
+</ol>
+<h4>自分のパソコンから公開する</h4>
+<p>この方法では、パソコンに入れたNode.js 24以降を使います。Node.jsは、JavaScriptをブラウザーの外で動かすソフトウェアで、<a href="https://nodejs.org/">公式サイト</a>から入手できます。</p>
 <ol>
 <li>保存したZIPを展開し、その場所でターミナルを開きます。</li>
 <li>画面の下に出たコマンドを実行します。名前が <code>hello-app</code> なら、<code>npx @kubohiroya/turbowarp-http-server deploy --directory hello-app</code> です。</li>
@@ -299,8 +313,9 @@
 </ol>
 <ul>
 <li><strong>公開したあと</strong>：アドレスを知っている人は誰でも使えます。Cloudflareの契約によっては料金がかかります。</li>
-<li><strong>直して公開し直すとき</strong>：同じ名前で変換し、コマンドの最後に <code>--update</code> を付けます。前のものと置き換わります。</li>
-<li><strong>名前の付け方</strong>：作品ごとに別の名前にします。同じ名前にすると、別の作品を置き換えてしまうことがあります。</li>
+<li><strong>直して公開し直すとき</strong>：GitHubからの場合は、作品をプッシュすると置き換わります。パソコンからの場合は、同じ名前で変換し、コマンドの最後に <code>--update</code> を付けます。</li>
+<li><strong>名前の付け方</strong>：作品ごとに別の名前にします。同じ名前にすると、別の作品を置き換えてしまうことがあります。GitHubからの公開では、置き換える前の確認はありません。</li>
+<li><strong>ログインを確かめるアプリ</strong>：初回だけ、設定の値を <code>--secrets-file</code> で渡して、自分のパソコンから公開します。</li>
 </ul>
 </section>
 <nav class="pager" aria-label="前後のページ">
