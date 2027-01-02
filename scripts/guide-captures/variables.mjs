@@ -4,7 +4,7 @@ import {run,context,open,ready,shot,shown,btn,md5,zipSync,unzipSync,strToU8,strF
 export const X={ja:{props:'プロパティ',stage:'ステージ',open:'実行画面の開き方',drawer:'引出しで表示',score:'スコア',time:'残り時間',best:'ハイスコア',player:'プレイヤー',rank:'ランキング',pura:'プラ',moko:'モコ',star:'星',inList:n=>`「${n}」を「変数一覧」に表示`},
 en:{props:'Properties',stage:'Stage',open:'Run view opening options',drawer:'Show in the drawer',score:'score',time:'time left',best:'high score',player:'player',rank:'ranking',pura:'Pura',moko:'Moko',star:'Star',inList:n=>`Show ${n} in the variable list`}};
 const NIGHT='<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><path fill="#28286b" d="M0 0h480v360H0z"/><path fill="#2f8f63" d="M0 300q120-50 240-10t240-20v90H0z"/></svg>',STAR='<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><path fill="#ffc83d" stroke="#d99a1c" stroke-width="2" d="m30 4 8 17 18 2-13 13 3 19-16-9-16 9 3-19L4 23l18-2z"/></svg>';
-async function game(s){
+export async function game(s){
  const files={},costume=(name,svg,x,y)=>{const id=md5(svg);files[id+'.svg']=strToU8(svg);return {name,bitmapResolution:1,dataFormat:'svg',assetId:id,md5ext:id+'.svg',rotationCenterX:x,rotationCenterY:y}};
  const num=v=>[1,[4,String(v)]],script=(...list)=>Object.fromEntries(list.map(([opcode,inputs={},fields={},parent],i)=>['b'+i,{opcode,inputs,fields,shadow:false,topLevel:!i,parent:i?parent??'b'+(i-1):null,next:null,...(i?{}:{x:40,y:40})}]));
  const chain=(blocks,...ids)=>{ids.forEach((id,i)=>{if(i)blocks[ids[i-1]].next=id});return blocks};

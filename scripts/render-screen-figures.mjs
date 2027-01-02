@@ -35,7 +35,7 @@ async function practice(id,extension){
   targets.push({...partner,layerOrder:2});
  }
  const keep=new Set(targets.flatMap(t=>[...t.costumes,...t.sounds]).map(a=>a.md5ext));
- return Buffer.from(zipSync({...Object.fromEntries(Object.entries(files).filter(([n])=>keep.has(n))),'project.json':strToU8(JSON.stringify({targets,monitors:[],extensions:extension?[extension.id]:[],...(extension?{extensionURLs:{[extension.id]:extension.url}}:{}),meta:{semver:'3.0.0',vm:'0.2.0',agent:'screen figure'}}))}));
+ return Buffer.from(zipSync({...Object.fromEntries(Object.entries(files).filter(([n])=>keep.has(n))),'project.json':strToU8(JSON.stringify({targets,monitors:[],extensions:extension?[extension.id]:[],...(extension?.url?{extensionURLs:{[extension.id]:extension.url}}:{}),meta:{semver:'3.0.0',vm:'0.2.0',agent:'screen figure'}}))}));
 }
 /** 部品（または四角）を全部含む範囲。 */
 async function around(list,pad=0){
@@ -53,11 +53,13 @@ try{
    const f=await describe(locale,id,anchor,original);
    if(!page||f.open){
     await context?.close();context=await browser.newContext({viewport:f.viewport??{width:1280,height:800},locale:locale??'ja'});
+    // どの機械で作っても、メニューのキーを Ctrl で写す。
+    await context.addInitScript(()=>{Object.defineProperty(navigator,'platform',{get:()=>'Win32'});Object.defineProperty(navigator,'userAgentData',{get:()=>undefined});const ua=navigator.userAgent.replace(/\(Mac[^)]*\)/,'(Windows NT 10.0; Win64; x64)');Object.defineProperty(navigator,'userAgent',{get:()=>ua})});
     if(process.env.FIGURE_ROUTES)await (await import(process.env.FIGURE_ROUTES)).routes(context);
     page=await context.newPage();
     const url=new URL(editor);url.searchParams.set('lang',locale??'ja');
     if(f.open&&f.open!==true){const bytes=f.open.startsWith('practice:')?await practice(f.open.slice(9),f.extension):await fs.readFile(f.open);await page.route('https://result-figure.invalid/**',r=>r.fulfill({body:bytes,headers:{'access-control-allow-origin':'*'}}));url.searchParams.set('project_url','https://result-figure.invalid/'+encodeURIComponent(f.open.startsWith('practice:')?t('練習')+'.sb3':f.open.split('/').pop()))}
-    if(f.extension)await page.route(f.extension.url,r=>r.fulfill({body:f.extension.source,contentType:'text/javascript; charset=utf-8',headers:{'access-control-allow-origin':'*'}}));
+    if(f.extension?.url)await page.route(f.extension.url,r=>r.fulfill({body:f.extension.source,contentType:'text/javascript; charset=utf-8',headers:{'access-control-allow-origin':'*'}}));
     await f.before?.(page);
     await page.goto(url.href,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(ask=>(window.vm?.runtime.targets.length>1&&document.querySelector('.blocklyBlockCanvas'))||document.body?.innerText.includes(ask),t('この作品は機能拡張を使います'),{timeout:180000});await page.waitForTimeout(2500);
