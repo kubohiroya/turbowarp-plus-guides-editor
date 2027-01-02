@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: タイトルの文字を変えたい。友だちにも同じ見た目で配れる？
+        text: "タイトルの文字、もっとかっこよくしたい。友だちに配っても、同じ見た目になる？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 配る相手がネットに接続できない場合も、タイトルを読めるようにしたい？
+        text: "よいところを気にされましたね。配る相手がネットに接続できない場合も、タイトルを読めるようにしたいですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: そう。フォントを取得できなくても、文字が切れないようにしたい。
+        text: "そう。フォントを取ってこられなくても、文字がちょん切れるのはやだ。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,11 +59,11 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
-          - "ペイントで、"
+          - "ペイントでは、"
           - span: {text: "Webフォント", style: keyword}
-          - "と"
+          - "と、それが使えないときの"
           - span: {text: "代替フォント", style: keyword}
-          - "を設定できるよ。"
+          - "を設定できます。"
         figure:
           asset: figure_chapter_27
           alt: "文字にWebフォントを使う：Webフォント：使える文字 → 代替フォント：使えない場合"
@@ -72,12 +72,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 選べるWebフォントの一覧は欧文（英語などのアルファベット）用だから、日本語の文字には効かないこともあるよ。作品をWebページ（HTML：ブラウザーで開けるファイル）として書き出す道具を、Packagerというよ。Packagerで書き出した作品では、いつも代替フォントになるよ。
+        text: "選べるWebフォントの一覧は欧文（英語などのアルファベット）用なので、日本語の文字には効かないこともあります。作品をWebページ（HTML：ブラウザーで開けるファイル）として書き出す道具を、Packagerといいます。Packagerで書き出した作品では、いつも代替フォントになりますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: ペイントでWebフォントと代替フォントを選ぶには？
+        text: "代替フォントって、売り切れのときの二番目に好きなパンみたい。ペイントでWebフォントと代替フォントを選ぶの、どうやるの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -91,12 +91,12 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: panel.costumes
-        text: 練習用のコピーでコスチュームを開き、文字を選ぶか新しく入力しよう。
+        text: "練習用のコピーでコスチュームを開いて、文字を選ぶか、新しく入力してください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
-        text: ペイントの「フォント…」から「Web フォントを追加」を開いて、フォントと代替フォントを選ぼう。追加したフォントは、文字ツールのフォント選択で使えるよ。
+        text: "ペイントの「フォント…」から「Web フォントを追加」を開いて、フォントと代替フォントを選びましょう。追加したフォントは、文字ツールのフォント選択で使えます。"
         figure:
           asset: result_chapter_27_entry
           alt: "「フォント」の画面に「フォントを追加」と「Web フォントを追加」があり、右が赤い枠で囲まれている。"
@@ -105,7 +105,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: かっこいいフォントにしたら、ぼくの字までうまく見える……気がする。でも、タイトルが1行ぎりぎりなら、代替フォントになったとき何を確かめればいいのかな？
+        text: "かっこいいフォントにしたら、ぼくの字までうまく見える……気がする。でもさ、タイトルが1行ぎりぎりなんだ。代替フォントになったら、何を確かめればいい？"
         waitFor: advance
     - goto: more
   more:
@@ -118,13 +118,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 字幅と改行、それに見た目だよ。作品を配る前に、代替フォントでも読めるか確かめよう。
+        text: "字幅と改行、それに見た目です。同じ文字数でも、字幅はフォントごとに違いますから。作品を配る前に、代替フォントでも読めるか確かめてくださいね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: フォントを読み込めない場合も、代替フォントで文字が読めるか確かめるんだね。
+        text: "本命のフォントが読み込めなくても、代替フォントで読めればセーフ。配る前に、そっちの見た目も見とくね。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

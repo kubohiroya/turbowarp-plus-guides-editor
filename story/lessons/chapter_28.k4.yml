@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 背景や効果音を、毎回新しく描いたり録ったりするの？
+        text: "背景とか効果音って、毎回自分で描いたり録ったりするの？ 考えただけで、おなかすいてきた。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 星が当たったことを、絵で表したいのかな。音で伝えたいのかな？
+        text: "おやつの前に、一つだけ教えてください。星が当たったことを、絵で表したいですか。それとも、音で伝えたいですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: まず星が当たったときの効果音を追加したい。どこに入れればいいのかな？
+        text: "まずは音！ 星が当たったときの効果音を追加したい。どこに入れればいいの？"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,19 +59,19 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
-          - "作品に同梱された画像や音を、"
+          - "全部を自分で作らなくても大丈夫です。作品に同梱された画像や音を、"
           - span: {text: "背景・コスチューム・音", style: keyword}
-          - "として取り込めるよ。"
+          - "として取り込めますよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 取り込んだ素材は対象の一覧で確かめて、作品の見せ方に合わせて選び直せるよ。
+        text: "取り込んだ素材は、対象の一覧で確かめてください。作品の見せ方に合わせて選び直せるので、気軽に試せますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 素材をどのスプライトやステージに入れるか選べるの？
+        text: "やった、楽できる！ 素材って、どのスプライトに入れるかとか、ステージに入れるかも選べるの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -84,13 +84,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: 同梱素材がある作品の練習用コピーを開いてね。この教材に候補がなければ、機能ガイドで手順を確かめよう。
+        text: "選べますよ。同梱素材がある作品の練習用コピーを開いてください。この教材に候補がなければ、機能ガイドで手順を確かめましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: editor.fileMenu
-        text: 「ファイル」→「作品の設定」→「組み込みデータ…」→「バンドル素材を作品に追加…」と進んで、素材と追加する種類、追加先を選ぶよ。「作品に追加」を押すと、追加先の一覧に加わるよ。
+        text: "「ファイル」→「作品の設定」→「組み込みデータ…」→「バンドル素材を作品に追加…」と進み、素材と追加する種類、追加先を選びます。「作品に追加」を押すと、追加先の一覧に加わります。"
         figure:
           asset: result_chapter_28_entry
           alt: "上はファイルメニューの「作品の設定」の中の「組み込みデータ…」、下は「バンドル素材を作品に追加…」のボタンがある画面。"
@@ -99,7 +99,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 星が当たったときの効果音は、コスチューム、背景、音のどれとして追加すればいいかな？
+        text: "コスチューム、背景、音。種類が3つあるね。星が当たったときの効果音は、どれで追加すればいいの？"
         waitFor: advance
     - goto: more
   more:
@@ -112,13 +112,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 効果音なら音だよ。追加した素材を別の対象で使うときも、保存先と利用条件を確かめてね。
+        text: "効果音ですから、音ですね。大事なことなので、もう一つ。追加した素材を別の対象で使うときも、保存先と利用条件を確かめてください。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 素材の種類と追加先を選ぶことが大切なんだね。最初から入ってる素材って、おまけ付きのお菓子みたいだね。
+        text: "どの種類で、どこに入れるか。そこだけちゃんと選べばいいんだ。最初から入ってる素材って、おまけ付きのお菓子みたい！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I have so many files with the same name. Which project is this, and whose is it?
+        text: I have so many files with the same name. Which project is this, and whose? It's like pudding in the fridge with no name on it.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: You want to sort out the name people see and the name of the file separately?
+        text: That is a problem. Shall we sort out the name people see and the name of the file separately?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Right. I want the person who gets it to know the project, the version and who made it.
+        text: Yeah. I want the person who gets it to see at a glance which project it is, which version, and who made it.
         waitFor: advance
     - goto: feature
   feature:
@@ -125,13 +125,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: The project title is the name people see. The save name is used for the project folder and for the GitHub repository (the place that keeps a project with its history), which you'll learn about in a later unit. So use letters, digits, "-", "_" and "." for it.
+        text: The project title is the name people see. The save name is used for the project folder and for the GitHub repository (the place that keeps a project with its history), which you will learn about in a later unit. So please use letters, digits, "-", "_" and "." for it.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Where do I set the project information and the save name?
+        text: One name to show, and one for putting it away. Where do I set them?
         waitFor: advance
     - goto: practice
   practice:
@@ -167,14 +167,14 @@ scenes:
           - pura
         anchor: prepare
         point: editor.projectTitle
-        text: In a practice project, look at the title on the screen and the name of the file.
+        text: First, in a practice project, please look at the title on the screen and the name of the file.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: editor.fileMenu
-        text: Go to "File" → "Project Settings" → "Project Properties", and fill in the project title, the description, the author name (the name recorded as the person who made it) and the save name. People who get the SB3 can see the author name and the contact, so use a nickname, not your real name or email.
+        text: Please go to "File" → "Project Settings" → "Project Properties", and fill in the project title, the description, the author name (the name recorded as the person who made it) and the save name. People who get the SB3 can see the author name and the contact, so please use a nickname, not your real name or email.
         figure:
           asset: result_chapter_39_entry
           alt: At the top, "Project Properties" under "Project Settings" in the File menu. Below it, the form, with the project title "Star Collecting 2" and the save name "hoshi-v2".
@@ -184,7 +184,7 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: "I'll think of a pair: the title \"Star Collecting 2\" and a save name to go with it. For the author name, maybe \"Moko, best in the world\"."
+        text: The title is "Star Collecting 2". Now, what save name goes with it? I'll think of a pair. And the author name is "Moko, best in the world".
         waitFor: advance
     - goto: more
   more:
@@ -219,14 +219,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: How about "Star Collecting 2" and "star-catch-v2"? That way, the people you share it with can easily tell which project it is and who made it.
+        text: What a splendid author name. How about "Star Collecting 2" and "star-catch-v2"? That way, the people you share it with can easily tell which project it is and who made it.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So the title on the screen and the save name are separate. And I won't put personal information in a project I share.
+        text: So the title people see and the save name can be different. And I don't put personal information in a project I share. I'll be careful about that.
         waitFor: advance
 bubbleStyles:
   pura:

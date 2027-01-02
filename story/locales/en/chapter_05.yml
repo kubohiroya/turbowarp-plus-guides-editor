@@ -1,42 +1,42 @@
 # 「実行画面の表示方法を切り替える」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: 実行画面の表示方法を切り替える
-  en: Change where the run view appears
-- ja: 作品の実行画面を開き、コードと見比べられます。
-  en: Open the run view of your project and look at it next to the code.
-- ja: ステージの大きさと縦横比を設定する
-  en: Set the size and shape of the stage
-- ja: ステージの大きさに合わせてキャラクターを端に置く
-  en: Put a character at the edge, whatever the stage size
+  - ja: 実行画面の表示方法を切り替える
+    en: Change where the run view appears
+  - ja: 作品の実行画面を開き、コードと見比べられます。
+    en: Open the run view of your project and look at it next to the code.
+  - ja: ステージの大きさと縦横比を設定する
+    en: Set the size and shape of the stage
+  - ja: ステージの大きさに合わせてキャラクターを端に置く
+    en: Put a character at the edge, whatever the stage size
 lines:
   want:
-    ja: コードも広く見たい。でも動いているところも見たいな。
-    en: I want lots of room for code. But I want to see it running, too.
+    ja: コードは広く見たい。でも動いてるとこも見たい。両方ほしい！
+    en: I want lots of room for code. But I want to see it running, too. I want both!
   clarify:
-    ja: 作品の動きとコードを同じ画面で見たい？ 別の画面で見たい？
-    en: Do you want to see the project and its code on the same screen, or on separate ones?
+    ja: 欲張りで結構ですよ。作品の動きとコードは、同じ画面で見たいですか？ それとも別の画面で見たいですか？
+    en: It is fine to want both. Would you like to see the project and its code on the same screen, or on separate ones?
   answer:
-    ja: まず同じ画面で、コードと作品の動きを並べて見たい。
-    en: On the same screen first. I'd like the code and the running project side by side.
+    ja: まずは同じ画面がいいな。コードと作品の動きを並べたら、目だけ動かせばすむもん。
+    en: Same screen first. If the code and the running project are side by side, I only have to move my eyes.
   capability:
-    ja: 作品の実行画面を開いて、コードと見比べられるよ。
+    ja: 作品の実行画面を開いて、コードと見比べられます。
     en:
-    - 'You can open the '
-    - span:
-        text: run view
-        style: keyword
-    - ' of your project and look at it next to the code.'
+      - "You can open the "
+      - span:
+          text: run view
+          style: keyword
+      - " of your project and look at it next to the code."
   example:
-    ja: 会話を読みながら作品の動きを確かめるときは、同じ画面に開く引出しが便利だよ。IME（日本語を入力するための変換の仕組み）がオンのままでも、作品のキー操作は効くように補正されるんだ。
-    en: When you want to watch the project while you read our conversation, the drawer is handy, because it opens on the same screen. Even with an IME on (the tool people use to type languages such as Japanese), the keys for your project still work.
+    ja: 会話を読みながら作品の動きを確かめるときは、同じ画面に開く引出しが便利です。ちなみに、IME（日本語を入力するための変換の仕組み）がオンのままでも、作品のキー操作は効くように補正されるんですよ。
+    en: When you want to watch the project while you read our conversation, the drawer is handy, because it opens on the same screen. By the way, even with an IME on (the tool people use to type languages such as Japanese), the keys for your project still work.
   how:
-    ja: コードを見ながら実行画面を開くには、どこを押せばいい？
-    en: Where do I click to open the run view while I look at the code?
+    ja: 引出し？ おやつは入ってないよね。コードを見ながら実行画面を開くには、どこを押せばいい？
+    en: A drawer? No snacks in it, I guess. Where do I click to open the run view while I look at the code?
   prepare:
-    ja: 右上の「実行画面を開く」を探してね。すでに開いている場合は、その表示方法を確かめよう。
-    en: Look for "Open run view" at the top right. If it's already open, check how it's being shown.
+    ja: 右上の「実行画面を開く」を探してください。すでに開いている場合は、その表示方法を確かめましょう。
+    en: Please look for "Open run view" at the top right. If it is already open, please check how it is being shown.
   entry:
-    ja: メニューバー（画面のいちばん上の横長の帯）の「実行画面を開く」から、引出し・タブ・別ウィンドウを選んで開けるよ。引出しなら、境界をドラッグして幅を変えられるよ。
+    ja: メニューバー（画面のいちばん上の横長の帯）の「実行画面を開く」から、引出し・タブ・別ウィンドウを選んで開けます。引出しなら、境界をドラッグして幅を変えられますよ。
     en: Use "Open run view" in the menu bar (the long strip at the very top) and the ▾ beside it to open the run view in the drawer, in a tab or in a separate window. With the drawer, you can drag its edge to change the width.
     figure:
       alt:
@@ -46,8 +46,8 @@ lines:
         ja: 「実行画面を開く」の右の▼を押すと、開き方を選べる
         en: Press the ▾ to the right of "Open run view" to choose how to open it
   try:
-    ja: 引出しの左側の境界を少し動かして、コードとステージの見える広さを比べてみるね。ステージを広げすぎて、コードがかくれんぼしないようにしなきゃ。
-    en: I'll move the left edge of the drawer a little and compare how much code and how much stage I can see. I'd better not make the stage so wide that the code plays hide and seek.
+    ja: 引出しの左側の境界をちょっと動かして、コードとステージの広さを見比べるね。ステージを広げすぎると、コードがかくれんぼしちゃう。
+    en: I'll move the left edge of the drawer a bit and compare how much code and how much stage I can see. If the stage gets too wide, the code plays hide and seek.
     figure:
       alt:
         ja: 左にコード、右に実行画面が並ぶ。実行画面の左の境が赤い枠で示されている。
@@ -56,8 +56,8 @@ lines:
         ja: 「引出しで表示」を選んだ後：コードの右に、作品が動く画面が出る
         en: 'After choosing "Show in the drawer": the running project appears to the right of the code'
   check:
-    ja: 文字入力欄にフォーカスがある（いま文字の入力を受け付ける状態になっている）ときは、文字入力が優先されるよ。作品のキーを試す前に、ステージの余白を押そう。
-    en: When a text box has the focus (it's the place receiving what you type), typing comes first. Click an empty part of the stage before you try your project's keys.
+    ja: 文字入力欄にフォーカスがある（いま文字の入力を受け付ける状態になっている）ときは、文字入力が優先されます。作品のキーを試す前に、ステージの余白を押してくださいね。
+    en: When a text box has the focus (it is the place receiving what you type), typing comes first. Please click an empty part of the stage before you try your project's keys.
   review:
-    ja: コードの広さと実行画面の広さを調整できるんだね。別タブや別ウィンドウも使い分けたいな。
-    en: So I can balance the room for code and the room for the run view. I want to try the separate tab and the separate window, too.
+    ja: コードと実行画面、どっちを広くするかは自分で決めていいんだ。別タブと別ウィンドウも、あとで試そうっと。
+    en: So I get to decide which one gets more room, the code or the run view. I'll try the separate tab and the separate window later, too.

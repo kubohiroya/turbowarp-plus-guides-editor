@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_21_2--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: 買い物リストの牛乳の個数が「たくさん」になってる。これじゃ合計できないよ。
+<span class="ln" id="L38">38</span>        text: &quot;買い物リストの牛乳の個数が「たくさん」になってる。これじゃ合計できないよ。書いたの、ぼくだけど。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_21_2--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 個数の列には数だけを入れる、と決めておきたい？
+<span class="ln" id="L43">43</span>        text: &quot;気持ちは伝わりますよ。個数の列には数だけを入れる、と決めておきたいですか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_21_2--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: うん。まちがえたら、すぐ気づけるようにしたい。
+<span class="ln" id="L48">48</span>        text: &quot;うん。間違えたらすぐ教えてほしい。あとで探すの、めんどくさいもん。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -60,10 +60,10 @@
 <span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        text:
 <span class="ln" id="L62">62</span>          - &quot;リストの列に&quot;
-<span class="ln" id="L63">63</span>          - {span: {text: &quot;型&quot;, style: keyword}}
+<span class="ln" id="L63">63</span>          - span: {text: &quot;型&quot;, style: keyword}
 <span class="ln" id="L64">64</span>          - &quot;（数や文字列などの、値の種類）を決めると、合わない値に&quot;
-<span class="ln" id="L65">65</span>          - {span: {text: &quot;赤い印&quot;, style: keyword}}
-<span class="ln" id="L66">66</span>          - &quot;が付くよ。&quot;
+<span class="ln" id="L65">65</span>          - span: {text: &quot;赤い印&quot;, style: keyword}
+<span class="ln" id="L66">66</span>          - &quot;が付きます。&quot;
 <span class="ln" id="L67">67</span>        figure:
 <span class="ln" id="L68">68</span>          asset: figure_chapter_21_2
 <span class="ln" id="L69">69</span>          alt: &quot;リストに型を決めて入れ間違いを見つける：表に1項目を入れる → 中身から型を決める → 合わない値に赤い印&quot;
@@ -72,12 +72,12 @@
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_21_2--example">会話で読む</a><span class="ln" id="L72">72</span>    - Pura.say:
 <span class="ln" id="L73">73</span>        styles: [pura]
 <span class="ln" id="L74">74</span>        anchor: example
-<span class="ln" id="L75">75</span>        text: &quot;「品物」は文字列、「個数」は数。1つ入れておけば、中身から型を考えてくれるよ。&quot;
+<span class="ln" id="L75">75</span>        text: &quot;「品物」は文字列、「個数」は数ですね。1つ入れておけば、中身から型を考えてくれます。型推論というのは実に……あ、この話はまた今度にしますね。&quot;
 <span class="ln" id="L76">76</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_21_2--how">会話で読む</a><span class="ln" id="L77">77</span>    - Moko.say:
 <span class="ln" id="L78">78</span>        styles: [moko]
 <span class="ln" id="L79">79</span>        anchor: how
-<span class="ln" id="L80">80</span>        text: 名前と個数の2つを、リストの1項目に入れられるの？
+<span class="ln" id="L80">80</span>        text: &quot;え、気になる……けど長そう。ねえ、名前と個数の2つを、リストの1項目に入れられるの？&quot;
 <span class="ln" id="L81">81</span>        waitFor: advance
 </div><span class="ln" id="L82">82</span>    - goto: practice
 <span class="ln" id="L83">83</span><span id="scene-practice"></span>  practice:
@@ -91,17 +91,17 @@
 <span class="ln" id="L91">91</span>        styles: [pura]
 <span class="ln" id="L92">92</span>        anchor: prepare
 <span class="ln" id="L93">93</span>        point: sprite.list
-<span class="ln" id="L94">94</span>        text: 入れられるよ。「関数練習」の「プロパティ」で「新しいスプライト変数を追加」を押し、「リスト」を選んで「買い物メモ」という名前で作ろう。名前の左のチェックを入れたら「変数一覧」に出るから、「タブで編集」を押してね。
+<span class="ln" id="L94">94</span>        text: &quot;入れられますよ。「関数練習」の「プロパティ」で「新しいスプライト変数を追加」を押し、「リスト」を選んで「買い物メモ」という名前で作りましょう。名前の左のチェックを入れたら「変数一覧」に出るので、「タブで編集」を押してください。&quot;
 <span class="ln" id="L95">95</span>        waitFor: advance
 </div><div class="action" id="fill"><a class="say" href="../index.html#chapter_21_2--fill">会話で読む</a><span class="ln" id="L96">96</span>    - Pura.say:
 <span class="ln" id="L97">97</span>        styles: [pura]
 <span class="ln" id="L98">98</span>        anchor: fill
-<span class="ln" id="L99">99</span>        text: &quot;「行を追加」を押して、セルに {\&quot;品物\&quot;:\&quot;りんご\&quot;,\&quot;個数\&quot;:3} と書いてEnterキー。すると表に「品物」と「個数」の列ができるよ。&quot;
+<span class="ln" id="L99">99</span>        text: &quot;「行を追加」を押して、セルに {\&quot;品物\&quot;:\&quot;りんご\&quot;,\&quot;個数\&quot;:3} と書いてEnterキーを押してください。すると表に「品物」と「個数」の列ができます。&quot;
 <span class="ln" id="L100">100</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_21_2--entry">会話で読む</a><span class="ln" id="L101">101</span>    - Pura.say:
 <span class="ln" id="L102">102</span>        styles: [pura]
 <span class="ln" id="L103">103</span>        anchor: entry
-<span class="ln" id="L104">104</span>        text: 表の下の「型の宣言」を開いて、「推定した型で宣言する…」を押そう。「品物」が文字列、「個数」が数値になっているのを確かめたら「宣言を作る」。
+<span class="ln" id="L104">104</span>        text: &quot;表の下の「型の宣言」を開いて、「推定した型で宣言する…」を押してください。「品物」が文字列、「個数」が数値になっているのを確かめたら「宣言を作る」です。&quot;
 <span class="ln" id="L105">105</span>        figure:
 <span class="ln" id="L106">106</span>          asset: result_chapter_21_2_entry
 <span class="ln" id="L107">107</span>          alt: &quot;表の下の「型の宣言」に、「品物」は文字列、「個数」は数値と出ている。「宣言を作る」のボタンが赤い枠で囲まれている。&quot;
@@ -110,12 +110,12 @@
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_21_2--try">会話で読む</a><span class="ln" id="L110">110</span>    - Moko.say:
 <span class="ln" id="L111">111</span>        styles: [moko]
 <span class="ln" id="L112">112</span>        anchor: try
-<span class="ln" id="L113">113</span>        text: 行を足したら、個数は初めから0だ。そこに「たくさん」と書くと、「数値として読めません」って止められた！
+<span class="ln" id="L113">113</span>        text: &quot;行を足したら、個数は初めから0だ。そこに「たくさん」って書くと……「数値として読めません」って止められた！&quot;
 <span class="ln" id="L114">114</span>        waitFor: advance
 </div><div class="action" id="mark"><a class="say" href="../index.html#chapter_21_2--mark">会話で読む</a><span class="ln" id="L115">115</span>    - Pura.say:
 <span class="ln" id="L116">116</span>        styles: [pura]
 <span class="ln" id="L117">117</span>        anchor: mark
-<span class="ln" id="L118">118</span>        text: 右のメニューを「文字列」に変えてEnterキーを押すと、入れることはできる。でも、合わない値だと分かる赤い印が付くよ。
+<span class="ln" id="L118">118</span>        text: &quot;ちゃんと教えてくれましたね。右のメニューを「文字列」に変えてEnterキーを押すと、入れることはできます。ただし、合わない値だと分かる赤い印が付きますよ。&quot;
 <span class="ln" id="L119">119</span>        figure:
 <span class="ln" id="L120">120</span>          asset: result_chapter_21_2_mark
 <span class="ln" id="L121">121</span>          alt: &quot;「買い物メモ」の表の2行目で、「牛乳」の「個数」に「たくさん」と入り、セルに赤い印が付いている。&quot;
@@ -132,13 +132,13 @@
 <div class="action" id="check"><a class="say" href="../index.html#chapter_21_2--check">会話で読む</a><span class="ln" id="L132">132</span>    - Pura.say:
 <span class="ln" id="L133">133</span>        styles: [pura]
 <span class="ln" id="L134">134</span>        anchor: check
-<span class="ln" id="L135">135</span>        text: 印は知らせるだけで、作品の動きは止めないよ。それから、宣言のブロックを置いた作品はScratchでは開けないから、Scratchでも使う作品には置かないでね。
+<span class="ln" id="L135">135</span>        text: &quot;印は知らせるだけで、作品の動きは止めません。それから、宣言のブロックを置いた作品はScratchでは開けません。Scratchでも使う作品には置かないでください。&quot;
 <span class="ln" id="L136">136</span>        waitFor: advance
 </div><span class="ln" id="L137">137</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_21_2--review">会話で読む</a><span class="ln" id="L138">138</span>    - Moko.say:
 <span class="ln" id="L139">139</span>        styles: [moko]
 <span class="ln" id="L140">140</span>        anchor: review
-<span class="ln" id="L141">141</span>        text: 先に「ここは数だけ」と決めておくと、まちがいが赤く光るんだね。牛乳は2本に直したよ。……「たくさん」飲みたかったけど。
+<span class="ln" id="L141">141</span>        text: &quot;先に「ここは数だけ」って決めとけば、間違いが赤く光るんだ。牛乳は2本に直したよ。……「たくさん」飲みたかったけど。&quot;
 <span class="ln" id="L142">142</span>        waitFor: advance
 </div><span class="ln" id="L143">143</span>bubbleStyles:
 <span class="ln" id="L144">144</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

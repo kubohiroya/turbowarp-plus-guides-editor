@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_19--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: 「星を並べる」を変えたら、どの処理に影響する？
+<span class="ln" id="L38">38</span>        text: &quot;「星を並べる」を変えたら、どこに影響するの？ 直したせいで別のとこが壊れるの、やだなあ。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_19--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 関数を呼ぶ場所を調べて、修正が影響する範囲を知りたいのかな？
+<span class="ln" id="L43">43</span>        text: &quot;慎重ですばらしいです。関数を呼ぶ場所を調べて、修正が影響する範囲を知りたいのですね？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_19--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: そう。「星を並べる」を呼ぶ処理を、図とコードで確かめたい。
+<span class="ln" id="L48">48</span>        text: &quot;そう。「星を並べる」を呼んでるのは誰か、図でもコードでも見たい。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -62,7 +62,7 @@
 <span class="ln" id="L62">62</span>          - span: {text: &quot;関数の関係図&quot;, style: keyword}
 <span class="ln" id="L63">63</span>          - &quot;から、&quot;
 <span class="ln" id="L64">64</span>          - span: {text: &quot;呼び出し元と定義&quot;, style: keyword}
-<span class="ln" id="L65">65</span>          - &quot;のコードをたどれるよ。&quot;
+<span class="ln" id="L65">65</span>          - &quot;のコードをたどれます。&quot;
 <span class="ln" id="L66">66</span>        figure:
 <span class="ln" id="L67">67</span>          asset: figure_chapter_19
 <span class="ln" id="L68">68</span>          alt: &quot;関数の呼び出し関係を見る：呼び出し元 A → 関数 F → 呼び出し元 B → 関数 F → 関数の定義を開いて確認&quot;
@@ -71,12 +71,12 @@
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_19--example">会話で読む</a><span class="ln" id="L71">71</span>    - Pura.say:
 <span class="ln" id="L72">72</span>        styles: [pura]
 <span class="ln" id="L73">73</span>        anchor: example
-<span class="ln" id="L74">74</span>        text: どこから何を呼ぶかが見えるんだ。呼ばれている場所を先に読めば、修正の影響を想像しやすいよ。
+<span class="ln" id="L74">74</span>        text: &quot;どこから何を呼ぶかが見えます。呼ばれている場所を先に読めば、修正の影響を想像しやすくなりますよ。&quot;
 <span class="ln" id="L75">75</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_19--how">会話で読む</a><span class="ln" id="L76">76</span>    - Moko.say:
 <span class="ln" id="L77">77</span>        styles: [moko]
 <span class="ln" id="L78">78</span>        anchor: how
-<span class="ln" id="L79">79</span>        text: どの処理から関数が呼ばれているか、図で見るには？
+<span class="ln" id="L79">79</span>        text: &quot;図なら、読むのもめんどくさくない！ どの処理から関数が呼ばれてるか見るには？&quot;
 <span class="ln" id="L80">80</span>        waitFor: advance
 </div><span class="ln" id="L81">81</span>    - goto: practice
 <span class="ln" id="L82">82</span><span id="scene-practice"></span>  practice:
@@ -90,7 +90,7 @@
 <span class="ln" id="L90">90</span>        styles: [pura]
 <span class="ln" id="L91">91</span>        anchor: prepare
 <span class="ln" id="L92">92</span>        point: {block: call}
-<span class="ln" id="L93">93</span>        text: 「関数練習」のコードを開こう。「星を並べる」の呼び出しと定義を探してね。
+<span class="ln" id="L93">93</span>        text: &quot;「関数練習」のコードを開いてください。「星を並べる」の呼び出しと定義を探しましょう。&quot;
 <span class="ln" id="L94">94</span>        figure:
 <span class="ln" id="L95">95</span>          asset: blocks_block_chapter_19_call
 <span class="ln" id="L96">96</span>          alt: &quot;上は「gキーが押されたとき」の台本で「星を並べる 5 60」の呼び出しが赤い枠、下は「星を並べる」の定義で定義ブロックが赤い枠です。&quot;
@@ -100,7 +100,7 @@
 <span class="ln" id="L100">100</span>        styles: [pura]
 <span class="ln" id="L101">101</span>        anchor: entry
 <span class="ln" id="L102">102</span>        point: panel.calls
-<span class="ln" id="L103">103</span>        text: 編集パネル左端の「呼び出し関係」で関係図を開こう。呼び出し関係は、関数がどこから呼ばれるかのつながりだよ。図の定義や呼び出し元を選ぶと、そのコードを表示できるよ。
+<span class="ln" id="L103">103</span>        text: &quot;編集パネル左端の「呼び出し関係」で関係図を開いてください。呼び出し関係は、関数がどこから呼ばれるかのつながりです。図の定義や呼び出し元を選ぶと、そのコードを表示できます。&quot;
 <span class="ln" id="L104">104</span>        figure:
 <span class="ln" id="L105">105</span>          asset: result_chapter_19_entry
 <span class="ln" id="L106">106</span>          alt: &quot;「gキーが押されたとき」の四角から「星を並べる」の四角へ矢印が伸びている。&quot;
@@ -109,7 +109,7 @@
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_19--try">会話で読む</a><span class="ln" id="L109">109</span>    - Moko.say:
 <span class="ln" id="L110">110</span>        styles: [moko]
 <span class="ln" id="L111">111</span>        anchor: try
-<span class="ln" id="L112">112</span>        text: 「gキーが押されたとき」の入口から、「星を並べる」の定義まで矢印をたどってみるね。図で選ぶと、そのコードが開くんだね。
+<span class="ln" id="L112">112</span>        text: &quot;「gキーが押されたとき」の入口から、「星を並べる」の定義まで矢印をたどるね。おお、図で選ぶと、そのコードが開く！&quot;
 <span class="ln" id="L113">113</span>        figure:
 <span class="ln" id="L114">114</span>          asset: blocks_block_chapter_19_call
 <span class="ln" id="L115">115</span>          alt: &quot;上は「gキーが押されたとき」の台本で「星を並べる 5 60」の呼び出しが赤い枠、下は「星を並べる」の定義で定義ブロックが赤い枠です。&quot;
@@ -126,13 +126,13 @@
 <div class="action" id="check"><a class="say" href="../index.html#chapter_19--check">会話で読む</a><span class="ln" id="L126">126</span>    - Pura.say:
 <span class="ln" id="L127">127</span>        styles: [pura]
 <span class="ln" id="L128">128</span>        anchor: check
-<span class="ln" id="L129">129</span>        text: 関数を使った処理の組み立て方は、プラとモコの専門講座「関数」で詳しく学べるよ。
+<span class="ln" id="L129">129</span>        text: &quot;関数を使った処理の組み立て方は、プラとモコの専門講座「関数」で詳しく学べます。わたしのお話ししたいことも、たっぷりありますよ。&quot;
 <span class="ln" id="L130">130</span>        waitFor: advance
 </div><span class="ln" id="L131">131</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_19--review">会話で読む</a><span class="ln" id="L132">132</span>    - Moko.say:
 <span class="ln" id="L133">133</span>        styles: [moko]
 <span class="ln" id="L134">134</span>        anchor: review
-<span class="ln" id="L135">135</span>        text: 呼び出し元から定義へ移動して、関数が実際に何をするか読めるんだね。うちの家族の呼び出し図も作れそう。
+<span class="ln" id="L135">135</span>        text: &quot;たっぷりかあ……。とにかく、呼び出し元から定義に飛べば、中で何してるか読めるんだね。うちで誰が誰を呼ぶかの図も作れそう。&quot;
 <span class="ln" id="L136">136</span>        waitFor: advance
 </div><span class="ln" id="L137">137</span>bubbleStyles:
 <span class="ln" id="L138">138</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

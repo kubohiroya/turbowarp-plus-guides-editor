@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: まだ知らない機能がありそう。どうやって自分に合うものを探す？
+        text: "まだ知らない機能がありそう。でも、ぜんぶ読むのはやだな。ぼくに合うやつ、どうやって探す？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 次の作品で改善したいのは、作る速さかな。動作を確認する方法かな？
+        text: "ぜんぶ楽しいのですけれど……では絞りましょう。次の作品で改善したいのは、作る速さですか？ 動作を確認する方法ですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: まず動作の確認を助ける機能を1つ選んで、自分の作品で試したい。
+        text: "動作の確認！ 楽になる機能を1つだけ選んで、ぼくの作品で試したい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -62,17 +62,17 @@ scenes:
           - span: {text: "機能索引", style: keyword}
           - "と"
           - span: {text: "アドオンの設定", style: keyword}
-          - "から、目的に合う機能と使える条件を調べられるよ。"
+          - "から、目的に合う機能と使える条件を調べられますよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 組み込み操作、TurboWarp由来のアドオン、作品が追加する機能拡張では、入口も使える条件も違うんだ。
+        text: "組み込み操作、TurboWarp由来のアドオン、作品が追加する機能拡張では、入口も使える条件も違います。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 動作確認に役立つ機能を、名前や用途から探すには？
+        text: "デザートの棚が3つあるみたい。動作確認に役立つのを、名前とか用途から探すには？"
         waitFor: advance
     - goto: practice
   practice:
@@ -86,13 +86,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: tutorial.references
-        text: 次の作品で困っていることを一つ考えて、機能索引やアドオンの設定を開こう。
+        text: "次の作品で困っていることを一つ考えてから、機能索引やアドオンの設定を開いてください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: editor.logo
-        text: 左上のロゴから開く「TurboWarp Plus」メニューの「アドオン」で、名前や用途を検索して説明と設定を読もう。
+        text: "左上のロゴから開く「TurboWarp Plus」メニューの「アドオン」で、名前や用途を検索して、説明と設定を読んでみてください。"
         figure:
           asset: result_chapter_56_entry
           alt: "アドオンの画面の検索欄に「検索」と入り、合うアドオンが並んでいる。"
@@ -101,7 +101,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 機能ガイドの「機能索引と利用条件」のページから、次の作品で1つだけ試したい機能を選んでみるね。
+        text: "機能ガイドの「機能索引と利用条件」のページも見てみるね。次の作品で試すのは、1つだけ。どれにしようかな。"
         waitFor: advance
     - goto: more
   more:
@@ -114,13 +114,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 星集めで試したやり方を、自分の作品にも1つ持ち帰ろう。目次からいつでも戻ってこられるよ。
+        text: "星集めで試したやり方も、ぜひ1つ、ご自分の作品に持ち帰ってくださいね。目次からいつでも戻ってこられますよ。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 組み込み機能、アドオン、機能拡張はそれぞれ入口と条件が違うんだね。目的に合うものを選ぼう。76単元おわり！ 明日には半分忘れてそう……でも索引があるから大丈夫。
+        text: "組み込み機能とアドオンと機能拡張、入口も条件も違うから、目的で選べばいいんだね。76単元おわり！ 明日には半分忘れてそう……でも索引があるから大丈夫。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

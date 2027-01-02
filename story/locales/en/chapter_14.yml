@@ -1,46 +1,46 @@
 # 「間違えた編集を取り消す」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: 間違えた編集を取り消す
-  en: Undo an edit you got wrong
-- ja: 編集対象ごとの操作を取り消し、削除したスプライトを復元できます。
-  en: Undo edits for each thing you're editing, and get back a sprite you deleted.
+  - ja: 間違えた編集を取り消す
+    en: Undo an edit you got wrong
+  - ja: 編集対象ごとの操作を取り消し、削除したスプライトを復元できます。
+    en: Undo edits for each thing you're editing, and get back a sprite you deleted.
 lines:
   want:
-    ja: 星のコードを直した後、別のスプライトを開いた。もう戻せない？ついでに、さっきの寝言も取り消したい。
-    en: I fixed the star's code and then opened another sprite. Can't I go back anymore? While I'm at it, I'd like to undo what I said in my sleep.
+    ja: 星のコードを直したあと、別のスプライトを開いちゃった。もう戻せない？ ついでに、さっきの寝言も取り消したい。
+    en: I fixed the star's code and then opened another sprite. Is it too late to undo? I'd also like to undo what I said in my sleep.
   clarify:
-    ja: 取り消したいのはコードの編集かな。スプライトの削除かな？
-    en: What do you want to undo, an edit to the code? Or did you delete a sprite?
+    ja: 寝言は難しいですが、作品なら戻せますよ。取り消したいのはコードの編集ですか？ スプライトの削除ですか？
+    en: I cannot help with sleep talk, but projects can be put back. What do you want to undo, an edit to the code? Or did you delete a sprite?
   answer:
-    ja: 星のコードの編集を戻したい。スプライトを消した場合の戻し方も知りたい。
-    en: I want to undo my edit to the star's code. And I want to know how to get a sprite back if I delete it.
+    ja: 星のコードの編集を戻したい。でも、スプライトを消しちゃったときの戻し方も聞いとく。ぼく、やりそうだし。
+    en: I want to undo my edit to the star's code. But tell me how to get a deleted sprite back, too. Sounds like something I'd do.
   capability:
-    ja: 編集対象ごとの操作を取り消したり、削除したスプライトを復元したりできるよ。
+    ja: 編集対象ごとの操作を取り消したり、削除したスプライトを復元したりできます。
     en:
-    - 'You can '
-    - span:
-        text: undo edits
-        style: keyword
-    - ' separately for each thing you edit, and '
-    - span:
-        text: restore
-        style: keyword
-    - ' a sprite you deleted.'
+      - "You can "
+      - span:
+          text: undo edits
+          style: keyword
+      - " separately for each thing you edit, and "
+      - span:
+          text: restore
+          style: keyword
+      - " a sprite you deleted."
   example:
-    ja: 削除したスプライトは「編集」→「削除の取り消し」で、直近から順に復元できるよ。
-    en: You can get back deleted sprites with "Edit" → "Restore Sprite", starting with the last one you deleted.
+    ja: 削除したスプライトは、「編集」→「削除の取り消し」で、直近から順に復元できます。最後に積んだものから取り出す、スタックという仕組みに似て……いえ、続けますね。
+    en: You can get back deleted sprites with "Edit" → "Restore Sprite", starting with the last one you deleted. It is rather like a stack, where the last thing you put in comes out first, and... no, let me go on.
   how:
-    ja: コードを直前の状態に戻したり、消したスプライトを復元したりするには？
-    en: How do I put code back the way it was, or bring back a sprite I deleted?
+    ja: 積んだホットケーキを上から食べる感じ？ で、コードを直前に戻すのと、消したスプライトを復元するのは、どうやるの？
+    en: Like eating pancakes from the top of the pile? So how do I put code back the way it was, or bring back a sprite I deleted?
   prepare:
-    ja: 練習用のコピーを使おう。コードを少し変更して、どの対象を編集したか確認してね。
-    en: Use a practice copy. Change the code a little, and note which sprite you were editing.
+    ja: 練習用のコピーを使いましょう。コードを少し変更して、どの対象を編集したか確認してください。
+    en: Please use a practice copy. Change the code a little, and note which sprite you were editing.
   entry:
-    ja: 元の対象へ戻って、コード画面で「元に戻す」（直前の操作を取り消して前の状態に戻すこと）を使おう。取り消し履歴は対象ごとに保たれるよ。
-    en: Go back to that sprite and use "Undo" in its code view (it cancels your last step and puts things back as they were). Each thing you edit keeps its own undo history.
+    ja: 元の対象へ戻って、コード画面で「元に戻す」（直前の操作を取り消して前の状態に戻すこと）を使ってください。取り消し履歴は対象ごとに保たれます。
+    en: Please go back to that sprite and use "Undo" in its code view (it cancels your last step and puts things back as they were). Each thing you edit keeps its own undo history.
   try:
-    ja: コード修正を戻す操作と、消したスプライトを戻す操作を、編集メニューで探してみるね。
-    en: I'll look in the Edit menu for the item that undoes a code edit and the item that brings back a deleted sprite.
+    ja: コードを戻すのと、消したスプライトを戻すの。編集メニューのどこにあるか、両方探してみるね。
+    en: One undoes a code edit, the other brings back a deleted sprite. I'll hunt for both in the Edit menu.
     figure:
       alt:
         ja: 編集メニューが開き、「削除の取り消し」と「元に戻す」が赤い枠で囲まれている。
@@ -49,8 +49,8 @@ lines:
         ja: 編集メニュー：上の「削除の取り消し」は消したスプライト、下の「元に戻す」はコード
         en: 'The Edit menu: "Restore" at the top is for deleted sprites, "Undo" below it is for code'
   check:
-    ja: 履歴はSB3には残らないよ。別画面などでコードが変わった場合は、古い履歴が破棄されることがあるんだ。
-    en: The history isn't saved in the SB3. If the code was changed somewhere else, such as in another window, the old history may be dropped.
+    ja: 大事な注意です。履歴はSB3には残りません。別画面などでコードが変わった場合は、古い履歴が破棄されることがあります。
+    en: This is an important warning. The history is not saved in the SB3. If the code was changed somewhere else, such as in another window, the old history may be dropped.
   review:
-    ja: コードの取り消しと、スプライトの復元は別の操作なんだね。
-    en: So undoing code and restoring a sprite are two different things.
+    ja: コードの取り消しと、スプライトの復元は別々なんだね。しかもSB3には残らないから、あとで戻せばいいやって思わないようにする。
+    en: So undoing code and restoring a sprite are two different things. And the history isn't in the SB3, so I won't count on undoing it later.

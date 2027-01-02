@@ -1,29 +1,29 @@
 # 「作品へのデータの同梱と外部参照を選ぶ」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: 作品へのデータの同梱と外部参照を選ぶ
-  en: Choose between including data in your project and linking to it
-- ja: 機能拡張や素材を作品に含めるか参照するかを選び、必要な環境を確認できます。
-  en: Choose whether extensions and assets go inside your project or are linked, and check what it needs to run.
-- ja: 素材をGitHub Pagesで公開して参照する
-  en: Publish assets to GitHub Pages and link to them
+  - ja: 作品へのデータの同梱と外部参照を選ぶ
+    en: Choose between including data in your project and linking to it
+  - ja: 機能拡張や素材を作品に含めるか参照するかを選び、必要な環境を確認できます。
+    en: Choose whether extensions and assets go inside your project or are linked, and check what it needs to run.
+  - ja: 素材をGitHub Pagesで公開して参照する
+    en: Publish assets to GitHub Pages and link to them
 lines:
   want:
-    ja: 渡したファイルだけで開ける？ 別の素材や機能拡張も必要？
+    ja: これ、渡したファイルだけで開けるのかな？ 素材とか機能拡張とかも、別に持たせなきゃだめ？
     en: Can people open my project with just the file I give them? Or do they need other assets and extensions, too?
   clarify:
-    ja: 受け取る人はネットを使える？ 保存したファイルだけで開く予定？
-    en: Can the person who gets it use the internet? Will they open it with only the saved file?
+    ja: よい心配りです。受け取る人はネットを使えますか？ それとも、保存したファイルだけで開く予定でしょうか？
+    en: It is kind of you to think of that. Can the person who gets it use the internet? Or will they open it with only the saved file?
   answer:
-    ja: ネットのない場所でも開く予定だよ。必要な素材や機能拡張を確認したい。
-    en: They'll open it in a place with no internet. I want to check which assets and extensions they need.
+    ja: ネットのない場所で開くんだって。だから、いる素材と機能拡張を確認しときたい。
+    en: They'll open it somewhere with no internet. So I want to check which assets and extensions it needs.
   capability:
-    ja: 機能拡張や素材を作品に含めるか参照するかを選んで、必要な環境を確かめられるよ。
+    ja: 機能拡張や素材は、作品に含めるか参照するかを選んで、必要な環境を確かめられますよ。
     en:
-    - 'You can choose whether extensions and assets are '
-    - span:
-        text: included or linked
-        style: keyword
-    - ', and check what your project needs to run.'
+      - "You can choose whether extensions and assets are "
+      - span:
+          text: included or linked
+          style: keyword
+      - ", and check what your project needs to run."
     figure:
       alt:
         ja: 作品へのデータの同梱と外部参照を選ぶ：同梱：データを作品に含める → 参照：外部から取得する
@@ -32,17 +32,17 @@ lines:
         ja: 作品へのデータの同梱と外部参照を選ぶ
         en: Choose between including data in your project and linking to it
   example:
-    ja: 機能拡張を参照する方式だと、開く人にもネット接続が必要になることがあるよ。コードを同梱しても、外部のサービスを使う機能拡張は通信が必要なんだ。
+    ja: 機能拡張を参照する方式だと、開く人にもネット接続が必要になることがあります。コードを同梱しても、外部のサービスを使う機能拡張は通信が必要です。
     en: If an extension is linked, the people who open your project may need the internet, too. And even if you include the code, an extension that uses an outside service still needs the network.
   how:
-    ja: ネットにつながらない場所でも使えるか、どう確かめればいい？
-    en: How do I check whether it works in a place with no internet?
+    ja: えー、入れても通信がいるやつがあるの？ じゃあ、ネットなしで使えるかどうか、どう確かめればいい？
+    en: What, some need the network even when they're included? Then how do I check whether it works with no internet?
   prepare:
-    ja: 機能拡張や素材を使う練習用作品で、格納方式を確認しよう。
-    en: Look at how things are stored in a practice project that uses extensions and assets.
+    ja: まずは、機能拡張や素材を使う練習用作品で、格納方式を確認しましょう。
+    en: First, please look at how things are stored in a practice project that uses extensions and assets.
   entry:
-    ja: 「ファイル」→「作品の設定」の「機能拡張…」と「組み込みデータ…」で、機能拡張のコード・素材・ソースデータ（作品の中のYAMLなど、もとの文書）の格納方式を見よう。格納方式は、作品の中に入れるか、ネット上から読みに行くかの置き方だよ。
-    en: Go to "File" → "Project Settings", and open "Extensions…" and "Project Data…". Look at how the extension code, the assets and the source data are stored. Source data means original documents, such as YAML in the project. How something is stored means whether it's inside the project or read from the internet.
+    ja: 「ファイル」→「作品の設定」の「機能拡張…」と「組み込みデータ…」で、機能拡張のコード・素材・ソースデータ（作品の中のYAMLなど、もとの文書）の格納方式を見てください。格納方式とは、作品の中に入れるか、ネット上から読みに行くかの置き方のことです。
+    en: Please go to "File" → "Project Settings", and open "Extensions…" and "Project Data…". Look at how the extension code, the assets and the source data are stored. Source data means original documents, such as YAML in the project. How something is stored means whether it is inside the project or read from the internet.
     figure:
       alt:
         ja: 上はファイルメニューの「作品の設定」の中の「機能拡張…」と「組み込みデータ…」、下は素材ごとの格納方式の画面。
@@ -51,11 +51,11 @@ lines:
         ja: 「組み込みデータ…」を開いた画面：素材ごとに格納方式を選べる
         en: 'The window "Project Data…" opens: choose how each asset is stored'
   try:
-    ja: ネットのない場所で開く予定なら、保存と配布の前に何を確かめる？
-    en: If I'm going to open it in a place with no internet, what do I check before I save and share it?
+    ja: なるほど、置き方が見えた。ネットのない場所で開くなら、保存して配る前に何を見とけばいい？
+    en: I see how everything's stored now. If it's for a place with no internet, what do I check before I save and share it?
   check:
-    ja: 機能拡張のコードと素材が作品に入っているか確かめよう。外部のサービスを使う機能拡張は、同梱してもHTMLにしてもネットが必要だよ。保存したファイルは、ネットのない状態で開き直して試してね。
-    en: Check that the extension code and the assets are inside the project. An extension that uses an outside service needs the internet even if you include it or make an HTML file. Open the saved file again with the internet off, and try it.
+    ja: 機能拡張のコードと素材が作品に入っているか確かめてください。外部のサービスを使う機能拡張は、同梱してもHTMLにしてもネットが必要です。保存したファイルは、ネットのない状態で開き直して試してくださいね。
+    en: Please check that the extension code and the assets are inside the project. An extension that uses an outside service needs the internet even if you include it or make an HTML file. Please open the saved file again with the internet off, and try it.
   review:
-    ja: 作品に含めたデータと外部から取得するデータを区別して、配布先と同じ条件で再生を試すんだね。全部持っていくか、必要なときに取りに行くか。お弁当と学食みたいだね。
-    en: I tell the data inside the project from the data it gets from outside, and try playing it under the same conditions as the people I share it with. Take everything along, or go and get it when you need it. It's like a packed lunch and the cafeteria.
+    ja: 全部持ってくか、いるときに外から取ってくるか。お弁当と学食みたいだね。どっちのデータか見分けて、配る相手と同じ条件で動かしてみるよ。
+    en: Take everything along, or get it from outside when you need it. It's like a packed lunch and the cafeteria. I'll tell which data is which, and try it under the same conditions as the people I share it with.

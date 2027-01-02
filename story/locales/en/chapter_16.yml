@@ -1,44 +1,44 @@
 # 「コードとコメントを整える」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: コードとコメントを整える
-  en: Tidy up code and comments
-- ja: コードとコメントを整列できます。関係に沿った再配置は、確定前にプレビューできます。
-  en: Align code and comments. When you arrange scripts by how they're linked, you can preview the result before you apply it.
-- ja: 似た処理を検索する
-  en: Search for similar code
-- ja: 使っていないブロックや変数を確認して片付ける
-  en: Check for unused blocks and variables and clear them away
+  - ja: コードとコメントを整える
+    en: Tidy up code and comments
+  - ja: コードとコメントを整列できます。関係に沿った再配置は、確定前にプレビューできます。
+    en: Align code and comments. When you arrange scripts by how they're linked, you can preview the result before you apply it.
+  - ja: 似た処理を検索する
+    en: Search for similar code
+  - ja: 使っていないブロックや変数を確認して片付ける
+    en: Check for unused blocks and variables and clear them away
 lines:
   want:
-    ja: 整理すると、せっかく書いたコメントが隣のコードに重なりそう。
-    en: If I tidy up, the comments I took the trouble to write might land on top of the code next door.
+    ja: きれいに整理したいけど、せっかく書いたコメントが隣のコードに重なりそう。
+    en: I want to tidy up, but the comments I took the trouble to write might land on top of the code next door.
   clarify:
-    ja: コメントを消さずに、関係するコードのそばへ整理したいのかな？
-    en: So you want to keep your comments and put them beside the code they belong to?
+    ja: コメントを消さずに、関係するコードのそばへ整理したい、ということでしょうか？
+    en: So you want to keep your comments and put them beside the code they belong to. Is that right?
   answer:
-    ja: そう。説明がどのコードに付くか分かる配置にしたい。
-    en: Yes. I want a layout that shows which code each note is about.
+    ja: そう。どの説明がどのコードのか、ぱっと見て分かるようにしたい。
+    en: Yeah. I want to see at a glance which note goes with which code.
   capability:
-    ja: コードとコメントを整列できるよ。関係に沿った再配置は、確定する前にプレビューできるんだ。
+    ja: コードとコメントを整列できます。関係に沿った再配置は、確定する前にプレビューできますよ。
     en:
-    - 'You can '
-    - span:
-        text: align
-        style: keyword
-    - ' code and comments. When you arrange by how things are linked, you can '
-    - span:
-        text: preview
-        style: keyword
-    - ' it before you apply it.'
+      - "You can "
+      - span:
+          text: align
+          style: keyword
+      - " code and comments. When you arrange by how things are linked, you can "
+      - span:
+          text: preview
+          style: keyword
+      - " it before you apply it."
   example:
-    ja: 関数やメッセージ（スプライトやステージの間で送る合図のこと）でつながる順に並べる機能には、確定前のプレビューがあるよ。
-    en: There's a preview when you arrange scripts in the order they're linked by functions and messages (signals sent between sprites and the Stage).
+    ja: 確定前のプレビューがあるのは、関数やメッセージ（スプライトやステージの間で送る合図のこと）でつながる順に並べる機能です。
+    en: There is a preview when you arrange scripts in the order they are linked by functions and messages (signals sent between sprites and the Stage).
   how:
-    ja: 今のコードを整列したり、関係に沿って並べ直したりするには？
-    en: How do I align my code, or arrange it by how it's linked?
+    ja: 味見つきなんだ。コードを整列したり、関係に沿って並べ直したりするには、どうするの？
+    en: So I get a taste first. How do I align my code, or arrange it by how it's linked?
   prepare:
-    ja: 「関数練習」で赤い「星を並べる」を右クリック。「コメントを追加」で「星を作る」と書いておこう。
-    en: In "Function practice", right-click the red "line up stars". Choose "Add Comment" and write "make stars".
+    ja: 「関数練習」で赤い「星を並べる」を右クリックしてください。「コメントを追加」で「星を作る」と書いておきましょう。
+    en: In "Function practice", please right-click the red "line up stars". Choose "Add Comment" and write "make stars".
     figure:
       alt:
         ja: 「星を並べる」の横の黄色いメモに「星を作る」と書かれている。
@@ -47,11 +47,11 @@ lines:
         ja: コメントを書いた後：「星を並べる」に「星を作る」のメモが付く
         en: 'After writing the comment: "line up stars" has a note, "make stars"'
   entry:
-    ja: 「コード」→「スクリプトを列にそろえる」を押すと、すぐに整列するよ。コメントの位置を確かめて、いったん「編集」→「元に戻す」で戻してね。
-    en: '"Code" → "Align scripts in columns" aligns them right away. Check where the comment went, then go back for now with "Edit" → "Undo".'
+    ja: 「コード」→「スクリプトを列にそろえる」を押すと、すぐに整列します。コメントの位置を確かめて、いったん「編集」→「元に戻す」で戻してください。
+    en: '"Code" → "Align scripts in columns" aligns them right away. Please check where the comment went, then go back for now with "Edit" → "Undo".'
   try:
-    ja: 「コード」→「呼び出しやメッセージに沿って並べる…」でプレビューを見て「キャンセル」。次は「スクリプトを一列に並べる…」で縦と横を比べてみるね。
-    en: I look at the preview of "Code" → "Arrange scripts by calls and messages…" and "Cancel" it. Next, in "Arrange scripts in one row or column…", I compare a column with a row.
+    ja: 「コード」→「呼び出しやメッセージに沿って並べる…」でプレビューだけ見て「キャンセル」。次は「スクリプトを一列に並べる…」で、縦と横を見比べるね。
+    en: I peek at the preview of "Code" → "Arrange scripts by calls and messages…" and "Cancel" it. Next, in "Arrange scripts in one row or column…", I compare a column with a row.
     figure:
       alt:
         ja: プレビューの上に「今の配置を読む順序」と「並べる方向」、下に「キャンセル」と「再配置する」がある。
@@ -60,8 +60,8 @@ lines:
         ja: 「スクリプトを一列に並べる…」のプレビュー：「並べる方向」で縦と横を選べる
         en: 'The preview of "Arrange scripts in one row or column…": choose a column or a row in "New layout"'
   check:
-    ja: 「再配置する」で確定したら、「元に戻す」（Undo）を1回押せば直前の配置に戻せるよ。配置から実行順序は決まらないよ。
-    en: After you apply it with "Rearrange", one "Undo" takes you back to the layout you had. The layout doesn't decide the order in which scripts run.
+    ja: 「再配置する」で確定したら、「元に戻す」（Undo）を1回押せば直前の配置に戻せます。ちなみに、配置から実行順序は決まりませんよ。
+    en: After you apply it with "Rearrange", one "Undo" takes you back to the layout you had. By the way, the layout does not decide the order in which scripts run.
   review:
-    ja: 再配置はプレビューで確かめてから決められるし、配置と実行順は別なんだね。コメントに『あとで直す』って書いたの、たぶん三回目。
-    en: So I can check a new layout in the preview before I decide, and layout and running order are separate things. That's probably the third comment where I wrote "fix this later".
+    ja: プレビューを見てから決めればいいし、上に置いたやつが先に動くわけでもないんだ。コメントに『あとで直す』って書いたの、たぶん三回目。
+    en: I can look at the preview before I decide, and being at the top doesn't mean a script runs first. That's probably the third comment where I wrote "fix this later".

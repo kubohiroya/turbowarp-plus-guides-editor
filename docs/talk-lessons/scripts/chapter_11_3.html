@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_11_3--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: 「星を並べる」の中身を見たいけど、どこにあるの？
+<span class="ln" id="L38">38</span>        text: &quot;「星を並べる」の中身が見たい。どこにあるの？ スクロールして探すの、もう飽きた。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_11_3--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 処理に名前を付けて呼び出せるのが関数だよ。中身を書いた場所を定義というんだ。そこへ行ってみる？
+<span class="ln" id="L43">43</span>        text: &quot;処理に名前を付けて呼び出せるのが関数です。中身を書いた場所を定義といいます。そこへ行ってみましょうか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_11_3--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: 帰り道も教えて。コードの中で迷子になりそう！
+<span class="ln" id="L48">48</span>        text: &quot;行く！ でも帰り道も教えて。コードの中で迷子になって、おやつに間に合わないのは困る。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -60,10 +60,10 @@
 <span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        text:
 <span class="ln" id="L62">62</span>          - &quot;右クリックで&quot;
-<span class="ln" id="L63">63</span>          - {span: {text: &quot;ジャンプ&quot;, style: keyword}}
-<span class="ln" id="L64">64</span>          - &quot;すると、矢印をたどって表示が移るよ。すぐに&quot;
-<span class="ln" id="L65">65</span>          - {span: {text: &quot;Esc&quot;, style: keyword}}
-<span class="ln" id="L66">66</span>          - &quot;を押すと元の位置へ戻れるよ。&quot;
+<span class="ln" id="L63">63</span>          - span: {text: &quot;ジャンプ&quot;, style: keyword}
+<span class="ln" id="L64">64</span>          - &quot;すると、矢印をたどって表示が移ります。すぐに&quot;
+<span class="ln" id="L65">65</span>          - span: {text: &quot;Esc&quot;, style: keyword}
+<span class="ln" id="L66">66</span>          - &quot;を押すと元の位置へ戻れますので、ご安心ください。&quot;
 <span class="ln" id="L67">67</span>        figure:
 <span class="ln" id="L68">68</span>          asset: figure_chapter_11_3
 <span class="ln" id="L69">69</span>          alt: &quot;関数とメッセージをそれぞれ往復し、ジャンプ直後のEscでも元の表示に戻る。&quot;
@@ -72,12 +72,12 @@
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_11_3--example">会話で読む</a><span class="ln" id="L72">72</span>    - Pura.say:
 <span class="ln" id="L73">73</span>        styles: [pura]
 <span class="ln" id="L74">74</span>        anchor: example
-<span class="ln" id="L75">75</span>        text: メッセージは、別のスクリプトに送る合図だよ。黄色い「星の準備を送る」から受け取る場所へも移動できるんだ。
+<span class="ln" id="L75">75</span>        text: &quot;メッセージは、別のスクリプトに送る合図です。黄色い「星の準備を送る」から受け取る場所へも移動できます。&quot;
 <span class="ln" id="L76">76</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_11_3--how">会話で読む</a><span class="ln" id="L77">77</span>    - Moko.say:
 <span class="ln" id="L78">78</span>        styles: [moko]
 <span class="ln" id="L79">79</span>        anchor: how
-<span class="ln" id="L80">80</span>        text: 行った先から、逆にたどることもできるの？
+<span class="ln" id="L80">80</span>        text: &quot;着いた先から、逆にたどるのもできる？&quot;
 <span class="ln" id="L81">81</span>        waitFor: advance
 </div><span class="ln" id="L82">82</span>    - goto: practice
 <span class="ln" id="L83">83</span><span id="scene-practice"></span>  practice:
@@ -91,7 +91,7 @@
 <span class="ln" id="L91">91</span>        styles: [pura]
 <span class="ln" id="L92">92</span>        anchor: prepare
 <span class="ln" id="L93">93</span>        point: {block: call}
-<span class="ln" id="L94">94</span>        text: ステージをクリックして会話を一つ進めたら、「配置練習」で赤い「星を並べる」から定義へ飛び、すぐにEscで戻ろう。
+<span class="ln" id="L94">94</span>        text: &quot;できますよ。ステージをクリックして会話を一つ進めたら、「配置練習」で赤い「星を並べる」から定義へ飛んでください。すぐにEscで戻りましょう。&quot;
 <span class="ln" id="L95">95</span>        figure:
 <span class="ln" id="L96">96</span>          asset: result_chapter_11_3_prepare
 <span class="ln" id="L97">97</span>          alt: &quot;呼び出すブロックのメニューで「関数の定義へジャンプ」を赤枠で示す。&quot;
@@ -102,7 +102,7 @@
 <span class="ln" id="L102">102</span>        styles: [pura]
 <span class="ln" id="L103">103</span>        anchor: entry
 <span class="ln" id="L104">104</span>        point: {block: def}
-<span class="ln" id="L105">105</span>        text: 関数を呼んだ場所を呼び出し元というよ。もう一度飛んで、定義の先頭を右クリック。「関数の呼び出し元へジャンプ」で呼んだ場所に移ろう。
+<span class="ln" id="L105">105</span>        text: &quot;関数を呼んだ場所を呼び出し元といいます。もう一度飛んで、定義の先頭を右クリックしてください。「関数の呼び出し元へジャンプ」で、呼んだ場所に移りましょう。&quot;
 <span class="ln" id="L106">106</span>        figure:
 <span class="ln" id="L107">107</span>          asset: result_chapter_11_3_entry
 <span class="ln" id="L108">108</span>          alt: &quot;定義の先頭を右クリックしたメニューで「関数の呼び出し元へジャンプ」を赤枠で示す。&quot;
@@ -114,7 +114,7 @@
 <span class="ln" id="L114">114</span>        styles: [moko]
 <span class="ln" id="L115">115</span>        anchor: try
 <span class="ln" id="L116">116</span>        point: {block: send}
-<span class="ln" id="L117">117</span>        text: 今度は黄色い「星の準備を送る」から「メッセージの受信先へジャンプ」。まず「配置練習」を選んで、受け取る側の先頭から「メッセージの送信元へジャンプ」を試すね。
+<span class="ln" id="L117">117</span>        text: &quot;次は黄色い「星の準備を送る」から「メッセージの受信先へジャンプ」。まず「配置練習」を選ぶね。着いたら、受け取る側の先頭から「メッセージの送信元へジャンプ」！&quot;
 <span class="ln" id="L118">118</span>        figure:
 <span class="ln" id="L119">119</span>          asset: result_chapter_11_3_try
 <span class="ln" id="L120">120</span>          alt: &quot;送信ブロックの「メッセージの受信先へジャンプ」に二つの受信先が並ぶ。上の「配置練習」を選ぶ。&quot;
@@ -134,7 +134,7 @@
 <span class="ln" id="L134">134</span>        styles: [pura]
 <span class="ln" id="L135">135</span>        anchor: check
 <span class="ln" id="L136">136</span>        point: {block: send}
-<span class="ln" id="L137">137</span>        text: 同じ送信ブロックから今度は「練習相手」へジャンプ。すぐEscで戻ったら、右上の「実行画面」タブを開いて続けよう。
+<span class="ln" id="L137">137</span>        text: &quot;同じ送信ブロックから、今度は「練習相手」へジャンプしてください。すぐEscで戻ったら、右上の「実行画面」タブを開いて続けましょう。&quot;
 <span class="ln" id="L138">138</span>        figure:
 <span class="ln" id="L139">139</span>          asset: result_chapter_11_3_check
 <span class="ln" id="L140">140</span>          alt: &quot;同じ二つの受信先のうち、別のスプライト「練習相手」を赤枠で示す。&quot;
@@ -146,7 +146,7 @@
 <span class="ln" id="L146">146</span>        styles: [moko]
 <span class="ln" id="L147">147</span>        anchor: review
 <span class="ln" id="L148">148</span>        point: sprite.list
-<span class="ln" id="L149">149</span>        text: 同じ「星の準備」でも、受信するスプライトを選べるね。矢印が見えないときも、移動先のスプライト名で確かめられるよ。
+<span class="ln" id="L149">149</span>        text: &quot;同じ「星の準備」でも、どのスプライトに飛ぶか選べるんだ。矢印が見えなくても、スプライトの名前を見れば行き先が分かる。迷子、卒業！&quot;
 <span class="ln" id="L150">150</span>        figure:
 <span class="ln" id="L151">151</span>          asset: result_chapter_11_3_review
 <span class="ln" id="L152">152</span>          alt: &quot;「練習相手」で合図を受け取るブロックと、戻った先の「配置練習」の送信ブロック。&quot;

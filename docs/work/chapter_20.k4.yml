@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 「ゲームオーバー」を送っているけど、誰が受け取るんだっけ？送ったのはぼくじゃないよ。……たぶん。
+        text: "「ゲームオーバー」を送ってるけど、誰が受け取るんだっけ？ 送ったのはぼくじゃないよ。……たぶん。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 探したいのはメッセージを送る処理？ 受け取った後の処理？
+        text: "犯人さがしはしませんよ。お探しなのは、メッセージを送る処理ですか？ 受け取った後の処理ですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: 両方をつなげて見たい。受け取り先のないメッセージも調べたい。
+        text: "両方、つなげて見たい。あと、誰も受け取ってないメッセージがないかも気になる。"
         waitFor: advance
     - goto: feature
   feature:
@@ -62,7 +62,7 @@ scenes:
           - span: {text: "メッセージの関係図", style: keyword}
           - "から、"
           - span: {text: "送信元と受信先", style: keyword}
-          - "のコードを確かめられるよ。"
+          - "のコードを確かめられます。"
         figure:
           asset: figure_chapter_20
           alt: "メッセージの送信元と受信先を見る：送信元：メッセージを送る → メッセージ名でつなぐ → 受信先：受け取って処理"
@@ -71,12 +71,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 相手のコードへ飛べるんだ。送る側だけ、受け取る側だけのメッセージも、警告で見つけられるよ。
+        text: "相手のコードへ飛べますよ。送る側だけ、受け取る側だけのメッセージも、警告で見つけられます。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 送る側と受け取る側をまとめて調べるには、どこを開くの？
+        text: "出前を頼んだのに、誰も出てこないってやつだ。送る側と受け取る側をまとめて調べるには、どこを開くの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -90,13 +90,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: palette.events
-        text: 練習用コピーで、同じ名前のメッセージを送るブロックと受け取るブロックを用意しよう。
+        text: "練習用コピーで、同じ名前のメッセージを送るブロックと受け取るブロックを用意してください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: panel.messages
-        text: 編集パネル左端の「メッセージ」を開いて、送信と受信を切り替えよう。関係図の名前やブロックを押すと、そのコードへ移動するよ。
+        text: "編集パネル左端の「メッセージ」を開いて、送信と受信を切り替えましょう。関係図の名前やブロックを押すと、そのコードへ移動します。"
         figure:
           asset: result_chapter_20_entry
           alt: "「送信」と「受信」の切り替えの下で、「配置練習」の送るブロックから「星の準備」を通って、受け取る「配置練習」へ矢印が伸びている。"
@@ -105,7 +105,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 同じ「ゲームオーバー」という名前で送信と受信のブロックを置き、メッセージパネルでそれぞれの位置を確認してみるね。
+        text: "名前は「ゲームオーバー」でそろえて、送信と受信のブロックを置くよ。それぞれどこにいるか、メッセージパネルで見てみるね。"
         waitFor: advance
     - goto: more
   more:
@@ -118,13 +118,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 名前を変えると、そのメッセージを使う送信・受信ブロックの表示が一緒に変わるよ。
+        text: "ちなみに、名前を変えると、そのメッセージを使う送信・受信ブロックの表示が一緒に変わります。一つずつ直さなくてよいんですよ。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 同じメッセージ名を使う送信と受信のブロックを、関係図から確かめられるんだね。
+        text: "一緒に変わるの、楽でいいな。同じ名前を送るほうと受け取るほうが、関係図でつながって見える。もう誰宛てか迷わない！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

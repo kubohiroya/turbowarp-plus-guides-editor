@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I opened a project someone gave me, and I got a question about extensions and an error. Do I just press everything?
+        text: I opened a project someone gave me, and I got a question about extensions and an error. It's a pain. Can I just press everything?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: No, don't press everything. Never choose "Enable all and run" for extensions you don't know. What do you see now, a download that failed? Or a question before the project runs?
+        text: Please do not press everything. Never choose "Enable all and run" for extensions you do not know. What do you see now, a download that failed? Or a question before the project runs?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: I want to learn to tell them apart. I want to check what the screen says before I choose what to do. Blocks from someone I don't know are like candy from a stranger, right?
+        text: OK, I won't. I want to tell them apart, and read the screen before I choose what to do. Blocks from someone I don't know are like candy from a stranger, right?
         waitFor: advance
     - goto: feature
   feature:
@@ -111,9 +111,9 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "When you open a project, you can check its extensions: "
+          - "That is right. When you open a project, you can check its extensions: "
           - span:
-              text: where they come from, whether they've loaded, and on what terms they run
+              text: where they come from, whether they have loaded, and on what terms they run
               style: keyword
           - .
         waitFor: advance
@@ -122,13 +122,13 @@ scenes:
           - pura
         anchor: example
         point: editor.fileMenu
-        text: If a download failed, press "Try again", or use "Project Diagnostics…" in "Project Properties" (the title, the author's name and other information about the project) to see how far the loading got.
+        text: If a download failed, please press "Try again". Or use "Project Diagnostics…" in "Project Properties" (the title, the author's name and other information about the project) to see how far the loading got.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: When I'm asked about an extension I've never seen, where do I look?
+        text: Then what if I'm asked about an extension I've never seen? Where do I look?
         waitFor: advance
     - goto: practice
   practice:
@@ -164,13 +164,13 @@ scenes:
           - pura
         anchor: prepare
         point: tutorial.references
-        text: If you aren't asked anything, practice reading the message with the example in the feature guide.
+        text: First, let us practice reading the message. If you are not asked anything, please use the example in the feature guide.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
-        text: In the message, read where the extension comes from and who made it. For an extension you don't know, you can choose "Do not run" in "Review each extension".
+        text: In the message, please read where the extension comes from and who made it. For an extension you do not know, you can choose "Do not run" in "Review each extension".
         figure:
           asset: result_chapter_30_entry
           alt: The "This project wants to run extensions" window. The lines showing where the extension comes from and who made it, and "Review each extension", are outlined in red.
@@ -180,7 +180,7 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: When I see "download failed", or a question about the terms for running, what should I look into first? I'll think about it.
+        text: '"download failed", and a question about the terms for running. They look alike, but I bet I start in different places. What do I look at first for each? Let me think.'
         waitFor: advance
     - goto: more
   more:
@@ -215,14 +215,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: If a download failed, look at the URL and how the loading went. If you're asked before the project runs, look at who provides the extension and its terms. Go ahead only when you know what's in it.
+        text: If a download failed, look at the URL and how the loading went. If you are asked before the project runs, look at who provides the extension and its terms. Please go ahead only when you know what is in it.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So a failed download and a question before running are different things. I won't run an extension if I can't tell what it is.
+        text: "\"Couldn't get it\" and \"is it OK to run it?\" are two different things. If I can't tell what an extension is, I don't run it."
         waitFor: advance
 bubbleStyles:
   pura:

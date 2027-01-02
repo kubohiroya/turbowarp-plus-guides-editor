@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 3、1の後ろに2を足したら、なぜか2が先頭にいるよ。2が列に割り込んだの？
+        text: "3、1の後ろに2を足したら、なぜか2が先頭にいる。おやつの列に割り込むなんて、ずるい！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 割り込んだ瞬間を探そう。順番に並べた数の集まりを「配列」と呼ぶよ。
+        text: "決めつける前に、割り込んだ瞬間を探しましょう。順番に並べた数の集まりを「配列」と呼びます。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: 最初と最後だけ見ても、途中で何をしたか分からないね。
+        text: "最初と最後だけ見ても、途中で何があったか分かんないや。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,20 +59,20 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
-          - "「パネル」の"
-          - {span: {text: "「データ構造の観察」", style: keyword}}
-          - "で、一つずつ変化を記録できるよ。"
+          - "そこで、「パネル」の"
+          - span: {text: "「データ構造の観察」", style: keyword}
+          - "の出番です。一つずつ変化を記録できますよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
         point: code.workspace
-        text: Labのブロックを読んでみよう。3、1の後ろに2を追加して、そのあと先頭と末尾を交換するんだ。
+        text: "Labのブロックを読んでみましょう。3、1の後ろに2を追加して、そのあと先頭と末尾を交換しています。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 追加した直後なら、まだ2は最後にいるのかな？
+        text: "じゃあ、足したすぐあとなら、まだ2は最後にいる？"
         waitFor: advance
     - goto: practice
   practice:
@@ -85,20 +85,20 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: このセリフをクリックしてから「パネル」→「データ構造の観察」→「タブで表示」を選ぼう。記録を始めると、この練習のブロックが自動で動くよ。
+        text: "このセリフをクリックしてから、「パネル」→「データ構造の観察」→「タブで表示」を選んでください。記録を始めると、この練習のブロックが自動で動きます。"
         waitFor: advance
     - broadcastMessageAndWait: 観察の記録開始
     - broadcastMessageAndWait: 交換後に記録を終了
     - Pura.say:
         styles: [pura]
         anchor: entry
-        text: 最後は2、1、3だね。追加した直後の並びを見たいな。
+        text: "最後は2、1、3ですね。では、追加した直後の並びも見てみましょう。"
         waitFor: advance
     - broadcastMessageAndWait: 交換の一手前
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 一手前は3、1、2。配列の位置は0から数えるから、0番と2番の交換で先頭の数が変わったんだ。
+        text: "一手前は3、1、2だ。配列の位置は0から数えるから、0番と2番を交換して、先頭の数が変わったんだね。"
         waitFor: advance
     - goto: more
   more:
@@ -111,7 +111,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 「最新」で最後に戻ろう。「履歴」には操作の順番、「計測」には操作の回数が出るよ。
+        text: "大正解です！ 「最新」で最後に戻ってください。「履歴」には操作の順番、「計測」には操作の回数が出ます。"
         waitFor: advance
     - broadcastMessageAndWait: 最新の並び
     - broadcastMessageAndWait: 履歴の一覧
@@ -121,7 +121,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 2は割り込んでいなかった！　最後の交換で先頭に来たんだね。何度見返しても、作品の中の数は変わらなかったよ。
+        text: "2は割り込んでなかった！ 最後の交換で先頭に来ただけ。疑ってごめん。何回見返しても、作品の中の数は変わらなかったよ。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

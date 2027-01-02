@@ -24,7 +24,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "The test is red... and so is my face. It just says \"failed\". What am I supposed to fix?",
+          "text": "The test is red... and so is my face. It says \"failed\", but what am I supposed to fix?",
           "costumes": {
             "pura": "PuraIdle",
             "moko": "MokoThink"
@@ -47,7 +47,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "You want to see where the check failed, together with the expected value and the actual one?",
+          "text": "There is no need to blush. A failure is a clue. Would you like to see where the check failed, together with the expected value and the actual one?",
           "costumes": {
             "pura": "PuraExplain",
             "moko": "MokoIdle"
@@ -66,7 +66,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "Right. And after I fix it, I want the same test to tell me whether it works.",
+          "text": "Yes! And after I fix it, I want the same test to tell me it's OK now.",
           "costumes": {
             "pura": "PuraIdle",
             "moko": "MokoThink"
@@ -91,7 +91,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "From the test results, you can go to the block of the failed check, fix the code, and run the test again.",
+          "text": "You can do both. From the test results, you can go to the block of the failed check, fix the code, and run the test again.",
           "costumes": {
             "pura": "PuraExplain",
             "moko": "MokoIdle"
@@ -107,7 +107,7 @@
             }
           },
           "textRuns": [
-            "From the test results, you can go to ",
+            "You can do both. From the test results, you can go to ",
             {
               "span": {
                 "text": "the block of the failed check",
@@ -124,7 +124,7 @@
         {
           "id": "example",
           "actor": "pura",
-          "text": "If the expected value is 10 and the actual one is 8, \"Show block\" on the failure takes you back to the block that checked it.",
+          "text": "For example, if the expected value is 10 and the actual one is 8, \"Show block\" on the failure takes you back to the block that checked it.",
           "costumes": {
             "pura": "PuraExplain",
             "moko": "MokoIdle"
@@ -143,7 +143,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "How do I open the place where a test failed, and try again after I fix it?",
+          "text": "No hunting around? Phew. So how do I open the place where it failed, fix it and try again?",
           "costumes": {
             "pura": "PuraIdle",
             "moko": "MokoThink"
@@ -168,7 +168,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "Open a practice project that has tests. If you don't have one, read the example of a failure in the feature guide and think it through.",
+          "text": "Please open a practice project that has tests. If you do not have one, please read the example of a failure in the feature guide and think it through.",
           "costumes": {
             "pura": "PuraExplain",
             "moko": "MokoIdle"
@@ -187,7 +187,7 @@
         {
           "id": "entry",
           "actor": "pura",
-          "text": "Open the test run view from the menu for the run view, and run all the tests or just one.",
+          "text": "Please open the test run view from the menu for the run view, and run all the tests or just one.",
           "costumes": {
             "pura": "PuraExplain",
             "moko": "MokoIdle"
@@ -231,7 +231,7 @@
         {
           "id": "try",
           "actor": "moko",
-          "text": "Once I've fixed what made it 8, should I look at the old result, or run the test again?",
+          "text": "I fixed what made it 8. The old result's still on the screen. Can I just look at that, or do I have to run it again?",
           "costumes": {
             "pura": "PuraIdle",
             "moko": "MokoThink"
@@ -256,7 +256,7 @@
         {
           "id": "check",
           "actor": "pura",
-          "text": "Run it again. The old result belongs to the code before your fix. Tests run in a copy of your project, so also run the project normally to check how it works with the green flag, and extensions that use the network.",
+          "text": "Please run it again. The old result belongs to the code before your fix. Tests run in a copy of your project, so please also run the project normally to check how it works with the green flag, and extensions that use the network.",
           "costumes": {
             "pura": "PuraExplain",
             "moko": "MokoIdle"
@@ -275,7 +275,7 @@
         {
           "id": "review",
           "actor": "moko",
-          "text": "After I fix the code, I run the same test again and check the new result.",
+          "text": "The old result is like yesterday's menu. Once I've fixed the code, I run the same test again and look at the new result.",
           "costumes": {
             "pura": "PuraIdle",
             "moko": "MokoCelebrate"

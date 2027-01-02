@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "できあがった星のプログラムから、場所を決める青いブロックを一つだけ借りたいな。"
+        text: "できあがった星のプログラムから、場所を決める青いブロックを一つだけ借りたい。作り直すの、めんどくさいし。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: "元の一本を変えたくないんだね。ロックしたまま、コピーできるか試してみよう。"
+        text: "元の一本は変えたくないのですね。それなら、ロックしたままコピーできるか試してみましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: "錠が付くと、右クリックのメニューも全部使えなくなるのかな？"
+        text: "錠が付いたら、右クリックのメニューも全部使えなくなっちゃうの？"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,17 +58,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: "ロックしても「ブロックをコピー」は使えるよ。「ブロックを切り取り」は薄く表示されて選べないんだ。"
+        text: "全部ではありませんよ。ロックしても「ブロックをコピー」は使えます。「ブロックを切り取り」は薄く表示されて選べません。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: "コピーなら元のブロックは残るよ。切り取ると、元の一本の並びが変わるね。"
+        text: "コピーなら元のブロックは残ります。切り取ると、元の一本の並びが変わります。似ていますが、ここが大きな違いですよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: "同じ青を右クリックしたら、錠があるときとないときで何が違うの？"
+        text: "ほんとかな？ 同じ青を右クリックして、錠があるときとないときで見比べたい。"
         waitFor: advance
     - goto: practice
   practice:
@@ -82,7 +82,7 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: {block: key}
-        text: "左上のGキーのハットを右クリックして、「スクリプト全体」から「変更をロック」を選ぼう。"
+        text: "ぜひ比べてみましょう。左上のGキーのハットを右クリックして、「スクリプト全体」から「変更をロック」を選んでください。"
         figure:
           asset: result_chapter_11_14_prepare
           alt: "Gキーのハットを右クリックする。"
@@ -93,7 +93,7 @@ scenes:
         styles: [pura]
         anchor: entry
         point: {block: position}
-        text: "錠が付いたね。青を右クリックして、切り取りが薄いのを確かめたら「ブロックをコピー」を選ぼう。"
+        text: "錠が付きましたね。青を右クリックして、切り取りが薄いのを確かめたら「ブロックをコピー」を選んでください。"
         figure:
           asset: result_chapter_11_14_entry
           alt: "切り取りは薄い文字。すぐ下の「ブロックをコピー」を選ぶ。"
@@ -104,7 +104,7 @@ scenes:
         styles: [moko]
         anchor: try
         point: {block: key}
-        text: "コピーしても青は残っているよ。Gキーのハットを右クリックして、「スクリプト全体」からロックを解除するね。"
+        text: "コピーしても青は残ってる！ じゃあGキーのハットを右クリックして、「スクリプト全体」からロックを解除するね。"
         figure:
           asset: result_chapter_11_14_try
           alt: "ハットの右の錠を確認し、同じ一本のロックを解除する。"
@@ -123,7 +123,7 @@ scenes:
         styles: [pura]
         anchor: check
         point: {block: position}
-        text: "同じ青を右クリック。今度は「ブロックを切り取り」を選べるよ。切り取ったら、元に戻すところまで試そう。"
+        text: "同じ青を右クリックしてください。今度は「ブロックを切り取り」を選べます。切り取ったら、元に戻すところまで試しましょう。"
         figure:
           asset: result_chapter_11_14_check
           alt: "同じ青を右クリックすると「ブロックを切り取り」が有効になった。"
@@ -136,7 +136,7 @@ scenes:
         styles: [moko]
         anchor: review
         point: {block: position}
-        text: "錠があるときはコピー、外すと切り取りもできたよ。青も元どおり。これなら元の一本を守れるね！"
+        text: "錠があるとコピーだけ、外すと切り取りもできた。青も元どおり。大事な一本は、錠をかけとけば安心だね！"
         figure:
           asset: result_chapter_11_14_review
           alt: "切り取ると赤がハットにつながり、元に戻すと青が間に入る。"

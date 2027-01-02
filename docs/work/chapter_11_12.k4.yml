@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "星を並べるところと、合図が届くところを、Gキーの近くに集めたいな。"
+        text: "星を並べるとこと、合図が届くとこ、Gキーの近くに集めたいな。見に行くの遠いんだもん。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: "Gキーから出る二つの矢印を手がかりにしよう。左下の一本も動かす？"
+        text: "Gキーから出る二つの矢印を手がかりにしましょう。左下の一本も動かしますか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: "左下は今の場所でいいよ。つながった三本だけを動かしたい！"
+        text: "左下はそこでいいや。つながってる三本だけ動かしたい！"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,17 +58,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: "右クリックで相手を選択に加えてから、その三本だけで自動配置を始めよう。"
+        text: "では、右クリックで相手を選択に加えてから、その三本だけで自動配置を始めましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: "動いている間に定義をつかんで置けば、そこに固定して残りを並べられるよ。"
+        text: "動いている間に定義をつかんで置けば、そこに固定して残りを並べられます。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: "並べ終わったあと、前の配置と比べられる？"
+        text: "勝手に並んでくれるの、最高。終わったあと、前の配置と比べられる？"
         waitFor: advance
     - goto: practice
   practice:
@@ -82,7 +82,7 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: {block: key}
-        text: "まずCtrl（Macは⌘）＋クリックで左上のGキーを選ぼう。右クリックの「関数呼び出し一覧」で関数名を開き、「この関数を選択に追加」を選んでね。"
+        text: "比べられますよ。まずCtrl（Macは⌘）＋クリックで左上のGキーを選んでください。右クリックの「関数呼び出し一覧」で関数名を開き、「この関数を選択に追加」を選びましょう。"
         figure:
           asset: result_chapter_11_12_prepare
           alt: "Gキーから関数の定義と合図の受信先へ矢印が出る。"
@@ -94,7 +94,7 @@ scenes:
         styles: [pura]
         anchor: entry
         point: {block: key}
-        text: "左上をもう一度右クリック。「メッセージ送信一覧」から受信スクリプトをすべて選択に追加しよう。"
+        text: "左上をもう一度右クリックしてください。「メッセージ送信一覧」から、受信スクリプトをすべて選択に追加しましょう。"
         figure:
           asset: result_chapter_11_12_entry
           alt: "上の二本が選ばれた。左上の送信ブロックが次の手がかり。"
@@ -105,7 +105,7 @@ scenes:
         styles: [moko]
         anchor: try
         point: {block: def}
-        text: "三本が青くなったよ。「コード」から「スクリプトを動かしながら配置する」を開いて開始。赤い定義をドラッグして置いてみるね。"
+        text: "三本が青くなった！ 「コード」から「スクリプトを動かしながら配置する」を開いて開始。赤い定義をつかんで、よいしょ、ここに置く。"
         figure:
           asset: result_chapter_11_12_try
           alt: "左下を除く三本に青い輪郭が付き、定義は右上にある。"
@@ -125,7 +125,7 @@ scenes:
         styles: [pura]
         anchor: check
         point: code.workspace
-        text: "定義が固定されたね。「再配置する」を押して左下が動いていないことを確かめたら、Ctrl＋Z（Macは⌘＋Z）を一回押そう。"
+        text: "定義が固定されましたね。「再配置する」を押して左下が動いていないことを確かめたら、Ctrl＋Z（Macは⌘＋Z）を一回押してください。"
         figure:
           asset: result_chapter_11_12_check
           alt: "定義の固定と、位置を決めるボタン。"
@@ -138,7 +138,7 @@ scenes:
         styles: [moko]
         anchor: review
         point: {block: key}
-        text: "三本が元の場所に戻った！　次は違う場所に定義を置いて、矢印の見やすさを比べたいな。"
+        text: "三本とも元の場所に戻った！ 定義を別のとこに置いたら、矢印はもっと見やすいかな？ 次はそれ試す。"
         figure:
           asset: result_chapter_11_12_review
           alt: "位置を決めたときと、元に戻したとき。左下は同じ位置にある。"

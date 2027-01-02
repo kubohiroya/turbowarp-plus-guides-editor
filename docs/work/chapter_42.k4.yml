@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 星集めの古い版が一覧に並んで、今の版が探しにくい。『新しい作品』『新しい作品(2)』『新しい作品(3)』……どれが本物？
+        text: "星集めの古い版が一覧にずらーっと並んで、今のが見つからない。『新しい作品』『新しい作品(2)』『新しい作品(3)』……どれが本物？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 一覧から見えなくしたいだけ？ 保存した作品そのものを消したい？
+        text: "どれも本物そうな名前ですね。一覧から見えなくしたいだけですか？ それとも、保存した作品そのものを消したいですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: まず一覧だけ整理したい。作品のデータは残しておきたい。
+        text: "とりあえず一覧だけ片づけたい。作品のデータは残しといて。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,18 +59,19 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
+          - "承知しました。"
           - span: {text: "プロジェクト一覧", style: keyword}
-          - "で、作品の並び順・表示名・保存先を確かめられるよ。"
+          - "で、作品の並び順・表示名・保存先を確かめられますよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 表示する作品名と、保存先のファイル名・フォルダ名は、別々に変えられるよ。
+        text: "ちなみに、表示する作品名と、保存先のファイル名・フォルダ名は、別々に変えられます。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 最近使った作品を一覧の上に並べるには？
+        text: "片づけるの、めんどくさいなあ。最近使った作品が勝手に上に来るようにできない？"
         waitFor: advance
     - goto: practice
   practice:
@@ -84,13 +85,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: editor.fileMenu
-        text: 「ファイル」からプロジェクト一覧を開けるようにしよう。削除はせず、並び順だけ試してね。
+        text: "できますよ。「ファイル」からプロジェクト一覧を開く準備をしましょう。削除はせず、並び順だけ試してくださいね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: editor.fileMenu
-        text: 「ファイル」→「プロジェクト一覧…」を開くと、「並び順」で最終利用日時・名前・保存場所を選べるよ。昇順と降順も切り替えられるね。
+        text: "「ファイル」→「プロジェクト一覧…」を開くと、「並び順」で最終利用日時・名前・保存場所を選べます。昇順と降順も切り替えられますよ。"
         figure:
           asset: result_chapter_42_entry
           alt: "「並び順」に「最終利用日時・降順」が選ばれ、赤い枠で囲まれている。下に「hoshi-v1」と「hoshi-v2」が並ぶ。"
@@ -99,7 +100,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 「並び順」を最終利用日時の降順にして、今の版を上に出してみるね。
+        text: "「並び順」を最終利用日時の降順にするね。今の版、上に来い！"
         waitFor: advance
     - goto: more
   more:
@@ -112,13 +113,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 古い版を見えなくするだけなら「一覧から除外」。保存データは残るから、あとで開き直せるよ。「保存データを削除」はファイルやフォルダそのものが消えるから気をつけてね。
+        text: "古い版を見えなくするだけなら「一覧から除外」です。保存データは残るので、あとで開き直せます。「保存データを削除」はファイルやフォルダそのものが消えますから、お気をつけください。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 一覧から除外することと、保存データそのものを削除することは別なんだね。
+        text: "一覧から除外するのと、保存データを削除するのは、全然ちがう。除外は見えなくなるだけ、削除はほんとに消えちゃう。覚えた。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I want lots of room for code. But I want to see it running, too.
+        text: I want lots of room for code. But I want to see it running, too. I want both!
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Do you want to see the project and its code on the same screen, or on separate ones?
+        text: It is fine to want both. Would you like to see the project and its code on the same screen, or on separate ones?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: On the same screen first. I'd like the code and the running project side by side.
+        text: Same screen first. If the code and the running project are side by side, I only have to move my eyes.
         waitFor: advance
     - goto: feature
   feature:
@@ -121,13 +121,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: When you want to watch the project while you read our conversation, the drawer is handy, because it opens on the same screen. Even with an IME on (the tool people use to type languages such as Japanese), the keys for your project still work.
+        text: When you want to watch the project while you read our conversation, the drawer is handy, because it opens on the same screen. By the way, even with an IME on (the tool people use to type languages such as Japanese), the keys for your project still work.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Where do I click to open the run view while I look at the code?
+        text: A drawer? No snacks in it, I guess. Where do I click to open the run view while I look at the code?
         waitFor: advance
     - goto: practice
   practice:
@@ -163,7 +163,7 @@ scenes:
           - pura
         anchor: prepare
         point: editor.runView
-        text: Look for "Open run view" at the top right. If it's already open, check how it's being shown.
+        text: Please look for "Open run view" at the top right. If it is already open, please check how it is being shown.
         waitFor: advance
     - Pura.say:
         styles:
@@ -180,7 +180,7 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: I'll move the left edge of the drawer a little and compare how much code and how much stage I can see. I'd better not make the stage so wide that the code plays hide and seek.
+        text: I'll move the left edge of the drawer a bit and compare how much code and how much stage I can see. If the stage gets too wide, the code plays hide and seek.
         figure:
           asset: result_chapter_05_try
           alt: The code is on the left and the run view is on the right. The left edge of the run view is marked in red.
@@ -219,14 +219,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: When a text box has the focus (it's the place receiving what you type), typing comes first. Click an empty part of the stage before you try your project's keys.
+        text: When a text box has the focus (it is the place receiving what you type), typing comes first. Please click an empty part of the stage before you try your project's keys.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So I can balance the room for code and the room for the run view. I want to try the separate tab and the separate window, too.
+        text: So I get to decide which one gets more room, the code or the run view. I'll try the separate tab and the separate window later, too.
         waitFor: advance
 bubbleStyles:
   pura:

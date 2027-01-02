@@ -1,35 +1,35 @@
 # 「マージの前に2つの版を並べて試す」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: マージの前に2つの版を並べて試す
-  en: "Try two versions side by side before merging"
-- ja: 同じところを変えた2つのブランチから候補を作り、並べて動かして選びます。
-  en: "Make candidates from two branches that changed the same place, run them side by side, and choose one."
-- ja: マージプランで競合を解消する
-  en: "Resolve conflicts with a merge plan"
-- ja: 2つの世代を並べて試遊する
-  en: "Play two generations side by side"
+  - ja: マージの前に2つの版を並べて試す
+    en: "Try two versions side by side before merging"
+  - ja: 同じところを変えた2つのブランチから候補を作り、並べて動かして選びます。
+    en: "Make candidates from two branches that changed the same place, run them side by side, and choose one."
+  - ja: マージプランで競合を解消する
+    en: "Resolve conflicts with a merge plan"
+  - ja: 2つの世代を並べて試遊する
+    en: "Play two generations side by side"
 lines:
   want:
-    ja: 'mainでは星を5個、別のブランチでは8個にしちゃった。どっちが楽しいかな？'
-    en: 'I made 5 stars in main and 8 in the other branch. Which is more fun?'
+    ja: 'mainでは星を5個、別のブランチでは8個にしちゃった。どっちが楽しいかな？ 両方食べ比べ……じゃなくて、遊び比べたい。'
+    en: I made 5 stars in main and 8 in the other branch. Which is more fun? I want to taste both... I mean, play both.
   clarify:
-    ja: '同じところを別々に変えたんだね。1つにまとめる前に、動かして比べたい？'
-    en: 'You changed the same place in two ways. Do you want to run and compare them before you put them together?'
+    ja: '同じところを別々に変えたのですね。1つにまとめる前に、動かして比べてみたいですか？'
+    en: You changed the same place in two ways. Would you like to run and compare them before you put them together?
   answer:
-    ja: 'うん。数字を見ても、楽しさは分からないもん。'
-    en: 'Yes. I can''t tell which is fun from the numbers.'
+    ja: 'うん。数字を見てても、楽しいかどうかは分かんないもん。'
+    en: Yeah. You can't tell which is fun by staring at numbers.
   capability:
-    ja: '「マージプラン」なら、今の作品を変えずに候補を作って、2つの版を並べて試遊できるよ。'
+    ja: 'おっしゃるとおりです。「マージプラン」なら、今の作品を変えずに候補を作って、2つの版を並べて試遊できますよ。'
     en:
-    - 'With a '
-    - span:
-        text: '"merge plan"'
-        style: keyword
-    - ', you can make a candidate without changing your project, and '
-    - span:
-        text: 'play two versions side by side'
-        style: keyword
-    - '.'
+      - "You are quite right. With a "
+      - span:
+          text: '"merge plan"'
+          style: keyword
+      - ", you can make a candidate without changing your project, and "
+      - span:
+          text: play two versions side by side
+          style: keyword
+      - .
     figure:
       alt:
         ja: 'マージの前に2つの版を並べて試す：2つのブランチから候補を作る → 選び方ごとに世代を残す → 並べて動かして選ぶ'
@@ -38,17 +38,17 @@ lines:
         ja: 'マージの前に2つの版を並べて試す'
         en: 'Try two versions side by side before merging'
   example:
-    ja: '選び方を変えて保存するたびに、「世代」という途中の版が残る。5個の世代と8個の世代を作れば、比べられるね。'
-    en: 'Each time you save a different choice, a version called a "generation" is kept. Make one generation with 5 stars and one with 8, and you can compare them.'
+    ja: '選び方を変えて保存するたびに、「世代」という途中の版が残ります。5個の世代と8個の世代を作れば、比べられますね。'
+    en: Each time you save a different choice, a version called a "generation" is kept. Please make one generation with 5 stars and one with 8, and you can compare them.
   how:
-    ja: '2つの世代は、どこで作るの？'
-    en: 'Where do I make the two generations?'
+    ja: '「世代」を2つ作ればいいんだね。どこで作るの？'
+    en: So I make two "generations". Where do I do that?
   prepare:
-    ja: '練習用のコピーで、mainともう1つのブランチの同じ数を別々に変えて、それぞれコミットしておこう。最後はmainに切り替えてね。'
-    en: 'In a practice copy, change the same number differently in main and in another branch, and commit each one. Switch to main at the end.'
+    ja: 'まず準備です。練習用のコピーで、mainともう1つのブランチの同じ数を別々に変えて、それぞれコミットしてください。最後はmainに切り替えておきましょう。'
+    en: First, some preparation. In a practice copy, please change the same number differently in main and in another branch, and commit each one. Switch to main at the end.
   entry:
-    ja: '「ローカル Git」のタブで「マージプラン」を押そう。「取り込み元」にもう1つのブランチを選んで「候補を作成」。「競合箇所の採用元を選ぶ」で「取り込み元」を選び、「新しい世代として保存」を押すよ。'
-    en: 'In the "Local Git" tab, press "Merge plans". Choose the other branch under "Bring in from" and press "Create candidate". Open "Choose versions for conflicting changes", choose "Incoming" and press "Save as new generation".'
+    ja: '「ローカル Git」のタブで「マージプラン」を押してください。「取り込み元」にもう1つのブランチを選んで「候補を作成」です。「競合箇所の採用元を選ぶ」で「取り込み元」を選び、「新しい世代として保存」を押します。'
+    en: In the "Local Git" tab, please press "Merge plans". Choose the other branch under "Bring in from" and press "Create candidate". Open "Choose versions for conflicting changes", choose "Incoming" and press "Save as new generation".
     figure:
       alt:
         ja: '「取り込み元」のブランチから作った候補で、競合箇所の採用元に「取り込み元」を選んでいる。「新しい世代として保存」のボタンが赤い枠で囲まれている。'
@@ -57,14 +57,14 @@ lines:
         ja: '「マージプラン」の例：採用する側を選んで、世代として保存する'
         en: 'Example of a merge plan: choose which side to keep, and save it as a generation'
   second:
-    ja: '次は「取り込み先」を選んで、もう一度保存。これで8個の世代と5個の世代ができた！'
-    en: 'Next I choose "Current" and save again. Now I have a generation with 8 stars and one with 5!'
+    ja: '次は「取り込み先」を選んで、もう一回保存。できた！ 8個の世代と5個の世代、そろったよ。'
+    en: Next I choose "Current" and save again. Done! One generation with 8 stars and one with 5.
   try:
-    ja: '「世代・テスト・そのほかの操作」を開いて、「比べる世代」で相手を選び、「並べて試遊」を押そう。片方の旗を押すと、両方が同時に始まるよ。'
-    en: 'Open "Generations, tests and other options", choose the other one in "Compare with", and press "Playtest side by side". Press the flag on one side, and both start together.'
+    ja: '「世代・テスト・そのほかの操作」を開いて、「比べる世代」で相手を選び、「並べて試遊」を押してください。片方の旗を押すと、両方が同時に始まります。'
+    en: Please open "Generations, tests and other options", choose the other one in "Compare with", and press "Playtest side by side". Press the flag on one side, and both start together.
   check:
-    ja: 'キーやマウスの操作も両方に届くよ。音は片方だけ。ここで試した編集は保存されないから、直すときは「試遊」で1つの世代を開いてね。'
-    en: 'Keys and the mouse also reach both. Sound comes from one side only. Edits you try here are not saved, so to make changes, open one generation with "Playtest".'
+    ja: 'キーやマウスの操作も両方に届きますが、音は片方だけです。大事なことなので、もう一つ。ここで試した編集は保存されませんから、直すときは「試遊」で1つの世代を開いてください。'
+    en: 'Keys and the mouse also reach both, but sound comes from one side only. One more important thing: edits you try here are not saved, so to make changes, please open one generation with "Playtest".'
   review:
-    ja: '並べて遊んでから、残すほうを選べるんだね。8個のほうが楽しい！　……でも、つかまえるのは5個が限界。'
-    en: 'So I can play both side by side and then choose the one to keep. 8 is more fun! ...But 5 is the most I can catch.'
+    ja: '並べて遊んでから、残すほうを決められる！ 8個のほうが楽しいな。……でも、つかまえるのは5個が限界。'
+    en: I can play both side by side and then pick the one to keep! 8 is more fun. ...But 5 is the most I can catch.

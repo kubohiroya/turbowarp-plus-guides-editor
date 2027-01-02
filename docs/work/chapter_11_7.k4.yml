@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "星を並べて合図を送るところを、別のキーでも使いたいな。"
+        text: "星を並べて合図を送るとこ、別のキーでも使いたい。また一から組むのは、やだなあ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: "キーを押したときのブロックや、場所を決めるブロックもいる？"
+        text: "組み直さなくても写せますよ。キーを押したときのブロックや、場所を決めるブロックも必要ですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: "ううん。左上の一本のうち、最後の二つだけでいいよ。"
+        text: "ううん。左上の一本の、最後の二つだけでいい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,17 +58,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: "途中のブロックを右クリックして「ここから下」から「コピー」を選ぶと、そのブロックから末尾までを写せるよ。"
+        text: "途中のブロックを右クリックして「ここから下」から「コピー」を選ぶと、そのブロックから末尾までを写せます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: "「スクリプト全体」から「コピー」を選ぶと、どこを右クリックしても一本の先頭から入るよ。"
+        text: "「スクリプト全体」から「コピー」を選ぶと、どこを右クリックしても一本の先頭から入ります。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: "同じブロックからでも、写す範囲を変えられるの？　やってみたい！"
+        text: "同じブロックからでも、写す範囲を変えられるの？ 食パンを好きな厚さで切るみたい。やりたい！"
         waitFor: advance
     - goto: practice
   practice:
@@ -82,7 +82,7 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: {block: call}
-        text: "「配置練習」の左上を見て。赤い「星を並べる」を右クリックして「ここから下」→「コピー」。貼り付けはしなくていいよ。"
+        text: "「配置練習」の左上を見てください。赤い「星を並べる」を右クリックして「ここから下」→「コピー」を選びましょう。貼り付けはしなくて大丈夫です。"
         figure:
           asset: result_chapter_11_7_prepare
           alt: "左上の赤い呼び出しと黄色い送信を囲んだ図。ここから下のコピーを選ぶ。"
@@ -93,7 +93,7 @@ scenes:
         styles: [pura]
         anchor: entry
         point: {block: call}
-        text: "赤と黄色の二つを写せたね。今度は同じ赤いブロックから「スクリプト全体」→「コピー」を選ぼう。"
+        text: "赤と黄色の二つを写せましたね。今度は同じ赤いブロックから、「スクリプト全体」→「コピー」を選んでください。"
         figure:
           asset: result_chapter_11_7_entry
           alt: "同じ赤いブロックを右クリック。スクリプト全体のコピーを選ぶ。"
@@ -104,7 +104,7 @@ scenes:
         styles: [moko]
         anchor: try
         point: {block: position}
-        text: "キーから始まる四つが入った！　青い位置指定から「ここから下」でコピーしたら、三つになるかな？"
+        text: "キーから始まる四つが入った！ じゃあ、青い位置指定から「ここから下」でコピーしたら、三つ？"
         figure:
           asset: result_chapter_11_7_try
           alt: "青い位置指定から末尾の送信まで。ここから下のコピーを選ぶ。"
@@ -123,7 +123,7 @@ scenes:
         styles: [pura]
         anchor: check
         point: {block: position}
-        text: "その通り。青、赤、黄色が入ったね。同じ青いブロックから、今度はキーを含む一本全体をコピーしてね。"
+        text: "その通りです。青、赤、黄色が入りましたね。同じ青いブロックから、今度はキーを含む一本全体をコピーしてください。"
         figure:
           asset: result_chapter_11_7_check
           alt: "青いブロックを右クリック。スクリプト全体のコピーを選ぶ。"
@@ -135,7 +135,7 @@ scenes:
         styles: [moko]
         anchor: review
         point: {block: key}
-        text: "今度も先頭から四つだね。続きだけ欲しいときは「ここから下」、始めるきっかけも欲しいときは「スクリプト全体」！"
+        text: "また先頭から四つだ。続きだけほしいなら「ここから下」、始めるきっかけもほしいなら「スクリプト全体」。楽ちん！"
         figure:
           asset: result_chapter_11_7_review
           alt: "キーを押したときから送信までの四つ。右上の定義は別の一本。"

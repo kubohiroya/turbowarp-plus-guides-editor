@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "二本を選んで、片方だけ残せるの？　上の一本は大事だから消したくないよ。"
+        text: "二本を選んで、片方だけ残すってできるの？ 上の一本は大事だから、消えたら泣く。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: "それなら、先にGキーのハットに錠を付けよう。左下の一本はそのままにするよ。"
+        text: "それは守らないといけませんね。先にGキーのハットに錠を付けましょう。左下の一本はそのままにします。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: "錠があるのに、青い輪郭は付くのかな？"
+        text: "錠が付いてても、青い輪郭は付くの？"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,17 +58,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: "ロック中でも選べるよ。青い輪郭は選んだ印、錠は変更から守っている印なんだ。"
+        text: "はい。ロック中でも選べます。青い輪郭は選んだ印、錠は変更から守っている印なんです。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: "右クリックすると、メニューの「削除」の前に本数が出るよ。ここには消せるものだけが数えられるんだ。"
+        text: "右クリックすると、メニューの「削除」の前に本数が出ます。ここには消せるものだけが数えられますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: "左の二本を選んだら、いくつって出るかな？　消す前に確かめたいな。"
+        text: "左の二本を選んだら、いくつって出るかな？ 消す前にそれ見とく。"
         waitFor: advance
     - goto: practice
   practice:
@@ -82,18 +82,18 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: {block: key}
-        text: "練習作品の左上にあるGキーのハットを右クリック。「スクリプト全体」から「変更をロック」を選んでね。"
+        text: "練習作品の左上にあるGキーのハットを右クリックしてください。「スクリプト全体」から「変更をロック」を選びましょう。"
         figure:
           asset: result_chapter_11_16_prepare
           alt: "左上のGキーのハットから変更をロックする。下の一本はそのまま。"
           caption: "上の一本だけを守る"
         waitFor: advance
     - broadcastMessageAndWait: 上をロック
-    - Pura.say:
-        styles: [pura]
+    - Moko.say:
+        styles: [moko]
         anchor: entry
         point: {block: cloned}
-        text: "上にだけ錠が付いたよ。Ctrl（Macは⌘）を押しながら、左上と左下を順にクリックして二本とも選ぶね。"
+        text: "上にだけ錠が付いたよ。Ctrl（Macは⌘）を押しながら、左上と左下を順にクリック。よし、二本とも選んだ。"
         figure:
           asset: result_chapter_11_16_entry
           alt: "上にだけ錠が付いている。青い輪郭は上下の二本に付く。"
@@ -101,11 +101,11 @@ scenes:
         waitFor: advance
     - broadcastMessageAndWait: 上を選ぶ
     - broadcastMessageAndWait: 下も選ぶ
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: try
         point: {block: cloned}
-        text: "青い輪郭は二本。キーを離して左下を右クリックしよう。「選択した1本を削除」と出ているのを確かめてから選んでね。"
+        text: "青い輪郭は二本ですね。キーを離して左下を右クリックしてください。「選択した1本を削除」と出ているのを確かめてから選びましょう。"
         figure:
           asset: result_chapter_11_16_try
           alt: "左下を右クリックすると「選択した1本を削除」と表示される。"
@@ -120,11 +120,11 @@ scenes:
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
     - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
-    - Pura.say:
-        styles: [pura]
+    - Moko.say:
+        styles: [moko]
         anchor: check
         point: {block: key}
-        text: "錠のある上は残って、下だけ消えたよ！　Ctrl＋Z（Macは⌘＋Z）を一回押して左下を戻そう。"
+        text: "錠のある上は残って、下だけ消えた！ 泣かずにすんだ。Ctrl＋Z（Macは⌘＋Z）を一回押して、左下も戻すね。"
         figure:
           asset: result_chapter_11_16_check
           alt: "左下の一本だけが消え、上のハットに錠が残っている。"
@@ -136,7 +136,7 @@ scenes:
         styles: [moko]
         anchor: review
         point: {block: cloned}
-        text: "左下が戻ったね。上の錠はそのままだよ。消す前には、青い輪郭と錠、それからメニューの本数を見比べるよ！"
+        text: "左下が戻って、上の錠もそのまま。消す前に見るのは、青い輪郭と錠とメニューの本数。この三つだね！"
         figure:
           asset: result_chapter_11_16_review
           alt: "取り消すと左下の一本が元の場所に戻る。上の錠は外れない。"

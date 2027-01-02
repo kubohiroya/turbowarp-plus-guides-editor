@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I want to take the code that lines up stars to another game, too.
+        text: I want to take the code that lines up stars to another game, too. I made it, so I'm going to get my money's worth.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Is it only the code you want in the other project? Or do you need the backdrop and sounds as well?
+        text: That is a good idea. Is it only the code you want in the other project? Or do you need the backdrop and sounds as well?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: First, just the code that lines up stars. And I want to know how that differs from taking the assets along.
+        text: Just the code that lines up stars for now. But I want to know what's different when I take the pictures and sounds along, too.
         waitFor: advance
     - goto: feature
   feature:
@@ -121,13 +121,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: Copy and paste works, too. If both projects are open in the same browser, right-click a block and choose "Entire Script" → "Copy", then right-click an empty part of the other project's code area (the place where you put scripts together) and choose "Paste". Save to a file when the project is in another browser or on another computer, or when you want to keep the code for later.
+        text: Copy and paste works, too. If both projects are open in the same browser, right-click a block and choose "Entire Script" → "Copy", then right-click an empty part of the other project's code area (the place where you put scripts together) and choose "Paste". Please save to a file when the project is in another browser or on another computer, or when you want to keep the code for later.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: How do I hand just the code I need to another project?
+        text: So a file is like a lunch box I can carry. How do I hand just the code I need to another project?
         waitFor: advance
     - goto: practice
   practice:
@@ -163,7 +163,7 @@ scenes:
           - pura
         anchor: prepare
         point: editor.fileMenu
-        text: If you're really going to open another project, save the one you have now, and try it in a practice copy.
+        text: If you are really going to open another project, please save the one you have now, and try it in a practice copy.
         waitFor: advance
     - Pura.say:
         styles:
@@ -171,7 +171,7 @@ scenes:
         anchor: entry
         point:
           block: key
-        text: Right-click a block and choose "Entire Script" → "Save to File…". In the other project, right-click an empty part of the code area and choose "Load from File…". For the Stage, right-click its tile and use "Export Stage".
+        text: Right-click a block and choose "Entire Script" → "Save to File…". Then, in the other project, please right-click an empty part of the code area and choose "Load from File…". For the Stage, right-click its tile and use "Export Stage".
         figure:
           asset: result_chapter_13_entry
           alt: Above, "Save to File…" inside "Entire Script" is outlined in red. Below, so is "Load from File…", which appears on an empty part of the code area.
@@ -181,7 +181,7 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: I'll work out which one to use when I want to hand over just the code, and which one when I want the backdrop and sounds, too.
+        text: Um, one way for just the code, and one for the backdrop and sounds, too. I'll work out which one to use when.
         waitFor: advance
     - goto: more
   more:
@@ -216,14 +216,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: Use a script for a small piece of code, and Export Stage for the whole Stage. You can load a Stage only in the Scratch layout. Check the variables and extensions you need, too.
+        text: Please use a script for a small piece of code, and Export Stage for the whole Stage. You can load a Stage only in the Scratch layout. Please check the variables and extensions you need, too.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So it's a script for the code alone, and Export Stage when the backdrop and sounds go along. My own backpack holds nothing but snacks, though.
+        text: Just code? A script. Backdrop and sounds, too? Export Stage. Got it! My own backpack holds nothing but snacks, though.
         waitFor: advance
 bubbleStyles:
   pura:

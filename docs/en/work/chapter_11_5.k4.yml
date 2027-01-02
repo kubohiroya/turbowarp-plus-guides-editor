@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I want to put the script that sends the star signal and the one that receives it where they're easy to read.
+        text: I want the script that sends the star signal and the one that receives it where they're easy to read. But moving them one at a time is a pain.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Would you like to watch how they're linked, and move only the ones you want to place yourself?
+        text: Then would you like to watch how they are linked, and move only the ones you want to place yourself?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want the code at the bottom left to stay where it is.
+        text: I like that! The code at the bottom left should stay where it is.
         waitFor: advance
     - goto: feature
   feature:
@@ -129,13 +129,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: "\"Add neighbors\" adds the scripts that are one arrow away from the ones you've selected."
+        text: '"Add neighbors" adds the scripts that are one arrow away from the ones you have selected. In graph theory, a neighbor is a point one line away, and it is such a neat... excuse me.'
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: So I catch moving stars? May I stop them while I think?
+        text: Um, so I catch moving stars? Can I stop them while I think?
         waitFor: advance
     - goto: practice
   practice:
@@ -172,7 +172,7 @@ scenes:
         anchor: prepare
         point:
           block: key
-        text: Click the stage to go one line further, and select only the top left in "Layout practice". Open "Code" → "Arrange scripts interactively…" and add its neighbors, too.
+        text: Of course you can. Please click the stage to go one line further, and select only the top left in "Layout practice". Open "Code" → "Arrange scripts interactively…" and add its neighbors, too.
         figure:
           asset: result_chapter_11_5_prepare
           alt: Only the g key at the top left is selected, and "Add neighbors" is in the bar at the top.
@@ -185,7 +185,7 @@ scenes:
           - pura
         anchor: entry
         point: code.workspace
-        text: Leave the bottom left and move the other three. Drag the definition to pin it, then click it again to unpin it.
+        text: Let us leave the bottom left and move the other three. Please drag the definition to pin it, then click it again to unpin it.
         figure:
           asset: result_chapter_11_5_entry
           alt: Only the clone script at the bottom left is dimmed, and the other three are selected. The button marked in red starts the layout.
@@ -199,7 +199,7 @@ scenes:
           - moko
         anchor: try
         point: code.workspace
-        text: I pause it and check that the bottom left hasn't moved. Then I resume, and when nothing overlaps I press "Rearrange".
+        text: Pause! Has the bottom left moved? I'll check it carefully. Then I resume, and when nothing overlaps I press "Rearrange".
         figure:
           asset: result_chapter_11_5_try
           alt: An example after the definition was unpinned. Check with "Pause" at the top and finish with "Rearrange" at the bottom right.
@@ -242,7 +242,7 @@ scenes:
           - pura
         anchor: check
         point: editor.editMenu
-        text: Go back to the positions you had before with "Edit" → "Undo". This time, move all four, pin two of them, and unpin both at once.
+        text: Please go back to the positions you had before with "Edit" → "Undo". This time, move all four, pin two of them, and unpin both at once.
         figure:
           asset: result_chapter_11_5_check
           alt: The layout bar has closed and the three linked scripts have new positions. The hat of the clone script at the bottom left is marked in red.
@@ -261,7 +261,7 @@ scenes:
         anchor: review
         point:
           block: cloned
-        text: '"Rearrange" changes my project, but with "Cancel" it stays as it was. So I can try a layout first and then decide!'
+        text: '"Rearrange" changes my project, and with "Cancel" it stays as it was. So I get a taste before I decide!'
         figure:
           asset: result_chapter_11_5_review
           alt: The view with two scripts pinned, and the code after canceling, with all four back where they were.

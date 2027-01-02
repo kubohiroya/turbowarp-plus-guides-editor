@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 音が鳴るのに、どの絵を使っているか見たい。
+        text: "音は鳴るけど、どの絵を使ってるかも一緒に見たいな。いちいち画面を切り替えるの、めんどくさい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 同じスプライトの絵と音を、切り替えずに見比べたいのかな？
+        text: "同じスプライトの絵と音を、切り替えずに見比べたい、ということですね？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: うん。どの絵とどの音を組み合わせるか、同時に確認したい。
+        text: "うん。どの絵にどの音を合わせるか、いっぺんに見ちゃいたい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,20 +59,21 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
+          - "ご安心ください。"
           - span: {text: "コスチュームと音", style: keyword}
-          - "の編集パネルを、"
+          - "の編集パネルは、"
           - span: {text: "分割", style: keyword}
-          - "して並べられるよ。"
+          - "して並べられるんです。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 操作しているペイン（分割した画面の1つ1つの区画）が編集画面になって、もう片方は見るだけの表示になるよ。見るだけの側を操作すると、そちらが編集画面に切り替わるんだ。
+        text: "操作しているペイン（分割した画面の1つ1つの区画）が編集画面になり、もう片方は見るだけの表示になります。見るだけの側を操作すると、そちらが編集画面に切り替わりますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 絵と音の編集画面を左右に並べるには？
+        text: "おー、さわったほうが編集画面になるんだ。絵と音の画面、どうやって左右に並べるの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -86,13 +87,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: sprite.list
-        text: 「関数練習」を選び、編集パネルを二つに分けられるようにしよう。
+        text: "まず「関数練習」を選び、編集パネルを二つに分ける準備をしましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: panel.layout
-        text: 「編集パネルのレイアウト」→「パネルを横に分割」で2つに分けてから、片方で「コスチューム」、もう片方で「音」を開こう。
+        text: "「編集パネルのレイアウト」→「パネルを横に分割」で2つに分けてから、片方で「コスチューム」、もう片方で「音」を開いてください。"
         figure:
           asset: result_chapter_26_entry
           alt: "左のペインに星のコスチュームの絵、右のペインに音の一覧が出ている。まだ音はない。"
@@ -102,7 +103,7 @@ scenes:
         styles: [moko]
         anchor: try
         point: panel.sounds
-        text: 「関数練習」のコスチュームと音を左右で開いて、両方のペインを順に操作してみるね。操作した側が編集画面になるんだね。
+        text: "「関数練習」のコスチュームと音を左右で開いたよ。両方のペインを順番にさわると……ほんとだ、さわった側が編集画面になる！"
         waitFor: advance
     - goto: more
   more:
@@ -115,13 +116,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 録音を始めた後で対象を切り替えても、録音した音は録音を始めたスプライトに入るよ。
+        text: "お見事です。ちなみに、録音を始めた後で対象を切り替えても、録音した音は録音を始めたスプライトに入りますよ。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 左右の編集対象を確認しておけば、違うスプライトの素材を間違えて編集しにくいね。見た目と音を並べると、星がしゃべってるみたい。キラーン。
+        text: "左右の編集対象を見とけば、違うスプライトの素材をいじっちゃう失敗も減りそう。絵と音が並ぶと、星がしゃべってるみたい。キラーン。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

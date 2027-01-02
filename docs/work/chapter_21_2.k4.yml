@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 買い物リストの牛乳の個数が「たくさん」になってる。これじゃ合計できないよ。
+        text: "買い物リストの牛乳の個数が「たくさん」になってる。これじゃ合計できないよ。書いたの、ぼくだけど。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 個数の列には数だけを入れる、と決めておきたい？
+        text: "気持ちは伝わりますよ。個数の列には数だけを入れる、と決めておきたいですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: うん。まちがえたら、すぐ気づけるようにしたい。
+        text: "うん。間違えたらすぐ教えてほしい。あとで探すの、めんどくさいもん。"
         waitFor: advance
     - goto: feature
   feature:
@@ -60,10 +60,10 @@ scenes:
         anchor: capability
         text:
           - "リストの列に"
-          - {span: {text: "型", style: keyword}}
+          - span: {text: "型", style: keyword}
           - "（数や文字列などの、値の種類）を決めると、合わない値に"
-          - {span: {text: "赤い印", style: keyword}}
-          - "が付くよ。"
+          - span: {text: "赤い印", style: keyword}
+          - "が付きます。"
         figure:
           asset: figure_chapter_21_2
           alt: "リストに型を決めて入れ間違いを見つける：表に1項目を入れる → 中身から型を決める → 合わない値に赤い印"
@@ -72,12 +72,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: "「品物」は文字列、「個数」は数。1つ入れておけば、中身から型を考えてくれるよ。"
+        text: "「品物」は文字列、「個数」は数ですね。1つ入れておけば、中身から型を考えてくれます。型推論というのは実に……あ、この話はまた今度にしますね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 名前と個数の2つを、リストの1項目に入れられるの？
+        text: "え、気になる……けど長そう。ねえ、名前と個数の2つを、リストの1項目に入れられるの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -91,17 +91,17 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: sprite.list
-        text: 入れられるよ。「関数練習」の「プロパティ」で「新しいスプライト変数を追加」を押し、「リスト」を選んで「買い物メモ」という名前で作ろう。名前の左のチェックを入れたら「変数一覧」に出るから、「タブで編集」を押してね。
+        text: "入れられますよ。「関数練習」の「プロパティ」で「新しいスプライト変数を追加」を押し、「リスト」を選んで「買い物メモ」という名前で作りましょう。名前の左のチェックを入れたら「変数一覧」に出るので、「タブで編集」を押してください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: fill
-        text: "「行を追加」を押して、セルに {\"品物\":\"りんご\",\"個数\":3} と書いてEnterキー。すると表に「品物」と「個数」の列ができるよ。"
+        text: "「行を追加」を押して、セルに {\"品物\":\"りんご\",\"個数\":3} と書いてEnterキーを押してください。すると表に「品物」と「個数」の列ができます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
-        text: 表の下の「型の宣言」を開いて、「推定した型で宣言する…」を押そう。「品物」が文字列、「個数」が数値になっているのを確かめたら「宣言を作る」。
+        text: "表の下の「型の宣言」を開いて、「推定した型で宣言する…」を押してください。「品物」が文字列、「個数」が数値になっているのを確かめたら「宣言を作る」です。"
         figure:
           asset: result_chapter_21_2_entry
           alt: "表の下の「型の宣言」に、「品物」は文字列、「個数」は数値と出ている。「宣言を作る」のボタンが赤い枠で囲まれている。"
@@ -110,12 +110,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 行を足したら、個数は初めから0だ。そこに「たくさん」と書くと、「数値として読めません」って止められた！
+        text: "行を足したら、個数は初めから0だ。そこに「たくさん」って書くと……「数値として読めません」って止められた！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: mark
-        text: 右のメニューを「文字列」に変えてEnterキーを押すと、入れることはできる。でも、合わない値だと分かる赤い印が付くよ。
+        text: "ちゃんと教えてくれましたね。右のメニューを「文字列」に変えてEnterキーを押すと、入れることはできます。ただし、合わない値だと分かる赤い印が付きますよ。"
         figure:
           asset: result_chapter_21_2_mark
           alt: "「買い物メモ」の表の2行目で、「牛乳」の「個数」に「たくさん」と入り、セルに赤い印が付いている。"
@@ -132,13 +132,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 印は知らせるだけで、作品の動きは止めないよ。それから、宣言のブロックを置いた作品はScratchでは開けないから、Scratchでも使う作品には置かないでね。
+        text: "印は知らせるだけで、作品の動きは止めません。それから、宣言のブロックを置いた作品はScratchでは開けません。Scratchでも使う作品には置かないでください。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 先に「ここは数だけ」と決めておくと、まちがいが赤く光るんだね。牛乳は2本に直したよ。……「たくさん」飲みたかったけど。
+        text: "先に「ここは数だけ」って決めとけば、間違いが赤く光るんだ。牛乳は2本に直したよ。……「たくさん」飲みたかったけど。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

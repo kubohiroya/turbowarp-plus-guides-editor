@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: If my friends are only going to play, they don't have to see the editor, right?
+        text: My friends are only going to play, so they don't need the editor, right? You don't show people the kitchen when they come to eat.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Do you want your friends to remix it? Or just to play it first?
+        text: That is nicely put. Would you like your friends to remix it? Or just to play it first?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: I want them to play it first. And I want to know which format to give them if they're going to remix it.
+        text: Play it first. And I want to know what to give them if they're going to remix it.
         waitFor: advance
     - goto: feature
   feature:
@@ -119,7 +119,7 @@ scenes:
           - span:
               text: an HTML file for playing
               style: keyword
-          - ", depending on what it's for."
+          - ", depending on what it is for."
         figure:
           asset: figure_chapter_41
           alt: "Share your project as SB3 or HTML: SB3 for editing on → HTML for sharing to play"
@@ -129,13 +129,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: How it looks and works may change with the packaging settings, and with how well the fonts and extensions are supported.
+        text: How it looks and works may change with the packaging settings, and with how well the fonts and extensions are supported. Please keep that in mind.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Which format do I use if my friends will edit it, and which if they'll play it?
+        text: SB3 and HTML... which was which? What do I do if my friends will edit it, and what if they'll only play it?
         waitFor: advance
     - goto: practice
   practice:
@@ -171,14 +171,14 @@ scenes:
           - pura
         anchor: prepare
         point: editor.fileMenu
-        text: Save your practice project, and decide what you're sharing it for.
+        text: Before that, please save your practice project, and decide what you are sharing it for.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: editor.fileMenu
-        text: If they're going to remix it, give them the SB3. If they'll only play it, you can make an HTML file with "File" → "Export and Publish" → "Export…" → "Package Project".
+        text: If they are going to remix it, please give them the SB3. If they will only play it, you can make an HTML file with "File" → "Export and Publish" → "Export…" → "Package Project".
         figure:
           asset: result_chapter_41_entry
           alt: At the top, "Export…" under "Export and Publish" in the File menu. Below it, the window with the "Package Project" button.
@@ -188,7 +188,7 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: I'll choose a format for remixing with my friends, and one for just playing.
+        text: One friend to remix it with, and one who just plays. I'll choose a format for each of them.
         waitFor: advance
     - goto: more
   more:
@@ -223,14 +223,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: SB3 for remixing, HTML for just playing. An extension that uses an outside service needs the internet even in an HTML file. Before you share it, really open it and check.
+        text: SB3 for remixing, HTML for just playing. Please note that an extension that uses an outside service needs the internet even in an HTML file. Before you share it, please really open it and check.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: I can choose SB3 for editing and HTML for playing. And I'll check that it plays before I hand it over. With HTML, I can even send it to my grandma.
+        text: SB3 to tinker, HTML to play! And I'll check that it runs before I hand it over. With HTML, I can even send it to my grandma.
         waitFor: advance
 bubbleStyles:
   pura:

@@ -1,31 +1,31 @@
 # 「変更をブロックの差分で読む」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: 変更をブロックの差分で読む
-  en: Read changes as a diff of blocks
-- ja: Gitの変更をブロックの差分で読み、変更した値や処理を確認できます。
-  en: Read changes in Git as a diff of blocks, and check which values and code changed.
-- ja: 変更前後の作品を見比べるリンクを作る
-  en: Make a link that compares a project before and after
-- ja: 2つの世代を並べて試遊する
-  en: Playtest two generations side by side
+  - ja: 変更をブロックの差分で読む
+    en: Read changes as a diff of blocks
+  - ja: Gitの変更をブロックの差分で読み、変更した値や処理を確認できます。
+    en: Read changes in Git as a diff of blocks, and check which values and code changed.
+  - ja: 変更前後の作品を見比べるリンクを作る
+    en: Make a link that compares a project before and after
+  - ja: 2つの世代を並べて試遊する
+    en: Playtest two generations side by side
 lines:
   want:
-    ja: 「星を少し増やしたよ」って、どこが変わったの？
-    en: '"I added a few stars." So what changed, exactly?'
+    ja: 「星を少し増やしたよ」って言われても、どこが変わったのか分かんない。少しって、何個？
+    en: '"I added a few stars." OK, but what changed, exactly? How many is a few?'
   clarify:
-    ja: 変更したブロックだけでなく、変更していない条件も確認したい？
-    en: You want to check not only the block that changed, but also what didn't change?
+    ja: 「少し」は人によって違いますものね。変更したブロックだけでなく、変更していない条件も確認したいですか？
+    en: '"A few" does mean different things to different people. Would you like to check not only the block that changed, but also what did not change?'
   answer:
-    ja: うん。星の数は増やしたけれど、間隔は変えていないことも確かめたい。
-    en: Yes. I want to make sure that I added stars but didn't change the gap.
+    ja: うん。星の数は増やしたけど、間隔はいじってない。それも確かめたい。
+    en: Yeah. I added stars, but I didn't touch the gap. I want to make sure of that, too.
   capability:
-    ja: Gitの変更をブロックの差分で読んで、変えた値や処理を確かめられるよ。
+    ja: でしたら、Gitの変更をブロックの差分で読みましょう。変えた値や処理を確かめられますよ。
     en:
-    - 'You can read changes in Git as '
-    - span:
-        text: a diff of blocks
-        style: keyword
-    - ', and check which values and code you changed.'
+      - "In that case, please read the changes in Git as "
+      - span:
+          text: a diff of blocks
+          style: keyword
+      - . You can check which values and code you changed.
     figure:
       alt:
         ja: 変更をブロックの差分で読む：変更前：星の個数 5 → 変更後：星の個数 6 → 差分：5 → 6
@@ -34,17 +34,17 @@ lines:
         ja: 変更をブロックの差分で読む
         en: Read changes as a diff of blocks
   example:
-    ja: ファイルの文字や識別子（ブロックや変数を見分けるための名前や記号）を見比べなくても、ブロックの形のまま、個数が5から6に変わった場所を探せるんだ。
-    en: You don't have to compare the text of files and identifiers (the names and symbols that tell blocks and variables apart). You see real blocks, and find where the count went from 5 to 6.
+    ja: ファイルの文字や識別子（ブロックや変数を見分けるための名前や記号）を見比べなくても大丈夫です。ブロックの形のまま、個数が5から6に変わった場所を探せるんですよ。
+    en: You do not have to compare the text of files and identifiers (the names and symbols that tell blocks and variables apart). You see real blocks, and find where the count went from 5 to 6.
   how:
-    ja: 変更したブロックと値をGitの差分で読むには？
-    en: How do I read a changed block and its value in a Git diff?
+    ja: ブロックのまま見られるの？ 文字だらけじゃなくてよかった。変えたブロックと値をGitの差分で読むには？
+    en: I get to see real blocks? Phew, no walls of text. How do I read a changed block and its value in a Git diff?
   prepare:
-    ja: Git管理された練習用の作品フォルダを使おう。なければ機能ガイドの差分例を見てね。
-    en: Use a practice project folder that's managed with Git. If you don't have one, look at the example of a diff in the feature guide.
+    ja: Git管理された練習用の作品フォルダを使ってください。なければ、機能ガイドの差分例を見てくださいね。
+    en: Please use a practice project folder that is managed with Git. If you do not have one, please look at the example of a diff in the feature guide.
   entry:
-    ja: コミットは、変更をGitの履歴に1つの記録として残すことだよ。ブランチは今の版を保ったまま別の変更を試すための作業の流れで、mainは基本になるブランチの名前。「ローカル Git」は、手元の変更と履歴を確かめてコミットするパネルなんだ。「ローカル Git」のタブを開き、「コミット」を押して、一覧でスプライトの「コード」を選ぼう。ブロックの差分が見られるよ。
-    en: A commit leaves your changes in the Git history as one record. A branch is a line of work for trying another change while you keep the current version, and main is the name of the basic branch. "Local Git" is the panel where you check the changes and history on your computer, and commit. Open the "Local Git" tab, press "Commit", and choose "Code" of the sprite in the list. You'll see the diff of the blocks.
+    ja: コミットは、変更をGitの履歴に1つの記録として残すことです。ブランチは今の版を保ったまま別の変更を試すための作業の流れで、mainは基本になるブランチの名前です。「ローカル Git」は、手元の変更と履歴を確かめてコミットするパネルです。「ローカル Git」のタブを開き、「コミット」を押して、一覧でスプライトの「コード」を選んでください。ブロックの差分が見られます。
+    en: A commit leaves your changes in the Git history as one record. A branch is a line of work for trying another change while you keep the current version, and main is the name of the basic branch. "Local Git" is the panel where you check the changes and history on your computer, and commit. Please open the "Local Git" tab, press "Commit", and choose "Code" of the sprite in the list. You will see the diff of the blocks.
     figure:
       alt:
         ja: 左の一覧で「関数練習」の「コード」が選ばれ、中央に直した所の差分がブロックで出ている。
@@ -53,8 +53,8 @@ lines:
         ja: 「コミット」で「コード」を選んだ画面：直した所がブロックの形で見える
         en: 'After choosing "Code" in "Commit": the part you fixed appears as blocks'
   try:
-    ja: 星の個数が5→6になって、間隔は60のまま変わっていない。この変更を一言で説明してみるね。間違い探しの名人、モコの出番だね。
-    en: The number of stars went from 5 to 6, and the gap is still 60. I'll explain this change in one sentence. Spot-the-difference champion Moko, at your service!
+    ja: 星の個数が5→6で、間隔は60のまま。間違い探しの名人、モコの出番だね。この変更、一言で言うと……何だろう？
+    en: The number of stars went from 5 to 6, and the gap is still 60. Spot-the-difference champion Moko, at your service! Now, this change in one sentence is... what?
     figure:
       alt:
         ja: 「gキーが押されたとき」の台本。「星を並べる 5 60」が赤い枠で囲まれています。この個数5が6に変わり、間隔60はそのままです。
@@ -63,8 +63,8 @@ lines:
         ja: 差分で変わるのは「星を並べる」の個数の欄（赤い枠）
         en: What changes in the diff is the count in "line up stars" (outlined in red)
   check:
-    ja: 「一度に出す星を1つ増やした」と言えるね。差分を読めると、変更の目的まで説明しやすいんだ。
-    en: You could say "I added one more star to each row". When you can read a diff, it's easier to explain what the change is for.
+    ja: 「一度に出す星を1つ増やした」と言えますね。差分を読めると、変更の目的まで説明しやすくなるんですよ。
+    en: You could say "I added one more star to each row". When you can read a diff, it is easier to explain what the change is for.
   review:
-    ja: 差分を見れば星の個数だけ変わって、間隔はそのままだと説明できるね。
-    en: Looking at the diff, I can explain that only the number of stars changed and the gap stayed the same.
+    ja: 次から「少し増やした」はやめる。「星の個数だけ変えた、間隔はそのまま」って、差分を見せながら言うね。
+    en: "No more \"a few stars\" from me. I'll show the diff and say: \"I only changed the number of stars. The gap's the same.\""

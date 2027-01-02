@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_17--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: 星を並べる処理は、どのブロックから始まるの？
+<span class="ln" id="L38">38</span>        text: &quot;星を並べる処理って、どのブロックから始まるの？ 上から全部読むのは、やだよ。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_17--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 出来事から始まる処理と、呼び出される関数を区別して見たい？
+<span class="ln" id="L43">43</span>        text: &quot;全部読まなくても大丈夫ですよ。出来事から始まる処理と、呼び出される関数を区別して見たいのでしょうか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_17--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: Gキーから始まる処理と「星を並べる」の定義を、それぞれ探したい。Gキーの『G』は『がんばる』のG……じゃないよね。
+<span class="ln" id="L48">48</span>        text: &quot;うん。Gキーから始まるやつと「星を並べる」の定義、どっちも探したい。Gキーの『G』は『ごはん』のG……じゃないよね。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -59,103 +59,104 @@
 <span class="ln" id="L59">59</span>        styles: [pura]
 <span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        text:
-<span class="ln" id="L62">62</span>          - span: {text: &quot;ハットと関数の一覧&quot;, style: keyword}
-<span class="ln" id="L63">63</span>          - &quot;から、処理の入口と定義へ移動できるよ。&quot;
-<span class="ln" id="L64">64</span>        waitFor: advance
-</div><div class="action" id="example"><a class="say" href="../index.html#chapter_17--example">会話で読む</a><span class="ln" id="L65">65</span>    - Pura.say:
-<span class="ln" id="L66">66</span>        styles: [pura]
-<span class="ln" id="L67">67</span>        anchor: example
-<span class="ln" id="L68">68</span>        text: ハットブロックは、イベントが起きたときに処理を始めるブロックだよ。関数の定義も同じ一覧から探せるんだ。
-<span class="ln" id="L69">69</span>        waitFor: advance
-</div><div class="action" id="how"><a class="say" href="../index.html#chapter_17--how">会話で読む</a><span class="ln" id="L70">70</span>    - Moko.say:
-<span class="ln" id="L71">71</span>        styles: [moko]
-<span class="ln" id="L72">72</span>        anchor: how
-<span class="ln" id="L73">73</span>        text: イベントや関数の定義を一覧で探すには、どこを開くの？
-<span class="ln" id="L74">74</span>        waitFor: advance
-</div><span class="ln" id="L75">75</span>    - goto: practice
-<span class="ln" id="L76">76</span><span id="scene-practice"></span>  practice:
-<span class="ln" id="L77">77</span>    # 3 使い方
-<span class="ln" id="L78">78</span>    - stage: board
-<span class="ln" id="L79">79</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-<span class="ln" id="L80">80</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-<span class="ln" id="L81">81</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-<span class="ln" id="L82">82</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n3 &quot;, { variable: practice_title }] }] } } }
-<div class="action" id="prepare"><a class="say" href="../index.html#chapter_17--prepare">会話で読む</a><span class="ln" id="L83">83</span>    - Pura.say:
-<span class="ln" id="L84">84</span>        styles: [pura]
-<span class="ln" id="L85">85</span>        anchor: prepare
-<span class="ln" id="L86">86</span>        point: panel.code
-<span class="ln" id="L87">87</span>        text: 「関数練習」のコードを開いて、左端のアイコンを見よう。
-<span class="ln" id="L88">88</span>        waitFor: advance
-</div><div class="action" id="entry"><a class="say" href="../index.html#chapter_17--entry">会話で読む</a><span class="ln" id="L89">89</span>    - Pura.say:
-<span class="ln" id="L90">90</span>        styles: [pura]
-<span class="ln" id="L91">91</span>        anchor: entry
-<span class="ln" id="L92">92</span>        point: panel.functions
-<span class="ln" id="L93">93</span>        text: 編集パネル（コードを編集する画面）の左端に並ぶボタンから、「ハット・関数一覧」を開くよ。項目をクリックすると、そのスクリプトが右側に開くよ。
-<span class="ln" id="L94">94</span>        figure:
-<span class="ln" id="L95">95</span>          asset: result_chapter_17_entry
-<span class="ln" id="L96">96</span>          alt: &quot;左端の二つ目のアイコンが赤い枠で囲まれ、一覧に「gキーが押されたとき」「クローンされたとき」「星を並べる」がある。&quot;
-<span class="ln" id="L97">97</span>          caption: &quot;「ハット・関数一覧」を開いた画面：ハットと関数が分かれて並ぶ&quot;
-<span class="ln" id="L98">98</span>        waitFor: advance
-</div><div class="action" id="try"><a class="say" href="../index.html#chapter_17--try">会話で読む</a><span class="ln" id="L99">99</span>    - Moko.say:
-<span class="ln" id="L100">100</span>        styles: [moko]
-<span class="ln" id="L101">101</span>        anchor: try
-<span class="ln" id="L102">102</span>        text: 「関数練習」で、「gキーが押されたとき」と「星を並べる」の定義を一覧から探してみるね。
-<span class="ln" id="L103">103</span>        figure:
-<span class="ln" id="L104">104</span>          asset: blocks_block_chapter_17_hats
-<span class="ln" id="L105">105</span>          alt: &quot;上は「gキーが押されたとき」の台本、下は「星を並べる」の定義の台本です。ハットブロックと定義ブロックが赤い枠で囲まれています。&quot;
-<span class="ln" id="L106">106</span>          caption: &quot;一覧から探す二つの入口（赤い枠：gキーのハットと「星を並べる」の定義）&quot;
-<span class="ln" id="L107">107</span>        waitFor: advance
-</div><span class="ln" id="L108">108</span>    - goto: more
-<span class="ln" id="L109">109</span><span id="scene-more"></span>  more:
-<span class="ln" id="L110">110</span>    # 4 補足
-<span class="ln" id="L111">111</span>    - stage: board
-<span class="ln" id="L112">112</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-<span class="ln" id="L113">113</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-<span class="ln" id="L114">114</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-<span class="ln" id="L115">115</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
-<div class="action" id="check"><a class="say" href="../index.html#chapter_17--check">会話で読む</a><span class="ln" id="L116">116</span>    - Pura.say:
-<span class="ln" id="L117">117</span>        styles: [pura]
-<span class="ln" id="L118">118</span>        anchor: check
-<span class="ln" id="L119">119</span>        text: ハットは出来事の入口で、定義は呼び出されて働く処理だよ。
-<span class="ln" id="L120">120</span>        waitFor: advance
-</div><span class="ln" id="L121">121</span>    - Moko.setSkin: MokoCelebrate
-<div class="action" id="review"><a class="say" href="../index.html#chapter_17--review">会話で読む</a><span class="ln" id="L122">122</span>    - Moko.say:
-<span class="ln" id="L123">123</span>        styles: [moko]
-<span class="ln" id="L124">124</span>        anchor: review
-<span class="ln" id="L125">125</span>        text: ハットは処理が始まるきっかけ、関数の定義は呼び出される処理なんだね。
-<span class="ln" id="L126">126</span>        waitFor: advance
-</div><span class="ln" id="L127">127</span>bubbleStyles:
-<span class="ln" id="L128">128</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
-<span class="ln" id="L129">129</span>  pura: { fillColor: '#cfe2ff' }
-<span class="ln" id="L130">130</span>  moko: { fillColor: '#d3f1c8' }
-<span class="ln" id="L131">131</span>textStyles:
-<span class="ln" id="L132">132</span>  # 上部の見出し。単元名と場面名は variables から表示します。
-<span class="ln" id="L133">133</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
-<span class="ln" id="L134">134</span>assets:
-<span class="ln" id="L135">135</span>  result_chapter_17_entry:
-<span class="ln" id="L136">136</span>    kind: image
-<span class="ln" id="L137">137</span>    file: figures/results/chapter_17-entry.svg
-<span class="ln" id="L138">138</span>    delivery: embedded
-<span class="ln" id="L139">139</span>  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
-<span class="ln" id="L140">140</span>  blocks_block_chapter_17_hats:
-<span class="ln" id="L141">141</span>    kind: image
-<span class="ln" id="L142">142</span>    file: figures/block-chapter-17-hats.svg
-<span class="ln" id="L143">143</span>    delivery: embedded
-<span class="ln" id="L144">144</span>    loading: eager
-<span class="ln" id="L145">145</span>    retention: story
-<span class="ln" id="L146">146</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
-<span class="ln" id="L147">147</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
-<span class="ln" id="L148">148</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
-<span class="ln" id="L149">149</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-<span class="ln" id="L150">150</span>  board: { kind: backdrop, name: board }
-<span class="ln" id="L151">151</span>  Heading: { kind: costume, target: Heading, name: Heading }
-<span class="ln" id="L152">152</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
-<span class="ln" id="L153">153</span>cover: { backdrop: board }
-<span class="ln" id="L154">154</span>controls:
-<span class="ln" id="L155">155</span>  keymaps:
-<span class="ln" id="L156">156</span>    tutorial:
-<span class="ln" id="L157">157</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L158">158</span>      ArrowRight: navigation.nextAction
-<span class="ln" id="L159">159</span>      ArrowUp: history.previousScene
-<span class="ln" id="L160">160</span>      ArrowDown: navigation.nextScene
+<span class="ln" id="L62">62</span>          - &quot;残念ながら違います。&quot;
+<span class="ln" id="L63">63</span>          - span: {text: &quot;ハットと関数の一覧&quot;, style: keyword}
+<span class="ln" id="L64">64</span>          - &quot;から、処理の入口と定義へ移動できますよ。&quot;
+<span class="ln" id="L65">65</span>        waitFor: advance
+</div><div class="action" id="example"><a class="say" href="../index.html#chapter_17--example">会話で読む</a><span class="ln" id="L66">66</span>    - Pura.say:
+<span class="ln" id="L67">67</span>        styles: [pura]
+<span class="ln" id="L68">68</span>        anchor: example
+<span class="ln" id="L69">69</span>        text: &quot;ハットブロックは、イベントが起きたときに処理を始めるブロックです。関数の定義も同じ一覧から探せます。&quot;
+<span class="ln" id="L70">70</span>        waitFor: advance
+</div><div class="action" id="how"><a class="say" href="../index.html#chapter_17--how">会話で読む</a><span class="ln" id="L71">71</span>    - Moko.say:
+<span class="ln" id="L72">72</span>        styles: [moko]
+<span class="ln" id="L73">73</span>        anchor: how
+<span class="ln" id="L74">74</span>        text: &quot;一覧があるなら早いや！ イベントとか関数の定義を探すには、どこを開くの？&quot;
+<span class="ln" id="L75">75</span>        waitFor: advance
+</div><span class="ln" id="L76">76</span>    - goto: practice
+<span class="ln" id="L77">77</span><span id="scene-practice"></span>  practice:
+<span class="ln" id="L78">78</span>    # 3 使い方
+<span class="ln" id="L79">79</span>    - stage: board
+<span class="ln" id="L80">80</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+<span class="ln" id="L81">81</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+<span class="ln" id="L82">82</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+<span class="ln" id="L83">83</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n3 &quot;, { variable: practice_title }] }] } } }
+<div class="action" id="prepare"><a class="say" href="../index.html#chapter_17--prepare">会話で読む</a><span class="ln" id="L84">84</span>    - Pura.say:
+<span class="ln" id="L85">85</span>        styles: [pura]
+<span class="ln" id="L86">86</span>        anchor: prepare
+<span class="ln" id="L87">87</span>        point: panel.code
+<span class="ln" id="L88">88</span>        text: &quot;「関数練習」のコードを開いて、左端のアイコンを見てください。&quot;
+<span class="ln" id="L89">89</span>        waitFor: advance
+</div><div class="action" id="entry"><a class="say" href="../index.html#chapter_17--entry">会話で読む</a><span class="ln" id="L90">90</span>    - Pura.say:
+<span class="ln" id="L91">91</span>        styles: [pura]
+<span class="ln" id="L92">92</span>        anchor: entry
+<span class="ln" id="L93">93</span>        point: panel.functions
+<span class="ln" id="L94">94</span>        text: &quot;編集パネル（コードを編集する画面）の左端に並ぶボタンから、「ハット・関数一覧」を開きましょう。項目をクリックすると、そのスクリプトが右側に開きます。&quot;
+<span class="ln" id="L95">95</span>        figure:
+<span class="ln" id="L96">96</span>          asset: result_chapter_17_entry
+<span class="ln" id="L97">97</span>          alt: &quot;左端の二つ目のアイコンが赤い枠で囲まれ、一覧に「gキーが押されたとき」「クローンされたとき」「星を並べる」がある。&quot;
+<span class="ln" id="L98">98</span>          caption: &quot;「ハット・関数一覧」を開いた画面：ハットと関数が分かれて並ぶ&quot;
+<span class="ln" id="L99">99</span>        waitFor: advance
+</div><div class="action" id="try"><a class="say" href="../index.html#chapter_17--try">会話で読む</a><span class="ln" id="L100">100</span>    - Moko.say:
+<span class="ln" id="L101">101</span>        styles: [moko]
+<span class="ln" id="L102">102</span>        anchor: try
+<span class="ln" id="L103">103</span>        text: &quot;「関数練習」で、「gキーが押されたとき」と「星を並べる」の定義を一覧から探してみるね。どこかな、どこかな。&quot;
+<span class="ln" id="L104">104</span>        figure:
+<span class="ln" id="L105">105</span>          asset: blocks_block_chapter_17_hats
+<span class="ln" id="L106">106</span>          alt: &quot;上は「gキーが押されたとき」の台本、下は「星を並べる」の定義の台本です。ハットブロックと定義ブロックが赤い枠で囲まれています。&quot;
+<span class="ln" id="L107">107</span>          caption: &quot;一覧から探す二つの入口（赤い枠：gキーのハットと「星を並べる」の定義）&quot;
+<span class="ln" id="L108">108</span>        waitFor: advance
+</div><span class="ln" id="L109">109</span>    - goto: more
+<span class="ln" id="L110">110</span><span id="scene-more"></span>  more:
+<span class="ln" id="L111">111</span>    # 4 補足
+<span class="ln" id="L112">112</span>    - stage: board
+<span class="ln" id="L113">113</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+<span class="ln" id="L114">114</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+<span class="ln" id="L115">115</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+<span class="ln" id="L116">116</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
+<div class="action" id="check"><a class="say" href="../index.html#chapter_17--check">会話で読む</a><span class="ln" id="L117">117</span>    - Pura.say:
+<span class="ln" id="L118">118</span>        styles: [pura]
+<span class="ln" id="L119">119</span>        anchor: check
+<span class="ln" id="L120">120</span>        text: &quot;大事なことなので、もう一度。ハットは出来事の入口で、定義は呼び出されて働く処理です。&quot;
+<span class="ln" id="L121">121</span>        waitFor: advance
+</div><span class="ln" id="L122">122</span>    - Moko.setSkin: MokoCelebrate
+<div class="action" id="review"><a class="say" href="../index.html#chapter_17--review">会話で読む</a><span class="ln" id="L123">123</span>    - Moko.say:
+<span class="ln" id="L124">124</span>        styles: [moko]
+<span class="ln" id="L125">125</span>        anchor: review
+<span class="ln" id="L126">126</span>        text: &quot;ハットは「ごはんだよ！」で動き出すとこ、定義は呼ばれたら働く係。うん、覚えた！&quot;
+<span class="ln" id="L127">127</span>        waitFor: advance
+</div><span class="ln" id="L128">128</span>bubbleStyles:
+<span class="ln" id="L129">129</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+<span class="ln" id="L130">130</span>  pura: { fillColor: '#cfe2ff' }
+<span class="ln" id="L131">131</span>  moko: { fillColor: '#d3f1c8' }
+<span class="ln" id="L132">132</span>textStyles:
+<span class="ln" id="L133">133</span>  # 上部の見出し。単元名と場面名は variables から表示します。
+<span class="ln" id="L134">134</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+<span class="ln" id="L135">135</span>assets:
+<span class="ln" id="L136">136</span>  result_chapter_17_entry:
+<span class="ln" id="L137">137</span>    kind: image
+<span class="ln" id="L138">138</span>    file: figures/results/chapter_17-entry.svg
+<span class="ln" id="L139">139</span>    delivery: embedded
+<span class="ln" id="L140">140</span>  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+<span class="ln" id="L141">141</span>  blocks_block_chapter_17_hats:
+<span class="ln" id="L142">142</span>    kind: image
+<span class="ln" id="L143">143</span>    file: figures/block-chapter-17-hats.svg
+<span class="ln" id="L144">144</span>    delivery: embedded
+<span class="ln" id="L145">145</span>    loading: eager
+<span class="ln" id="L146">146</span>    retention: story
+<span class="ln" id="L147">147</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+<span class="ln" id="L148">148</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+<span class="ln" id="L149">149</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+<span class="ln" id="L150">150</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+<span class="ln" id="L151">151</span>  board: { kind: backdrop, name: board }
+<span class="ln" id="L152">152</span>  Heading: { kind: costume, target: Heading, name: Heading }
+<span class="ln" id="L153">153</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+<span class="ln" id="L154">154</span>cover: { backdrop: board }
+<span class="ln" id="L155">155</span>controls:
+<span class="ln" id="L156">156</span>  keymaps:
+<span class="ln" id="L157">157</span>    tutorial:
+<span class="ln" id="L158">158</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L159">159</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L160">160</span>      ArrowUp: history.previousScene
+<span class="ln" id="L161">161</span>      ArrowDown: navigation.nextScene
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

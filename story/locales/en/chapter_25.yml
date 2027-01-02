@@ -1,43 +1,43 @@
 # 「検索結果から選んで文字列を置換する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: 検索結果から選んで文字列を置換する
-  en: Replace text in a result you choose
-- ja: 検索結果を確認し、選択した一か所の文字列を置換できます。
-  en: Read the search results, and replace the text in one place you choose.
+  - ja: 検索結果から選んで文字列を置換する
+    en: Replace text in a result you choose
+  - ja: 検索結果を確認し、選択した一か所の文字列を置換できます。
+    en: Read the search results, and replace the text in one place you choose.
 lines:
   want:
-    ja: セリフの「星」を「宝石」に変えたい。でも変数名までは変えたくない。
-    en: I want to change "star" to "gem" in what's said. But not in the variable names.
+    ja: セリフの「星」を「宝石」に変えたいんだ。でも、変数名まで変わっちゃうのはやだな。
+    en: I want to change "star" to "gem" in what's said. But I don't want the variable names to change, too.
   clarify:
-    ja: 変更したい「星」は、セリフの文字かな。変数の名前かな？
-    en: Which "star" do you want to change, the word in a line of speech? Or the name of a variable?
+    ja: 大事な区別ですね。変更したい「星」は、セリフの文字でしょうか。それとも、変数の名前でしょうか？
+    en: That is an important difference. Which "star" would you like to change, the word in a line of speech? Or the name of a variable?
   answer:
-    ja: セリフの「星」だけを「宝石」に変えたい。変数名はそのままにしたい。
-    en: Only "star" in the lines of speech should be "gem". I want the variable names to stay as they are.
+    ja: セリフの「星」だけ「宝石」にする。変数名はそのまま。さわらない。
+    en: Only "star" in the lines of speech turns into "gem". The variable names stay. Hands off.
   capability:
-    ja: 検索結果を確かめて、選んだ1か所の文字列を置換できるよ。
+    ja: でしたら、ぴったりの機能があります。検索結果を確かめて、選んだ1か所の文字列を置換できますよ。
     en:
-    - 'You can check the search results and '
-    - span:
-        text: replace
-        style: keyword
-    - ' the text in '
-    - span:
-        text: one place you choose
-        style: keyword
-    - .
+      - "Then there is just the thing for you. You can check the search results and "
+      - span:
+          text: replace
+          style: keyword
+      - " the text in "
+      - span:
+          text: one place you choose
+          style: keyword
+      - .
   example:
-    ja: 置換する前に検索結果を読んで、直したい箇所だけを選ぼう。作品全体を一度に置き換える操作はないから、1か所ずつ確かめられるよ。
-    en: Read the results before you replace anything, and choose only the place you want to fix. You can't replace across the whole project at once, so you can check them one by one.
+    ja: 置換する前に検索結果を読んで、直したい箇所だけを選んでください。作品全体を一度に置き換える操作はないので、1か所ずつ確かめられます。
+    en: Please read the results before you replace anything, and choose only the place you want to fix. You cannot replace across the whole project at once, so you can check them one by one.
   how:
-    ja: 同じ言葉でも、セリフだけを選んで置換できるの？
-    en: It's the same word, but can I replace it only in the lines of speech?
+    ja: えー、一気にできないの？ でも、同じ言葉でもセリフだけ選んで置換できるなら、そのほうが助かるかも。できる？
+    en: Aw, not all at once? But it'd help if I could replace the same word only in the lines of speech. Can I?
   prepare:
-    ja: 練習用コピーで「星」を含むセリフや変数名を探してみよう。
-    en: In a practice copy, look for lines of speech and variable names that contain "star".
+    ja: できますよ。まず練習用コピーで、「星」を含むセリフや変数名を探してみましょう。
+    en: You can. First, in a practice copy, please look for lines of speech and variable names that contain "star".
   entry:
-    ja: 「編集」→「検索と置換」で「星」を探して、置き換えたい結果を1つ選ぶよ。「置換後の文字列」に「宝石」と入れて、「選択箇所を置換」を押すんだ。
-    en: Choose "Edit" → "Find and Replace", search for "star", and choose one result to replace. Type "gem" in "Replace with", and press "Replace selected match".
+    ja: 「編集」→「検索と置換」で「星」を探し、置き換えたい結果を1つ選びます。「置換後の文字列」に「宝石」と入れて、「選択箇所を置換」を押してください。
+    en: Please choose "Edit" → "Find and Replace", search for "star", and choose one result to replace. Type "gem" in "Replace with", and press "Replace selected match".
     figure:
       alt:
         ja: 「置換後の文字列」に「宝石」と入り、下の結果から1つが選ばれ、「選択箇所を置換」が赤い枠で囲まれている。
@@ -46,11 +46,11 @@ lines:
         ja: 置き換える結果を1つ選んだ後：「選択箇所を置換」が押せるようになる
         en: 'After choosing one result to replace: you can now press "Replace selected match"'
   try:
-    ja: 『星』を全部『ほし』にしたら……『星を集めよう』まで変わっちゃう？ 「星を集めよう」というセリフと「星の数」という変数名があるけど、今回選ぶのはどっちかな？
-    en: If I changed every "star" to "gem"... would "start the game" turn into "gemt the game"? There's a line that says "Catch the stars" and a variable called "star count". Which one do I choose this time?
+    ja: 『星』を全部『ほし』にしたら……『星を集めよう』まで変わっちゃう？ 「星を集めよう」ってセリフと「星の数」って変数名があるんだけど、今回選ぶのはどっち？
+    en: If I changed every "star" to "gem"... would "start the game" turn into "gemt the game"? There's a line that says "Catch the stars" and a variable called "star count". Which one do I pick this time?
   check:
-    ja: 今回はセリフだよ。検索と置換は対象を確かめてから使って、変数の統合や名前の変更と使い分けよう。
-    en: The line of speech this time. With Find and Replace, check what it is before you replace it. And remember that merging or renaming variables is something different.
+    ja: 今回はセリフのほうです。検索と置換は対象を確かめてから使い、変数の統合や名前の変更とは使い分けてくださいね。
+    en: The line of speech this time. With Find and Replace, please check what it is before you replace it. Merging or renaming variables is something different.
   review:
-    ja: 検索結果の種類と変更する箇所を確かめてから置換すればいいんだね。
-    en: So I check what kind of result it is and which place I'm changing, and then I replace it.
+    ja: それがセリフなのか変数名なのか、どこを変えるのか、見てから置換だね。よし、宝石になった。飴みたいでおいしそう。
+    en: Is it speech or a variable name, and which place am I changing? I look first, then replace. There, now it's a gem. It looks like hard candy. Yum.

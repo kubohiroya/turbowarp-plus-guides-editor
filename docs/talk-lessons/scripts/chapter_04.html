@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_04--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: 星も背景（ステージに表示する絵）も増えてきた。いま誰のコードを見ているんだろう。星たち、みんな同じ顔してるんだもん。
+<span class="ln" id="L38">38</span>        text: &quot;星も背景（ステージに表示する絵）も増えすぎ。今見てるの、誰のコード？ 星たち、みんな同じ顔してるんだもん。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_04--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 名前で探したいのはスプライトかな。それともステージの背景かな？
+<span class="ln" id="L43">43</span>        text: &quot;同じ顔では迷いますよね。名前で探したいのは、スプライトでしょうか。それともステージの背景でしょうか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_04--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: 星のスプライトのコードを開きたい。背景との違いも確認したいよ。
+<span class="ln" id="L48">48</span>        text: &quot;星のスプライトのコードを開きたい。背景と何が違うのかも気になる。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -61,19 +61,19 @@
 <span class="ln" id="L61">61</span>        point: sprite.list
 <span class="ln" id="L62">62</span>        text:
 <span class="ln" id="L63">63</span>          - span: {text: &quot;スプライト一覧&quot;, style: keyword}
-<span class="ln" id="L64">64</span>          - &quot;で編集する対象を探して、その対象の&quot;
+<span class="ln" id="L64">64</span>          - &quot;で編集する対象を探すと、その対象の&quot;
 <span class="ln" id="L65">65</span>          - span: {text: &quot;コードや素材&quot;, style: keyword}
-<span class="ln" id="L66">66</span>          - &quot;を開けるよ。&quot;
+<span class="ln" id="L66">66</span>          - &quot;を開けます。&quot;
 <span class="ln" id="L67">67</span>        waitFor: advance
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_04--example">会話で読む</a><span class="ln" id="L68">68</span>    - Pura.say:
 <span class="ln" id="L69">69</span>        styles: [pura]
 <span class="ln" id="L70">70</span>        anchor: example
-<span class="ln" id="L71">71</span>        text: 一覧は固定できる。ステージを選ぶと背景やグローバル変数を開けるよ。変数は数や文字を入れておく入れ物で、グローバル変数はどのスプライトからも使えるんだ。
+<span class="ln" id="L71">71</span>        text: &quot;一覧は固定できます。ステージを選ぶと背景やグローバル変数を開けますよ。変数は数や文字を入れておく入れ物で、グローバル変数はどのスプライトからも使えます。&quot;
 <span class="ln" id="L72">72</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_04--how">会話で読む</a><span class="ln" id="L73">73</span>    - Moko.say:
 <span class="ln" id="L74">74</span>        styles: [moko]
 <span class="ln" id="L75">75</span>        anchor: how
-<span class="ln" id="L76">76</span>        text: 名前が分かっているスプライトを、一覧から探すには？
+<span class="ln" id="L76">76</span>        text: &quot;一個ずつ開いて探すのはめんどくさいな。名前が分かってるスプライトを、一覧からさっと探すには？&quot;
 <span class="ln" id="L77">77</span>        waitFor: advance
 </div><span class="ln" id="L78">78</span>    - goto: practice
 <span class="ln" id="L79">79</span><span id="scene-practice"></span>  practice:
@@ -87,13 +87,13 @@
 <span class="ln" id="L87">87</span>        styles: [pura]
 <span class="ln" id="L88">88</span>        anchor: prepare
 <span class="ln" id="L89">89</span>        point: sprite.list
-<span class="ln" id="L90">90</span>        text: 左側にスプライト一覧を開いて、練習用の「関数練習」を探してみよう。
+<span class="ln" id="L90">90</span>        text: &quot;名前で探せるので、ご安心ください。左側にスプライト一覧を開いて、練習用の「関数練習」を探してみましょう。&quot;
 <span class="ln" id="L91">91</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_04--entry">会話で読む</a><span class="ln" id="L92">92</span>    - Pura.say:
 <span class="ln" id="L93">93</span>        styles: [pura]
 <span class="ln" id="L94">94</span>        anchor: entry
 <span class="ln" id="L95">95</span>        point: sprite.search
-<span class="ln" id="L96">96</span>        text: 左の一覧で名前を検索して、対象をクリックしよう。タブと左のアイコンで、コード・絵・音などを切り替えられるよ。
+<span class="ln" id="L96">96</span>        text: &quot;左の一覧で名前を検索して、対象をクリックしてください。タブと左のアイコンで、コード・絵・音などを切り替えられます。&quot;
 <span class="ln" id="L97">97</span>        figure:
 <span class="ln" id="L98">98</span>          asset: result_chapter_04_entry
 <span class="ln" id="L99">99</span>          alt: &quot;左の一覧の検索欄に「関数」と入り、下に「関数練習」のタイル、右のタブにも「関数練習」と出ている。&quot;
@@ -102,7 +102,7 @@
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_04--try">会話で読む</a><span class="ln" id="L102">102</span>    - Moko.say:
 <span class="ln" id="L103">103</span>        styles: [moko]
 <span class="ln" id="L104">104</span>        anchor: try
-<span class="ln" id="L105">105</span>        text: 一覧で「関数練習」を探して、タブの名前が切り替わるか確かめてみるね。
+<span class="ln" id="L105">105</span>        text: &quot;一覧で「関数練習」を探すね。タブの名前も切り替わるかな？ 見てみる。&quot;
 <span class="ln" id="L106">106</span>        waitFor: advance
 </div><span class="ln" id="L107">107</span>    - goto: more
 <span class="ln" id="L108">108</span><span id="scene-more"></span>  more:
@@ -115,13 +115,13 @@
 <div class="action" id="check"><a class="say" href="../index.html#chapter_04--check">会話で読む</a><span class="ln" id="L115">115</span>    - Pura.say:
 <span class="ln" id="L116">116</span>        styles: [pura]
 <span class="ln" id="L117">117</span>        anchor: check
-<span class="ln" id="L118">118</span>        text: ステージとスプライトを見分けて選べば、修正先を間違えにくいよ。
+<span class="ln" id="L118">118</span>        text: &quot;ステージとスプライトを見分けて選べば、修正先を間違えにくくなります。編集を始める前に、ひと目だけ名前を見てくださいね。&quot;
 <span class="ln" id="L119">119</span>        waitFor: advance
 </div><span class="ln" id="L120">120</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_04--review">会話で読む</a><span class="ln" id="L121">121</span>    - Moko.say:
 <span class="ln" id="L122">122</span>        styles: [moko]
 <span class="ln" id="L123">123</span>        anchor: review
-<span class="ln" id="L124">124</span>        text: 一覧で選ぶ対象と、コード・絵・音のどれを編集するかは別なんだね。
+<span class="ln" id="L124">124</span>        text: &quot;まず一覧で「誰を」選んで、それから「コード・絵・音のどれを」触るか選ぶんだね。お店を決めてから、メニューを見る感じ。&quot;
 <span class="ln" id="L125">125</span>        waitFor: advance
 </div><span class="ln" id="L126">126</span>bubbleStyles:
 <span class="ln" id="L127">127</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

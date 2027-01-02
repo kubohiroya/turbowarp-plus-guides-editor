@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 渡したファイルだけで開ける？ 別の素材や機能拡張も必要？
+        text: "これ、渡したファイルだけで開けるのかな？ 素材とか機能拡張とかも、別に持たせなきゃだめ？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 受け取る人はネットを使える？ 保存したファイルだけで開く予定？
+        text: "よい心配りです。受け取る人はネットを使えますか？ それとも、保存したファイルだけで開く予定でしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: ネットのない場所でも開く予定だよ。必要な素材や機能拡張を確認したい。
+        text: "ネットのない場所で開くんだって。だから、いる素材と機能拡張を確認しときたい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,9 +59,9 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
-          - "機能拡張や素材を作品に"
+          - "機能拡張や素材は、作品に"
           - span: {text: "含めるか参照するか", style: keyword}
-          - "を選んで、必要な環境を確かめられるよ。"
+          - "を選んで、必要な環境を確かめられますよ。"
         figure:
           asset: figure_chapter_40
           alt: "作品へのデータの同梱と外部参照を選ぶ：同梱：データを作品に含める → 参照：外部から取得する"
@@ -70,12 +70,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 機能拡張を参照する方式だと、開く人にもネット接続が必要になることがあるよ。コードを同梱しても、外部のサービスを使う機能拡張は通信が必要なんだ。
+        text: "機能拡張を参照する方式だと、開く人にもネット接続が必要になることがあります。コードを同梱しても、外部のサービスを使う機能拡張は通信が必要です。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: ネットにつながらない場所でも使えるか、どう確かめればいい？
+        text: "えー、入れても通信がいるやつがあるの？ じゃあ、ネットなしで使えるかどうか、どう確かめればいい？"
         waitFor: advance
     - goto: practice
   practice:
@@ -88,13 +88,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: 機能拡張や素材を使う練習用作品で、格納方式を確認しよう。
+        text: "まずは、機能拡張や素材を使う練習用作品で、格納方式を確認しましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: editor.fileMenu
-        text: 「ファイル」→「作品の設定」の「機能拡張…」と「組み込みデータ…」で、機能拡張のコード・素材・ソースデータ（作品の中のYAMLなど、もとの文書）の格納方式を見よう。格納方式は、作品の中に入れるか、ネット上から読みに行くかの置き方だよ。
+        text: "「ファイル」→「作品の設定」の「機能拡張…」と「組み込みデータ…」で、機能拡張のコード・素材・ソースデータ（作品の中のYAMLなど、もとの文書）の格納方式を見てください。格納方式とは、作品の中に入れるか、ネット上から読みに行くかの置き方のことです。"
         figure:
           asset: result_chapter_40_entry
           alt: "上はファイルメニューの「作品の設定」の中の「機能拡張…」と「組み込みデータ…」、下は素材ごとの格納方式の画面。"
@@ -103,7 +103,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: ネットのない場所で開く予定なら、保存と配布の前に何を確かめる？
+        text: "なるほど、置き方が見えた。ネットのない場所で開くなら、保存して配る前に何を見とけばいい？"
         waitFor: advance
     - goto: more
   more:
@@ -116,13 +116,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 機能拡張のコードと素材が作品に入っているか確かめよう。外部のサービスを使う機能拡張は、同梱してもHTMLにしてもネットが必要だよ。保存したファイルは、ネットのない状態で開き直して試してね。
+        text: "機能拡張のコードと素材が作品に入っているか確かめてください。外部のサービスを使う機能拡張は、同梱してもHTMLにしてもネットが必要です。保存したファイルは、ネットのない状態で開き直して試してくださいね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 作品に含めたデータと外部から取得するデータを区別して、配布先と同じ条件で再生を試すんだね。全部持っていくか、必要なときに取りに行くか。お弁当と学食みたいだね。
+        text: "全部持ってくか、いるときに外から取ってくるか。お弁当と学食みたいだね。どっちのデータか見分けて、配る相手と同じ条件で動かしてみるよ。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

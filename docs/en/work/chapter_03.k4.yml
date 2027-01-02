@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: The screen isn't laid out like Scratch. Where are the sprites and the settings?
+        text: Huh, the screen isn't laid out like Scratch. Where are the sprites and the settings? It's like a kitchen where someone moved the fridge.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Are you looking for the place to change your project's code, or for the display settings?
+        text: That can be confusing. Are you looking for the place to change your project's code, or for the display settings?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: The code first. I also want to tell where the language and the theme are set.
+        text: The code first. I also want to know where you change the language and the theme.
         waitFor: advance
     - goto: feature
   feature:
@@ -140,7 +140,7 @@ scenes:
         styles:
           - moko
         anchor: how
-        text: Where should I look first?
+        text: That's a lot to swallow at once. Where should I look first?
         waitFor: advance
     - goto: practice
   practice:
@@ -175,21 +175,21 @@ scenes:
         styles:
           - pura
         anchor: prepare
-        text: Start with the Plus layout. Compare the picture of the screen, in the feature guide or in this conversation, with the editor you're using.
+        text: Let us start with the Plus layout. Please compare the picture of the screen, in the feature guide or in this conversation, with the editor you are using.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: sprite.list
-        text: Find "File", "Edit" and the search box in the top row. Then choose "Function practice" in the list on the left, and check that its name appears on a tab in the middle.
+        text: Please find "File", "Edit" and the search box in the top row. Then choose "Function practice" in the list on the left, and check that its name appears on a tab in the middle.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: try
         point: editor.logo
-        text: I'll open the settings from the logo at the top left. After I close them, I'll choose "Function practice" and look for the tab in the middle and the run view button at the top right.
+        text: I'll peek at the settings from the logo at the top left. After I close them, I'll choose "Function practice" and hunt for the tab in the middle and the run view button at the top right.
         figure:
           asset: result_chapter_03_try
           alt: In the menu that came out of the logo at the top left, "Display settings" is open, and to its right are "Language", "Switch To Dark Mode", "Block Colors" and "Accent".
@@ -228,14 +228,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: The Plus layout and the Scratch layout have things in different places. This unit explains the Plus layout.
+        text: To be safe, please remember that the Plus layout and the Scratch layout have things in different places. This unit explains the Plus layout.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: The menus at the top are for the project and the settings, the list on the left is for choosing a sprite or the Stage, and the tabs in the middle are for editing what I chose. ...It's much tidier than my desk.
+        text: Menus at the top for the project and the settings. The list on the left for picking a sprite or the Stage. Tabs in the middle for editing what I picked. ...Way tidier than my desk.
         waitFor: advance
 bubbleStyles:
   pura:

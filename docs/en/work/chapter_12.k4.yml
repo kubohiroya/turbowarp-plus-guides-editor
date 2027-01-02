@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I'd like another character to move like the star does. And I want to keep the original code.
+        text: I want another character to move like the star does. Making it again is a pain, and I want to keep the original code.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Do you want to go on using the original code? Or may it disappear from there once it's moved?
+        text: Let me ask, just to be safe. Do you want to go on using the original code? Or may it disappear from there once it is moved?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: I want to keep the original and use the same code in another sprite.
+        text: Don't delete it! I want to keep the original and use the same code in another sprite.
         waitFor: advance
     - goto: feature
   feature:
@@ -111,7 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "You can copy the scripts you selected to "
+          - "Certainly. You can copy the scripts you selected to "
           - span:
               text: another sprite or the Stage
               style: keyword
@@ -127,7 +127,7 @@ scenes:
         styles:
           - moko
         anchor: how
-        text: How do I copy to another sprite and keep the original code?
+        text: Automatic? Nice. So how do I copy to another sprite and keep the original code?
         waitFor: advance
     - goto: practice
   practice:
@@ -164,14 +164,14 @@ scenes:
         anchor: prepare
         point:
           block: key
-        text: In the practice project, choose the scripts to copy and where to copy them. Save your own project first.
+        text: In the practice project, please choose the scripts to copy and where to copy them. Please save your own project first.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: sprite.list
-        text: Select scripts in the free layout, and drag them to the tile you want to copy to in the sprite list. A tile is one of the squares in the list, one for each sprite and one for the Stage.
+        text: Please select scripts in the free layout, and drag them to the tile you want to copy to in the sprite list. A tile is one of the squares in the list, one for each sprite and one for the Stage.
         figure:
           asset: result_chapter_12_entry
           alt: '"Copied the script to the Stage." appears at the bottom of the screen, and the Stage tile in the list on the left is outlined.'
@@ -181,7 +181,7 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: Which one should I open after copying, the original or the copy? I'll open the one I copied to, and check the scripts there and what they refer to.
+        text: After copying, which one do I open, the original or the copy? I'll open the one I copied to, and look at the scripts there and what they refer to.
         waitFor: advance
     - goto: more
   more:
@@ -216,14 +216,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: If a script depends on its own sprite's variables or functions, check that you can use them in the sprite you copied to.
+        text: That is the important part. If a script depends on its own sprite's variables or functions, please check that you can use them in the sprite you copied to.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So where I copied to, I check not only the code but also which variables and functions it refers to. I wish I could copy snacks, too.
+        text: The code's no good if its variables and functions aren't there. So I check both where I copied to! I wish I could copy snacks, too.
         waitFor: advance
 bubbleStyles:
   pura:

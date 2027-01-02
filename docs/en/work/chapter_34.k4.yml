@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: A star suddenly disappears. I can't see which part of the code does it just by running the project.
+        text: A star suddenly disappeared. Why? I can't tell which part of the code did it just by watching it run.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: You want to stop right before the star disappears, and look at the values at that moment?
+        text: It is over in a moment, after all. Would you like to stop right before the star disappears, and look at the values at that moment?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Right. I want to go one step at a time, and see which block changes the value.
+        text: Yes! I want to go one step at a time and catch the block that changes the value.
         waitFor: advance
     - goto: feature
   feature:
@@ -111,15 +111,15 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "With the "
+          - "Then you need the "
           - span:
               text: debugger
               style: keyword
-          - ", you can "
+          - ". You can "
           - span:
               text: pause
               style: keyword
-          - " the project and check what it's doing and the values of its variables."
+          - " the project and check what it is doing and the values of its variables."
         figure:
           asset: figure_chapter_34
           alt: "Pause with the debugger and investigate: stop at a breakpoint → look at the code and the variables → resume after checking"
@@ -129,13 +129,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: When it stops, check which block it paused at, and which threads are running. A thread is the flow of one of the scripts running at the same time. If stepping is supported, you can go on one block at a time. At the end, press "Resume", and the project carries on.
+        text: When it stops, please check which block it paused at, and which threads are running. A thread is the flow of one of the scripts running at the same time. If stepping is supported, you can go on one block at a time. At the end, press "Resume", and the project carries on.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: How do I stop partway through the code and see the values of the variables?
+        text: It's like playing statues. How do I stop it partway and see the values of the variables?
         waitFor: advance
     - goto: practice
   practice:
@@ -170,7 +170,7 @@ scenes:
         styles:
           - pura
         anchor: prepare
-        text: Use a practice copy. When the debugger stops the project, our conversation stops, too, so check how to resume first.
+        text: Please use a practice copy. When the debugger stops the project, our conversation stops, too, so please check how to resume first.
         waitFor: advance
     - Pura.say:
         styles:
@@ -178,7 +178,7 @@ scenes:
         anchor: entry
         point:
           block: repeat
-        text: Addons add features to the editor, and you turn them on or off in the settings. A breakpoint is a mark that pauses the project when it reaches that block. Go to "TurboWarp Plus" → "Addons", and turn on "Debugger". Then right-click the block you want to investigate, and choose "Add Breakpoint to This Block". When it stops, look at the values in the variable panel.
+        text: Addons add features to the editor, and you turn them on or off in the settings. A breakpoint is a mark that pauses the project when it reaches that block. Please go to "TurboWarp Plus" → "Addons", and turn on "Debugger". Then right-click the block you want to investigate, and choose "Add Breakpoint to This Block". When it stops, please look at the values in the variable panel.
         figure:
           asset: result_chapter_34_entry
           alt: At the top, the addons screen with "Debugger" turned on. Below it, the menu from right-clicking the "repeat" block, with "Add Breakpoint to This Block" outlined in red.
@@ -229,14 +229,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: Press "Step" to go on one block at a time, and watch the values change in the variable panel. When you've seen enough, press "Resume". Remember that a pause stops the whole project, and this lesson with it.
+        text: Please press "Step" to go on one block at a time, and watch the values change in the variable panel. When you have seen enough, press "Resume". Please remember that a pause stops the whole project, and this lesson with it.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: If I match the place where it stopped with the values of the variables, I can find out what's going on in the middle of the code.
+        text: I look at where it stopped and the values at that moment, together. Then I can tell what went on in the middle. It's like catching someone with a hand in the cookie jar!
         waitFor: advance
 bubbleStyles:
   pura:

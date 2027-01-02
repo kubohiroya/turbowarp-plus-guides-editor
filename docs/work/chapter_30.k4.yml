@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: もらった作品で、機能拡張の確認やエラーが出た。全部押していけばいい？
+        text: "もらった作品を開いたら、機能拡張の確認とかエラーとかが出た。めんどくさいから、全部押していけばいい？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 全部押すのはだめだよ。知らない機能拡張に「すべて有効にして実行」は選ばないで。今出ているのは取得の失敗かな、実行前の確認かな？
+        text: "全部押すのは、やめてください。知らない機能拡張に「すべて有効にして実行」は選ばないでくださいね。今出ているのは取得の失敗でしょうか、実行前の確認でしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: その違いを見分けたい。画面の内容を確認してから次の操作を選びたい。知らない所から来たブロックは、知らない人からもらったアメと同じだもんね。
+        text: "分かった、押さない。違いを見分けて、画面を読んでから次を選びたい。知らない所から来たブロックは、知らない人からもらったアメと同じだもんね。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,20 +59,20 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
-          - "作品を開くときに、機能拡張の"
+          - "そのとおりです。作品を開くときに、機能拡張の"
           - span: {text: "出所・読み込み状況・実行条件", style: keyword}
-          - "を確かめられるよ。"
+          - "を確かめられますよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
         point: editor.fileMenu
-        text: 取得に失敗したら「もう一度試す」を押すか、「作品のプロパティ」（タイトルや作者の名前などの作品情報）の「作品の診断…」で、どこまで読み込めたか確かめよう。
+        text: "取得に失敗したら、「もう一度試す」を押してください。または、「作品のプロパティ」（タイトルや作者の名前などの作品情報）の「作品の診断…」で、どこまで読み込めたか確かめましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 見慣れない機能拡張の確認画面が出たら、どこを見ればいい？
+        text: "じゃあ、見たことない機能拡張の確認画面が出たら？ どこを見ればいいの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -86,12 +86,12 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: tutorial.references
-        text: 確認画面が表示されない場合は、機能ガイドの例を使って読み方を練習しよう。
+        text: "まず読み方を練習しましょう。確認画面が表示されない場合は、機能ガイドの例を使ってくださいね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
-        text: 確認画面で、機能拡張の取得元や製作者を読もう。分からない機能拡張は「機能拡張を個別に確認」で「動かさない」を選べるよ。
+        text: "確認画面で、機能拡張の取得元や製作者を読んでください。分からない機能拡張は、「機能拡張を個別に確認」で「動かさない」を選べます。"
         figure:
           asset: result_chapter_30_entry
           alt: "「この作品は機能拡張を使います」の画面。取得元の行と製作者の行、「機能拡張を個別に確認」が赤い枠で囲まれている。"
@@ -100,7 +100,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 「取得に失敗」と「実行条件の確認」が出たとき、先に何を調べればいいか考えてみるね。
+        text: "「取得に失敗」と「実行条件の確認」。似たような画面だけど、先に調べることは違いそう。それぞれ何から見るか、考えてみるね。"
         waitFor: advance
     - goto: more
   more:
@@ -113,13 +113,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 取得の失敗なら、URLや取得状況を見よう。実行前の確認なら、提供元と条件を見るんだ。中身が分かるときだけ先に進めてね。
+        text: "取得の失敗なら、URLや取得状況を見ます。実行前の確認なら、提供元と条件を見ます。中身が分かるときだけ、先に進めてください。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 取得失敗と実行前の確認は別なんだね。判断できない機能拡張は動かさないよ。
+        text: "取ってこられなかったのと、動かしていいか聞かれてるのは、別の話なんだ。よく分からない機能拡張は、動かさない。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

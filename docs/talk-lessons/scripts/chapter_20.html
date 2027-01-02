@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_20--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: 「ゲームオーバー」を送っているけど、誰が受け取るんだっけ？送ったのはぼくじゃないよ。……たぶん。
+<span class="ln" id="L38">38</span>        text: &quot;「ゲームオーバー」を送ってるけど、誰が受け取るんだっけ？ 送ったのはぼくじゃないよ。……たぶん。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_20--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 探したいのはメッセージを送る処理？ 受け取った後の処理？
+<span class="ln" id="L43">43</span>        text: &quot;犯人さがしはしませんよ。お探しなのは、メッセージを送る処理ですか？ 受け取った後の処理ですか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_20--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: 両方をつなげて見たい。受け取り先のないメッセージも調べたい。
+<span class="ln" id="L48">48</span>        text: &quot;両方、つなげて見たい。あと、誰も受け取ってないメッセージがないかも気になる。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -62,7 +62,7 @@
 <span class="ln" id="L62">62</span>          - span: {text: &quot;メッセージの関係図&quot;, style: keyword}
 <span class="ln" id="L63">63</span>          - &quot;から、&quot;
 <span class="ln" id="L64">64</span>          - span: {text: &quot;送信元と受信先&quot;, style: keyword}
-<span class="ln" id="L65">65</span>          - &quot;のコードを確かめられるよ。&quot;
+<span class="ln" id="L65">65</span>          - &quot;のコードを確かめられます。&quot;
 <span class="ln" id="L66">66</span>        figure:
 <span class="ln" id="L67">67</span>          asset: figure_chapter_20
 <span class="ln" id="L68">68</span>          alt: &quot;メッセージの送信元と受信先を見る：送信元：メッセージを送る → メッセージ名でつなぐ → 受信先：受け取って処理&quot;
@@ -71,12 +71,12 @@
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_20--example">会話で読む</a><span class="ln" id="L71">71</span>    - Pura.say:
 <span class="ln" id="L72">72</span>        styles: [pura]
 <span class="ln" id="L73">73</span>        anchor: example
-<span class="ln" id="L74">74</span>        text: 相手のコードへ飛べるんだ。送る側だけ、受け取る側だけのメッセージも、警告で見つけられるよ。
+<span class="ln" id="L74">74</span>        text: &quot;相手のコードへ飛べますよ。送る側だけ、受け取る側だけのメッセージも、警告で見つけられます。&quot;
 <span class="ln" id="L75">75</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_20--how">会話で読む</a><span class="ln" id="L76">76</span>    - Moko.say:
 <span class="ln" id="L77">77</span>        styles: [moko]
 <span class="ln" id="L78">78</span>        anchor: how
-<span class="ln" id="L79">79</span>        text: 送る側と受け取る側をまとめて調べるには、どこを開くの？
+<span class="ln" id="L79">79</span>        text: &quot;出前を頼んだのに、誰も出てこないってやつだ。送る側と受け取る側をまとめて調べるには、どこを開くの？&quot;
 <span class="ln" id="L80">80</span>        waitFor: advance
 </div><span class="ln" id="L81">81</span>    - goto: practice
 <span class="ln" id="L82">82</span><span id="scene-practice"></span>  practice:
@@ -90,13 +90,13 @@
 <span class="ln" id="L90">90</span>        styles: [pura]
 <span class="ln" id="L91">91</span>        anchor: prepare
 <span class="ln" id="L92">92</span>        point: palette.events
-<span class="ln" id="L93">93</span>        text: 練習用コピーで、同じ名前のメッセージを送るブロックと受け取るブロックを用意しよう。
+<span class="ln" id="L93">93</span>        text: &quot;練習用コピーで、同じ名前のメッセージを送るブロックと受け取るブロックを用意してください。&quot;
 <span class="ln" id="L94">94</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_20--entry">会話で読む</a><span class="ln" id="L95">95</span>    - Pura.say:
 <span class="ln" id="L96">96</span>        styles: [pura]
 <span class="ln" id="L97">97</span>        anchor: entry
 <span class="ln" id="L98">98</span>        point: panel.messages
-<span class="ln" id="L99">99</span>        text: 編集パネル左端の「メッセージ」を開いて、送信と受信を切り替えよう。関係図の名前やブロックを押すと、そのコードへ移動するよ。
+<span class="ln" id="L99">99</span>        text: &quot;編集パネル左端の「メッセージ」を開いて、送信と受信を切り替えましょう。関係図の名前やブロックを押すと、そのコードへ移動します。&quot;
 <span class="ln" id="L100">100</span>        figure:
 <span class="ln" id="L101">101</span>          asset: result_chapter_20_entry
 <span class="ln" id="L102">102</span>          alt: &quot;「送信」と「受信」の切り替えの下で、「配置練習」の送るブロックから「星の準備」を通って、受け取る「配置練習」へ矢印が伸びている。&quot;
@@ -105,7 +105,7 @@
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_20--try">会話で読む</a><span class="ln" id="L105">105</span>    - Moko.say:
 <span class="ln" id="L106">106</span>        styles: [moko]
 <span class="ln" id="L107">107</span>        anchor: try
-<span class="ln" id="L108">108</span>        text: 同じ「ゲームオーバー」という名前で送信と受信のブロックを置き、メッセージパネルでそれぞれの位置を確認してみるね。
+<span class="ln" id="L108">108</span>        text: &quot;名前は「ゲームオーバー」でそろえて、送信と受信のブロックを置くよ。それぞれどこにいるか、メッセージパネルで見てみるね。&quot;
 <span class="ln" id="L109">109</span>        waitFor: advance
 </div><span class="ln" id="L110">110</span>    - goto: more
 <span class="ln" id="L111">111</span><span id="scene-more"></span>  more:
@@ -118,13 +118,13 @@
 <div class="action" id="check"><a class="say" href="../index.html#chapter_20--check">会話で読む</a><span class="ln" id="L118">118</span>    - Pura.say:
 <span class="ln" id="L119">119</span>        styles: [pura]
 <span class="ln" id="L120">120</span>        anchor: check
-<span class="ln" id="L121">121</span>        text: 名前を変えると、そのメッセージを使う送信・受信ブロックの表示が一緒に変わるよ。
+<span class="ln" id="L121">121</span>        text: &quot;ちなみに、名前を変えると、そのメッセージを使う送信・受信ブロックの表示が一緒に変わります。一つずつ直さなくてよいんですよ。&quot;
 <span class="ln" id="L122">122</span>        waitFor: advance
 </div><span class="ln" id="L123">123</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_20--review">会話で読む</a><span class="ln" id="L124">124</span>    - Moko.say:
 <span class="ln" id="L125">125</span>        styles: [moko]
 <span class="ln" id="L126">126</span>        anchor: review
-<span class="ln" id="L127">127</span>        text: 同じメッセージ名を使う送信と受信のブロックを、関係図から確かめられるんだね。
+<span class="ln" id="L127">127</span>        text: &quot;一緒に変わるの、楽でいいな。同じ名前を送るほうと受け取るほうが、関係図でつながって見える。もう誰宛てか迷わない！&quot;
 <span class="ln" id="L128">128</span>        waitFor: advance
 </div><span class="ln" id="L129">129</span>bubbleStyles:
 <span class="ln" id="L130">130</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

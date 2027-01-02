@@ -1,39 +1,39 @@
 # 「作品一覧を整理する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: 作品一覧を整理する
-  en: Tidy up your list of projects
-- ja: 「プロジェクト一覧」で、作品の並び順・表示名・保存先を確認できます。
-  en: In "Projects", check the order, the names and where your projects are saved.
+  - ja: 作品一覧を整理する
+    en: Tidy up your list of projects
+  - ja: 「プロジェクト一覧」で、作品の並び順・表示名・保存先を確認できます。
+    en: In "Projects", check the order, the names and where your projects are saved.
 lines:
   want:
-    ja: 星集めの古い版が一覧に並んで、今の版が探しにくい。『新しい作品』『新しい作品(2)』『新しい作品(3)』……どれが本物？
-    en: Old versions of Star Collecting fill up my list, and I can't find the current one. "New project", "New project (2)", "New project (3)"... Which one is real?
+    ja: 星集めの古い版が一覧にずらーっと並んで、今のが見つからない。『新しい作品』『新しい作品(2)』『新しい作品(3)』……どれが本物？
+    en: Old versions of Star Collecting fill up my list, and I can't find the current one. "New project", "New project (2)", "New project (3)"... Which one's real?
   clarify:
-    ja: 一覧から見えなくしたいだけ？ 保存した作品そのものを消したい？
-    en: Do you just want them out of the list? Or do you want to erase the saved projects themselves?
+    ja: どれも本物そうな名前ですね。一覧から見えなくしたいだけですか？ それとも、保存した作品そのものを消したいですか？
+    en: They all sound real, I must say. Do you just want them out of the list? Or do you want to erase the saved projects themselves?
   answer:
-    ja: まず一覧だけ整理したい。作品のデータは残しておきたい。
-    en: For now I just want to tidy up the list. I want to keep the data of the projects.
+    ja: とりあえず一覧だけ片づけたい。作品のデータは残しといて。
+    en: For now I just want to tidy up the list. Keep the data of the projects.
   capability:
-    ja: プロジェクト一覧で、作品の並び順・表示名・保存先を確かめられるよ。
+    ja: 承知しました。プロジェクト一覧で、作品の並び順・表示名・保存先を確かめられますよ。
     en:
-    - 'In the '
-    - span:
-        text: Projects
-        style: keyword
-    - ' list, you can check the order, the names and where your projects are saved.'
+      - "Certainly. In the "
+      - span:
+          text: Projects
+          style: keyword
+      - " list, you can check the order, the names and where your projects are saved."
   example:
-    ja: 表示する作品名と、保存先のファイル名・フォルダ名は、別々に変えられるよ。
-    en: You can change the project name you see and the name of the file or folder it's saved in separately.
+    ja: ちなみに、表示する作品名と、保存先のファイル名・フォルダ名は、別々に変えられます。
+    en: By the way, you can change the project name you see and the name of the file or folder it is saved in separately.
   how:
-    ja: 最近使った作品を一覧の上に並べるには？
-    en: How do I put the projects I used most recently at the top of the list?
+    ja: 片づけるの、めんどくさいなあ。最近使った作品が勝手に上に来るようにできない？
+    en: Tidying up is such a pain. Can't the projects I used most recently just go to the top by themselves?
   prepare:
-    ja: 「ファイル」からプロジェクト一覧を開けるようにしよう。削除はせず、並び順だけ試してね。
-    en: Find the list of projects in "File". Don't delete anything. Just try the order.
+    ja: できますよ。「ファイル」からプロジェクト一覧を開く準備をしましょう。削除はせず、並び順だけ試してくださいね。
+    en: They can. Please find the list of projects in "File". Do not delete anything. Please just try the order.
   entry:
-    ja: 「ファイル」→「プロジェクト一覧…」を開くと、「並び順」で最終利用日時・名前・保存場所を選べるよ。昇順と降順も切り替えられるね。
-    en: Open "File" → "Projects…". In "Sort by", you can choose the time last opened, the name or the location. You can also switch between ascending and descending.
+    ja: 「ファイル」→「プロジェクト一覧…」を開くと、「並び順」で最終利用日時・名前・保存場所を選べます。昇順と降順も切り替えられますよ。
+    en: Please open "File" → "Projects…". In "Sort by", you can choose the time last opened, the name or the location. You can also switch between ascending and descending.
     figure:
       alt:
         ja: 「並び順」に「最終利用日時・降順」が選ばれ、赤い枠で囲まれている。下に「hoshi-v1」と「hoshi-v2」が並ぶ。
@@ -42,11 +42,11 @@ lines:
         ja: 「プロジェクト一覧」の画面：「並び順」を変えられる
         en: 'The "Projects" screen: you can change the order in "Sort by"'
   try:
-    ja: 「並び順」を最終利用日時の降順にして、今の版を上に出してみるね。
-    en: I'll set "Sort by" to last opened, descending, and bring the current version to the top.
+    ja: 「並び順」を最終利用日時の降順にするね。今の版、上に来い！
+    en: I'll set "Sort by" to last opened, descending. Come on up, current version!
   check:
-    ja: 古い版を見えなくするだけなら「一覧から除外」。保存データは残るから、あとで開き直せるよ。「保存データを削除」はファイルやフォルダそのものが消えるから気をつけてね。
-    en: 'If you just don''t want to see an old version, use "Remove from List". The saved data stays, so you can open it again later. Be careful with "Delete Saved Data": it erases the file or the folder itself.'
+    ja: 古い版を見えなくするだけなら「一覧から除外」です。保存データは残るので、あとで開き直せます。「保存データを削除」はファイルやフォルダそのものが消えますから、お気をつけください。
+    en: 'If you just do not want to see an old version, please use "Remove from List". The saved data stays, so you can open it again later. Please be careful with "Delete Saved Data": it erases the file or the folder itself.'
   review:
-    ja: 一覧から除外することと、保存データそのものを削除することは別なんだね。
-    en: So removing a project from the list and deleting its saved data are two different things.
+    ja: 一覧から除外するのと、保存データを削除するのは、全然ちがう。除外は見えなくなるだけ、削除はほんとに消えちゃう。覚えた。
+    en: Removing a project from the list and deleting its saved data are totally different. One just hides it. The other really erases it. Got it.

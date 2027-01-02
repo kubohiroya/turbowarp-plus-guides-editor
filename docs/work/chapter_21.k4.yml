@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: ステージの得点と、星の分身たちが持つ値は同じところにあるの？
+        text: "ステージの得点と、星の分身たちが持ってる値って、同じとこにしまってあるの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: ステージの変数と、クローン（実行中にスプライトから作られる分身）が持つ値を分けて調べたいのかな？
+        text: "よいところに気づきましたね。ステージの変数と、クローン（実行中にスプライトから作られる分身）が持つ値を、分けて調べたいのでしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: うん。どの対象が持っている値なのかを確かめたい。
+        text: "うん。その値が誰のものなのか、はっきりさせたい。プリンと一緒で、大事だよ。"
         waitFor: advance
     - goto: feature
   feature:
@@ -63,7 +63,7 @@ scenes:
           - span: {text: "変数とリスト", style: keyword}
           - "について、"
           - span: {text: "どこに属しているか", style: keyword}
-          - "と今の値を確かめられるよ。"
+          - "と今の値を確かめられます。"
         figure:
           asset: figure_chapter_21
           alt: "変数とリストの値を見る：ステージ：グローバル変数 → スプライト：専用変数 → クローン：実行中の値"
@@ -72,12 +72,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: ステージではグローバル変数（作品全体で1つだけの変数）、スプライトではスプライト変数（そのスプライトだけが使える変数）が見られるよ。クローンの値は、実行中だけ選んで見られる。
+        text: "ステージではグローバル変数（作品全体で1つだけの変数）、スプライトではスプライト変数（そのスプライトだけが使える変数）が見られます。クローンの値は、実行中だけ選んで見られますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 変数がどの対象のものか、値と一緒に見るには？
+        text: "変数が誰のものか、値と一緒に見るには、どうするの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -91,13 +91,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: sprite.list
-        text: 「関数練習」とステージを選べるように、スプライト一覧を開こう。
+        text: "まず「関数練習」とステージを選べるように、スプライト一覧を開いてください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: panel.variables
-        text: スプライトでもステージでも、編集パネル左端の「プロパティ」を開こう。位置・向きなどのプロパティと、その対象の変数・リストを確かめられるよ。
+        text: "スプライトでもステージでも、編集パネル左端の「プロパティ」を開いてください。位置・向きなどのプロパティと、その対象の変数・リストを確かめられます。"
         figure:
           asset: result_chapter_21_entry
           alt: "上は「関数練習」の「スプライト変数と定数」に「点数」と「残り時間」が並ぶ画面。下はステージの「グローバル変数と定数」で、まだ何もない。"
@@ -106,17 +106,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 「関数練習」の変数一覧とステージのグローバル変数一覧を開いて、変数の所属と値を見比べてみるね。項目がないときは、空の一覧になるんだね。得点がずっと0……あ、まだ星を一個も取ってなかった。
+        text: "「関数練習」の変数一覧とステージのグローバル変数一覧を開いて、誰のか、値はいくつか見比べるね。何もないときは、空の一覧になるんだ。得点がずっと0……あ、まだ星を一個も取ってなかった。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: table-open
-        text: 次は、リストを表で編集しよう。「関数練習」の「プロパティ」で「新しいスプライト変数を追加」を押し、「リスト」を選んで「買い物」という名前で作る。名前の左のチェックを入れると「変数一覧」に出るから、その行の表のアイコン「タブで編集」を押そう。
+        text: "次は、リストを表で編集しましょう。「関数練習」の「プロパティ」で「新しいスプライト変数を追加」を押し、「リスト」を選んで「買い物」という名前で作ります。名前の左のチェックを入れると「変数一覧」に出るので、その行の表のアイコン「タブで編集」を押してください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: table-edit
-        text: 「行を追加」を押して、セルを押して「りんご」と書いて、Enterキー。もう1行足して「牛乳」。リストに2つ、順番に入った！
+        text: "「行を追加」を押して、セルを押して「りんご」、Enterキー。もう1行足して「牛乳」。リストに2つ、ちゃんと順番に入った！"
         figure:
           asset: result_chapter_21_table_edit
           alt: "右のタブで、リスト「買い物」の1番目に「りんご」、2番目に「牛乳」が入った表。「行を追加」のボタンが赤い枠で囲まれている。"
@@ -133,18 +133,18 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: スプライト変数とグローバル変数に同じ名前は付けられないよ。名前だけで決めず、どこの変数かと値を確かめよう。
+        text: "スプライト変数とグローバル変数に同じ名前は付けられません。念のため、名前だけで決めず、どこの変数かと値も確かめてくださいね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: table-choice
-        text: 入れてよい値が決まっているリストなら、セルの値をメニューから選ぶ方法もあるよ。詳しくは参考の機能ガイドを見てね。
+        text: "入れてよい値が決まっているリストなら、セルの値をメニューから選ぶ方法もあります。詳しくは参考の機能ガイドをご覧ください。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 変数名だけでなく、どの対象の変数なのかと現在値を確認するんだね。
+        text: "名前だけ見て「ぼくの！」って言わない。誰の変数で、今いくつなのかも見る。プリンで学んだよ。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

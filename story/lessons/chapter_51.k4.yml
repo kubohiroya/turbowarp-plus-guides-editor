@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: レビューが終わった！ 自分の画面にも自動で入る？
+        text: "レビュー終わった！ これでぼくの画面にも、勝手に入ってくるの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: GitHubでマージした版が、今のエディターにも読み込まれたか確かめたい？
+        text: "お疲れさまでした。GitHubでマージした版が、今のエディターにも読み込まれたか確かめたいのですね？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: そう。手元のブランチとコミットを見て、開いた版を確認したい。
+        text: "うん。手元のブランチとコミットを見て、どの版を開いてるのか知りたい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -61,9 +61,9 @@ scenes:
         text:
           - "PRの"
           - span: {text: "取り込み先と差分", style: keyword}
-          - "を確かめて、"
+          - "を確かめて"
           - span: {text: "マージ", style: keyword}
-          - "した後の版をエディターで開き直せるよ。"
+          - "したら、その後の版をエディターで開き直せますよ。"
         figure:
           asset: figure_chapter_51
           alt: "PRを確認してマージし、作品に反映する：取り込み先と差分を確認 → PRをマージ → 手元を同期して開き直す"
@@ -72,12 +72,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: まず、マージしたPRの取り込み先とコミットを確かめよう。それから作品を止めて作業を保存・記録して、そのブランチをフェッチ（fetch）・プル（pull）してから作品を再読み込みするんだ。
+        text: "まず、マージしたPRの取り込み先とコミットを確かめてください。それから作品を止めて作業を保存・記録し、そのブランチをフェッチ（fetch）・プル（pull）してから、作品を再読み込みします。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: マージした版をエディターで開き直すには、何を確認するの？
+        text: "勝手には来てくれないのか、ざんねん。マージした版をエディターで開き直すとき、何を確認すればいい？"
         waitFor: advance
     - goto: practice
   practice:
@@ -90,18 +90,18 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: 練習用のPRを想定しよう。実際の共有作品のマージは権限とチームの確認を得てからだよ。
+        text: "ここでは練習用のPRを想定しましょう。実際の共有作品のマージは、権限とチームの確認を得てから行ってください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
-        text: 取り込み先がmainか、「チェック」が通ったか、「変更ファイル」の差分を確かめてからマージしよう。
+        text: "取り込み先がmainか、「チェック」が通ったか、「変更ファイル」の差分はどうか。この三つを確かめてからマージしてくださいね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: try
         point: {block: call, input: count}
-        text: GitHubではマージ済みなのに、手元では星が5個のままだ。どこから調べればいいかな？
+        text: "あれ？ GitHubではマージ済みなのに、手元の星は5個のまま。どこから調べればいいの？"
         waitFor: advance
     - goto: more
   more:
@@ -115,13 +115,13 @@ scenes:
         styles: [pura]
         anchor: check
         point: drawer.gitHistory
-        text: エディターで開いているブランチとコミット、同期と再読み込みの状況を見てみよう。マージ済みコミットを含む版を開いているか、作品の動作も確かめてね。
+        text: "エディターで開いているブランチとコミット、同期と再読み込みの状況を見てみましょう。マージ済みコミットを含む版を開いているか、作品の動作も確かめてください。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: GitHubでマージしただけでは手元は変わらないから、同期と再読み込みの後に動作を確かめるんだね。マージボタンは、押す前に深呼吸を三回。
+        text: "そっか、マージしたのはGitHubの中だけ。同期して、再読み込みして、動くか見るとこまでがセットなんだ。マージボタンの前には、深呼吸を三回。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

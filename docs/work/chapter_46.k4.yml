@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 保存したのに「コミット」も必要なの？
+        text: "えー、もう保存したよ？ なのに「コミット」もしなきゃだめなの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 保存済みの変更を全部記録する？ 今回の目的に合う変更だけ残す？
+        text: "ひと手間ですが、後で助かりますよ。保存済みの変更を全部記録しますか？ それとも、今回の目的に合う変更だけ残しますか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: 星を出すブロックの個数を5から6に変えたから、まずその変更だけ記録したい。
+        text: "星を出すブロックの個数を5から6に変えたんだ。まずはそれだけ記録したい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,9 +59,9 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
-          - "変更内容と作者を確かめて、目的ごとに"
+          - "よい分け方です。変更内容と作者を確かめて、目的ごとに"
           - span: {text: "ローカルのGit履歴", style: keyword}
-          - "へ記録できるよ。"
+          - "へ記録できますよ。"
         figure:
           asset: figure_chapter_46
           alt: "変更を目的ごとにコミットする：作品を保存 → 変更内容を確認 → Gitへコミット"
@@ -71,12 +71,12 @@ scenes:
         styles: [pura]
         anchor: example
         point: {block: call, input: count}
-        text: 「Gで出す星の個数を5から6に変更」のように、コードの何を変えたか書こう。実行中に今いくつ見えるかは、別に動かして確かめよう。
+        text: "「Gで出す星の個数を5から6に変更」のように、コードの何を変えたか書いてください。実行中に今いくつ見えるかは、別に動かして確かめましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 二つの修正を別々に記録するには、どう選ぶの？
+        text: "直したところが二つあるんだよね。別々に記録するには、どうやって選ぶの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -89,12 +89,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: Git管理された練習用コピーで、保存済みの変更と記録したい変更を確認しよう。
+        text: "Git管理された練習用コピーで、保存済みの変更と、記録したい変更を確認してください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
-        text: 「ローカル Git」のタブで「コミット」を開くよ。記録する変更にチェックを付けて、「コミットメッセージ」（何を変えたかの説明文）を書いたら「コミットの実行」を押そう。「コミットの作者」を聞かれたら、本名ではない名前を入れてね。
+        text: "「ローカル Git」のタブで「コミット」を開きます。記録する変更にチェックを付けて、「コミットメッセージ」（何を変えたかの説明文）を書いたら「コミットの実行」を押してください。「コミットの作者」を聞かれたら、本名ではない名前を入れてくださいね。"
         figure:
           asset: result_chapter_46_entry
           alt: "「コード」にチェックが付き、コミットメッセージに「Gで出す星の個数を5から6に変更」と入っている。「コミットの実行」が赤い枠で囲まれている。"
@@ -103,7 +103,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 星の数の修正とREADMEの誤字修正があるね。星の変更だけの履歴に含めるのはどっちかな？ついでに説明は『いろいろ直した』で……だめ？
+        text: "星の数の修正と、READMEの誤字修正があるよ。星の履歴に入れるのはどっち？ 説明は『いろいろ直した』で……だめ？"
         waitFor: advance
     - goto: more
   more:
@@ -116,13 +116,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 星の変更だけを選んで記録しよう。作者の名前とメールは、選んでいるアカウントかGitの設定から入るよ。プッシュ（push：手元の履歴をGitHubへ送ること）すると、公開されることがあるんだ。メールはGitHubのnoreplyアドレスにすると安心だね。これは本当のメールの代わりにGitHubが用意する、返信を受け付けないアドレスだよ。コミットとプッシュは別の操作なんだ。
+        text: "星の変更だけを選んで記録しましょう。作者の名前とメールは、選んでいるアカウントかGitの設定から入ります。プッシュ（push：手元の履歴をGitHubへ送ること）すると、公開されることがあります。メールはGitHubのnoreplyアドレスにすると安心です。これは本当のメールの代わりにGitHubが用意する、返信を受け付けないアドレスです。コミットとプッシュは別の操作ですよ。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 一つの目的に関係する変更を選び、内容が伝わるメッセージで記録するんだね。
+        text: "『いろいろ直した』は、『いろいろ入れた』っていうスープと同じで、中身が分かんないもんね。目的ごとに分けて、何を変えたか書くよ。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

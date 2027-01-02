@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: A friend asked how I make more stars, but it gets so long when I write it down.
+        text: A friend asked how I make more stars, but it's so long to write down. I got bored after three lines.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Do you want to show how you move the blocks, just as you do it?
+        text: Three lines is quite an effort. So would you like to show how you move the blocks, just as you do it?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. But I don't want to show the rest of my screen.
+        text: Yeah, showing is quicker. But I don't want to show the rest of my screen.
         waitFor: advance
     - goto: feature
   feature:
@@ -111,7 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "In the editor, you can record just the area inside a frame as a "
+          - "You can do just that. In the editor, you can record only the area inside a frame as a "
           - span:
               text: video
               style: keyword
@@ -135,7 +135,7 @@ scenes:
         styles:
           - moko
         anchor: how
-        text: Where is the button to record?
+        text: Mine's short, so I guess an animated GIF. Where's the button to record?
         waitFor: advance
     - goto: practice
   practice:
@@ -171,13 +171,13 @@ scenes:
           - pura
         anchor: prepare
         point: code.workspace
-        text: Use Chrome or Edge on a computer. First, try once the steps you want to show.
+        text: Please use Chrome or Edge on a computer. First, try once the steps you want to show, and you will feel calmer when you record.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
-        text: Choose 🎥 (Record) on the right of the menu bar → "Record part of the screen". Set "Area to record" to "Code", and choose "Animated GIF" in "Save as".
+        text: Please choose 🎥 (Record) on the right of the menu bar → "Record part of the screen". Set "Area to record" to "Code", and choose "Animated GIF" in "Save as".
         figure:
           asset: result_chapter_41_2_entry
           alt: '"Area to record" offers "Stage", "Code" and "Whole page", and "Animated GIF" is chosen under "Save as". The "Start recording" button below is outlined in red.'
@@ -222,20 +222,20 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: Watch it before you save it. Is there a name or an e-mail address in the frame? If it did not go well, press "Record again". The recording is made on your computer and is not sent anywhere.
+        text: Please watch it before you save it. Is there a name or an e-mail address in the frame? If it did not go well, press "Record again". The recording is made on your computer and is not sent anywhere.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: stage
-        text: If you only need the project running, you can also use "Record stage" in the 🎥 menu.
+        text: By the way, if you only need the project running, you can also use "Record stage" in the 🎥 menu.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So I record only the part I want to show, and watch it before I share it. That it took me three tries is a secret.
+        text: I record only the part I want to show, and watch it before I share it. Way easier than writing! That it took me three tries is a secret.
         waitFor: advance
 bubbleStyles:
   pura:

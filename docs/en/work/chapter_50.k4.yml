@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: If I only say "I'm done!", nobody knows what I want them to look at.
+        text: I said "I'm done!", and they asked, "What am I supposed to look at?" Well... all of it?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: You want them to check the part you changed, and what else? What should happen when it runs?
+        text: All of it is a lot, so let us narrow it down for them. You want them to check the part you changed, and what else? What should happen when it runs?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: I want them to check that six stars appear, and that the clones of the star (copies made while it runs) disappear afterwards.
+        text: That six stars appear now. And that the clones of the star (copies made while it runs) really disappear afterwards.
         waitFor: advance
     - goto: feature
   feature:
@@ -111,7 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "With a "
+          - "That is nice and specific. With a "
           - span:
               text: PR
               style: keyword
@@ -135,7 +135,7 @@ scenes:
         styles:
           - moko
         anchor: how
-        text: What should I write in a PR to make it easy to check?
+        text: That's a lot of work for them. What do I write in a PR so that it's quick to check?
         waitFor: advance
     - goto: practice
   practice:
@@ -173,19 +173,19 @@ scenes:
         point:
           block: call
           input: count
-        text: This unit uses the example of changing the number of stars from 5 to 6. You can think up the request without signing in.
+        text: "This unit uses the example of changing the number of stars from 5 to 6. Please do not worry: you can think up the request without signing in."
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
-        text: In the PR, write the code you changed, what you did to check it, and the result you expect. Before you send it, check the repository, the branch that takes in the change (often main), and your permissions, too.
+        text: In the PR, please write the code you changed, what you did to check it, and the result you expect. Before you send it, check the repository, the branch that takes in the change (often main), and your permissions, too.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: try
-        text: For the change to the number of stars, I'll add one thing I want the reviewer to check.
+        text: It's about the number of stars, so... I'll add one thing that says "please look at this".
         waitFor: advance
     - goto: more
   more:
@@ -220,14 +220,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: For example, "Six stars appear each time, and the clones disappear at the end". That makes your request easy to check.
+        text: How about "Six stars appear each time, and the clones disappear at the end"? That makes your request easy to check.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So I tell them what I changed, how I tried it, and what result to look for. If they praise me, I'll take a photo before we merge.
+        text: What I changed, how I tried it, and what to look for. Way better than "I'm done!" If they praise me, I'll take a photo before we merge.
         waitFor: advance
 bubbleStyles:
   pura:

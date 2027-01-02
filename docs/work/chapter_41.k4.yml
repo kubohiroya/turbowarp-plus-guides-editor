@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 友だちが遊ぶだけなら、編集画面を見せなくてもいいよね。
+        text: "友だちは遊ぶだけだから、編集画面はなくてもいいよね？ 食べる人に、台所は見せなくていいもん。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 友だちには作品を改造してほしい？ まず遊んでもらいたい？
+        text: "うまいことを言いますね。お友だちには作品を改造してほしいですか？ それとも、まず遊んでもらいたいですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: まず遊んでもらいたい。改造してもらうときに渡す形式も知りたい。
+        text: "まず遊んでほしい。あと、改造してもらうときは何を渡せばいいのかも知りたい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,10 +59,11 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
+          - "使い道に合わせて、"
           - span: {text: "編集用のSB3", style: keyword}
           - "と、"
           - span: {text: "遊ぶためのHTML", style: keyword}
-          - "を、使い道に合わせて書き出せるよ。"
+          - "を書き出せますよ。"
         figure:
           asset: figure_chapter_41
           alt: "作品をSB3やHTMLで配る：SB3：編集を続ける → HTML：遊ぶために配る"
@@ -71,12 +72,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: パッケージ化の設定や、フォント・機能拡張の互換性によって、見え方や動作が変わることがあるよ。
+        text: "パッケージ化の設定や、フォント・機能拡張の互換性によって、見え方や動作が変わることがあります。そこは少しだけ気に留めておいてくださいね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 友だちに編集してもらう場合と遊んでもらう場合では、どの形式にするの？
+        text: "SB3とHTML、どっちがどっちだっけ。友だちが編集するときと、遊ぶだけのときは、どうするの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -90,13 +91,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: editor.fileMenu
-        text: 練習用の作品を保存して、配る目的を決めておこう。
+        text: "その前に、練習用の作品を保存して、配る目的を決めておきましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: editor.fileMenu
-        text: 改造してもらうならSB3で渡そう。遊ぶだけなら「ファイル」→「書き出し・公開」→「書き出し…」→「プロジェクトをパッケージ化する」でHTMLにできるよ。
+        text: "改造してもらうなら、SB3で渡してください。遊ぶだけなら「ファイル」→「書き出し・公開」→「書き出し…」→「プロジェクトをパッケージ化する」でHTMLにできます。"
         figure:
           asset: result_chapter_41_entry
           alt: "上はファイルメニューの「書き出し・公開」の中の「書き出し…」、下は「プロジェクトをパッケージ化する」のボタンがある画面。"
@@ -105,7 +106,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 友だちと改造する場合と、遊ぶだけの場合で、渡す形式を選んでみるね。
+        text: "一緒に改造する友だちと、遊ぶだけの友だち。それぞれ、どの形式で渡すか選んでみるね。"
         waitFor: advance
     - goto: more
   more:
@@ -118,13 +119,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 改造するならSB3、遊ぶだけならHTMLで渡そう。外部のサービスを使う機能拡張は、HTMLにしてもネットが必要だよ。配る前に、実際に開いて確かめてね。
+        text: "改造するならSB3、遊ぶだけならHTMLです。念のため、外部のサービスを使う機能拡張は、HTMLにしてもネットが必要です。配る前に、実際に開いて確かめてくださいね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 編集用ならSB3、遊ぶためならHTMLが選べるんだね。渡す前に再生も確かめよう。HTMLなら、おばあちゃんにも送れるね。
+        text: "いじるならSB3、遊ぶならHTML！ 渡す前に、ちゃんと動くかも見とくよ。HTMLなら、おばあちゃんにも送れるね。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

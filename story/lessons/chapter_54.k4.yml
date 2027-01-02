@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 自分の作品でも「ここを変えてね」と言えるようにしたい！
+        text: "ぼくの作品でも「ここを変えてね」って言えるようにしたい！ 自分で毎回言うのは疲れるもん。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 待ちたいのはコードの変更かな。それとも課題の正解まで確認したい？
+        text: "教える側になるのですね、うれしいです。待ちたいのはコードの変更ですか？ それとも、課題の正解まで確認したいですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: まずコードが変わるまで待ちたい。正解の確認は別に必要なんだね。
+        text: "まずは、コードが変わるまで待ってくれればいい。正解かどうかは、また別の話なんだね？"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,11 +59,11 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
-          - "「"
+          - "はい、そのとおりです。「"
           - span: {text: "エディター案内", style: keyword}
           - "」ブロックで操作する場所と"
           - span: {text: "待つ操作", style: keyword}
-          - "を指定して、結果に合わせて案内を続けられるよ。"
+          - "を指定して、結果に合わせて案内を続けられますよ。"
         figure:
           asset: figure_chapter_54
           alt: "エディター案内ブロックで操作を案内する：案内する場所を指定 → 必要な操作を待つ → 操作結果に応じて進む"
@@ -72,12 +72,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 変化の通知と、正しい答えかどうかは別なんだ。結果に応じて、次へ・再試行を用意しよう。
+        text: "大事なことなので、もう一度。変化の通知と、正しい答えかどうかは別です。結果に応じて、次へ・再試行を用意しましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 操作の場所と、何が起きるまで待つかはどう指定するの？
+        text: "で、操作の場所と、何が起きるまで待つか。それはどうやって決めるの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -91,13 +91,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: palette.guide
-        text: 練習用コピーで、機能拡張ライブラリの「Plus Editor 同梱」から「Plus Editor 案内」を追加しよう。ブロックは「機能拡張」のパレットに出るよ。
+        text: "練習用コピーで、機能拡張ライブラリの「Plus Editor 同梱」から「Plus Editor 案内」を追加してください。ブロックは「機能拡張」のパレットに出ます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: code.workspace
-        text: 「Plus Editor 案内」のブロックで、案内する場所の名前（対象）と待つ操作を指定するよ。コードの変更を待つなら、対象は code.workspace（コード領域）、操作は event:workspace.changed にしてね。対象には、決められた名前の中から選んで使うよ。名前の一覧は、機能ガイドの「スプライトでエディターの操作を案内する」にあるんだ。
+        text: "「Plus Editor 案内」のブロックで、案内する場所の名前（対象）と待つ操作を指定します。コードの変更を待つなら、対象は code.workspace（コード領域）、操作は event:workspace.changed にしてください。対象には、決められた名前の中から選んで使います。名前の一覧は、機能ガイドの「スプライトでエディターの操作を案内する」にありますよ。"
         figure:
           asset: result_chapter_54_entry
           alt: "「Plus Editor 案内」の小窓に、紫の案内ブロックが並んでいる。"
@@ -107,7 +107,7 @@ scenes:
         styles: [moko]
         anchor: try
         point: {block: call, input: count}
-        text: 練習用スプライトに「Plus Editor 案内」のブロックを置いて、対象と待つ操作を同じように設定してみる。案内ブロックを実行してから練習用ブロックの値を変えて、案内が閉じるか確かめるね。
+        text: "練習用スプライトに「Plus Editor 案内」のブロックを置いて、対象と待つ操作も同じに設定、と。案内ブロックを動かしてから、練習用ブロックの値を変えるね。案内、閉じるかな？"
         waitFor: advance
     - goto: more
   more:
@@ -120,13 +120,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 案内の結果は、completed（操作が届いた）・cancelled（途中で閉じた）・unavailable（場所が使えない）で分けよう。completedのときだけ次へ進むんだ。次の教材のボタンも表示できるけど、押しただけでは課題の達成にはならないよ。作品を止めたり切り替えたりすると、案内は解除されるんだ。
+        text: "案内の結果は、completed（操作が届いた）・cancelled（途中で閉じた）・unavailable（場所が使えない）で分けてください。completedのときだけ次へ進みます。次の教材のボタンも表示できますが、押しただけでは課題の達成にはなりません。作品を止めたり切り替えたりすると、案内は解除されますよ。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 操作が起きたことと正しい答えかどうかは別だから、結果に合わせて案内を分けるんだね。今度はぼくが案内する番。『モコ先生』と呼んでいいよ。
+        text: "「さわった」と「合ってる」は別物。だから結果を見て、案内を変えるんだね。今度はぼくが案内する番。『モコ先生』って呼んでいいよ。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

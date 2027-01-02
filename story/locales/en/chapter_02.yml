@@ -1,27 +1,27 @@
 # 「Scratchの作品を開く」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: Scratchの作品を開く
-  en: Open a Scratch project
-- ja: Scratchで保存したSB3ファイルをTurboWarp Plusのエディターで開けます。
-  en: You can open SB3 files saved from Scratch in the TurboWarp Plus editor.
+  - ja: Scratchの作品を開く
+    en: Open a Scratch project
+  - ja: Scratchで保存したSB3ファイルをTurboWarp Plusのエディターで開けます。
+    en: You can open SB3 files saved from Scratch in the TurboWarp Plus editor.
 lines:
   want:
-    ja: Scratchで作った星集め、最初から作り直すの？星を一個ずつ描き直す覚悟はできてるけど……。
-    en: I made a star collecting game in Scratch. Do I have to make it all over again? I'm ready to redraw every single star, but...
+    ja: Scratchで作った星集め、最初から作り直すの？ 星を一個ずつ描き直すなんて、考えただけで眠くなる……。
+    en: I made a star collecting game in Scratch. Do I have to make it all over again? Redrawing every single star... I'm sleepy just thinking about it.
   clarify:
-    ja: 星集めの作品は、ScratchからSB3ファイルとして保存できているかな？
-    en: Have you saved your star game from Scratch as an SB3 file?
+    ja: 描き直さなくても大丈夫ですよ。星集めの作品は、ScratchからSB3ファイルとして保存できていますか？
+    en: You do not have to redraw them. Have you saved your star game from Scratch as an SB3 file?
   answer:
-    ja: SB3を保存したよ。そのファイルのコード（作品の動きを決める命令）や素材（絵や音）を引き継ぎたい。
-    en: Yes, I saved an SB3. I want to keep its code (the instructions that make the project work) and its assets (the pictures and sounds).
+    ja: SB3なら保存したよ。中のコード（作品の動きを決める命令）も素材（絵や音）も、まるごと持っていきたい。
+    en: "Yep, I saved an SB3. I want to bring all of it: the code (the instructions that make the project work) and the assets (the pictures and sounds)."
   capability:
-    ja: Scratchで保存したSB3ファイルを、TurboWarp Plusのエディターで開けるよ。
+    ja: Scratchで保存したSB3ファイルは、TurboWarp Plusのエディターで開けます。ちなみにSB3は、コードや絵や音を一つに詰めた箱のようなもので、中のproject.jsonが……失礼、開き方に進みますね。
     en:
-    - 'You can open an '
-    - span:
-        text: SB3 file
-        style: keyword
-    - ' saved from Scratch in the TurboWarp Plus editor.'
+      - "You can open an "
+      - span:
+          text: SB3 file
+          style: keyword
+      - " saved from Scratch in the TurboWarp Plus editor. By the way, an SB3 is like a box with the code, pictures and sounds packed inside, and its project.json... excuse me, let us move on to opening it."
     figure:
       alt:
         ja: Scratchの作品を開く：SB3ファイル：作品を保存 → ファイルメニュー：作品を開く → Editor：編集を続ける
@@ -30,17 +30,17 @@ lines:
         ja: Scratchの作品を開く
         en: Open a Scratch project
   example:
-    ja: 新規作成、手元のSB3、SB3のURL、作品フォルダ（作品を複数のファイルに分けて入れたフォルダ）、どの入口もファイルメニューから選べるよ。
-    en: You can make a new project, or open an SB3 on your device, an SB3 from a URL, or a project folder (a folder that holds one project as several files). You'll find every one of them in the File menu.
+    ja: 新規作成、手元のSB3、SB3のURL、作品フォルダ（作品を複数のファイルに分けて入れたフォルダ）、どの入口もファイルメニューから選べます。
+    en: You can make a new project, or open an SB3 on your device, an SB3 from a URL, or a project folder (a folder that holds one project as several files). You will find every one of them in the File menu.
   how:
-    ja: 保存したSB3は、どのメニューから開けばいい？
-    en: Which menu item opens the SB3 I saved?
+    ja: 入口、いっぱいあるんだ。ぼくが保存したSB3は、どのメニューから開けばいい？
+    en: That's a lot of ways in. Which menu item opens the SB3 I saved?
   prepare:
-    ja: 今開いているこの作品には、プラとモコの会話を進める台本（会話の順番を書いた教材の部分）とブロックが入っているよ。ブロックは命令を表す部品で、組み合わせるとコードになるんだ。今開いている作品を保存して、開きたいSB3ファイルの場所を確かめておこう。
-    en: The project you have open now holds the script that runs our conversation (the part of the lesson that says who speaks when) and some blocks. A block is a piece that stands for one instruction. Put blocks together and you have code. Save this project first, and check where the SB3 file you want to open is.
+    ja: 今開いているこの作品には、プラとモコの会話を進める台本（会話の順番を書いた教材の部分）とブロックが入っています。ブロックは命令を表す部品で、組み合わせるとコードになります。今開いている作品を保存して、開きたいSB3ファイルの場所を確かめておきましょう。
+    en: The project you have open now holds the script that runs our conversation (the part of the lesson that says who speaks when) and some blocks. A block is a piece that stands for one instruction. Put blocks together and you have code. Please save this project first, and check where the SB3 file you want to open is.
   entry:
-    ja: Scratchで保存したSB3を「ファイル」→「SB3ファイルを開く…」で開くよ。
-    en: To open an SB3 saved from Scratch, choose "File" → "Open SB3 File…".
+    ja: Scratchで保存したSB3は、「ファイル」→「SB3ファイルを開く…」で開いてください。
+    en: To open an SB3 saved from Scratch, please choose "File" → "Open SB3 File…".
     figure:
       alt:
         ja: ファイルメニューが開き、「SB3ファイルを開く…」が赤い枠で囲まれている。
@@ -49,14 +49,14 @@ lines:
         ja: 「ファイル」を押すと出るメニュー：「SB3ファイルを開く…」は上から三つ目
         en: 'The menu under "File": "Open SB3 File…" is third from the top'
   try:
-    ja: ファイルメニューで「SB3ファイルを開く…」を探してみるね。実際に別の作品を開く前に、現在の作品を保存しておく。
-    en: I'll look for "Open SB3 File…" in the File menu. Before I really open another project, I'll save this one.
+    ja: ファイルメニューの「SB3ファイルを開く…」だね、探してみる。ほんとに別の作品を開く前に、今の作品を保存しとく。
+    en: "\"Open SB3 File…\" in the File menu. I'll go look for it. Before I really open another project, I'll save this one."
   guide-off:
-    ja: 作品を切り替えると、とびだすガイド（エディターの上に重ねて出る操作の案内）はいったんオフになるよ。
-    en: When you switch projects, the pop-out guide (the help that appears on top of the editor) turns off for the moment.
+    ja: 作品を切り替えると、とびだすガイド（エディターの上に重ねて出る操作の案内）はいったんオフになります。故障ではないので、ご安心くださいね。
+    en: When you switch projects, the pop-out guide (the help that appears on top of the editor) turns off for the moment. Please do not worry, nothing is broken.
   check:
-    ja: 別の作品が新しいタブで開く操作なら、元のタブへ戻って作業を続けられるよ。
+    ja: 別の作品が新しいタブで開く操作なら、元のタブへ戻って作業を続けられますよ。
     en: If a project opens in a new tab, you can go back to the first tab and carry on there.
   review:
-    ja: 別の作品を開く前には、今の作品を保存しておくんだね。新しく開いた作品名も確認しよう。
-    en: So I save the project I have before I open another one. I'll also check the name of the project that opens.
+    ja: 別の作品を開く前に、今の作品を保存。それから、開いた作品の名前もちゃんと見る。星、描き直さなくてすんだ！
+    en: Save the project I have before I open another one. Then check the name of the one that opens. And no redrawing stars!

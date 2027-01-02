@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_45--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: 「星を少し増やしたよ」って、どこが変わったの？
+<span class="ln" id="L38">38</span>        text: &quot;「星を少し増やしたよ」って言われても、どこが変わったのか分かんない。少しって、何個？&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_45--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 変更したブロックだけでなく、変更していない条件も確認したい？
+<span class="ln" id="L43">43</span>        text: &quot;「少し」は人によって違いますものね。変更したブロックだけでなく、変更していない条件も確認したいですか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_45--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: うん。星の数は増やしたけれど、間隔は変えていないことも確かめたい。
+<span class="ln" id="L48">48</span>        text: &quot;うん。星の数は増やしたけど、間隔はいじってない。それも確かめたい。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -59,9 +59,9 @@
 <span class="ln" id="L59">59</span>        styles: [pura]
 <span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        text:
-<span class="ln" id="L62">62</span>          - &quot;Gitの変更を&quot;
+<span class="ln" id="L62">62</span>          - &quot;でしたら、Gitの変更を&quot;
 <span class="ln" id="L63">63</span>          - span: {text: &quot;ブロックの差分&quot;, style: keyword}
-<span class="ln" id="L64">64</span>          - &quot;で読んで、変えた値や処理を確かめられるよ。&quot;
+<span class="ln" id="L64">64</span>          - &quot;で読みましょう。変えた値や処理を確かめられますよ。&quot;
 <span class="ln" id="L65">65</span>        figure:
 <span class="ln" id="L66">66</span>          asset: figure_chapter_45
 <span class="ln" id="L67">67</span>          alt: &quot;変更をブロックの差分で読む：変更前：星の個数 5 → 変更後：星の個数 6 → 差分：5 → 6&quot;
@@ -71,12 +71,12 @@
 <span class="ln" id="L71">71</span>        styles: [pura]
 <span class="ln" id="L72">72</span>        anchor: example
 <span class="ln" id="L73">73</span>        point: {block: call, input: count}
-<span class="ln" id="L74">74</span>        text: ファイルの文字や識別子（ブロックや変数を見分けるための名前や記号）を見比べなくても、ブロックの形のまま、個数が5から6に変わった場所を探せるんだ。
+<span class="ln" id="L74">74</span>        text: &quot;ファイルの文字や識別子（ブロックや変数を見分けるための名前や記号）を見比べなくても大丈夫です。ブロックの形のまま、個数が5から6に変わった場所を探せるんですよ。&quot;
 <span class="ln" id="L75">75</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_45--how">会話で読む</a><span class="ln" id="L76">76</span>    - Moko.say:
 <span class="ln" id="L77">77</span>        styles: [moko]
 <span class="ln" id="L78">78</span>        anchor: how
-<span class="ln" id="L79">79</span>        text: 変更したブロックと値をGitの差分で読むには？
+<span class="ln" id="L79">79</span>        text: &quot;ブロックのまま見られるの？ 文字だらけじゃなくてよかった。変えたブロックと値をGitの差分で読むには？&quot;
 <span class="ln" id="L80">80</span>        waitFor: advance
 </div><span class="ln" id="L81">81</span>    - goto: practice
 <span class="ln" id="L82">82</span><span id="scene-practice"></span>  practice:
@@ -90,12 +90,12 @@
 <span class="ln" id="L90">90</span>        styles: [pura]
 <span class="ln" id="L91">91</span>        anchor: prepare
 <span class="ln" id="L92">92</span>        point: tutorial.references
-<span class="ln" id="L93">93</span>        text: Git管理された練習用の作品フォルダを使おう。なければ機能ガイドの差分例を見てね。
+<span class="ln" id="L93">93</span>        text: &quot;Git管理された練習用の作品フォルダを使ってください。なければ、機能ガイドの差分例を見てくださいね。&quot;
 <span class="ln" id="L94">94</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_45--entry">会話で読む</a><span class="ln" id="L95">95</span>    - Pura.say:
 <span class="ln" id="L96">96</span>        styles: [pura]
 <span class="ln" id="L97">97</span>        anchor: entry
-<span class="ln" id="L98">98</span>        text: コミットは、変更をGitの履歴に1つの記録として残すことだよ。ブランチは今の版を保ったまま別の変更を試すための作業の流れで、mainは基本になるブランチの名前。「ローカル Git」は、手元の変更と履歴を確かめてコミットするパネルなんだ。「ローカル Git」のタブを開き、「コミット」を押して、一覧でスプライトの「コード」を選ぼう。ブロックの差分が見られるよ。
+<span class="ln" id="L98">98</span>        text: &quot;コミットは、変更をGitの履歴に1つの記録として残すことです。ブランチは今の版を保ったまま別の変更を試すための作業の流れで、mainは基本になるブランチの名前です。「ローカル Git」は、手元の変更と履歴を確かめてコミットするパネルです。「ローカル Git」のタブを開き、「コミット」を押して、一覧でスプライトの「コード」を選んでください。ブロックの差分が見られます。&quot;
 <span class="ln" id="L99">99</span>        figure:
 <span class="ln" id="L100">100</span>          asset: result_chapter_45_entry
 <span class="ln" id="L101">101</span>          alt: &quot;左の一覧で「関数練習」の「コード」が選ばれ、中央に直した所の差分がブロックで出ている。&quot;
@@ -105,7 +105,7 @@
 <span class="ln" id="L105">105</span>        styles: [moko]
 <span class="ln" id="L106">106</span>        anchor: try
 <span class="ln" id="L107">107</span>        point: {block: call, input: gap}
-<span class="ln" id="L108">108</span>        text: 星の個数が5→6になって、間隔は60のまま変わっていない。この変更を一言で説明してみるね。間違い探しの名人、モコの出番だね。
+<span class="ln" id="L108">108</span>        text: &quot;星の個数が5→6で、間隔は60のまま。間違い探しの名人、モコの出番だね。この変更、一言で言うと……何だろう？&quot;
 <span class="ln" id="L109">109</span>        figure:
 <span class="ln" id="L110">110</span>          asset: blocks_block_chapter_45_count
 <span class="ln" id="L111">111</span>          alt: &quot;「gキーが押されたとき」の台本。「星を並べる 5 60」が赤い枠で囲まれています。この個数5が6に変わり、間隔60はそのままです。&quot;
@@ -122,13 +122,13 @@
 <div class="action" id="check"><a class="say" href="../index.html#chapter_45--check">会話で読む</a><span class="ln" id="L122">122</span>    - Pura.say:
 <span class="ln" id="L123">123</span>        styles: [pura]
 <span class="ln" id="L124">124</span>        anchor: check
-<span class="ln" id="L125">125</span>        text: 「一度に出す星を1つ増やした」と言えるね。差分を読めると、変更の目的まで説明しやすいんだ。
+<span class="ln" id="L125">125</span>        text: &quot;「一度に出す星を1つ増やした」と言えますね。差分を読めると、変更の目的まで説明しやすくなるんですよ。&quot;
 <span class="ln" id="L126">126</span>        waitFor: advance
 </div><span class="ln" id="L127">127</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_45--review">会話で読む</a><span class="ln" id="L128">128</span>    - Moko.say:
 <span class="ln" id="L129">129</span>        styles: [moko]
 <span class="ln" id="L130">130</span>        anchor: review
-<span class="ln" id="L131">131</span>        text: 差分を見れば星の個数だけ変わって、間隔はそのままだと説明できるね。
+<span class="ln" id="L131">131</span>        text: &quot;次から「少し増やした」はやめる。「星の個数だけ変えた、間隔はそのまま」って、差分を見せながら言うね。&quot;
 <span class="ln" id="L132">132</span>        waitFor: advance
 </div><span class="ln" id="L133">133</span>bubbleStyles:
 <span class="ln" id="L134">134</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

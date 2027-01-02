@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_55--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: 「星を並べる」のブロックで星が5個並ぶよ。6個にしたいから、AIに作品ファイルの修正を頼めるかな？『いい感じに直して』だけじゃ、伝わらないよね。
+<span class="ln" id="L38">38</span>        text: &quot;「星を並べる」のブロックだと星が5個並ぶんだ。6個にしたいけど、AIに作品ファイルの修正を頼めないかな？ 『いい感じに直して』だけじゃ、だめだよね。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_55--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 直したいのは星を出す処理の個数だけかな？　間隔や消えるタイミングも変えたい？
+<span class="ln" id="L43">43</span>        text: &quot;「いい感じ」は、人にもAIにも難しい注文ですね。直したいのは星を出す処理の個数だけですか？ 間隔や消えるタイミングも変えたいですか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_55--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: コードに書いた個数だけを変えたい。ほかの動きまで変わっていないか、自分で確認したいんだ。
+<span class="ln" id="L48">48</span>        text: &quot;変えたいのは、コードに書いた個数だけ。ほかの動きまで変わってないかは、ぼくが自分で見るよ。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -60,11 +60,11 @@
 <span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        point: editor.logo
 <span class="ln" id="L62">62</span>        text:
-<span class="ln" id="L63">63</span>          - &quot;左上の「TurboWarp Plus」メニューにある「&quot;
+<span class="ln" id="L63">63</span>          - &quot;よい心構えです。左上の「TurboWarp Plus」メニューにある「&quot;
 <span class="ln" id="L64">64</span>          - span: {text: &quot;AI エージェント設定&quot;, style: keyword}
 <span class="ln" id="L65">65</span>          - &quot;…」でサービスを選ぶと、左端の「&quot;
 <span class="ln" id="L66">66</span>          - span: {text: &quot;AI エージェント&quot;, style: keyword}
-<span class="ln" id="L67">67</span>          - &quot;」から相談できるよ。&quot;
+<span class="ln" id="L67">67</span>          - &quot;」から相談できますよ。&quot;
 <span class="ln" id="L68">68</span>        figure:
 <span class="ln" id="L69">69</span>          asset: figure_chapter_55
 <span class="ln" id="L70">70</span>          alt: &quot;AIに作品の修正を相談する：変更の目的・条件を伝える → AIの変更を確認する → 人が採用するか判断&quot;
@@ -73,12 +73,12 @@
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_55--example">会話で読む</a><span class="ln" id="L73">73</span>    - Pura.say:
 <span class="ln" id="L74">74</span>        styles: [pura]
 <span class="ln" id="L75">75</span>        anchor: example
-<span class="ln" id="L76">76</span>        text: 学校や家のルールを確認し、AIに渡してよいファイルだけを選ぼう。「Gで出す星を5個から6個にして。間隔と消える動きは変えないで」と頼めば、確認する場所もはっきりするよ。
+<span class="ln" id="L76">76</span>        text: &quot;学校や家のルールを確認し、AIに渡してよいファイルだけを選んでください。「Gで出す星を5個から6個にして。間隔と消える動きは変えないで」と頼めば、確認する場所もはっきりします。&quot;
 <span class="ln" id="L77">77</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_55--how">会話で読む</a><span class="ln" id="L78">78</span>    - Moko.say:
 <span class="ln" id="L79">79</span>        styles: [moko]
 <span class="ln" id="L80">80</span>        anchor: how
-<span class="ln" id="L81">81</span>        text: AIに修正を頼む前に、どんな指示と確認方法を用意するの？
+<span class="ln" id="L81">81</span>        text: &quot;なるほど、変えないとこも言うんだ。じゃあAIに頼む前に、どんな指示と確認方法を用意しとけばいい？&quot;
 <span class="ln" id="L82">82</span>        waitFor: advance
 </div><span class="ln" id="L83">83</span>    - goto: practice
 <span class="ln" id="L84">84</span><span id="scene-practice"></span>  practice:
@@ -92,13 +92,13 @@
 <span class="ln" id="L92">92</span>        styles: [pura]
 <span class="ln" id="L93">93</span>        anchor: prepare
 <span class="ln" id="L94">94</span>        point: {block: key}
-<span class="ln" id="L95">95</span>        text: 「関数練習」を開いて、会話の右上で「ステージ」を選ぼう。黄色い「g キーが押されたとき」のブロックをクリックして、星が5個出るか見てね。「会話に戻る」で続きを読めるよ。
+<span class="ln" id="L95">95</span>        text: &quot;「関数練習」を開いて、会話の右上で「ステージ」を選んでください。黄色い「g キーが押されたとき」のブロックをクリックして、星が5個出るか見ましょう。「会話に戻る」で続きを読めますよ。&quot;
 <span class="ln" id="L96">96</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_55--entry">会話で読む</a><span class="ln" id="L97">97</span>    - Pura.say:
 <span class="ln" id="L98">98</span>        styles: [pura]
 <span class="ln" id="L99">99</span>        anchor: entry
 <span class="ln" id="L100">100</span>        point: {block: call, input: count}
-<span class="ln" id="L101">101</span>        text: AIに頼むときは作品を止め、練習用のコピーをAIが読める場所に保存しよう。ここでは自分で「星を並べる」の最初の5だけを6に直してもいいよ。隣の60は星の間隔だよ。
+<span class="ln" id="L101">101</span>        text: &quot;AIに頼むときは作品を止め、練習用のコピーをAIが読める場所に保存してください。ここでは自分で「星を並べる」の最初の5だけを6に直しても大丈夫です。隣の60は星の間隔ですよ。&quot;
 <span class="ln" id="L102">102</span>        figure:
 <span class="ln" id="L103">103</span>          asset: result_chapter_55_entry
 <span class="ln" id="L104">104</span>          alt: &quot;上は直す前の「星を並べる 5 60」、下は直した後の「星を並べる 6 60」。&quot;
@@ -108,7 +108,7 @@
 <span class="ln" id="L108">108</span>        styles: [moko]
 <span class="ln" id="L109">109</span>        anchor: try
 <span class="ln" id="L110">110</span>        point: {block: key}
-<span class="ln" id="L111">111</span>        text: 差分で個数だけが変わったか見て、ステージを表示して同じ黄色いブロックをクリックするね。星は6個かな？　間隔と消える動きも比べて、テストがあればもう一度動かすよ。
+<span class="ln" id="L111">111</span>        text: &quot;まず差分を見て、変わったのが個数だけか確認。それからステージを出して、同じ黄色いブロックをクリック。星は6個かな？ 間隔と消え方も比べて、テストがあれば、もう一回動かすね。&quot;
 <span class="ln" id="L112">112</span>        waitFor: advance
 </div><span class="ln" id="L113">113</span>    - goto: more
 <span class="ln" id="L114">114</span><span id="scene-more"></span>  more:
@@ -121,13 +121,13 @@
 <div class="action" id="check"><a class="say" href="../index.html#chapter_55--check">会話で読む</a><span class="ln" id="L121">121</span>    - Pura.say:
 <span class="ln" id="L122">122</span>        styles: [pura]
 <span class="ln" id="L123">123</span>        anchor: check
-<span class="ln" id="L124">124</span>        text: 「外部変更あり」で未保存の編集とぶつかったら、破棄する前に比較しよう。テストが失敗したら、失敗したブロックと値を確かめてAIに伝えよう。直したら同じテストをもう一度実行するよ。コミットや公開には別に許可が必要だよ。
+<span class="ln" id="L124">124</span>        text: &quot;「外部変更あり」で未保存の編集とぶつかったら、破棄する前に比較してください。テストが失敗したら、失敗したブロックと値を確かめてAIに伝えましょう。直したら同じテストをもう一度実行します。コミットや公開には別に許可が必要です。&quot;
 <span class="ln" id="L125">125</span>        waitFor: advance
 </div><span class="ln" id="L126">126</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_55--review">会話で読む</a><span class="ln" id="L127">127</span>    - Moko.say:
 <span class="ln" id="L128">128</span>        styles: [moko]
 <span class="ln" id="L129">129</span>        anchor: review
-<span class="ln" id="L130">130</span>        text: AIを開くだけではフォルダは読めないんだね。まず練習用のコピーで試して、頼んでいない変更があったら、そこを戻してから確かめ直すよ。
+<span class="ln" id="L130">130</span>        text: &quot;AIを開いただけじゃ、フォルダは読めないんだね。まず練習用のコピーで試すよ。頼んでない変更があったら、そこを戻して、もう一回確かめる。&quot;
 <span class="ln" id="L131">131</span>        waitFor: advance
 </div><span class="ln" id="L132">132</span>bubbleStyles:
 <span class="ln" id="L133">133</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

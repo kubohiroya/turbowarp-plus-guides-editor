@@ -1,31 +1,31 @@
 # 「エディター案内ブロックで操作を案内する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: エディター案内ブロックで操作を案内する
-  en: Guide people with Editor Guide blocks
-- ja: Guideブロックで操作場所と待つ操作を指定し、結果に応じて案内を続けられます。
-  en: Set a place and the action to wait for with the Guide blocks, and carry on depending on the result.
+  - ja: エディター案内ブロックで操作を案内する
+    en: Guide people with Editor Guide blocks
+  - ja: Guideブロックで操作場所と待つ操作を指定し、結果に応じて案内を続けられます。
+    en: Set a place and the action to wait for with the Guide blocks, and carry on depending on the result.
 lines:
   want:
-    ja: 自分の作品でも「ここを変えてね」と言えるようにしたい！
-    en: I want my own project to be able to say "Change this part"!
+    ja: ぼくの作品でも「ここを変えてね」って言えるようにしたい！ 自分で毎回言うのは疲れるもん。
+    en: I want my own project to be able to say "Change this part"! Saying it myself every time is tiring.
   clarify:
-    ja: 待ちたいのはコードの変更かな。それとも課題の正解まで確認したい？
-    en: Do you want to wait for a change in the code? Or check that the answer is right, too?
+    ja: 教える側になるのですね、うれしいです。待ちたいのはコードの変更ですか？ それとも、課題の正解まで確認したいですか？
+    en: I am so happy that you want to teach. Would you like to wait for a change in the code? Or check that the answer is right, too?
   answer:
-    ja: まずコードが変わるまで待ちたい。正解の確認は別に必要なんだね。
-    en: First I just want to wait until the code changes. Checking the answer is something separate, isn't it?
+    ja: まずは、コードが変わるまで待ってくれればいい。正解かどうかは、また別の話なんだね？
+    en: For now it just has to wait until the code changes. Whether the answer's right is another matter, isn't it?
   capability:
-    ja: 「エディター案内」ブロックで操作する場所と待つ操作を指定して、結果に合わせて案内を続けられるよ。
+    ja: はい、そのとおりです。「エディター案内」ブロックで操作する場所と待つ操作を指定して、結果に合わせて案内を続けられますよ。
     en:
-    - 'With the '
-    - span:
-        text: '"Plus Editor Guide"'
-        style: keyword
-    - ' blocks, you can set the place to show and '
-    - span:
-        text: the action to wait for
-        style: keyword
-    - ', and carry on depending on the result.'
+      - "Yes, exactly. With the "
+      - span:
+          text: '"Plus Editor Guide"'
+          style: keyword
+      - " blocks, you can set the place to show and "
+      - span:
+          text: the action to wait for
+          style: keyword
+      - ", and carry on depending on the result."
     figure:
       alt:
         ja: エディター案内ブロックで操作を案内する：案内する場所を指定 → 必要な操作を待つ → 操作結果に応じて進む
@@ -34,17 +34,17 @@ lines:
         ja: エディター案内ブロックで操作を案内する
         en: Guide people with Editor Guide blocks
   example:
-    ja: 変化の通知と、正しい答えかどうかは別なんだ。結果に応じて、次へ・再試行を用意しよう。
-    en: Being told that something changed isn't the same as knowing the answer is right. Prepare a way to go on and a way to try again, depending on the result.
+    ja: 大事なことなので、もう一度。変化の通知と、正しい答えかどうかは別です。結果に応じて、次へ・再試行を用意しましょう。
+    en: Let me say it once more, because it matters. Being told that something changed is not the same as knowing the answer is right. Please prepare a way to go on and a way to try again, depending on the result.
   how:
-    ja: 操作の場所と、何が起きるまで待つかはどう指定するの？
-    en: How do I set the place, and what has to happen before it goes on?
+    ja: で、操作の場所と、何が起きるまで待つか。それはどうやって決めるの？
+    en: So how do I set the place, and what has to happen before it goes on?
   prepare:
-    ja: 練習用コピーで、機能拡張ライブラリの「Plus Editor 同梱」から「Plus Editor 案内」を追加しよう。ブロックは「機能拡張」のパレットに出るよ。
-    en: In a practice copy, add "Plus Editor Guide" from "Included with Plus Editor" in the extension library. Its blocks are in the "Extensions" palette.
+    ja: 練習用コピーで、機能拡張ライブラリの「Plus Editor 同梱」から「Plus Editor 案内」を追加してください。ブロックは「機能拡張」のパレットに出ます。
+    en: In a practice copy, please add "Plus Editor Guide" from "Included with Plus Editor" in the extension library. Its blocks are in the "Extensions" palette.
   entry:
-    ja: 「Plus Editor 案内」のブロックで、案内する場所の名前（対象）と待つ操作を指定するよ。コードの変更を待つなら、対象は code.workspace（コード領域）、操作は event:workspace.changed にしてね。対象には、決められた名前の中から選んで使うよ。名前の一覧は、機能ガイドの「スプライトでエディターの操作を案内する」にあるんだ。
-    en: In a "Plus Editor Guide" block, set the name of the place to show (the target) and the action to wait for. To wait for a change in the code, use code.workspace (the code area) as the target and event:workspace.changed as the action. You choose the target from a fixed set of names. The list of names is in the feature guide, on the page "Guide editor actions with a sprite".
+    ja: 「Plus Editor 案内」のブロックで、案内する場所の名前（対象）と待つ操作を指定します。コードの変更を待つなら、対象は code.workspace（コード領域）、操作は event:workspace.changed にしてください。対象には、決められた名前の中から選んで使います。名前の一覧は、機能ガイドの「スプライトでエディターの操作を案内する」にありますよ。
+    en: In a "Plus Editor Guide" block, set the name of the place to show (the target) and the action to wait for. To wait for a change in the code, please use code.workspace (the code area) as the target and event:workspace.changed as the action. You choose the target from a fixed set of names. The list of names is in the feature guide, on the page "Guide editor actions with a sprite".
     figure:
       alt:
         ja: 「Plus Editor 案内」の小窓に、紫の案内ブロックが並んでいる。
@@ -53,11 +53,11 @@ lines:
         ja: 「Plus Editor 案内」のブロック：場所の名前と、待つ操作を選ぶ
         en: 'The "Plus Editor Guide" blocks: choose the name of the place and the action to wait for'
   try:
-    ja: 練習用スプライトに「Plus Editor 案内」のブロックを置いて、対象と待つ操作を同じように設定してみる。案内ブロックを実行してから練習用ブロックの値を変えて、案内が閉じるか確かめるね。
-    en: I'll put a "Plus Editor Guide" block in a practice sprite, and set the target and the action the same way. Then I'll run the guide block, change a value in a practice block, and see whether the guide closes.
+    ja: 練習用スプライトに「Plus Editor 案内」のブロックを置いて、対象と待つ操作も同じに設定、と。案内ブロックを動かしてから、練習用ブロックの値を変えるね。案内、閉じるかな？
+    en: I put a "Plus Editor Guide" block in a practice sprite, and set the target and the action the same way. Now I run the guide block, then change a value in a practice block. Will the guide close?
   check:
-    ja: 案内の結果は、completed（操作が届いた）・cancelled（途中で閉じた）・unavailable（場所が使えない）で分けよう。completedのときだけ次へ進むんだ。次の教材のボタンも表示できるけど、押しただけでは課題の達成にはならないよ。作品を止めたり切り替えたりすると、案内は解除されるんだ。
-    en: 'Handle the result of the guide by its three values: completed (the action happened), cancelled (it was closed partway) and unavailable (the place can''t be used). Go on only when it''s completed. You can show a button for the next lesson, too, but pressing it doesn''t mean the task is done. When you stop or switch the project, the guide goes away.'
+    ja: 案内の結果は、completed（操作が届いた）・cancelled（途中で閉じた）・unavailable（場所が使えない）で分けてください。completedのときだけ次へ進みます。次の教材のボタンも表示できますが、押しただけでは課題の達成にはなりません。作品を止めたり切り替えたりすると、案内は解除されますよ。
+    en: "Please handle the result of the guide by its three values: completed (the action happened), cancelled (it was closed partway) and unavailable (the place cannot be used). Go on only when it is completed. You can show a button for the next lesson, too, but pressing it does not mean the task is done. When you stop or switch the project, the guide goes away."
   review:
-    ja: 操作が起きたことと正しい答えかどうかは別だから、結果に合わせて案内を分けるんだね。今度はぼくが案内する番。『モコ先生』と呼んでいいよ。
-    en: An action happening and a right answer are two different things, so I guide people differently depending on the result. Now it's my turn to be the guide. You may call me "Professor Moko".
+    ja: 「さわった」と「合ってる」は別物。だから結果を見て、案内を変えるんだね。今度はぼくが案内する番。『モコ先生』って呼んでいいよ。
+    en: "\"They did it\" isn't the same as \"they got it right\". So I look at the result and change what the guide says. Now it's my turn to be the guide. You may call me \"Professor Moko\"."

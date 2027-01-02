@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 星を並べるコードをまとめたいけど、どれが仲間かな？
+        text: "星を並べるコードをまとめたいけど、どれが仲間？ 見た目じゃ分かんない。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 左上から呼ぶ関数と、合図を受け取るスクリプトを集めようか。
+        text: "では、左上から呼ぶ関数と、合図を受け取るスクリプトを集めましょうか。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: うん。関係のないものはそのままにしたいな。
+        text: "うん。関係ないやつは、そのままにしといて。"
         waitFor: advance
     - goto: feature
   feature:
@@ -60,10 +60,10 @@ scenes:
         anchor: capability
         text:
           - "右クリックの一覧では、行き先を"
-          - {span: {text: "一つずつ", style: keyword}}
+          - span: {text: "一つずつ", style: keyword}
           - "選ぶことも、一覧の最後から"
-          - {span: {text: "まとめて追加", style: keyword}}
-          - "することもできるよ。"
+          - span: {text: "まとめて追加", style: keyword}
+          - "することもできます。"
         figure:
           asset: figure_chapter_11_4
           alt: "左上から定義と受信側を追加して計三つを選び、左下が選択に含まれないことを確かめる。"
@@ -72,12 +72,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 選択に加えられるのは今のスプライトの中だけだよ。ジャンプと違って、選んでも表示位置は変わらないよ。
+        text: "選択に加えられるのは、今のスプライトの中だけです。ちなみにジャンプと違って、選んでも表示位置は変わりませんよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 仲間を増やしても、最初の一つは選んだまま？
+        text: "仲間を足しても、最初の一つは選んだまま？"
         waitFor: advance
     - goto: practice
   practice:
@@ -91,7 +91,7 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: {block: key}
-        text: ステージをクリックして会話を一つ進めたら、「配置練習」の左上のスクリプトだけを選ぼう。
+        text: "確かめてみましょう。ステージをクリックして会話を一つ進めたら、「配置練習」の左上のスクリプトだけを選んでください。"
         figure:
           asset: result_chapter_11_4_prepare
           alt: "上に G キー、下に H キーのスクリプト。最初に選ぶ G キーに赤枠。"
@@ -102,7 +102,7 @@ scenes:
         styles: [pura]
         anchor: entry
         point: {block: call}
-        text: キーを離して左上を右クリック。「関数呼び出し一覧」から「星を並べる」の定義を選択に加えよう。
+        text: "キーを離して左上を右クリックしてください。「関数呼び出し一覧」から、「星を並べる」の定義を選択に加えましょう。"
         figure:
           asset: result_chapter_11_4_entry
           alt: "左上の G キーを選択して右クリックすると、「関数呼び出し一覧」の右に「星を並べる」が出る。"
@@ -113,7 +113,7 @@ scenes:
         styles: [moko]
         anchor: try
         point: {block: send}
-        text: 左上をもう一度右クリック。「メッセージ送信一覧」の最後で受信スクリプトをすべて選択に追加するね。
+        text: "最初のやつ、選ばれたままだ！ 左上をもう一度右クリックして、「メッセージ送信一覧」の最後で受信スクリプトをすべて選択に追加するね。"
         figure:
           asset: result_chapter_11_4_try
           alt: "左上の呼び出し元と右上の定義が選択されている。次は左上の送信ブロックから受信先を加える。"
@@ -132,7 +132,7 @@ scenes:
         styles: [pura]
         anchor: check
         point: {block: def}
-        text: 左上のＧキーと左下のＨキー、どちらも同じ関数を呼び、同じメッセージを送るよ。一つずつ選ぶときと、まとめて選ぶときの違いを見よう。
+        text: "左上のＧキーと左下のＨキーは、どちらも同じ関数を呼び、同じメッセージを送ります。一つずつ選ぶときと、まとめて選ぶときの違いを見てください。"
         figure:
           asset: result_chapter_11_4_check
           alt: "上の二本と右の受信側が青く縁取られ、左下の H キーには輪郭がない。"
@@ -151,7 +151,7 @@ scenes:
         styles: [moko]
         anchor: review
         point: {block: second}
-        text: 一つを指定すると青い輪郭は一本。「すべて」を選ぶと、ＧキーとＨキーの両方に付いたね！
+        text: "一つだけ指定したら、青い輪郭は一本。「すべて」だと、ＧキーとＨキーの両方に付いた！ 「全部ください」って注文するのと同じだ。"
         figure:
           asset: result_chapter_11_4_review
           alt: "送る側の G キーと H キーが青く縁取られ、受信スクリプトと定義には輪郭がない。"

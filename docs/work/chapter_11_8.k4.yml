@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "下の二本を一緒に消してみたいけど、後で必要になったら困るなあ。"
+        text: "下の二本、一緒に消してみたい。でも、あとで「やっぱりいる！」ってなったら困るなあ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: "練習作品で、一緒に消した二本が何回で戻るか試してみようか。"
+        text: "よい心配です。練習作品で、一緒に消した二本が何回で戻るか試してみましょうか。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: "一本ずつなら二回かな。まとめて消したら一回で戻るの？"
+        text: "一本ずつ消したら、二回だよね。まとめて消したら一回で戻るの？ だったら楽だな。"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,12 +58,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: "選んだスクリプトをまとめて削除すると、一回の操作として記録されるよ。"
+        text: "選んだスクリプトをまとめて削除すると、一回の操作として記録されます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: "削除する前に、青い輪郭の位置とメニューの本数を両方確かめよう。違ったら背景をクリックして選び直せるよ。"
+        text: "削除する前に、青い輪郭の位置とメニューの本数を両方確かめてください。違ったら背景をクリックして選び直せます。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -82,7 +82,7 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: {block: cloned}
-        text: "Ctrl（Macは⌘）を押しながら、左下のオレンジ色の先頭、次に右下の黄色い先頭をクリックしよう。"
+        text: "はい。Ctrl（Macは⌘）を押しながら、左下のオレンジ色の先頭、次に右下の黄色い先頭をクリックしてください。"
         figure:
           asset: result_chapter_11_8_prepare
           alt: "左下のクローンと右下の受信が今回の対象。"
@@ -94,7 +94,7 @@ scenes:
         styles: [pura]
         anchor: entry
         point: {block: cloned}
-        text: "青い輪郭が下の二本だけに付いたね。キーを離し、左下を右クリックして「選択した2本を削除」を選ぼう。"
+        text: "青い輪郭が下の二本だけに付きましたね。キーを離し、左下を右クリックして「選択した2本を削除」を選んでください。"
         figure:
           asset: result_chapter_11_8_entry
           alt: "下の二本が選ばれている。左下の右クリックメニューで選択した2本を削除を確認。"
@@ -105,7 +105,7 @@ scenes:
         styles: [moko]
         anchor: try
         point: code.workspace
-        text: "上の二本は残った！　ほかの編集をする前に、Ctrl＋Z（Macは⌘＋Z）を一回押してみるよ。"
+        text: "上の二本は残ってる！ ほかの編集をする前に、Ctrl＋Z（Macは⌘＋Z）を一回。戻るかな？"
         figure:
           asset: result_chapter_11_8_try
           alt: "下の二本の位置が空いた。ほかの編集をせずに元に戻す。"
@@ -124,7 +124,7 @@ scenes:
         styles: [pura]
         anchor: check
         point: {block: receiver}
-        text: "二本とも戻ったね。もう一度左下、右下の順に選んで、今度はDeleteかBackspaceで削除。すぐに一回で戻そう。"
+        text: "二本とも戻りましたね。もう一度左下、右下の順に選んで、今度はDeleteかBackspaceで削除してください。すぐに一回で戻しましょう。"
         figure:
           asset: result_chapter_11_8_check
           alt: "一回で戻った左下と右下を再び選び、青い輪郭を確認する。"
@@ -139,7 +139,7 @@ scenes:
         styles: [moko]
         anchor: review
         point: {block: cloned}
-        text: "二本とも元の場所に戻ったよ。まとめて消したら、元に戻すのも一回なんだね。"
+        text: "二本とも元の場所だ！ まとめて消したら、戻すのも一回でいいんだね。得した気分。"
         figure:
           asset: result_chapter_11_8_review
           alt: "元の四本がそろい、左下と右下も元の位置に戻った。"

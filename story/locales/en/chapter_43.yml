@@ -1,37 +1,37 @@
 # 「作品をプロジェクトフォルダで管理する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: 作品をプロジェクトフォルダで管理する
-  en: Manage your project in a project folder
-- ja: SB3の作品をフォルダで管理し、ファイルごとの編集やGitを利用できます。
-  en: Keep an SB3 project as a folder, so you can edit it file by file and use Git.
-- ja: ブラウザーに保存したフォルダの控えを取る
-  en: Back up a folder saved in the browser
-- ja: 画像や音声のファイルをタブで編集する
-  en: Edit image and sound files in a tab
-- ja: 今の作品でGitを始める
-  en: Start Git for the project you are working on
+  - ja: 作品をプロジェクトフォルダで管理する
+    en: Manage your project in a project folder
+  - ja: SB3の作品をフォルダで管理し、ファイルごとの編集やGitを利用できます。
+    en: Keep an SB3 project as a folder, so you can edit it file by file and use Git.
+  - ja: ブラウザーに保存したフォルダの控えを取る
+    en: Back up a folder saved in the browser
+  - ja: 画像や音声のファイルをタブで編集する
+    en: Edit image and sound files in a tab
+  - ja: 今の作品でGitを始める
+    en: Start Git for the project you are working on
 lines:
   want:
-    ja: SB3の中を、ファイルごとに見られると便利そう。
-    en: It would be handy to see what's inside an SB3, file by file.
+    ja: SB3の中って、どうなってるの？ ファイルごとにのぞけたら便利そう。
+    en: What's it like inside an SB3? It'd be handy to peek at it, file by file.
   clarify:
-    ja: ブラウザーだけで作業する？ 手元の別のツールも使いたい？
-    en: Will you work only in the browser? Or do you want to use other tools on your computer, too?
+    ja: 中身が気になるとは、うれしいですね。ブラウザーだけで作業しますか？ 手元の別のツールも使いたいですか？
+    en: I am glad you are curious about that. Will you work only in the browser? Or would you like to use other tools on your computer, too?
   answer:
-    ja: 別のツールも使いたい。どの保存先なら一緒に編集できるか確かめたい。
-    en: I want to use other tools, too. I want to check where to save it so that both can edit it.
+    ja: 別のツールも使いたい。どこに保存したら、両方で編集できるの？
+    en: Other tools, too. Where do I save it so that both can edit it?
   capability:
-    ja: SB3の作品をフォルダで管理して、ファイルごとに編集したり、Gitを使ったりできるよ。
+    ja: SB3の作品をフォルダで管理すると、ファイルごとに編集したり、Gitを使ったりできますよ。
     en:
-    - 'You can '
-    - span:
-        text: manage an SB3 project as a folder
-        style: keyword
-    - ', edit it file by file, and use '
-    - span:
-        text: Git
-        style: keyword
-    - .
+      - "You can "
+      - span:
+          text: manage an SB3 project as a folder
+          style: keyword
+      - ", edit it file by file, and use "
+      - span:
+          text: Git
+          style: keyword
+      - .
     figure:
       alt:
         ja: 作品をプロジェクトフォルダで管理する：作品フォルダのファイル → ファイルごとに編集 → Gitで履歴管理
@@ -40,17 +40,17 @@ lines:
         ja: 作品をプロジェクトフォルダで管理する
         en: Manage your project in a project folder
   example:
-    ja: ここからのGit・GitHubの章では、作品フォルダとGitHub接続を使うよ。手元のフォルダを選ぶにはChromeかEdgeが必要なんだ。用意できないときは、手順を読んで流れをつかもうね。
-    en: The units on Git and GitHub from here on use a project folder and a connection to GitHub. To choose a folder on your computer, you need Chrome or Edge. If you can't get these ready, read the steps and get the idea.
+    ja: ここからのGit・GitHubの章では、作品フォルダとGitHub接続を使います。手元のフォルダを選ぶには、ChromeかEdgeが必要です。用意できないときは、手順を読んで流れをつかみましょう。
+    en: The units on Git and GitHub from here on use a project folder and a connection to GitHub. To choose a folder on your computer, you need Chrome or Edge. If you cannot get these ready, please read the steps and get the idea.
   how:
-    ja: 開いているSB3をフォルダ形式で保存するには？
-    en: How do I save the SB3 I have open as a folder?
+    ja: 今開いてるSB3をフォルダにして保存するには、どうするの？
+    en: How do I save the SB3 I've got open as a folder?
   prepare:
-    ja: 練習用のSB3を開いて、ブラウザー内と手元のフォルダのどちらを使うか考えよう。
-    en: Open a practice SB3, and decide whether to use a folder in the browser or one on your computer.
+    ja: まず練習用のSB3を開いて、ブラウザー内と手元のフォルダのどちらを使うか考えてみてください。
+    en: First, please open a practice SB3, and decide whether to use a folder in the browser or one on your computer.
   entry:
-    ja: 新しく作るなら「ファイル」→「新しいプロジェクトを作成…」で、ブラウザー内か手元の作品フォルダを選ぶんだ。開いているSB3なら、左上の「プロジェクトフォルダ」ボタンから「フォルダを選んで保存…」を押そう。
-    en: To make a new project, go to "File" → "Create New Project…" and choose a project folder in the browser or on your computer. If you have an SB3 open, press the "Project folder" button at the top left, then "Choose a Folder and Save…".
+    ja: 新しく作るなら「ファイル」→「新しいプロジェクトを作成…」で、ブラウザー内か手元の作品フォルダを選びます。開いているSB3なら、左上の「プロジェクトフォルダ」ボタンから「フォルダを選んで保存…」を押してください。
+    en: To make a new project, please go to "File" → "Create New Project…" and choose a project folder in the browser or on your computer. If you have an SB3 open, press the "Project folder" button at the top left, then "Choose a Folder and Save…".
     figure:
       alt:
         ja: 上は「新しいプロジェクトを作成」の作成先を選ぶ画面、下は左の「プロジェクトフォルダ」の「フォルダを選んで保存…」のボタン。
@@ -59,11 +59,11 @@ lines:
         ja: 新しく作るときと、開いているSB3をフォルダにするときの画面
         en: The screens for making a new project, and for turning an open SB3 into a folder
   try:
-    ja: 一人で試す保存先と、別ツールでも編集する保存先を考えてみるね。
-    en: I'll think about where to save when I try things alone, and where to save when I edit with another tool, too.
+    ja: 一人で試すときの保存先と、別のツールでも編集するときの保存先。どっちがどっちか、考えてみるね。
+    en: Where do I save when I'm just trying things alone? And when I edit with another tool, too? Let me think.
   check:
-    ja: 同じブラウザー内で試すなら、ブラウザー保存（作品をブラウザーの中にしまう方法）を選ぼう。手元のツールと使うなら、対応するフォルダを選んでね。
-    en: If you're only trying things in the same browser, choose a folder in the browser, which keeps your project inside the browser itself. To use it with tools on your computer, choose a folder there.
+    ja: 同じブラウザー内で試すなら、ブラウザー保存（作品をブラウザーの中にしまう方法）を選んでください。手元のツールと使うなら、対応するフォルダを選びましょう。
+    en: If you are only trying things in the same browser, please choose a folder in the browser, which keeps your project inside the browser itself. To use it with tools on your computer, please choose a folder there.
   review:
-    ja: 別の編集ツールとファイルを共有するなら、使える保存先を選ぶ必要があるんだね。作品の中身がファイルで丸見えなのは、ちょっと恥ずかしいけど。
-    en: If I want to share files with another editing tool, I have to choose a place that both can use. It's a bit embarrassing that everyone can see right inside my project, though.
+    ja: 別のツールとファイルを共有するなら、そのツールも使える場所に保存しなきゃだめなんだね。作品の中身が丸見えなのは、ちょっと恥ずかしいけど。
+    en: If I share files with another tool, I have to save them where that tool can get at them, too. It's a bit embarrassing that everyone can see right inside my project, though.

@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I have more stars and more backdrops (the pictures on the stage) than before. Whose code am I looking at? The stars all have the same face.
+        text: Too many stars, too many backdrops (the pictures on the stage). Whose code am I looking at? The stars all have the same face.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Are you looking for a sprite by name, or for a stage backdrop?
+        text: It is hard to tell them apart. Are you looking for a sprite by name, or for a stage backdrop?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: I want to open the code of a star sprite. I'd also like to see how that differs from a backdrop.
+        text: I want to open the code of a star sprite. And how's that different from a backdrop?
         waitFor: advance
     - goto: feature
   feature:
@@ -116,7 +116,7 @@ scenes:
           - span:
               text: sprite list
               style: keyword
-          - " you find what you want to edit and open its "
+          - " you can find what you want to edit and open its "
           - span:
               text: code and assets
               style: keyword
@@ -132,7 +132,7 @@ scenes:
         styles:
           - moko
         anchor: how
-        text: If I know a sprite's name, how do I find it in the list?
+        text: Opening them one by one is a pain. If I know a sprite's name, how do I find it fast in the list?
         waitFor: advance
     - goto: practice
   practice:
@@ -168,14 +168,14 @@ scenes:
           - pura
         anchor: prepare
         point: sprite.list
-        text: Open the sprite list on the left and look for the practice sprite, "Function practice".
+        text: You can look for it by name. Please open the sprite list on the left and look for the practice sprite, "Function practice".
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: sprite.search
-        text: Search for the name in the list on the left and click the sprite. The tabs and the icons on the left switch between its code, costumes, sounds and more.
+        text: Please search for the name in the list on the left and click the sprite. The tabs and the icons on the left switch between its code, costumes, sounds and more.
         figure:
           asset: result_chapter_04_entry
           alt: '"function" is typed in the search box of the list on the left. Below it is the "Function practice" tile, and the tab on the right says "Function practice" too.'
@@ -185,7 +185,7 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: I'll look for "Function practice" in the list and see if the name on the tab changes.
+        text: I'll look for "Function practice" in the list. Does the name on the tab change, too? Let's see.
         waitFor: advance
     - goto: more
   more:
@@ -220,14 +220,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: If you can tell the Stage from the sprites when you choose, you're less likely to change the wrong one.
+        text: If you can tell the Stage from the sprites when you choose, you are less likely to change the wrong one. Please take a quick look at the name before you start editing.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So choosing a sprite in the list is one thing, and choosing to edit its code, costumes or sounds is another.
+        text: "So first I pick who in the list, then I pick which to edit: code, costumes or sounds. Like choosing the restaurant, then looking at the menu."
         waitFor: advance
 bubbleStyles:
   pura:

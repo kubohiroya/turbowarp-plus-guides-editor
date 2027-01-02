@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 関数（ブロックをまとめて名前を付けた自作ブロック）の呼び出しと定義（関数の中身を書いた部分）を、何度も往復しているよ。
+        text: "関数（ブロックをまとめて名前を付けた自作ブロック）の呼び出しと定義（関数の中身を書いた部分）を、行ったり来たり。もう足がくたくた。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 並べて見たいのは、同じ関数の呼び出しと定義かな？
+        text: "お疲れさまです。並べて見たいのは、同じ関数の呼び出しと定義でしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: そう。呼び出しと定義を同時に見ながら、引数（関数に渡す値を入れる欄）の意味を確かめたい。
+        text: "そう！ 両方いっぺんに見て、引数（関数に渡す値を入れる欄）が何のためにあるのか知りたい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -60,7 +60,7 @@ scenes:
         anchor: capability
         text:
           - span: {text: "編集パネルを分割", style: keyword}
-          - "して、複数のコードや素材を並べて確かめられるよ。"
+          - "すると、複数のコードや素材を並べて確かめられます。"
         figure:
           asset: figure_chapter_06
           alt: "編集パネルを分割して見比べる：編集パネルを分割 → 一方：コード → もう一方：素材"
@@ -69,12 +69,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 片方でコード、もう片方で素材を見ることもできるよ。作品に記録した配置は、次に開くときに戻せる。
+        text: "片方でコード、もう片方で素材を見ることもできます。作品に記録した配置は、次に開くときに戻せるんですよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 左右にコードを並べるには、どうすればいい？
+        text: "もう往復しなくていいんだ！ 左右にコードを並べるには、どうすればいい？"
         waitFor: advance
     - goto: practice
   practice:
@@ -88,13 +88,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: panel.code
-        text: 「関数練習」のコードを開いて、編集パネルのレイアウトを探そう。
+        text: "まず「関数練習」のコードを開いて、編集パネルのレイアウトを探してください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: panel.layout
-        text: 編集パネル右上の「編集パネルのレイアウト」から、「パネルを横に分割」か「パネルを縦に分割」を選ぼう。同じスプライトの編集画面が、右か下にもう1つ開くよ。
+        text: "編集パネル右上の「編集パネルのレイアウト」から、「パネルを横に分割」か「パネルを縦に分割」を選びましょう。同じスプライトの編集画面が、右か下にもう1つ開きます。"
         figure:
           asset: result_chapter_06_entry
           alt: "「パネルを横に分割」と「パネルを縦に分割」が赤い枠で囲まれている。"
@@ -104,7 +104,7 @@ scenes:
         styles: [moko]
         anchor: try
         point: {block: call}
-        text: 横に分割して、一方に「星を並べる」の呼び出し、もう一方に定義を表示してみるね。二つの場所を読み比べよう。
+        text: "横に分割！ こっちに「星を並べる」の呼び出し、あっちに定義を出すね。よし、読み比べてみる。"
         figure:
           asset: result_chapter_06_try
           alt: "同じスプライトの画面が左右に二つ並び、左の「星を並べる」の呼び出しと右の定義が赤い枠で囲まれている。"
@@ -121,13 +121,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 大きな作業では、編集パネルや一覧を別ウィンドウに出すこともできるよ。使える配置はホスト（Web版のブラウザーやパソコンに入れて使うアプリなど、エディターを動かしている環境）によって違うんだ。
+        text: "大きな作業では、編集パネルや一覧を別ウィンドウに出すこともできます。使える配置はホスト（Web版のブラウザーやパソコンに入れて使うアプリなど、エディターを動かしている環境）によって違いますので、ご注意くださいね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 左右で別々の場所を選べるから、関数の呼び出しと定義を見比べられるね。二つ並べると、間違い探しみたいで楽しいね。
+        text: "左右で別の場所を出せるから、呼び出しと定義が一目で見比べられる。なんか間違い探しみたいで楽しい！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 「点数」と「得点」が同じ役なのに、2つできてしまった！しかも『スコア』まである。同じものに三回も名前をつけてた。
+        text: "「点数」と「得点」、同じ役なのに2つできちゃった！ しかも『スコア』まである。同じものに三回も名前つけてた。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 2つの項目を1つにするとき、どちらの値を残したいのかな？
+        text: "どれも分かりやすい名前ですけれどね。2つの項目を1つにするとき、どちらの値を残したいですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: 「得点」の値を残して、「点数」を使うブロックも得点へ揃えたい。
+        text: "「得点」の値を残したい。「点数」を使ってるブロックも、得点にそろえちゃいたいな。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,9 +59,9 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
-          - "同じ役割の変数やリストを、すでにある項目へ"
+          - "お任せください。同じ役割の変数やリストは、すでにある項目へ"
           - span: {text: "統合", style: keyword}
-          - "できるよ。"
+          - "できます。"
         figure:
           asset: figure_chapter_22
           alt: "変数やリストを統合する：統合元：同じ役割の項目 → ブロックを統合先に付け替える → 統合先の値を維持"
@@ -70,12 +70,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 使っているブロックが統合先へ付け替わって、統合先の値が残るよ。リストも統合先の中身が残るんだ。
+        text: "使っているブロックは統合先へ付け替わり、統合先の値が残ります。念のためリストの話もしますと、こちらも統合先の中身が残るんですよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 二つの変数を一つに統合する前に、何を確かめればいい？
+        text: "ブロックを全部直して回らなくていいの？ 最高！ で、二つの変数を一つに統合する前に、何を確かめればいい？"
         waitFor: advance
     - goto: practice
   practice:
@@ -89,13 +89,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: palette.variables
-        text: 値がなくなることがあるから、練習コピーで二つの変数を用意して考えよう。
+        text: "値がなくなることがありますので、練習コピーで二つの変数を用意して考えましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: palette.variables
-        text: パレットの▼の「ブロックパレットを切り替える」で「標準」を選ぶと、「変数」が出るよ。「点数」を右クリックして「変数名を変更」を選び、すでにある「得点」に変えよう。すでにある名前にすると「変数を統合」が開くから、残る値を確かめて「統合」を押そう。
+        text: "パレットの▼の「ブロックパレットを切り替える」で「標準」を選ぶと、「変数」が出ます。「点数」を右クリックして「変数名を変更」を選び、すでにある「得点」に変えてください。すでにある名前にすると「変数を統合」が開くので、残る値を確かめて「統合」を押しましょう。"
         figure:
           asset: result_chapter_22_entry
           alt: "「得点」の値10を残し、「点数」の値3を捨てる、という説明が赤い枠で囲まれている。"
@@ -104,7 +104,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 「点数」が3、「得点」が10のとき、点数を得点に統合した後の値を考えてみるね。
+        text: "えっと、「点数」が3で「得点」が10。点数を得点に統合したら、値はいくつ？ 合わせて13なら得するけど……。"
         waitFor: advance
     - goto: more
   more:
@@ -117,13 +117,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 残るのは10だよ。削除される側の値やリスト項目が必要なら、統合する前に別に取っておいてね。
+        text: "残るのは10です。削除される側の値やリスト項目が必要でしたら、統合する前に別に取っておいてくださいね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 統合は値を足す操作じゃなくて、参照先を一つにそろえる操作なんだね。
+        text: "そっか、足し算じゃないんだ。二つのお皿を一枚に重ねるんじゃなくて、みんなが見るお皿を一つに決めるってことだね。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

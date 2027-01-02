@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: The review is done! Will the change show up on my screen by itself?
+        text: The review is done! So does the change just show up on my screen by itself?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: You want to check whether the version merged on GitHub is also loaded in your editor?
+        text: Well done. So you would like to check whether the version merged on GitHub is also loaded in your editor?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to look at the branch and the commit on my computer, and check which version I have open.
+        text: Yeah. I want to look at the branch and the commit on my computer, and see which version I have open.
         waitFor: advance
     - goto: feature
   feature:
@@ -129,13 +129,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: First, check the branch the PR was merged into, and the commit. Then stop your project, save and commit your work, fetch and pull that branch, and reload the project.
+        text: First, please check the branch the PR was merged into, and the commit. Then stop your project, save and commit your work, fetch and pull that branch, and reload the project.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: What do I check to open the merged version in the editor?
+        text: It won't come by itself? Too bad. What do I check when I open the merged version in the editor?
         waitFor: advance
     - goto: practice
   practice:
@@ -170,13 +170,13 @@ scenes:
         styles:
           - pura
         anchor: prepare
-        text: Imagine a practice PR. Before you merge into a project you really share, get permission and check with your team.
+        text: Here, please imagine a practice PR. Before you merge into a project you really share, please get permission and check with your team.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
-        text: Before you merge, check that the PR goes into main, that the "Checks" passed, and what the diff in "Files changed" says.
+        text: 'Before you merge, please check three things: that the PR goes into main, that the "Checks" passed, and what the diff in "Files changed" says.'
         waitFor: advance
     - Moko.say:
         styles:
@@ -185,7 +185,7 @@ scenes:
         point:
           block: call
           input: count
-        text: It's merged on GitHub, but I still have five stars here. Where do I start looking?
+        text: Huh? It's merged on GitHub, but I've still got five stars here. Where do I start looking?
         waitFor: advance
     - goto: more
   more:
@@ -221,14 +221,14 @@ scenes:
           - pura
         anchor: check
         point: drawer.gitHistory
-        text: Look at the branch and the commit open in the editor, and whether you've synced and reloaded. Check that the version you have open includes the merged commit, and try how it works, too.
+        text: Please look at the branch and the commit open in the editor, and whether you have synced and reloaded. Check that the version you have open includes the merged commit, and try how it works, too.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: Merging on GitHub alone doesn't change what's on my computer. So I sync, reload, and then check how it works. And before I press the merge button, three deep breaths.
+        text: "Oh, I only merged it on GitHub. Sync, reload, then see that it works: that's the full set. And before I press the merge button, three deep breaths."
         waitFor: advance
 bubbleStyles:
   pura:

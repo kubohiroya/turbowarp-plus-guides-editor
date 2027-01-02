@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: Old versions of Star Collecting fill up my list, and I can't find the current one. "New project", "New project (2)", "New project (3)"... Which one is real?
+        text: Old versions of Star Collecting fill up my list, and I can't find the current one. "New project", "New project (2)", "New project (3)"... Which one's real?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Do you just want them out of the list? Or do you want to erase the saved projects themselves?
+        text: They all sound real, I must say. Do you just want them out of the list? Or do you want to erase the saved projects themselves?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: For now I just want to tidy up the list. I want to keep the data of the projects.
+        text: For now I just want to tidy up the list. Keep the data of the projects.
         waitFor: advance
     - goto: feature
   feature:
@@ -111,7 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "In the "
+          - "Certainly. In the "
           - span:
               text: Projects
               style: keyword
@@ -121,13 +121,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: You can change the project name you see and the name of the file or folder it's saved in separately.
+        text: By the way, you can change the project name you see and the name of the file or folder it is saved in separately.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: How do I put the projects I used most recently at the top of the list?
+        text: Tidying up is such a pain. Can't the projects I used most recently just go to the top by themselves?
         waitFor: advance
     - goto: practice
   practice:
@@ -163,14 +163,14 @@ scenes:
           - pura
         anchor: prepare
         point: editor.fileMenu
-        text: Find the list of projects in "File". Don't delete anything. Just try the order.
+        text: They can. Please find the list of projects in "File". Do not delete anything. Please just try the order.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: editor.fileMenu
-        text: Open "File" → "Projects…". In "Sort by", you can choose the time last opened, the name or the location. You can also switch between ascending and descending.
+        text: Please open "File" → "Projects…". In "Sort by", you can choose the time last opened, the name or the location. You can also switch between ascending and descending.
         figure:
           asset: result_chapter_42_entry
           alt: '"Sort by" is set to last opened, descending, and is outlined in red. "hoshi-v1" and "hoshi-v2" are listed below.'
@@ -180,7 +180,7 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: I'll set "Sort by" to last opened, descending, and bring the current version to the top.
+        text: I'll set "Sort by" to last opened, descending. Come on up, current version!
         waitFor: advance
     - goto: more
   more:
@@ -215,14 +215,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: "If you just don't want to see an old version, use \"Remove from List\". The saved data stays, so you can open it again later. Be careful with \"Delete Saved Data\": it erases the file or the folder itself."
+        text: 'If you just do not want to see an old version, please use "Remove from List". The saved data stays, so you can open it again later. Please be careful with "Delete Saved Data": it erases the file or the folder itself.'
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So removing a project from the list and deleting its saved data are two different things.
+        text: Removing a project from the list and deleting its saved data are totally different. One just hides it. The other really erases it. Got it.
         waitFor: advance
 bubbleStyles:
   pura:

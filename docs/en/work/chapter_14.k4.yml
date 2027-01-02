@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I fixed the star's code and then opened another sprite. Can't I go back anymore? While I'm at it, I'd like to undo what I said in my sleep.
+        text: I fixed the star's code and then opened another sprite. Is it too late to undo? I'd also like to undo what I said in my sleep.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: What do you want to undo, an edit to the code? Or did you delete a sprite?
+        text: I cannot help with sleep talk, but projects can be put back. What do you want to undo, an edit to the code? Or did you delete a sprite?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: I want to undo my edit to the star's code. And I want to know how to get a sprite back if I delete it.
+        text: I want to undo my edit to the star's code. But tell me how to get a deleted sprite back, too. Sounds like something I'd do.
         waitFor: advance
     - goto: feature
   feature:
@@ -125,13 +125,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: You can get back deleted sprites with "Edit" → "Restore Sprite", starting with the last one you deleted.
+        text: You can get back deleted sprites with "Edit" → "Restore Sprite", starting with the last one you deleted. It is rather like a stack, where the last thing you put in comes out first, and... no, let me go on.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: How do I put code back the way it was, or bring back a sprite I deleted?
+        text: Like eating pancakes from the top of the pile? So how do I put code back the way it was, or bring back a sprite I deleted?
         waitFor: advance
     - goto: practice
   practice:
@@ -169,21 +169,21 @@ scenes:
         point:
           block: call
           input: count
-        text: Use a practice copy. Change the code a little, and note which sprite you were editing.
+        text: Please use a practice copy. Change the code a little, and note which sprite you were editing.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: code.workspace
-        text: Go back to that sprite and use "Undo" in its code view (it cancels your last step and puts things back as they were). Each thing you edit keeps its own undo history.
+        text: Please go back to that sprite and use "Undo" in its code view (it cancels your last step and puts things back as they were). Each thing you edit keeps its own undo history.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: try
         point: editor.editMenu
-        text: I'll look in the Edit menu for the item that undoes a code edit and the item that brings back a deleted sprite.
+        text: One undoes a code edit, the other brings back a deleted sprite. I'll hunt for both in the Edit menu.
         figure:
           asset: result_chapter_14_try
           alt: The Edit menu is open, and "Restore" and "Undo" are outlined in red.
@@ -222,14 +222,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: The history isn't saved in the SB3. If the code was changed somewhere else, such as in another window, the old history may be dropped.
+        text: This is an important warning. The history is not saved in the SB3. If the code was changed somewhere else, such as in another window, the old history may be dropped.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So undoing code and restoring a sprite are two different things.
+        text: So undoing code and restoring a sprite are two different things. And the history isn't in the SB3, so I won't count on undoing it later.
         waitFor: advance
 bubbleStyles:
   pura:

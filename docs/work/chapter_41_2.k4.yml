@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 星の増やし方を友だちに聞かれたけど、文字で書くと長くなっちゃう。
+        text: "友だちに星の増やし方を聞かれたんだけど、文字で書くと長いんだ。三行で飽きちゃった。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: ブロックを動かすところを、そのまま見せたいのかな？
+        text: "三行も書いたのは立派ですよ。では、ブロックを動かすところを、そのまま見せたいのでしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: うん。でも、画面の関係ないところは見せたくないな。
+        text: "うん、見せたほうが早いもん。でも、画面の関係ないところは見せたくないな。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,11 +59,11 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
-          - "エディターの中で、枠で囲んだ範囲だけを"
-          - {span: {text: "動画", style: keyword}}
+          - "それができるんですよ。エディターの中で、枠で囲んだ範囲だけを"
+          - span: {text: "動画", style: keyword}
           - "や"
-          - {span: {text: "GIFアニメ", style: keyword}}
-          - "に録画できるよ。"
+          - span: {text: "GIFアニメ", style: keyword}
+          - "に録画できます。"
         figure:
           asset: figure_chapter_41_2
           alt: "操作を録画して見せる：録画する範囲を選ぶ → 操作しながら録画 → 見て確かめて保存"
@@ -72,12 +72,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 短い手順を繰り返し見せるならGIFアニメ、長めの説明や音も入れるなら動画がいいよ。GIFアニメは60秒まで、動画は10分まで録れる。
+        text: "短い手順を繰り返し見せるならGIFアニメ、長めの説明や音も入れるなら動画がおすすめです。GIFアニメは60秒まで、動画は10分まで録れます。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 録画のボタンはどこ？
+        text: "ぼくの説明は短いから、GIFアニメかな。録画のボタンはどこ？"
         waitFor: advance
     - goto: practice
   practice:
@@ -91,12 +91,12 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: code.workspace
-        text: パソコンのChromeかEdgeを使おう。見せたい操作を、先に1回やってみてね。
+        text: "パソコンのChromeかEdgeを使ってください。見せたい操作を、先に1回やってみると落ち着いて録れますよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
-        text: メニューバー右側の🎥（録画）→「画面の一部を録画」を選ぼう。「録画する範囲」を「コード」にして、「保存する形式」で「GIFアニメ」を選ぶよ。
+        text: "メニューバー右側の🎥（録画）→「画面の一部を録画」を選んでください。「録画する範囲」を「コード」にして、「保存する形式」で「GIFアニメ」を選びます。"
         figure:
           asset: result_chapter_41_2_entry
           alt: "「録画する範囲」に「ステージ」「コード」「画面全体」が並び、「保存する形式」で「GIFアニメ」が選ばれている。下の「録画を始める」のボタンが赤い枠で囲まれている。"
@@ -105,7 +105,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: "「録画を始める」を押すと、ブラウザーが共有してよいか聞いてきた。「このタブ」を選んで許可して、ブロックを1つ動かして……停止！"
+        text: "「録画を始める」を押したら、ブラウザーが共有していいか聞いてきた。「このタブ」を選んで許可して、ブロックを1つ動かして……停止！"
         waitFor: advance
     - goto: more
   more:
@@ -118,18 +118,18 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 保存する前に見直そう。枠の中に名前やメールアドレスは写っていない？　うまくいかなかったら「録り直す」。録画はパソコンの中だけで作られて、どこにも送られないよ。
+        text: "保存する前に見直しましょう。枠の中に名前やメールアドレスは写っていませんか？ うまくいかなかったら「録り直す」を押してください。録画はパソコンの中だけで作られて、どこにも送られません。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: stage
-        text: 作品が動くところだけでいいなら、🎥の「ステージを録画」も使えるよ。
+        text: "ちなみに、作品が動くところだけでよければ、🎥の「ステージを録画」も使えますよ。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 見せたいところだけを録って、見直してから渡すんだね。3回録り直したことは、友だちにはないしょ。
+        text: "見せたいとこだけ録って、見直してから渡す。これなら書くより楽だ！ 3回録り直したことは、友だちにはないしょ。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_39--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: 同じ名前のファイルがいっぱい。誰の、どの作品だっけ？
+<span class="ln" id="L38">38</span>        text: &quot;同じ名前のファイルがいっぱい。これ、誰の、どの作品だっけ？ 冷蔵庫の、名前を書いてないプリンみたい。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_39--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 見せる作品名と、保存するファイル名を分けて整理したい？
+<span class="ln" id="L43">43</span>        text: &quot;それは困りますね。見せる作品名と、保存するファイル名を分けて整理しましょうか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_39--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: そう。受け取った人が作品と版と作者を見分けられるようにしたい。
+<span class="ln" id="L48">48</span>        text: &quot;うん。もらった人が、どの作品の何番目の版で、作者は誰か、ぱっと分かるようにしたい。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -63,17 +63,17 @@
 <span class="ln" id="L63">63</span>          - span: {text: &quot;タイトル・作者・作品概要&quot;, style: keyword}
 <span class="ln" id="L64">64</span>          - &quot;を書いて、&quot;
 <span class="ln" id="L65">65</span>          - span: {text: &quot;保存用の名前&quot;, style: keyword}
-<span class="ln" id="L66">66</span>          - &quot;も確かめられるよ。&quot;
+<span class="ln" id="L66">66</span>          - &quot;も確かめられますよ。&quot;
 <span class="ln" id="L67">67</span>        waitFor: advance
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_39--example">会話で読む</a><span class="ln" id="L68">68</span>    - Pura.say:
 <span class="ln" id="L69">69</span>        styles: [pura]
 <span class="ln" id="L70">70</span>        anchor: example
-<span class="ln" id="L71">71</span>        text: 作品タイトルは見せるための名前だよ。保存用の名前は、作品フォルダや、後の単元で学ぶGitHubのリポジトリ（履歴を管理する作品の保管場所）の名前に使うから、英数字と「-」「_」「.」で付けよう。
+<span class="ln" id="L71">71</span>        text: &quot;作品タイトルは見せるための名前です。保存用の名前は、作品フォルダや、後の単元で学ぶGitHubのリポジトリ（履歴を管理する作品の保管場所）の名前に使いますので、英数字と「-」「_」「.」で付けてください。&quot;
 <span class="ln" id="L72">72</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_39--how">会話で読む</a><span class="ln" id="L73">73</span>    - Moko.say:
 <span class="ln" id="L74">74</span>        styles: [moko]
 <span class="ln" id="L75">75</span>        anchor: how
-<span class="ln" id="L76">76</span>        text: 作品情報と保存用の名前は、どこで設定するの？
+<span class="ln" id="L76">76</span>        text: &quot;見せる名前と、しまう名前か。どこで設定するの？&quot;
 <span class="ln" id="L77">77</span>        waitFor: advance
 </div><span class="ln" id="L78">78</span>    - goto: practice
 <span class="ln" id="L79">79</span><span id="scene-practice"></span>  practice:
@@ -87,13 +87,13 @@
 <span class="ln" id="L87">87</span>        styles: [pura]
 <span class="ln" id="L88">88</span>        anchor: prepare
 <span class="ln" id="L89">89</span>        point: editor.projectTitle
-<span class="ln" id="L90">90</span>        text: 練習用の作品で、画面に表示されている題名とファイル名を見ておこう。
+<span class="ln" id="L90">90</span>        text: &quot;まず練習用の作品で、画面に表示されている題名とファイル名を見ておきましょう。&quot;
 <span class="ln" id="L91">91</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_39--entry">会話で読む</a><span class="ln" id="L92">92</span>    - Pura.say:
 <span class="ln" id="L93">93</span>        styles: [pura]
 <span class="ln" id="L94">94</span>        anchor: entry
 <span class="ln" id="L95">95</span>        point: editor.fileMenu
-<span class="ln" id="L96">96</span>        text: 「ファイル」→「作品の設定」→「作品のプロパティ」で、作品タイトル・作品概要・作者名（作品を作った人として記録される名前）・保存用の名前を入れよう。作者名と連絡先はSB3を受け取った人にも見えるから、本名やメールではなくニックネームにしてね。
+<span class="ln" id="L96">96</span>        text: &quot;「ファイル」→「作品の設定」→「作品のプロパティ」で、作品タイトル・作品概要・作者名（作品を作った人として記録される名前）・保存用の名前を入れてください。作者名と連絡先はSB3を受け取った人にも見えますから、本名やメールではなくニックネームにしてくださいね。&quot;
 <span class="ln" id="L97">97</span>        figure:
 <span class="ln" id="L98">98</span>          asset: result_chapter_39_entry
 <span class="ln" id="L99">99</span>          alt: &quot;上はファイルメニューの「作品の設定」の中の「作品のプロパティ」、下は入力の画面。作品タイトルに「星集め 第2版」、保存用の名前に「hoshi-v2」と入っている。&quot;
@@ -102,7 +102,7 @@
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_39--try">会話で読む</a><span class="ln" id="L102">102</span>    - Moko.say:
 <span class="ln" id="L103">103</span>        styles: [moko]
 <span class="ln" id="L104">104</span>        anchor: try
-<span class="ln" id="L105">105</span>        text: 表示名「星集め 第2版」と、保存用の名前を1組考えてみるね。作者名は『世界一のモコ』にしておこうかな。
+<span class="ln" id="L105">105</span>        text: &quot;表示名は「星集め 第2版」っと。保存用の名前は何がいいかな、1組で考えてみるね。作者名は『世界一のモコ』にしとこう。&quot;
 <span class="ln" id="L106">106</span>        waitFor: advance
 </div><span class="ln" id="L107">107</span>    - goto: more
 <span class="ln" id="L108">108</span><span id="scene-more"></span>  more:
@@ -115,13 +115,13 @@
 <div class="action" id="check"><a class="say" href="../index.html#chapter_39--check">会話で読む</a><span class="ln" id="L115">115</span>    - Pura.say:
 <span class="ln" id="L116">116</span>        styles: [pura]
 <span class="ln" id="L117">117</span>        anchor: check
-<span class="ln" id="L118">118</span>        text: 例えば「星集め 第2版」と「star-catch-v2」だよ。こうしておくと、配る相手が作品や作者を見分けやすくなるんだ。
+<span class="ln" id="L118">118</span>        text: &quot;すてきな作者名ですね。例えば「星集め 第2版」と「star-catch-v2」はいかがですか。こうしておくと、配る相手が作品や作者を見分けやすくなりますよ。&quot;
 <span class="ln" id="L119">119</span>        waitFor: advance
 </div><span class="ln" id="L120">120</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_39--review">会話で読む</a><span class="ln" id="L121">121</span>    - Moko.say:
 <span class="ln" id="L122">122</span>        styles: [moko]
 <span class="ln" id="L123">123</span>        anchor: review
-<span class="ln" id="L124">124</span>        text: 表示する題名と保存名は別なんだね。配る作品に個人情報を入れないようにするよ。
+<span class="ln" id="L124">124</span>        text: &quot;見せる題名と保存用の名前は、別々につけていいんだ。それと、配る作品に個人情報は入れない。ここは気をつけるよ。&quot;
 <span class="ln" id="L125">125</span>        waitFor: advance
 </div><span class="ln" id="L126">126</span>bubbleStyles:
 <span class="ln" id="L127">127</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
