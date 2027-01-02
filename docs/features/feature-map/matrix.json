@@ -1,20 +1,20 @@
 {
   "summary": {
-    "sections": 190,
+    "sections": 197,
     "introduction": 76,
     "specialists": 17,
     "specialistUnits": 164,
     "introLinked": 168,
     "legacyUnits": 0,
     "packages": 43,
-    "integrations": 30,
+    "integrations": 31,
     "addons": 81,
     "extensions": 57,
-    "images": 215,
+    "images": 221,
     "currentImages": 20,
     "comparedImages": 0,
     "externalImages": 1,
-    "reviewImages": 194,
+    "reviewImages": 200,
     "unknownImages": 0,
     "build": {
       "app": "4.0.135",
@@ -33,6 +33,14 @@
       "実装候補なし screen/#chat-rooms",
       "節への直接参照なし screen/#chat-rooms",
       "実装候補なし screen/#chat-safety",
+      "節への直接参照なし screen/#co-creation",
+      "実装候補なし screen/#co-creation-start",
+      "節への直接参照なし screen/#co-creation-start",
+      "節への直接参照なし screen/#co-creation-connect",
+      "節への直接参照なし screen/#co-creation-owners",
+      "節への直接参照なし screen/#co-creation-more",
+      "節への直接参照なし screen/#co-creation-end",
+      "節への直接参照なし screen/#co-creation-trouble",
       "実装候補なし sprites/#recursion",
       "節への直接参照なし sprites/#recursion",
       "実装候補なし sprites/#array-functions",
@@ -55,11 +63,10 @@
       "節未対応 turbowarp-http-server",
       "要分類 turbowarp-http-server ./*",
       "節未対応 turbowarp-plus-editor-chat",
-      "節未対応 turbowarp-plus-editor-co-creation",
       "固定版と公開版の差分を確認"
     ]
   },
-  "sourcesDigest": "5762a150aa7c0985caff7670e78bfe94000571e568251d0e7155ea3807b06a23",
+  "sourcesDigest": "7bb53198483f26d1e56af2f308bae9414ffe8b5c87624a45f0c2af97cbdd14a1",
   "editorRevision": "fda0e5b58b60ed527a339f8d07e8bcd328939d83",
   "publishedRevision": "f4b68d3a785114df66beab7f5541a7dbbb9e6dd8",
   "specialistRevisions": [
@@ -833,7 +840,14 @@
       "revision": "556dbfe64ba98c4541dfa51f4ba997b8aa4f54ef",
       "version": "0.3.1",
       "listedInBuild": true,
-      "sections": [],
+      "sections": [
+        "screen/#co-creation",
+        "screen/#co-creation-connect",
+        "screen/#co-creation-owners",
+        "screen/#co-creation-more",
+        "screen/#co-creation-end",
+        "screen/#co-creation-trouble"
+      ],
       "imports": [
         "."
       ],
@@ -3178,6 +3192,128 @@
         "intro/chapter_52_2"
       ],
       "evidence": [],
+      "connections": []
+    },
+    {
+      "key": "screen/#co-creation",
+      "ja": "2.15 友だちといっしょに作る",
+      "en": "2.15 Make a project together with friends",
+      "images": [],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-co-creation",
+          "tests": [
+            "test/browser/home.test.ts"
+          ]
+        }
+      ],
+      "connections": [
+        "createCoCreationHome"
+      ]
+    },
+    {
+      "key": "screen/#co-creation-start",
+      "ja": "始める前に準備する",
+      "en": "Get ready",
+      "images": [],
+      "lessons": [],
+      "evidence": [],
+      "connections": []
+    },
+    {
+      "key": "screen/#co-creation-connect",
+      "ja": "QRコードを見せ合ってつなぐ",
+      "en": "Connect by showing QR codes",
+      "images": [
+        "co-start.png",
+        "co-ways.png",
+        "en/co-start.png",
+        "en/co-ways.png"
+      ],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-co-creation",
+          "tests": [
+            "test/browser/face.test.ts",
+            "test/browser/rear.test.ts",
+            "test/browser/join.test.ts",
+            "test/browser/pairing.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "screen/#co-creation-owners",
+      "ja": "担当を決めて作る",
+      "en": "Decide who edits what",
+      "images": [
+        "co-owners.png",
+        "en/co-owners.png"
+      ],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-co-creation",
+          "tests": [
+            "test/browser/owners.test.ts",
+            "test/unit/owner-panel.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "screen/#co-creation-more",
+      "ja": "3人以上で作る",
+      "en": "Work with three or more people",
+      "images": [],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-co-creation",
+          "tests": [
+            "test/browser/home.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "screen/#co-creation-end",
+      "ja": "終える・接続が切れたとき",
+      "en": "Finish, or reconnect",
+      "images": [],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-co-creation",
+          "tests": [
+            "test/browser/home.test.ts"
+          ]
+        }
+      ],
+      "connections": []
+    },
+    {
+      "key": "screen/#co-creation-trouble",
+      "ja": "つながらないとき",
+      "en": "If you cannot connect",
+      "images": [],
+      "lessons": [],
+      "evidence": [
+        {
+          "package": "turbowarp-plus-editor-co-creation",
+          "tests": [
+            "test/browser/face.test.ts",
+            "test/browser/rear.test.ts",
+            "test/browser/join.test.ts",
+            "test/browser/pairing.test.ts"
+          ]
+        }
+      ],
       "connections": []
     },
     {
@@ -8713,6 +8849,24 @@
       "status": "review"
     },
     {
+      "file": "co-owners.png",
+      "sha256": "d7b9645ea5a22c4f159516057a043473758cf019c4e556207d23f08f9aac0270",
+      "revision": "8667a6a62b33a54340f1ac6e7b551ba0a8817213",
+      "status": "review"
+    },
+    {
+      "file": "co-start.png",
+      "sha256": "050ba4c0794fee50226b498f3d1d40cff0af10fe321a0d5e5710f01625fbc53d",
+      "revision": "8667a6a62b33a54340f1ac6e7b551ba0a8817213",
+      "status": "review"
+    },
+    {
+      "file": "co-ways.png",
+      "sha256": "d93ef98979859932b5b38d9a5b3635826041d3e3b791ef0804c3c26b60191aa8",
+      "revision": "8667a6a62b33a54340f1ac6e7b551ba0a8817213",
+      "status": "review"
+    },
+    {
       "file": "code-menu.png",
       "sha256": "abf4abf872820d3741be2b78d7c5637c2debc22520a394aed668ad01af9470ec",
       "revision": "29ea6b05ae04d07e9a4cab2128eeba11d3cd7044",
@@ -8962,6 +9116,24 @@
       "file": "en/choices.png",
       "sha256": "c59cfe84f137f2f776f41bcc8d989f3caa8e86cc16970684a4e7c3e9032aca16",
       "revision": "617787a3a9981d9adf5e55ff06315451c35553ca",
+      "status": "review"
+    },
+    {
+      "file": "en/co-owners.png",
+      "sha256": "cdf1473d72ba3f8b693f3dd16ef9d963b2ac3a4836a71cbfb6291f45252e6f5f",
+      "revision": "8667a6a62b33a54340f1ac6e7b551ba0a8817213",
+      "status": "review"
+    },
+    {
+      "file": "en/co-start.png",
+      "sha256": "8166d88676526fa9d32ead69e78c8a6e0a2e5da0bc88b25d42a746672f89d46c",
+      "revision": "8667a6a62b33a54340f1ac6e7b551ba0a8817213",
+      "status": "review"
+    },
+    {
+      "file": "en/co-ways.png",
+      "sha256": "150703730530c38c61dd2eede12d0abcdc812e480253f65e46c8540ceb3ac785",
+      "revision": "8667a6a62b33a54340f1ac6e7b551ba0a8817213",
       "status": "review"
     },
     {
