@@ -11,7 +11,7 @@ import {createHash} from 'node:crypto';
 import {unzipSync, strFromU8} from 'fflate';
 import {readCourse, lessonManifest, sectionIds, combineCourse} from '../scripts/lesson-dsl.ts';
 import {isolatePractice, lessonWorkspace} from '../scripts/build-dsl-lessons.ts';
-import {staleAppVersionLabels, withAppVersion} from '../scripts/app-version-labels.ts';
+import {staleAppVersionLabels, withAppVersion} from '@kubohiroya/turbowarp-plus-guides-template/src/app-version-labels.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const {course, lessons} = await readCourse(root);
 // Omit Space to inherit play/pause from the App. A null binding disables the shortcut.
