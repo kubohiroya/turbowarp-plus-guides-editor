@@ -62,15 +62,16 @@ try{
     await page.goto(url.href,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(ask=>(window.vm?.runtime.targets.length>1&&document.querySelector('.blocklyBlockCanvas'))||document.body?.innerText.includes(ask),t('この作品は機能拡張を使います'),{timeout:180000});await page.waitForTimeout(2500);
    }
-   const shots=[f.steps].flat(),parts=[];
+   const shots=[f.steps].flat(),parts=[],done=[];
    for(const step of shots){
-    const s=await step(page);if(s.page)page=s.page;await page.waitForTimeout(s.wait??500); // 新しいタブで開いたら、以後はそのタブを写す。
+    const s=await step(page);if(s.done)done.push(s.done);if(s.page)page=s.page;await page.waitForTimeout(s.wait??500); // 新しいタブで開いたら、以後はそのタブを写す。
     const clip=await around(s.clip,s.pad??0),marks=await Promise.all((s.marks??[]).map(m=>around(m)));
     const r=await page.evaluate(screen,{clip,marks});if(process.env.FIGURE_CHECK)await page.screenshot({path:process.env.FIGURE_CHECK+'/'+id+'-'+anchor+'-'+parts.length+'.png',clip});
     if(r.skipped.length)console.log('  写せない部品:',[...new Set(r.skipped)].join(' / '));
     const solid=x=>x.replace(/\s/g,''),plain=solid(r.svg.replace(/<[^>]*>/g,''));for(const x of s.text??[])assert.ok(plain.includes(solid(t(x))),`${id} ${anchor}: 「${t(x)}」がない`);
     parts.push({...r,label:s.label&&t(s.label)});
    }
+   for(const s of done)await s();
    let y=0,body='';const w=Math.ceil(Math.max(...parts.map(p=>p.width))+8);
    for(const p of parts){y+=4;if(p.label){body+=`<text x="6" y="${y+16}" font-family="sans-serif" font-size="16" font-weight="bold" fill="#24384a">${esc(p.label)}</text>`;y+=24}
     body+=p.svg.replace(/^<svg xmlns="[^"]*" /,`<svg x="4" y="${y}" `);y+=p.height+4}
