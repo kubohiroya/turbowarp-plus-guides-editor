@@ -1,6 +1,6 @@
 {
   "summary": {
-    "sections": 184,
+    "sections": 190,
     "introduction": 75,
     "specialists": 17,
     "specialistUnits": 164,
@@ -10,11 +10,11 @@
     "integrations": 30,
     "addons": 81,
     "extensions": 57,
-    "images": 209,
+    "images": 215,
     "currentImages": 20,
     "comparedImages": 0,
     "externalImages": 1,
-    "reviewImages": 188,
+    "reviewImages": 194,
     "unknownImages": 0,
     "build": {
       "app": "4.0.135",
@@ -25,6 +25,18 @@
       "節への直接参照なし open/#no-blocks",
       "節への直接参照なし screen/#problems",
       "節への直接参照なし screen/#server-program",
+      "実装候補なし screen/#chat",
+      "節への直接参照なし screen/#chat",
+      "実装候補なし screen/#chat-create",
+      "節への直接参照なし screen/#chat-create",
+      "実装候補なし screen/#chat-join",
+      "節への直接参照なし screen/#chat-join",
+      "実装候補なし screen/#chat-place",
+      "節への直接参照なし screen/#chat-place",
+      "実装候補なし screen/#chat-rooms",
+      "節への直接参照なし screen/#chat-rooms",
+      "実装候補なし screen/#chat-safety",
+      "節への直接参照なし screen/#chat-safety",
       "実装候補なし sprites/#recursion",
       "節への直接参照なし sprites/#recursion",
       "実装候補なし sprites/#array-functions",
@@ -3100,6 +3112,68 @@
           ]
         }
       ],
+      "connections": []
+    },
+    {
+      "key": "screen/#chat",
+      "ja": "2.14 離れた仲間とチャットで話す",
+      "en": "2.14 Chat with people in other places",
+      "images": [],
+      "lessons": [],
+      "evidence": [],
+      "connections": []
+    },
+    {
+      "key": "screen/#chat-create",
+      "ja": "部屋を作って招待する",
+      "en": "Create a room and invite people",
+      "images": [
+        "chat-knock.png",
+        "chat-start.png",
+        "en/chat-knock.png",
+        "en/chat-start.png"
+      ],
+      "lessons": [],
+      "evidence": [],
+      "connections": []
+    },
+    {
+      "key": "screen/#chat-join",
+      "ja": "招待されて参加する",
+      "en": "Join with an invitation",
+      "images": [],
+      "lessons": [],
+      "evidence": [],
+      "connections": []
+    },
+    {
+      "key": "screen/#chat-place",
+      "ja": "見てほしい場所を伝える",
+      "en": "Point to a place in the project",
+      "images": [
+        "chat-room.png",
+        "en/chat-room.png"
+      ],
+      "lessons": [],
+      "evidence": [],
+      "connections": []
+    },
+    {
+      "key": "screen/#chat-rooms",
+      "ja": "部屋を切り替える",
+      "en": "Switch between rooms",
+      "images": [],
+      "lessons": [],
+      "evidence": [],
+      "connections": []
+    },
+    {
+      "key": "screen/#chat-safety",
+      "ja": "会話の保存と、安全な使い方",
+      "en": "What is kept, and how to stay safe",
+      "images": [],
+      "lessons": [],
+      "evidence": [],
       "connections": []
     },
     {
@@ -8601,6 +8675,24 @@
       "status": "matched"
     },
     {
+      "file": "chat-knock.png",
+      "sha256": "d852aa4da2c39ef69e0a4f12da18fb574db03170c4448e1e20f32b6b5eeb5c2d",
+      "revision": "91b36d348545f9e0a87044398af271ab2f7af86c",
+      "status": "review"
+    },
+    {
+      "file": "chat-room.png",
+      "sha256": "0e5fee388a510b17f932cdfb400e15f19a29e7120aeb82d4d9fecddb83550f77",
+      "revision": "91b36d348545f9e0a87044398af271ab2f7af86c",
+      "status": "review"
+    },
+    {
+      "file": "chat-start.png",
+      "sha256": "2ac123d87cf1ec9e8fc68b6c165251ce15e9242b9a77b8fd43e519e9b69c4afe",
+      "revision": "91b36d348545f9e0a87044398af271ab2f7af86c",
+      "status": "review"
+    },
+    {
       "file": "choices.png",
       "sha256": "e29ea376be2d21f338d277485140bac130c40c31329577bc378adaaea8a0b054",
       "revision": "617787a3a9981d9adf5e55ff06315451c35553ca",
@@ -8833,6 +8925,24 @@
       "sha256": "fcb7693bc0ea7284012ae0a0dc2f712c16c8dcaf0e9902b76d625267c7d964c8",
       "revision": "f4b68d3a785114df66beab7f5541a7dbbb9e6dd8",
       "status": "matched"
+    },
+    {
+      "file": "en/chat-knock.png",
+      "sha256": "3d1fd8a2328cc2e8961bbfbfa4331f75a0ca7062a18b09bfe6ff3d0acb3ffce7",
+      "revision": "91b36d348545f9e0a87044398af271ab2f7af86c",
+      "status": "review"
+    },
+    {
+      "file": "en/chat-room.png",
+      "sha256": "1ed517ea236f40484f6045f1dd7bc84f1d0bc65d17015f7e911cd62867bc5eab",
+      "revision": "91b36d348545f9e0a87044398af271ab2f7af86c",
+      "status": "review"
+    },
+    {
+      "file": "en/chat-start.png",
+      "sha256": "5a317d725ce8de302df435e09490c46e5ab678e341a513d7c51d9d97b335e325",
+      "revision": "91b36d348545f9e0a87044398af271ab2f7af86c",
+      "status": "review"
     },
     {
       "file": "en/choices.png",

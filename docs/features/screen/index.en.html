@@ -54,6 +54,12 @@
 <li><a href="#panel-menu">2.11 Choose where panels appear</a></li>
 <li><a href="#problems">2.12 List the errors and warnings of a project</a></li>
 <li><a href="#server-program">2.13 Run the replies you made with blocks on a server</a></li>
+<li><a href="#chat">2.14 Chat with people in other places</a></li>
+<li class="subsection"><a href="#chat-create">Create a room and invite people</a></li>
+<li class="subsection"><a href="#chat-join">Join with an invitation</a></li>
+<li class="subsection"><a href="#chat-place">Point to a place in the project</a></li>
+<li class="subsection"><a href="#chat-rooms">Switch between rooms</a></li>
+<li class="subsection"><a href="#chat-safety">What is kept, and how to stay safe</a></li>
 </ol>
 </nav>
 
@@ -255,7 +261,7 @@
 <li>“<a href="../blocks/index.en.html#palette-groups">Block palette editor</a>”: makes your own palette.</li>
 <li>“<a href="../pair/index.en.html#start">Pair programming</a>”: swap roles and record the work. It needs a project folder under Git.</li>
 <li>“Make together with a friend”: two people in the same room connect their devices by showing each other QR codes, and make one project together.</li>
-<li>“Chat”: talk with people in other places, in a room they enter with an invitation link. The project itself is not shared.</li>
+<li>“<a href="#chat">Chat</a>”: talk with people in other places, in a room they enter with an invitation link. The project itself is not shared.</li>
 </ul>
 <p>Choose “Show in the drawer”, “Show in a tab” or “Show in a separate window”. To close the view, choose “Do not show”. A check mark shows the current place.</p>
 <p>When you close the tab of the sprite list, project folder, Git history or AI agents, the view returns to the left drawer. It also returns there when you reopen the editor.</p>
@@ -316,6 +322,45 @@
 <li><strong>Publishing again after a change</strong>: from GitHub, push the project and it is replaced. From your computer, convert with the same name and add <code>--update</code> to the end of the command.</li>
 <li><strong>Names</strong>: give each project its own name. With the same name, one project can replace another. Publishing from GitHub does not ask before it replaces one.</li>
 <li><strong>Applications that check a sign-in</strong>: publish the first time from your computer, passing the settings with <code>--secrets-file</code>.</li>
+</ul>
+</section>
+
+<section id="chat">
+<h2>2.14 Chat with people in other places</h2>
+<p>You can talk in text with people in other places while you make a project. No account is needed. The project itself is not shared, so each person opens their own copy. To take turns on one computer, use <a href="../pair/index.en.html">pair programming</a>.</p>
+<h3 id="chat-create">Create a room and invite people</h3>
+<ol>
+<li>Choose "Panels" → "Chat", and then where to show it, such as "Show in the drawer".</li>
+<li>Enter a nickname, not your real name, in "Name to show". You can also name the room.</li>
+<li>Choose "How the conversation is protected" and press "Create a room". You cannot change the protection of a room after you create it.</li>
+<li>Press "Copy invitation link" and send the link only to the people you work with.</li>
+<li>When a message such as “Sky” asks to join appears, check that you know the person and press "Let in". If you do not, press "Decline".</li>
+</ol>
+<figure class="guide-detail"><a href="../images/en/chat-start.png"><img src="../images/en/chat-start.png" width="420" height="798" alt="The first screen of the chat. Name to show is Sakura and the name of the room is Cat game. Encrypt (suggested by the operator) is chosen, above the Create a room button." loading="lazy"></a><figcaption>Before you create a room. Use the invitation link field only if you were sent a link.</figcaption></figure>
+<figure class="guide-detail"><a href="../images/en/chat-knock.png"><img src="../images/en/chat-knock.png" width="420" height="202" alt="The Cat game room. Beside “Sky” asks to join are the Let in and Decline buttons." loading="lazy"></a><figcaption>Someone asks to join. They cannot read the conversation until you press "Let in".</figcaption></figure>
+<h3 id="chat-join">Join with an invitation</h3>
+<ol>
+<li>Open the invitation link. In the desktop app, open "Chat" and paste the link into "Invitation link (if you were sent one)".</li>
+<li>Enter a name in "Name to show" and press "Ask to join".</li>
+<li>Wait until someone in the room presses "Let in".</li>
+</ol>
+<h3 id="chat-place">Point to a place in the project</h3>
+<ol>
+<li>Select a block in the code, a sprite or the Stage.</li>
+<li>Press "Show them the selected block" below the message field. The button names what you selected.</li>
+<li>Write a message and press "Send".</li>
+</ol>
+<p>When the other person presses the button with 📍, the same place opens in their project. If their project does not have that place, a message says so.</p>
+<figure class="guide-detail"><a href="../images/en/chat-room.png"><img src="../images/en/chat-room.png" width="420" height="798" alt="The conversation in the Cat game room. Your messages are on the right and the others' on the left. Below Can you look at this block? is a button with a pin for the block." loading="lazy"></a><figcaption>A message with the place of a block.</figcaption></figure>
+<h3 id="chat-rooms">Switch between rooms</h3>
+<p>Press "+ Add a room" to be in up to 10 rooms at once. Press a room's name at the top to switch. Numbers show the unread messages and the requests to join in the other rooms. A room holds up to 20 people. After you reload the page, a button such as "Return to Cat game" takes you back.</p>
+<h3 id="chat-safety">What is kept, and how to stay safe</h3>
+<ul>
+<li><strong>Where the conversation is kept</strong>: the relay server, which passes messages between you, keeps the latest 500 messages. They are erased when everyone leaves, or after 7 days without use. Write down anything you want to keep somewhere else.</li>
+<li><strong>Protection</strong>: with "Encrypt", only the members of the room can read the conversation. With "Do not encrypt", the operator of the relay server can read it too. The operator sees names, icons and when messages were sent either way.</li>
+<li><strong>Invitation link</strong>: it also holds what is needed to read an encrypted conversation. Do not post it where anyone can see it.</li>
+<li><strong>Name and icon</strong>: choose them with "Set name and icon". Do not use your real name, school, address, phone number or a photo that shows your face. People write their own names, so a name does not prove who someone is.</li>
+<li><strong>When you finish</strong>: press "Leave". Someone must let you in again to return. Always leave when you use a shared computer. The name and icon you set stay in the browser after you leave.</li>
 </ul>
 </section>
 <nav class="pager" aria-label="Previous and next pages">

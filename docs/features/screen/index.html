@@ -54,6 +54,12 @@
 <li><a href="#panel-menu">2.11 「パネル」メニューで表示する場所を選ぶ</a></li>
 <li><a href="#problems">2.12 作品のエラーと警告を一覧で見る</a></li>
 <li><a href="#server-program">2.13 ブロックで作った返事をサーバーで動かす</a></li>
+<li><a href="#chat">2.14 離れた仲間とチャットで話す</a></li>
+<li class="subsection"><a href="#chat-create">部屋を作って招待する</a></li>
+<li class="subsection"><a href="#chat-join">招待されて参加する</a></li>
+<li class="subsection"><a href="#chat-place">見てほしい場所を伝える</a></li>
+<li class="subsection"><a href="#chat-rooms">部屋を切り替える</a></li>
+<li class="subsection"><a href="#chat-safety">会話の保存と、安全な使い方</a></li>
 </ol>
 </nav>
 
@@ -255,7 +261,7 @@
 <li>「<a href="../blocks/#palette-groups">ブロックパレットエディタ</a>」：自分用の<a class="term" data-glossary href="../../glossary.html#term-palette" title="索引：パレット（ブロックパレット）">パレット</a>を作ります。</li>
 <li>「<a href="../pair/#start">ペアプログラミング</a>」：役割の交代や作業の記録をします。Gitで管理する作品フォルダを開いて使います。</li>
 <li>「友だちといっしょに作る」：同じ部屋にいる2人が、画面のQR<a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>を見せ合って端末をつなぎ、1つの作品をいっしょに作ります。</li>
-<li>「チャット」：離れた場所にいる人と、招待リンクで入る部屋で話します。作品は共有されません。</li>
+<li>「<a href="#chat">チャット</a>」：離れた場所にいる人と、招待リンクで入る部屋で話します。作品は共有されません。</li>
 </ul>
 <p>表示する場所は「引出しで表示」「タブで表示」「別ウィンドウで表示」から選びます。閉じるときは「表示しない」を選びます。いまの場所にはチェックが付きます。</p>
 <p><a class="term" data-glossary href="../../glossary.html#term-sprite-list" title="索引：スプライト一覧">スプライト一覧</a>、プロジェクトフォルダ、Git 履歴、AI エージェントをタブで開いたときは、タブを閉じると左の引出しに戻ります。エディターを開き直したときも、左の引出しに戻ります。</p>
@@ -316,6 +322,45 @@
 <li><strong>直して公開し直すとき</strong>：GitHubからの場合は、作品をプッシュすると置き換わります。パソコンからの場合は、同じ名前で変換し、コマンドの最後に <code>--update</code> を付けます。</li>
 <li><strong>名前の付け方</strong>：作品ごとに別の名前にします。同じ名前にすると、別の作品を置き換えてしまうことがあります。GitHubからの公開では、置き換える前の確認はありません。</li>
 <li><strong>ログインを確かめるアプリ</strong>：初回だけ、設定の値を <code>--secrets-file</code> で渡して、自分のパソコンから公開します。</li>
+</ul>
+</section>
+
+<section id="chat">
+<h2>2.14 離れた仲間とチャットで話す</h2>
+<p>離れた場所にいる仲間と、作品を作りながら文字で話せます。アカウントは要りません。作品そのものは共有されないので、それぞれが自分の作品を開いて使います。1台のパソコンで交代しながら作るときは、<a href="../pair/">ペアプログラミング</a>を使います。</p>
+<h3 id="chat-create">部屋を作って招待する</h3>
+<ol>
+<li>「パネル」→「チャット」から、「<a class="term" data-glossary href="../../glossary.html#term-stage-drawer" title="索引：引出し（実行画面）">引出し</a>で表示」などの表示する場所を選びます。</li>
+<li>「表示する名前」に、本名ではなくニックネームを入れます。「部屋の名前」も付けられます。</li>
+<li>「会話の守り方」を選び、「新しい部屋を作る」を押します。守り方は、部屋を作ったあとは変えられません。</li>
+<li>「招待リンクをコピー」を押し、いっしょに作る人だけにリンクを送ります。</li>
+<li>「「そら」さんが参加を申し込んでいます。」のように表示されたら、知っている人か確かめて「入れる」を押します。知らない人なら「断る」を押します。</li>
+</ol>
+<figure class="guide-detail"><a href="../images/chat-start.png"><img src="../images/chat-start.png" width="420" height="798" alt="チャットの最初の画面。表示する名前に「さくら」、部屋の名前に「ネコのゲーム」が入っている。会話の守り方は「暗号化する（管理者のおすすめ）」が選ばれ、「新しい部屋を作る」のボタンがある。" loading="lazy"></a><figcaption>部屋を作る前の画面。招待リンクの欄は、もらったときだけ使います。</figcaption></figure>
+<figure class="guide-detail"><a href="../images/chat-knock.png"><img src="../images/chat-knock.png" width="420" height="202" alt="「ネコのゲーム」の部屋。「「そら」さんが参加を申し込んでいます。」の横に「入れる」と「断る」のボタンがある。" loading="lazy"></a><figcaption>参加の申し込みが届いたところ。「入れる」を押すまで、相手は会話を読めません。</figcaption></figure>
+<h3 id="chat-join">招待されて参加する</h3>
+<ol>
+<li>招待リンクを開きます。デスクトップ<a class="term" data-glossary href="../../glossary.html#term-version" title="索引：版">版</a>を使うときは、「チャット」を開き、「招待リンク（もらったときだけ）」にリンクを貼り付けます。</li>
+<li>「表示する名前」を入れ、「参加を申し込む」を押します。</li>
+<li>部屋にいる人が「入れる」を押すまで待ちます。</li>
+</ol>
+<h3 id="chat-place">見てほしい場所を伝える</h3>
+<ol>
+<li><a class="term" data-glossary href="../../glossary.html#term-code" title="索引：コード">コード</a>の<a class="term" data-glossary href="../../glossary.html#term-block" title="索引：ブロック">ブロック</a>か、<a class="term" data-glossary href="../../glossary.html#term-sprite" title="索引：スプライト">スプライト</a>、<a class="term" data-glossary href="../../glossary.html#term-scratch-stage" title="索引：ステージ">ステージ</a>を選びます。</li>
+<li>入力欄の下の「選んだブロックを見てもらう」を押します。ボタンの名前は、選んだものに合わせて変わります。</li>
+<li><a class="term" data-glossary href="../../glossary.html#term-message" title="索引：メッセージ（送る・受け取る）">メッセージ</a>を書き、「送信」を押します。</li>
+</ol>
+<p>相手が 📍 の付いたボタンを押すと、相手の作品の同じ場所が開きます。相手の作品にその場所がなければ、見つからないことが表示されます。</p>
+<figure class="guide-detail"><a href="../images/chat-room.png"><img src="../images/chat-room.png" width="420" height="798" alt="「ネコのゲーム」の部屋の会話。自分のメッセージは右、相手のメッセージは左に並ぶ。「このブロックを見てくれる？」の下に、ブロックの場所を示す📍のボタンがある。" loading="lazy"></a><figcaption>ブロックの場所を付けて話しているところ。</figcaption></figure>
+<h3 id="chat-rooms">部屋を切り替える</h3>
+<p>「＋ 部屋を追加」を押すと、同時に10の部屋まで入れます。上に並ぶ部屋の名前を押すと切り替わり、ほかの部屋の未読と参加の申し込みは数で分かります。1つの部屋には20人まで入れます。ページを読み込み直したときは、「ネコのゲームに戻る」のようなボタンで部屋に戻ります。</p>
+<h3 id="chat-safety">会話の保存と、安全な使い方</h3>
+<ul>
+<li><strong>会話が残る場所</strong>：会話は、<a class="term" data-glossary href="../../glossary.html#term-message" title="索引：メッセージ（送る・受け取る）">メッセージ</a>を受け渡しする中継サーバーに、新しいものから500件まで残ります。全員が退出したとき、または7日間使わなかったときに消えます。残したいことは、別に書き留めます。</li>
+<li><strong>守り方</strong>：「暗号化する」を選ぶと、部屋の参加者だけが会話を読めます。「暗号化しない」では、中継サーバーの管理者も読めます。名前、アイコン、送った時刻は、どちらでも管理者に見えます。</li>
+<li><strong>招待リンク</strong>：暗号化した会話を読むための情報も入っています。だれでも見られる場所には書きません。</li>
+<li><strong>名前とアイコン</strong>：「名前とアイコンを設定」で決めます。本名、学校名、住所、電話番号や、顔が分かる写真は使いません。表示される名前は本人が付けたもので、本人だという証明ではありません。</li>
+<li><strong>使い終わったとき</strong>：「退出」を押します。戻るには、もう一度承認が必要です。みんなで使うパソコンでは、必ず退出します。設定した名前とアイコンは、退出してもブラウザーに残ります。</li>
 </ul>
 </section>
 <nav class="pager" aria-label="前後のページ">
