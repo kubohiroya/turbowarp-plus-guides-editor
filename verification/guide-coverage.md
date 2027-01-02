@@ -1,5 +1,11 @@
 # 機能ガイドと講座の検証記録
 
+## 作品フォルダと講座の動画の撮り直し（2027-01-02、公開版 762371c）
+
+- `demo-folder` と `demo-lesson` を日英で撮り直した。台本がなかったので、`scripts/guide-captures/demos.mjs` に残した。
+- `demo-folder`：初めの場面に前のパレットが写っていた。黒い枠は説明用の表示で、撮影中に `project.source.json` へ書いた値と同じものを見せている。
+- `demo-lesson`：公開中の第5単元を進める。英語版は英語の単元で撮り、「講座は日本語」という古い説明を消した。
+
 ## 前のパレットが写っていた図と動画の撮り直し（2027-01-02、公開版 762371c）
 
 - 操作動画15本を日英で撮り直した：`demo-palette`、`demo-hat`、`demo-tabs`、`demo-calls`、`demo-stage`、`demo-git`、`demo-diff`、`demo-form`、`demo-pair`、`free-layout-arrange`、`free-layout-copy`、`free-layout-hat`、`free-layout-reverse`、`free-layout-sources`、`free-layout-unlock`。台本のなかった11本は、`scripts/guide-captures/demos.mjs` と `free-layout.mjs` に残した。
@@ -9,7 +15,7 @@
 
 残る確認：
 
-- `demo-ext` はデスクトップ版だけの操作なので、前のパレットのまま。`demo-lesson` には、前の上端のボタンが写っている。
+- `demo-ext` はデスクトップ版だけの操作なので、前のパレットのまま。
 
 ## パレットの切り替え・追加画面の変更と、固定版の更新（2027-01-02、公開版）
 

@@ -3,8 +3,10 @@
 import fs from 'node:fs/promises';import {execFileSync} from 'node:child_process';
 /** 画面の一部（最初は 1200x800、3:2）を 25 fps、1080x720 の動画にする。カーソルと押した位置を描き足す。 */
 export async function film(p,dir,clip={x:0,y:0,width:1200,height:800}){await fs.rm(dir,{recursive:true,force:true});await fs.mkdir(dir,{recursive:true});let n=0,at={x:600,y:500};const list=[],W=1/25;
- await p.evaluate(()=>{const c=document.createElement('div');c.id='film-cursor';c.style.cssText='position:fixed;z-index:2147483647;left:0;top:0;pointer-events:none;width:0;height:0';c.popover='manual';
+ /** カーソルを置く。別のページへ移ったあとにも呼ぶ。 */
+ const arm=()=>p.evaluate(()=>{const c=document.createElement('div');c.id='film-cursor';c.style.cssText='position:fixed;z-index:2147483647;left:0;top:0;pointer-events:none;width:0;height:0';c.popover='manual';
   c.innerHTML='<svg width="26" height="34" style="position:absolute;left:0;top:0;overflow:visible"><circle r="16" fill="#ff4c4c" opacity="0"/><path d="M0 0V24L6 18.5L10 28L14 26.3L10 17H18Z" fill="#111" stroke="#fff" stroke-width="1.6"/></svg>';document.documentElement.append(c)});
+ await arm();
  const put=down=>p.evaluate(({at,down})=>{const c=document.getElementById('film-cursor');if(c.matches(':popover-open'))c.hidePopover();c.showPopover();Object.assign(c.style,{inset:'auto',left:at.x+'px',top:at.y+'px',margin:0,border:0,padding:0,overflow:'visible',background:'none'});c.querySelector('circle').setAttribute('opacity',down?.35:0)},{at,down});
  /** 別ウィンドウ w を、この画面に重ねて写す。w がなければ消す。 */
  const over=async(w,box)=>{const src=w&&'data:image/png;base64,'+(await w.screenshot()).toString('base64');await p.evaluate(async({src,box})=>{let d=document.getElementById('film-window');if(!src)return d?.remove();
@@ -16,7 +18,7 @@ export async function film(p,dir,clip={x:0,y:0,width:1200,height:800}){await fs.
  const go=async(to,down=false)=>{const from=at;for(let i=1;i<=12;i++){const k=i/12,e=k*k*(3-2*k);at={x:from.x+(to.x-from.x)*e,y:from.y+(to.y-from.y)*e};await p.mouse.move(at.x,at.y);await frame(W*1.5,down)}};
  /** 押しているキーを、左下に表示する。空の文字で消す。 */
  const key=text=>p.evaluate(({text,clip})=>{let k=document.getElementById('film-key');k?.remove();if(!text)return;k=document.createElement('div');k.id='film-key';k.popover='manual';k.textContent=text;k.style.cssText=`position:fixed;inset:auto;left:${clip.x+clip.width*.08}px;top:${clip.y+clip.height*.86}px;margin:0;border:0;padding:10px 18px;border-radius:10px;background:#1f2a44;color:#fff;font:bold 22px system-ui,sans-serif;z-index:2147483646;pointer-events:none`;document.documentElement.append(k);k.showPopover()},{text,clip});
- return {hold:s=>frame(s),go,key,clock:setClock,
+ return {hold:s=>frame(s),go,key,arm,clock:setClock,
   /** 画面の座標を押す。 */
   async press(to,button='left'){await go(to);await frame(.2);await frame(.2,true);await p.mouse.click(to.x,to.y,{button})},
   async drag(from,to){await go(from);await frame(.2);await p.mouse.down();await go(to,true);await frame(.3,true);await p.mouse.up()},
