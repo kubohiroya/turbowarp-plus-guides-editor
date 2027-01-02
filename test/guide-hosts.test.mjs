@@ -13,15 +13,25 @@ const people = ['pura', 'moko'].map((name, i) => ({
     id: name, login: name, githubUserId: i + 1, name, email: name + '@example.invalid'
 }));
 
-test('host tests use the versions audited for the guide', () => {
+test('host tests use the pinned releases for the audited editor snapshot', () => {
     const json = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
     const {packages} = json('../data/guide-sources.json');
     const {devDependencies} = json('../package.json');
+    const lock = json('../package-lock.json');
+    // Keep the historical editor snapshot intact while testing the classroom releases.
+    const upgrades = {
+        auth: {audited: '0.5.6', installed: '0.5.8'},
+        workbench: {audited: '0.106.1', installed: '0.112.10'}
+    };
     for (const suffix of ['auth', 'pair-programming', 'workbench']) {
         const repo = 'turbowarp-plus-editor-' + suffix;
-        const expected = packages.find(p => p.repo === repo).version;
+        const audited = packages.find(p => p.repo === repo).version;
         const name = '@kubohiroya/' + repo;
+        const upgrade = upgrades[suffix];
+        if (upgrade) assert.equal(audited, upgrade.audited, name + ' snapshot');
+        const expected = upgrade?.installed ?? audited;
         assert.equal(devDependencies[name], expected, name);
+        assert.equal(lock.packages['node_modules/' + name].version, expected, name);
         assert.equal(json('../node_modules/' + name + '/package.json').version, expected, name);
     }
 });

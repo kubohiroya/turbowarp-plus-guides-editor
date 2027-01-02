@@ -28,7 +28,8 @@ npm run check:dsl
 - 認証とペア作業には配布パッケージを使い、Desktop の接続窓口、Web の認証サーバーの応答、作業フォルダと履歴保存先をメモリ上で再現します。確認するのは送信前の権限・送信者の選択や、接続先からの応答に対する処理です。Git 操作や GitHub への送信は行いません。
 - AI エージェントは React でメニューを生成し、ボタンの操作でどの URL やアプリ ID が渡されるかを記録します。新規タブを開く処理と Desktop アプリの起動処理はテスト用に置き換えます。
 - Node.js 26 の権限制限で、この検査にはリポジトリの読み取りだけを許可します。ネットワーク、子プロセス、ファイル書き込みを許可しません。依存パッケージの導入は検査の前に別途行います。
-- 固定入力を更新したら、`data/guide-sources.json` の auth、pair-programming、workbench の版を確認します。変更分だけ `npm install --save-dev --save-exact --ignore-scripts` に対象パッケージ名と版を指定して更新し、ロックファイルを含めて確認します。監査対象とインストールした版が違うと検査が失敗します。
+- `data/guide-sources.json` は監査時の Plus Editor の依存版を記録しています。授業機能の模擬テストでは auth（監査時 0.5.6、検証時 0.5.8）と workbench（監査時 0.106.1、検証時 0.112.10）を更新しました。pair-programming は監査時と同じ版です。検証時の版を package.json、ロックファイル、インストール先の3か所で照合します。
+- 固定入力を更新したら、上記の版と `test/guide-hosts.test.mjs` の `upgrades` を見直し、監査時と検証時の版が揃った項目を削除します。依存を変更する場合は `npm install --save-dev --save-exact --ignore-scripts` に対象パッケージ名と版を指定します。
 - [検証記録](https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/main/verification/guide-coverage.md)に模擬できる範囲と実環境で確認する範囲を分けて記載します。特に送信中の中断後は、GitHub が既に変更を受け取っている可能性があります。
 
 ## 固定入力を更新する
