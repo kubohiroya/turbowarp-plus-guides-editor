@@ -14,7 +14,7 @@
     "test:inspector": "node test/data-inspector.browser.mjs",
     "test:free-layout": "node test/free-layout.browser.mjs",
     "check:talk": "node scripts/check-talk-lessons.ts",
-    "preview": "node scripts/preview.mjs",
+    "preview": "pura-guides preview 8795 /features/",
     "build:locales": "node scripts/locales.mjs",
     "check:locales": "node scripts/check-locales.mjs",
     "build:dsl": "node scripts/build-dsl-lessons.ts",
@@ -39,7 +39,7 @@
   },
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "4.0.135",
-    "@kubohiroya/turbowarp-plus-guides-template": "0.14.0",
+    "@kubohiroya/turbowarp-plus-guides-template": "0.15.0",
     "fflate": "0.8.4",
     "yaml": "2.9.1"
   },
