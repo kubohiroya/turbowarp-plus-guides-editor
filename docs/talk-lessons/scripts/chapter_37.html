@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_37--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: 練習で大きく変えたい。でも元の星集めを残したいんだ。
+<span class="ln" id="L38">38</span>        text: &quot;練習で、どーんと大きく変えてみたい。でも、元の星集めも残したい。わがまま？&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_37--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 今の作品を更新したい？ 元の作品を残して試作を別に保存したい？
+<span class="ln" id="L43">43</span>        text: &quot;わがままではありませんよ、大切な考えです。今の作品を更新したいですか？ それとも、元の作品を残して試作を別に保存したいですか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_37--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: 元の星集めを残して、試作を別のファイルに保存したい。
+<span class="ln" id="L48">48</span>        text: &quot;元の星集めは残す。試作は別のファイル。これでいきたい！&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -59,105 +59,106 @@
 <span class="ln" id="L59">59</span>        styles: [pura]
 <span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        text:
-<span class="ln" id="L62">62</span>          - span: {text: &quot;今の保存先への保存&quot;, style: keyword}
-<span class="ln" id="L63">63</span>          - &quot;と、別の場所への&quot;
-<span class="ln" id="L64">64</span>          - span: {text: &quot;コピー保存&quot;, style: keyword}
-<span class="ln" id="L65">65</span>          - &quot;を選べるよ。&quot;
-<span class="ln" id="L66">66</span>        figure:
-<span class="ln" id="L67">67</span>          asset: figure_chapter_37
-<span class="ln" id="L68">68</span>          alt: &quot;保存とコピーを使い分ける：保存：今の保存先を更新 → コピー保存：別の保存先へ&quot;
-<span class="ln" id="L69">69</span>          caption: &quot;保存とコピーを使い分ける&quot;
-<span class="ln" id="L70">70</span>        waitFor: advance
-</div><div class="action" id="example"><a class="say" href="../index.html#chapter_37--example">会話で読む</a><span class="ln" id="L71">71</span>    - Pura.say:
-<span class="ln" id="L72">72</span>        styles: [pura]
-<span class="ln" id="L73">73</span>        anchor: example
-<span class="ln" id="L74">74</span>        point: editor.projectTitle
-<span class="ln" id="L75">75</span>        text: まだ保存していない変更があると、メニューバーの作品名やタブ名の後ろに「*」が付くよ。保存すると消えるから、保存したかどうかの目印になるんだ。保存のショートカット（Ctrl+S、Macでは⌘S）は、左端のパネルによって、作品全体の保存か、いま選んでいるタブのファイルだけの保存かが変わるよ。メニューの項目の横で確かめよう。
-<span class="ln" id="L76">76</span>        waitFor: advance
-</div><div class="action" id="how"><a class="say" href="../index.html#chapter_37--how">会話で読む</a><span class="ln" id="L77">77</span>    - Moko.say:
-<span class="ln" id="L78">78</span>        styles: [moko]
-<span class="ln" id="L79">79</span>        anchor: how
-<span class="ln" id="L80">80</span>        text: 元の作品を残しながら、試作用のコピーを保存するには？
-<span class="ln" id="L81">81</span>        waitFor: advance
-</div><span class="ln" id="L82">82</span>    - goto: practice
-<span class="ln" id="L83">83</span><span id="scene-practice"></span>  practice:
-<span class="ln" id="L84">84</span>    # 3 使い方
-<span class="ln" id="L85">85</span>    - stage: board
-<span class="ln" id="L86">86</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-<span class="ln" id="L87">87</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-<span class="ln" id="L88">88</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-<span class="ln" id="L89">89</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n3 &quot;, { variable: practice_title }] }] } } }
-<div class="action" id="prepare"><a class="say" href="../index.html#chapter_37--prepare">会話で読む</a><span class="ln" id="L90">90</span>    - Pura.say:
-<span class="ln" id="L91">91</span>        styles: [pura]
-<span class="ln" id="L92">92</span>        anchor: prepare
-<span class="ln" id="L93">93</span>        point: editor.fileMenu
-<span class="ln" id="L94">94</span>        text: ファイルメニューを開く前に、現在編集中の作品と保存先を確認しよう。
-<span class="ln" id="L95">95</span>        waitFor: advance
-</div><div class="action" id="entry"><a class="say" href="../index.html#chapter_37--entry">会話で読む</a><span class="ln" id="L96">96</span>    - Pura.say:
-<span class="ln" id="L97">97</span>        styles: [pura]
-<span class="ln" id="L98">98</span>        anchor: entry
-<span class="ln" id="L99">99</span>        point: editor.fileMenu
-<span class="ln" id="L100">100</span>        text: 元の版を残すなら、まず「プロジェクトのコピーを保存…」を選ぼう。この操作では元の作品は上書きされないよ。試作用のコピーで作業するときは、保存した後に「保存したコピーを開く」を選んでね。SB3をダウンロードしたときは、そのファイルをPlus Editorにドラッグしよう。
-<span class="ln" id="L101">101</span>        figure:
-<span class="ln" id="L102">102</span>          asset: result_chapter_37_entry
-<span class="ln" id="L103">103</span>          alt: &quot;上はファイルメニューの「プロジェクトのコピーを保存…」、下は名前と保存先を選ぶ画面。名前に「星集め 試作」と入っている。&quot;
-<span class="ln" id="L104">104</span>          caption: &quot;「プロジェクトのコピーを保存…」を開いた画面：名前と保存先を決める&quot;
-<span class="ln" id="L105">105</span>        waitFor: advance
-</div><div class="action" id="try"><a class="say" href="../index.html#chapter_37--try">会話で読む</a><span class="ln" id="L106">106</span>    - Moko.say:
-<span class="ln" id="L107">107</span>        styles: [moko]
-<span class="ln" id="L108">108</span>        anchor: try
-<span class="ln" id="L109">109</span>        text: 試作版を別のファイルに残す操作を探してみるね。メニューを見終わったら、閉じて講座に戻る。
-<span class="ln" id="L110">110</span>        waitFor: advance
-</div><span class="ln" id="L111">111</span>    - goto: more
-<span class="ln" id="L112">112</span><span id="scene-more"></span>  more:
-<span class="ln" id="L113">113</span>    # 4 補足
-<span class="ln" id="L114">114</span>    - stage: board
-<span class="ln" id="L115">115</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-<span class="ln" id="L116">116</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-<span class="ln" id="L117">117</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-<span class="ln" id="L118">118</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
-<div class="action" id="check"><a class="say" href="../index.html#chapter_37--check">会話で読む</a><span class="ln" id="L119">119</span>    - Pura.say:
-<span class="ln" id="L120">120</span>        styles: [pura]
-<span class="ln" id="L121">121</span>        anchor: check
-<span class="ln" id="L122">122</span>        text: コピー保存では保存先と名前を確かめて、元の作品と区別しよう。作品タイトル（人に見せるときの名前）の変更と保存先の改名は別の操作だよ。ブラウザーでは作品フォルダを改名できるけど、選んだ手元のフォルダ自身は改名できないよ。Desktop（パソコンに入れて使うエディター）は未保存の変更を保存してから改名し、GitHub（作品をネット上に保管・共有するサービス）は設定画面で自分で改名するんだ。詳しくは「保存」の機能ガイドを見てね。
-<span class="ln" id="L123">123</span>        waitFor: advance
-</div><span class="ln" id="L124">124</span>    - Moko.setSkin: MokoCelebrate
-<div class="action" id="review"><a class="say" href="../index.html#chapter_37--review">会話で読む</a><span class="ln" id="L125">125</span>    - Moko.say:
-<span class="ln" id="L126">126</span>        styles: [moko]
-<span class="ln" id="L127">127</span>        anchor: review
-<span class="ln" id="L128">128</span>        text: 「元のプロジェクトで続ける」なら元の作品、「保存したコピーを開く」なら試作用のコピーを編集するんだね。コピーで練習すれば、失敗しても本物は無事。スタントの人みたいだね。
-<span class="ln" id="L129">129</span>        waitFor: advance
-</div><span class="ln" id="L130">130</span>bubbleStyles:
-<span class="ln" id="L131">131</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
-<span class="ln" id="L132">132</span>  pura: { fillColor: '#cfe2ff' }
-<span class="ln" id="L133">133</span>  moko: { fillColor: '#d3f1c8' }
-<span class="ln" id="L134">134</span>textStyles:
-<span class="ln" id="L135">135</span>  # 上部の見出し。単元名と場面名は variables から表示します。
-<span class="ln" id="L136">136</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
-<span class="ln" id="L137">137</span>assets:
-<span class="ln" id="L138">138</span>  result_chapter_37_entry:
-<span class="ln" id="L139">139</span>    kind: image
-<span class="ln" id="L140">140</span>    file: figures/results/chapter_37-entry.svg
-<span class="ln" id="L141">141</span>    delivery: embedded
-<span class="ln" id="L142">142</span>  figure_chapter_37:
-<span class="ln" id="L143">143</span>    kind: image
-<span class="ln" id="L144">144</span>    file: figures/chapter-37.svg
-<span class="ln" id="L145">145</span>    delivery: embedded
-<span class="ln" id="L146">146</span>    loading: eager
-<span class="ln" id="L147">147</span>    retention: story
-<span class="ln" id="L148">148</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
-<span class="ln" id="L149">149</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
-<span class="ln" id="L150">150</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
-<span class="ln" id="L151">151</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-<span class="ln" id="L152">152</span>  board: { kind: backdrop, name: board }
-<span class="ln" id="L153">153</span>  Heading: { kind: costume, target: Heading, name: Heading }
-<span class="ln" id="L154">154</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
-<span class="ln" id="L155">155</span>cover: { backdrop: board }
-<span class="ln" id="L156">156</span>controls:
-<span class="ln" id="L157">157</span>  keymaps:
-<span class="ln" id="L158">158</span>    tutorial:
-<span class="ln" id="L159">159</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L160">160</span>      ArrowRight: navigation.nextAction
-<span class="ln" id="L161">161</span>      ArrowUp: history.previousScene
-<span class="ln" id="L162">162</span>      ArrowDown: navigation.nextScene
+<span class="ln" id="L62">62</span>          - &quot;では、選び方をご案内します。&quot;
+<span class="ln" id="L63">63</span>          - span: {text: &quot;今の保存先への保存&quot;, style: keyword}
+<span class="ln" id="L64">64</span>          - &quot;と、別の場所への&quot;
+<span class="ln" id="L65">65</span>          - span: {text: &quot;コピー保存&quot;, style: keyword}
+<span class="ln" id="L66">66</span>          - &quot;を選べるんです。&quot;
+<span class="ln" id="L67">67</span>        figure:
+<span class="ln" id="L68">68</span>          asset: figure_chapter_37
+<span class="ln" id="L69">69</span>          alt: &quot;保存とコピーを使い分ける：保存：今の保存先を更新 → コピー保存：別の保存先へ&quot;
+<span class="ln" id="L70">70</span>          caption: &quot;保存とコピーを使い分ける&quot;
+<span class="ln" id="L71">71</span>        waitFor: advance
+</div><div class="action" id="example"><a class="say" href="../index.html#chapter_37--example">会話で読む</a><span class="ln" id="L72">72</span>    - Pura.say:
+<span class="ln" id="L73">73</span>        styles: [pura]
+<span class="ln" id="L74">74</span>        anchor: example
+<span class="ln" id="L75">75</span>        point: editor.projectTitle
+<span class="ln" id="L76">76</span>        text: &quot;まだ保存していない変更があると、メニューバーの作品名やタブ名の後ろに「*」が付きます。保存すると消えるので、保存したかどうかの目印になります。保存のショートカット（Ctrl+S、Macでは⌘S）は、左端のパネルによって、作品全体の保存か、いま選んでいるタブのファイルだけの保存かが変わります。メニューの項目の横で確かめてください。&quot;
+<span class="ln" id="L77">77</span>        waitFor: advance
+</div><div class="action" id="how"><a class="say" href="../index.html#chapter_37--how">会話で読む</a><span class="ln" id="L78">78</span>    - Moko.say:
+<span class="ln" id="L79">79</span>        styles: [moko]
+<span class="ln" id="L80">80</span>        anchor: how
+<span class="ln" id="L81">81</span>        text: &quot;「*」が付いてたら、まだ保存してないんだね。で、元の作品を残したまま、試作用のコピーを保存するには？&quot;
+<span class="ln" id="L82">82</span>        waitFor: advance
+</div><span class="ln" id="L83">83</span>    - goto: practice
+<span class="ln" id="L84">84</span><span id="scene-practice"></span>  practice:
+<span class="ln" id="L85">85</span>    # 3 使い方
+<span class="ln" id="L86">86</span>    - stage: board
+<span class="ln" id="L87">87</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+<span class="ln" id="L88">88</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+<span class="ln" id="L89">89</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+<span class="ln" id="L90">90</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n3 &quot;, { variable: practice_title }] }] } } }
+<div class="action" id="prepare"><a class="say" href="../index.html#chapter_37--prepare">会話で読む</a><span class="ln" id="L91">91</span>    - Pura.say:
+<span class="ln" id="L92">92</span>        styles: [pura]
+<span class="ln" id="L93">93</span>        anchor: prepare
+<span class="ln" id="L94">94</span>        point: editor.fileMenu
+<span class="ln" id="L95">95</span>        text: &quot;ファイルメニューを開く前に、現在編集中の作品と保存先を確認しておきましょう。&quot;
+<span class="ln" id="L96">96</span>        waitFor: advance
+</div><div class="action" id="entry"><a class="say" href="../index.html#chapter_37--entry">会話で読む</a><span class="ln" id="L97">97</span>    - Pura.say:
+<span class="ln" id="L98">98</span>        styles: [pura]
+<span class="ln" id="L99">99</span>        anchor: entry
+<span class="ln" id="L100">100</span>        point: editor.fileMenu
+<span class="ln" id="L101">101</span>        text: &quot;元の版を残すなら、まず「プロジェクトのコピーを保存…」を選んでください。この操作では元の作品は上書きされません。試作用のコピーで作業するときは、保存した後に「保存したコピーを開く」を選びます。SB3をダウンロードしたときは、そのファイルをPlus Editorにドラッグしてくださいね。&quot;
+<span class="ln" id="L102">102</span>        figure:
+<span class="ln" id="L103">103</span>          asset: result_chapter_37_entry
+<span class="ln" id="L104">104</span>          alt: &quot;上はファイルメニューの「プロジェクトのコピーを保存…」、下は名前と保存先を選ぶ画面。名前に「星集め 試作」と入っている。&quot;
+<span class="ln" id="L105">105</span>          caption: &quot;「プロジェクトのコピーを保存…」を開いた画面：名前と保存先を決める&quot;
+<span class="ln" id="L106">106</span>        waitFor: advance
+</div><div class="action" id="try"><a class="say" href="../index.html#chapter_37--try">会話で読む</a><span class="ln" id="L107">107</span>    - Moko.say:
+<span class="ln" id="L108">108</span>        styles: [moko]
+<span class="ln" id="L109">109</span>        anchor: try
+<span class="ln" id="L110">110</span>        text: &quot;試作を別のファイルに残すのは、どの項目かな……探してみるね。見終わったらメニューを閉じて、講座に戻ってくるよ。&quot;
+<span class="ln" id="L111">111</span>        waitFor: advance
+</div><span class="ln" id="L112">112</span>    - goto: more
+<span class="ln" id="L113">113</span><span id="scene-more"></span>  more:
+<span class="ln" id="L114">114</span>    # 4 補足
+<span class="ln" id="L115">115</span>    - stage: board
+<span class="ln" id="L116">116</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+<span class="ln" id="L117">117</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+<span class="ln" id="L118">118</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+<span class="ln" id="L119">119</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
+<div class="action" id="check"><a class="say" href="../index.html#chapter_37--check">会話で読む</a><span class="ln" id="L120">120</span>    - Pura.say:
+<span class="ln" id="L121">121</span>        styles: [pura]
+<span class="ln" id="L122">122</span>        anchor: check
+<span class="ln" id="L123">123</span>        text: &quot;コピー保存では保存先と名前を確かめて、元の作品と区別してください。作品タイトル（人に見せるときの名前）の変更と保存先の改名は別の操作です。ブラウザーでは作品フォルダを改名できますが、選んだ手元のフォルダ自身は改名できません。Desktop（パソコンに入れて使うエディター）は未保存の変更を保存してから改名し、GitHub（作品をネット上に保管・共有するサービス）は設定画面で自分で改名します。詳しくは「保存」の機能ガイドを見てくださいね。&quot;
+<span class="ln" id="L124">124</span>        waitFor: advance
+</div><span class="ln" id="L125">125</span>    - Moko.setSkin: MokoCelebrate
+<div class="action" id="review"><a class="say" href="../index.html#chapter_37--review">会話で読む</a><span class="ln" id="L126">126</span>    - Moko.say:
+<span class="ln" id="L127">127</span>        styles: [moko]
+<span class="ln" id="L128">128</span>        anchor: review
+<span class="ln" id="L129">129</span>        text: &quot;「元のプロジェクトで続ける」だと元の作品、「保存したコピーを開く」だと試作用のコピーをいじるんだね。コピーなら失敗しても、本物は無事。スタントの人みたい！&quot;
+<span class="ln" id="L130">130</span>        waitFor: advance
+</div><span class="ln" id="L131">131</span>bubbleStyles:
+<span class="ln" id="L132">132</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+<span class="ln" id="L133">133</span>  pura: { fillColor: '#cfe2ff' }
+<span class="ln" id="L134">134</span>  moko: { fillColor: '#d3f1c8' }
+<span class="ln" id="L135">135</span>textStyles:
+<span class="ln" id="L136">136</span>  # 上部の見出し。単元名と場面名は variables から表示します。
+<span class="ln" id="L137">137</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+<span class="ln" id="L138">138</span>assets:
+<span class="ln" id="L139">139</span>  result_chapter_37_entry:
+<span class="ln" id="L140">140</span>    kind: image
+<span class="ln" id="L141">141</span>    file: figures/results/chapter_37-entry.svg
+<span class="ln" id="L142">142</span>    delivery: embedded
+<span class="ln" id="L143">143</span>  figure_chapter_37:
+<span class="ln" id="L144">144</span>    kind: image
+<span class="ln" id="L145">145</span>    file: figures/chapter-37.svg
+<span class="ln" id="L146">146</span>    delivery: embedded
+<span class="ln" id="L147">147</span>    loading: eager
+<span class="ln" id="L148">148</span>    retention: story
+<span class="ln" id="L149">149</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+<span class="ln" id="L150">150</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+<span class="ln" id="L151">151</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+<span class="ln" id="L152">152</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+<span class="ln" id="L153">153</span>  board: { kind: backdrop, name: board }
+<span class="ln" id="L154">154</span>  Heading: { kind: costume, target: Heading, name: Heading }
+<span class="ln" id="L155">155</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+<span class="ln" id="L156">156</span>cover: { backdrop: board }
+<span class="ln" id="L157">157</span>controls:
+<span class="ln" id="L158">158</span>  keymaps:
+<span class="ln" id="L159">159</span>    tutorial:
+<span class="ln" id="L160">160</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L161">161</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L162">162</span>      ArrowUp: history.previousScene
+<span class="ln" id="L163">163</span>      ArrowDown: navigation.nextScene
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

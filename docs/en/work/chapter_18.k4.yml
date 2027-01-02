@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: There's so much other code that the script I'm reading gets lost in it.
+        text: There's way too much other code. The script I'm reading is buried.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: So you don't want to delete the other code, just see the part you're working on separately?
+        text: So you do not want to delete the other code, just see the part you are working on separately?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to keep the rest, and concentrate on the script I'm reading now.
+        text: Right, no deleting. I just want the one I'm reading, nice and big.
         waitFor: advance
     - goto: feature
   feature:
@@ -121,13 +121,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: You read the cluster you're interested in apart from the code around it. You can edit it right there, too.
+        text: You can read the cluster you are interested in apart from the code around it. You can edit it right there, too.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: What do I press to see just one script?
+        text: Nice! What do I press to see just one script?
         waitFor: advance
     - goto: practice
   practice:
@@ -164,14 +164,14 @@ scenes:
         anchor: prepare
         point:
           block: key
-        text: Find the G key script in "Function practice". You can't edit a script separately in "View by row (Z)" or "View by column (N)". Right-click an empty spot and choose "Code layout" → "Show actual positions".
+        text: Please find the G key script in "Function practice". You cannot edit a script separately in "View by row (Z)" or "View by column (N)". Right-click an empty spot and choose "Code layout" → "Show actual positions".
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: panel.code
-        text: Right-click a block and choose "Entire Script" → "Edit in Split Pane". Each part of a divided screen is called a pane.
+        text: Please right-click a block and choose "Entire Script" → "Edit in Split Pane". Each part of a divided screen is called a pane.
         figure:
           asset: result_chapter_18_entry
           alt: '"when g key pressed" is highlighted in the list on the left, and the pane on the right shows just that script, nice and big.'
@@ -183,7 +183,7 @@ scenes:
         anchor: try
         point:
           block: key
-        text: I'll right-click the "when g key pressed" cluster and open it in its own view. The list is on the left and just that script is on the right.
+        text: I right-click the "when g key pressed" cluster and open it in its own view. The list on the left, just that script on the right. Like one slice of cake on a plate.
         waitFor: advance
     - goto: more
   more:
@@ -225,7 +225,7 @@ scenes:
         styles:
           - moko
         anchor: review
-        text: So this view just narrows down what I'm editing, and doesn't remove the other scripts. I could use a focus mode myself.
+        text: So the rest of the cake, I mean the other scripts, is all still there. I could use a focus mode like this for homework.
         waitFor: advance
 bubbleStyles:
   pura:

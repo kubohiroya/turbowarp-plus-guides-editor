@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_02--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: Scratchで作った星集め、最初から作り直すの？星を一個ずつ描き直す覚悟はできてるけど……。
+<span class="ln" id="L38">38</span>        text: &quot;Scratchで作った星集め、最初から作り直すの？ 星を一個ずつ描き直すなんて、考えただけで眠くなる……。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_02--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 星集めの作品は、ScratchからSB3ファイルとして保存できているかな？
+<span class="ln" id="L43">43</span>        text: &quot;描き直さなくても大丈夫ですよ。星集めの作品は、ScratchからSB3ファイルとして保存できていますか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_02--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: SB3を保存したよ。そのファイルのコード（作品の動きを決める命令）や素材（絵や音）を引き継ぎたい。
+<span class="ln" id="L48">48</span>        text: &quot;SB3なら保存したよ。中のコード（作品の動きを決める命令）も素材（絵や音）も、まるごと持っていきたい。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -61,7 +61,7 @@
 <span class="ln" id="L61">61</span>        text:
 <span class="ln" id="L62">62</span>          - &quot;Scratchで保存した&quot;
 <span class="ln" id="L63">63</span>          - span: {text: &quot;SB3ファイル&quot;, style: keyword}
-<span class="ln" id="L64">64</span>          - &quot;を、TurboWarp Plusのエディターで開けるよ。&quot;
+<span class="ln" id="L64">64</span>          - &quot;は、TurboWarp Plusのエディターで開けます。ちなみにSB3は、コードや絵や音を一つに詰めた箱のようなもので、中のproject.jsonが……失礼、開き方に進みますね。&quot;
 <span class="ln" id="L65">65</span>        figure:
 <span class="ln" id="L66">66</span>          asset: figure_chapter_02
 <span class="ln" id="L67">67</span>          alt: &quot;Scratchの作品を開く：SB3ファイル：作品を保存 → ファイルメニュー：作品を開く → Editor：編集を続ける&quot;
@@ -71,12 +71,12 @@
 <span class="ln" id="L71">71</span>        styles: [pura]
 <span class="ln" id="L72">72</span>        anchor: example
 <span class="ln" id="L73">73</span>        point: editor.fileMenu
-<span class="ln" id="L74">74</span>        text: 新規作成、手元のSB3、SB3のURL、作品フォルダ（作品を複数のファイルに分けて入れたフォルダ）、どの入口もファイルメニューから選べるよ。
+<span class="ln" id="L74">74</span>        text: &quot;新規作成、手元のSB3、SB3のURL、作品フォルダ（作品を複数のファイルに分けて入れたフォルダ）、どの入口もファイルメニューから選べます。&quot;
 <span class="ln" id="L75">75</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_02--how">会話で読む</a><span class="ln" id="L76">76</span>    - Moko.say:
 <span class="ln" id="L77">77</span>        styles: [moko]
 <span class="ln" id="L78">78</span>        anchor: how
-<span class="ln" id="L79">79</span>        text: 保存したSB3は、どのメニューから開けばいい？
+<span class="ln" id="L79">79</span>        text: &quot;入口、いっぱいあるんだ。ぼくが保存したSB3は、どのメニューから開けばいい？&quot;
 <span class="ln" id="L80">80</span>        waitFor: advance
 </div><span class="ln" id="L81">81</span>    - goto: practice
 <span class="ln" id="L82">82</span><span id="scene-practice"></span>  practice:
@@ -90,13 +90,13 @@
 <span class="ln" id="L90">90</span>        styles: [pura]
 <span class="ln" id="L91">91</span>        anchor: prepare
 <span class="ln" id="L92">92</span>        point: editor.sourceTab
-<span class="ln" id="L93">93</span>        text: 今開いているこの作品には、プラとモコの会話を進める台本（会話の順番を書いた教材の部分）とブロックが入っているよ。ブロックは命令を表す部品で、組み合わせるとコードになるんだ。今開いている作品を保存して、開きたいSB3ファイルの場所を確かめておこう。
+<span class="ln" id="L93">93</span>        text: &quot;今開いているこの作品には、プラとモコの会話を進める台本（会話の順番を書いた教材の部分）とブロックが入っています。ブロックは命令を表す部品で、組み合わせるとコードになります。今開いている作品を保存して、開きたいSB3ファイルの場所を確かめておきましょう。&quot;
 <span class="ln" id="L94">94</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_02--entry">会話で読む</a><span class="ln" id="L95">95</span>    - Pura.say:
 <span class="ln" id="L96">96</span>        styles: [pura]
 <span class="ln" id="L97">97</span>        anchor: entry
 <span class="ln" id="L98">98</span>        point: editor.fileMenu
-<span class="ln" id="L99">99</span>        text: Scratchで保存したSB3を「ファイル」→「SB3ファイルを開く…」で開くよ。
+<span class="ln" id="L99">99</span>        text: &quot;Scratchで保存したSB3は、「ファイル」→「SB3ファイルを開く…」で開いてください。&quot;
 <span class="ln" id="L100">100</span>        figure:
 <span class="ln" id="L101">101</span>          asset: result_chapter_02_entry
 <span class="ln" id="L102">102</span>          alt: &quot;ファイルメニューが開き、「SB3ファイルを開く…」が赤い枠で囲まれている。&quot;
@@ -106,12 +106,12 @@
 <span class="ln" id="L106">106</span>        styles: [moko]
 <span class="ln" id="L107">107</span>        anchor: try
 <span class="ln" id="L108">108</span>        point: editor.fileMenu
-<span class="ln" id="L109">109</span>        text: ファイルメニューで「SB3ファイルを開く…」を探してみるね。実際に別の作品を開く前に、現在の作品を保存しておく。
+<span class="ln" id="L109">109</span>        text: &quot;ファイルメニューの「SB3ファイルを開く…」だね、探してみる。ほんとに別の作品を開く前に、今の作品を保存しとく。&quot;
 <span class="ln" id="L110">110</span>        waitFor: advance
 </div><div class="action" id="guide-off"><a class="say" href="../index.html#chapter_02--guide-off">会話で読む</a><span class="ln" id="L111">111</span>    - Pura.say:
 <span class="ln" id="L112">112</span>        styles: [pura]
 <span class="ln" id="L113">113</span>        anchor: guide-off
-<span class="ln" id="L114">114</span>        text: 作品を切り替えると、とびだすガイド（エディターの上に重ねて出る操作の案内）はいったんオフになるよ。
+<span class="ln" id="L114">114</span>        text: &quot;作品を切り替えると、とびだすガイド（エディターの上に重ねて出る操作の案内）はいったんオフになります。故障ではないので、ご安心くださいね。&quot;
 <span class="ln" id="L115">115</span>        waitFor: advance
 </div><span class="ln" id="L116">116</span>    - goto: more
 <span class="ln" id="L117">117</span><span id="scene-more"></span>  more:
@@ -124,13 +124,13 @@
 <div class="action" id="check"><a class="say" href="../index.html#chapter_02--check">会話で読む</a><span class="ln" id="L124">124</span>    - Pura.say:
 <span class="ln" id="L125">125</span>        styles: [pura]
 <span class="ln" id="L126">126</span>        anchor: check
-<span class="ln" id="L127">127</span>        text: 別の作品が新しいタブで開く操作なら、元のタブへ戻って作業を続けられるよ。
+<span class="ln" id="L127">127</span>        text: &quot;別の作品が新しいタブで開く操作なら、元のタブへ戻って作業を続けられますよ。&quot;
 <span class="ln" id="L128">128</span>        waitFor: advance
 </div><span class="ln" id="L129">129</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_02--review">会話で読む</a><span class="ln" id="L130">130</span>    - Moko.say:
 <span class="ln" id="L131">131</span>        styles: [moko]
 <span class="ln" id="L132">132</span>        anchor: review
-<span class="ln" id="L133">133</span>        text: 別の作品を開く前には、今の作品を保存しておくんだね。新しく開いた作品名も確認しよう。
+<span class="ln" id="L133">133</span>        text: &quot;別の作品を開く前に、今の作品を保存。それから、開いた作品の名前もちゃんと見る。星、描き直さなくてすんだ！&quot;
 <span class="ln" id="L134">134</span>        waitFor: advance
 </div><span class="ln" id="L135">135</span>bubbleStyles:
 <span class="ln" id="L136">136</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

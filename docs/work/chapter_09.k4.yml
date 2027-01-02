@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 機能拡張が増えたら、使いたい道具が埋もれちゃった。
+        text: "機能拡張をいっぱい足したら、使いたい道具が埋もれちゃった。全部のせラーメンみたい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 機能拡張を作品から外したい？ 使わないグループをパレットで隠したい？
+        text: "具が多いと、麺が見えませんね。機能拡張を作品から外したいですか？ それとも、使わないグループをパレットで隠したいですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: 作品の機能拡張は残して、パレットに出すグループだけ整理したい。
+        text: "外すのはやだ。作品の機能拡張はそのままで、パレットに出るグループだけすっきりさせたい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -61,17 +61,17 @@ scenes:
         text:
           - "編集する対象ごとに、パレットに表示する"
           - span: {text: "ブロックグループ", style: keyword}
-          - "を選べるよ。"
+          - "を選べます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 鍵の付いた「標準」のパレットは変えられないから、新しいパレットを作るよ。使うグループだけをドラッグして入れると、パレットがその場で入れ替わるんだ。
+        text: "鍵の付いた「標準」のパレットは変えられないので、新しいパレットを作ります。使うグループだけをドラッグして入れると、パレットがその場で入れ替わるんですよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: グループの表示を切り替える設定は、どこにあるの？
+        text: "グループを出したり隠したりする設定、どこにあるの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -85,13 +85,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: sprite.list
-        text: まず「関数練習」を選んで、ブロックパレットを開こう。
+        text: "まず「関数練習」を選んで、ブロックパレットを開いてください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: palette.menu
-        text: カテゴリの末尾の▼を押して、「編集」を選ぼう。パレットの上に「ブロックパレットを編集」が開くよ。
+        text: "カテゴリの末尾の▼を押して、「編集」を選びましょう。パレットの上に「ブロックパレットを編集」が開きます。"
         figure:
           asset: result_chapter_09_entry
           alt: "パレットの末尾の▼の下にメニューが開き、「編集」が赤い枠で囲まれている。"
@@ -100,7 +100,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: build
-        text: 「使用するグループ」のタブの右の「＋」で新しいパレットを作ろう。「使用可能なグループ」から、使うグループをドラッグして入れてね。
+        text: "「使用するグループ」のタブの右の「＋」で、新しいパレットを作ってください。「使用可能なグループ」から、使うグループをドラッグして入れましょう。"
         figure:
           asset: result_chapter_09_build
           alt: "「ブロックパレットを編集」の画面。左の「使用可能なグループ」、中央の「使用するグループ」、右の「ブロックパレット」が並び、中央の「＋」と、入れた三つのグループが赤い枠で囲まれている。"
@@ -110,7 +110,7 @@ scenes:
         styles: [moko]
         anchor: try
         point: palette.categories
-        text: 「完了」を押したら、入れたグループだけがパレットに並んだ！
+        text: "「完了」を押したら、ぼくが入れたグループだけになった！ すっきり！"
         figure:
           asset: result_chapter_09_try
           alt: "コードの上のパレットに「イベント」「動き」「制御」だけが並んでいる。"
@@ -128,7 +128,7 @@ scenes:
         styles: [pura]
         anchor: check
         point: palette.menu
-        text: 用意されたパレットに戻すには、▼の「ブロックパレットを切り替える」で「標準」を選ぼう。非表示にしても、作品に置いたブロックや追加済みの機能拡張は残るよ。
+        text: "用意されたパレットに戻すには、▼の「ブロックパレットを切り替える」で「標準」を選んでください。非表示にしても、作品に置いたブロックや追加済みの機能拡張は残るので、ご安心くださいね。"
         figure:
           asset: result_chapter_09_check
           alt: "▼のメニューの「ブロックパレットを切り替える」の横に「標準」と「パレット 6」が並び、「標準」が赤い枠で囲まれている。"
@@ -138,7 +138,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: グループを非表示にしても、すでに置いたブロックは消えないんだね。苦手な宿題も、こうやって隠せたらなあ。
+        text: "隠すだけだから、もう置いたブロックは消えないんだ。宿題もこうやって隠せたら……あ、宿題も消えないのか。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

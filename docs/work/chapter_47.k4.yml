@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 星以外に月も入れたい。でも動いている版は保ちたい。
+        text: "星のほかに、月も入れたいな。お団子も……は今度。でも、ちゃんと動いてる版はこわしたくない。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 今動く版を保ちながら、月を追加する案を試したいのかな？
+        text: "お月見にはまだ早いですものね。今動く版を保ちながら、月を追加する案を試したい、ということでしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: そう。何を確認できたら取り込めるかも、先に決めたい。
+        text: "そう。何ができてたら取り込んでいいかも、先に決めとこうかな。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,9 +59,9 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
-          - "Gitの"
+          - "それは名案です。Gitの"
           - span: {text: "ブランチ", style: keyword}
-          - "で別の変更を試して、取り込む条件を決められるよ。"
+          - "で別の変更を試して、取り込む条件を決められますよ。"
         figure:
           asset: figure_chapter_47
           alt: "Gitのブランチで別の変更を試す：基準の履歴 → ブランチ：別の変更を試す → 確認して取り込むか判断"
@@ -70,12 +70,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 別の変更を独立して試して、確認できたら取り込む、という計画にできるんだ。
+        text: "別の変更を独立して試し、確認できたら取り込む、という計画にできます。実はGitのブランチは、コミットを指す小さな印でして……はい、先へ進みますね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 元の版を残して月を追加するには、どうブランチを作るの？
+        text: "早口になってたよ。で、元の版を残して月を追加するには、どうやってブランチを作るの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -88,13 +88,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: Git管理された練習用コピーで、現在のブランチと未保存・未コミットの変更を確かめよう。
+        text: "失礼しました。Git管理された練習用コピーで、現在のブランチと、未保存・未コミットの変更を確かめてください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: drawer.projectFolder
-        text: Gitの作品フォルダを開くと、右上にブランチのボタン「main ▾」が出るよ。押して「新しいブランチ…」を選ぼう。名前には試す内容を短く書いてね。
+        text: "Gitの作品フォルダを開くと、右上にブランチのボタン「main ▾」が出ます。押して「新しいブランチ…」を選んでください。名前には、試す内容を短く書きましょう。"
         figure:
           asset: result_chapter_47_entry
           alt: "上は右上の「main ▾」から開いたメニューで「新しいブランチ…」が赤い枠で囲まれている。下は名前を入れる画面。"
@@ -103,7 +103,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 「月を追加」にはどんな完了条件を1つ書けば、あとで確認できる？
+        text: "名前は「月を追加」。これが完成したって後で確かめられるように、条件を1つ書くなら何がいい？"
         waitFor: advance
     - goto: more
   more:
@@ -116,13 +116,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: たとえば「星の出現を維持し、月を取ると得点が2増える」と書けるよ。未保存の編集や未コミットの変更があるとブランチを切り替えられないから、先に保存してコミットしておこう。
+        text: "たとえば「星の出現を維持し、月を取ると得点が2増える」と書けます。未保存の編集や未コミットの変更があるとブランチを切り替えられないので、先に保存してコミットしておきましょう。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 基準の版を残し、別のブランチで試して、取り込む前に条件を確かめるんだね。本流をこわさずに寄り道できる道。ぼくの帰り道みたい。
+        text: "本流はそのままで、別のブランチに寄り道。取り込む前に、条件をクリアしたか見る。ぼくの帰り道みたい。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

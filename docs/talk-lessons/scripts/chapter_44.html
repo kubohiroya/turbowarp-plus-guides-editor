@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_44--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: エディターとVS Codeで同じ説明文を直すとどうなる？フォルダの中身が勝手に変わったら、おばけかと思っちゃう。
+<span class="ln" id="L38">38</span>        text: &quot;エディターとVS Codeで、同じ説明文を直したらどうなるの？ フォルダの中身が勝手に変わったら、おばけかと思っちゃう。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_44--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: エディターにも未保存の変更がある状態で、外部のファイルを変更したのかな？
+<span class="ln" id="L43">43</span>        text: &quot;おばけではありませんから、ご安心ください。エディターにも未保存の変更がある状態で、外部のファイルを変更したのでしょうか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_44--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: そう。どちらの変更も失わないように、違いを見比べてから選びたい。
+<span class="ln" id="L48">48</span>        text: &quot;そう。どっちの変更も失くしたくないから、見比べてから選びたい。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -59,11 +59,11 @@
 <span class="ln" id="L59">59</span>        styles: [pura]
 <span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        text:
-<span class="ln" id="L62">62</span>          - &quot;作品フォルダのファイルと&quot;
+<span class="ln" id="L62">62</span>          - &quot;大切なことですね。作品フォルダのファイルと&quot;
 <span class="ln" id="L63">63</span>          - span: {text: &quot;外部の変更&quot;, style: keyword}
 <span class="ln" id="L64">64</span>          - &quot;を確かめて、編集内容の&quot;
 <span class="ln" id="L65">65</span>          - span: {text: &quot;衝突&quot;, style: keyword}
-<span class="ln" id="L66">66</span>          - &quot;にも対処できるよ。&quot;
+<span class="ln" id="L66">66</span>          - &quot;にも対処できますよ。&quot;
 <span class="ln" id="L67">67</span>        figure:
 <span class="ln" id="L68">68</span>          asset: figure_chapter_44
 <span class="ln" id="L69">69</span>          alt: &quot;作品フォルダの外部変更を確認する：Editor内の未保存の編集 → 外部で変更されたファイル → 比較して取り込む内容を選ぶ&quot;
@@ -72,12 +72,12 @@
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_44--example">会話で読む</a><span class="ln" id="L72">72</span>    - Pura.say:
 <span class="ln" id="L73">73</span>        styles: [pura]
 <span class="ln" id="L74">74</span>        anchor: example
-<span class="ln" id="L75">75</span>        text: 外でファイルが変わると、右下に「外部変更あり」が出るよ。未保存の編集があるときは自動では混ぜないんだ。「比較して選ぶ…」で見比べて、「編集を残す」か「編集を破棄してフォルダから読み込む」を選ぼう。
+<span class="ln" id="L75">75</span>        text: &quot;外でファイルが変わると、右下に「外部変更あり」が出ます。未保存の編集があるときは、自動では混ぜません。「比較して選ぶ…」で見比べて、「編集を残す」か「編集を破棄してフォルダから読み込む」を選んでください。&quot;
 <span class="ln" id="L76">76</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_44--how">会話で読む</a><span class="ln" id="L77">77</span>    - Moko.say:
 <span class="ln" id="L78">78</span>        styles: [moko]
 <span class="ln" id="L79">79</span>        anchor: how
-<span class="ln" id="L80">80</span>        text: 別のツールでファイルを編集したら、エディターではどこで分かるの？
+<span class="ln" id="L80">80</span>        text: &quot;勝手に混ぜないでくれるんだ。別のツールで編集したとき、エディターのどこを見れば気づける？&quot;
 <span class="ln" id="L81">81</span>        waitFor: advance
 </div><span class="ln" id="L82">82</span>    - goto: practice
 <span class="ln" id="L83">83</span><span id="scene-practice"></span>  practice:
@@ -91,18 +91,18 @@
 <span class="ln" id="L91">91</span>        styles: [pura]
 <span class="ln" id="L92">92</span>        anchor: prepare
 <span class="ln" id="L93">93</span>        point: editor.fileMenu
-<span class="ln" id="L94">94</span>        text: 練習用の作品フォルダを開いて、まず保存しよう。ファイルタブの「VSCodeで編集」を使うときは、VS Codeで保存した後に「終了して取り込む」を押し、タブで内容を確かめてから「ファイルを保存」だよ。
+<span class="ln" id="L94">94</span>        text: &quot;練習用の作品フォルダを開いて、まず保存してください。ファイルタブの「VSCodeで編集」を使うときは、VS Codeで保存した後に「終了して取り込む」を押し、タブで内容を確かめてから「ファイルを保存」です。&quot;
 <span class="ln" id="L95">95</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_44--entry">会話で読む</a><span class="ln" id="L96">96</span>    - Pura.say:
 <span class="ln" id="L97">97</span>        styles: [pura]
 <span class="ln" id="L98">98</span>        anchor: entry
 <span class="ln" id="L99">99</span>        point: drawer.projectFolder
-<span class="ln" id="L100">100</span>        text: 左上の「プロジェクトフォルダ」ボタンで、作品フォルダのパネルを開こう。ファイル名の後ろの「*」は、エディターでの編集をまだ保存していない印で、保存すると消えるよ。外で変わったときは、右下に「外部変更あり」が出るんだ。スプライトや素材まで変わったときは「作品全体を再読み込み」を押そう。
+<span class="ln" id="L100">100</span>        text: &quot;左上の「プロジェクトフォルダ」ボタンで、作品フォルダのパネルを開いてください。ファイル名の後ろの「*」は、エディターでの編集をまだ保存していない印で、保存すると消えます。外で変わったときは、右下に「外部変更あり」が出ます。スプライトや素材まで変わったときは「作品全体を再読み込み」を押しましょう。&quot;
 <span class="ln" id="L101">101</span>        waitFor: advance
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_44--try">会話で読む</a><span class="ln" id="L102">102</span>    - Moko.say:
 <span class="ln" id="L103">103</span>        styles: [moko]
 <span class="ln" id="L104">104</span>        anchor: try
-<span class="ln" id="L105">105</span>        text: README（作品の説明を書いたファイル）をVS Codeで変えた後、エディターに開いたままの古い内容を、そのまま保存してよいのかな？ 考えてみるね。
+<span class="ln" id="L105">105</span>        text: &quot;README（作品の説明を書いたファイル）をVS Codeで変えたとするよ。エディターには古い内容が開いたまま。これ、そのまま保存していいのかな？ うーん。&quot;
 <span class="ln" id="L106">106</span>        waitFor: advance
 </div><span class="ln" id="L107">107</span>    - goto: more
 <span class="ln" id="L108">108</span><span id="scene-more"></span>  more:
@@ -115,13 +115,13 @@
 <div class="action" id="check"><a class="say" href="../index.html#chapter_44--check">会話で読む</a><span class="ln" id="L115">115</span>    - Pura.say:
 <span class="ln" id="L116">116</span>        styles: [pura]
 <span class="ln" id="L117">117</span>        anchor: check
-<span class="ln" id="L118">118</span>        text: そのまま保存する前に、「比較して選ぶ…」で外での変更と見比べよう。外で編集する前に、エディターで保存しておくのもコツだよ。スプライトや素材まで変わったときは「作品全体を再読み込み」を押そう。VS Codeで開く入口は、使う環境によって違うよ。
+<span class="ln" id="L118">118</span>        text: &quot;そのまま保存する前に、「比較して選ぶ…」で外での変更と見比べてください。外で編集する前に、エディターで保存しておくのもコツです。スプライトや素材まで変わったときは「作品全体を再読み込み」を押しましょう。VS Codeで開く入口は、使う環境によって違いますよ。&quot;
 <span class="ln" id="L119">119</span>        waitFor: advance
 </div><span class="ln" id="L120">120</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_44--review">会話で読む</a><span class="ln" id="L121">121</span>    - Moko.say:
 <span class="ln" id="L122">122</span>        styles: [moko]
 <span class="ln" id="L123">123</span>        anchor: review
-<span class="ln" id="L124">124</span>        text: 外部変更があれば、古いタブの内容で上書きしないように確認してから反映するんだね。
+<span class="ln" id="L124">124</span>        text: &quot;危ない、新しいほうを古いタブの内容で上書きするとこだった。外部変更があったら、見比べてから反映するね。&quot;
 <span class="ln" id="L125">125</span>        waitFor: advance
 </div><span class="ln" id="L126">126</span>bubbleStyles:
 <span class="ln" id="L127">127</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

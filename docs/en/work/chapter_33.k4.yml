@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I can't tell which picture an asset block in Kamishibai uses from the file name alone.
+        text: The asset block in Kamishibai only shows a file name. I can't tell which picture that is.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: So you don't want to choose by name alone. You want to check what the asset really is before you use it?
+        text: A name alone is not very reassuring, I agree. Would you like to check what the asset really is before you use it?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to see the picture or hear the sound, to tell assets with similar names apart.
+        text: Yeah. The names are all alike, so I want to see the picture or hear the sound to tell them apart.
         waitFor: advance
     - goto: feature
   feature:
@@ -111,7 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "In editing screens that support it, you can check a "
+          - "Not to worry. In editing screens that support it, you can check a "
           - span:
               text: preview
               style: keyword
@@ -121,13 +121,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: In a project that supports it, you can try out a scene or an action before you apply your edits.
+        text: In a project that supports it, you can try out a scene or an action before you apply your edits. It is reassuring to try first, is it not?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: When the name of an asset isn't enough, can I check the picture or sound before I decide?
+        text: So I can taste it before I buy it! When I'm stuck on a name, I can check the picture or sound before I decide, right? Where do I do that?
         waitFor: advance
     - goto: practice
   practice:
@@ -163,19 +163,19 @@ scenes:
           - pura
         anchor: prepare
         point: tutorial.references
-        text: Look for a Kamishibai block that supports asset previews. If you can't find one, use the example in the feature guide.
+        text: Please look for a Kamishibai block that supports asset previews. If you cannot find one, please use the example in the feature guide.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
-        text: Press the icon on a Kamishibai asset block, and a preview opens together with the form. You can look at the picture or play the sound before you save.
+        text: Press the icon on a Kamishibai asset block, and a preview opens together with the form. Please look at the picture or play the sound before you save.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: try
-        text: If two assets have similar names, what should I look at before I choose?
+        text: And what if two assets have almost the same name? What do I look at before I choose?
         waitFor: advance
     - goto: more
   more:
@@ -210,14 +210,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: Look at the picture or play the sound in the preview, then choose. What you can preview, and when your choice goes into the project, depends on the extension.
+        text: Please look at the picture or play the sound in the preview, then choose. What you can preview, and when your choice goes into the project, depends on the extension.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So I can check the real picture or sound, not just the name, and then choose. It's like a movie trailer.
+        text: Checking the real picture or sound beats trusting the name. It's like a movie trailer!
         waitFor: advance
 bubbleStyles:
   pura:

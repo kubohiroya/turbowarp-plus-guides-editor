@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: コードも広く見たい。でも動いているところも見たいな。
+        text: "コードは広く見たい。でも動いてるとこも見たい。両方ほしい！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 作品の動きとコードを同じ画面で見たい？ 別の画面で見たい？
+        text: "欲張りで結構ですよ。作品の動きとコードは、同じ画面で見たいですか？ それとも別の画面で見たいですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: まず同じ画面で、コードと作品の動きを並べて見たい。
+        text: "まずは同じ画面がいいな。コードと作品の動きを並べたら、目だけ動かせばすむもん。"
         waitFor: advance
     - goto: feature
   feature:
@@ -61,17 +61,17 @@ scenes:
         text:
           - "作品の"
           - span: {text: "実行画面", style: keyword}
-          - "を開いて、コードと見比べられるよ。"
+          - "を開いて、コードと見比べられます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 会話を読みながら作品の動きを確かめるときは、同じ画面に開く引出しが便利だよ。IME（日本語を入力するための変換の仕組み）がオンのままでも、作品のキー操作は効くように補正されるんだ。
+        text: "会話を読みながら作品の動きを確かめるときは、同じ画面に開く引出しが便利です。ちなみに、IME（日本語を入力するための変換の仕組み）がオンのままでも、作品のキー操作は効くように補正されるんですよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: コードを見ながら実行画面を開くには、どこを押せばいい？
+        text: "引出し？ おやつは入ってないよね。コードを見ながら実行画面を開くには、どこを押せばいい？"
         waitFor: advance
     - goto: practice
   practice:
@@ -85,13 +85,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: editor.runView
-        text: 右上の「実行画面を開く」を探してね。すでに開いている場合は、その表示方法を確かめよう。
+        text: "右上の「実行画面を開く」を探してください。すでに開いている場合は、その表示方法を確かめましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: editor.runMenu
-        text: メニューバー（画面のいちばん上の横長の帯）の「実行画面を開く」から、引出し・タブ・別ウィンドウを選んで開けるよ。引出しなら、境界をドラッグして幅を変えられるよ。
+        text: "メニューバー（画面のいちばん上の横長の帯）の「実行画面を開く」から、引出し・タブ・別ウィンドウを選んで開けます。引出しなら、境界をドラッグして幅を変えられますよ。"
         figure:
           asset: result_chapter_05_entry
           alt: "「実行画面を開く」の下に「別ウィンドウで表示」「タブで表示」「引出しで表示」が並ぶ。"
@@ -100,7 +100,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 引出しの左側の境界を少し動かして、コードとステージの見える広さを比べてみるね。ステージを広げすぎて、コードがかくれんぼしないようにしなきゃ。
+        text: "引出しの左側の境界をちょっと動かして、コードとステージの広さを見比べるね。ステージを広げすぎると、コードがかくれんぼしちゃう。"
         figure:
           asset: result_chapter_05_try
           alt: "左にコード、右に実行画面が並ぶ。実行画面の左の境が赤い枠で示されている。"
@@ -117,13 +117,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 文字入力欄にフォーカスがある（いま文字の入力を受け付ける状態になっている）ときは、文字入力が優先されるよ。作品のキーを試す前に、ステージの余白を押そう。
+        text: "文字入力欄にフォーカスがある（いま文字の入力を受け付ける状態になっている）ときは、文字入力が優先されます。作品のキーを試す前に、ステージの余白を押してくださいね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: コードの広さと実行画面の広さを調整できるんだね。別タブや別ウィンドウも使い分けたいな。
+        text: "コードと実行画面、どっちを広くするかは自分で決めていいんだ。別タブと別ウィンドウも、あとで試そうっと。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

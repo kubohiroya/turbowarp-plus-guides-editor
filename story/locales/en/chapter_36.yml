@@ -1,39 +1,39 @@
 # 「失敗したテストのコードを直して再実行する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: 失敗したテストのコードを直して再実行する
-  en: Fix the code of a failed test and run it again
-- ja: テスト結果から失敗した検査のブロックへ移動し、修正後に再実行できます。
-  en: Go from the test results to the block of the failed check, fix the code, and run the test again.
+  - ja: 失敗したテストのコードを直して再実行する
+    en: Fix the code of a failed test and run it again
+  - ja: テスト結果から失敗した検査のブロックへ移動し、修正後に再実行できます。
+    en: Go from the test results to the block of the failed check, fix the code, and run the test again.
 lines:
   want:
-    ja: テストが赤い……ぼくの顔も赤い。失敗とだけ言われても、何を直せばいいの？
-    en: The test is red... and so is my face. It just says "failed". What am I supposed to fix?
+    ja: テストが赤い……ぼくの顔も赤い。失敗って言われても、何を直せばいいのさ？
+    en: The test is red... and so is my face. It says "failed", but what am I supposed to fix?
   clarify:
-    ja: 失敗した検査の場所と、期待値と実際の値を一緒に見たい？
-    en: You want to see where the check failed, together with the expected value and the actual one?
+    ja: 赤くならなくて大丈夫ですよ、失敗は手がかりですから。失敗した検査の場所と、期待値と実際の値を一緒に見たいですか？
+    en: There is no need to blush. A failure is a clue. Would you like to see where the check failed, together with the expected value and the actual one?
   answer:
-    ja: そう。修正した後に、同じテストで直ったかを確認したい。
-    en: Right. And after I fix it, I want the same test to tell me whether it works.
+    ja: 見たい！ あと、直した後に同じテストで「もう大丈夫」って言ってほしい。
+    en: Yes! And after I fix it, I want the same test to tell me it's OK now.
   capability:
-    ja: テスト結果から失敗した検査のブロックへ移動して、直したあとにもう一度実行できるよ。
+    ja: どちらもできます。テスト結果から失敗した検査のブロックへ移動して、直したあとにもう一度実行できますよ。
     en:
-    - 'From the test results, you can go to '
-    - span:
-        text: the block of the failed check
-        style: keyword
-    - ', fix the code, and run the test again.'
+      - "You can do both. From the test results, you can go to "
+      - span:
+          text: the block of the failed check
+          style: keyword
+      - ", fix the code, and run the test again."
   example:
-    ja: 期待が10で実際が8なら、失敗の「ブロックを表示」から、その確かめるブロックへ戻れるよ。
-    en: If the expected value is 10 and the actual one is 8, "Show block" on the failure takes you back to the block that checked it.
+    ja: 例えば期待が10で実際が8なら、失敗の「ブロックを表示」から、その確かめるブロックへ戻れます。
+    en: For example, if the expected value is 10 and the actual one is 8, "Show block" on the failure takes you back to the block that checked it.
   how:
-    ja: テストに失敗した場所を開いて、修正後にもう一度試すには？
-    en: How do I open the place where a test failed, and try again after I fix it?
+    ja: 探し回らなくていいんだ、助かる。失敗した場所を開いて、直してもう一回試すには、どうするの？
+    en: No hunting around? Phew. So how do I open the place where it failed, fix it and try again?
   prepare:
-    ja: テストが用意されている練習用作品を開こう。なければ機能ガイドの失敗例を読んで考えよう。
-    en: Open a practice project that has tests. If you don't have one, read the example of a failure in the feature guide and think it through.
+    ja: テストが用意されている練習用作品を開いてください。なければ、機能ガイドの失敗例を読んで考えましょう。
+    en: Please open a practice project that has tests. If you do not have one, please read the example of a failure in the feature guide and think it through.
   entry:
-    ja: 実行画面の表示メニューからテスト実行画面を開いて、全件か1件を実行しよう。
-    en: Open the test run view from the menu for the run view, and run all the tests or just one.
+    ja: 実行画面の表示メニューからテスト実行画面を開いて、全件か1件を実行してください。
+    en: Please open the test run view from the menu for the run view, and run all the tests or just one.
     figure:
       alt:
         ja: メニューのいちばん下の「テスト実行画面を開く」が赤い枠で囲まれている。
@@ -42,11 +42,11 @@ lines:
         ja: 「実行画面を開く」の▼から「テスト実行画面を開く」を選ぶ
         en: Choose "Open the test run view" from the ▼ next to "Open run view"
   try:
-    ja: 実際が8になった原因を直したら、古い結果を見るのと、もう一度実行するのと、どっちがいいのかな？
-    en: Once I've fixed what made it 8, should I look at the old result, or run the test again?
+    ja: 8になっちゃう原因は直したよ。古い結果がまだ画面にあるけど、それを見ればいい？ もう一回実行しなきゃだめ？
+    en: I fixed what made it 8. The old result's still on the screen. Can I just look at that, or do I have to run it again?
   check:
-    ja: もう一度実行しよう。古い結果は、直す前のコードの結果だよ。テストは作品の写しで動くから、普段の緑の旗での動きや、外部と通信する機能拡張の動きは、普通に実行しても確かめてね。
-    en: Run it again. The old result belongs to the code before your fix. Tests run in a copy of your project, so also run the project normally to check how it works with the green flag, and extensions that use the network.
+    ja: もう一度実行しましょう。古い結果は、直す前のコードの結果です。テストは作品の写しで動くので、普段の緑の旗での動きや、外部と通信する機能拡張の動きは、普通に実行しても確かめてくださいね。
+    en: Please run it again. The old result belongs to the code before your fix. Tests run in a copy of your project, so please also run the project normally to check how it works with the green flag, and extensions that use the network.
   review:
-    ja: コードを直した後は同じテストを実行して、新しい結果を確かめるんだね。
-    en: After I fix the code, I run the same test again and check the new result.
+    ja: 古い結果は、昨日の献立表みたいなものか。コードを直したら、同じテストをもう一回動かして、新しい結果を見るね。
+    en: The old result is like yesterday's menu. Once I've fixed the code, I run the same test again and look at the new result.

@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 星の動きを別のキャラにも使いたい。元のコードは残したいな。
+        text: "星の動き、別のキャラにも使いたい。また作るのはめんどくさいし、元のコードも残したいな。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 元のコードも使い続けたい？ 移した後は元から消してよい？
+        text: "念のため伺いますね。元のコードも使い続けますか？ それとも、移した後は元から消してよいですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: 元のコードも残して、別のスプライトで同じ処理を使いたい。
+        text: "消さないで！ 元のコードも残して、別のスプライトでも同じのを使いたい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,19 +59,19 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
-          - "選んだスクリプトを、"
+          - "かしこまりました。選んだスクリプトを、"
           - span: {text: "別のスプライトやステージ", style: keyword}
-          - "へコピーできるよ。"
+          - "へコピーできます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 選んだスクリプトは位置関係を保ってコピーされる。使っているブロックのグループは、コピー先のパレットに自動で表示されるよ。
+        text: "選んだスクリプトは、位置関係を保ってコピーされます。使っているブロックのグループは、コピー先のパレットに自動で表示されますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 元のコードを残したまま、別のスプライトへコピーするには？
+        text: "自動なの、助かる。元のコードを残したまま別のスプライトへコピーするには、どうするの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -85,13 +85,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: {block: key}
-        text: 練習用の作品で元のスクリプトとコピー先を選ぼう。元の作品は保存しておいてね。
+        text: "練習用の作品で、元のスクリプトとコピー先を選びましょう。元の作品は保存しておいてください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: sprite.list
-        text: 自由配置でスクリプトを選んで、スプライト一覧にあるコピー先のタイルへドラッグしよう。タイルは、一覧でスプライトやステージを1つずつ表す四角だよ。
+        text: "自由配置でスクリプトを選んで、スプライト一覧にあるコピー先のタイルへドラッグしてください。タイルは、一覧でスプライトやステージを1つずつ表す四角です。"
         figure:
           asset: result_chapter_12_entry
           alt: "画面の下に「ステージにスクリプトをコピーしました。」と出て、左の一覧でステージのタイルに枠が付いている。"
@@ -100,7 +100,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: コピー後に開くべきなのは元と先のどっち？ 先を開いて、置かれたスクリプトと参照先を確認してみるね。
+        text: "コピーしたら、元と先、どっちを開けばいいんだろ？ 先のほうを開いて、置かれたスクリプトと参照先を見てみるね。"
         waitFor: advance
     - goto: more
   more:
@@ -113,13 +113,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 固有の変数や関数に依存する場合は、コピー先で使えるかを確かめよう。
+        text: "そこが大切です。固有の変数や関数に依存する場合は、コピー先で使えるかを確かめてください。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: コピー先でコードだけでなく、変数や関数の参照先も確かめるんだね。おやつもコピーできたらいいのにな。
+        text: "コードだけ来ても、使ってる変数や関数がなかったら困るもんね。コピー先で両方見る！ おやつもコピーできたらいいのにな。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

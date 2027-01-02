@@ -1,39 +1,39 @@
 # 「スクリプトを個別の画面で編集する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: スクリプトを個別の画面で編集する
-  en: Edit one script in its own view
-- ja: 1つのスクリプトを個別の画面で開き、処理に集中できます。
-  en: Open a single script in its own view and concentrate on it.
+  - ja: スクリプトを個別の画面で編集する
+    en: Edit one script in its own view
+  - ja: 1つのスクリプトを個別の画面で開き、処理に集中できます。
+    en: Open a single script in its own view and concentrate on it.
 lines:
   want:
-    ja: ほかの処理が多くて、いま見ているスクリプトが埋もれる。
-    en: There's so much other code that the script I'm reading gets lost in it.
+    ja: ほかの処理が多すぎ。今読んでるスクリプトが、埋もれて見えないよ。
+    en: There's way too much other code. The script I'm reading is buried.
   clarify:
-    ja: ほかのコードを削除したいのではなく、注目する部分を別に見たいんだね？
-    en: So you don't want to delete the other code, just see the part you're working on separately?
+    ja: ほかのコードを削除したいのではなく、注目する部分を別に見たい、ということですね？
+    en: So you do not want to delete the other code, just see the part you are working on separately?
   answer:
-    ja: うん。ほかの処理は残して、今読むスクリプトだけに集中したい。
-    en: Yes. I want to keep the rest, and concentrate on the script I'm reading now.
+    ja: うん、消すのはなし。今読むやつだけ、どーんと見たい。
+    en: Right, no deleting. I just want the one I'm reading, nice and big.
   capability:
-    ja: 1つのスクリプトを個別の画面で開いて、その処理に集中できるよ。
+    ja: 1つのスクリプトを個別の画面で開いて、その処理に集中できます。
     en:
-    - 'You can open '
-    - span:
-        text: one script
-        style: keyword
-    - ' in its own view and concentrate on it.'
+      - "You can open "
+      - span:
+          text: one script
+          style: keyword
+      - " in its own view and concentrate on it."
   example:
-    ja: 注目するかたまりを、周りのコードと分けて読めるよ。開いた画面でそのまま編集もできる。
-    en: You read the cluster you're interested in apart from the code around it. You can edit it right there, too.
+    ja: 注目するかたまりを、周りのコードと分けて読めます。開いた画面でそのまま編集もできますよ。
+    en: You can read the cluster you are interested in apart from the code around it. You can edit it right there, too.
   how:
-    ja: 一つのスクリプトだけを表示するには、どこを押せばいい？
-    en: What do I press to see just one script?
+    ja: いいね！ 一つのスクリプトだけ出すには、どこを押せばいい？
+    en: Nice! What do I press to see just one script?
   prepare:
-    ja: 「関数練習」でGキーの処理を探そう。「行順で縦に表示（Z）」と「列順で縦に表示（N）」では個別に編集できないよ。空白を右クリックして「コードの表示方法」→「配置どおりに表示」を選んでね。
-    en: Find the G key script in "Function practice". You can't edit a script separately in "View by row (Z)" or "View by column (N)". Right-click an empty spot and choose "Code layout" → "Show actual positions".
+    ja: 「関数練習」でGキーの処理を探しましょう。「行順で縦に表示（Z）」と「列順で縦に表示（N）」では個別に編集できません。空白を右クリックして「コードの表示方法」→「配置どおりに表示」を選んでください。
+    en: Please find the G key script in "Function practice". You cannot edit a script separately in "View by row (Z)" or "View by column (N)". Right-click an empty spot and choose "Code layout" → "Show actual positions".
   entry:
-    ja: ブロックを右クリックして「スクリプト全体」→「分割ペインで編集」を選ぼう。画面を分けた一つひとつの区画をペインと呼ぶよ。
-    en: Right-click a block and choose "Entire Script" → "Edit in Split Pane". Each part of a divided screen is called a pane.
+    ja: ブロックを右クリックして「スクリプト全体」→「分割ペインで編集」を選んでください。画面を分けた一つひとつの区画をペインと呼びます。
+    en: Please right-click a block and choose "Entire Script" → "Edit in Split Pane". Each part of a divided screen is called a pane.
     figure:
       alt:
         ja: 左の一覧で「gキーが押されたとき」に色が付き、右のペインにそのスクリプトだけが大きく出ている。
@@ -42,11 +42,11 @@ lines:
         ja: 「分割ペインで編集」を選んだ後：左に一覧、右に選んだスクリプトだけが出る
         en: 'After choosing "Edit in Split Pane": the list on the left, and only the chosen script on the right'
   try:
-    ja: 「gキーが押されたとき」のかたまりを右クリックして、個別の画面で開いてみるね。左に一覧、右にそのスクリプトだけが出るんだね。
-    en: I'll right-click the "when g key pressed" cluster and open it in its own view. The list is on the left and just that script is on the right.
+    ja: 「gキーが押されたとき」のかたまりを右クリックして、個別の画面で開くよ。左に一覧、右にそのスクリプトだけ。ケーキを一切れ、お皿に取ったみたい。
+    en: I right-click the "when g key pressed" cluster and open it in its own view. The list on the left, just that script on the right. Like one slice of cake on a plate.
   check:
-    ja: 個別の画面で開いても、見る画面が変わるだけだよ。スクリプトが動くきっかけや、ほかのスクリプトは変わらないよ。
+    ja: 個別の画面で開いても、見る画面が変わるだけです。スクリプトが動くきっかけや、ほかのスクリプトは変わりませんので、ご安心ください。
     en: Opening a script in its own view only changes what you see. What starts the script stays the same, and so do the other scripts.
   review:
-    ja: 個別表示は編集画面を絞るだけで、他のスクリプトを消すわけではないんだね。ぼくにも集中モードがほしい。
-    en: So this view just narrows down what I'm editing, and doesn't remove the other scripts. I could use a focus mode myself.
+    ja: 残りのケーキ、じゃなくてスクリプトも、ちゃんと残ってるんだね。宿題のときも、こういう集中モードがほしい。
+    en: So the rest of the cake, I mean the other scripts, is all still there. I could use a focus mode like this for homework.

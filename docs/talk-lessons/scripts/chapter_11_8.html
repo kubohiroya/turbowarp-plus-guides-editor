@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_11_8--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: &quot;下の二本を一緒に消してみたいけど、後で必要になったら困るなあ。&quot;
+<span class="ln" id="L38">38</span>        text: &quot;下の二本、一緒に消してみたい。でも、あとで「やっぱりいる！」ってなったら困るなあ。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_11_8--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: &quot;練習作品で、一緒に消した二本が何回で戻るか試してみようか。&quot;
+<span class="ln" id="L43">43</span>        text: &quot;よい心配です。練習作品で、一緒に消した二本が何回で戻るか試してみましょうか。&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_11_8--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: &quot;一本ずつなら二回かな。まとめて消したら一回で戻るの？&quot;
+<span class="ln" id="L48">48</span>        text: &quot;一本ずつ消したら、二回だよね。まとめて消したら一回で戻るの？ だったら楽だな。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -58,12 +58,12 @@
 <div class="action" id="capability"><a class="say" href="../index.html#chapter_11_8--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
 <span class="ln" id="L59">59</span>        styles: [pura]
 <span class="ln" id="L60">60</span>        anchor: capability
-<span class="ln" id="L61">61</span>        text: &quot;選んだスクリプトをまとめて削除すると、一回の操作として記録されるよ。&quot;
+<span class="ln" id="L61">61</span>        text: &quot;選んだスクリプトをまとめて削除すると、一回の操作として記録されます。&quot;
 <span class="ln" id="L62">62</span>        waitFor: advance
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_11_8--example">会話で読む</a><span class="ln" id="L63">63</span>    - Pura.say:
 <span class="ln" id="L64">64</span>        styles: [pura]
 <span class="ln" id="L65">65</span>        anchor: example
-<span class="ln" id="L66">66</span>        text: &quot;削除する前に、青い輪郭の位置とメニューの本数を両方確かめよう。違ったら背景をクリックして選び直せるよ。&quot;
+<span class="ln" id="L66">66</span>        text: &quot;削除する前に、青い輪郭の位置とメニューの本数を両方確かめてください。違ったら背景をクリックして選び直せます。&quot;
 <span class="ln" id="L67">67</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_11_8--how">会話で読む</a><span class="ln" id="L68">68</span>    - Moko.say:
 <span class="ln" id="L69">69</span>        styles: [moko]
@@ -82,7 +82,7 @@
 <span class="ln" id="L82">82</span>        styles: [pura]
 <span class="ln" id="L83">83</span>        anchor: prepare
 <span class="ln" id="L84">84</span>        point: {block: cloned}
-<span class="ln" id="L85">85</span>        text: &quot;Ctrl（Macは⌘）を押しながら、左下のオレンジ色の先頭、次に右下の黄色い先頭をクリックしよう。&quot;
+<span class="ln" id="L85">85</span>        text: &quot;はい。Ctrl（Macは⌘）を押しながら、左下のオレンジ色の先頭、次に右下の黄色い先頭をクリックしてください。&quot;
 <span class="ln" id="L86">86</span>        figure:
 <span class="ln" id="L87">87</span>          asset: result_chapter_11_8_prepare
 <span class="ln" id="L88">88</span>          alt: &quot;左下のクローンと右下の受信が今回の対象。&quot;
@@ -94,7 +94,7 @@
 <span class="ln" id="L94">94</span>        styles: [pura]
 <span class="ln" id="L95">95</span>        anchor: entry
 <span class="ln" id="L96">96</span>        point: {block: cloned}
-<span class="ln" id="L97">97</span>        text: &quot;青い輪郭が下の二本だけに付いたね。キーを離し、左下を右クリックして「選択した2本を削除」を選ぼう。&quot;
+<span class="ln" id="L97">97</span>        text: &quot;青い輪郭が下の二本だけに付きましたね。キーを離し、左下を右クリックして「選択した2本を削除」を選んでください。&quot;
 <span class="ln" id="L98">98</span>        figure:
 <span class="ln" id="L99">99</span>          asset: result_chapter_11_8_entry
 <span class="ln" id="L100">100</span>          alt: &quot;下の二本が選ばれている。左下の右クリックメニューで選択した2本を削除を確認。&quot;
@@ -105,7 +105,7 @@
 <span class="ln" id="L105">105</span>        styles: [moko]
 <span class="ln" id="L106">106</span>        anchor: try
 <span class="ln" id="L107">107</span>        point: code.workspace
-<span class="ln" id="L108">108</span>        text: &quot;上の二本は残った！　ほかの編集をする前に、Ctrl＋Z（Macは⌘＋Z）を一回押してみるよ。&quot;
+<span class="ln" id="L108">108</span>        text: &quot;上の二本は残ってる！ ほかの編集をする前に、Ctrl＋Z（Macは⌘＋Z）を一回。戻るかな？&quot;
 <span class="ln" id="L109">109</span>        figure:
 <span class="ln" id="L110">110</span>          asset: result_chapter_11_8_try
 <span class="ln" id="L111">111</span>          alt: &quot;下の二本の位置が空いた。ほかの編集をせずに元に戻す。&quot;
@@ -124,7 +124,7 @@
 <span class="ln" id="L124">124</span>        styles: [pura]
 <span class="ln" id="L125">125</span>        anchor: check
 <span class="ln" id="L126">126</span>        point: {block: receiver}
-<span class="ln" id="L127">127</span>        text: &quot;二本とも戻ったね。もう一度左下、右下の順に選んで、今度はDeleteかBackspaceで削除。すぐに一回で戻そう。&quot;
+<span class="ln" id="L127">127</span>        text: &quot;二本とも戻りましたね。もう一度左下、右下の順に選んで、今度はDeleteかBackspaceで削除してください。すぐに一回で戻しましょう。&quot;
 <span class="ln" id="L128">128</span>        figure:
 <span class="ln" id="L129">129</span>          asset: result_chapter_11_8_check
 <span class="ln" id="L130">130</span>          alt: &quot;一回で戻った左下と右下を再び選び、青い輪郭を確認する。&quot;
@@ -139,7 +139,7 @@
 <span class="ln" id="L139">139</span>        styles: [moko]
 <span class="ln" id="L140">140</span>        anchor: review
 <span class="ln" id="L141">141</span>        point: {block: cloned}
-<span class="ln" id="L142">142</span>        text: &quot;二本とも元の場所に戻ったよ。まとめて消したら、元に戻すのも一回なんだね。&quot;
+<span class="ln" id="L142">142</span>        text: &quot;二本とも元の場所だ！ まとめて消したら、戻すのも一回でいいんだね。得した気分。&quot;
 <span class="ln" id="L143">143</span>        figure:
 <span class="ln" id="L144">144</span>          asset: result_chapter_11_8_review
 <span class="ln" id="L145">145</span>          alt: &quot;元の四本がそろい、左下と右下も元の位置に戻った。&quot;

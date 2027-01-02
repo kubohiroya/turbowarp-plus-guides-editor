@@ -1,35 +1,35 @@
 # 「PRで変更のレビューを依頼する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: PRで変更のレビューを依頼する
-  en: Ask for a review of your change with a PR
-- ja: PRで変更内容と確認結果を示し、差分についてレビューを受けられます。
-  en: Show what you changed and the result you checked in a PR, and get a review of the diff.
-- ja: レビューしてほしいブロックを指定して開くリンクを作る
-  en: Make a link that opens the block you want reviewed
-- ja: 動作確認の録画設定をリンクで渡す
-  en: Share the settings for recording a check in a link
+  - ja: PRで変更のレビューを依頼する
+    en: Ask for a review of your change with a PR
+  - ja: PRで変更内容と確認結果を示し、差分についてレビューを受けられます。
+    en: Show what you changed and the result you checked in a PR, and get a review of the diff.
+  - ja: レビューしてほしいブロックを指定して開くリンクを作る
+    en: Make a link that opens the block you want reviewed
+  - ja: 動作確認の録画設定をリンクで渡す
+    en: Share the settings for recording a check in a link
 lines:
   want:
-    ja: 「できたよ」と言うだけだと、どこを見てほしいか分からない。
-    en: If I only say "I'm done!", nobody knows what I want them to look at.
+    ja: 「できたよ」って見せたら、「どこを見ればいいの？」って聞かれちゃった。どこって……ぜんぶ？
+    en: I said "I'm done!", and they asked, "What am I supposed to look at?" Well... all of it?
   clarify:
-    ja: 相手に確認してほしいのは、変更箇所と、どんな動作かな？
-    en: You want them to check the part you changed, and what else? What should happen when it runs?
+    ja: ぜんぶは大変ですから、絞ってあげましょう。相手に確認してほしいのは、変更箇所と、どんな動作でしょうか？
+    en: All of it is a lot, so let us narrow it down for them. You want them to check the part you changed, and what else? What should happen when it runs?
   answer:
-    ja: 星が6個出る変更と、その後で星のクローン（Scratchの分身）が消える動きを確認してほしい。
-    en: I want them to check that six stars appear, and that the clones of the star (copies made while it runs) disappear afterwards.
+    ja: 星が6個出るように変えたとこ。あと、その後で星のクローン（Scratchの分身）がちゃんと消えるか。
+    en: That six stars appear now. And that the clones of the star (copies made while it runs) really disappear afterwards.
   capability:
-    ja: PRで変更内容と確認結果を示して、差分についてレビューしてもらえるよ。
+    ja: とても具体的ですね。PRで変更内容と確認結果を示して、差分についてレビューしてもらえますよ。
     en:
-    - 'With a '
-    - span:
-        text: PR
-        style: keyword
-    - ', you can show what you changed and the result you checked, and get a '
-    - span:
-        text: review
-        style: keyword
-    - ' of the diff.'
+      - "That is nice and specific. With a "
+      - span:
+          text: PR
+          style: keyword
+      - ", you can show what you changed and the result you checked, and get a "
+      - span:
+          text: review
+          style: keyword
+      - " of the diff."
     figure:
       alt:
         ja: PRで変更のレビューを依頼する：PR：変更内容の提案 → 差分・動作をレビュー → 必要なら修正を求める
@@ -38,23 +38,23 @@ lines:
         ja: PRで変更のレビューを依頼する
         en: Ask for a review of your change with a PR
   example:
-    ja: レビューする人は、差分とチェック結果（GitHubで自動で動く確認の結果）を読んで、必要ならSB3を開いて動作を確かめるんだ。レビュー内容を送信する操作と、変更をマージする（ブランチの変更を別のブランチに取り込む）操作は別だよ。
+    ja: レビューする人は、差分とチェック結果（GitHubで自動で動く確認の結果）を読んで、必要ならSB3を開いて動作を確かめます。レビュー内容を送信する操作と、変更をマージする（ブランチの変更を別のブランチに取り込む）操作は別ですよ。
     en: The reviewer reads the diff and the check results (from checks that run automatically on GitHub), and opens the SB3 to try it if they need to. Sending a review is one thing, and merging the change (taking the changes on one branch into another) is another.
   how:
-    ja: 相手が確認しやすいPRには、どんなことを書けばいい？
-    en: What should I write in a PR to make it easy to check?
+    ja: 見る人も大変だ。ぱっと確認してもらえるPRって、何を書けばいいの？
+    en: That's a lot of work for them. What do I write in a PR so that it's quick to check?
   prepare:
-    ja: この章では星の個数を5から6に変えた例を使うよ。認証なしでも依頼文を考えられるね。
-    en: This unit uses the example of changing the number of stars from 5 to 6. You can think up the request without signing in.
+    ja: この章では、星の個数を5から6に変えた例を使います。認証なしでも依頼文を考えられますので、ご安心くださいね。
+    en: "This unit uses the example of changing the number of stars from 5 to 6. Please do not worry: you can think up the request without signing in."
   entry:
-    ja: PRには、変更した処理・確認した操作・期待する結果を書こう。送る前に、対象のリポジトリと取り込み先（変更を取り込む相手のブランチで、多くはmain）、権限も確かめてね。
-    en: In the PR, write the code you changed, what you did to check it, and the result you expect. Before you send it, check the repository, the branch that takes in the change (often main), and your permissions, too.
+    ja: PRには、変更した処理・確認した操作・期待する結果を書いてください。送る前に、対象のリポジトリと取り込み先（変更を取り込む相手のブランチで、多くはmain）、権限も確かめましょう。
+    en: In the PR, please write the code you changed, what you did to check it, and the result you expect. Before you send it, check the repository, the branch that takes in the change (often main), and your permissions, too.
   try:
-    ja: 星の数の変更なら、レビューする人に確認してほしいことを1つ添えてみるね。
-    en: For the change to the number of stars, I'll add one thing I want the reviewer to check.
+    ja: 星の数の変更だから……「ここを見て」って頼むことを1つ、書き足してみるね。
+    en: It's about the number of stars, so... I'll add one thing that says "please look at this".
   check:
-    ja: たとえば「1回に6個出て、最後に星のクローンが消えること」と書くと、確認しやすい依頼になるよ。
-    en: For example, "Six stars appear each time, and the clones disappear at the end". That makes your request easy to check.
+    ja: たとえば「1回に6個出て、最後に星のクローンが消えること」はいかがでしょう。確認しやすい依頼になりますよ。
+    en: How about "Six stars appear each time, and the clones disappear at the end"? That makes your request easy to check.
   review:
-    ja: 何を変えたか、どう試したか、どんな結果を見てほしいかを伝えるんだね。褒められたら、マージ前に記念撮影しておこう。
-    en: So I tell them what I changed, how I tried it, and what result to look for. If they praise me, I'll take a photo before we merge.
+    ja: 何を変えて、どう試して、何を見てほしいか。「できたよ」より、ずっといいや。褒められたら、マージ前に記念撮影しておこう。
+    en: What I changed, how I tried it, and what to look for. Way better than "I'm done!" If they praise me, I'll take a photo before we merge.

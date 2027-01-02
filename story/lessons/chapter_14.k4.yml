@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 星のコードを直した後、別のスプライトを開いた。もう戻せない？ついでに、さっきの寝言も取り消したい。
+        text: "星のコードを直したあと、別のスプライトを開いちゃった。もう戻せない？ ついでに、さっきの寝言も取り消したい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 取り消したいのはコードの編集かな。スプライトの削除かな？
+        text: "寝言は難しいですが、作品なら戻せますよ。取り消したいのはコードの編集ですか？ スプライトの削除ですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: 星のコードの編集を戻したい。スプライトを消した場合の戻し方も知りたい。
+        text: "星のコードの編集を戻したい。でも、スプライトを消しちゃったときの戻し方も聞いとく。ぼく、やりそうだし。"
         waitFor: advance
     - goto: feature
   feature:
@@ -63,17 +63,17 @@ scenes:
           - span: {text: "操作を取り消したり", style: keyword}
           - "、削除したスプライトを"
           - span: {text: "復元", style: keyword}
-          - "したりできるよ。"
+          - "したりできます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 削除したスプライトは「編集」→「削除の取り消し」で、直近から順に復元できるよ。
+        text: "削除したスプライトは、「編集」→「削除の取り消し」で、直近から順に復元できます。最後に積んだものから取り出す、スタックという仕組みに似て……いえ、続けますね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: コードを直前の状態に戻したり、消したスプライトを復元したりするには？
+        text: "積んだホットケーキを上から食べる感じ？ で、コードを直前に戻すのと、消したスプライトを復元するのは、どうやるの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -87,19 +87,19 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: {block: call, input: count}
-        text: 練習用のコピーを使おう。コードを少し変更して、どの対象を編集したか確認してね。
+        text: "練習用のコピーを使いましょう。コードを少し変更して、どの対象を編集したか確認してください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: code.workspace
-        text: 元の対象へ戻って、コード画面で「元に戻す」（直前の操作を取り消して前の状態に戻すこと）を使おう。取り消し履歴は対象ごとに保たれるよ。
+        text: "元の対象へ戻って、コード画面で「元に戻す」（直前の操作を取り消して前の状態に戻すこと）を使ってください。取り消し履歴は対象ごとに保たれます。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: try
         point: editor.editMenu
-        text: コード修正を戻す操作と、消したスプライトを戻す操作を、編集メニューで探してみるね。
+        text: "コードを戻すのと、消したスプライトを戻すの。編集メニューのどこにあるか、両方探してみるね。"
         figure:
           asset: result_chapter_14_try
           alt: "編集メニューが開き、「削除の取り消し」と「元に戻す」が赤い枠で囲まれている。"
@@ -116,13 +116,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 履歴はSB3には残らないよ。別画面などでコードが変わった場合は、古い履歴が破棄されることがあるんだ。
+        text: "大事な注意です。履歴はSB3には残りません。別画面などでコードが変わった場合は、古い履歴が破棄されることがあります。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: コードの取り消しと、スプライトの復元は別の操作なんだね。
+        text: "コードの取り消しと、スプライトの復元は別々なんだね。しかもSB3には残らないから、あとで戻せばいいやって思わないようにする。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I wrote a long line for a speech bubble, and now the block is hard to read.
+        text: I rambled on in a speech bubble, and now the block is really hard to read.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Do you want to edit a long line while you read it? Do you want to try entering numbers, too?
+        text: You put a lot into it. Would you like to edit a long line while you read it? Shall we try entering numbers, too?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Both. First, I want to tell the box I type in from the value that's saved.
+        text: Both. But first, is what I see in the box I type in the same as the value that gets saved? I want to know which is which.
         waitFor: advance
     - goto: feature
   feature:
@@ -121,13 +121,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: Even if a block shows a shortened text, the value stays whole. In a box for numbers only, full-width digits, the wide kind used in Japanese typing, are changed to ordinary ones.
+        text: Even if a block shows a shortened text, the value stays whole. In a box for numbers only, full-width digits, the wide kind used in Japanese typing, are changed to ordinary ones. To a computer they are different characters, with different code points, and... ah, let us go on.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: How do I use the box for long text and the box for numbers?
+        text: So how do I use the box for long text and the box for numbers?
         waitFor: advance
     - goto: practice
   practice:
@@ -165,13 +165,13 @@ scenes:
         point:
           block: call
           input: count
-        text: Open the code of "Function practice". Find a box for a string (a run of characters) and a box for a number.
+        text: Please open the code of "Function practice". Find a box for a string (a run of characters) and a box for a number.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
-        text: Click a long text argument and "Edit text" opens. From a short text box, press Shift+Enter to start a new line and keep writing.
+        text: Click a long text argument and "Edit text" opens. From a short text box, you can press Shift+Enter to start a new line and keep writing.
         figure:
           asset: result_chapter_10_entry
           alt: 'The "Edit text" screen has two lines in its box: "My favorite foods" and "Curry".'
@@ -184,7 +184,7 @@ scenes:
         point:
           block: call
           input: count
-        text: I'll put a "say" block in the practice copy and type something long. I'll change the count in "line up stars" too, and compare the values I typed with what I see. If I typed my whole "List of my favorite foods", the sun would go down.
+        text: I'll put a "say" block in the practice copy and type something long. I'll change the count in "line up stars" too, and compare what I typed with what I see. My whole "List of my favorite foods" would take till sunset.
         figure:
           asset: blocks_block_chapter_10_inputs
           alt: The "when g key pressed" script. After x is set to -160 and y to 0, "line up stars 5 60" is outlined in red. The number boxes are 5 for the count and 60 for the gap.
@@ -226,14 +226,14 @@ scenes:
         point:
           block: call
           input: count
-        text: Tidying up digits is something only number boxes do. After you change the practice block, check that the count you typed is still in the code. Moving the conversation along doesn't check whether what you typed is right.
+        text: Tidying up digits is something only number boxes do. After you change the practice block, please check that the count you typed is still in the code. To be clear, moving the conversation along does not check whether what you typed is right.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So long text keeps its value even when the block shows less of it, and in a number box I just check the digits.
+        text: Long text may look short on the block, but it's all still in there. In a number box, I just check the digits. Phew, my food list is safe!
         waitFor: advance
 bubbleStyles:
   pura:

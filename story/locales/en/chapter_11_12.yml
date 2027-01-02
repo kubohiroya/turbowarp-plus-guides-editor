@@ -1,61 +1,61 @@
 # 「つながりをたどって三本を配置する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: つながりをたどって三本を配置する
-  en: Follow the links and arrange three scripts
-- ja: 関数の定義とメッセージの受信先を選択に加え、一本を固定して配置し、元に戻します。
-  en: Add a function's definition and a message's receiver to the selection, pin one script, arrange them, and undo.
-- ja: 動かしながら配置する動画
-  en: 'Video: arrange scripts while they move'
-- ja: 起点を選ぶ
-  en: Select where to start
-- ja: Ctrl（Macは⌘）＋クリックで左上のGキーだけを選ぼう。
-  en: Select only the g key at the top left with Ctrl (⌘ on a Mac)+click.
-- ja: 関数を追加
-  en: Add the function
-- ja: 左上を右クリック →「関数呼び出し一覧」→ 関数名 →「この関数を選択に追加」。左上と右上の二本にしよう。
-  en: Right-click the top left → "Function calls" → the function's name → "Add this function to selection". Select the two at the top left and the top right.
-- ja: 受信先を追加
-  en: Add the receiver
-- ja: 左上を右クリック →「メッセージ送信一覧」→「このスクリプトが送信するメッセージ受信スクリプトをすべて選択に追加」。
-  en: Right-click the top left → "Message sends" → "Add all receivers of messages sent by this script to selection".
-- ja: 三本で開始
-  en: Start with three
-- ja: 左下以外の三本を選んで「コード」→「スクリプトを動かしながら配置する…」→「自動配置を開始」。
-  en: With the three other than the bottom left selected, choose "Code" → "Arrange scripts interactively…" → "Start layout".
-- ja: 定義を固定
-  en: Pin the definition
-- ja: 動いている赤い定義をドラッグして、元の場所から離れた位置に置こう。
-  en: Drag the red definition while it moves, and put it away from where it was.
-- ja: 配置を決める
-  en: Apply the layout
-- ja: 三本の位置を見て「再配置する」を押そう。
-  en: Look at the positions of the three and press "Rearrange".
-- ja: 元の配置と比べる
-  en: Compare with the old layout
-- ja: Ctrl＋Z（Macは⌘＋Z）を一回押して、三本を元の場所に戻そう。
-  en: Press Ctrl+Z (⌘+Z on a Mac) once to put the three back where they were.
+  - ja: つながりをたどって三本を配置する
+    en: Follow the links and arrange three scripts
+  - ja: 関数の定義とメッセージの受信先を選択に加え、一本を固定して配置し、元に戻します。
+    en: Add a function's definition and a message's receiver to the selection, pin one script, arrange them, and undo.
+  - ja: 動かしながら配置する動画
+    en: 'Video: arrange scripts while they move'
+  - ja: 起点を選ぶ
+    en: Select where to start
+  - ja: Ctrl（Macは⌘）＋クリックで左上のGキーだけを選ぼう。
+    en: Select only the g key at the top left with Ctrl (⌘ on a Mac)+click.
+  - ja: 関数を追加
+    en: Add the function
+  - ja: 左上を右クリック →「関数呼び出し一覧」→ 関数名 →「この関数を選択に追加」。左上と右上の二本にしよう。
+    en: Right-click the top left → "Function calls" → the function's name → "Add this function to selection". Select the two at the top left and the top right.
+  - ja: 受信先を追加
+    en: Add the receiver
+  - ja: 左上を右クリック →「メッセージ送信一覧」→「このスクリプトが送信するメッセージ受信スクリプトをすべて選択に追加」。
+    en: Right-click the top left → "Message sends" → "Add all receivers of messages sent by this script to selection".
+  - ja: 三本で開始
+    en: Start with three
+  - ja: 左下以外の三本を選んで「コード」→「スクリプトを動かしながら配置する…」→「自動配置を開始」。
+    en: With the three other than the bottom left selected, choose "Code" → "Arrange scripts interactively…" → "Start layout".
+  - ja: 定義を固定
+    en: Pin the definition
+  - ja: 動いている赤い定義をドラッグして、元の場所から離れた位置に置こう。
+    en: Drag the red definition while it moves, and put it away from where it was.
+  - ja: 配置を決める
+    en: Apply the layout
+  - ja: 三本の位置を見て「再配置する」を押そう。
+    en: Look at the positions of the three and press "Rearrange".
+  - ja: 元の配置と比べる
+    en: Compare with the old layout
+  - ja: Ctrl＋Z（Macは⌘＋Z）を一回押して、三本を元の場所に戻そう。
+    en: Press Ctrl+Z (⌘+Z on a Mac) once to put the three back where they were.
 lines:
   want:
-    ja: 星を並べるところと、合図が届くところを、Gキーの近くに集めたいな。
-    en: I want to put the part that lines up the stars and the part that gets the signal near the g key script.
+    ja: 星を並べるとこと、合図が届くとこ、Gキーの近くに集めたいな。見に行くの遠いんだもん。
+    en: I want the part that lines up the stars and the part that gets the signal near the g key script. It's a long way to go and look.
   clarify:
-    ja: Gキーから出る二つの矢印を手がかりにしよう。左下の一本も動かす？
-    en: Let's use the two arrows that start at the g key as clues. Will you move the one at the bottom left, too?
+    ja: Gキーから出る二つの矢印を手がかりにしましょう。左下の一本も動かしますか？
+    en: Let us use the two arrows that start at the g key as clues. Would you like to move the one at the bottom left, too?
   answer:
-    ja: 左下は今の場所でいいよ。つながった三本だけを動かしたい！
-    en: The bottom left is fine where it is. I only want to move the three that are linked!
+    ja: 左下はそこでいいや。つながってる三本だけ動かしたい！
+    en: The bottom left can stay put. I only want to move the three that are linked!
   capability:
-    ja: 右クリックで相手を選択に加えてから、その三本だけで自動配置を始めよう。
-    en: Add the linked scripts to the selection from the right-click menu, then start the automatic layout with just those three.
+    ja: では、右クリックで相手を選択に加えてから、その三本だけで自動配置を始めましょう。
+    en: Then let us add the linked scripts to the selection from the right-click menu, and start the automatic layout with just those three.
   example:
-    ja: 動いている間に定義をつかんで置けば、そこに固定して残りを並べられるよ。
-    en: If you grab the definition while things are moving and put it somewhere, it's pinned there and the rest line up around it.
+    ja: 動いている間に定義をつかんで置けば、そこに固定して残りを並べられます。
+    en: If you grab the definition while things are moving and put it somewhere, it is pinned there and the rest line up around it.
   how:
-    ja: 並べ終わったあと、前の配置と比べられる？
-    en: When it's done, can I compare it with the layout I had before?
+    ja: 勝手に並んでくれるの、最高。終わったあと、前の配置と比べられる？
+    en: It lines them up for me? The best. When it's done, can I compare it with the layout I had before?
   prepare:
-    ja: まずCtrl（Macは⌘）＋クリックで左上のGキーを選ぼう。右クリックの「関数呼び出し一覧」で関数名を開き、「この関数を選択に追加」を選んでね。
-    en: First, select the g key script at the top left with Ctrl (⌘ on a Mac)+click. Right-click, open the function's name in "Function calls" and choose "Add this function to selection".
+    ja: 比べられますよ。まずCtrl（Macは⌘）＋クリックで左上のGキーを選んでください。右クリックの「関数呼び出し一覧」で関数名を開き、「この関数を選択に追加」を選びましょう。
+    en: Yes, you can. First, please select the g key script at the top left with Ctrl (⌘ on a Mac)+click. Right-click, open the function's name in "Function calls" and choose "Add this function to selection".
     figure:
       alt:
         ja: Gキーから関数の定義と合図の受信先へ矢印が出る。
@@ -64,8 +64,8 @@ lines:
         ja: 配置前　左上の矢印をたどろう
         en: 'Before arranging: follow the arrows from the top left'
   entry:
-    ja: 左上をもう一度右クリック。「メッセージ送信一覧」から受信スクリプトをすべて選択に追加しよう。
-    en: Right-click the top left once more. From "Message sends", add all the scripts that receive its messages to the selection.
+    ja: 左上をもう一度右クリックしてください。「メッセージ送信一覧」から、受信スクリプトをすべて選択に追加しましょう。
+    en: Please right-click the top left once more. From "Message sends", add all the scripts that receive its messages to the selection.
     figure:
       alt:
         ja: 上の二本が選ばれた。左上の送信ブロックが次の手がかり。
@@ -74,8 +74,8 @@ lines:
         ja: 定義を追加した後　次は合図をたどろう
         en: 'After adding the definition: follow the signal next'
   try:
-    ja: 三本が青くなったよ。「コード」から「スクリプトを動かしながら配置する」を開いて開始。赤い定義をドラッグして置いてみるね。
-    en: Three are blue. I open "Code" → "Arrange scripts interactively…" and start. Then I drag the red definition and put it somewhere.
+    ja: 三本が青くなった！ 「コード」から「スクリプトを動かしながら配置する」を開いて開始。赤い定義をつかんで、よいしょ、ここに置く。
+    en: Three are blue! I open "Code" → "Arrange scripts interactively…" and start. Then I grab the red definition and, heave-ho, put it here.
     figure:
       alt:
         ja: 左下を除く三本に青い輪郭が付き、定義は右上にある。
@@ -84,8 +84,8 @@ lines:
         ja: 受信先を追加した後　この三本で開始
         en: 'After adding the receiver: start with these three'
   check:
-    ja: 定義が固定されたね。「再配置する」を押して左下が動いていないことを確かめたら、Ctrl＋Z（Macは⌘＋Z）を一回押そう。
-    en: The definition is pinned. Press "Rearrange", check that the bottom left hasn't moved, then press Ctrl+Z (⌘+Z on a Mac) once.
+    ja: 定義が固定されましたね。「再配置する」を押して左下が動いていないことを確かめたら、Ctrl＋Z（Macは⌘＋Z）を一回押してください。
+    en: The definition is pinned. Please press "Rearrange", check that the bottom left has not moved, then press Ctrl+Z (⌘+Z on a Mac) once.
     figure:
       alt:
         ja: 定義の固定と、位置を決めるボタン。
@@ -94,8 +94,8 @@ lines:
         ja: 定義を固定した後　再配置するボタンで確定
         en: 'After pinning the definition: finish with the Rearrange button'
   review:
-    ja: 三本が元の場所に戻った！　次は違う場所に定義を置いて、矢印の見やすさを比べたいな。
-    en: The three went back to their places! Next time I'll put the definition somewhere else and compare how easy the arrows are to read.
+    ja: 三本とも元の場所に戻った！ 定義を別のとこに置いたら、矢印はもっと見やすいかな？ 次はそれ試す。
+    en: The three went back to their places! Would the arrows be easier to read with the definition somewhere else? I'll try that next.
     figure:
       alt:
         ja: 位置を決めたときと、元に戻したとき。左下は同じ位置にある。

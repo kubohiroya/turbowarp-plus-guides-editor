@@ -63,13 +63,13 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I'd like to borrow just the blue block that sets the position from my finished star program.
+        text: I want to borrow just the blue block that sets the position from my finished star program. Making it again is a pain.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: And you don't want to change the original. Let's see whether you can copy it while it's locked.
+        text: And you do not want to change the original. Then let us see whether you can copy it while it is locked.
         waitFor: advance
     - Moko.say:
         styles:
@@ -110,19 +110,19 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: You can still use "Copy Block" when it's locked. "Cut Block" is dimmed, and you can't choose it.
+        text: Not everything. You can still use "Copy Block" when it is locked. "Cut Block" is dimmed, and you cannot choose it.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: example
-        text: If you copy, the original block stays. If you cut, the original script changes.
+        text: If you copy, the original block stays. If you cut, the original script changes. They look alike, but that is the big difference.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: So if I right-click the same blue block, what's different with and without the padlock?
+        text: Really? I want to right-click the same blue block, with and without the padlock, and compare.
         waitFor: advance
     - goto: practice
   practice:
@@ -159,7 +159,7 @@ scenes:
         anchor: prepare
         point:
           block: key
-        text: Right-click the g key hat at the top left, and in "Entire Script" choose "Lock Changes".
+        text: Please do. Right-click the g key hat at the top left, and in "Entire Script" choose "Lock Changes".
         figure:
           asset: result_chapter_11_14_prepare
           alt: Right-click the g key hat.
@@ -172,7 +172,7 @@ scenes:
         anchor: entry
         point:
           block: position
-        text: There's the padlock. Right-click the blue block, check that Cut is dimmed, and choose "Copy Block".
+        text: There is the padlock. Please right-click the blue block, check that Cut is dimmed, and choose "Copy Block".
         figure:
           asset: result_chapter_11_14_entry
           alt: Cut Block is dimmed. Choose "Copy Block" right below it.
@@ -185,7 +185,7 @@ scenes:
         anchor: try
         point:
           block: key
-        text: I copied it, and the blue one is still there. I right-click the g key hat, and in "Entire Script" I unlock it.
+        text: I copied it, and the blue one's still there! Now I right-click the g key hat, and in "Entire Script" I unlock it.
         figure:
           asset: result_chapter_11_14_try
           alt: Check the padlock to the right of the hat, and unlock the same script.
@@ -227,7 +227,7 @@ scenes:
         anchor: check
         point:
           block: position
-        text: Right-click the same blue block. Now you can choose "Cut Block". Cut it, and then undo as well.
+        text: Please right-click the same blue block. Now you can choose "Cut Block". Cut it, and then undo as well.
         figure:
           asset: result_chapter_11_14_check
           alt: Right-clicking the same blue block shows that "Cut Block" is now available.
@@ -242,7 +242,7 @@ scenes:
         anchor: review
         point:
           block: position
-        text: With the padlock I could copy, and without it I could cut, too. The blue one is back where it was. This way I can keep the original safe!
+        text: With the padlock I could only copy, and without it I could cut, too. The blue one's back. If a script matters, lock it and relax!
         figure:
           asset: result_chapter_11_14_review
           alt: After the cut, the red block is connected to the hat. After undoing, the blue one is in between again.

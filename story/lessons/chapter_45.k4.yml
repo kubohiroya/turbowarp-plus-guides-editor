@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 「星を少し増やしたよ」って、どこが変わったの？
+        text: "「星を少し増やしたよ」って言われても、どこが変わったのか分かんない。少しって、何個？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 変更したブロックだけでなく、変更していない条件も確認したい？
+        text: "「少し」は人によって違いますものね。変更したブロックだけでなく、変更していない条件も確認したいですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: うん。星の数は増やしたけれど、間隔は変えていないことも確かめたい。
+        text: "うん。星の数は増やしたけど、間隔はいじってない。それも確かめたい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,9 +59,9 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
-          - "Gitの変更を"
+          - "でしたら、Gitの変更を"
           - span: {text: "ブロックの差分", style: keyword}
-          - "で読んで、変えた値や処理を確かめられるよ。"
+          - "で読みましょう。変えた値や処理を確かめられますよ。"
         figure:
           asset: figure_chapter_45
           alt: "変更をブロックの差分で読む：変更前：星の個数 5 → 変更後：星の個数 6 → 差分：5 → 6"
@@ -71,12 +71,12 @@ scenes:
         styles: [pura]
         anchor: example
         point: {block: call, input: count}
-        text: ファイルの文字や識別子（ブロックや変数を見分けるための名前や記号）を見比べなくても、ブロックの形のまま、個数が5から6に変わった場所を探せるんだ。
+        text: "ファイルの文字や識別子（ブロックや変数を見分けるための名前や記号）を見比べなくても大丈夫です。ブロックの形のまま、個数が5から6に変わった場所を探せるんですよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 変更したブロックと値をGitの差分で読むには？
+        text: "ブロックのまま見られるの？ 文字だらけじゃなくてよかった。変えたブロックと値をGitの差分で読むには？"
         waitFor: advance
     - goto: practice
   practice:
@@ -90,12 +90,12 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: tutorial.references
-        text: Git管理された練習用の作品フォルダを使おう。なければ機能ガイドの差分例を見てね。
+        text: "Git管理された練習用の作品フォルダを使ってください。なければ、機能ガイドの差分例を見てくださいね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
-        text: コミットは、変更をGitの履歴に1つの記録として残すことだよ。ブランチは今の版を保ったまま別の変更を試すための作業の流れで、mainは基本になるブランチの名前。「ローカル Git」は、手元の変更と履歴を確かめてコミットするパネルなんだ。「ローカル Git」のタブを開き、「コミット」を押して、一覧でスプライトの「コード」を選ぼう。ブロックの差分が見られるよ。
+        text: "コミットは、変更をGitの履歴に1つの記録として残すことです。ブランチは今の版を保ったまま別の変更を試すための作業の流れで、mainは基本になるブランチの名前です。「ローカル Git」は、手元の変更と履歴を確かめてコミットするパネルです。「ローカル Git」のタブを開き、「コミット」を押して、一覧でスプライトの「コード」を選んでください。ブロックの差分が見られます。"
         figure:
           asset: result_chapter_45_entry
           alt: "左の一覧で「関数練習」の「コード」が選ばれ、中央に直した所の差分がブロックで出ている。"
@@ -105,7 +105,7 @@ scenes:
         styles: [moko]
         anchor: try
         point: {block: call, input: gap}
-        text: 星の個数が5→6になって、間隔は60のまま変わっていない。この変更を一言で説明してみるね。間違い探しの名人、モコの出番だね。
+        text: "星の個数が5→6で、間隔は60のまま。間違い探しの名人、モコの出番だね。この変更、一言で言うと……何だろう？"
         figure:
           asset: blocks_block_chapter_45_count
           alt: "「gキーが押されたとき」の台本。「星を並べる 5 60」が赤い枠で囲まれています。この個数5が6に変わり、間隔60はそのままです。"
@@ -122,13 +122,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 「一度に出す星を1つ増やした」と言えるね。差分を読めると、変更の目的まで説明しやすいんだ。
+        text: "「一度に出す星を1つ増やした」と言えますね。差分を読めると、変更の目的まで説明しやすくなるんですよ。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 差分を見れば星の個数だけ変わって、間隔はそのままだと説明できるね。
+        text: "次から「少し増やした」はやめる。「星の個数だけ変えた、間隔はそのまま」って、差分を見せながら言うね。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

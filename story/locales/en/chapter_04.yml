@@ -1,43 +1,43 @@
 # 「スプライト一覧から編集対象を選ぶ」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: スプライト一覧から編集対象を選ぶ
-  en: Choose what to edit in the sprite list
-- ja: スプライト一覧で編集対象を探し、その対象のコードや素材を開けます。
-  en: Find what you want to edit in the sprite list, and open its code and assets.
+  - ja: スプライト一覧から編集対象を選ぶ
+    en: Choose what to edit in the sprite list
+  - ja: スプライト一覧で編集対象を探し、その対象のコードや素材を開けます。
+    en: Find what you want to edit in the sprite list, and open its code and assets.
 lines:
   want:
-    ja: 星も背景（ステージに表示する絵）も増えてきた。いま誰のコードを見ているんだろう。星たち、みんな同じ顔してるんだもん。
-    en: I have more stars and more backdrops (the pictures on the stage) than before. Whose code am I looking at? The stars all have the same face.
+    ja: 星も背景（ステージに表示する絵）も増えすぎ。今見てるの、誰のコード？ 星たち、みんな同じ顔してるんだもん。
+    en: Too many stars, too many backdrops (the pictures on the stage). Whose code am I looking at? The stars all have the same face.
   clarify:
-    ja: 名前で探したいのはスプライトかな。それともステージの背景かな？
-    en: Are you looking for a sprite by name, or for a stage backdrop?
+    ja: 同じ顔では迷いますよね。名前で探したいのは、スプライトでしょうか。それともステージの背景でしょうか？
+    en: It is hard to tell them apart. Are you looking for a sprite by name, or for a stage backdrop?
   answer:
-    ja: 星のスプライトのコードを開きたい。背景との違いも確認したいよ。
-    en: I want to open the code of a star sprite. I'd also like to see how that differs from a backdrop.
+    ja: 星のスプライトのコードを開きたい。背景と何が違うのかも気になる。
+    en: I want to open the code of a star sprite. And how's that different from a backdrop?
   capability:
-    ja: スプライト一覧で編集する対象を探して、その対象のコードや素材を開けるよ。
+    ja: スプライト一覧で編集する対象を探すと、その対象のコードや素材を開けます。
     en:
-    - 'In the '
-    - span:
-        text: sprite list
-        style: keyword
-    - ' you find what you want to edit and open its '
-    - span:
-        text: code and assets
-        style: keyword
-    - .
+      - "In the "
+      - span:
+          text: sprite list
+          style: keyword
+      - " you can find what you want to edit and open its "
+      - span:
+          text: code and assets
+          style: keyword
+      - .
   example:
-    ja: 一覧は固定できる。ステージを選ぶと背景やグローバル変数を開けるよ。変数は数や文字を入れておく入れ物で、グローバル変数はどのスプライトからも使えるんだ。
+    ja: 一覧は固定できます。ステージを選ぶと背景やグローバル変数を開けますよ。変数は数や文字を入れておく入れ物で、グローバル変数はどのスプライトからも使えます。
     en: You can pin the list in place. Choose the Stage to open the backdrops and the global variables. A variable is a box for keeping a number or some text, and every sprite can use a global variable.
   how:
-    ja: 名前が分かっているスプライトを、一覧から探すには？
-    en: If I know a sprite's name, how do I find it in the list?
+    ja: 一個ずつ開いて探すのはめんどくさいな。名前が分かってるスプライトを、一覧からさっと探すには？
+    en: Opening them one by one is a pain. If I know a sprite's name, how do I find it fast in the list?
   prepare:
-    ja: 左側にスプライト一覧を開いて、練習用の「関数練習」を探してみよう。
-    en: Open the sprite list on the left and look for the practice sprite, "Function practice".
+    ja: 名前で探せるので、ご安心ください。左側にスプライト一覧を開いて、練習用の「関数練習」を探してみましょう。
+    en: You can look for it by name. Please open the sprite list on the left and look for the practice sprite, "Function practice".
   entry:
-    ja: 左の一覧で名前を検索して、対象をクリックしよう。タブと左のアイコンで、コード・絵・音などを切り替えられるよ。
-    en: Search for the name in the list on the left and click the sprite. The tabs and the icons on the left switch between its code, costumes, sounds and more.
+    ja: 左の一覧で名前を検索して、対象をクリックしてください。タブと左のアイコンで、コード・絵・音などを切り替えられます。
+    en: Please search for the name in the list on the left and click the sprite. The tabs and the icons on the left switch between its code, costumes, sounds and more.
     figure:
       alt:
         ja: 左の一覧の検索欄に「関数」と入り、下に「関数練習」のタイル、右のタブにも「関数練習」と出ている。
@@ -46,11 +46,11 @@ lines:
         ja: 名前で検索した後：合うスプライトだけが残り、押すと中央のタブに名前が出る
         en: 'After searching by name: only the matching sprite is left, and clicking it puts its name on the tab in the middle'
   try:
-    ja: 一覧で「関数練習」を探して、タブの名前が切り替わるか確かめてみるね。
-    en: I'll look for "Function practice" in the list and see if the name on the tab changes.
+    ja: 一覧で「関数練習」を探すね。タブの名前も切り替わるかな？ 見てみる。
+    en: I'll look for "Function practice" in the list. Does the name on the tab change, too? Let's see.
   check:
-    ja: ステージとスプライトを見分けて選べば、修正先を間違えにくいよ。
-    en: If you can tell the Stage from the sprites when you choose, you're less likely to change the wrong one.
+    ja: ステージとスプライトを見分けて選べば、修正先を間違えにくくなります。編集を始める前に、ひと目だけ名前を見てくださいね。
+    en: If you can tell the Stage from the sprites when you choose, you are less likely to change the wrong one. Please take a quick look at the name before you start editing.
   review:
-    ja: 一覧で選ぶ対象と、コード・絵・音のどれを編集するかは別なんだね。
-    en: So choosing a sprite in the list is one thing, and choosing to edit its code, costumes or sounds is another.
+    ja: まず一覧で「誰を」選んで、それから「コード・絵・音のどれを」触るか選ぶんだね。お店を決めてから、メニューを見る感じ。
+    en: "So first I pick who in the list, then I pick which to edit: code, costumes or sounds. Like choosing the restaurant, then looking at the menu."

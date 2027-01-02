@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: If I change "line up stars", which code will it affect?
+        text: If I change "line up stars", what does it affect? I'd hate to fix one thing and break another.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: So you want to look up where the function is called, and learn how far your fix reaches?
+        text: It is wonderful that you are being careful. So you want to look up where the function is called, and learn how far your fix reaches?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to check the code that calls "line up stars", both in a picture and in the code.
+        text: Yeah. I want to see who calls "line up stars", both in a picture and in the code.
         waitFor: advance
     - goto: feature
   feature:
@@ -129,13 +129,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: You can see what is called from where. If you read the places that call it first, it's easier to imagine what your fix will do.
+        text: You can see what is called from where. If you read the places that call it first, it is easier to imagine what your fix will do.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: How do I see in a picture which code calls a function?
+        text: A picture? That's hardly reading at all! How do I see which code calls a function?
         waitFor: advance
     - goto: practice
   practice:
@@ -172,7 +172,7 @@ scenes:
         anchor: prepare
         point:
           block: call
-        text: Open the code of "Function practice". Look for the call and the definition of "line up stars".
+        text: Please open the code of "Function practice". Look for the call and the definition of "line up stars".
         figure:
           asset: blocks_block_chapter_19_call
           alt: Above is the "when g key pressed" script, with the call "line up stars 5 60" outlined in red. Below is the definition of "line up stars", with the definition block outlined in red.
@@ -183,7 +183,7 @@ scenes:
           - pura
         anchor: entry
         point: panel.calls
-        text: Open the graph with "Calls" on the left edge of the editor panel. It shows where each function is called from. Choose the definition or a caller in the graph to see its code.
+        text: Please open the graph with "Calls" on the left edge of the editor panel. It shows where each function is called from. Choose the definition or a caller in the graph to see its code.
         figure:
           asset: result_chapter_19_entry
           alt: An arrow runs from the "when g key pressed" box to the "line up stars" box.
@@ -193,7 +193,7 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: I'll follow the arrow from "when g key pressed" to the definition of "line up stars". When I choose something in the graph, its code opens.
+        text: I follow the arrow from "when g key pressed" to the definition of "line up stars". Ooh, when I choose something in the graph, its code opens!
         figure:
           asset: blocks_block_chapter_19_call
           alt: Above is the "when g key pressed" script, with the call "line up stars 5 60" outlined in red. Below is the definition of "line up stars", with the definition block outlined in red.
@@ -232,14 +232,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: You can learn more about building programs with functions in "Functions", another course with Pura and Moko.
+        text: You can learn more about building programs with functions in "Functions", another course with Pura and Moko. I have plenty more to tell you there.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So I can go from the caller to the definition and read what the function really does. I bet I could make a graph of who calls whom in my family.
+        text: Plenty, huh... Anyway, I can go from the caller to the definition and read what it really does. I bet I could make a graph of who calls whom at home.
         waitFor: advance
 bubbleStyles:
   pura:

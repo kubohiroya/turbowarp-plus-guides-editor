@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 同じ名前のファイルがいっぱい。誰の、どの作品だっけ？
+        text: "同じ名前のファイルがいっぱい。これ、誰の、どの作品だっけ？ 冷蔵庫の、名前を書いてないプリンみたい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 見せる作品名と、保存するファイル名を分けて整理したい？
+        text: "それは困りますね。見せる作品名と、保存するファイル名を分けて整理しましょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: そう。受け取った人が作品と版と作者を見分けられるようにしたい。
+        text: "うん。もらった人が、どの作品の何番目の版で、作者は誰か、ぱっと分かるようにしたい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -63,17 +63,17 @@ scenes:
           - span: {text: "タイトル・作者・作品概要", style: keyword}
           - "を書いて、"
           - span: {text: "保存用の名前", style: keyword}
-          - "も確かめられるよ。"
+          - "も確かめられますよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 作品タイトルは見せるための名前だよ。保存用の名前は、作品フォルダや、後の単元で学ぶGitHubのリポジトリ（履歴を管理する作品の保管場所）の名前に使うから、英数字と「-」「_」「.」で付けよう。
+        text: "作品タイトルは見せるための名前です。保存用の名前は、作品フォルダや、後の単元で学ぶGitHubのリポジトリ（履歴を管理する作品の保管場所）の名前に使いますので、英数字と「-」「_」「.」で付けてください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 作品情報と保存用の名前は、どこで設定するの？
+        text: "見せる名前と、しまう名前か。どこで設定するの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -87,13 +87,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: editor.projectTitle
-        text: 練習用の作品で、画面に表示されている題名とファイル名を見ておこう。
+        text: "まず練習用の作品で、画面に表示されている題名とファイル名を見ておきましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: editor.fileMenu
-        text: 「ファイル」→「作品の設定」→「作品のプロパティ」で、作品タイトル・作品概要・作者名（作品を作った人として記録される名前）・保存用の名前を入れよう。作者名と連絡先はSB3を受け取った人にも見えるから、本名やメールではなくニックネームにしてね。
+        text: "「ファイル」→「作品の設定」→「作品のプロパティ」で、作品タイトル・作品概要・作者名（作品を作った人として記録される名前）・保存用の名前を入れてください。作者名と連絡先はSB3を受け取った人にも見えますから、本名やメールではなくニックネームにしてくださいね。"
         figure:
           asset: result_chapter_39_entry
           alt: "上はファイルメニューの「作品の設定」の中の「作品のプロパティ」、下は入力の画面。作品タイトルに「星集め 第2版」、保存用の名前に「hoshi-v2」と入っている。"
@@ -102,7 +102,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 表示名「星集め 第2版」と、保存用の名前を1組考えてみるね。作者名は『世界一のモコ』にしておこうかな。
+        text: "表示名は「星集め 第2版」っと。保存用の名前は何がいいかな、1組で考えてみるね。作者名は『世界一のモコ』にしとこう。"
         waitFor: advance
     - goto: more
   more:
@@ -115,13 +115,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 例えば「星集め 第2版」と「star-catch-v2」だよ。こうしておくと、配る相手が作品や作者を見分けやすくなるんだ。
+        text: "すてきな作者名ですね。例えば「星集め 第2版」と「star-catch-v2」はいかがですか。こうしておくと、配る相手が作品や作者を見分けやすくなりますよ。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 表示する題名と保存名は別なんだね。配る作品に個人情報を入れないようにするよ。
+        text: "見せる題名と保存用の名前は、別々につけていいんだ。それと、配る作品に個人情報は入れない。ここは気をつけるよ。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

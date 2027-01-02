@@ -1,31 +1,31 @@
 # 「テストで期待する動きを確認する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: テストで期待する動きを確認する
-  en: Check the behavior you expect with a test
-- ja: 期待する操作と結果をテストに書き、作品の動作を検査できます。
-  en: Write the actions and the result you expect as a test, and check that your project works that way.
+  - ja: テストで期待する動きを確認する
+    en: Check the behavior you expect with a test
+  - ja: 期待する操作と結果をテストに書き、作品の動作を検査できます。
+    en: Write the actions and the result you expect as a test, and check that your project works that way.
 lines:
   want:
-    ja: 毎回遊んで確認するのは楽しいけど、直すたびに全部は大変だな。
-    en: Playing the game to check it is fun, but doing all of it after every fix is a lot of work.
+    ja: 遊んで確認するのは楽しいよ。でも、直すたびに全部やり直すのは、めんどくさいなあ。
+    en: Playing the game to check it is fun. But doing it all over again after every fix? What a pain.
   clarify:
-    ja: 毎回同じ初期値（始める前に変数へ入れておく最初の値）から、同じ操作の結果を確かめたいのかな？
-    en: So you want to do the same actions from the same initial values every time, and check the result? Initial values are what you put in the variables before you start.
+    ja: その気持ち、自動化の第一歩ですよ。毎回同じ初期値（始める前に変数へ入れておく最初の値）から、同じ操作の結果を確かめたいのでしょうか？
+    en: That feeling is the first step to automation. Would you like to do the same actions from the same initial values every time, and check the result? Initial values are what you put in the variables before you start.
   answer:
-    ja: うん。加点を2回呼んだときに、得点が20になるか確かめたい。
-    en: Yes. I want to check that the score is 20 after I add points twice.
+    ja: うん。加点を2回呼んだら、得点がちゃんと20になるか見たい。
+    en: Yeah. I want to see that the score really is 20 after I add points twice.
   capability:
-    ja: 期待する操作と結果をテストに書いて、作品の動きを検査できるよ。
+    ja: それでしたら、期待する操作と結果をテストに書いて、作品の動きを検査できます。
     en:
-    - 'You can write '
-    - span:
-        text: the actions and the result you expect
-        style: keyword
-    - ' as a '
-    - span:
-        text: test
-        style: keyword
-    - ', and check how your project works.'
+      - "In that case, you can write "
+      - span:
+          text: the actions and the result you expect
+          style: keyword
+      - " as a "
+      - span:
+          text: test
+          style: keyword
+      - ", and check how your project works."
     figure:
       alt:
         ja: テストで期待する動きを確認する：入力や操作を決める → 期待する結果を決める → 実際の結果と比較する
@@ -34,23 +34,23 @@ lines:
         ja: テストで期待する動きを確認する
         en: Check the behavior you expect with a test
   example:
-    ja: 例えば得点0から加点を2回呼んだら、結果は20になると期待するんだ。このように、正しく動いたときに出るはずの値を期待値というよ。「2回加点すると20」のように、何を確かめるテストか名前にしよう。
-    en: Say the score is 0 and you call "add points" twice. You expect 20. The value you should get when everything works is called the expected value. Give the test a name that says what it checks, such as "Adding points twice makes 20".
+    ja: 例えば得点0から加点を2回呼んだら、結果は20になると期待します。このように、正しく動いたときに出るはずの値を期待値といいます。「2回加点すると20」のように、何を確かめるテストか分かる名前にしましょう。
+    en: Say the score is 0 and you call "add points" twice. You expect 20. The value you should get when everything works is called the expected value. Please give the test a name that says what it checks, such as "Adding points twice makes 20".
   how:
-    ja: ぼくのこの前のテストは20点だったけど……。得点が20になることを確かめるテストは、どう組めばいい？
-    en: I got 20 on my last test at school, but... How do I put together a test that checks that the score becomes 20?
+    ja: ぼくのこの前のテストは20点だったけど……。こっちのテストは、20になったら合格なんだね。どう組めばいい？
+    en: I got 20 on my last test at school, but... On this one, 20 is a pass! How do I put it together?
   prepare:
-    ja: 練習用作品にTurboWarp-Testが使えることを確認しよう。使えない場合は準備・操作・期待値を紙に整理してね。
-    en: Check that you can use TurboWarp-Test in a practice project. If you can't, write the setup, the actions and the expected value on paper.
+    ja: 練習用作品でTurboWarp-Testが使えることを確認してください。使えない場合は、準備・操作・期待値を紙に整理しましょう。
+    en: Please check that you can use TurboWarp-Test in a practice project. If you cannot, please write the setup, the actions and the expected value on paper.
   entry:
-    ja: TurboWarp-Testのテストハット（1つのテストの始まりを表すハットブロック）に名前を付けて、準備、操作、確かめるブロックを書こう。
-    en: Name a TurboWarp-Test test hat (a hat block that marks the start of one test). Then add blocks for the setup, the actions and the check.
+    ja: TurboWarp-Testのテストハット（1つのテストの始まりを表すハットブロック）に名前を付けて、準備、操作、確かめるブロックを順に書いてください。
+    en: Please name a TurboWarp-Test test hat (a hat block that marks the start of one test). Then add blocks for the setup, the actions and the check, in that order.
   try:
-    ja: 「2回加点したら20」を確かめるには、準備・操作・期待値をどう書く？
-    en: To check "Adding points twice makes 20", what do I write for the setup, the actions and the expected value?
+    ja: 準備、操作、期待値、と。「2回加点したら20」だと、それぞれ何て書けばいいの？
+    en: Setup, actions, expected value. For "Adding points twice makes 20", what do I write for each one?
   check:
-    ja: 得点0から2回呼んで、20と比べよう。テストでは緑の旗（作品の実行を始めるボタン）を押さないから、旗で動く準備も動かないよ。得点を0にするブロックは、テストの中に入れてね。
-    en: Start from score 0, call it twice, and compare with 20. A test doesn't press the green flag (the button that starts your project), so setup that runs on the flag doesn't run, either. Put the block that sets the score to 0 inside the test.
+    ja: 得点0から2回呼んで、20と比べます。テストでは緑の旗（作品の実行を始めるボタン）を押さないので、旗で動く準備も動きません。得点を0にするブロックは、テストの中に入れてくださいね。
+    en: Start from score 0, call it twice, and compare with 20. A test does not press the green flag (the button that starts your project), so setup that runs on the flag does not run, either. Please put the block that sets the score to 0 inside the test.
   review:
-    ja: 初期状態を決めて、操作を実行し、期待した値と比べるのがテストなんだね。
-    en: 'So a test is: decide the starting state, do the actions, and compare with the value I expected.'
+    ja: 最初の状態をそろえて、動かして、思ってた値と比べる。味見と同じだ！ 学校のテストより、こっちのが好き。
+    en: Set the starting state, run it, and compare with the value I expected. It's just like tasting the soup! I like this better than tests at school.

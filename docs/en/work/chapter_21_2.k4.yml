@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: The number of milks on my shopping list says "lots". I can't add that up!
+        text: The number of milks on my shopping list says "lots". I can't add that up! OK, I'm the one who wrote it.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Do you want to decide that the count column takes only numbers?
+        text: I can tell how much you like milk. Do you want to decide that the count column takes only numbers?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to notice right away when I make a mistake.
+        text: Yeah. Tell me right away when I get it wrong. Hunting for mistakes later is a pain.
         waitFor: advance
     - goto: feature
   feature:
@@ -129,13 +129,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: '"item" is text and "count" is a number. Put in one item, and the editor works out the types from it.'
+        text: '"item" is text and "count" is a number. Put in one item, and the editor works out the types from it. This is called type inference, and it is truly... ah, let me save that for another day.'
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Can one item of a list hold both a name and a count?
+        text: Now I'm curious... but it sounds long. Hey, can one item of a list hold both a name and a count?
         waitFor: advance
     - goto: practice
   practice:
@@ -171,19 +171,19 @@ scenes:
           - pura
         anchor: prepare
         point: sprite.list
-        text: It can. In "Properties" of "Function practice", press "Add a new sprite variable", choose "List" and name it "shopping note". Tick the box to the left of the name, and it appears in the variable list. On its row, press the table icon (Edit in a tab).
+        text: It can. In "Properties" of "Function practice", press "Add a new sprite variable", choose "List" and name it "shopping note". Tick the box to the left of the name, and it appears in the variable list. On its row, please press the table icon (Edit in a tab).
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: fill
-        text: Press "Add row", type {"item":"apple","count":3} in the cell and press Enter. The table then gets the columns "item" and "count".
+        text: Please press "Add row", type {"item":"apple","count":3} in the cell and press Enter. The table then gets the columns "item" and "count".
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
-        text: Open "Declared type" at the bottom of the table and press "Declare the guessed type…". Check that "item" is Text and "count" is Number, then press "Make the declaration".
+        text: Please open "Declared type" at the bottom of the table and press "Declare the guessed type…". Check that "item" is Text and "count" is Number, then press "Make the declaration".
         figure:
           asset: result_chapter_21_2_entry
           alt: '"Declared type" below the table shows Text for "item" and Number for "count". The "Make the declaration" button is outlined in red.'
@@ -193,13 +193,13 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: 'I added a row, and the count was 0 from the start. When I typed "lots" there, it stopped me: "Not a number"!'
+        text: 'I added a row, and the count was 0 from the start. Then I typed "lots" there, and... it stopped me: "Not a number"!'
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: mark
-        text: If you change the menu on the right to "Text" and press Enter, the value goes in. But it gets a red mark, which tells you that it does not fit.
+        text: It told you right away. If you change the menu on the right to "Text" and press Enter, the value goes in. But it gets a red mark, which tells you that it does not fit.
         figure:
           asset: result_chapter_21_2_mark
           alt: In the second row of the "shopping note" table, the "count" of "milk" is "lots", and the cell has a red mark.
@@ -238,14 +238,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: The mark only tells you; it does not stop the project. Also, a project with the declaration block does not open in Scratch, so leave it out of projects you use there.
+        text: The mark only tells you; it does not stop the project. Also, a project with the declaration block does not open in Scratch, so please leave it out of projects you use there.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So if I decide "numbers only" first, mistakes show up in red. I changed the milk to 2. ...Though I did want lots.
+        text: If I decide "numbers only" first, mistakes show up in red. I changed the milk to 2. ...Though I did want lots.
         waitFor: advance
 bubbleStyles:
   pura:

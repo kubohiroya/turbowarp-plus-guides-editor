@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "「星空」へ移るって書いてあるよ。星空のお話はどこから始まるのかな。"
+        text: "「星空」へ移るって書いてあるよ。で、星空のお話ってどこから始まるの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: "行き先を指定するブロックと、そのシーンを作るブロックを見比べよう。"
+        text: "よい疑問ですね。行き先を指定するブロックと、そのシーンを作るブロックを見比べてみましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: "どっちにも「星空」って書いてある！　この二つがつながっているんだね。"
+        text: "あ、どっちにも「星空」って書いてある！ この二つ、つながってるんだ。"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,17 +58,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: "紙芝居のように、名前で行き先を示す拡張ブロックがあるよ。このつながりを参照と呼ぶよ。"
+        text: "その通りです。紙芝居のように、名前で行き先を示す拡張ブロックがあります。このつながりを参照と呼びます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: "「星空」へ移る命令から、「星空」のシーンへ矢印が伸びるよ。"
+        text: "「星空」へ移る命令から、「星空」のシーンへ矢印が伸びます。目でたどれるので、迷いにくいですよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: "この矢印を隠したら、行き先の名前も消えちゃうの？"
+        text: "じゃあ、この矢印を隠したら、行き先の名前も消えちゃうの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -82,7 +82,7 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: {block: sceneGo}
-        text: "まず、Ctrl（Macは⌘）を押しながら「星空」へ移るブロックをクリックしよう。"
+        text: "試してみましょう。まず、Ctrl（Macは⌘）を押しながら「星空」へ移るブロックをクリックしてください。"
         figure:
           asset: result_chapter_11_10_prepare
           alt: "左上の命令と右下のシーンに同じ名前がある。"
@@ -93,7 +93,7 @@ scenes:
         styles: [pura]
         anchor: entry
         point: {block: sceneGo}
-        text: "空白を右クリックして「矢印の表示」を開こう。「拡張ブロックの参照」のチェックを外してみて。"
+        text: "空白を右クリックして「矢印の表示」を開きます。「拡張ブロックの参照」のチェックを外してみてください。"
         figure:
           asset: result_chapter_11_10_entry
           alt: "空白を右クリックし、矢印の表示の中の拡張ブロックの参照を選ぶ。"
@@ -104,7 +104,7 @@ scenes:
         styles: [moko]
         anchor: try
         point: {block: sceneTarget}
-        text: "線が消えても「星空」のままだ！　同じメニューでもう一度チェックを付けるね。"
+        text: "線は消えたけど、名前は「星空」のまま！ 同じメニューでもう一回チェックを付けとくね。"
         figure:
           asset: result_chapter_11_10_try
           alt: "二つのブロックを結んでいた線だけが消えた。"
@@ -123,7 +123,7 @@ scenes:
         styles: [pura]
         anchor: check
         point: {block: sceneTarget}
-        text: "矢印の先が分かったね。Ctrl（Macは⌘）を押しながら、今度は行き先のシーンもクリックして追加しよう。"
+        text: "矢印の先が分かりましたね。Ctrl（Macは⌘）を押しながら、今度は行き先のシーンもクリックして追加してください。"
         figure:
           asset: result_chapter_11_10_check
           alt: "左上から右下の紫色のシーンに矢印が伸びている。"
@@ -135,7 +135,7 @@ scenes:
         styles: [moko]
         anchor: review
         point: {block: sceneGo}
-        text: "両方に青い輪郭が付いたよ。矢印の表示を変えても、同じ名前のシーンに行けるんだね。"
+        text: "両方に青い輪郭が付いた！ 矢印を隠しても出しても、同じ名前のシーンにちゃんと行けるんだ。"
         figure:
           asset: result_chapter_11_10_review
           alt: "星空へ移る命令と星空のシーンに青い輪郭が付いている。"

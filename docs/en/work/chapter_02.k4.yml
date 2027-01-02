@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I made a star collecting game in Scratch. Do I have to make it all over again? I'm ready to redraw every single star, but...
+        text: I made a star collecting game in Scratch. Do I have to make it all over again? Redrawing every single star... I'm sleepy just thinking about it.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Have you saved your star game from Scratch as an SB3 file?
+        text: You do not have to redraw them. Have you saved your star game from Scratch as an SB3 file?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes, I saved an SB3. I want to keep its code (the instructions that make the project work) and its assets (the pictures and sounds).
+        text: "Yep, I saved an SB3. I want to bring all of it: the code (the instructions that make the project work) and the assets (the pictures and sounds)."
         waitFor: advance
     - goto: feature
   feature:
@@ -115,7 +115,7 @@ scenes:
           - span:
               text: SB3 file
               style: keyword
-          - " saved from Scratch in the TurboWarp Plus editor."
+          - " saved from Scratch in the TurboWarp Plus editor. By the way, an SB3 is like a box with the code, pictures and sounds packed inside, and its project.json... excuse me, let us move on to opening it."
         figure:
           asset: figure_chapter_02
           alt: "Open a Scratch project: SB3 file, save the project → File menu, open the project → Editor, keep editing"
@@ -126,13 +126,13 @@ scenes:
           - pura
         anchor: example
         point: editor.fileMenu
-        text: You can make a new project, or open an SB3 on your device, an SB3 from a URL, or a project folder (a folder that holds one project as several files). You'll find every one of them in the File menu.
+        text: You can make a new project, or open an SB3 on your device, an SB3 from a URL, or a project folder (a folder that holds one project as several files). You will find every one of them in the File menu.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Which menu item opens the SB3 I saved?
+        text: That's a lot of ways in. Which menu item opens the SB3 I saved?
         waitFor: advance
     - goto: practice
   practice:
@@ -168,14 +168,14 @@ scenes:
           - pura
         anchor: prepare
         point: editor.sourceTab
-        text: The project you have open now holds the script that runs our conversation (the part of the lesson that says who speaks when) and some blocks. A block is a piece that stands for one instruction. Put blocks together and you have code. Save this project first, and check where the SB3 file you want to open is.
+        text: The project you have open now holds the script that runs our conversation (the part of the lesson that says who speaks when) and some blocks. A block is a piece that stands for one instruction. Put blocks together and you have code. Please save this project first, and check where the SB3 file you want to open is.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: editor.fileMenu
-        text: To open an SB3 saved from Scratch, choose "File" → "Open SB3 File…".
+        text: To open an SB3 saved from Scratch, please choose "File" → "Open SB3 File…".
         figure:
           asset: result_chapter_02_entry
           alt: The File menu is open, and "Open SB3 File…" is outlined in red.
@@ -186,13 +186,13 @@ scenes:
           - moko
         anchor: try
         point: editor.fileMenu
-        text: I'll look for "Open SB3 File…" in the File menu. Before I really open another project, I'll save this one.
+        text: "\"Open SB3 File…\" in the File menu. I'll go look for it. Before I really open another project, I'll save this one."
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: guide-off
-        text: When you switch projects, the pop-out guide (the help that appears on top of the editor) turns off for the moment.
+        text: When you switch projects, the pop-out guide (the help that appears on top of the editor) turns off for the moment. Please do not worry, nothing is broken.
         waitFor: advance
     - goto: more
   more:
@@ -234,7 +234,7 @@ scenes:
         styles:
           - moko
         anchor: review
-        text: So I save the project I have before I open another one. I'll also check the name of the project that opens.
+        text: Save the project I have before I open another one. Then check the name of the one that opens. And no redrawing stars!
         waitFor: advance
 bubbleStyles:
   pura:

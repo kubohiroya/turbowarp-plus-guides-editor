@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: Which block does lining up the stars start from?
+        text: Which block does lining up the stars start from? I don't want to read everything from the top.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Do you want to tell apart the code that starts from an event and the function that gets called?
+        text: You do not have to read it all. Do you want to tell apart the code that starts from an event and the function that gets called?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: I want to find the code that starts with the G key and the definition of "line up stars". The G stands for "Go, go, go"... or does it?
+        text: Yeah. I want to find the code that starts with the G key and the definition of "line up stars". The G stands for "gimme lunch"... or does it?
         waitFor: advance
     - goto: feature
   feature:
@@ -111,7 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "From the "
+          - "I am afraid it does not. From the "
           - span:
               text: list of hats and functions
               style: keyword
@@ -127,7 +127,7 @@ scenes:
         styles:
           - moko
         anchor: how
-        text: What do I open to find events and function definitions in a list?
+        text: A list makes it quick! What do I open to find events and function definitions?
         waitFor: advance
     - goto: practice
   practice:
@@ -163,14 +163,14 @@ scenes:
           - pura
         anchor: prepare
         point: panel.code
-        text: Open the code of "Function practice" and look at the icons on the left edge.
+        text: Please open the code of "Function practice" and look at the icons on the left edge.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: panel.functions
-        text: Among the buttons on the left edge of the editor panel (where you edit code), open "Hats and functions". Click an item, and its script opens on the right.
+        text: Among the buttons on the left edge of the editor panel (where you edit code), please open "Hats and functions". Click an item, and its script opens on the right.
         figure:
           asset: result_chapter_17_entry
           alt: The second icon on the left edge is outlined in red, and the list has "when g key pressed", "when I start as a clone" and "line up stars".
@@ -180,7 +180,7 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: In "Function practice", I'll look in the list for "when g key pressed" and the definition of "line up stars".
+        text: In "Function practice", I'll look in the list for "when g key pressed" and the definition of "line up stars". Where are you, where are you...
         figure:
           asset: blocks_block_chapter_17_hats
           alt: Above is the "when g key pressed" script, and below is the definition of "line up stars". The hat block and the definition block are outlined in red.
@@ -219,14 +219,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: A hat is where code starts when something happens. A definition is code that works when it's called.
+        text: This is important, so once more. A hat is where code starts when something happens. A definition is code that works when it is called.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So a hat is what gets the code going, and a function definition is the code that gets called.
+        text: A hat is what gets going when someone shouts "dinner!". A definition is the helper that works when it's called. Got it!
         waitFor: advance
 bubbleStyles:
   pura:

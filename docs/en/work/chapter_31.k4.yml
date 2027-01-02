@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: There are lots of settings packed into one argument, and I don't know where to write what.
+        text: There's a looong list of settings squeezed into one argument. I can't tell where to write what.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: So instead of one long string, you want to check what goes into each setting?
+        text: Just reading it is tiring, is it not? So instead of one long string, you would like to check what goes into each setting?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to tell the box for a number of times from the box for a line of speech.
+        text: Yeah. One box for a number of times, one for a line of speech. Divided up, like a lunch box.
         waitFor: advance
     - goto: feature
   feature:
@@ -111,7 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "In the form of an extension that has one, you can check "
+          - "That lunch box is a form. If an extension has one, you can check "
           - span:
               text: the names and types of the items
               style: keyword
@@ -121,13 +121,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: If a required item is missing or a type is wrong, you find out right there. Some extensions also let you edit nested items (items inside an item).
+        text: If a required item is missing or a type is wrong, you find out right there. Some extensions also let you edit nested items (items inside an item). Nesting can go very deep, and... oh, let us move on.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: How do I open a form where I can type a value for each item?
+        text: Glad you came back. So how do I open this form where I can type a value for each item?
         waitFor: advance
     - goto: practice
   practice:
@@ -163,19 +163,19 @@ scenes:
           - pura
         anchor: prepare
         point: tutorial.references
-        text: Get a block ready from an extension that has a form. If you can't, look at the example in the feature guide.
+        text: Please get a block ready from an extension that has a form. If you cannot, please look at the example in the feature guide.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
-        text: Open the form from a block of that extension, and fill it in while you read the names of the items.
+        text: Please open the form from a block of that extension, and fill it in while you read the names of the items.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: try
-        text: I typed "lots" for how many times a scene appears. If it needs a number, how do I fix it?
+        text: I typed "lots" for how many times a scene appears. Well, I want lots of them! If it needs a number, how do I fix it?
         waitFor: advance
     - goto: more
   more:
@@ -210,14 +210,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: Match the type the item asks for, and type the number of times in digits. You can use a form with extensions that have one.
+        text: I see what you mean, but please match the type the item asks for, and type the number of times in digits. You can use a form with extensions that have one.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: "So the kind of value you can type depends on the item. For a number of times, I use a number. \"Favorite food: all of it\" in a survey isn't a number, so it won't go in."
+        text: "So each box takes its own kind of thing. A number of times takes a number. \"Favorite food: all of it\" in a survey isn't a number, so it won't go in."
         waitFor: advance
 bubbleStyles:
   pura:

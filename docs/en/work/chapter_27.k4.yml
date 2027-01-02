@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I want to change the lettering of my title. Can I share it with friends so that it looks the same to them?
+        text: I want cooler lettering for my title. If I share it with friends, will it look the same to them?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Do you want people to be able to read the title even if they aren't online?
+        text: That is a good thing to think about. Would you like people to be able to read the title even if they are not online?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. Even if the font can't be loaded, I don't want the letters to be cut off.
+        text: Yeah. Even if the font can't be loaded, I don't want the letters chopped off.
         waitFor: advance
     - goto: feature
   feature:
@@ -115,11 +115,11 @@ scenes:
           - span:
               text: web font
               style: keyword
-          - " and a "
+          - ", and a "
           - span:
               text: fallback font
               style: keyword
-          - .
+          - " for when the web font cannot be used."
         figure:
           asset: figure_chapter_27
           alt: "Use web fonts for text: web font, when you can use it → fallback font, when you can't"
@@ -135,7 +135,7 @@ scenes:
         styles:
           - moko
         anchor: how
-        text: How do I choose a web font and a fallback font in the paint editor?
+        text: A fallback font is like your second favorite bread for when the best one's sold out. How do I choose the web font and the fallback font in the paint editor?
         waitFor: advance
     - goto: practice
   practice:
@@ -171,13 +171,13 @@ scenes:
           - pura
         anchor: prepare
         point: panel.costumes
-        text: Open the costumes in a practice copy, and select some text or type something new.
+        text: Please open the costumes in a practice copy, and select some text or type something new.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
-        text: In the paint editor, open "Fonts…" and then "Add a web font", and choose a font and a fallback font. You can use the font you added from the font list of the text tool.
+        text: In the paint editor, please open "Fonts…" and then "Add a web font", and choose a font and a fallback font. You can use the font you added from the font list of the text tool.
         figure:
           asset: result_chapter_27_entry
           alt: The "Fonts" window has "Add a system font" and "Add a web font", and "Add a web font" is outlined in red.
@@ -187,7 +187,7 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: With a cool font, even my own writing looks better... I think. But if the title only just fits on one line, what should I check for when the fallback font is used?
+        text: With a cool font, even my own writing looks better... I think. But my title only just fits on one line. What do I check for when the fallback font is used?
         waitFor: advance
     - goto: more
   more:
@@ -222,14 +222,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: The width of the letters, the line breaks and the look. Before you share your project, check that it can also be read in the fallback font.
+        text: The width of the letters, the line breaks and the look. Even with the same number of letters, the width differs from font to font. Before you share your project, please check that it can also be read in the fallback font.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So I check that the text can be read in the fallback font, in case the font can't be loaded.
+        text: Even if the font I like can't be loaded, it's safe as long as people can read the fallback one. I'll look at that version, too, before I share it.
         waitFor: advance
 bubbleStyles:
   pura:

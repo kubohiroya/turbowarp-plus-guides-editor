@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: '"I added a few stars." So what changed, exactly?'
+        text: '"I added a few stars." OK, but what changed, exactly? How many is a few?'
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: You want to check not only the block that changed, but also what didn't change?
+        text: '"A few" does mean different things to different people. Would you like to check not only the block that changed, but also what did not change?'
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to make sure that I added stars but didn't change the gap.
+        text: Yeah. I added stars, but I didn't touch the gap. I want to make sure of that, too.
         waitFor: advance
     - goto: feature
   feature:
@@ -111,11 +111,11 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "You can read changes in Git as "
+          - "In that case, please read the changes in Git as "
           - span:
               text: a diff of blocks
               style: keyword
-          - ", and check which values and code you changed."
+          - . You can check which values and code you changed.
         figure:
           asset: figure_chapter_45
           alt: "Read changes as a diff of blocks: before, 5 stars → after, 6 stars → the diff, 5 → 6"
@@ -128,13 +128,13 @@ scenes:
         point:
           block: call
           input: count
-        text: You don't have to compare the text of files and identifiers (the names and symbols that tell blocks and variables apart). You see real blocks, and find where the count went from 5 to 6.
+        text: You do not have to compare the text of files and identifiers (the names and symbols that tell blocks and variables apart). You see real blocks, and find where the count went from 5 to 6.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: How do I read a changed block and its value in a Git diff?
+        text: I get to see real blocks? Phew, no walls of text. How do I read a changed block and its value in a Git diff?
         waitFor: advance
     - goto: practice
   practice:
@@ -170,13 +170,13 @@ scenes:
           - pura
         anchor: prepare
         point: tutorial.references
-        text: Use a practice project folder that's managed with Git. If you don't have one, look at the example of a diff in the feature guide.
+        text: Please use a practice project folder that is managed with Git. If you do not have one, please look at the example of a diff in the feature guide.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
-        text: A commit leaves your changes in the Git history as one record. A branch is a line of work for trying another change while you keep the current version, and main is the name of the basic branch. "Local Git" is the panel where you check the changes and history on your computer, and commit. Open the "Local Git" tab, press "Commit", and choose "Code" of the sprite in the list. You'll see the diff of the blocks.
+        text: A commit leaves your changes in the Git history as one record. A branch is a line of work for trying another change while you keep the current version, and main is the name of the basic branch. "Local Git" is the panel where you check the changes and history on your computer, and commit. Please open the "Local Git" tab, press "Commit", and choose "Code" of the sprite in the list. You will see the diff of the blocks.
         figure:
           asset: result_chapter_45_entry
           alt: '"Code" of "Function practice" is chosen in the list on the left, and the diff of the fixed part appears as blocks in the middle.'
@@ -189,7 +189,7 @@ scenes:
         point:
           block: call
           input: gap
-        text: The number of stars went from 5 to 6, and the gap is still 60. I'll explain this change in one sentence. Spot-the-difference champion Moko, at your service!
+        text: The number of stars went from 5 to 6, and the gap is still 60. Spot-the-difference champion Moko, at your service! Now, this change in one sentence is... what?
         figure:
           asset: blocks_block_chapter_45_count
           alt: The script under "when g key pressed". "line up stars 5 60" is outlined in red. The count of 5 changes to 6, and the gap of 60 stays the same.
@@ -228,14 +228,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: You could say "I added one more star to each row". When you can read a diff, it's easier to explain what the change is for.
+        text: You could say "I added one more star to each row". When you can read a diff, it is easier to explain what the change is for.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: Looking at the diff, I can explain that only the number of stars changed and the gap stayed the same.
+        text: "No more \"a few stars\" from me. I'll show the diff and say: \"I only changed the number of stars. The gap's the same.\""
         waitFor: advance
 bubbleStyles:
   pura:

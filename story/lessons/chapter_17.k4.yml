@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 星を並べる処理は、どのブロックから始まるの？
+        text: "星を並べる処理って、どのブロックから始まるの？ 上から全部読むのは、やだよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 出来事から始まる処理と、呼び出される関数を区別して見たい？
+        text: "全部読まなくても大丈夫ですよ。出来事から始まる処理と、呼び出される関数を区別して見たいのでしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: Gキーから始まる処理と「星を並べる」の定義を、それぞれ探したい。Gキーの『G』は『がんばる』のG……じゃないよね。
+        text: "うん。Gキーから始まるやつと「星を並べる」の定義、どっちも探したい。Gキーの『G』は『ごはん』のG……じゃないよね。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,18 +59,19 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
+          - "残念ながら違います。"
           - span: {text: "ハットと関数の一覧", style: keyword}
-          - "から、処理の入口と定義へ移動できるよ。"
+          - "から、処理の入口と定義へ移動できますよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: ハットブロックは、イベントが起きたときに処理を始めるブロックだよ。関数の定義も同じ一覧から探せるんだ。
+        text: "ハットブロックは、イベントが起きたときに処理を始めるブロックです。関数の定義も同じ一覧から探せます。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: イベントや関数の定義を一覧で探すには、どこを開くの？
+        text: "一覧があるなら早いや！ イベントとか関数の定義を探すには、どこを開くの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -84,13 +85,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: panel.code
-        text: 「関数練習」のコードを開いて、左端のアイコンを見よう。
+        text: "「関数練習」のコードを開いて、左端のアイコンを見てください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: panel.functions
-        text: 編集パネル（コードを編集する画面）の左端に並ぶボタンから、「ハット・関数一覧」を開くよ。項目をクリックすると、そのスクリプトが右側に開くよ。
+        text: "編集パネル（コードを編集する画面）の左端に並ぶボタンから、「ハット・関数一覧」を開きましょう。項目をクリックすると、そのスクリプトが右側に開きます。"
         figure:
           asset: result_chapter_17_entry
           alt: "左端の二つ目のアイコンが赤い枠で囲まれ、一覧に「gキーが押されたとき」「クローンされたとき」「星を並べる」がある。"
@@ -99,7 +100,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 「関数練習」で、「gキーが押されたとき」と「星を並べる」の定義を一覧から探してみるね。
+        text: "「関数練習」で、「gキーが押されたとき」と「星を並べる」の定義を一覧から探してみるね。どこかな、どこかな。"
         figure:
           asset: blocks_block_chapter_17_hats
           alt: "上は「gキーが押されたとき」の台本、下は「星を並べる」の定義の台本です。ハットブロックと定義ブロックが赤い枠で囲まれています。"
@@ -116,13 +117,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: ハットは出来事の入口で、定義は呼び出されて働く処理だよ。
+        text: "大事なことなので、もう一度。ハットは出来事の入口で、定義は呼び出されて働く処理です。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: ハットは処理が始まるきっかけ、関数の定義は呼び出される処理なんだね。
+        text: "ハットは「ごはんだよ！」で動き出すとこ、定義は呼ばれたら働く係。うん、覚えた！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

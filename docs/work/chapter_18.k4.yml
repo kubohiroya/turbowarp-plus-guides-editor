@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: ほかの処理が多くて、いま見ているスクリプトが埋もれる。
+        text: "ほかの処理が多すぎ。今読んでるスクリプトが、埋もれて見えないよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: ほかのコードを削除したいのではなく、注目する部分を別に見たいんだね？
+        text: "ほかのコードを削除したいのではなく、注目する部分を別に見たい、ということですね？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: うん。ほかの処理は残して、今読むスクリプトだけに集中したい。
+        text: "うん、消すのはなし。今読むやつだけ、どーんと見たい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -60,17 +60,17 @@ scenes:
         anchor: capability
         text:
           - span: {text: "1つのスクリプト", style: keyword}
-          - "を個別の画面で開いて、その処理に集中できるよ。"
+          - "を個別の画面で開いて、その処理に集中できます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 注目するかたまりを、周りのコードと分けて読めるよ。開いた画面でそのまま編集もできる。
+        text: "注目するかたまりを、周りのコードと分けて読めます。開いた画面でそのまま編集もできますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 一つのスクリプトだけを表示するには、どこを押せばいい？
+        text: "いいね！ 一つのスクリプトだけ出すには、どこを押せばいい？"
         waitFor: advance
     - goto: practice
   practice:
@@ -84,13 +84,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: {block: key}
-        text: 「関数練習」でGキーの処理を探そう。「行順で縦に表示（Z）」と「列順で縦に表示（N）」では個別に編集できないよ。空白を右クリックして「コードの表示方法」→「配置どおりに表示」を選んでね。
+        text: "「関数練習」でGキーの処理を探しましょう。「行順で縦に表示（Z）」と「列順で縦に表示（N）」では個別に編集できません。空白を右クリックして「コードの表示方法」→「配置どおりに表示」を選んでください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: panel.code
-        text: ブロックを右クリックして「スクリプト全体」→「分割ペインで編集」を選ぼう。画面を分けた一つひとつの区画をペインと呼ぶよ。
+        text: "ブロックを右クリックして「スクリプト全体」→「分割ペインで編集」を選んでください。画面を分けた一つひとつの区画をペインと呼びます。"
         figure:
           asset: result_chapter_18_entry
           alt: "左の一覧で「gキーが押されたとき」に色が付き、右のペインにそのスクリプトだけが大きく出ている。"
@@ -100,7 +100,7 @@ scenes:
         styles: [moko]
         anchor: try
         point: {block: key}
-        text: 「gキーが押されたとき」のかたまりを右クリックして、個別の画面で開いてみるね。左に一覧、右にそのスクリプトだけが出るんだね。
+        text: "「gキーが押されたとき」のかたまりを右クリックして、個別の画面で開くよ。左に一覧、右にそのスクリプトだけ。ケーキを一切れ、お皿に取ったみたい。"
         waitFor: advance
     - goto: more
   more:
@@ -113,13 +113,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 個別の画面で開いても、見る画面が変わるだけだよ。スクリプトが動くきっかけや、ほかのスクリプトは変わらないよ。
+        text: "個別の画面で開いても、見る画面が変わるだけです。スクリプトが動くきっかけや、ほかのスクリプトは変わりませんので、ご安心ください。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 個別表示は編集画面を絞るだけで、他のスクリプトを消すわけではないんだね。ぼくにも集中モードがほしい。
+        text: "残りのケーキ、じゃなくてスクリプトも、ちゃんと残ってるんだね。宿題のときも、こういう集中モードがほしい。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: Playing the game to check it is fun, but doing all of it after every fix is a lot of work.
+        text: Playing the game to check it is fun. But doing it all over again after every fix? What a pain.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: So you want to do the same actions from the same initial values every time, and check the result? Initial values are what you put in the variables before you start.
+        text: That feeling is the first step to automation. Would you like to do the same actions from the same initial values every time, and check the result? Initial values are what you put in the variables before you start.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to check that the score is 20 after I add points twice.
+        text: Yeah. I want to see that the score really is 20 after I add points twice.
         waitFor: advance
     - goto: feature
   feature:
@@ -111,7 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "You can write "
+          - "In that case, you can write "
           - span:
               text: the actions and the result you expect
               style: keyword
@@ -129,13 +129,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: Say the score is 0 and you call "add points" twice. You expect 20. The value you should get when everything works is called the expected value. Give the test a name that says what it checks, such as "Adding points twice makes 20".
+        text: Say the score is 0 and you call "add points" twice. You expect 20. The value you should get when everything works is called the expected value. Please give the test a name that says what it checks, such as "Adding points twice makes 20".
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: I got 20 on my last test at school, but... How do I put together a test that checks that the score becomes 20?
+        text: I got 20 on my last test at school, but... On this one, 20 is a pass! How do I put it together?
         waitFor: advance
     - goto: practice
   practice:
@@ -171,19 +171,19 @@ scenes:
           - pura
         anchor: prepare
         point: palette.menu
-        text: Check that you can use TurboWarp-Test in a practice project. If you can't, write the setup, the actions and the expected value on paper.
+        text: Please check that you can use TurboWarp-Test in a practice project. If you cannot, please write the setup, the actions and the expected value on paper.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
-        text: Name a TurboWarp-Test test hat (a hat block that marks the start of one test). Then add blocks for the setup, the actions and the check.
+        text: Please name a TurboWarp-Test test hat (a hat block that marks the start of one test). Then add blocks for the setup, the actions and the check, in that order.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: try
-        text: To check "Adding points twice makes 20", what do I write for the setup, the actions and the expected value?
+        text: Setup, actions, expected value. For "Adding points twice makes 20", what do I write for each one?
         waitFor: advance
     - goto: more
   more:
@@ -218,14 +218,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: Start from score 0, call it twice, and compare with 20. A test doesn't press the green flag (the button that starts your project), so setup that runs on the flag doesn't run, either. Put the block that sets the score to 0 inside the test.
+        text: Start from score 0, call it twice, and compare with 20. A test does not press the green flag (the button that starts your project), so setup that runs on the flag does not run, either. Please put the block that sets the score to 0 inside the test.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: "So a test is: decide the starting state, do the actions, and compare with the value I expected."
+        text: Set the starting state, run it, and compare with the value I expected. It's just like tasting the soup! I like this better than tests at school.
         waitFor: advance
 bubbleStyles:
   pura:

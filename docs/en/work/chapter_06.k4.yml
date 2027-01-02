@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I keep going back and forth between where I call a function (my own block, made by giving a group of blocks a name) and its definition (the part that says what the function does).
+        text: Back and forth between where I call a function (my own block, made by giving a group of blocks a name) and its definition (the part that says what the function does). I'm worn out.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Do you want the call and the definition of the same function side by side?
+        text: That does sound tiring. Would you like the call and the definition of the same function side by side?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to see both at once and check what the arguments mean (the slots for the values I pass to the function).
+        text: Yeah! I want to see both at once and find out what the arguments are for (the slots for the values I pass to the function).
         waitFor: advance
     - goto: feature
   feature:
@@ -130,7 +130,7 @@ scenes:
         styles:
           - moko
         anchor: how
-        text: How do I put code on the left and on the right?
+        text: No more running back and forth! How do I put code on the left and on the right?
         waitFor: advance
     - goto: practice
   practice:
@@ -166,14 +166,14 @@ scenes:
           - pura
         anchor: prepare
         point: panel.code
-        text: Open the code of "Function practice" and look for the editor panel layout button.
+        text: First, please open the code of "Function practice" and look for the editor panel layout button.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: panel.layout
-        text: From "Editor panel layout" at the top right of the editor panel, choose "Split right" or "Split below". A second editor for the same sprite opens to the right or below.
+        text: From "Editor panel layout" at the top right of the editor panel, please choose "Split right" or "Split below". A second editor for the same sprite opens to the right or below.
         figure:
           asset: result_chapter_06_entry
           alt: '"Split right" and "Split below" are outlined in red.'
@@ -185,7 +185,7 @@ scenes:
         anchor: try
         point:
           block: call
-        text: I'll split it to the right and show the "line up stars" call on one side and the definition on the other. Then I'll read the two together.
+        text: Split right! The "line up stars" call goes on this side and the definition on that side. OK, now I'll read the two together.
         figure:
           asset: result_chapter_06_try
           alt: Two views of the same sprite are side by side. The "line up stars" call on the left and the definition on the right are outlined in red.
@@ -224,14 +224,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: For bigger jobs, you can move editor panels and lists to separate windows. Which layouts you can use depends on the host, the environment that runs the editor, such as a browser for the web version or an app installed on a computer.
+        text: For bigger jobs, you can move editor panels and lists to separate windows. Please note that which layouts you can use depends on the host, the environment that runs the editor, such as a browser for the web version or an app installed on a computer.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: Each side can show a different place, so I can compare the call with the definition. With the two next to each other, it's fun, like a spot-the-difference puzzle.
+        text: Each side can show a different place, so I can compare the call and the definition at a glance. It's fun, like a spot-the-difference puzzle!
         waitFor: advance
 bubbleStyles:
   pura:

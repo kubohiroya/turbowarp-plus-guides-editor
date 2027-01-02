@@ -1,31 +1,31 @@
 # 「保存とコピーを使い分ける」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: 保存とコピーを使い分ける
-  en: Choose between saving and saving a copy
-- ja: 現在の保存先への保存と、別の場所へのコピー保存を選べます。
-  en: Save to where your project is kept now, or save a copy somewhere else.
+  - ja: 保存とコピーを使い分ける
+    en: Choose between saving and saving a copy
+  - ja: 現在の保存先への保存と、別の場所へのコピー保存を選べます。
+    en: Save to where your project is kept now, or save a copy somewhere else.
 lines:
   want:
-    ja: 練習で大きく変えたい。でも元の星集めを残したいんだ。
-    en: I want to make big changes for practice. But I want to keep my original Star Collecting.
+    ja: 練習で、どーんと大きく変えてみたい。でも、元の星集めも残したい。わがまま？
+    en: I want to make really big changes for practice. But I want to keep my original Star Collecting, too. Am I asking too much?
   clarify:
-    ja: 今の作品を更新したい？ 元の作品を残して試作を別に保存したい？
-    en: Do you want to update this project? Or keep it, and save your experiment separately?
+    ja: わがままではありませんよ、大切な考えです。今の作品を更新したいですか？ それとも、元の作品を残して試作を別に保存したいですか？
+    en: Not at all. That is a sensible wish. Would you like to update this project? Or keep it, and save your experiment separately?
   answer:
-    ja: 元の星集めを残して、試作を別のファイルに保存したい。
-    en: I want to keep the original Star Collecting, and save my experiment in another file.
+    ja: 元の星集めは残す。試作は別のファイル。これでいきたい！
+    en: The original Star Collecting stays. My experiment goes in another file. That's what I want!
   capability:
-    ja: 今の保存先への保存と、別の場所へのコピー保存を選べるよ。
+    ja: では、選び方をご案内します。今の保存先への保存と、別の場所へのコピー保存を選べるんです。
     en:
-    - 'You can choose between '
-    - span:
-        text: saving to the current place
-        style: keyword
-    - ' and '
-    - span:
-        text: saving a copy
-        style: keyword
-    - ' somewhere else.'
+      - "Then I will show you how to choose. You can choose between "
+      - span:
+          text: saving to the current place
+          style: keyword
+      - " and "
+      - span:
+          text: saving a copy
+          style: keyword
+      - " somewhere else."
     figure:
       alt:
         ja: 保存とコピーを使い分ける：保存：今の保存先を更新 → コピー保存：別の保存先へ
@@ -34,17 +34,17 @@ lines:
         ja: 保存とコピーを使い分ける
         en: Choose between saving and saving a copy
   example:
-    ja: まだ保存していない変更があると、メニューバーの作品名やタブ名の後ろに「*」が付くよ。保存すると消えるから、保存したかどうかの目印になるんだ。保存のショートカット（Ctrl+S、Macでは⌘S）は、左端のパネルによって、作品全体の保存か、いま選んでいるタブのファイルだけの保存かが変わるよ。メニューの項目の横で確かめよう。
-    en: If you have changes you haven't saved, a "*" appears after the project name in the menu bar and after the tab names. It goes away when you save, so it tells you whether you did. The save shortcut (Ctrl+S, or ⌘S on a Mac) saves either the whole project or just the file in the tab you're on, depending on the panel at the left. Look next to the menu item to see which.
+    ja: まだ保存していない変更があると、メニューバーの作品名やタブ名の後ろに「*」が付きます。保存すると消えるので、保存したかどうかの目印になります。保存のショートカット（Ctrl+S、Macでは⌘S）は、左端のパネルによって、作品全体の保存か、いま選んでいるタブのファイルだけの保存かが変わります。メニューの項目の横で確かめてください。
+    en: If you have changes you have not saved, a "*" appears after the project name in the menu bar and after the tab names. It goes away when you save, so it tells you whether you did. The save shortcut (Ctrl+S, or ⌘S on a Mac) saves either the whole project or just the file in the tab you are on, depending on the panel at the left. Please look next to the menu item to see which.
   how:
-    ja: 元の作品を残しながら、試作用のコピーを保存するには？
-    en: How do I save a copy for my experiment and keep the original project?
+    ja: 「*」が付いてたら、まだ保存してないんだね。で、元の作品を残したまま、試作用のコピーを保存するには？
+    en: So a "*" means I haven't saved yet. Then how do I save a copy for my experiment and keep the original?
   prepare:
-    ja: ファイルメニューを開く前に、現在編集中の作品と保存先を確認しよう。
-    en: Before you open the File menu, check which project you're editing and where it's saved.
+    ja: ファイルメニューを開く前に、現在編集中の作品と保存先を確認しておきましょう。
+    en: Before you open the File menu, please check which project you are editing and where it is saved.
   entry:
-    ja: 元の版を残すなら、まず「プロジェクトのコピーを保存…」を選ぼう。この操作では元の作品は上書きされないよ。試作用のコピーで作業するときは、保存した後に「保存したコピーを開く」を選んでね。SB3をダウンロードしたときは、そのファイルをPlus Editorにドラッグしよう。
-    en: To keep the original version, start with "Save a Copy of the Project…". It doesn't overwrite the original. To work in the copy, choose "Open the saved copy" after you save. If you downloaded an SB3, drag that file into Plus Editor.
+    ja: 元の版を残すなら、まず「プロジェクトのコピーを保存…」を選んでください。この操作では元の作品は上書きされません。試作用のコピーで作業するときは、保存した後に「保存したコピーを開く」を選びます。SB3をダウンロードしたときは、そのファイルをPlus Editorにドラッグしてくださいね。
+    en: To keep the original version, please start with "Save a Copy of the Project…". It does not overwrite the original. To work in the copy, choose "Open the saved copy" after you save. If you downloaded an SB3, please drag that file into Plus Editor.
     figure:
       alt:
         ja: 上はファイルメニューの「プロジェクトのコピーを保存…」、下は名前と保存先を選ぶ画面。名前に「星集め 試作」と入っている。
@@ -53,11 +53,11 @@ lines:
         ja: 「プロジェクトのコピーを保存…」を開いた画面：名前と保存先を決める
         en: 'The window "Save a Copy of the Project…" opens: choose a name and where to save'
   try:
-    ja: 試作版を別のファイルに残す操作を探してみるね。メニューを見終わったら、閉じて講座に戻る。
-    en: I'll look for the command that keeps my experiment in another file. When I've seen the menu, I'll close it and come back to the lesson.
+    ja: 試作を別のファイルに残すのは、どの項目かな……探してみるね。見終わったらメニューを閉じて、講座に戻ってくるよ。
+    en: Which command keeps my experiment in another file? I'll go and look. Then I'll close the menu and come back to the lesson.
   check:
-    ja: コピー保存では保存先と名前を確かめて、元の作品と区別しよう。作品タイトル（人に見せるときの名前）の変更と保存先の改名は別の操作だよ。ブラウザーでは作品フォルダを改名できるけど、選んだ手元のフォルダ自身は改名できないよ。Desktop（パソコンに入れて使うエディター）は未保存の変更を保存してから改名し、GitHub（作品をネット上に保管・共有するサービス）は設定画面で自分で改名するんだ。詳しくは「保存」の機能ガイドを見てね。
-    en: When you save a copy, check the place and the name so you can tell it from the original. Changing the project title (the name people see) and renaming where it's saved are separate steps. In the browser, you can rename a project folder, but not the folder on your computer that you chose. In Desktop (the editor you install on your computer), save your changes before you rename. On GitHub (a service for keeping and sharing projects online), you rename it yourself on its settings page. See the feature guide on saving for details.
+    ja: コピー保存では保存先と名前を確かめて、元の作品と区別してください。作品タイトル（人に見せるときの名前）の変更と保存先の改名は別の操作です。ブラウザーでは作品フォルダを改名できますが、選んだ手元のフォルダ自身は改名できません。Desktop（パソコンに入れて使うエディター）は未保存の変更を保存してから改名し、GitHub（作品をネット上に保管・共有するサービス）は設定画面で自分で改名します。詳しくは「保存」の機能ガイドを見てくださいね。
+    en: When you save a copy, please check the place and the name so you can tell it from the original. Changing the project title (the name people see) and renaming where it is saved are separate steps. In the browser, you can rename a project folder, but not the folder on your computer that you chose. In Desktop (the editor you install on your computer), save your changes before you rename. On GitHub (a service for keeping and sharing projects online), you rename it yourself on its settings page. Please see the feature guide on saving for details.
   review:
-    ja: 「元のプロジェクトで続ける」なら元の作品、「保存したコピーを開く」なら試作用のコピーを編集するんだね。コピーで練習すれば、失敗しても本物は無事。スタントの人みたいだね。
-    en: '"Keep editing the original" means I edit the original, and "Open the saved copy" means I edit the experiment. If I practice in the copy and mess up, the real one is safe. It''s like a stunt double.'
+    ja: 「元のプロジェクトで続ける」だと元の作品、「保存したコピーを開く」だと試作用のコピーをいじるんだね。コピーなら失敗しても、本物は無事。スタントの人みたい！
+    en: "\"Keep editing the original\" means I'm in the original, and \"Open the saved copy\" means I'm in the experiment. If I mess up in the copy, the real one's safe. It's like a stunt double!"

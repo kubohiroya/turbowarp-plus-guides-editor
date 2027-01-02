@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: パレットにない機能のブロックは、どうやって追加するの？
+        text: "パレットにない機能のブロックって、どうやって追加するの？ 出てこいって言っても、出てこないよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 増やしたいのは素材ではなく、作品が期待どおりに動くかを自動で検査する「テスト」のブロックかな？
+        text: "呼び方を変えましょうね。増やしたいのは素材ではなく、作品が期待どおりに動くかを自動で検査する「テスト」のブロックでしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: そう。テストを書くための機能拡張を、説明を読んで選びたい。
+        text: "それ！ 自動で検査してくれるなんて、ぼく向き。説明を読んで、テスト用の機能拡張を選びたいな。"
         waitFor: advance
     - goto: feature
   feature:
@@ -60,18 +60,17 @@ scenes:
         anchor: capability
         text:
           - span: {text: "機能拡張ライブラリ", style: keyword}
-          - "で機能を探して、そのブロックを作品に追加できるよ。"
-          - "機能拡張ライブラリの「TurboWarp Plus」タブには、カタログ（追加できる機能拡張やフォントの一覧）に載っている機能拡張が並ぶよ。"
+          - "で機能を探して、そのブロックを作品に追加できます。「TurboWarp Plus」タブには、カタログ（追加できる機能拡張やフォントの一覧）に載っている機能拡張が並びますよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 追加した機能拡張のブロックは、「機能拡張」のパレットに並ぶよ。選んだ機能拡張が動くのに必要な別の機能拡張も、自動で一緒に選ばれることがあるんだ。
+        text: "追加した機能拡張のブロックは、「機能拡張」のパレットに並びます。選んだ機能拡張が動くのに必要な別の機能拡張も、自動で一緒に選ばれることがあるんです。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 機能拡張で、ぼくの耳も拡張できる？ ……できないか。テストに使う機能拡張は、ライブラリのどこで探せばいい？
+        text: "機能拡張で、ぼくの耳も拡張できる？ ……できないか。で、テストに使う機能拡張は、ライブラリのどこで探すの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -84,13 +83,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: 練習用作品で機能拡張ライブラリを開こう。追加する前に提供元と利用条件を確かめてね。
+        text: "耳は今のままがすてきですよ。では、練習用作品で機能拡張ライブラリを開きましょう。追加する前に、提供元と利用条件を確かめてくださいね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: palette.menu
-        text: パレットの▼から「編集」を選び、「使用可能なグループ」の右の⚙️（機能拡張セットの管理）を押そう。「TurboWarp Plus」タブに、カタログの機能拡張が並ぶよ。名前・説明・利用条件を確かめてね。
+        text: "パレットの▼から「編集」を選び、「使用可能なグループ」の右の⚙️（機能拡張セットの管理）を押してください。「TurboWarp Plus」タブに、カタログの機能拡張が並びます。名前・説明・利用条件を確かめましょう。"
         figure:
           asset: result_chapter_29_entry
           alt: "「ブロックパレットを編集」の画面で、「使用可能なグループ」の右の⚙️が赤い枠で囲まれている。"
@@ -99,7 +98,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 「テスト」を書くための機能拡張を、「TurboWarp Plus」タブの説明を読んで探してみるね。
+        text: "「TurboWarp Plus」タブだね。「テスト」を書けるやつはどれかな……説明を読みながら探してみる。"
         waitFor: advance
     - goto: more
   more:
@@ -112,13 +111,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 探していたのはTurboWarp-Testだよ。版は、ソフトや作品のある時点での状態のことなんだ。チェックを入れて「追加内容を確認」を押し、必要条件を読んでから「追加」を押そう。▼の「ブロックパレットを切り替える」で「機能拡張」を選んで、「テスト」が出たら成功だよ。
+        text: "正解はTurboWarp-Testです。版とは、ソフトや作品のある時点での状態のことです。チェックを入れて「追加内容を確認」を押し、必要条件を読んでから「追加」を押してください。▼の「ブロックパレットを切り替える」で「機能拡張」を選んで、「テスト」が出たら成功です。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 名前だけで決めず、説明と条件を読んで必要な機能拡張を選ぶんだね。
+        text: "「テスト」出た！ 名前だけで選ぶと、お菓子の袋みたいに中身が違ったりするもんね。説明と条件も読んでから決めるよ。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

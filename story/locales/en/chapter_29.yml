@@ -1,41 +1,41 @@
 # 「機能拡張ライブラリから機能拡張を追加する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: 機能拡張ライブラリから機能拡張を追加する
-  en: Add extensions from the extension library
-- ja: 機能拡張ライブラリで機能を探し、そのブロックを作品へ追加できます。
-  en: Look for a feature in the extension library, and add its blocks to your project.
-- ja: カタログにない機能拡張をnpmやGitHubから追加する
-  en: Add extensions that aren't in the catalog from npm or GitHub
+  - ja: 機能拡張ライブラリから機能拡張を追加する
+    en: Add extensions from the extension library
+  - ja: 機能拡張ライブラリで機能を探し、そのブロックを作品へ追加できます。
+    en: Look for a feature in the extension library, and add its blocks to your project.
+  - ja: カタログにない機能拡張をnpmやGitHubから追加する
+    en: Add extensions that aren't in the catalog from npm or GitHub
 lines:
   want:
-    ja: パレットにない機能のブロックは、どうやって追加するの？
-    en: How do I add blocks for something that isn't in the palette?
+    ja: パレットにない機能のブロックって、どうやって追加するの？ 出てこいって言っても、出てこないよ。
+    en: How do I add blocks for something that isn't in the palette? I told them to come out, but nothing happened.
   clarify:
-    ja: 増やしたいのは素材ではなく、作品が期待どおりに動くかを自動で検査する「テスト」のブロックかな？
-    en: So it isn't assets you want more of, but "Test" blocks, which check automatically that your project works as expected?
+    ja: 呼び方を変えましょうね。増やしたいのは素材ではなく、作品が期待どおりに動くかを自動で検査する「テスト」のブロックでしょうか？
+    en: Let us try another way of calling them. So it is not assets you want more of, but "Test" blocks, which check automatically that your project works as expected?
   answer:
-    ja: そう。テストを書くための機能拡張を、説明を読んで選びたい。
-    en: Yes. I want to read the descriptions and choose an extension for writing tests.
+    ja: それ！ 自動で検査してくれるなんて、ぼく向き。説明を読んで、テスト用の機能拡張を選びたいな。
+    en: That's it! Automatic checking suits me perfectly. I want to read the descriptions and pick an extension for writing tests.
   capability:
-    ja: 機能拡張ライブラリで機能を探して、そのブロックを作品に追加できるよ。機能拡張ライブラリの「TurboWarp Plus」タブには、カタログ（追加できる機能拡張やフォントの一覧）に載っている機能拡張が並ぶよ。
+    ja: 機能拡張ライブラリで機能を探して、そのブロックを作品に追加できます。「TurboWarp Plus」タブには、カタログ（追加できる機能拡張やフォントの一覧）に載っている機能拡張が並びますよ。
     en:
-    - 'You can look for a feature in the '
-    - span:
-        text: extension library
-        style: keyword
-    - ' and add its blocks to your project. The "TurboWarp Plus" tab of the library lists the extensions in the catalog (a list of extensions and fonts you can add).'
+      - "You can look for a feature in the "
+      - span:
+          text: extension library
+          style: keyword
+      - ' and add its blocks to your project. The "TurboWarp Plus" tab of the library lists the extensions in the catalog (a list of extensions and fonts you can add).'
   example:
-    ja: 追加した機能拡張のブロックは、「機能拡張」のパレットに並ぶよ。選んだ機能拡張が動くのに必要な別の機能拡張も、自動で一緒に選ばれることがあるんだ。
-    en: The blocks of the extensions you add are in the "Extensions" palette. If it needs other extensions to work, they may be chosen along with it automatically.
+    ja: 追加した機能拡張のブロックは、「機能拡張」のパレットに並びます。選んだ機能拡張が動くのに必要な別の機能拡張も、自動で一緒に選ばれることがあるんです。
+    en: The blocks of the extensions you add are in the "Extensions" palette. If an extension needs other extensions to work, they may be chosen along with it automatically.
   how:
-    ja: 機能拡張で、ぼくの耳も拡張できる？ ……できないか。テストに使う機能拡張は、ライブラリのどこで探せばいい？
-    en: Can an extension make my ears longer, too? ...I guess not. Where in the library do I look for the extension for tests?
+    ja: 機能拡張で、ぼくの耳も拡張できる？ ……できないか。で、テストに使う機能拡張は、ライブラリのどこで探すの？
+    en: Can an extension make my ears longer, too? ...I guess not. So where in the library do I look for the one for tests?
   prepare:
-    ja: 練習用作品で機能拡張ライブラリを開こう。追加する前に提供元と利用条件を確かめてね。
-    en: Open the extension library in your practice project. Before you add anything, check who provides it and its terms of use.
+    ja: 耳は今のままがすてきですよ。では、練習用作品で機能拡張ライブラリを開きましょう。追加する前に、提供元と利用条件を確かめてくださいね。
+    en: Your ears are lovely as they are. Now, please open the extension library in your practice project. Before you add anything, please check who provides it and its terms of use.
   entry:
-    ja: パレットの▼から「編集」を選び、「使用可能なグループ」の右の⚙️（機能拡張セットの管理）を押そう。「TurboWarp Plus」タブに、カタログの機能拡張が並ぶよ。名前・説明・利用条件を確かめてね。
-    en: Choose "Edit" from the ▼ in the palette, and press the ⚙️ (Manage extension set) to the right of "Available groups". The "TurboWarp Plus" tab lists the extensions in the catalog. Check the name, the description and the terms of use.
+    ja: パレットの▼から「編集」を選び、「使用可能なグループ」の右の⚙️（機能拡張セットの管理）を押してください。「TurboWarp Plus」タブに、カタログの機能拡張が並びます。名前・説明・利用条件を確かめましょう。
+    en: Please choose "Edit" from the ▼ in the palette, and press the ⚙️ (Manage extension set) to the right of "Available groups". The "TurboWarp Plus" tab lists the extensions in the catalog. Please check the name, the description and the terms of use.
     figure:
       alt:
         ja: 「ブロックパレットを編集」の画面で、「使用可能なグループ」の右の⚙️が赤い枠で囲まれている。
@@ -44,11 +44,11 @@ lines:
         ja: ▼の「編集」で開く画面：⚙️を押すと、機能拡張を選ぶ画面になる
         en: 'The window that opens with ▼ → "Edit": press the ⚙️ to choose extensions'
   try:
-    ja: 「テスト」を書くための機能拡張を、「TurboWarp Plus」タブの説明を読んで探してみるね。
-    en: I'll look for the extension for writing tests by reading the descriptions in the "TurboWarp Plus" tab.
+    ja: 「TurboWarp Plus」タブだね。「テスト」を書けるやつはどれかな……説明を読みながら探してみる。
+    en: The "TurboWarp Plus" tab, got it. Which one is for writing tests? I'll read the descriptions and look for it.
   check:
-    ja: 探していたのはTurboWarp-Testだよ。版は、ソフトや作品のある時点での状態のことなんだ。チェックを入れて「追加内容を確認」を押し、必要条件を読んでから「追加」を押そう。▼の「ブロックパレットを切り替える」で「機能拡張」を選んで、「テスト」が出たら成功だよ。
-    en: What you were looking for is TurboWarp-Test. A version is the state of software or a project at a certain point in time. Check it, press "Review selection", read what it needs, and press "Add". Then choose "Extensions" under "Switch the block palette" in the ▼ menu. If "Test" appears, you've done it.
+    ja: 正解はTurboWarp-Testです。版とは、ソフトや作品のある時点での状態のことです。チェックを入れて「追加内容を確認」を押し、必要条件を読んでから「追加」を押してください。▼の「ブロックパレットを切り替える」で「機能拡張」を選んで、「テスト」が出たら成功です。
+    en: The answer is TurboWarp-Test. A version is the state of software or a project at a certain point in time. Please check it, press "Review selection", read what it needs, and press "Add". Then choose "Extensions" under "Switch the block palette" in the ▼ menu. If "Test" appears, you have done it.
   review:
-    ja: 名前だけで決めず、説明と条件を読んで必要な機能拡張を選ぶんだね。
-    en: So I don't decide by the name alone. I read the description and the terms, and choose the extension I need.
+    ja: 「テスト」出た！ 名前だけで選ぶと、お菓子の袋みたいに中身が違ったりするもんね。説明と条件も読んでから決めるよ。
+    en: "\"Test\" is there! If you choose by the name alone, you may get a surprise, like with a bag of candy. I'll read the description and the terms before I decide."

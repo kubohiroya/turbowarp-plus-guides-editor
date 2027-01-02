@@ -35,22 +35,22 @@
 <div class="action" id="want"><a class="say" href="../index.html#keyword-search--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: この作品で「点数」を増やしているブロックを直したいんだけど、そのブロックを書いた場所を忘れちゃった。点数を変えているのは誰だ！ 犯人はこの中にいる……。
+<span class="ln" id="L38">38</span>        text: &quot;この作品で「点数」を増やしてるブロックを直したいんだけど、どこに書いたか忘れちゃった。点数を変えてるのは誰だ！ 犯人はこの中にいる……。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#keyword-search--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: モコが確認したいのは、変数「点数」の現在の値かな？ それとも、変数「点数」を変えるブロックがある場所かな？
+<span class="ln" id="L43">43</span>        text: &quot;探偵さん、一つ確認させてください。知りたいのは、変数「点数」の現在の値ですか？ それとも、変数「点数」を変えるブロックがある場所ですか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="scope"><a class="say" href="../index.html#keyword-search--scope">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: scope
-<span class="ln" id="L48">48</span>        text: 変数「点数」を変えるブロックがある場所を探したい！ そのブロックがどのスプライトにあるかも分からないんだ。
+<span class="ln" id="L48">48</span>        text: &quot;変数「点数」を変えるブロックの場所！ どのスプライトに書いたかも、さっぱりなんだ。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><div class="action" id="keyword"><a class="say" href="../index.html#keyword-search--keyword">会話で読む</a><span class="ln" id="L50">50</span>    - Pura.say:
 <span class="ln" id="L51">51</span>        styles: [pura]
 <span class="ln" id="L52">52</span>        anchor: keyword
-<span class="ln" id="L53">53</span>        text: それなら、「点数」をキーワードにして、作品全体から「点数」が使われている場所を探してみよう。
+<span class="ln" id="L53">53</span>        text: &quot;それでしたら、「点数」をキーワードにして、作品全体から「点数」が使われている場所を探してみましょう。&quot;
 <span class="ln" id="L54">54</span>        waitFor: advance
 </div><span class="ln" id="L55">55</span>    - goto: feature
 <span class="ln" id="L56">56</span><span id="scene-feature"></span>  feature:
@@ -66,13 +66,13 @@
 <span class="ln" id="L66">66</span>        text:
 <span class="ln" id="L67">67</span>          - &quot;「&quot;
 <span class="ln" id="L68">68</span>          - span: {text: &quot;作品全体からのキーワード検索&quot;, style: keyword}
-<span class="ln" id="L69">69</span>          - &quot;」では、入力したキーワードが使われている場所を、作品全体からまとめて探せるよ。&quot;
+<span class="ln" id="L69">69</span>          - &quot;」では、入力したキーワードが使われている場所を、作品全体からまとめて探せるんですよ。&quot;
 <span class="ln" id="L70">70</span>        waitFor: advance
 </div><span class="ln" id="L71">71</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="how"><a class="say" href="../index.html#keyword-search--how">会話で読む</a><span class="ln" id="L72">72</span>    - Moko.say:
 <span class="ln" id="L73">73</span>        styles: [moko]
 <span class="ln" id="L74">74</span>        anchor: how
-<span class="ln" id="L75">75</span>        text: スプライトを一つずつ開かなくても、「点数」が使われている場所が分かるんだね。この検索機能は、どう操作するの？
+<span class="ln" id="L75">75</span>        text: &quot;スプライトを一つずつ開けて回らなくても、「点数」の場所が分かるの？ 最高じゃん。その検索、どうやって使うの？&quot;
 <span class="ln" id="L76">76</span>        waitFor: advance
 </div><span class="ln" id="L77">77</span>    - goto: practice
 <span class="ln" id="L78">78</span><span id="scene-practice"></span>  practice:
@@ -86,19 +86,19 @@
 <span class="ln" id="L86">86</span>        styles: [pura]
 <span class="ln" id="L87">87</span>        anchor: open-search
 <span class="ln" id="L88">88</span>        point: project.search
-<span class="ln" id="L89">89</span>        text: エディター上部の作品全体からのキーワード検索欄をクリックしよう。この講座で使うスプライトには、変数「点数」を変える練習用のブロックが入っているよ。
+<span class="ln" id="L89">89</span>        text: &quot;エディター上部の、作品全体からのキーワード検索欄をクリックしてください。この講座で使うスプライトには、変数「点数」を変える練習用のブロックが入っていますよ。&quot;
 <span class="ln" id="L90">90</span>        waitFor: advance
 </div><span class="ln" id="L91">91</span>    - broadcastMessageAndWait: 検索欄のクリックを待つ
 <div class="action" id="enter-keyword"><a class="say" href="../index.html#keyword-search--enter-keyword">会話で読む</a><span class="ln" id="L92">92</span>    - Moko.say:
 <span class="ln" id="L93">93</span>        styles: [moko]
 <span class="ln" id="L94">94</span>        anchor: enter-keyword
 <span class="ln" id="L95">95</span>        point: project.search
-<span class="ln" id="L96">96</span>        text: 検索するキーワードとして「点数」と入力しよう。わたしも、練習用スプライトの中で「点数」が使われている場所を探してみるね。
+<span class="ln" id="L96">96</span>        text: &quot;検索するキーワードは「点数」って入力するんだね。練習用スプライトの中で「点数」が使われてる場所、ぼくも探すぞ。&quot;
 <span class="ln" id="L97">97</span>        waitFor: advance
 </div><div class="action" id="read-results"><a class="say" href="../index.html#keyword-search--read-results">会話で読む</a><span class="ln" id="L98">98</span>    - Pura.say:
 <span class="ln" id="L99">99</span>        styles: [pura]
 <span class="ln" id="L100">100</span>        anchor: read-results
-<span class="ln" id="L101">101</span>        text: 検索結果に表示されたスプライト名とブロックを確認しよう。練習用スプライトの「点数」を変えるブロックが見つかったら、その検索結果を選んでコードを表示してみて。
+<span class="ln" id="L101">101</span>        text: &quot;検索結果に表示されたスプライト名とブロックを確認してください。練習用スプライトの「点数」を変えるブロックが見つかったら、その検索結果を選んでコードを表示してみましょう。&quot;
 <span class="ln" id="L102">102</span>        figure:
 <span class="ln" id="L103">103</span>          asset: result_keyword_search_read_results
 <span class="ln" id="L104">104</span>          alt: &quot;検索欄に「点数」と入り、「変数の使用箇所」が2件出ている。&quot;
@@ -108,7 +108,7 @@
 <span class="ln" id="L108">108</span>        styles: [moko]
 <span class="ln" id="L109">109</span>        anchor: verify-code
 <span class="ln" id="L110">110</span>        point: {block: change}
-<span class="ln" id="L111">111</span>        text: 検索結果から開いたブロックと、その前後のブロックを見て、直したい処理かどうかを確認するんだね。検索結果を読むだけでも、使われている場所を確かめられるね。
+<span class="ln" id="L111">111</span>        text: &quot;見つけた！ 開いたブロックと、その前後も見て、直したいやつか確かめるね。検索結果を読むだけでも、どこで使ってるか分かるんだ。&quot;
 <span class="ln" id="L112">112</span>        figure:
 <span class="ln" id="L113">113</span>          asset: result_keyword_search_verify_code
 <span class="ln" id="L114">114</span>          alt: &quot;コードの中の「点数を1ずつ変える」のブロックが、黄色い帯で示されている。&quot;
@@ -125,24 +125,24 @@
 <div class="action" id="caution"><a class="say" href="../index.html#keyword-search--caution">会話で読む</a><span class="ln" id="L125">125</span>    - Pura.say:
 <span class="ln" id="L126">126</span>        styles: [pura]
 <span class="ln" id="L127">127</span>        anchor: caution
-<span class="ln" id="L128">128</span>        text: 同じキーワードが、複数のスプライトやブロックで使われている場合もあるよ。検索結果の名前だけで判断せず、ブロックが行う処理も確認しよう。
+<span class="ln" id="L128">128</span>        text: &quot;ただし、同じキーワードが、複数のスプライトやブロックで使われている場合もあります。検索結果の名前だけで判断せず、ブロックが行う処理も確認してくださいね。&quot;
 <span class="ln" id="L129">129</span>        waitFor: advance
 </div><span class="ln" id="L130">130</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="apply"><a class="say" href="../index.html#keyword-search--apply">会話で読む</a><span class="ln" id="L131">131</span>    - Moko.say:
 <span class="ln" id="L132">132</span>        styles: [moko]
 <span class="ln" id="L133">133</span>        anchor: apply
-<span class="ln" id="L134">134</span>        text: 一つのブロックが見つかった後も、同じキーワードで検索すれば、ほかの場所でも使われているかを調べられるんだね。
+<span class="ln" id="L134">134</span>        text: &quot;じゃあ、一つ見つけても安心しちゃだめか。同じキーワードで検索したら、ほかにも使ってる場所がないか分かるね。共犯がいるかも。&quot;
 <span class="ln" id="L135">135</span>        waitFor: advance
 </div><div class="action" id="related"><a class="say" href="../index.html#keyword-search--related">会話で読む</a><span class="ln" id="L136">136</span>    - Pura.say:
 <span class="ln" id="L137">137</span>        styles: [pura]
 <span class="ln" id="L138">138</span>        anchor: related
 <span class="ln" id="L139">139</span>        point: code.find
-<span class="ln" id="L140">140</span>        text: 今開いているコードだけを検索したいときは、「コード内の検索」を使おう。検索する範囲に合わせて、二つの検索機能を選べるよ。
+<span class="ln" id="L140">140</span>        text: &quot;ちなみに、今開いているコードだけを検索したいときは、「コード内の検索」が使えます。検索する範囲に合わせて、二つの検索機能を選んでください。&quot;
 <span class="ln" id="L141">141</span>        waitFor: advance
 </div><div class="action" id="recap"><a class="say" href="../index.html#keyword-search--recap">会話で読む</a><span class="ln" id="L142">142</span>    - Moko.say:
 <span class="ln" id="L143">143</span>        styles: [moko]
 <span class="ln" id="L144">144</span>        anchor: recap
-<span class="ln" id="L145">145</span>        text: 作品全体を調べるか、今のコードだけを調べるかを選んでから、検索結果の処理を確かめればいいんだね。
+<span class="ln" id="L145">145</span>        text: &quot;家じゅう探すか、この部屋だけ探すか、みたいなもんだね。先に範囲を選んで、見つけたら何をする処理かもちゃんと見るよ。&quot;
 <span class="ln" id="L146">146</span>        waitFor: advance
 </div><span class="ln" id="L147">147</span>bubbleStyles:
 <span class="ln" id="L148">148</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

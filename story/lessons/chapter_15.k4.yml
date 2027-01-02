@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: スクリプトが増えて、画面の端に何があるか分からない！
+        text: "スクリプトが増えすぎて、画面の端に何があるか分かんない！ 冷蔵庫の奥みたい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: コードの位置を保存し直したい？ 今は表示する範囲だけを変えたい？
+        text: "コードの位置を保存し直したいのでしょうか？ それとも、今は表示する範囲だけを変えたいですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: まず表示範囲だけを変えて、画面の外にあるスクリプトを見たい。
+        text: "見える範囲だけでいいや。画面の外にいるスクリプトを見たいだけだもん。"
         waitFor: advance
     - goto: feature
   feature:
@@ -62,17 +62,17 @@ scenes:
           - span: {text: "ミニマップ", style: keyword}
           - "と"
           - span: {text: "表示倍率", style: keyword}
-          - "を使うと、長いコードの全体も細部も確かめられるよ。"
+          - "を使うと、長いコードの全体も細部も確かめられます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 「配置どおりに表示」は保存した位置で見る通常配置。「行順で縦に表示（Z）」は上の段から左→右に読むZ配置。「列順で縦に表示（N）」は左の列から上→下に読むN配置だよ。どれを選んでも、作品に保存した位置は変わらないよ。
+        text: "「配置どおりに表示」は保存した位置で見る通常配置です。「行順で縦に表示（Z）」は上の段から左→右に読むZ配置。「列順で縦に表示（N）」は左の列から上→下に読むN配置です。どれを選んでも、作品に保存した位置は変わりません。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: コードが多いとき、ミニマップとズームはどう使うの？
+        text: "ZとNって、目で読む道の形なんだ！ で、コードが多いとき、ミニマップとズームはどう使うの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -86,13 +86,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: code.zoom
-        text: 「関数練習」のコード画面にポインターを置いて、右下のミニマップとズームを探そう。
+        text: "「関数練習」のコード画面にポインターを置いて、右下のミニマップとズームを探してください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: code.zoom
-        text: コード領域の右下にあるミニマップで表示範囲を動かして、拡大・縮小のボタンで表示倍率を切り替えるんだ。
+        text: "コード領域の右下にあるミニマップで、表示範囲を動かせます。拡大・縮小のボタンで、表示倍率を切り替えてください。"
         figure:
           asset: result_chapter_15_entry
           alt: "コード領域の右下に、全体を小さく写したミニマップと三つの丸いボタンがある。"
@@ -101,7 +101,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 縮小して全体を見てから、ミニマップでスクリプトが集まっている場所へ移動してみるね。画面に映る場所だけが変わるんだね。小さく見ると、ぼくのコードって星座みたい。
+        text: "縮小して全体を見て、ミニマップでスクリプトが集まってるとこへ移動してみるね。画面に映る場所だけ変わった。小さいと、ぼくのコードって星座みたい。"
         waitFor: advance
     - goto: more
   more:
@@ -115,7 +115,7 @@ scenes:
         styles: [pura]
         anchor: check
         point: code.workspace
-        text: コード領域の空白を右クリックして「コードの表示方法」を開こう。「行順で縦に表示（Z）」で順番に読めて、「配置どおりに表示」で元に戻せるよ。作品に保存される位置を変える「再配置」とは別の操作だよ。
+        text: "コード領域の空白を右クリックして「コードの表示方法」を開いてください。「行順で縦に表示（Z）」で順番に読めて、「配置どおりに表示」で元に戻せます。作品に保存される位置を変える「再配置」とは別の操作ですよ。"
         figure:
           asset: result_chapter_15_check
           alt: "「配置どおりに表示」に印が付き、下に「行順で縦に表示（Z）」「列順で縦に表示（N）」が並ぶ。"
@@ -125,7 +125,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: ミニマップの枠を動かしても、ブロックそのものの位置は変わらないんだね。
+        text: "ミニマップの枠をぐりぐりしても、ブロックは引っ越してない。のぞく窓が動いてるだけだ。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

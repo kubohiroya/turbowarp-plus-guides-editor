@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "矢印が交差して、星を消す合図がどこに届くのか見失っちゃう。"
+        text: "矢印がスパゲッティみたいに交差してる。星を消す合図、どこに届くのか見失っちゃった。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: "合図の線だけ残して、関数の線をちょっと隠してみる？"
+        text: "確かに絡まっていますね。合図の線だけ残して、関数の線を少し隠してみましょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: "うん。でも、線を消したら星を並べる関数も動かなくなるの？"
+        text: "うん。あ、でも待って。線を消したら、星を並べる関数も動かなくなるの？"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,17 +58,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: "「矢印の表示」で変わるのは線の見え方だけ。ブロックはそのまま動くよ。"
+        text: "ご心配なく。「矢印の表示」で変わるのは線の見え方だけです。ブロックはそのまま動きます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: "関数の呼び出し、メッセージの送受信、拡張ブロックの参照。チェックの付いた種類だけが見えるんだ。"
+        text: "種類は、関数の呼び出し、メッセージの送受信、拡張ブロックの参照です。チェックの付いた種類だけが見えますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: "ブロックの上で右クリックするのかな？"
+        text: "じゃあ、ブロックの上で右クリックすればいいの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -82,7 +82,7 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: code.workspace
-        text: "「配置練習」のコードの空白を右クリックしよう。「矢印の表示」で「関数の呼び出し」のチェックを外してね。"
+        text: "ブロックではなく、「配置練習」のコードの空白を右クリックしてください。「矢印の表示」で「関数の呼び出し」のチェックを外しましょう。"
         figure:
           asset: result_chapter_11_6_prepare
           alt: "コードの空白を右クリック。矢印の表示の中で関数の呼び出しにチェックが付いている。"
@@ -93,7 +93,7 @@ scenes:
         styles: [pura]
         anchor: entry
         point: {block: send}
-        text: "合図の行き先が右下だと分かるね。同じメニューでもう一度「関数の呼び出し」を選んで線を戻そう。"
+        text: "合図の行き先が右下だと分かりますね。同じメニューでもう一度「関数の呼び出し」を選んで、線を戻してください。"
         figure:
           asset: result_chapter_11_6_entry
           alt: "左上の送信から右下の受信へ向かう線が残る。"
@@ -104,7 +104,7 @@ scenes:
         styles: [moko]
         anchor: try
         point: code.workspace
-        text: "今度は関数の行き先だけを見たいな。「メッセージの送受信」のチェックを外すよ。"
+        text: "見えた！ じゃあ次は関数の行き先だけ。「メッセージの送受信」のチェックを外すね。"
         figure:
           asset: result_chapter_11_6_try
           alt: "矢印の表示でメッセージの送受信を選ぶ。"
@@ -123,7 +123,7 @@ scenes:
         styles: [pura]
         anchor: check
         point: {block: call}
-        text: "赤いブロックから右上の定義までたどれたね。「メッセージの送受信」にもチェックを戻そう。"
+        text: "赤いブロックから右上の定義までたどれましたね。「メッセージの送受信」にもチェックを戻しておきましょう。"
         figure:
           asset: result_chapter_11_6_check
           alt: "赤い呼び出しから右上の定義への線が残る。"
@@ -135,7 +135,7 @@ scenes:
         styles: [moko]
         anchor: review
         point: code.workspace
-        text: "両方の線が戻った！　線が重なったら、追いかけたい種類だけに絞ればいいね。"
+        text: "両方の線が戻った！ 絡まったら、追いかけたい種類だけ残す。スパゲッティは一本ずつだね。"
         figure:
           asset: result_chapter_11_6_review
           alt: "呼び出しから定義へ、送信から受信へ。二本とも見える。"

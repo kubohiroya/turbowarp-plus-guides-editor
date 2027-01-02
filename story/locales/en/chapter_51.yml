@@ -1,31 +1,31 @@
 # 「PRを確認してマージし、作品に反映する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: PRを確認してマージし、作品に反映する
-  en: Check and merge a PR, then update your project
-- ja: PRの取り込み先と差分を確認し、マージ後の版をエディターで開き直せます。
-  en: Check where a PR goes and its diff, then open the merged version in the editor.
+  - ja: PRを確認してマージし、作品に反映する
+    en: Check and merge a PR, then update your project
+  - ja: PRの取り込み先と差分を確認し、マージ後の版をエディターで開き直せます。
+    en: Check where a PR goes and its diff, then open the merged version in the editor.
 lines:
   want:
-    ja: レビューが終わった！ 自分の画面にも自動で入る？
-    en: The review is done! Will the change show up on my screen by itself?
+    ja: レビュー終わった！ これでぼくの画面にも、勝手に入ってくるの？
+    en: The review is done! So does the change just show up on my screen by itself?
   clarify:
-    ja: GitHubでマージした版が、今のエディターにも読み込まれたか確かめたい？
-    en: You want to check whether the version merged on GitHub is also loaded in your editor?
+    ja: お疲れさまでした。GitHubでマージした版が、今のエディターにも読み込まれたか確かめたいのですね？
+    en: Well done. So you would like to check whether the version merged on GitHub is also loaded in your editor?
   answer:
-    ja: そう。手元のブランチとコミットを見て、開いた版を確認したい。
-    en: Yes. I want to look at the branch and the commit on my computer, and check which version I have open.
+    ja: うん。手元のブランチとコミットを見て、どの版を開いてるのか知りたい。
+    en: Yeah. I want to look at the branch and the commit on my computer, and see which version I have open.
   capability:
-    ja: PRの取り込み先と差分を確かめて、マージした後の版をエディターで開き直せるよ。
+    ja: PRの取り込み先と差分を確かめてマージしたら、その後の版をエディターで開き直せますよ。
     en:
-    - 'You can check '
-    - span:
-        text: where a PR goes and its diff
-        style: keyword
-    - ', '
-    - span:
-        text: merge
-        style: keyword
-    - ' it, and then open the new version in the editor.'
+      - "You can check "
+      - span:
+          text: where a PR goes and its diff
+          style: keyword
+      - ", "
+      - span:
+          text: merge
+          style: keyword
+      - " it, and then open the new version in the editor."
     figure:
       alt:
         ja: PRを確認してマージし、作品に反映する：取り込み先と差分を確認 → PRをマージ → 手元を同期して開き直す
@@ -34,23 +34,23 @@ lines:
         ja: PRを確認してマージし、作品に反映する
         en: Check and merge a PR, then update your project
   example:
-    ja: まず、マージしたPRの取り込み先とコミットを確かめよう。それから作品を止めて作業を保存・記録して、そのブランチをフェッチ（fetch）・プル（pull）してから作品を再読み込みするんだ。
-    en: First, check the branch the PR was merged into, and the commit. Then stop your project, save and commit your work, fetch and pull that branch, and reload the project.
+    ja: まず、マージしたPRの取り込み先とコミットを確かめてください。それから作品を止めて作業を保存・記録し、そのブランチをフェッチ（fetch）・プル（pull）してから、作品を再読み込みします。
+    en: First, please check the branch the PR was merged into, and the commit. Then stop your project, save and commit your work, fetch and pull that branch, and reload the project.
   how:
-    ja: マージした版をエディターで開き直すには、何を確認するの？
-    en: What do I check to open the merged version in the editor?
+    ja: 勝手には来てくれないのか、ざんねん。マージした版をエディターで開き直すとき、何を確認すればいい？
+    en: It won't come by itself? Too bad. What do I check when I open the merged version in the editor?
   prepare:
-    ja: 練習用のPRを想定しよう。実際の共有作品のマージは権限とチームの確認を得てからだよ。
-    en: Imagine a practice PR. Before you merge into a project you really share, get permission and check with your team.
+    ja: ここでは練習用のPRを想定しましょう。実際の共有作品のマージは、権限とチームの確認を得てから行ってください。
+    en: Here, please imagine a practice PR. Before you merge into a project you really share, please get permission and check with your team.
   entry:
-    ja: 取り込み先がmainか、「チェック」が通ったか、「変更ファイル」の差分を確かめてからマージしよう。
-    en: Before you merge, check that the PR goes into main, that the "Checks" passed, and what the diff in "Files changed" says.
+    ja: 取り込み先がmainか、「チェック」が通ったか、「変更ファイル」の差分はどうか。この三つを確かめてからマージしてくださいね。
+    en: 'Before you merge, please check three things: that the PR goes into main, that the "Checks" passed, and what the diff in "Files changed" says.'
   try:
-    ja: GitHubではマージ済みなのに、手元では星が5個のままだ。どこから調べればいいかな？
-    en: It's merged on GitHub, but I still have five stars here. Where do I start looking?
+    ja: あれ？ GitHubではマージ済みなのに、手元の星は5個のまま。どこから調べればいいの？
+    en: Huh? It's merged on GitHub, but I've still got five stars here. Where do I start looking?
   check:
-    ja: エディターで開いているブランチとコミット、同期と再読み込みの状況を見てみよう。マージ済みコミットを含む版を開いているか、作品の動作も確かめてね。
-    en: Look at the branch and the commit open in the editor, and whether you've synced and reloaded. Check that the version you have open includes the merged commit, and try how it works, too.
+    ja: エディターで開いているブランチとコミット、同期と再読み込みの状況を見てみましょう。マージ済みコミットを含む版を開いているか、作品の動作も確かめてください。
+    en: Please look at the branch and the commit open in the editor, and whether you have synced and reloaded. Check that the version you have open includes the merged commit, and try how it works, too.
   review:
-    ja: GitHubでマージしただけでは手元は変わらないから、同期と再読み込みの後に動作を確かめるんだね。マージボタンは、押す前に深呼吸を三回。
-    en: Merging on GitHub alone doesn't change what's on my computer. So I sync, reload, and then check how it works. And before I press the merge button, three deep breaths.
+    ja: そっか、マージしたのはGitHubの中だけ。同期して、再読み込みして、動くか見るとこまでがセットなんだ。マージボタンの前には、深呼吸を三回。
+    en: "Oh, I only merged it on GitHub. Sync, reload, then see that it works: that's the full set. And before I press the merge button, three deep breaths."

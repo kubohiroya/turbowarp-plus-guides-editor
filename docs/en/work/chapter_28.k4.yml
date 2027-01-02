@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: Do I have to draw every backdrop and record every sound effect myself?
+        text: Do I have to draw every backdrop and record every sound effect myself? Just thinking about it makes me hungry.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: How do you want to show that a star was hit, with a picture? Or with a sound?
+        text: One question before your snack, please. How would you like to show that a star was hit, with a picture? Or with a sound?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: First I want to add a sound effect for when a star is hit. Where do I put it?
+        text: Sound first! I want to add a sound effect for when a star is hit. Where do I put it?
         waitFor: advance
     - goto: feature
   feature:
@@ -111,7 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "You can bring in pictures and sounds bundled with a project as "
+          - "You do not have to make everything yourself. You can bring in pictures and sounds bundled with a project as "
           - span:
               text: backdrops, costumes or sounds
               style: keyword
@@ -121,13 +121,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: You can check what you brought in, in the list of the sprite or the Stage, and choose again to suit your project.
+        text: Please check what you brought in, in the list of the sprite or the Stage. You can choose again to suit your project, so feel free to try.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Can I choose which sprite or the Stage it goes into?
+        text: Yay, less work! Can I also choose which sprite it goes into, or put it in the Stage?
         waitFor: advance
     - goto: practice
   practice:
@@ -162,14 +162,14 @@ scenes:
         styles:
           - pura
         anchor: prepare
-        text: Open a practice copy of a project that has bundled assets. If there's nothing to choose from in this lesson, look up the steps in the feature guide.
+        text: You can. Please open a practice copy of a project that has bundled assets. If there is nothing to choose from in this lesson, please look up the steps in the feature guide.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: editor.fileMenu
-        text: Go to "File" → "Project Settings" → "Project Data…" → "Add Bundle Material to Project…", and choose the material, what to add it as, and where to add it. When you press "Add to project", it joins the list there.
+        text: Please go to "File" → "Project Settings" → "Project Data…" → "Add Bundle Material to Project…", and choose the material, what to add it as, and where to add it. When you press "Add to project", it joins the list there.
         figure:
           asset: result_chapter_28_entry
           alt: Above is "Project Data…" inside "Project Settings" in the File menu, and below is the window with the "Add Bundle Material to Project…" button.
@@ -179,7 +179,7 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: "The sound effect for when a star is hit: do I add it as a costume, a backdrop or a sound?"
+        text: Costume, backdrop or sound. Three kinds. Which one do I add the sound effect for a star hit as?
         waitFor: advance
     - goto: more
   more:
@@ -214,14 +214,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: A sound effect is a sound. If you also use what you added somewhere else, check where it's kept and its terms of use.
+        text: "A sound effect is a sound. One more important thing: if you also use what you added somewhere else, please check where it is kept and its terms of use."
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So what matters is choosing the kind of asset and where to add it. Assets that are already in there are like candy with a free toy.
+        text: What kind, and where it goes. I just have to get those right. Assets that are already in there are like candy with a free toy!
         waitFor: advance
 bubbleStyles:
   pura:

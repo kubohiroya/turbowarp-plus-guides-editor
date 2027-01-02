@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_25--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: セリフの「星」を「宝石」に変えたい。でも変数名までは変えたくない。
+<span class="ln" id="L38">38</span>        text: &quot;セリフの「星」を「宝石」に変えたいんだ。でも、変数名まで変わっちゃうのはやだな。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_25--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 変更したい「星」は、セリフの文字かな。変数の名前かな？
+<span class="ln" id="L43">43</span>        text: &quot;大事な区別ですね。変更したい「星」は、セリフの文字でしょうか。それとも、変数の名前でしょうか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_25--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: セリフの「星」だけを「宝石」に変えたい。変数名はそのままにしたい。
+<span class="ln" id="L48">48</span>        text: &quot;セリフの「星」だけ「宝石」にする。変数名はそのまま。さわらない。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -59,21 +59,21 @@
 <span class="ln" id="L59">59</span>        styles: [pura]
 <span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        text:
-<span class="ln" id="L62">62</span>          - &quot;検索結果を確かめて、&quot;
+<span class="ln" id="L62">62</span>          - &quot;でしたら、ぴったりの機能があります。検索結果を確かめて、&quot;
 <span class="ln" id="L63">63</span>          - span: {text: &quot;選んだ1か所&quot;, style: keyword}
 <span class="ln" id="L64">64</span>          - &quot;の文字列を&quot;
 <span class="ln" id="L65">65</span>          - span: {text: &quot;置換&quot;, style: keyword}
-<span class="ln" id="L66">66</span>          - &quot;できるよ。&quot;
+<span class="ln" id="L66">66</span>          - &quot;できますよ。&quot;
 <span class="ln" id="L67">67</span>        waitFor: advance
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_25--example">会話で読む</a><span class="ln" id="L68">68</span>    - Pura.say:
 <span class="ln" id="L69">69</span>        styles: [pura]
 <span class="ln" id="L70">70</span>        anchor: example
-<span class="ln" id="L71">71</span>        text: 置換する前に検索結果を読んで、直したい箇所だけを選ぼう。作品全体を一度に置き換える操作はないから、1か所ずつ確かめられるよ。
+<span class="ln" id="L71">71</span>        text: &quot;置換する前に検索結果を読んで、直したい箇所だけを選んでください。作品全体を一度に置き換える操作はないので、1か所ずつ確かめられます。&quot;
 <span class="ln" id="L72">72</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_25--how">会話で読む</a><span class="ln" id="L73">73</span>    - Moko.say:
 <span class="ln" id="L74">74</span>        styles: [moko]
 <span class="ln" id="L75">75</span>        anchor: how
-<span class="ln" id="L76">76</span>        text: 同じ言葉でも、セリフだけを選んで置換できるの？
+<span class="ln" id="L76">76</span>        text: &quot;えー、一気にできないの？ でも、同じ言葉でもセリフだけ選んで置換できるなら、そのほうが助かるかも。できる？&quot;
 <span class="ln" id="L77">77</span>        waitFor: advance
 </div><span class="ln" id="L78">78</span>    - goto: practice
 <span class="ln" id="L79">79</span><span id="scene-practice"></span>  practice:
@@ -86,13 +86,13 @@
 <div class="action" id="prepare"><a class="say" href="../index.html#chapter_25--prepare">会話で読む</a><span class="ln" id="L86">86</span>    - Pura.say:
 <span class="ln" id="L87">87</span>        styles: [pura]
 <span class="ln" id="L88">88</span>        anchor: prepare
-<span class="ln" id="L89">89</span>        text: 練習用コピーで「星」を含むセリフや変数名を探してみよう。
+<span class="ln" id="L89">89</span>        text: &quot;できますよ。まず練習用コピーで、「星」を含むセリフや変数名を探してみましょう。&quot;
 <span class="ln" id="L90">90</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_25--entry">会話で読む</a><span class="ln" id="L91">91</span>    - Pura.say:
 <span class="ln" id="L92">92</span>        styles: [pura]
 <span class="ln" id="L93">93</span>        anchor: entry
 <span class="ln" id="L94">94</span>        point: editor.editMenu
-<span class="ln" id="L95">95</span>        text: 「編集」→「検索と置換」で「星」を探して、置き換えたい結果を1つ選ぶよ。「置換後の文字列」に「宝石」と入れて、「選択箇所を置換」を押すんだ。
+<span class="ln" id="L95">95</span>        text: &quot;「編集」→「検索と置換」で「星」を探し、置き換えたい結果を1つ選びます。「置換後の文字列」に「宝石」と入れて、「選択箇所を置換」を押してください。&quot;
 <span class="ln" id="L96">96</span>        figure:
 <span class="ln" id="L97">97</span>          asset: result_chapter_25_entry
 <span class="ln" id="L98">98</span>          alt: &quot;「置換後の文字列」に「宝石」と入り、下の結果から1つが選ばれ、「選択箇所を置換」が赤い枠で囲まれている。&quot;
@@ -101,7 +101,7 @@
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_25--try">会話で読む</a><span class="ln" id="L101">101</span>    - Moko.say:
 <span class="ln" id="L102">102</span>        styles: [moko]
 <span class="ln" id="L103">103</span>        anchor: try
-<span class="ln" id="L104">104</span>        text: 『星』を全部『ほし』にしたら……『星を集めよう』まで変わっちゃう？ 「星を集めよう」というセリフと「星の数」という変数名があるけど、今回選ぶのはどっちかな？
+<span class="ln" id="L104">104</span>        text: &quot;『星』を全部『ほし』にしたら……『星を集めよう』まで変わっちゃう？ 「星を集めよう」ってセリフと「星の数」って変数名があるんだけど、今回選ぶのはどっち？&quot;
 <span class="ln" id="L105">105</span>        waitFor: advance
 </div><span class="ln" id="L106">106</span>    - goto: more
 <span class="ln" id="L107">107</span><span id="scene-more"></span>  more:
@@ -114,13 +114,13 @@
 <div class="action" id="check"><a class="say" href="../index.html#chapter_25--check">会話で読む</a><span class="ln" id="L114">114</span>    - Pura.say:
 <span class="ln" id="L115">115</span>        styles: [pura]
 <span class="ln" id="L116">116</span>        anchor: check
-<span class="ln" id="L117">117</span>        text: 今回はセリフだよ。検索と置換は対象を確かめてから使って、変数の統合や名前の変更と使い分けよう。
+<span class="ln" id="L117">117</span>        text: &quot;今回はセリフのほうです。検索と置換は対象を確かめてから使い、変数の統合や名前の変更とは使い分けてくださいね。&quot;
 <span class="ln" id="L118">118</span>        waitFor: advance
 </div><span class="ln" id="L119">119</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_25--review">会話で読む</a><span class="ln" id="L120">120</span>    - Moko.say:
 <span class="ln" id="L121">121</span>        styles: [moko]
 <span class="ln" id="L122">122</span>        anchor: review
-<span class="ln" id="L123">123</span>        text: 検索結果の種類と変更する箇所を確かめてから置換すればいいんだね。
+<span class="ln" id="L123">123</span>        text: &quot;それがセリフなのか変数名なのか、どこを変えるのか、見てから置換だね。よし、宝石になった。飴みたいでおいしそう。&quot;
 <span class="ln" id="L124">124</span>        waitFor: advance
 </div><span class="ln" id="L125">125</span>bubbleStyles:
 <span class="ln" id="L126">126</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 星も背景（ステージに表示する絵）も増えてきた。いま誰のコードを見ているんだろう。星たち、みんな同じ顔してるんだもん。
+        text: "星も背景（ステージに表示する絵）も増えすぎ。今見てるの、誰のコード？ 星たち、みんな同じ顔してるんだもん。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 名前で探したいのはスプライトかな。それともステージの背景かな？
+        text: "同じ顔では迷いますよね。名前で探したいのは、スプライトでしょうか。それともステージの背景でしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: 星のスプライトのコードを開きたい。背景との違いも確認したいよ。
+        text: "星のスプライトのコードを開きたい。背景と何が違うのかも気になる。"
         waitFor: advance
     - goto: feature
   feature:
@@ -61,19 +61,19 @@ scenes:
         point: sprite.list
         text:
           - span: {text: "スプライト一覧", style: keyword}
-          - "で編集する対象を探して、その対象の"
+          - "で編集する対象を探すと、その対象の"
           - span: {text: "コードや素材", style: keyword}
-          - "を開けるよ。"
+          - "を開けます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 一覧は固定できる。ステージを選ぶと背景やグローバル変数を開けるよ。変数は数や文字を入れておく入れ物で、グローバル変数はどのスプライトからも使えるんだ。
+        text: "一覧は固定できます。ステージを選ぶと背景やグローバル変数を開けますよ。変数は数や文字を入れておく入れ物で、グローバル変数はどのスプライトからも使えます。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 名前が分かっているスプライトを、一覧から探すには？
+        text: "一個ずつ開いて探すのはめんどくさいな。名前が分かってるスプライトを、一覧からさっと探すには？"
         waitFor: advance
     - goto: practice
   practice:
@@ -87,13 +87,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: sprite.list
-        text: 左側にスプライト一覧を開いて、練習用の「関数練習」を探してみよう。
+        text: "名前で探せるので、ご安心ください。左側にスプライト一覧を開いて、練習用の「関数練習」を探してみましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: sprite.search
-        text: 左の一覧で名前を検索して、対象をクリックしよう。タブと左のアイコンで、コード・絵・音などを切り替えられるよ。
+        text: "左の一覧で名前を検索して、対象をクリックしてください。タブと左のアイコンで、コード・絵・音などを切り替えられます。"
         figure:
           asset: result_chapter_04_entry
           alt: "左の一覧の検索欄に「関数」と入り、下に「関数練習」のタイル、右のタブにも「関数練習」と出ている。"
@@ -102,7 +102,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 一覧で「関数練習」を探して、タブの名前が切り替わるか確かめてみるね。
+        text: "一覧で「関数練習」を探すね。タブの名前も切り替わるかな？ 見てみる。"
         waitFor: advance
     - goto: more
   more:
@@ -115,13 +115,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: ステージとスプライトを見分けて選べば、修正先を間違えにくいよ。
+        text: "ステージとスプライトを見分けて選べば、修正先を間違えにくくなります。編集を始める前に、ひと目だけ名前を見てくださいね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 一覧で選ぶ対象と、コード・絵・音のどれを編集するかは別なんだね。
+        text: "まず一覧で「誰を」選んで、それから「コード・絵・音のどれを」触るか選ぶんだね。お店を決めてから、メニューを見る感じ。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

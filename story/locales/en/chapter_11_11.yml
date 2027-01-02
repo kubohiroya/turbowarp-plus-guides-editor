@@ -1,61 +1,61 @@
 # 「関数の削除が取り消される理由を調べる」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: 関数の削除が取り消される理由を調べる
-  en: Find out why deleting a function was undone
-- ja: 呼び出し元が残る場合の警告を読み、呼び出し元と定義を一緒に削除して戻します。
-  en: Read the warning you get when a caller would be left behind, then delete the caller and the definition together and bring them back.
-- ja: 二本を削除して元に戻す動画
-  en: 'Video: delete two scripts and undo'
-- ja: 定義を選ぶ
-  en: Select the definition
-- ja: 空白をクリックし、Ctrl（Macは⌘）＋クリックで右上の定義だけを選ぼう。
-  en: Click an empty spot, and select only the definition at the top right with Ctrl (⌘ on a Mac)+click.
-- ja: クローンを追加
-  en: Add the clone script
-- ja: Ctrl（Macは⌘）＋クリックで左下も追加。右上と左下だけを選ぼう。
-  en: Add the bottom left with Ctrl (⌘ on a Mac)+click. Select only the top right and the bottom left.
-- ja: 警告を読む
-  en: Read the warning
-- ja: 右上と左下の二本だけを選んで左下を右クリック →「選択した2本を削除」。警告を読んでOKを押そう。
-  en: With only the top right and the bottom left selected, right-click the bottom left → "Delete 2 selected scripts". Read the warning and press OK.
-- ja: 定義を選び直す
-  en: Select the definition again
-- ja: 空白をクリックしてから、Ctrl（Macは⌘）＋クリックで右上の定義だけを選ぼう。
-  en: Click an empty spot, and then select only the definition at the top right with Ctrl (⌘ on a Mac)+click.
-- ja: 呼び出し元を追加
-  en: Add the caller
-- ja: Ctrl（Macは⌘）＋クリックで左上のGキーも追加。上の二本だけを選ぼう。
-  en: Add the g key at the top left with Ctrl (⌘ on a Mac)+click. Select only the two at the top.
-- ja: 上の二本を削除
-  en: Delete the two at the top
-- ja: 上の二本だけに青い輪郭が付いたら、修飾キーを離してDeleteかBackspaceを押そう。
-  en: When only the two at the top have a blue outline, release the modifier key and press Delete or Backspace.
-- ja: 上の二本を戻す
-  en: Bring back the two at the top
-- ja: Ctrl＋Z（Macは⌘＋Z）を一回押して、二本を元に戻そう。
-  en: Press Ctrl+Z (⌘+Z on a Mac) once to bring the two back.
+  - ja: 関数の削除が取り消される理由を調べる
+    en: Find out why deleting a function was undone
+  - ja: 呼び出し元が残る場合の警告を読み、呼び出し元と定義を一緒に削除して戻します。
+    en: Read the warning you get when a caller would be left behind, then delete the caller and the definition together and bring them back.
+  - ja: 二本を削除して元に戻す動画
+    en: 'Video: delete two scripts and undo'
+  - ja: 定義を選ぶ
+    en: Select the definition
+  - ja: 空白をクリックし、Ctrl（Macは⌘）＋クリックで右上の定義だけを選ぼう。
+    en: Click an empty spot, and select only the definition at the top right with Ctrl (⌘ on a Mac)+click.
+  - ja: クローンを追加
+    en: Add the clone script
+  - ja: Ctrl（Macは⌘）＋クリックで左下も追加。右上と左下だけを選ぼう。
+    en: Add the bottom left with Ctrl (⌘ on a Mac)+click. Select only the top right and the bottom left.
+  - ja: 警告を読む
+    en: Read the warning
+  - ja: 右上と左下の二本だけを選んで左下を右クリック →「選択した2本を削除」。警告を読んでOKを押そう。
+    en: With only the top right and the bottom left selected, right-click the bottom left → "Delete 2 selected scripts". Read the warning and press OK.
+  - ja: 定義を選び直す
+    en: Select the definition again
+  - ja: 空白をクリックしてから、Ctrl（Macは⌘）＋クリックで右上の定義だけを選ぼう。
+    en: Click an empty spot, and then select only the definition at the top right with Ctrl (⌘ on a Mac)+click.
+  - ja: 呼び出し元を追加
+    en: Add the caller
+  - ja: Ctrl（Macは⌘）＋クリックで左上のGキーも追加。上の二本だけを選ぼう。
+    en: Add the g key at the top left with Ctrl (⌘ on a Mac)+click. Select only the two at the top.
+  - ja: 上の二本を削除
+    en: Delete the two at the top
+  - ja: 上の二本だけに青い輪郭が付いたら、修飾キーを離してDeleteかBackspaceを押そう。
+    en: When only the two at the top have a blue outline, release the modifier key and press Delete or Backspace.
+  - ja: 上の二本を戻す
+    en: Bring back the two at the top
+  - ja: Ctrl＋Z（Macは⌘＋Z）を一回押して、二本を元に戻そう。
+    en: Press Ctrl+Z (⌘+Z on a Mac) once to bring the two back.
 lines:
   want:
-    ja: 右上の赤い定義を消したら、Gキーを押したときの星はどうなるかな。
-    en: If I delete the red definition at the top right, what happens to the stars when I press the g key?
+    ja: 右上の赤い定義を消したら、Gキーを押したときの星はどうなるの？ ちょっと消してみたい。
+    en: If I delete the red definition at the top right, what happens to the stars when I press the g key? I kind of want to try.
   clarify:
-    ja: 左上からその関数を呼んでいるね。呼び出し先だけが消えると困るよね。
-    en: The top left calls that function. It'd be a problem if only the thing it calls disappeared, wouldn't it?
+    ja: 左上からその関数を呼んでいますね。呼び出し先だけが消えると、呼ぶ側が困ってしまいます。
+    en: The top left calls that function. If only the thing it calls disappeared, the caller would be in trouble.
   answer:
-    ja: じゃあ、消そうとしたら何が起きるか練習作品で調べたいな。
-    en: Then I want to use the practice project to find out what happens when I try to delete it.
+    ja: じゃあ、消そうとしたら何が起きるの？ 練習作品なら、こわしても平気だよね。やってみたい！
+    en: So what happens when I try to delete it? It's the practice project, so it's OK if I break it. I want to see!
   capability:
-    ja: 呼び出し元を残したまま定義をまとめて削除しようとすると、削除が取り消されるよ。
+    ja: 呼び出し元を残したまま定義をまとめて削除しようとすると、削除が取り消されます。
     en: If you try to delete several scripts and that would leave a caller without its definition, the deletion is undone.
   example:
-    ja: 一緒に選んだほかの一本も戻るよ。練習用の「配置練習」で確かめよう。
-    en: The other script you selected with it comes back, too. Try it in "Layout practice".
+    ja: そのときは、一緒に選んだほかの一本も戻ります。練習用の「配置練習」で確かめましょう。
+    en: In that case, the other script you selected with it comes back, too. Please try it in "Layout practice".
   how:
-    ja: 同じ二本の削除でも、どの二本を選んだかで結果が変わるの？
-    en: So even for deleting two scripts, the result depends on which two I select?
+    ja: へえ。同じ二本の削除でも、どの二本を選んだかで変わるの？
+    en: Huh. So even for deleting two scripts, it depends on which two I select?
   prepare:
-    ja: Ctrl（Macは⌘）を押しながら、右上の定義、左下のオレンジ色のハットの順にクリックしよう。左上は残してね。
-    en: Hold Ctrl (⌘ on a Mac) and click the definition at the top right, then the orange hat at the bottom left. Leave out the top left.
+    ja: はい。Ctrl（Macは⌘）を押しながら、右上の定義、左下のオレンジ色のハットの順にクリックしてください。左上は残してくださいね。
+    en: Yes. Please hold Ctrl (⌘ on a Mac) and click the definition at the top right, then the orange hat at the bottom left. Please leave out the top left.
     figure:
       alt:
         ja: 右上の定義と左下のクローンが対象。左上に呼び出しが残る。
@@ -64,8 +64,8 @@ lines:
         ja: 削除前　斜めの二本を探そう
         en: 'Before deleting: find the two that are diagonal from each other'
   entry:
-    ja: 左下を右クリックして「選択した2本を削除」を選ぼう。「削除を取り消しました」の理由を読んで、OKを押そう。
-    en: Right-click the bottom left and choose "Delete 2 selected scripts". Read the reason under "The deletion was undone" and press OK.
+    ja: 左下を右クリックして「選択した2本を削除」を選びます。「削除を取り消しました」の理由を読んで、OKを押してください。
+    en: Right-click the bottom left and choose "Delete 2 selected scripts". Please read the reason under "The deletion was undone" and press OK.
     figure:
       alt:
         ja: 右上と左下だけが青い。左上の赤い呼び出しを赤枠で示す。
@@ -74,8 +74,8 @@ lines:
         ja: 選択後　左上の呼び出し元は残る
         en: 'After selecting: the caller at the top left stays'
   try:
-    ja: 二本とも戻ったよ！　空白をクリックしてから、今度は右上の定義と左上のGキーを順に選ぶね。
-    en: Both came back! I click an empty spot, and this time select the definition at the top right and the g key script at the top left.
+    ja: 二本とも戻ってきた！ じゃあ空白をクリックして、今度は右上の定義と左上のGキーを順に選ぶね。
+    en: Both came back! Then I click an empty spot, and this time select the definition at the top right and the g key script at the top left.
     figure:
       alt:
         ja: 使用中の関数についての警告と、削除が取り消された後の四本。
@@ -84,8 +84,8 @@ lines:
         ja: 警告を閉じると二本とも戻っている
         en: When you close the warning, both are back
   check:
-    ja: 呼び出し元も選べたね。上の二本だけに青い輪郭があればDeleteかBackspaceで削除。すぐにCtrl＋Z（Macは⌘＋Z）で戻そう。
-    en: Now the caller is selected, too. If only the two at the top have a blue outline, delete them with Delete or Backspace. Then press Ctrl+Z (⌘+Z on a Mac) right away.
+    ja: 呼び出し元も選べましたね。上の二本だけに青い輪郭があれば、DeleteかBackspaceで削除してください。すぐにCtrl＋Z（Macは⌘＋Z）で戻しましょう。
+    en: Now the caller is selected, too. If only the two at the top have a blue outline, please delete them with Delete or Backspace. Then press Ctrl+Z (⌘+Z on a Mac) right away.
     figure:
       alt:
         ja: 呼び出し元と定義を両方選んでいる。
@@ -94,8 +94,8 @@ lines:
         ja: 選び直した後　上の二本だけが青い
         en: 'After selecting again: only the two at the top are blue'
   review:
-    ja: 定義を使う場所を残すと取り消されるんだね。次からは消す前に呼び出し元を確かめるよ。
-    en: If a place that uses the definition is left, the deletion is undone. From now on I'll look for callers before I delete.
+    ja: 使ってる場所が残ってると、定義は消させてもらえないんだ。次から消す前に、誰が呼んでるか見るよ。
+    en: If something still uses the definition, it won't let me delete it. From now on I'll look for callers before I delete.
     figure:
       alt:
         ja: 削除後に下の二本だけが残り、一度戻すと四本そろう。

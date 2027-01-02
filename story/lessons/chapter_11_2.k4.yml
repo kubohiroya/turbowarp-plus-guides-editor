@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 長いスクリプトの真ん中を引っぱったら、下だけ外れちゃった！
+        text: "長いスクリプトの真ん中を引っぱったら、下だけもげちゃった！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 先頭まで戻らずに、隣のスクリプトも一緒に動かしたいのかな？
+        text: "驚きましたよね。先頭まで戻らずに、隣のスクリプトも一緒に動かしたい、ということでしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: うん。二つの間隔もこのままにしたい。
+        text: "そうそう。先頭まで戻るの、めんどくさい。二つの間隔もこのままがいい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,11 +59,11 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
-          - "Shiftを押して"
-          - {span: {text: "どこからドラッグするか", style: keyword}}
-          - "で操作が変わるよ。空白は範囲選択、ブロックは"
-          - {span: {text: "全体移動", style: keyword}}
-          - "だよ。"
+          - "Shiftを押すと、"
+          - span: {text: "どこからドラッグするか", style: keyword}
+          - "で操作が変わります。空白からは範囲選択、ブロックからは"
+          - span: {text: "全体移動", style: keyword}
+          - "です。"
         figure:
           asset: figure_chapter_11_2
           alt: "選択した一つと別のスクリプトを途中から一緒に動かし、接続を保ったまま一度で元の位置に戻す。"
@@ -72,12 +72,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 先頭の帽子形のブロックをハットブロックというよ。表示倍率が75%以下なら、Shiftを押して重ねたスクリプトのハットだけが等倍で見えるよ。
+        text: "先頭の帽子形のブロックをハットブロックといいます。表示倍率が75%以下なら、Shiftを押して重ねたスクリプトのハットだけが等倍で見えますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 小さくしても、帽子の持ち主がわかるね。どれを動かそう？
+        text: "ちっちゃくしても、帽子で誰のか分かるんだ。で、どれを動かす？"
         waitFor: advance
     - goto: practice
   practice:
@@ -91,7 +91,7 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: code.zoom
-        text: ステージをクリックして会話を一つ進めてから、「配置練習」で左上のスクリプトの先頭を大きく表示してみよう。
+        text: "ステージをクリックして会話を一つ進めてください。そのあと「配置練習」で、左上のスクリプトの先頭を大きく表示してみましょう。"
         figure:
           asset: result_chapter_11_2_prepare
           alt: "上は縮小表示。下は青いブロックにポインターを重ねたとき。黄色いハットだけが等倍になり、下のブロックの大きさは変わらない。"
@@ -102,7 +102,7 @@ scenes:
         styles: [pura]
         anchor: entry
         point: {block: position}
-        text: 先頭だけ大きくなったね。左下を選んでから、左上の青いブロックをつかんで二つ一緒に動かしてみよう。
+        text: "先頭だけ大きくなりましたね。左下を選んでから、左上の青いブロックをつかんで、二つ一緒に動かしてみてください。"
         figure:
           asset: result_chapter_11_2_entry
           alt: "左下が青く縁取られている。赤枠の青いブロックから Shift を押してドラッグする。"
@@ -114,7 +114,7 @@ scenes:
         styles: [moko]
         anchor: try
         point: {block: key}
-        text: まだ選んでいなかった左上も、左下と一緒に動いたよ。途中のブロックも外れていないね。
+        text: "左上はまだ選んでなかったのに、左下と一緒に動いた！ 途中のブロックも、もげてない。"
         figure:
           asset: result_chapter_11_2_try
           alt: "左の二本は間隔を保って移動し、左上の途中のブロックもつながったまま。"
@@ -132,7 +132,7 @@ scenes:
         styles: [pura]
         anchor: check
         point: editor.editMenu
-        text: 「編集」の「元に戻す」で二本を戻そう。今度は下の二本を選んで、左の「練習相手」にコピーしてみよう。
+        text: "「編集」の「元に戻す」で二本を戻してください。今度は下の二本を選んで、左の「練習相手」にコピーしてみましょう。"
         figure:
           asset: result_chapter_11_2_check
           alt: "下の二本だけが青く縁取られている。左の一覧のコピー先を赤枠で示す。"
@@ -148,7 +148,7 @@ scenes:
         styles: [moko]
         anchor: review
         point: sprite.list
-        text: 「練習相手」に二本増えたね！　元の「配置練習」には四本が残っているよ。コピー先を開いたら「実行画面」タブから戻れるよ。
+        text: "「練習相手」に二本増えた！ 元の「配置練習」にも四本ちゃんといる。コピー先を見たら、「実行画面」タブで帰ってくるね。"
         figure:
           asset: result_chapter_11_2_review
           alt: "コピー先に「クローンされたとき」と「星の準備を受け取ったとき」が並ぶ。"

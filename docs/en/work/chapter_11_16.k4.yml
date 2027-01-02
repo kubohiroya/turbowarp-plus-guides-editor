@@ -63,13 +63,13 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: Can I select two and keep one of them? The one at the top is important, so I don't want to delete it.
+        text: Can I select two and keep one of them? The one at the top is important. I'd cry if it got deleted.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Then let's put a padlock on the g key hat first. We'll leave the one at the bottom left as it is.
+        text: Then we must protect it. Let us put a padlock on the g key hat first, and leave the one at the bottom left as it is.
         waitFor: advance
     - Moko.say:
         styles:
@@ -110,7 +110,7 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: You can select a locked script, too. The blue outline shows that it's selected, and the padlock shows that it's protected from changes.
+        text: Yes. You can select a locked script, too. The blue outline shows that it is selected, and the padlock shows that it is protected from changes.
         waitFor: advance
     - Pura.say:
         styles:
@@ -122,7 +122,7 @@ scenes:
         styles:
           - moko
         anchor: how
-        text: If I select the two on the left, what number will it show? I want to check before I delete anything.
+        text: If I select the two on the left, what number will it show? I'll look before I delete anything.
         waitFor: advance
     - goto: practice
   practice:
@@ -159,20 +159,20 @@ scenes:
         anchor: prepare
         point:
           block: key
-        text: Right-click the g key hat at the top left of the practice project. In "Entire Script", choose "Lock Changes".
+        text: Please right-click the g key hat at the top left of the practice project. In "Entire Script", choose "Lock Changes".
         figure:
           asset: result_chapter_11_16_prepare
           alt: Lock changes from the g key hat at the top left. Leave the script below as it is.
           caption: Protect only the one at the top
         waitFor: advance
     - broadcastMessageAndWait: Lock the top one
-    - Pura.say:
+    - Moko.say:
         styles:
-          - pura
+          - moko
         anchor: entry
         point:
           block: cloned
-        text: Only the top one has a padlock. I hold Ctrl (⌘ on a Mac) and click the top left and the bottom left to select both.
+        text: Only the top one has a padlock. I hold Ctrl (⌘ on a Mac) and click the top left, then the bottom left. OK, both selected.
         figure:
           asset: result_chapter_11_16_entry
           alt: Only the top one has a padlock. Both the top and the bottom have a blue outline.
@@ -180,13 +180,13 @@ scenes:
         waitFor: advance
     - broadcastMessageAndWait: Select the top one
     - broadcastMessageAndWait: Select the bottom one, too
-    - Moko.say:
+    - Pura.say:
         styles:
-          - moko
+          - pura
         anchor: try
         point:
           block: cloned
-        text: Two blue outlines. Release the key and right-click the bottom left. Check that it says "Delete 1 selected script", and choose it.
+        text: There are two blue outlines. Please release the key and right-click the bottom left. Check that it says "Delete 1 selected script", and only then choose it.
         figure:
           asset: result_chapter_11_16_try
           alt: Right-clicking the bottom left shows "Delete 1 selected script".
@@ -222,13 +222,13 @@ scenes:
                     
                     4 
                   - variable: more_title
-    - Pura.say:
+    - Moko.say:
         styles:
-          - pura
+          - moko
         anchor: check
         point:
           block: key
-        text: The top one with the padlock stayed, and only the bottom one is gone! Press Ctrl+Z (⌘+Z on a Mac) once to bring back the bottom left.
+        text: The top one with the padlock stayed, and only the bottom one is gone! No tears. I press Ctrl+Z (⌘+Z on a Mac) once to bring back the bottom left.
         figure:
           asset: result_chapter_11_16_check
           alt: Only the script at the bottom left is gone, and the hat at the top still has its padlock.
@@ -242,7 +242,7 @@ scenes:
         anchor: review
         point:
           block: cloned
-        text: The bottom left is back, and the top one still has its padlock. Before I delete, I'll compare the blue outlines, the padlocks and the number in the menu!
+        text: "The bottom left is back, and the top one still has its padlock. Before I delete, I look at three things: blue outlines, padlocks and the number in the menu!"
         figure:
           asset: result_chapter_11_16_review
           alt: Undoing puts the script at the bottom left back in its place. The padlock at the top doesn't come off.

@@ -1,39 +1,39 @@
 # 「コードやステージを別の作品で再利用する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: コードやステージを別の作品で再利用する
-  en: Reuse code or the Stage in another project
-- ja: スクリプトやステージの素材をファイルに書き出し、別作品へ渡せます。
-  en: Save scripts or the assets of the Stage to a file, and hand them to another project.
+  - ja: コードやステージを別の作品で再利用する
+    en: Reuse code or the Stage in another project
+  - ja: スクリプトやステージの素材をファイルに書き出し、別作品へ渡せます。
+    en: Save scripts or the assets of the Stage to a file, and hand them to another project.
 lines:
   want:
-    ja: 別のゲームにも、星を並べる処理を持っていきたいな。
-    en: I want to take the code that lines up stars to another game, too.
+    ja: 星を並べるやつ、別のゲームにも持っていきたい。せっかく作ったんだもん、使い回さなきゃ。
+    en: I want to take the code that lines up stars to another game, too. I made it, so I'm going to get my money's worth.
   clarify:
-    ja: 別作品へ渡したいのは処理だけかな。背景や音も必要かな？
-    en: Is it only the code you want in the other project? Or do you need the backdrop and sounds as well?
+    ja: よい使い方です。別の作品へ渡したいのは処理だけでしょうか。背景や音も必要ですか？
+    en: That is a good idea. Is it only the code you want in the other project? Or do you need the backdrop and sounds as well?
   answer:
-    ja: まず星を並べる処理だけ渡したい。素材ごと渡す方法も区別したい。
-    en: First, just the code that lines up stars. And I want to know how that differs from taking the assets along.
+    ja: まずは星を並べる処理だけ。でも、絵や音ごと渡すときは何が違うのかも知りたい。
+    en: Just the code that lines up stars for now. But I want to know what's different when I take the pictures and sounds along, too.
   capability:
-    ja: スクリプトやステージの素材をファイルに書き出して、別作品へ渡せるよ。
+    ja: スクリプトやステージの素材をファイルに書き出して、別作品へ渡せます。
     en:
-    - 'You can '
-    - span:
-        text: save to a file
-        style: keyword
-    - ' scripts or the assets of the Stage, and hand them to another project.'
+      - "You can "
+      - span:
+          text: save to a file
+          style: keyword
+      - " scripts or the assets of the Stage, and hand them to another project."
   example:
-    ja: コピーと貼り付けでも渡せるよ。同じブラウザーで開いた作品同士なら、ブロックを右クリックして「スクリプト全体」→「コピー」、移す先のコード領域（スクリプトを置いて組み立てる場所）の空白部分を右クリックして「貼り付け」だよ。別のブラウザーやパソコンの作品へ渡すときや、あとで使うために取っておくときは、ファイルに書き出す方法を使おう。
-    en: Copy and paste works, too. If both projects are open in the same browser, right-click a block and choose "Entire Script" → "Copy", then right-click an empty part of the other project's code area (the place where you put scripts together) and choose "Paste". Save to a file when the project is in another browser or on another computer, or when you want to keep the code for later.
+    ja: コピーと貼り付けでも渡せます。同じブラウザーで開いた作品同士なら、ブロックを右クリックして「スクリプト全体」→「コピー」、移す先のコード領域（スクリプトを置いて組み立てる場所）の空白部分を右クリックして「貼り付け」です。別のブラウザーやパソコンの作品へ渡すときや、あとで使うために取っておくときは、ファイルに書き出す方法を使ってください。
+    en: Copy and paste works, too. If both projects are open in the same browser, right-click a block and choose "Entire Script" → "Copy", then right-click an empty part of the other project's code area (the place where you put scripts together) and choose "Paste". Please save to a file when the project is in another browser or on another computer, or when you want to keep the code for later.
   how:
-    ja: 必要な処理だけ別の作品へ渡すには、どうするの？
-    en: How do I hand just the code I need to another project?
+    ja: ファイルにすれば、お弁当みたいに持っていけるんだ。いる処理だけ別の作品へ渡すには、どうするの？
+    en: So a file is like a lunch box I can carry. How do I hand just the code I need to another project?
   prepare:
-    ja: 実際に別作品を開く場合は、今の作品を保存して、練習用のコピーで試そう。
-    en: If you're really going to open another project, save the one you have now, and try it in a practice copy.
+    ja: 実際に別作品を開く場合は、今の作品を保存して、練習用のコピーで試してください。
+    en: If you are really going to open another project, please save the one you have now, and try it in a practice copy.
   entry:
-    ja: ブロックを右クリックして「スクリプト全体」→「ファイルに保存…」を選ぼう。移す先のコード領域の空白を右クリックして「ファイルから読み込み…」を選ぶよ。ステージならタイルの右クリックから「ステージを書き出し」を使うんだ。
-    en: Right-click a block and choose "Entire Script" → "Save to File…". In the other project, right-click an empty part of the code area and choose "Load from File…". For the Stage, right-click its tile and use "Export Stage".
+    ja: ブロックを右クリックして「スクリプト全体」→「ファイルに保存…」を選びます。次に、移す先のコード領域の空白を右クリックして「ファイルから読み込み…」を選んでください。ステージなら、タイルの右クリックから「ステージを書き出し」を使います。
+    en: Right-click a block and choose "Entire Script" → "Save to File…". Then, in the other project, please right-click an empty part of the code area and choose "Load from File…". For the Stage, right-click its tile and use "Export Stage".
     figure:
       alt:
         ja: 上は「スクリプト全体」の中の「ファイルに保存…」、下はコード領域の空白で出る「ファイルから読み込み…」が、赤い枠で囲まれている。
@@ -42,11 +42,11 @@ lines:
         ja: 書き出すときと読み込むときの右クリックメニュー
         en: The right-click menus for saving and for loading
   try:
-    ja: 処理だけ渡したいときと背景・音ごと渡したいとき、どの書き出しを使うか考えてみるね。
-    en: I'll work out which one to use when I want to hand over just the code, and which one when I want the backdrop and sounds, too.
+    ja: えっと、処理だけ渡すときと、背景や音ごと渡すとき。どっちの書き出しを使うか、自分で考えてみるね。
+    en: Um, one way for just the code, and one for the backdrop and sounds, too. I'll work out which one to use when.
   check:
-    ja: 小さな処理はスクリプトで、ステージのまとまりはステージ書き出しで渡そう。ステージの読み込みはScratch配置でしかできないよ。必要な変数や機能拡張も確認してね。
-    en: Use a script for a small piece of code, and Export Stage for the whole Stage. You can load a Stage only in the Scratch layout. Check the variables and extensions you need, too.
+    ja: 小さな処理はスクリプトで、ステージのまとまりはステージ書き出しで渡しましょう。ステージの読み込みはScratch配置でしかできません。必要な変数や機能拡張も確認してくださいね。
+    en: Please use a script for a small piece of code, and Export Stage for the whole Stage. You can load a Stage only in the Scratch layout. Please check the variables and extensions you need, too.
   review:
-    ja: コードだけならスクリプト、背景や音も渡すならステージの書き出しを使うんだね。ぼくのリュックは、おやつしか入ってないけど。
-    en: So it's a script for the code alone, and Export Stage when the backdrop and sounds go along. My own backpack holds nothing but snacks, though.
+    ja: コードだけならスクリプト、背景や音も一緒ならステージの書き出し。分かった！ ぼくのリュックは、おやつしか入ってないけど。
+    en: Just code? A script. Backdrop and sounds, too? Export Stage. Got it! My own backpack holds nothing but snacks, though.

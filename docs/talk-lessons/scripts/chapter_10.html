@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_10--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: 吹き出しのセリフを長く書いたら、ブロックが読みにくいよ。
+<span class="ln" id="L38">38</span>        text: &quot;吹き出しのセリフをだらだら書いたら、ブロックがすごく読みにくい。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_10--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 長いセリフを読みながら直したいのかな。数値の入力も試したいのかな？
+<span class="ln" id="L43">43</span>        text: &quot;力作ですね。長いセリフを読みながら直したいのでしょうか。数値の入力も試してみますか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_10--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: 両方試したい。まず引数の入力欄と、保存される値を見分けたい。
+<span class="ln" id="L48">48</span>        text: &quot;両方やる。でもその前に、引数の入力欄に見えてるのと、ほんとに保存される値って同じなの？ そこが知りたい。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -61,17 +61,17 @@
 <span class="ln" id="L61">61</span>        text:
 <span class="ln" id="L62">62</span>          - &quot;ブロックの&quot;
 <span class="ln" id="L63">63</span>          - span: {text: &quot;引数&quot;, style: keyword}
-<span class="ln" id="L64">64</span>          - &quot;に、長い文章や数値を入力できるよ。&quot;
+<span class="ln" id="L64">64</span>          - &quot;には、長い文章や数値を入力できます。&quot;
 <span class="ln" id="L65">65</span>        waitFor: advance
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_10--example">会話で読む</a><span class="ln" id="L66">66</span>    - Pura.say:
 <span class="ln" id="L67">67</span>        styles: [pura]
 <span class="ln" id="L68">68</span>        anchor: example
-<span class="ln" id="L69">69</span>        text: ブロックの表示が省略されても、値は残るよ。数値専用の欄に入れた全角数字は、半角に整うんだ。
+<span class="ln" id="L69">69</span>        text: &quot;ブロックの表示が省略されても、値は残ります。数値専用の欄に入れた全角数字は、半角に整います。コンピューターには「３」と「3」が別の文字なんです。符号位置が……あ、次へ進みますね。&quot;
 <span class="ln" id="L70">70</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_10--how">会話で読む</a><span class="ln" id="L71">71</span>    - Moko.say:
 <span class="ln" id="L72">72</span>        styles: [moko]
 <span class="ln" id="L73">73</span>        anchor: how
-<span class="ln" id="L74">74</span>        text: 長い文章を編集する欄と、数値を入れる欄はどう使うの？
+<span class="ln" id="L74">74</span>        text: &quot;じゃあ、長い文章を編集する欄と数値を入れる欄、どう使うの？&quot;
 <span class="ln" id="L75">75</span>        waitFor: advance
 </div><span class="ln" id="L76">76</span>    - goto: practice
 <span class="ln" id="L77">77</span><span id="scene-practice"></span>  practice:
@@ -85,12 +85,12 @@
 <span class="ln" id="L85">85</span>        styles: [pura]
 <span class="ln" id="L86">86</span>        anchor: prepare
 <span class="ln" id="L87">87</span>        point: {block: call, input: count}
-<span class="ln" id="L88">88</span>        text: 「関数練習」のコードを開こう。文字列（文字を並べたデータ）と数値の入力欄を見つけてね。
+<span class="ln" id="L88">88</span>        text: &quot;「関数練習」のコードを開いてください。文字列（文字を並べたデータ）と数値の入力欄を見つけましょう。&quot;
 <span class="ln" id="L89">89</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_10--entry">会話で読む</a><span class="ln" id="L90">90</span>    - Pura.say:
 <span class="ln" id="L91">91</span>        styles: [pura]
 <span class="ln" id="L92">92</span>        anchor: entry
-<span class="ln" id="L93">93</span>        text: 長文の引数をクリックすると「テキストを編集」が開くよ。短い文字欄からでも、Shift+Enterで改行して続けられる。
+<span class="ln" id="L93">93</span>        text: &quot;長文の引数をクリックすると「テキストを編集」が開きます。短い文字欄からでも、Shift+Enterで改行して続けられますよ。&quot;
 <span class="ln" id="L94">94</span>        figure:
 <span class="ln" id="L95">95</span>          asset: result_chapter_10_entry
 <span class="ln" id="L96">96</span>          alt: &quot;「テキストを編集」の画面の欄に「ぼくの好きな食べもの」と「カレー」が二行で入っている。&quot;
@@ -100,7 +100,7 @@
 <span class="ln" id="L100">100</span>        styles: [moko]
 <span class="ln" id="L101">101</span>        anchor: try
 <span class="ln" id="L102">102</span>        point: {block: call, input: count}
-<span class="ln" id="L103">103</span>        text: 「〇〇と言う」のブロックを練習用コピーに置いて、長い文章を入力してみるね。「星を並べる」の個数も変えて、入力した値と表示を見比べよう。『ぼくの好きな食べもの一覧』を全部入れたら、日が暮れそう。
+<span class="ln" id="L103">103</span>        text: &quot;練習用コピーに「〇〇と言う」のブロックを置いて、長い文章を入れるね。「星を並べる」の個数も変えて、入れた値と表示を見比べる。『ぼくの好きな食べもの一覧』を全部入れたら、日が暮れそう。&quot;
 <span class="ln" id="L104">104</span>        figure:
 <span class="ln" id="L105">105</span>          asset: blocks_block_chapter_10_inputs
 <span class="ln" id="L106">106</span>          alt: &quot;「gキーが押されたとき」の台本。x座標を-160、y座標を0にした後の「星を並べる 5 60」が赤い枠で囲まれています。5が個数、60が間隔の数値欄です。&quot;
@@ -118,13 +118,13 @@
 <span class="ln" id="L118">118</span>        styles: [pura]
 <span class="ln" id="L119">119</span>        anchor: check
 <span class="ln" id="L120">120</span>        point: {block: call, input: count}
-<span class="ln" id="L121">121</span>        text: 数値の補正は数値欄の機能だよ。練習用ブロックを変更したら、入力した個数がコードに残っているか確認しよう。会話を先へ進める操作は、入力内容の正誤を判定しない。
+<span class="ln" id="L121">121</span>        text: &quot;数値の補正は数値欄の機能です。練習用ブロックを変更したら、入力した個数がコードに残っているか確認してください。念のため、会話を先へ進める操作は、入力内容の正誤を判定しません。&quot;
 <span class="ln" id="L122">122</span>        waitFor: advance
 </div><span class="ln" id="L123">123</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_10--review">会話で読む</a><span class="ln" id="L124">124</span>    - Moko.say:
 <span class="ln" id="L125">125</span>        styles: [moko]
 <span class="ln" id="L126">126</span>        anchor: review
-<span class="ln" id="L127">127</span>        text: 長い文字列は表示が省略されても値が残るし、数値欄では数字を確かめればいいんだね。
+<span class="ln" id="L127">127</span>        text: &quot;長い文字は、ブロックで短く見えても中身は全部残ってる。数値欄は、数字が合ってるか見ればいい。食べもの一覧、消えてなくてよかった！&quot;
 <span class="ln" id="L128">128</span>        waitFor: advance
 </div><span class="ln" id="L129">129</span>bubbleStyles:
 <span class="ln" id="L130">130</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

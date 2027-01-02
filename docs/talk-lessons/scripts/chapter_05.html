@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_05--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: コードも広く見たい。でも動いているところも見たいな。
+<span class="ln" id="L38">38</span>        text: &quot;コードは広く見たい。でも動いてるとこも見たい。両方ほしい！&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_05--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 作品の動きとコードを同じ画面で見たい？ 別の画面で見たい？
+<span class="ln" id="L43">43</span>        text: &quot;欲張りで結構ですよ。作品の動きとコードは、同じ画面で見たいですか？ それとも別の画面で見たいですか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_05--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: まず同じ画面で、コードと作品の動きを並べて見たい。
+<span class="ln" id="L48">48</span>        text: &quot;まずは同じ画面がいいな。コードと作品の動きを並べたら、目だけ動かせばすむもん。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -61,17 +61,17 @@
 <span class="ln" id="L61">61</span>        text:
 <span class="ln" id="L62">62</span>          - &quot;作品の&quot;
 <span class="ln" id="L63">63</span>          - span: {text: &quot;実行画面&quot;, style: keyword}
-<span class="ln" id="L64">64</span>          - &quot;を開いて、コードと見比べられるよ。&quot;
+<span class="ln" id="L64">64</span>          - &quot;を開いて、コードと見比べられます。&quot;
 <span class="ln" id="L65">65</span>        waitFor: advance
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_05--example">会話で読む</a><span class="ln" id="L66">66</span>    - Pura.say:
 <span class="ln" id="L67">67</span>        styles: [pura]
 <span class="ln" id="L68">68</span>        anchor: example
-<span class="ln" id="L69">69</span>        text: 会話を読みながら作品の動きを確かめるときは、同じ画面に開く引出しが便利だよ。IME（日本語を入力するための変換の仕組み）がオンのままでも、作品のキー操作は効くように補正されるんだ。
+<span class="ln" id="L69">69</span>        text: &quot;会話を読みながら作品の動きを確かめるときは、同じ画面に開く引出しが便利です。ちなみに、IME（日本語を入力するための変換の仕組み）がオンのままでも、作品のキー操作は効くように補正されるんですよ。&quot;
 <span class="ln" id="L70">70</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_05--how">会話で読む</a><span class="ln" id="L71">71</span>    - Moko.say:
 <span class="ln" id="L72">72</span>        styles: [moko]
 <span class="ln" id="L73">73</span>        anchor: how
-<span class="ln" id="L74">74</span>        text: コードを見ながら実行画面を開くには、どこを押せばいい？
+<span class="ln" id="L74">74</span>        text: &quot;引出し？ おやつは入ってないよね。コードを見ながら実行画面を開くには、どこを押せばいい？&quot;
 <span class="ln" id="L75">75</span>        waitFor: advance
 </div><span class="ln" id="L76">76</span>    - goto: practice
 <span class="ln" id="L77">77</span><span id="scene-practice"></span>  practice:
@@ -85,13 +85,13 @@
 <span class="ln" id="L85">85</span>        styles: [pura]
 <span class="ln" id="L86">86</span>        anchor: prepare
 <span class="ln" id="L87">87</span>        point: editor.runView
-<span class="ln" id="L88">88</span>        text: 右上の「実行画面を開く」を探してね。すでに開いている場合は、その表示方法を確かめよう。
+<span class="ln" id="L88">88</span>        text: &quot;右上の「実行画面を開く」を探してください。すでに開いている場合は、その表示方法を確かめましょう。&quot;
 <span class="ln" id="L89">89</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_05--entry">会話で読む</a><span class="ln" id="L90">90</span>    - Pura.say:
 <span class="ln" id="L91">91</span>        styles: [pura]
 <span class="ln" id="L92">92</span>        anchor: entry
 <span class="ln" id="L93">93</span>        point: editor.runMenu
-<span class="ln" id="L94">94</span>        text: メニューバー（画面のいちばん上の横長の帯）の「実行画面を開く」から、引出し・タブ・別ウィンドウを選んで開けるよ。引出しなら、境界をドラッグして幅を変えられるよ。
+<span class="ln" id="L94">94</span>        text: &quot;メニューバー（画面のいちばん上の横長の帯）の「実行画面を開く」から、引出し・タブ・別ウィンドウを選んで開けます。引出しなら、境界をドラッグして幅を変えられますよ。&quot;
 <span class="ln" id="L95">95</span>        figure:
 <span class="ln" id="L96">96</span>          asset: result_chapter_05_entry
 <span class="ln" id="L97">97</span>          alt: &quot;「実行画面を開く」の下に「別ウィンドウで表示」「タブで表示」「引出しで表示」が並ぶ。&quot;
@@ -100,7 +100,7 @@
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_05--try">会話で読む</a><span class="ln" id="L100">100</span>    - Moko.say:
 <span class="ln" id="L101">101</span>        styles: [moko]
 <span class="ln" id="L102">102</span>        anchor: try
-<span class="ln" id="L103">103</span>        text: 引出しの左側の境界を少し動かして、コードとステージの見える広さを比べてみるね。ステージを広げすぎて、コードがかくれんぼしないようにしなきゃ。
+<span class="ln" id="L103">103</span>        text: &quot;引出しの左側の境界をちょっと動かして、コードとステージの広さを見比べるね。ステージを広げすぎると、コードがかくれんぼしちゃう。&quot;
 <span class="ln" id="L104">104</span>        figure:
 <span class="ln" id="L105">105</span>          asset: result_chapter_05_try
 <span class="ln" id="L106">106</span>          alt: &quot;左にコード、右に実行画面が並ぶ。実行画面の左の境が赤い枠で示されている。&quot;
@@ -117,13 +117,13 @@
 <div class="action" id="check"><a class="say" href="../index.html#chapter_05--check">会話で読む</a><span class="ln" id="L117">117</span>    - Pura.say:
 <span class="ln" id="L118">118</span>        styles: [pura]
 <span class="ln" id="L119">119</span>        anchor: check
-<span class="ln" id="L120">120</span>        text: 文字入力欄にフォーカスがある（いま文字の入力を受け付ける状態になっている）ときは、文字入力が優先されるよ。作品のキーを試す前に、ステージの余白を押そう。
+<span class="ln" id="L120">120</span>        text: &quot;文字入力欄にフォーカスがある（いま文字の入力を受け付ける状態になっている）ときは、文字入力が優先されます。作品のキーを試す前に、ステージの余白を押してくださいね。&quot;
 <span class="ln" id="L121">121</span>        waitFor: advance
 </div><span class="ln" id="L122">122</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_05--review">会話で読む</a><span class="ln" id="L123">123</span>    - Moko.say:
 <span class="ln" id="L124">124</span>        styles: [moko]
 <span class="ln" id="L125">125</span>        anchor: review
-<span class="ln" id="L126">126</span>        text: コードの広さと実行画面の広さを調整できるんだね。別タブや別ウィンドウも使い分けたいな。
+<span class="ln" id="L126">126</span>        text: &quot;コードと実行画面、どっちを広くするかは自分で決めていいんだ。別タブと別ウィンドウも、あとで試そうっと。&quot;
 <span class="ln" id="L127">127</span>        waitFor: advance
 </div><span class="ln" id="L128">128</span>bubbleStyles:
 <span class="ln" id="L129">129</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

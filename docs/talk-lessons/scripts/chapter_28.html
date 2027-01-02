@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_28--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: 背景や効果音を、毎回新しく描いたり録ったりするの？
+<span class="ln" id="L38">38</span>        text: &quot;背景とか効果音って、毎回自分で描いたり録ったりするの？ 考えただけで、おなかすいてきた。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_28--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 星が当たったことを、絵で表したいのかな。音で伝えたいのかな？
+<span class="ln" id="L43">43</span>        text: &quot;おやつの前に、一つだけ教えてください。星が当たったことを、絵で表したいですか。それとも、音で伝えたいですか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_28--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: まず星が当たったときの効果音を追加したい。どこに入れればいいのかな？
+<span class="ln" id="L48">48</span>        text: &quot;まずは音！ 星が当たったときの効果音を追加したい。どこに入れればいいの？&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -59,19 +59,19 @@
 <span class="ln" id="L59">59</span>        styles: [pura]
 <span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        text:
-<span class="ln" id="L62">62</span>          - &quot;作品に同梱された画像や音を、&quot;
+<span class="ln" id="L62">62</span>          - &quot;全部を自分で作らなくても大丈夫です。作品に同梱された画像や音を、&quot;
 <span class="ln" id="L63">63</span>          - span: {text: &quot;背景・コスチューム・音&quot;, style: keyword}
-<span class="ln" id="L64">64</span>          - &quot;として取り込めるよ。&quot;
+<span class="ln" id="L64">64</span>          - &quot;として取り込めますよ。&quot;
 <span class="ln" id="L65">65</span>        waitFor: advance
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_28--example">会話で読む</a><span class="ln" id="L66">66</span>    - Pura.say:
 <span class="ln" id="L67">67</span>        styles: [pura]
 <span class="ln" id="L68">68</span>        anchor: example
-<span class="ln" id="L69">69</span>        text: 取り込んだ素材は対象の一覧で確かめて、作品の見せ方に合わせて選び直せるよ。
+<span class="ln" id="L69">69</span>        text: &quot;取り込んだ素材は、対象の一覧で確かめてください。作品の見せ方に合わせて選び直せるので、気軽に試せますよ。&quot;
 <span class="ln" id="L70">70</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_28--how">会話で読む</a><span class="ln" id="L71">71</span>    - Moko.say:
 <span class="ln" id="L72">72</span>        styles: [moko]
 <span class="ln" id="L73">73</span>        anchor: how
-<span class="ln" id="L74">74</span>        text: 素材をどのスプライトやステージに入れるか選べるの？
+<span class="ln" id="L74">74</span>        text: &quot;やった、楽できる！ 素材って、どのスプライトに入れるかとか、ステージに入れるかも選べるの？&quot;
 <span class="ln" id="L75">75</span>        waitFor: advance
 </div><span class="ln" id="L76">76</span>    - goto: practice
 <span class="ln" id="L77">77</span><span id="scene-practice"></span>  practice:
@@ -84,13 +84,13 @@
 <div class="action" id="prepare"><a class="say" href="../index.html#chapter_28--prepare">会話で読む</a><span class="ln" id="L84">84</span>    - Pura.say:
 <span class="ln" id="L85">85</span>        styles: [pura]
 <span class="ln" id="L86">86</span>        anchor: prepare
-<span class="ln" id="L87">87</span>        text: 同梱素材がある作品の練習用コピーを開いてね。この教材に候補がなければ、機能ガイドで手順を確かめよう。
+<span class="ln" id="L87">87</span>        text: &quot;選べますよ。同梱素材がある作品の練習用コピーを開いてください。この教材に候補がなければ、機能ガイドで手順を確かめましょう。&quot;
 <span class="ln" id="L88">88</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_28--entry">会話で読む</a><span class="ln" id="L89">89</span>    - Pura.say:
 <span class="ln" id="L90">90</span>        styles: [pura]
 <span class="ln" id="L91">91</span>        anchor: entry
 <span class="ln" id="L92">92</span>        point: editor.fileMenu
-<span class="ln" id="L93">93</span>        text: 「ファイル」→「作品の設定」→「組み込みデータ…」→「バンドル素材を作品に追加…」と進んで、素材と追加する種類、追加先を選ぶよ。「作品に追加」を押すと、追加先の一覧に加わるよ。
+<span class="ln" id="L93">93</span>        text: &quot;「ファイル」→「作品の設定」→「組み込みデータ…」→「バンドル素材を作品に追加…」と進み、素材と追加する種類、追加先を選びます。「作品に追加」を押すと、追加先の一覧に加わります。&quot;
 <span class="ln" id="L94">94</span>        figure:
 <span class="ln" id="L95">95</span>          asset: result_chapter_28_entry
 <span class="ln" id="L96">96</span>          alt: &quot;上はファイルメニューの「作品の設定」の中の「組み込みデータ…」、下は「バンドル素材を作品に追加…」のボタンがある画面。&quot;
@@ -99,7 +99,7 @@
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_28--try">会話で読む</a><span class="ln" id="L99">99</span>    - Moko.say:
 <span class="ln" id="L100">100</span>        styles: [moko]
 <span class="ln" id="L101">101</span>        anchor: try
-<span class="ln" id="L102">102</span>        text: 星が当たったときの効果音は、コスチューム、背景、音のどれとして追加すればいいかな？
+<span class="ln" id="L102">102</span>        text: &quot;コスチューム、背景、音。種類が3つあるね。星が当たったときの効果音は、どれで追加すればいいの？&quot;
 <span class="ln" id="L103">103</span>        waitFor: advance
 </div><span class="ln" id="L104">104</span>    - goto: more
 <span class="ln" id="L105">105</span><span id="scene-more"></span>  more:
@@ -112,13 +112,13 @@
 <div class="action" id="check"><a class="say" href="../index.html#chapter_28--check">会話で読む</a><span class="ln" id="L112">112</span>    - Pura.say:
 <span class="ln" id="L113">113</span>        styles: [pura]
 <span class="ln" id="L114">114</span>        anchor: check
-<span class="ln" id="L115">115</span>        text: 効果音なら音だよ。追加した素材を別の対象で使うときも、保存先と利用条件を確かめてね。
+<span class="ln" id="L115">115</span>        text: &quot;効果音ですから、音ですね。大事なことなので、もう一つ。追加した素材を別の対象で使うときも、保存先と利用条件を確かめてください。&quot;
 <span class="ln" id="L116">116</span>        waitFor: advance
 </div><span class="ln" id="L117">117</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_28--review">会話で読む</a><span class="ln" id="L118">118</span>    - Moko.say:
 <span class="ln" id="L119">119</span>        styles: [moko]
 <span class="ln" id="L120">120</span>        anchor: review
-<span class="ln" id="L121">121</span>        text: 素材の種類と追加先を選ぶことが大切なんだね。最初から入ってる素材って、おまけ付きのお菓子みたいだね。
+<span class="ln" id="L121">121</span>        text: &quot;どの種類で、どこに入れるか。そこだけちゃんと選べばいいんだ。最初から入ってる素材って、おまけ付きのお菓子みたい！&quot;
 <span class="ln" id="L122">122</span>        waitFor: advance
 </div><span class="ln" id="L123">123</span>bubbleStyles:
 <span class="ln" id="L124">124</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

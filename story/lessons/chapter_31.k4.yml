@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 長い設定が1つの引数に詰まっていて、どこを書けばいいか分からない。
+        text: "長ーい設定が、1つの引数にぎゅうぎゅう詰め。どこに何を書けばいいか、分かんないよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 1つの文字列ではなく、設定項目ごとに入力内容を確かめたいのかな？
+        text: "読むだけで疲れてしまいますよね。1つの文字列ではなく、設定項目ごとに入力内容を確かめたい、ということでしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: うん。回数を入れる欄と、セリフを入れる欄を区別したい。
+        text: "うん。回数の欄とセリフの欄、お弁当箱みたいに仕切ってほしい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,19 +59,19 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
-          - "対応する機能拡張のフォームで、"
+          - "そのお弁当箱が、フォームです。対応する機能拡張なら、"
           - span: {text: "項目名と型", style: keyword}
-          - "を確かめながら値を編集できるよ。"
+          - "を確かめながら値を編集できますよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 必須項目や型に誤りがあれば、その場で分かるよ。入れ子（項目の中にさらに項目が入っている形）の編集を用意している機能拡張もあるんだ。
+        text: "必須項目や型に誤りがあれば、その場で分かります。入れ子（項目の中にさらに項目が入っている形）の編集を用意している機能拡張もあるんです。入れ子は奥が深くて……あ、先へ進みますね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 項目ごとに値を入力するフォームは、どうやって開くの？
+        text: "戻ってきてくれてよかった。その、項目ごとに入力できるフォームって、どうやって開くの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -85,17 +85,17 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: tutorial.references
-        text: フォームに対応する機能拡張のブロックを用意しよう。用意できない場合は機能ガイドの例を見てね。
+        text: "フォームに対応する機能拡張のブロックを用意してください。用意できない場合は、機能ガイドの例を見てくださいね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
-        text: 対応する機能拡張のブロックからフォームを開いて、項目名を見ながら入力しよう。
+        text: "対応する機能拡張のブロックからフォームを開いて、項目名を見ながら入力しましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 場面の登場回数に「たくさん」と入れちゃった。数値が必要なら、どう直せばいいのかな？
+        text: "場面の登場回数に「たくさん」って入れちゃった。だって、たくさん出てほしいんだもん。数値がいるなら、どう直せばいい？"
         waitFor: advance
     - goto: more
   more:
@@ -108,13 +108,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 項目が指定する型に合わせて、回数を数字で入れよう。フォームは、対応している機能拡張で使えるよ。
+        text: "お気持ちは伝わりました。項目が指定する型に合わせて、回数を数字で入れてください。フォームは、対応している機能拡張で使えますよ。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 項目によって入力できる値の種類が違うんだね。回数なら数値を使おう。アンケートの『好きな食べもの：全部』は、数値じゃないから入らないね。
+        text: "欄によって、入れていいものが違うんだね。回数には数字。アンケートの『好きな食べもの：全部』は、数値じゃないから入らないか。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -63,7 +63,7 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I have so many scripts now that I don't know what's at the edge of the screen!
+        text: I have so many scripts that I don't know what's at the edge of the screen! It's like the back of the fridge.
         waitFor: advance
     - Pura.say:
         styles:
@@ -75,7 +75,7 @@ scenes:
         styles:
           - moko
         anchor: answer
-        text: Just which part I see. I want to look at the scripts that are off the screen.
+        text: Just which part I see. I only want a look at the scripts that are off the screen.
         waitFor: advance
     - goto: feature
   feature:
@@ -131,7 +131,7 @@ scenes:
         styles:
           - moko
         anchor: how
-        text: When there's a lot of code, how do I use the minimap and the zoom?
+        text: Oh, Z and N are the shapes your eyes trace! So when there's a lot of code, how do I use the minimap and the zoom?
         waitFor: advance
     - goto: practice
   practice:
@@ -167,14 +167,14 @@ scenes:
           - pura
         anchor: prepare
         point: code.zoom
-        text: Move the pointer over the code of "Function practice", and look for the minimap and the zoom buttons at the bottom right.
+        text: Please move the pointer over the code of "Function practice", and look for the minimap and the zoom buttons at the bottom right.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: code.zoom
-        text: Move the visible area with the minimap at the bottom right of the code area, and change the zoom with the zoom in and zoom out buttons.
+        text: Move the visible area with the minimap at the bottom right of the code area. Please change the zoom with the zoom in and zoom out buttons.
         figure:
           asset: result_chapter_15_entry
           alt: At the bottom right of the code area there is a minimap, a small picture of all the code, and three round buttons.
@@ -184,7 +184,7 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: I zoom out to see everything, then use the minimap to go where the scripts are crowded. Only the part I see on the screen changes. When it's this small, my code looks like a constellation.
+        text: I zoom out to see everything, then use the minimap to go where the scripts are crowded. Only the part on my screen changed. When it's this small, my code looks like a constellation.
         waitFor: advance
     - goto: more
   more:
@@ -220,7 +220,7 @@ scenes:
           - pura
         anchor: check
         point: code.workspace
-        text: Right-click an empty part of the code area and open "Code layout". "View by row (Z)" lets you read in order, and "Show actual positions" takes you back. It's different from "Rearrange", which changes the positions saved in your project.
+        text: Please right-click an empty part of the code area and open "Code layout". "View by row (Z)" lets you read in order, and "Show actual positions" takes you back. It is different from "Rearrange", which changes the positions saved in your project.
         figure:
           asset: result_chapter_15_check
           alt: '"Show actual positions" is checked, with "View by row (Z)" and "View by column (N)" below it.'
@@ -231,7 +231,7 @@ scenes:
         styles:
           - moko
         anchor: review
-        text: Even when I move the frame in the minimap, the blocks themselves stay where they are.
+        text: I can slide the frame in the minimap all over, and the blocks don't move house. Only the window I'm peeking through moves.
         waitFor: advance
 bubbleStyles:
   pura:

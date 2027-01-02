@@ -63,7 +63,7 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I like how the stars line up now. But I might change a number by mistake while I fix the script next to it.
+        text: The stars line up perfectly now! But I might change a number by mistake while I fix the script next to it. I know me.
         waitFor: advance
     - Pura.say:
         styles:
@@ -75,7 +75,7 @@ scenes:
         styles:
           - moko
         anchor: answer
-        text: Yes. But if I want a different number of stars later, I'd like to be able to edit it again.
+        text: Yeah. But if I want a different number of stars later, I still want to be able to change it.
         waitFor: advance
     - goto: feature
   feature:
@@ -110,19 +110,19 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: Use "Lock Changes". It keeps the numbers from being changed and the blocks from being taken off.
+        text: Then please use "Lock Changes". It keeps the numbers from being changed and the blocks from being taken off.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: example
-        text: You can still run a locked script and move the whole of it. You can't choose "Cut Block", but you can copy.
+        text: You can still run a locked script and move the whole of it. You cannot choose "Cut Block", but you can copy.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Where do I look to see which script is locked?
+        text: Like writing my name on my pudding in the fridge. Where do I look to see which script is locked?
         waitFor: advance
     - goto: practice
   practice:
@@ -159,7 +159,7 @@ scenes:
         anchor: prepare
         point:
           block: key
-        text: Right-click the g key hat at the top left. In "Entire Script", choose "Lock Changes".
+        text: A mark appears. Please right-click the g key hat at the top left. In "Entire Script", choose "Lock Changes".
         figure:
           asset: result_chapter_11_9_prepare
           alt: Choose Lock Changes in Entire Script.
@@ -172,7 +172,7 @@ scenes:
         anchor: entry
         point:
           block: key
-        text: A padlock appeared to the right of the hat. Right-click the same hat, and in "Entire Script" choose "Unlock Changes".
+        text: A padlock appeared to the right of the hat. Please right-click the same hat, and in "Entire Script" choose "Unlock Changes".
         figure:
           asset: result_chapter_11_9_entry
           alt: You can see a padlock to the right of the g key hat.
@@ -185,7 +185,7 @@ scenes:
         anchor: try
         point:
           block: cloned
-        text: The padlock is gone. This time I'll right-click the orange hat at the bottom left and lock only that one.
+        text: The padlock's gone. Now I'll right-click the orange hat at the bottom left and lock only that one.
         figure:
           asset: result_chapter_11_9_try
           alt: The padlock at the top left is gone. The hat at the bottom left is the next target.
@@ -227,7 +227,7 @@ scenes:
         anchor: check
         point:
           block: cloned
-        text: Only the bottom left has a padlock. Unlock it from its hat.
+        text: Only the bottom left has a padlock. Once you have checked that, please unlock it from its hat.
         figure:
           asset: result_chapter_11_9_check
           alt: Only the clone hat has a padlock.
@@ -241,7 +241,7 @@ scenes:
         anchor: review
         point:
           block: key
-        text: No padlock on either one. Next time I'll unlock just the script I want to fix, and edit it once I see that the padlock is gone.
+        text: No padlock on either one. Next time I'll unlock just the one I want to fix, and touch it only once I see the padlock's gone. Slip-proof!
         figure:
           asset: result_chapter_11_9_review
           alt: There is no padlock to the right of the hats at the top left and the bottom left.

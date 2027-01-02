@@ -1,31 +1,31 @@
 # 「デバッガーで処理を一時停止して調べる」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: デバッガーで処理を一時停止して調べる
-  en: Pause with the debugger and investigate
-- ja: デバッガーで実行を一時停止し、処理と変数の値を確認できます。
-  en: With the debugger, you can pause a project and check what it's doing and the values of its variables.
+  - ja: デバッガーで処理を一時停止して調べる
+    en: Pause with the debugger and investigate
+  - ja: デバッガーで実行を一時停止し、処理と変数の値を確認できます。
+    en: With the debugger, you can pause a project and check what it's doing and the values of its variables.
 lines:
   want:
-    ja: 星が急に消える。どの処理が原因か、実行だけでは見えないよ。
-    en: A star suddenly disappears. I can't see which part of the code does it just by running the project.
+    ja: 星が急に消えた。なんで？ 動かして見てるだけじゃ、どの処理のせいか分かんない。
+    en: A star suddenly disappeared. Why? I can't tell which part of the code did it just by watching it run.
   clarify:
-    ja: 星が消える直前の処理を止めて、その時の値を調べたい？
-    en: You want to stop right before the star disappears, and look at the values at that moment?
+    ja: 消える瞬間は、あっという間ですからね。直前の処理を止めて、その時の値を調べたいですか？
+    en: It is over in a moment, after all. Would you like to stop right before the star disappears, and look at the values at that moment?
   answer:
-    ja: そう。どのブロックで値が変わったか、一段ずつ確かめたい。
-    en: Right. I want to go one step at a time, and see which block changes the value.
+    ja: そう！ 一段ずつ進めて、値が変わった瞬間のブロックをつかまえたい。
+    en: Yes! I want to go one step at a time and catch the block that changes the value.
   capability:
-    ja: デバッガーで実行を一時停止して、処理と変数の値を確かめられるよ。
+    ja: それならデバッガーです。実行を一時停止して、処理と変数の値を確かめられます。
     en:
-    - 'With the '
-    - span:
-        text: debugger
-        style: keyword
-    - ', you can '
-    - span:
-        text: pause
-        style: keyword
-    - ' the project and check what it''s doing and the values of its variables.'
+      - "Then you need the "
+      - span:
+          text: debugger
+          style: keyword
+      - ". You can "
+      - span:
+          text: pause
+          style: keyword
+      - " the project and check what it is doing and the values of its variables."
     figure:
       alt:
         ja: デバッガーで処理を一時停止して調べる：ブレークポイントで停止 → 処理と変数を調べる → 確認後に再開
@@ -34,17 +34,17 @@ lines:
         ja: デバッガーで処理を一時停止して調べる
         en: Pause with the debugger and investigate
   example:
-    ja: 止まったら、一時停止したブロックと実行中のスレッド（同時に動いているスクリプト1本1本の流れ）を確かめよう。ステップ実行に対応しているときは一段ずつ進められて、最後に「再開」で作品の実行を続けるよ。
-    en: When it stops, check which block it paused at, and which threads are running. A thread is the flow of one of the scripts running at the same time. If stepping is supported, you can go on one block at a time. At the end, press "Resume", and the project carries on.
+    ja: 止まったら、一時停止したブロックと実行中のスレッド（同時に動いているスクリプト1本1本の流れ）を確かめましょう。ステップ実行に対応しているときは一段ずつ進められ、最後に「再開」で作品の実行を続けます。
+    en: When it stops, please check which block it paused at, and which threads are running. A thread is the flow of one of the scripts running at the same time. If stepping is supported, you can go on one block at a time. At the end, press "Resume", and the project carries on.
   how:
-    ja: 処理の途中で止めて、変数の値を見るには？
-    en: How do I stop partway through the code and see the values of the variables?
+    ja: だるまさんがころんだ、みたい。途中で止めて変数の値を見るの、どうやるの？
+    en: It's like playing statues. How do I stop it partway and see the values of the variables?
   prepare:
-    ja: 練習用のコピーを使おう。デバッガーで停止すると会話も止まるので、先に再開方法を確認してね。
-    en: Use a practice copy. When the debugger stops the project, our conversation stops, too, so check how to resume first.
+    ja: 練習用のコピーを使ってください。デバッガーで停止すると会話も止まりますので、先に再開方法を確認しておきましょうね。
+    en: Please use a practice copy. When the debugger stops the project, our conversation stops, too, so please check how to resume first.
   entry:
-    ja: アドオンは、エディターに機能を足すしくみで、設定で有効・無効を切り替えられるよ。ブレークポイントは、実行がそのブロックに来たら一時停止する印なんだ。「TurboWarp Plus」→「アドオン」で「デバッガー」を有効にしよう。調べたいブロックを右クリックして「ブレークポイントを設定」を選ぶんだ。止まったら変数パネルで値を見るよ。
-    en: Addons add features to the editor, and you turn them on or off in the settings. A breakpoint is a mark that pauses the project when it reaches that block. Go to "TurboWarp Plus" → "Addons", and turn on "Debugger". Then right-click the block you want to investigate, and choose "Add Breakpoint to This Block". When it stops, look at the values in the variable panel.
+    ja: アドオンは、エディターに機能を足すしくみで、設定で有効・無効を切り替えられます。ブレークポイントは、実行がそのブロックに来たら一時停止する印です。「TurboWarp Plus」→「アドオン」で「デバッガー」を有効にしてください。調べたいブロックを右クリックして「ブレークポイントを設定」を選びます。止まったら変数パネルで値を見ましょう。
+    en: Addons add features to the editor, and you turn them on or off in the settings. A breakpoint is a mark that pauses the project when it reaches that block. Please go to "TurboWarp Plus" → "Addons", and turn on "Debugger". Then right-click the block you want to investigate, and choose "Add Breakpoint to This Block". When it stops, please look at the values in the variable panel.
     figure:
       alt:
         ja: 上はアドオンの画面で「デバッガー」が有効になったところ。下は「回繰り返す」の右クリックメニューで、「このブロックにブレークポイントを設定」が赤い枠で囲まれている。
@@ -53,7 +53,7 @@ lines:
         ja: 「デバッガー」を有効にした後：右クリックメニューに「ブレークポイントを設定」が増える
         en: After you turn on "Debugger", the right-click menu gets "Add Breakpoint to This Block"
   try:
-    ja: 止まった！ ……あれ、ぼくまで止まってた。「星を並べる」の「繰り返す」ブロックで止まったよ。1つ目の星から値を見るには、次に何を押せばいい？
+    ja: 止まった！ ……あれ、ぼくまで止まってた。「星を並べる」の「繰り返す」ブロックで止まったよ。1つ目の星から値を見るには、次に何を押せばいいの？
     en: It stopped! ...Wait, so did I. It stopped at the "repeat" block in "line up stars". To see the values from the first star on, what do I press next?
     figure:
       alt:
@@ -63,8 +63,8 @@ lines:
         ja: 止まった「繰り返す」ブロック（赤い枠）
         en: The "repeat" block where it stopped (outlined in red)
   check:
-    ja: 「次に進む」で一段ずつ進めて、変数パネルで値の変化を見よう。見終わったら「再開」だよ。一時停止すると、この講座も含めて作品全体が止まるから気をつけてね。
-    en: Press "Step" to go on one block at a time, and watch the values change in the variable panel. When you've seen enough, press "Resume". Remember that a pause stops the whole project, and this lesson with it.
+    ja: 「次に進む」で一段ずつ進めて、変数パネルで値の変化を見てください。見終わったら「再開」です。一時停止すると、この講座も含めて作品全体が止まるので、お気をつけくださいね。
+    en: Please press "Step" to go on one block at a time, and watch the values change in the variable panel. When you have seen enough, press "Resume". Please remember that a pause stops the whole project, and this lesson with it.
   review:
-    ja: 止まった場所と変数の値を対応させれば、処理の途中で何が起きているか調べられるね。
-    en: If I match the place where it stopped with the values of the variables, I can find out what's going on in the middle of the code.
+    ja: 止まった場所と、そのときの変数の値をセットで見る。そしたら、途中で何が起きたか分かるね。つまみ食いの現場をおさえた気分！
+    en: I look at where it stopped and the values at that moment, together. Then I can tell what went on in the middle. It's like catching someone with a hand in the cookie jar!

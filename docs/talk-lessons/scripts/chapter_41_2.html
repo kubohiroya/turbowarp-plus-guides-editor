@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_41_2--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: 星の増やし方を友だちに聞かれたけど、文字で書くと長くなっちゃう。
+<span class="ln" id="L38">38</span>        text: &quot;友だちに星の増やし方を聞かれたんだけど、文字で書くと長いんだ。三行で飽きちゃった。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_41_2--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: ブロックを動かすところを、そのまま見せたいのかな？
+<span class="ln" id="L43">43</span>        text: &quot;三行も書いたのは立派ですよ。では、ブロックを動かすところを、そのまま見せたいのでしょうか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_41_2--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: うん。でも、画面の関係ないところは見せたくないな。
+<span class="ln" id="L48">48</span>        text: &quot;うん、見せたほうが早いもん。でも、画面の関係ないところは見せたくないな。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -59,11 +59,11 @@
 <span class="ln" id="L59">59</span>        styles: [pura]
 <span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        text:
-<span class="ln" id="L62">62</span>          - &quot;エディターの中で、枠で囲んだ範囲だけを&quot;
-<span class="ln" id="L63">63</span>          - {span: {text: &quot;動画&quot;, style: keyword}}
+<span class="ln" id="L62">62</span>          - &quot;それができるんですよ。エディターの中で、枠で囲んだ範囲だけを&quot;
+<span class="ln" id="L63">63</span>          - span: {text: &quot;動画&quot;, style: keyword}
 <span class="ln" id="L64">64</span>          - &quot;や&quot;
-<span class="ln" id="L65">65</span>          - {span: {text: &quot;GIFアニメ&quot;, style: keyword}}
-<span class="ln" id="L66">66</span>          - &quot;に録画できるよ。&quot;
+<span class="ln" id="L65">65</span>          - span: {text: &quot;GIFアニメ&quot;, style: keyword}
+<span class="ln" id="L66">66</span>          - &quot;に録画できます。&quot;
 <span class="ln" id="L67">67</span>        figure:
 <span class="ln" id="L68">68</span>          asset: figure_chapter_41_2
 <span class="ln" id="L69">69</span>          alt: &quot;操作を録画して見せる：録画する範囲を選ぶ → 操作しながら録画 → 見て確かめて保存&quot;
@@ -72,12 +72,12 @@
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_41_2--example">会話で読む</a><span class="ln" id="L72">72</span>    - Pura.say:
 <span class="ln" id="L73">73</span>        styles: [pura]
 <span class="ln" id="L74">74</span>        anchor: example
-<span class="ln" id="L75">75</span>        text: 短い手順を繰り返し見せるならGIFアニメ、長めの説明や音も入れるなら動画がいいよ。GIFアニメは60秒まで、動画は10分まで録れる。
+<span class="ln" id="L75">75</span>        text: &quot;短い手順を繰り返し見せるならGIFアニメ、長めの説明や音も入れるなら動画がおすすめです。GIFアニメは60秒まで、動画は10分まで録れます。&quot;
 <span class="ln" id="L76">76</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_41_2--how">会話で読む</a><span class="ln" id="L77">77</span>    - Moko.say:
 <span class="ln" id="L78">78</span>        styles: [moko]
 <span class="ln" id="L79">79</span>        anchor: how
-<span class="ln" id="L80">80</span>        text: 録画のボタンはどこ？
+<span class="ln" id="L80">80</span>        text: &quot;ぼくの説明は短いから、GIFアニメかな。録画のボタンはどこ？&quot;
 <span class="ln" id="L81">81</span>        waitFor: advance
 </div><span class="ln" id="L82">82</span>    - goto: practice
 <span class="ln" id="L83">83</span><span id="scene-practice"></span>  practice:
@@ -91,12 +91,12 @@
 <span class="ln" id="L91">91</span>        styles: [pura]
 <span class="ln" id="L92">92</span>        anchor: prepare
 <span class="ln" id="L93">93</span>        point: code.workspace
-<span class="ln" id="L94">94</span>        text: パソコンのChromeかEdgeを使おう。見せたい操作を、先に1回やってみてね。
+<span class="ln" id="L94">94</span>        text: &quot;パソコンのChromeかEdgeを使ってください。見せたい操作を、先に1回やってみると落ち着いて録れますよ。&quot;
 <span class="ln" id="L95">95</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_41_2--entry">会話で読む</a><span class="ln" id="L96">96</span>    - Pura.say:
 <span class="ln" id="L97">97</span>        styles: [pura]
 <span class="ln" id="L98">98</span>        anchor: entry
-<span class="ln" id="L99">99</span>        text: メニューバー右側の🎥（録画）→「画面の一部を録画」を選ぼう。「録画する範囲」を「コード」にして、「保存する形式」で「GIFアニメ」を選ぶよ。
+<span class="ln" id="L99">99</span>        text: &quot;メニューバー右側の🎥（録画）→「画面の一部を録画」を選んでください。「録画する範囲」を「コード」にして、「保存する形式」で「GIFアニメ」を選びます。&quot;
 <span class="ln" id="L100">100</span>        figure:
 <span class="ln" id="L101">101</span>          asset: result_chapter_41_2_entry
 <span class="ln" id="L102">102</span>          alt: &quot;「録画する範囲」に「ステージ」「コード」「画面全体」が並び、「保存する形式」で「GIFアニメ」が選ばれている。下の「録画を始める」のボタンが赤い枠で囲まれている。&quot;
@@ -105,7 +105,7 @@
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_41_2--try">会話で読む</a><span class="ln" id="L105">105</span>    - Moko.say:
 <span class="ln" id="L106">106</span>        styles: [moko]
 <span class="ln" id="L107">107</span>        anchor: try
-<span class="ln" id="L108">108</span>        text: &quot;「録画を始める」を押すと、ブラウザーが共有してよいか聞いてきた。「このタブ」を選んで許可して、ブロックを1つ動かして……停止！&quot;
+<span class="ln" id="L108">108</span>        text: &quot;「録画を始める」を押したら、ブラウザーが共有していいか聞いてきた。「このタブ」を選んで許可して、ブロックを1つ動かして……停止！&quot;
 <span class="ln" id="L109">109</span>        waitFor: advance
 </div><span class="ln" id="L110">110</span>    - goto: more
 <span class="ln" id="L111">111</span><span id="scene-more"></span>  more:
@@ -118,18 +118,18 @@
 <div class="action" id="check"><a class="say" href="../index.html#chapter_41_2--check">会話で読む</a><span class="ln" id="L118">118</span>    - Pura.say:
 <span class="ln" id="L119">119</span>        styles: [pura]
 <span class="ln" id="L120">120</span>        anchor: check
-<span class="ln" id="L121">121</span>        text: 保存する前に見直そう。枠の中に名前やメールアドレスは写っていない？　うまくいかなかったら「録り直す」。録画はパソコンの中だけで作られて、どこにも送られないよ。
+<span class="ln" id="L121">121</span>        text: &quot;保存する前に見直しましょう。枠の中に名前やメールアドレスは写っていませんか？ うまくいかなかったら「録り直す」を押してください。録画はパソコンの中だけで作られて、どこにも送られません。&quot;
 <span class="ln" id="L122">122</span>        waitFor: advance
 </div><div class="action" id="stage"><a class="say" href="../index.html#chapter_41_2--stage">会話で読む</a><span class="ln" id="L123">123</span>    - Pura.say:
 <span class="ln" id="L124">124</span>        styles: [pura]
 <span class="ln" id="L125">125</span>        anchor: stage
-<span class="ln" id="L126">126</span>        text: 作品が動くところだけでいいなら、🎥の「ステージを録画」も使えるよ。
+<span class="ln" id="L126">126</span>        text: &quot;ちなみに、作品が動くところだけでよければ、🎥の「ステージを録画」も使えますよ。&quot;
 <span class="ln" id="L127">127</span>        waitFor: advance
 </div><span class="ln" id="L128">128</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_41_2--review">会話で読む</a><span class="ln" id="L129">129</span>    - Moko.say:
 <span class="ln" id="L130">130</span>        styles: [moko]
 <span class="ln" id="L131">131</span>        anchor: review
-<span class="ln" id="L132">132</span>        text: 見せたいところだけを録って、見直してから渡すんだね。3回録り直したことは、友だちにはないしょ。
+<span class="ln" id="L132">132</span>        text: &quot;見せたいとこだけ録って、見直してから渡す。これなら書くより楽だ！ 3回録り直したことは、友だちにはないしょ。&quot;
 <span class="ln" id="L133">133</span>        waitFor: advance
 </div><span class="ln" id="L134">134</span>bubbleStyles:
 <span class="ln" id="L135">135</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

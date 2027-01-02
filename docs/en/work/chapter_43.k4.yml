@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: It would be handy to see what's inside an SB3, file by file.
+        text: What's it like inside an SB3? It'd be handy to peek at it, file by file.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Will you work only in the browser? Or do you want to use other tools on your computer, too?
+        text: I am glad you are curious about that. Will you work only in the browser? Or would you like to use other tools on your computer, too?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: I want to use other tools, too. I want to check where to save it so that both can edit it.
+        text: Other tools, too. Where do I save it so that both can edit it?
         waitFor: advance
     - goto: feature
   feature:
@@ -129,13 +129,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: The units on Git and GitHub from here on use a project folder and a connection to GitHub. To choose a folder on your computer, you need Chrome or Edge. If you can't get these ready, read the steps and get the idea.
+        text: The units on Git and GitHub from here on use a project folder and a connection to GitHub. To choose a folder on your computer, you need Chrome or Edge. If you cannot get these ready, please read the steps and get the idea.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: How do I save the SB3 I have open as a folder?
+        text: How do I save the SB3 I've got open as a folder?
         waitFor: advance
     - goto: practice
   practice:
@@ -170,14 +170,14 @@ scenes:
         styles:
           - pura
         anchor: prepare
-        text: Open a practice SB3, and decide whether to use a folder in the browser or one on your computer.
+        text: First, please open a practice SB3, and decide whether to use a folder in the browser or one on your computer.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: editor.fileMenu
-        text: To make a new project, go to "File" → "Create New Project…" and choose a project folder in the browser or on your computer. If you have an SB3 open, press the "Project folder" button at the top left, then "Choose a Folder and Save…".
+        text: To make a new project, please go to "File" → "Create New Project…" and choose a project folder in the browser or on your computer. If you have an SB3 open, press the "Project folder" button at the top left, then "Choose a Folder and Save…".
         figure:
           asset: result_chapter_43_entry
           alt: At the top, the "Create New Project" window where you choose where to make it. Below it, the "Choose a Folder and Save…" button in "Project folder" on the left.
@@ -187,7 +187,7 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: I'll think about where to save when I try things alone, and where to save when I edit with another tool, too.
+        text: Where do I save when I'm just trying things alone? And when I edit with another tool, too? Let me think.
         waitFor: advance
     - goto: more
   more:
@@ -222,14 +222,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: If you're only trying things in the same browser, choose a folder in the browser, which keeps your project inside the browser itself. To use it with tools on your computer, choose a folder there.
+        text: If you are only trying things in the same browser, please choose a folder in the browser, which keeps your project inside the browser itself. To use it with tools on your computer, please choose a folder there.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: If I want to share files with another editing tool, I have to choose a place that both can use. It's a bit embarrassing that everyone can see right inside my project, though.
+        text: If I share files with another tool, I have to save them where that tool can get at them, too. It's a bit embarrassing that everyone can see right inside my project, though.
         waitFor: advance
 bubbleStyles:
   pura:

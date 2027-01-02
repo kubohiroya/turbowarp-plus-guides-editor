@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "星の並べ方が決まったよ。でも、となりを直すときに数字を変えちゃいそう。"
+        text: "星の並べ方、ばっちり決まった！ でも、となりを直すとき、うっかり数字を変えちゃいそう。ぼくだし。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: "完成した一本はそのままにして、別のところを直したいんだね。"
+        text: "完成した一本はそのままにして、別のところを直したいのですね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: "うん。あとで星の数を変えたくなったら、また直せるといいな。"
+        text: "うん。でも、あとで星の数を変えたくなったら、また直せるようにしといて。"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,17 +58,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: "「変更をロック」を使おう。数の書き換えやブロックの取り外しを防げるよ。"
+        text: "では「変更をロック」を使いましょう。数の書き換えやブロックの取り外しを防げます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: "ロック中でも実行や全体の移動はできるよ。「ブロックを切り取り」は選べないけど、コピーはできるよ。"
+        text: "ロック中でも実行や全体の移動はできます。「ブロックを切り取り」は選べないのですが、コピーはできるので、ご安心ください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: "どこを見たら、どの一本をロックしたか分かるの？"
+        text: "冷蔵庫のプリンに名前を書く感じだね。どこを見たら、どれをロックしたか分かるの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -82,7 +82,7 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: {block: key}
-        text: "左上のGキーのハットを右クリック。「スクリプト全体」から「変更をロック」を選ぼう。"
+        text: "印が付きますよ。左上のGキーのハットを右クリックしてください。「スクリプト全体」から「変更をロック」を選びましょう。"
         figure:
           asset: result_chapter_11_9_prepare
           alt: "スクリプト全体の中にある変更をロックを選ぶ。"
@@ -93,7 +93,7 @@ scenes:
         styles: [pura]
         anchor: entry
         point: {block: key}
-        text: "ハットの右に錠の印が付いたね。同じハットを右クリックして「スクリプト全体」から「ロックを解除」を選ぼう。"
+        text: "ハットの右に錠の印が付きましたね。同じハットを右クリックして、「スクリプト全体」から「ロックを解除」を選んでください。"
         figure:
           asset: result_chapter_11_9_entry
           alt: "Gキーのハットの右に錠が見える。"
@@ -104,7 +104,7 @@ scenes:
         styles: [moko]
         anchor: try
         point: {block: cloned}
-        text: "錠が消えたよ。今度は左下のオレンジ色のハットを右クリックして、そっちだけロックしてみるね。"
+        text: "錠が消えた。じゃあ、左下のオレンジ色のハットを右クリックして、そっちだけロックしてみるね。"
         figure:
           asset: result_chapter_11_9_try
           alt: "左上の錠が消えた。左下のハットが次の目標。"
@@ -123,7 +123,7 @@ scenes:
         styles: [pura]
         anchor: check
         point: {block: cloned}
-        text: "錠が付いたのは左下だけだね。左下のハットからロックを解除しよう。"
+        text: "錠が付いたのは左下だけですね。確かめられたら、左下のハットからロックを解除してください。"
         figure:
           asset: result_chapter_11_9_check
           alt: "錠の印が付いたのはクローンのハットだけ。"
@@ -135,7 +135,7 @@ scenes:
         styles: [moko]
         anchor: review
         point: {block: key}
-        text: "どちらにも錠がないね。次は直したい一本だけ、錠が消えたのを見てから編集するよ。"
+        text: "どっちも錠なし。次は、直したい一本だけ外して、錠が消えたのを見てから触る。これなら、うっかりしても平気！"
         figure:
           asset: result_chapter_11_9_review
           alt: "左上と左下のハットの右に錠がない。"

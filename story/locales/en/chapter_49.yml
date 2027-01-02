@@ -1,35 +1,35 @@
 # 「手元とGitHubを同期する」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: 手元とGitHubを同期する
-  en: Sync your computer with GitHub
-- ja: フェッチ（fetch）・プル（pull）・プッシュ（push）を使い分け、手元とGitHubの履歴を同期できます。
-  en: Use fetch, pull and push to keep the history on your computer and on GitHub in sync.
+  - ja: 手元とGitHubを同期する
+    en: Sync your computer with GitHub
+  - ja: フェッチ（fetch）・プル（pull）・プッシュ（push）を使い分け、手元とGitHubの履歴を同期できます。
+    en: Use fetch, pull and push to keep the history on your computer and on GitHub in sync.
 lines:
   want:
-    ja: チームの変更を見たいだけなのに、いきなり上書きされたら困る。冷蔵庫のプリンが知らないうちに消えてたときみたいに。
-    en: I only want to see what my team changed. I don't want my work overwritten all of a sudden. Like the time the pudding in the fridge was gone before I knew it.
+    ja: チームの変更を見たいだけなのに、いきなり上書きされたらやだよ。冷蔵庫のプリンが、知らないうちに消えてたときみたいに。
+    en: I only want to see what my team changed. I don't want my work overwritten out of nowhere. Like the time the pudding in the fridge was gone before I knew it.
   clarify:
-    ja: 今は変更を取り込みたい？ GitHubにある履歴だけを先に調べたい？
-    en: Do you want to bring the changes in now? Or first just find out what history is on GitHub?
+    ja: それは悲しい事件でしたね。今は変更を取り込みたいですか？ それとも、GitHubにある履歴だけを先に調べたいですか？
+    en: That was a sad day. Would you like to bring the changes in now? Or first just find out what history is on GitHub?
   answer:
-    ja: まずGitHubにある新しい履歴だけを確認したい。取り込みは差分を見てからにする。
-    en: First I just want to check the new history on GitHub. I'll bring it in after I look at the diff.
+    ja: まず、GitHubの新しい履歴だけ見たい。取り込むのは差分を見てからにする。
+    en: First I just want to see the new history on GitHub. I'll bring it in after I look at the diff.
   capability:
-    ja: フェッチはGitHubにある新しい履歴を調べて取ってくること、プルはそれを手元のブランチとファイルに取り込むこと、プッシュは手元の履歴をGitHubへ送ることだよ。フェッチだけなら手元のファイルは変わらないんだ。フェッチ（fetch）・プル（pull）・プッシュ（push）を使い分けて、手元とGitHubの履歴を同期できるよ。
+    ja: フェッチはGitHubにある新しい履歴を調べて取ってくること、プルはそれを手元のブランチとファイルに取り込むこと、プッシュは手元の履歴をGitHubへ送ることです。フェッチだけなら手元のファイルは変わりません。フェッチ（fetch）・プル（pull）・プッシュ（push）を使い分けて、手元とGitHubの履歴を同期できますよ。
     en:
-    - 'Fetch finds the new history on GitHub and gets it. Pull brings it into your branch and your files. Push sends the history on your computer to GitHub. If you only fetch, your files don''t change. With '
-    - span:
-        text: fetch
-        style: keyword
-    - ', '
-    - span:
-        text: pull
-        style: keyword
-    - ' and '
-    - span:
-        text: push
-        style: keyword
-    - ', you can keep your computer and GitHub in sync.'
+      - "Fetch finds the new history on GitHub and gets it. Pull brings it into your branch and your files. Push sends the history on your computer to GitHub. If you only fetch, your files do not change. With "
+      - span:
+          text: fetch
+          style: keyword
+      - ", "
+      - span:
+          text: pull
+          style: keyword
+      - " and "
+      - span:
+          text: push
+          style: keyword
+      - ", you can keep your computer and GitHub in sync."
     figure:
       alt:
         ja: 手元とGitHubを同期する：fetch：遠隔の履歴を取得 → pull：取得して手元に統合 → push：手元の履歴を送る
@@ -38,23 +38,23 @@ lines:
         ja: 手元とGitHubを同期する
         en: Sync your computer with GitHub
   example:
-    ja: 接続すると「GitHub と同期」の欄に、フェッチ・プル・プッシュのボタンが並ぶよ。今のブランチと、手元とGitHubの変更を確かめてから押そう。
-    en: Once you're connected, buttons for fetch, pull and push appear under "Sync with GitHub". Before you press one, check which branch you're on, and the changes on your computer and on GitHub.
+    ja: 接続すると「GitHub と同期」の欄に、フェッチ・プル・プッシュのボタンが並びます。今のブランチと、手元とGitHubの変更を確かめてから押してくださいね。
+    en: Once you are connected, buttons for fetch, pull and push appear under "Sync with GitHub". Before you press one, please check which branch you are on, and the changes on your computer and on GitHub.
   how:
-    ja: 履歴を見るだけの操作と、変更を取り込む操作はどう違うの？
-    en: What's the difference between just looking at the history and bringing in the changes?
+    ja: カタカナが3つも……。えっと、履歴を見るだけのやつと、変更を取り込むやつは、何が違うんだっけ？
+    en: Three new words at once... Um, what was the difference between just looking at the history and bringing in the changes?
   prepare:
-    ja: 接続先がなければ、機能ガイドの「GitHubと同期する」からGit講座の第12単元を開こう。「練習 ↗」で、モコがフェッチした後とプルした後の星の間隔を比べてね。「練習完了」が出たら元のページに戻ろう。問いに答えてから「会話の続きを読む ↓」で次の見出しに進めるよ。
-    en: If you have nothing to connect to, open unit 12 of the Git course from "Sync with GitHub" in the feature guide. In "Practice ↗", compare the gap between the stars after Moko fetches and after Moko pulls. When it says "Practice finished", go back to the first page. Answer the question, and "Read the rest of the conversation ↓" takes you to the next heading.
+    ja: 接続先がなければ、機能ガイドの「GitHubと同期する」からGit講座の第12単元を開いてください。「練習 ↗」で、モコがフェッチした後とプルした後の星の間隔を比べましょう。「練習完了」が出たら元のページに戻ります。問いに答えてから「会話の続きを読む ↓」で次の見出しに進めますよ。
+    en: If you have nothing to connect to, please open unit 12 of the Git course from "Sync with GitHub" in the feature guide. In "Practice ↗", compare the gap between the stars after Moko fetches and after Moko pulls. When it says "Practice finished", go back to the first page. Answer the question, and "Read the rest of the conversation ↓" takes you to the next heading.
   entry:
-    ja: リモートは、GitHubのように手元のパソコンの外にあるリポジトリのことだよ。「リモートの情報を更新（fetch）」で、GitHubにある履歴を確かめられる。「手元のブランチとファイルを更新（pull）」で取り込んだら、「作品を再読込」を押そう。「現在のブランチを送る（push）」を押すと、手元の履歴を送れるんだ。
-    en: A remote is a repository outside your computer, like one on GitHub. "Update remote refs (fetch)" lets you check the history on GitHub. After you bring it in with "Update local branch and files (pull)", press "Reload Project". "Send current branch (push)" sends the history on your computer.
+    ja: リモートは、GitHubのように手元のパソコンの外にあるリポジトリのことです。「リモートの情報を更新（fetch）」で、GitHubにある履歴を確かめられます。「手元のブランチとファイルを更新（pull）」で取り込んだら、「作品を再読込」を押してください。「現在のブランチを送る（push）」を押すと、手元の履歴を送れます。
+    en: A remote is a repository outside your computer, like one on GitHub. "Update remote refs (fetch)" lets you check the history on GitHub. After you bring it in with "Update local branch and files (pull)", please press "Reload Project". "Send current branch (push)" sends the history on your computer.
   try:
-    ja: GitHubに新しい変更があるかだけ知りたい。最初にどの操作を選べばいいかな？
-    en: I only want to know whether there's anything new on GitHub. Which one do I choose first?
+    ja: GitHubに新しい変更があるか、それだけ知りたいときは？ 最初に押すの、どれ？
+    en: What if I only want to know whether there's anything new on GitHub? Which one do I press first?
   check:
-    ja: まずフェッチでGitHubの履歴を調べよう。手元とGitHubの両方に新しいコミットがあると、エディターではプルできないんだ。手元の変更を失わないようバックアップし、GitHub Desktop（パソコンでGitを操作するGitHubのアプリ）などの対応ツールで統合しよう。
-    en: Start with fetch to look at the history on GitHub. If there are new commits both on your computer and on GitHub, the editor can't pull. Make a backup so you don't lose your changes, and merge them with a tool that can, such as GitHub Desktop (GitHub's app for using Git on a computer).
+    ja: まずフェッチでGitHubの履歴を調べましょう。手元とGitHubの両方に新しいコミットがあると、エディターではプルできません。手元の変更を失わないようバックアップし、GitHub Desktop（パソコンでGitを操作するGitHubのアプリ）などの対応ツールで統合してください。
+    en: Please start with fetch to look at the history on GitHub. If there are new commits both on your computer and on GitHub, the editor cannot pull. Please make a backup so you do not lose your changes, and merge them with a tool that can, such as GitHub Desktop (GitHub's app for using Git on a computer).
   review:
-    ja: まずfetchで履歴を確認し、必要ならpullで取り込む。自分の履歴を送るのはpushだね。
-    en: First I check the history with fetch, and if I need it, I bring it in with pull. To send my own history, I push.
+    ja: fetchはメニューを見るだけ、pullは注文、pushはぼくの料理を出す番！ だから最初はfetchで、いるときだけpullだね。
+    en: Fetch is just reading the menu, pull is ordering, and push is serving my own dish! So I fetch first, and pull only if I need it.

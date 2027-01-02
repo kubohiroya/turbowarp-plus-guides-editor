@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_21--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: ステージの得点と、星の分身たちが持つ値は同じところにあるの？
+<span class="ln" id="L38">38</span>        text: &quot;ステージの得点と、星の分身たちが持ってる値って、同じとこにしまってあるの？&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_21--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: ステージの変数と、クローン（実行中にスプライトから作られる分身）が持つ値を分けて調べたいのかな？
+<span class="ln" id="L43">43</span>        text: &quot;よいところに気づきましたね。ステージの変数と、クローン（実行中にスプライトから作られる分身）が持つ値を、分けて調べたいのでしょうか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_21--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: うん。どの対象が持っている値なのかを確かめたい。
+<span class="ln" id="L48">48</span>        text: &quot;うん。その値が誰のものなのか、はっきりさせたい。プリンと一緒で、大事だよ。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -63,7 +63,7 @@
 <span class="ln" id="L63">63</span>          - span: {text: &quot;変数とリスト&quot;, style: keyword}
 <span class="ln" id="L64">64</span>          - &quot;について、&quot;
 <span class="ln" id="L65">65</span>          - span: {text: &quot;どこに属しているか&quot;, style: keyword}
-<span class="ln" id="L66">66</span>          - &quot;と今の値を確かめられるよ。&quot;
+<span class="ln" id="L66">66</span>          - &quot;と今の値を確かめられます。&quot;
 <span class="ln" id="L67">67</span>        figure:
 <span class="ln" id="L68">68</span>          asset: figure_chapter_21
 <span class="ln" id="L69">69</span>          alt: &quot;変数とリストの値を見る：ステージ：グローバル変数 → スプライト：専用変数 → クローン：実行中の値&quot;
@@ -72,12 +72,12 @@
 </div><div class="action" id="example"><a class="say" href="../index.html#chapter_21--example">会話で読む</a><span class="ln" id="L72">72</span>    - Pura.say:
 <span class="ln" id="L73">73</span>        styles: [pura]
 <span class="ln" id="L74">74</span>        anchor: example
-<span class="ln" id="L75">75</span>        text: ステージではグローバル変数（作品全体で1つだけの変数）、スプライトではスプライト変数（そのスプライトだけが使える変数）が見られるよ。クローンの値は、実行中だけ選んで見られる。
+<span class="ln" id="L75">75</span>        text: &quot;ステージではグローバル変数（作品全体で1つだけの変数）、スプライトではスプライト変数（そのスプライトだけが使える変数）が見られます。クローンの値は、実行中だけ選んで見られますよ。&quot;
 <span class="ln" id="L76">76</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_21--how">会話で読む</a><span class="ln" id="L77">77</span>    - Moko.say:
 <span class="ln" id="L78">78</span>        styles: [moko]
 <span class="ln" id="L79">79</span>        anchor: how
-<span class="ln" id="L80">80</span>        text: 変数がどの対象のものか、値と一緒に見るには？
+<span class="ln" id="L80">80</span>        text: &quot;変数が誰のものか、値と一緒に見るには、どうするの？&quot;
 <span class="ln" id="L81">81</span>        waitFor: advance
 </div><span class="ln" id="L82">82</span>    - goto: practice
 <span class="ln" id="L83">83</span><span id="scene-practice"></span>  practice:
@@ -91,13 +91,13 @@
 <span class="ln" id="L91">91</span>        styles: [pura]
 <span class="ln" id="L92">92</span>        anchor: prepare
 <span class="ln" id="L93">93</span>        point: sprite.list
-<span class="ln" id="L94">94</span>        text: 「関数練習」とステージを選べるように、スプライト一覧を開こう。
+<span class="ln" id="L94">94</span>        text: &quot;まず「関数練習」とステージを選べるように、スプライト一覧を開いてください。&quot;
 <span class="ln" id="L95">95</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_21--entry">会話で読む</a><span class="ln" id="L96">96</span>    - Pura.say:
 <span class="ln" id="L97">97</span>        styles: [pura]
 <span class="ln" id="L98">98</span>        anchor: entry
 <span class="ln" id="L99">99</span>        point: panel.variables
-<span class="ln" id="L100">100</span>        text: スプライトでもステージでも、編集パネル左端の「プロパティ」を開こう。位置・向きなどのプロパティと、その対象の変数・リストを確かめられるよ。
+<span class="ln" id="L100">100</span>        text: &quot;スプライトでもステージでも、編集パネル左端の「プロパティ」を開いてください。位置・向きなどのプロパティと、その対象の変数・リストを確かめられます。&quot;
 <span class="ln" id="L101">101</span>        figure:
 <span class="ln" id="L102">102</span>          asset: result_chapter_21_entry
 <span class="ln" id="L103">103</span>          alt: &quot;上は「関数練習」の「スプライト変数と定数」に「点数」と「残り時間」が並ぶ画面。下はステージの「グローバル変数と定数」で、まだ何もない。&quot;
@@ -106,17 +106,17 @@
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_21--try">会話で読む</a><span class="ln" id="L106">106</span>    - Moko.say:
 <span class="ln" id="L107">107</span>        styles: [moko]
 <span class="ln" id="L108">108</span>        anchor: try
-<span class="ln" id="L109">109</span>        text: 「関数練習」の変数一覧とステージのグローバル変数一覧を開いて、変数の所属と値を見比べてみるね。項目がないときは、空の一覧になるんだね。得点がずっと0……あ、まだ星を一個も取ってなかった。
+<span class="ln" id="L109">109</span>        text: &quot;「関数練習」の変数一覧とステージのグローバル変数一覧を開いて、誰のか、値はいくつか見比べるね。何もないときは、空の一覧になるんだ。得点がずっと0……あ、まだ星を一個も取ってなかった。&quot;
 <span class="ln" id="L110">110</span>        waitFor: advance
 </div><div class="action" id="table-open"><a class="say" href="../index.html#chapter_21--table-open">会話で読む</a><span class="ln" id="L111">111</span>    - Pura.say:
 <span class="ln" id="L112">112</span>        styles: [pura]
 <span class="ln" id="L113">113</span>        anchor: table-open
-<span class="ln" id="L114">114</span>        text: 次は、リストを表で編集しよう。「関数練習」の「プロパティ」で「新しいスプライト変数を追加」を押し、「リスト」を選んで「買い物」という名前で作る。名前の左のチェックを入れると「変数一覧」に出るから、その行の表のアイコン「タブで編集」を押そう。
+<span class="ln" id="L114">114</span>        text: &quot;次は、リストを表で編集しましょう。「関数練習」の「プロパティ」で「新しいスプライト変数を追加」を押し、「リスト」を選んで「買い物」という名前で作ります。名前の左のチェックを入れると「変数一覧」に出るので、その行の表のアイコン「タブで編集」を押してください。&quot;
 <span class="ln" id="L115">115</span>        waitFor: advance
 </div><div class="action" id="table-edit"><a class="say" href="../index.html#chapter_21--table-edit">会話で読む</a><span class="ln" id="L116">116</span>    - Moko.say:
 <span class="ln" id="L117">117</span>        styles: [moko]
 <span class="ln" id="L118">118</span>        anchor: table-edit
-<span class="ln" id="L119">119</span>        text: 「行を追加」を押して、セルを押して「りんご」と書いて、Enterキー。もう1行足して「牛乳」。リストに2つ、順番に入った！
+<span class="ln" id="L119">119</span>        text: &quot;「行を追加」を押して、セルを押して「りんご」、Enterキー。もう1行足して「牛乳」。リストに2つ、ちゃんと順番に入った！&quot;
 <span class="ln" id="L120">120</span>        figure:
 <span class="ln" id="L121">121</span>          asset: result_chapter_21_table_edit
 <span class="ln" id="L122">122</span>          alt: &quot;右のタブで、リスト「買い物」の1番目に「りんご」、2番目に「牛乳」が入った表。「行を追加」のボタンが赤い枠で囲まれている。&quot;
@@ -133,18 +133,18 @@
 <div class="action" id="check"><a class="say" href="../index.html#chapter_21--check">会話で読む</a><span class="ln" id="L133">133</span>    - Pura.say:
 <span class="ln" id="L134">134</span>        styles: [pura]
 <span class="ln" id="L135">135</span>        anchor: check
-<span class="ln" id="L136">136</span>        text: スプライト変数とグローバル変数に同じ名前は付けられないよ。名前だけで決めず、どこの変数かと値を確かめよう。
+<span class="ln" id="L136">136</span>        text: &quot;スプライト変数とグローバル変数に同じ名前は付けられません。念のため、名前だけで決めず、どこの変数かと値も確かめてくださいね。&quot;
 <span class="ln" id="L137">137</span>        waitFor: advance
 </div><div class="action" id="table-choice"><a class="say" href="../index.html#chapter_21--table-choice">会話で読む</a><span class="ln" id="L138">138</span>    - Pura.say:
 <span class="ln" id="L139">139</span>        styles: [pura]
 <span class="ln" id="L140">140</span>        anchor: table-choice
-<span class="ln" id="L141">141</span>        text: 入れてよい値が決まっているリストなら、セルの値をメニューから選ぶ方法もあるよ。詳しくは参考の機能ガイドを見てね。
+<span class="ln" id="L141">141</span>        text: &quot;入れてよい値が決まっているリストなら、セルの値をメニューから選ぶ方法もあります。詳しくは参考の機能ガイドをご覧ください。&quot;
 <span class="ln" id="L142">142</span>        waitFor: advance
 </div><span class="ln" id="L143">143</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_21--review">会話で読む</a><span class="ln" id="L144">144</span>    - Moko.say:
 <span class="ln" id="L145">145</span>        styles: [moko]
 <span class="ln" id="L146">146</span>        anchor: review
-<span class="ln" id="L147">147</span>        text: 変数名だけでなく、どの対象の変数なのかと現在値を確認するんだね。
+<span class="ln" id="L147">147</span>        text: &quot;名前だけ見て「ぼくの！」って言わない。誰の変数で、今いくつなのかも見る。プリンで学んだよ。&quot;
 <span class="ln" id="L148">148</span>        waitFor: advance
 </div><span class="ln" id="L149">149</span>bubbleStyles:
 <span class="ln" id="L150">150</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

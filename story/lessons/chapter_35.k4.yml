@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 毎回遊んで確認するのは楽しいけど、直すたびに全部は大変だな。
+        text: "遊んで確認するのは楽しいよ。でも、直すたびに全部やり直すのは、めんどくさいなあ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 毎回同じ初期値（始める前に変数へ入れておく最初の値）から、同じ操作の結果を確かめたいのかな？
+        text: "その気持ち、自動化の第一歩ですよ。毎回同じ初期値（始める前に変数へ入れておく最初の値）から、同じ操作の結果を確かめたいのでしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: うん。加点を2回呼んだときに、得点が20になるか確かめたい。
+        text: "うん。加点を2回呼んだら、得点がちゃんと20になるか見たい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,10 +59,11 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
+          - "それでしたら、"
           - span: {text: "期待する操作と結果", style: keyword}
           - "を"
           - span: {text: "テスト", style: keyword}
-          - "に書いて、作品の動きを検査できるよ。"
+          - "に書いて、作品の動きを検査できます。"
         figure:
           asset: figure_chapter_35
           alt: "テストで期待する動きを確認する：入力や操作を決める → 期待する結果を決める → 実際の結果と比較する"
@@ -71,12 +72,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 例えば得点0から加点を2回呼んだら、結果は20になると期待するんだ。このように、正しく動いたときに出るはずの値を期待値というよ。「2回加点すると20」のように、何を確かめるテストか名前にしよう。
+        text: "例えば得点0から加点を2回呼んだら、結果は20になると期待します。このように、正しく動いたときに出るはずの値を期待値といいます。「2回加点すると20」のように、何を確かめるテストか分かる名前にしましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: ぼくのこの前のテストは20点だったけど……。得点が20になることを確かめるテストは、どう組めばいい？
+        text: "ぼくのこの前のテストは20点だったけど……。こっちのテストは、20になったら合格なんだね。どう組めばいい？"
         waitFor: advance
     - goto: practice
   practice:
@@ -90,17 +91,17 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: palette.menu
-        text: 練習用作品にTurboWarp-Testが使えることを確認しよう。使えない場合は準備・操作・期待値を紙に整理してね。
+        text: "練習用作品でTurboWarp-Testが使えることを確認してください。使えない場合は、準備・操作・期待値を紙に整理しましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
-        text: TurboWarp-Testのテストハット（1つのテストの始まりを表すハットブロック）に名前を付けて、準備、操作、確かめるブロックを書こう。
+        text: "TurboWarp-Testのテストハット（1つのテストの始まりを表すハットブロック）に名前を付けて、準備、操作、確かめるブロックを順に書いてください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 「2回加点したら20」を確かめるには、準備・操作・期待値をどう書く？
+        text: "準備、操作、期待値、と。「2回加点したら20」だと、それぞれ何て書けばいいの？"
         waitFor: advance
     - goto: more
   more:
@@ -113,13 +114,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 得点0から2回呼んで、20と比べよう。テストでは緑の旗（作品の実行を始めるボタン）を押さないから、旗で動く準備も動かないよ。得点を0にするブロックは、テストの中に入れてね。
+        text: "得点0から2回呼んで、20と比べます。テストでは緑の旗（作品の実行を始めるボタン）を押さないので、旗で動く準備も動きません。得点を0にするブロックは、テストの中に入れてくださいね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 初期状態を決めて、操作を実行し、期待した値と比べるのがテストなんだね。
+        text: "最初の状態をそろえて、動かして、思ってた値と比べる。味見と同じだ！ 学校のテストより、こっちのが好き。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

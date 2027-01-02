@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I want to change "star" to "gem" in what's said. But not in the variable names.
+        text: I want to change "star" to "gem" in what's said. But I don't want the variable names to change, too.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Which "star" do you want to change, the word in a line of speech? Or the name of a variable?
+        text: That is an important difference. Which "star" would you like to change, the word in a line of speech? Or the name of a variable?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Only "star" in the lines of speech should be "gem". I want the variable names to stay as they are.
+        text: Only "star" in the lines of speech turns into "gem". The variable names stay. Hands off.
         waitFor: advance
     - goto: feature
   feature:
@@ -111,7 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "You can check the search results and "
+          - "Then there is just the thing for you. You can check the search results and "
           - span:
               text: replace
               style: keyword
@@ -125,13 +125,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: Read the results before you replace anything, and choose only the place you want to fix. You can't replace across the whole project at once, so you can check them one by one.
+        text: Please read the results before you replace anything, and choose only the place you want to fix. You cannot replace across the whole project at once, so you can check them one by one.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: It's the same word, but can I replace it only in the lines of speech?
+        text: Aw, not all at once? But it'd help if I could replace the same word only in the lines of speech. Can I?
         waitFor: advance
     - goto: practice
   practice:
@@ -166,14 +166,14 @@ scenes:
         styles:
           - pura
         anchor: prepare
-        text: In a practice copy, look for lines of speech and variable names that contain "star".
+        text: You can. First, in a practice copy, please look for lines of speech and variable names that contain "star".
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: editor.editMenu
-        text: Choose "Edit" → "Find and Replace", search for "star", and choose one result to replace. Type "gem" in "Replace with", and press "Replace selected match".
+        text: Please choose "Edit" → "Find and Replace", search for "star", and choose one result to replace. Type "gem" in "Replace with", and press "Replace selected match".
         figure:
           asset: result_chapter_25_entry
           alt: '"gem" is typed in "Replace with", one of the results below is selected, and "Replace selected match" is outlined in red.'
@@ -183,7 +183,7 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: If I changed every "star" to "gem"... would "start the game" turn into "gemt the game"? There's a line that says "Catch the stars" and a variable called "star count". Which one do I choose this time?
+        text: If I changed every "star" to "gem"... would "start the game" turn into "gemt the game"? There's a line that says "Catch the stars" and a variable called "star count". Which one do I pick this time?
         waitFor: advance
     - goto: more
   more:
@@ -218,14 +218,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: The line of speech this time. With Find and Replace, check what it is before you replace it. And remember that merging or renaming variables is something different.
+        text: The line of speech this time. With Find and Replace, please check what it is before you replace it. Merging or renaming variables is something different.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So I check what kind of result it is and which place I'm changing, and then I replace it.
+        text: Is it speech or a variable name, and which place am I changing? I look first, then replace. There, now it's a gem. It looks like hard candy. Yum.
         waitFor: advance
 bubbleStyles:
   pura:

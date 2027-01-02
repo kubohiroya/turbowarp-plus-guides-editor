@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I meant each star to have its own time left, but they were all sharing one.
+        text: I thought each star had its own time left, but they were all sharing one. Like everybody holding the same rice ball.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Is there one time left for the whole project? Or a different value for each star?
+        text: That would end in a fight. Is there one time left for the whole project? Or a different value for each star?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: A different value for each star. The score is shared by everyone, so I want to keep that apart.
+        text: A different value for each star. Everyone shares the score, so I want to keep that apart.
         waitFor: advance
     - goto: feature
   feature:
@@ -111,7 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "You can choose whether a variable or list is for the "
+          - "You can do exactly that. You can choose whether a variable or list is for the "
           - span:
               text: whole project
               style: keyword
@@ -129,13 +129,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: If another sprite or the Stage uses a variable, you can't make it for one sprite only. When a variable is for one sprite only, each clone has its own value.
+        text: If another sprite or the Stage uses a variable, you cannot make it for one sprite only. When a variable is for one sprite only, each clone has its own value.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: How do I switch a variable between the whole project and one sprite?
+        text: Each clone gets its own? Nice. How do I switch a variable between the whole project and one sprite?
         waitFor: advance
     - goto: practice
   practice:
@@ -170,14 +170,14 @@ scenes:
         styles:
           - pura
         anchor: prepare
-        text: In a practice copy, think of a scene where a score is shared and one where each star has its own value.
+        text: First, in a practice copy, please think of a scene where a score is shared and one where each star has its own value.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: palette.variables
-        text: Choose "Standard" under "Switch the block palette" in the ▼ menu of the palette, and "Variables" appears. Choose the sprite, right-click a variable, and choose "Make it a global variable" or "Make it a sprite variable". Read the message, and press "Change" to confirm.
+        text: Please choose "Standard" under "Switch the block palette" in the ▼ menu of the palette, and "Variables" appears. Choose the sprite, right-click a variable, and choose "Make it a global variable" or "Make it a sprite variable". Please read the message, and press "Change" to confirm.
         figure:
           asset: result_chapter_23_entry
           alt: Above is the right-click menu of a variable, and below is the message for "Make it a global variable". It warns that the clones will all share one value.
@@ -187,7 +187,7 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: "The score and the time left of each star: which one suits the whole project, and which one a single sprite? I'll think about it."
+        text: The score, and the time left of each star. Which one's for the whole project, and which one's just for a star? I'll think before I switch.
         waitFor: advance
     - goto: more
   more:
@@ -222,14 +222,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: It's natural to have the score for the whole project, and the time left, which differs from star to star, for one sprite only. Before you change it, check the blocks that use the variable and how the value changes in each clone.
+        text: It is natural to have the score for the whole project, and the time left, which differs from star to star, for one sprite only. Before you change it, please check the blocks that use the variable and how the value changes in each clone.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So I choose by whether everyone uses the same value, or each one has its own. My snacks are for one sprite only, of course.
+        text: Does everybody look at the same value, or does each one have its own? That's how I decide. My snacks are for one sprite only, of course!
         waitFor: advance
 bubbleStyles:
   pura:

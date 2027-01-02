@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: チームには最新版が見えるけど、遊ぶ人に配る版はどれ？
+        text: "チームのみんなは最新版を見られるけど、遊ぶ人にはどの版を渡せばいいの？ 焼きたてがいいとは限らないよね？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 遊ぶ人に配りたいのは、どの変更までを含む版かな？
+        text: "鋭いですね。遊ぶ人に配りたいのは、どの変更までを含む版でしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: 星が6個出ることを確認した版だよ。版の名前と変更の説明も添えたい。
+        text: "星が6個出るって確かめた版！ 版の名前と、何を変えたかの説明もつけたい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,10 +59,11 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
+          - "よい準備です。"
           - span: {text: "配布するコミット", style: keyword}
           - "を決めて、"
           - span: {text: "版名", style: keyword}
-          - "や変更の説明と一緒に作品ファイルを公開できるよ。"
+          - "や変更の説明と一緒に作品ファイルを公開できますよ。"
         figure:
           asset: figure_chapter_52
           alt: "作品のリリース版を公開する：公開するコミットを選ぶ → 版名・変更説明を付ける → 作品ファイルを配る"
@@ -71,12 +72,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 版名があると、受け取った人は以前の版と区別できるんだ。遊び方（どのキーやボタンで動かすか）も添えると、初めての人も迷わないよ。
+        text: "版名があると、受け取った人は以前の版と区別できます。遊び方（どのキーやボタンで動かすか）も添えると、初めての人も迷いませんよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 遊ぶ人に渡す版を決めたら、何を用意するの？
+        text: "渡す版は決めた！ 次は何を用意すればいいの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -89,17 +90,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: リリースは、配布する版を決めて、版名や変更説明と一緒に公開することだよ。公開せずに、配布するコミット、版名、作品ファイル、変更説明、遊び方を考えることから始めよう。
+        text: "リリースは、配布する版を決めて、版名や変更説明と一緒に公開することです。ここでは公開せずに、配布するコミット、版名、作品ファイル、変更説明、遊び方を考えることから始めましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
-        text: 渡す版を決めたら、そのコミットのSB3やHTMLが期待どおりに動くか確かめよう。
+        text: "渡す版を決めたら、念のため、そのコミットのSB3やHTMLが期待どおりに動くか確かめてください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 『星6個デラックス・究極版』……は長すぎるか。「星が6個に増えた版」につける短い変更説明と配布形式を考えてみるね。
+        text: "『星6個デラックス・究極版』……は長すぎるか。「星が6個に増えた版」の短い説明と、どの形式で配るか、考えてみるね。"
         waitFor: advance
     - goto: more
   more:
@@ -113,7 +114,7 @@ scenes:
         styles: [pura]
         anchor: check
         point: editor.fileMenu
-        text: たとえば版名は「v1.1.0」、説明は「星の数を5→6に変更」、遊び方は「gキーで星が並ぶ」にできるね。「ファイル」→「書き出し・公開」→「リリース…」からGitHub Releasesを開いて、遊ぶ人向けのHTMLや編集用のSB3を添えよう。
+        text: "たとえば版名は「v1.1.0」、説明は「星の数を5→6に変更」、遊び方は「gキーで星が並ぶ」にできますね。「ファイル」→「書き出し・公開」→「リリース…」からGitHub Releasesを開いて、遊ぶ人向けのHTMLや編集用のSB3を添えてください。"
         figure:
           asset: result_chapter_52_check
           alt: "上はファイルメニューの「書き出し・公開」の中の「リリース…」、下は「リリース」の画面。"
@@ -123,7 +124,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: どのコミットを配ったか、版名と変更説明から分かるようにするんだね。
+        text: "版名と変更の説明があれば、どのコミットを配ったのか後からでも分かる。「あれ、どれ渡したっけ？」がなくなるね。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

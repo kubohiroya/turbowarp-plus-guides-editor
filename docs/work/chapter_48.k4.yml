@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 手元の星集めを、チームにも見える場所へ置きたい。
+        text: "この星集め、チームのみんなにも見える場所に置きたいな。一人ずつ渡して回るの、めんどくさい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: チームに見せるリポジトリの公開範囲（誰が見られるか）と、自分の権限（見る・書き込むなど、何をしてよいかの許可）は決まっている？
+        text: "では、先に二つ確かめましょう。チームに見せるリポジトリの公開範囲（誰が見られるか）と、自分の権限（見る・書き込むなど、何をしてよいかの許可）は決まっていますか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: その2つを確かめてから、作品を共有できる場所へ移したい。
+        text: "まだ。じゃあその2つを見てから、みんなで使える場所に移すよ。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,10 +59,11 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
+          - "はい、その順番が安心です。"
           - span: {text: "接続方法と権限", style: keyword}
           - "を確かめて、作品をGitHubの"
           - span: {text: "リポジトリ", style: keyword}
-          - "で管理できるよ。"
+          - "で管理できますよ。"
         figure:
           asset: figure_chapter_48
           alt: "GitHubに接続して作品を管理する：接続と権限を確認 → リポジトリを選ぶ → 編集するコピーを作る"
@@ -71,12 +72,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 「ファイル」→「書き出し・公開」→「GitHub のページを開く…」で、まず「使い方」を読んでみよう。一覧を開いても作品は送られないよ。GitHubから作品を開くときは、リポジトリを選んで、編集するコピーの保存先を決めるんだ。
+        text: "「ファイル」→「書き出し・公開」→「GitHub のページを開く…」で、まず「使い方」を読んでみてください。一覧を開いても作品は送られません。GitHubから作品を開くときは、リポジトリを選んで、編集するコピーの保存先を決めます。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 接続する前に、リポジトリと権限をどう確かめればいい？
+        text: "開いただけじゃ送られないんだ。接続する前に、リポジトリと権限はどうやって確かめればいい？"
         waitFor: advance
     - goto: practice
   practice:
@@ -90,17 +91,17 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: tutorial.references
-        text: アカウントや許可がなければ、ここでは認証しないでね。機能ガイドの「GitHubと同期する」から、Git講座の「一人二役」で送る人と受け取る人の両方を試せるよ。
+        text: "アカウントや許可がなければ、ここでは認証しないでください。機能ガイドの「GitHubと同期する」から、Git講座の「一人二役」で、送る人と受け取る人の両方を試せます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
-        text: まず学校や家のルールと、GitHubを使える年齢の条件を確かめよう。そのあと機能ガイドで接続方法を選んで、リポジトリと権限を確認してから認証してね。認証は、使っている人が本人だと確かめて、エディターがGitHubを使えるように許可する手続きだよ。
+        text: "まず学校や家のルールと、GitHubを使える年齢の条件を確かめてください。そのあと機能ガイドで接続方法を選び、リポジトリと権限を確認してから認証しましょう。認証は、使っている人が本人だと確かめて、エディターがGitHubを使えるように許可する手続きです。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 共有する前に、リポジトリの公開範囲と自分の権限をどこで確かめればいいのかな？本人の証拠なら、この耳を見せればいい？
+        text: "公開範囲と自分の権限って、共有する前にどこを見れば分かるの？ 本人の証拠なら、この耳を見せればいい？"
         waitFor: advance
     - goto: more
   more:
@@ -113,13 +114,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: GitHubの設定とエディターの接続情報を見よう。Desktopのデバイスコードは、接続を許可するための短いコードだよ。自分のエディターに出たものだけをGitHubに入力してね。承認待ちで画面が開かなければ、「認証画面が開かない場合」を見てね。
+        text: "耳ではなく、GitHubの設定とエディターの接続情報を見てください。Desktopのデバイスコードは、接続を許可するための短いコードです。自分のエディターに出たものだけをGitHubに入力してください。承認待ちで画面が開かなければ、「認証画面が開かない場合」を見てくださいね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 接続できることと、書き込みや公開の権限があることは別なんだね。
+        text: "つながったからって、書き込んだり公開したりしていいわけじゃないんだね。それは別の権限。ちゃんと見とくよ。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

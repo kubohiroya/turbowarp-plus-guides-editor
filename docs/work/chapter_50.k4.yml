@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 「できたよ」と言うだけだと、どこを見てほしいか分からない。
+        text: "「できたよ」って見せたら、「どこを見ればいいの？」って聞かれちゃった。どこって……ぜんぶ？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 相手に確認してほしいのは、変更箇所と、どんな動作かな？
+        text: "ぜんぶは大変ですから、絞ってあげましょう。相手に確認してほしいのは、変更箇所と、どんな動作でしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: 星が6個出る変更と、その後で星のクローン（Scratchの分身）が消える動きを確認してほしい。
+        text: "星が6個出るように変えたとこ。あと、その後で星のクローン（Scratchの分身）がちゃんと消えるか。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,10 +59,11 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
+          - "とても具体的ですね。"
           - span: {text: "PR", style: keyword}
           - "で変更内容と確認結果を示して、差分について"
           - span: {text: "レビュー", style: keyword}
-          - "してもらえるよ。"
+          - "してもらえますよ。"
         figure:
           asset: figure_chapter_50
           alt: "PRで変更のレビューを依頼する：PR：変更内容の提案 → 差分・動作をレビュー → 必要なら修正を求める"
@@ -71,12 +72,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: レビューする人は、差分とチェック結果（GitHubで自動で動く確認の結果）を読んで、必要ならSB3を開いて動作を確かめるんだ。レビュー内容を送信する操作と、変更をマージする（ブランチの変更を別のブランチに取り込む）操作は別だよ。
+        text: "レビューする人は、差分とチェック結果（GitHubで自動で動く確認の結果）を読んで、必要ならSB3を開いて動作を確かめます。レビュー内容を送信する操作と、変更をマージする（ブランチの変更を別のブランチに取り込む）操作は別ですよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 相手が確認しやすいPRには、どんなことを書けばいい？
+        text: "見る人も大変だ。ぱっと確認してもらえるPRって、何を書けばいいの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -90,17 +91,17 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: {block: call, input: count}
-        text: この章では星の個数を5から6に変えた例を使うよ。認証なしでも依頼文を考えられるね。
+        text: "この章では、星の個数を5から6に変えた例を使います。認証なしでも依頼文を考えられますので、ご安心くださいね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
-        text: PRには、変更した処理・確認した操作・期待する結果を書こう。送る前に、対象のリポジトリと取り込み先（変更を取り込む相手のブランチで、多くはmain）、権限も確かめてね。
+        text: "PRには、変更した処理・確認した操作・期待する結果を書いてください。送る前に、対象のリポジトリと取り込み先（変更を取り込む相手のブランチで、多くはmain）、権限も確かめましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 星の数の変更なら、レビューする人に確認してほしいことを1つ添えてみるね。
+        text: "星の数の変更だから……「ここを見て」って頼むことを1つ、書き足してみるね。"
         waitFor: advance
     - goto: more
   more:
@@ -113,13 +114,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: たとえば「1回に6個出て、最後に星のクローンが消えること」と書くと、確認しやすい依頼になるよ。
+        text: "たとえば「1回に6個出て、最後に星のクローンが消えること」はいかがでしょう。確認しやすい依頼になりますよ。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 何を変えたか、どう試したか、どんな結果を見てほしいかを伝えるんだね。褒められたら、マージ前に記念撮影しておこう。
+        text: "何を変えて、どう試して、何を見てほしいか。「できたよ」より、ずっといいや。褒められたら、マージ前に記念撮影しておこう。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

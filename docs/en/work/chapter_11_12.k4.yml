@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I want to put the part that lines up the stars and the part that gets the signal near the g key script.
+        text: I want the part that lines up the stars and the part that gets the signal near the g key script. It's a long way to go and look.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Let's use the two arrows that start at the g key as clues. Will you move the one at the bottom left, too?
+        text: Let us use the two arrows that start at the g key as clues. Would you like to move the one at the bottom left, too?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: The bottom left is fine where it is. I only want to move the three that are linked!
+        text: The bottom left can stay put. I only want to move the three that are linked!
         waitFor: advance
     - goto: feature
   feature:
@@ -110,19 +110,19 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: Add the linked scripts to the selection from the right-click menu, then start the automatic layout with just those three.
+        text: Then let us add the linked scripts to the selection from the right-click menu, and start the automatic layout with just those three.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: example
-        text: If you grab the definition while things are moving and put it somewhere, it's pinned there and the rest line up around it.
+        text: If you grab the definition while things are moving and put it somewhere, it is pinned there and the rest line up around it.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: When it's done, can I compare it with the layout I had before?
+        text: It lines them up for me? The best. When it's done, can I compare it with the layout I had before?
         waitFor: advance
     - goto: practice
   practice:
@@ -159,7 +159,7 @@ scenes:
         anchor: prepare
         point:
           block: key
-        text: First, select the g key script at the top left with Ctrl (⌘ on a Mac)+click. Right-click, open the function's name in "Function calls" and choose "Add this function to selection".
+        text: Yes, you can. First, please select the g key script at the top left with Ctrl (⌘ on a Mac)+click. Right-click, open the function's name in "Function calls" and choose "Add this function to selection".
         figure:
           asset: result_chapter_11_12_prepare
           alt: Arrows run from the g key script to the function definition and to the receiver of the signal.
@@ -173,7 +173,7 @@ scenes:
         anchor: entry
         point:
           block: key
-        text: Right-click the top left once more. From "Message sends", add all the scripts that receive its messages to the selection.
+        text: Please right-click the top left once more. From "Message sends", add all the scripts that receive its messages to the selection.
         figure:
           asset: result_chapter_11_12_entry
           alt: The two at the top are selected. The sending block at the top left is the next clue.
@@ -186,7 +186,7 @@ scenes:
         anchor: try
         point:
           block: def
-        text: Three are blue. I open "Code" → "Arrange scripts interactively…" and start. Then I drag the red definition and put it somewhere.
+        text: Three are blue! I open "Code" → "Arrange scripts interactively…" and start. Then I grab the red definition and, heave-ho, put it here.
         figure:
           asset: result_chapter_11_12_try
           alt: All but the bottom left have a blue outline, and the definition is at the top right.
@@ -228,7 +228,7 @@ scenes:
           - pura
         anchor: check
         point: code.workspace
-        text: The definition is pinned. Press "Rearrange", check that the bottom left hasn't moved, then press Ctrl+Z (⌘+Z on a Mac) once.
+        text: The definition is pinned. Please press "Rearrange", check that the bottom left has not moved, then press Ctrl+Z (⌘+Z on a Mac) once.
         figure:
           asset: result_chapter_11_12_check
           alt: The pinned definition, and the button that sets the positions.
@@ -243,7 +243,7 @@ scenes:
         anchor: review
         point:
           block: key
-        text: The three went back to their places! Next time I'll put the definition somewhere else and compare how easy the arrows are to read.
+        text: The three went back to their places! Would the arrows be easier to read with the definition somewhere else? I'll try that next.
         figure:
           asset: result_chapter_11_12_review
           alt: When the positions were set, and after undoing. The bottom left is in the same place.

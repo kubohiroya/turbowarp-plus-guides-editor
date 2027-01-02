@@ -1,49 +1,49 @@
 # 「一つだけ切り取って元に戻す」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: 一つだけ切り取って元に戻す
-  en: Cut just one block and put it back
-- ja: 途中と先頭から一つずつ切り取り、残ったブロックのつながりと、元に戻した結果を見比べます。
-  en: Cut one block from the middle and one from the top, and compare how the rest stay connected and what you get after undoing.
-- ja: ロックと切り取りの手順
-  en: How to lock and cut
-- ja: 途中を切る
-  en: Cut from the middle
-- ja: 左上の青いブロックを右クリック →「ブロックを切り取り」。違うものを切ったら先に元に戻そう。
-  en: Right-click the blue block at the top left → "Cut Block". If you cut a different one, undo that first.
-- ja: 途中を戻す
-  en: Put the middle back
-- ja: 赤の上に青を戻そう。Ctrl＋Z（Macは⌘＋Z）を一回。
-  en: Put the blue one back above the red one. Press Ctrl+Z (⌘+Z on a Mac) once.
-- ja: 先頭を切る
-  en: Cut the top
-- ja: 左上のGキーのハットを右クリック →「ブロックを切り取り」。
-  en: Right-click the g key hat at the top left → "Cut Block".
-- ja: 先頭を戻す
-  en: Put the top back
-- ja: Ctrl＋Z（Macは⌘＋Z）を一回。Gキーと青がつながるのを見よう。
-  en: Press Ctrl+Z (⌘+Z on a Mac) once. Watch the g key connect to the blue one.
+  - ja: 一つだけ切り取って元に戻す
+    en: Cut just one block and put it back
+  - ja: 途中と先頭から一つずつ切り取り、残ったブロックのつながりと、元に戻した結果を見比べます。
+    en: Cut one block from the middle and one from the top, and compare how the rest stay connected and what you get after undoing.
+  - ja: ロックと切り取りの手順
+    en: How to lock and cut
+  - ja: 途中を切る
+    en: Cut from the middle
+  - ja: 左上の青いブロックを右クリック →「ブロックを切り取り」。違うものを切ったら先に元に戻そう。
+    en: Right-click the blue block at the top left → "Cut Block". If you cut a different one, undo that first.
+  - ja: 途中を戻す
+    en: Put the middle back
+  - ja: 赤の上に青を戻そう。Ctrl＋Z（Macは⌘＋Z）を一回。
+    en: Put the blue one back above the red one. Press Ctrl+Z (⌘+Z on a Mac) once.
+  - ja: 先頭を切る
+    en: Cut the top
+  - ja: 左上のGキーのハットを右クリック →「ブロックを切り取り」。
+    en: Right-click the g key hat at the top left → "Cut Block".
+  - ja: 先頭を戻す
+    en: Put the top back
+  - ja: Ctrl＋Z（Macは⌘＋Z）を一回。Gキーと青がつながるのを見よう。
+    en: Press Ctrl+Z (⌘+Z on a Mac) once. Watch the g key connect to the blue one.
 lines:
   want:
-    ja: 星を並べる前に場所を決めている青いブロック。これだけ外したら、下の二つはどうなるの？
-    en: There's a blue block that sets the position before the stars line up. If I take off just that one, what happens to the two below it?
+    ja: 星を並べる前に場所を決めてる青いブロック。これだけ抜いたら、下の二つはどうなるの？ サンドイッチの具みたいに。
+    en: There's a blue block that sets the position before the stars line up. If I pull out just that one, like a sandwich filling, what happens to the two below it?
   clarify:
-    ja: 左上の一本を見て。青のすぐ上はGキーのハット、下は赤い「星を並べる」だね。
-    en: Look at the script at the top left. Right above the blue one is the g key hat, and below it is the red "line up stars".
+    ja: 左上の一本を見てください。青のすぐ上はGキーのハット、下は赤い「星を並べる」ですね。
+    en: Please look at the script at the top left. Right above the blue one is the g key hat, and below it is the red "line up stars".
   answer:
-    ja: 上と下が離れるのかな？　それとも、青があったところを詰めてくれるのかな？
-    en: Do the top and the bottom come apart? Or do they close the gap where the blue one was?
+    ja: 上と下がばらばらになる？ それとも、くっついて隙間を詰めてくれる？
+    en: Do the top and the bottom come apart? Or do they squish together and close the gap?
   capability:
-    ja: 「ブロックを切り取り」は、選んだ一つをコピーして取り除くよ。途中なら、残った上下がつながるんだ。
-    en: '"Cut Block" copies the block you chose and removes it. If it''s in the middle, the blocks above and below connect.'
+    ja: 「ブロックを切り取り」は、選んだ一つをコピーして取り除きます。途中なら、残った上下がつながります。
+    en: '"Cut Block" copies the block you chose and removes it. If it is in the middle, the blocks above and below connect.'
   example:
-    ja: 試したら、ほかの編集をする前にCtrl＋Z、Macなら⌘＋Zを一回。取り除いた一つが元の場所に戻るよ。
-    en: After you try it, press Ctrl+Z (⌘+Z on a Mac) once before you edit anything else. The block goes back where it was.
+    ja: 試したら、ほかの編集をする前にCtrl＋Z、Macなら⌘＋Zを一回押してください。取り除いた一つが元の場所に戻ります。
+    en: After you try it, please press Ctrl+Z (⌘+Z on a Mac) once before you edit anything else. The block goes back where it was.
   how:
-    ja: じゃあ、一番上のハットを切り取ったときも、一回でつながりが戻るの？
-    en: So if I cut the hat at the very top, does one undo connect it again, too?
+    ja: じゃあ、一番上のハットを切り取っちゃっても、一回でつながりが戻るの？
+    en: So even if I cut the hat at the very top, does one undo connect it again?
   prepare:
-    ja: まずは途中から。左上の青いブロックを右クリックして「ブロックを切り取り」を選ぼう。
-    en: Start with the middle. Right-click the blue block at the top left and choose "Cut Block".
+    ja: それも後で確かめますね。まずは途中からです。左上の青いブロックを右クリックして「ブロックを切り取り」を選んでください。
+    en: We will check that afterwards. Let us start with the middle. Please right-click the blue block at the top left and choose "Cut Block".
     figure:
       alt:
         ja: Gキーと「星を並べる」の間の青いブロックを切り取る。
@@ -52,8 +52,8 @@ lines:
         ja: 切り取る前の四つ
         en: The four blocks before cutting
   entry:
-    ja: Gキーのすぐ下が赤になったね。Ctrl＋Z（Macは⌘＋Z）を一回押して、青を元の位置に戻そう。
-    en: The red one is right below the g key now. Press Ctrl+Z (⌘+Z on a Mac) once to put the blue one back.
+    ja: Gキーのすぐ下が赤になりましたね。Ctrl＋Z（Macは⌘＋Z）を一回押して、青を元の位置に戻しましょう。
+    en: The red one is right below the g key now. Please press Ctrl+Z (⌘+Z on a Mac) once to put the blue one back.
     figure:
       alt:
         ja: 青がなくなり、Gキーのすぐ下に「星を並べる」がつながった。
@@ -62,8 +62,8 @@ lines:
         ja: 途中を切り取った後
         en: After cutting from the middle
   try:
-    ja: 青が間に戻った！　今度は、左上のGキーのハットだけを切り取ってみるね。
-    en: The blue one is back in between! This time I'll cut just the g key hat at the top left.
+    ja: 青が間に戻った！ よし、次は左上のGキーのハットだけ切り取るよ。
+    en: The blue one's back in between! OK, now I'll cut just the g key hat at the top left.
     figure:
       alt:
         ja: 元の四つに戻った。今度はGキーのハットを切り取る。
@@ -72,8 +72,8 @@ lines:
         ja: 青が戻ったら、次は先頭
         en: With the blue one back, the top is next
   check:
-    ja: 青が先頭になって、下の三つはつながったままだね。もう一度、Ctrl＋Z（Macは⌘＋Z）を一回押そう。
-    en: The blue one is on top now, and the three below the hat are still connected. Press Ctrl+Z (⌘+Z on a Mac) once more.
+    ja: 青が先頭になって、下の三つはつながったままですね。もう一度、Ctrl＋Z（Macは⌘＋Z）を一回押してください。
+    en: The blue one is on top now, and the three below the hat are still connected. Please press Ctrl+Z (⌘+Z on a Mac) once more.
     figure:
       alt:
         ja: 青が先頭になり、赤と黄色がその下に残っている。
@@ -82,8 +82,8 @@ lines:
         ja: 先頭を切り取った後
         en: After cutting the top block
   review:
-    ja: Gキーの下に青、赤、黄色。先頭を切り取ったときも、元の一本に戻ったよ！
-    en: Blue, red and yellow under the g key. It became one script again, even after I cut the top!
+    ja: Gキーの下に青、赤、黄色。先頭を切っても、ちゃんと元の一本に戻った！ サンドイッチもこうだといいのに。
+    en: Blue, red and yellow under the g key. Even after I cut the top, it's one script again! I wish sandwiches worked like that.
     figure:
       alt:
         ja: Gキー、青、赤、黄色が順につながった。

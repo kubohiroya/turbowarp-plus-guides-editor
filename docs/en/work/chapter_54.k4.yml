@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I want my own project to be able to say "Change this part"!
+        text: I want my own project to be able to say "Change this part"! Saying it myself every time is tiring.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Do you want to wait for a change in the code? Or check that the answer is right, too?
+        text: I am so happy that you want to teach. Would you like to wait for a change in the code? Or check that the answer is right, too?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: First I just want to wait until the code changes. Checking the answer is something separate, isn't it?
+        text: For now it just has to wait until the code changes. Whether the answer's right is another matter, isn't it?
         waitFor: advance
     - goto: feature
   feature:
@@ -111,7 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "With the "
+          - "Yes, exactly. With the "
           - span:
               text: '"Plus Editor Guide"'
               style: keyword
@@ -129,13 +129,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: Being told that something changed isn't the same as knowing the answer is right. Prepare a way to go on and a way to try again, depending on the result.
+        text: Let me say it once more, because it matters. Being told that something changed is not the same as knowing the answer is right. Please prepare a way to go on and a way to try again, depending on the result.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: How do I set the place, and what has to happen before it goes on?
+        text: So how do I set the place, and what has to happen before it goes on?
         waitFor: advance
     - goto: practice
   practice:
@@ -171,14 +171,14 @@ scenes:
           - pura
         anchor: prepare
         point: palette.guide
-        text: In a practice copy, add "Plus Editor Guide" from "Included with Plus Editor" in the extension library. Its blocks are in the "Extensions" palette.
+        text: In a practice copy, please add "Plus Editor Guide" from "Included with Plus Editor" in the extension library. Its blocks are in the "Extensions" palette.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: code.workspace
-        text: In a "Plus Editor Guide" block, set the name of the place to show (the target) and the action to wait for. To wait for a change in the code, use code.workspace (the code area) as the target and event:workspace.changed as the action. You choose the target from a fixed set of names. The list of names is in the feature guide, on the page "Guide editor actions with a sprite".
+        text: In a "Plus Editor Guide" block, set the name of the place to show (the target) and the action to wait for. To wait for a change in the code, please use code.workspace (the code area) as the target and event:workspace.changed as the action. You choose the target from a fixed set of names. The list of names is in the feature guide, on the page "Guide editor actions with a sprite".
         figure:
           asset: result_chapter_54_entry
           alt: The small palette of "Plus Editor Guide", with its purple guide blocks.
@@ -191,7 +191,7 @@ scenes:
         point:
           block: call
           input: count
-        text: I'll put a "Plus Editor Guide" block in a practice sprite, and set the target and the action the same way. Then I'll run the guide block, change a value in a practice block, and see whether the guide closes.
+        text: I put a "Plus Editor Guide" block in a practice sprite, and set the target and the action the same way. Now I run the guide block, then change a value in a practice block. Will the guide close?
         waitFor: advance
     - goto: more
   more:
@@ -226,14 +226,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: "Handle the result of the guide by its three values: completed (the action happened), cancelled (it was closed partway) and unavailable (the place can't be used). Go on only when it's completed. You can show a button for the next lesson, too, but pressing it doesn't mean the task is done. When you stop or switch the project, the guide goes away."
+        text: "Please handle the result of the guide by its three values: completed (the action happened), cancelled (it was closed partway) and unavailable (the place cannot be used). Go on only when it is completed. You can show a button for the next lesson, too, but pressing it does not mean the task is done. When you stop or switch the project, the guide goes away."
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: An action happening and a right answer are two different things, so I guide people differently depending on the result. Now it's my turn to be the guide. You may call me "Professor Moko".
+        text: "\"They did it\" isn't the same as \"they got it right\". So I look at the result and change what the guide says. Now it's my turn to be the guide. You may call me \"Professor Moko\"."
         waitFor: advance
 bubbleStyles:
   pura:

@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: Four scripts (clusters of blocks snapped together). I want to select only the two on the left.
+        text: Four scripts (clusters of blocks snapped together). I want to select only the two on the left. One at a time is kind of a pain.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: "Shall we try both ways: selecting them one by one, and drawing a box around several at once?"
+        text: "Then shall we try both ways: selecting them one by one, and drawing a box around several at once?"
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. And I want to know how to go back when I select too many by accident!
+        text: Yeah. I'll definitely select too many, so tell me how to go back, too!
         waitFor: advance
     - goto: feature
   feature:
@@ -129,7 +129,7 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: On a Mac, use ⌘ instead of Ctrl. A selected script gets a blue outline. Click it again in the same way to deselect it.
+        text: On a Mac, please use ⌘ instead of Ctrl. A selected script gets a blue outline. Click it again in the same way to deselect it.
         waitFor: advance
     - Moko.say:
         styles:
@@ -172,7 +172,7 @@ scenes:
         anchor: prepare
         point:
           block: key
-        text: No eraser needed. Open "Layout practice". Click the stage to move the conversation along. When "Your turn" appears, select the script at the top left first.
+        text: Please put the eraser away; it is not good for the screen. Open "Layout practice", and click the stage to move the conversation along. When "Your turn" appears, please select the script at the top left first.
         figure:
           asset: result_chapter_11_prepare
           alt: None of the four has a blue outline. The top-left hat, the first one to click, is marked in red.
@@ -187,7 +187,7 @@ scenes:
           - pura
         anchor: entry
         point: code.workspace
-        text: The free layout is the view where you can put scripts anywhere you like. You deselected just the one at the bottom right and selected it again. Next, release the key and click the background of the code once.
+        text: The free layout is the view where you can put scripts anywhere you like. You deselected just the one at the bottom right and selected it again. Next, please release the key and click the background of the code once.
         figure:
           asset: result_chapter_11_entry
           alt: Only the top left and the bottom right have a blue outline, with empty space between them.
@@ -199,7 +199,7 @@ scenes:
           - moko
         anchor: try
         point: code.workspace
-        text: This time I hold Shift and drag from an empty spot, so that the box touches the two on the left.
+        text: Now I hold Shift and drag from an empty spot. The box has to touch the two on the left... there!
         figure:
           asset: result_chapter_11_try
           alt: The blue outlines are gone. The top-left and bottom-left hats, the ones to box in next, are marked in red.
@@ -241,7 +241,7 @@ scenes:
         anchor: check
         point:
           block: cloned
-        text: Of those two, deselect only the bottom left. Then press Esc to clear the rest, and select just the one at the bottom right.
+        text: Well done. Of those two, please deselect only the bottom left. Then press Esc to clear the rest, and select just the one at the bottom right.
         figure:
           asset: result_chapter_11_check
           alt: The two on the left are selected and the two on the right are not. Next, deselect only the bottom left.
@@ -257,7 +257,7 @@ scenes:
         anchor: review
         point:
           block: receiver
-        text: Now only the bottom right has a blue outline. To deselect just one, click it again. To deselect everything, press Esc!
+        text: Only the bottom right has a blue outline now! Click again to drop just one, Esc to drop them all. No eraser needed.
         figure:
           asset: result_chapter_11_review
           alt: The outlines on the left are gone, and only "when I receive stars ready" at the bottom right is blue.

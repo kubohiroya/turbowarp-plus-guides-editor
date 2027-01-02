@@ -1,39 +1,39 @@
 # 「表示するブロックグループを選ぶ」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: 表示するブロックグループを選ぶ
-  en: Choose which block groups to show
-- ja: 編集する対象ごとに、パレットに表示するブロックグループを選べます。
-  en: For each sprite or the Stage, choose which block groups the palette shows.
+  - ja: 表示するブロックグループを選ぶ
+    en: Choose which block groups to show
+  - ja: 編集する対象ごとに、パレットに表示するブロックグループを選べます。
+    en: For each sprite or the Stage, choose which block groups the palette shows.
 lines:
   want:
-    ja: 機能拡張が増えたら、使いたい道具が埋もれちゃった。
-    en: I added more extensions, and now the tools I want are buried.
+    ja: 機能拡張をいっぱい足したら、使いたい道具が埋もれちゃった。全部のせラーメンみたい。
+    en: I added loads of extensions, and now the tools I want are buried. It's like ramen with every topping.
   clarify:
-    ja: 機能拡張を作品から外したい？ 使わないグループをパレットで隠したい？
-    en: Do you want to remove extensions from the project, or hide the groups you don't use in the palette?
+    ja: 具が多いと、麺が見えませんね。機能拡張を作品から外したいですか？ それとも、使わないグループをパレットで隠したいですか？
+    en: With that many toppings, you cannot see the noodles. Do you want to remove extensions from the project, or hide the groups you do not use in the palette?
   answer:
-    ja: 作品の機能拡張は残して、パレットに出すグループだけ整理したい。
-    en: I want to keep the extensions in the project and only tidy up the groups in the palette.
+    ja: 外すのはやだ。作品の機能拡張はそのままで、パレットに出るグループだけすっきりさせたい。
+    en: I don't want to remove them. Keep the extensions in the project, and just tidy up the groups in the palette.
   capability:
-    ja: 編集する対象ごとに、パレットに表示するブロックグループを選べるよ。
+    ja: 編集する対象ごとに、パレットに表示するブロックグループを選べます。
     en:
-    - 'For each thing you edit, you can choose the '
-    - span:
-        text: block groups
-        style: keyword
-    - ' the palette shows.'
+      - "For each thing you edit, you can choose the "
+      - span:
+          text: block groups
+          style: keyword
+      - " the palette shows."
   example:
-    ja: 鍵の付いた「標準」のパレットは変えられないから、新しいパレットを作るよ。使うグループだけをドラッグして入れると、パレットがその場で入れ替わるんだ。
-    en: The "Standard" palette has a lock and can't be changed, so you make a new palette. Drag only the groups you use into it, and the palette changes right away.
+    ja: 鍵の付いた「標準」のパレットは変えられないので、新しいパレットを作ります。使うグループだけをドラッグして入れると、パレットがその場で入れ替わるんですよ。
+    en: The "Standard" palette has a lock and cannot be changed, so you make a new palette. Drag only the groups you use into it, and the palette changes right away.
   how:
-    ja: グループの表示を切り替える設定は、どこにあるの？
-    en: Where do I choose which groups to show?
+    ja: グループを出したり隠したりする設定、どこにあるの？
+    en: Where's the setting to show and hide groups?
   prepare:
-    ja: まず「関数練習」を選んで、ブロックパレットを開こう。
-    en: First, choose "Function practice" and open the block palette.
+    ja: まず「関数練習」を選んで、ブロックパレットを開いてください。
+    en: First, please choose "Function practice" and open the block palette.
   entry:
-    ja: カテゴリの末尾の▼を押して、「編集」を選ぼう。パレットの上に「ブロックパレットを編集」が開くよ。
-    en: Press ▼ at the end of the categories and choose "Edit". The "Edit the block palette" screen opens.
+    ja: カテゴリの末尾の▼を押して、「編集」を選びましょう。パレットの上に「ブロックパレットを編集」が開きます。
+    en: Please press ▼ at the end of the categories and choose "Edit". The "Edit the block palette" screen opens.
     figure:
       alt:
         ja: パレットの末尾の▼の下にメニューが開き、「編集」が赤い枠で囲まれている。
@@ -42,8 +42,8 @@ lines:
         ja: ▼を押すと出るメニュー：「編集」を選ぶ
         en: 'The menu under ▼: choose "Edit"'
   build:
-    ja: 「使用するグループ」のタブの右の「＋」で新しいパレットを作ろう。「使用可能なグループ」から、使うグループをドラッグして入れてね。
-    en: Make a new palette with the "+" to the right of the "Groups to use" tabs. Then drag the groups you use in from "Available groups".
+    ja: 「使用するグループ」のタブの右の「＋」で、新しいパレットを作ってください。「使用可能なグループ」から、使うグループをドラッグして入れましょう。
+    en: Please make a new palette with the "+" to the right of the "Groups to use" tabs. Then drag the groups you use in from "Available groups".
     figure:
       alt:
         ja: 「ブロックパレットを編集」の画面。左の「使用可能なグループ」、中央の「使用するグループ」、右の「ブロックパレット」が並び、中央の「＋」と、入れた三つのグループが赤い枠で囲まれている。
@@ -52,8 +52,8 @@ lines:
         ja: 新しい「パレット 6」に「イベント」「動き」「制御」を入れた画面：右の「ブロックパレット」に同じグループが並ぶ
         en: 'Events, Motion and Control added to the new "Palette 6": the same groups appear under "Block palette" on the right'
   try:
-    ja: 「完了」を押したら、入れたグループだけがパレットに並んだ！
-    en: I pressed "Done", and only the groups I added are in the palette!
+    ja: 「完了」を押したら、ぼくが入れたグループだけになった！ すっきり！
+    en: I pressed "Done", and now it's only the groups I put in! So tidy!
     figure:
       alt:
         ja: コードの上のパレットに「イベント」「動き」「制御」だけが並んでいる。
@@ -62,8 +62,8 @@ lines:
         ja: 「完了」を押した後：パレットには、入れたグループだけが並ぶ
         en: 'After pressing "Done": the palette has only the groups you added'
   check:
-    ja: 用意されたパレットに戻すには、▼の「ブロックパレットを切り替える」で「標準」を選ぼう。非表示にしても、作品に置いたブロックや追加済みの機能拡張は残るよ。
-    en: To go back to a palette that is provided, choose "Standard" under "Switch the block palette" in the ▼ menu. Hiding a group doesn't remove the blocks in your project or the extensions you added.
+    ja: 用意されたパレットに戻すには、▼の「ブロックパレットを切り替える」で「標準」を選んでください。非表示にしても、作品に置いたブロックや追加済みの機能拡張は残るので、ご安心くださいね。
+    en: To go back to a palette that is provided, please choose "Standard" under "Switch the block palette" in the ▼ menu. Hiding a group does not remove the blocks in your project or the extensions you added.
     figure:
       alt:
         ja: ▼のメニューの「ブロックパレットを切り替える」の横に「標準」と「パレット 6」が並び、「標準」が赤い枠で囲まれている。
@@ -72,5 +72,5 @@ lines:
         ja: ▼の「ブロックパレットを切り替える」から「標準」を選ぶと、用意されたパレットに戻る
         en: Choose "Standard" under "Switch the block palette" in the ▼ menu to go back to a palette that is provided
   review:
-    ja: グループを非表示にしても、すでに置いたブロックは消えないんだね。苦手な宿題も、こうやって隠せたらなあ。
-    en: So hiding a group doesn't delete the blocks I've already placed. I wish I could hide my homework like this.
+    ja: 隠すだけだから、もう置いたブロックは消えないんだ。宿題もこうやって隠せたら……あ、宿題も消えないのか。
+    en: It's only hiding, so the blocks I've already placed don't go away. I wish I could hide my homework like this... oh, that wouldn't go away either.

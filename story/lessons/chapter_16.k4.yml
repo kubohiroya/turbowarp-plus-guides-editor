@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 整理すると、せっかく書いたコメントが隣のコードに重なりそう。
+        text: "きれいに整理したいけど、せっかく書いたコメントが隣のコードに重なりそう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: コメントを消さずに、関係するコードのそばへ整理したいのかな？
+        text: "コメントを消さずに、関係するコードのそばへ整理したい、ということでしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: そう。説明がどのコードに付くか分かる配置にしたい。
+        text: "そう。どの説明がどのコードのか、ぱっと見て分かるようにしたい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -61,19 +61,19 @@ scenes:
         text:
           - "コードとコメントを"
           - span: {text: "整列", style: keyword}
-          - "できるよ。関係に沿った再配置は、確定する前に"
+          - "できます。関係に沿った再配置は、確定する前に"
           - span: {text: "プレビュー", style: keyword}
-          - "できるんだ。"
+          - "できますよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 関数やメッセージ（スプライトやステージの間で送る合図のこと）でつながる順に並べる機能には、確定前のプレビューがあるよ。
+        text: "確定前のプレビューがあるのは、関数やメッセージ（スプライトやステージの間で送る合図のこと）でつながる順に並べる機能です。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 今のコードを整列したり、関係に沿って並べ直したりするには？
+        text: "味見つきなんだ。コードを整列したり、関係に沿って並べ直したりするには、どうするの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -87,7 +87,7 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: panel.code
-        text: 「関数練習」で赤い「星を並べる」を右クリック。「コメントを追加」で「星を作る」と書いておこう。
+        text: "「関数練習」で赤い「星を並べる」を右クリックしてください。「コメントを追加」で「星を作る」と書いておきましょう。"
         figure:
           asset: result_chapter_16_prepare
           alt: "「星を並べる」の横の黄色いメモに「星を作る」と書かれている。"
@@ -97,12 +97,12 @@ scenes:
         styles: [pura]
         anchor: entry
         point: code.workspace
-        text: 「コード」→「スクリプトを列にそろえる」を押すと、すぐに整列するよ。コメントの位置を確かめて、いったん「編集」→「元に戻す」で戻してね。
+        text: "「コード」→「スクリプトを列にそろえる」を押すと、すぐに整列します。コメントの位置を確かめて、いったん「編集」→「元に戻す」で戻してください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 「コード」→「呼び出しやメッセージに沿って並べる…」でプレビューを見て「キャンセル」。次は「スクリプトを一列に並べる…」で縦と横を比べてみるね。
+        text: "「コード」→「呼び出しやメッセージに沿って並べる…」でプレビューだけ見て「キャンセル」。次は「スクリプトを一列に並べる…」で、縦と横を見比べるね。"
         figure:
           asset: result_chapter_16_try
           alt: "プレビューの上に「今の配置を読む順序」と「並べる方向」、下に「キャンセル」と「再配置する」がある。"
@@ -119,13 +119,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 「再配置する」で確定したら、「元に戻す」（Undo）を1回押せば直前の配置に戻せるよ。配置から実行順序は決まらないよ。
+        text: "「再配置する」で確定したら、「元に戻す」（Undo）を1回押せば直前の配置に戻せます。ちなみに、配置から実行順序は決まりませんよ。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 再配置はプレビューで確かめてから決められるし、配置と実行順は別なんだね。コメントに『あとで直す』って書いたの、たぶん三回目。
+        text: "プレビューを見てから決めればいいし、上に置いたやつが先に動くわけでもないんだ。コメントに『あとで直す』って書いたの、たぶん三回目。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

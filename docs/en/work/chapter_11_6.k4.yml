@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: The arrows cross, and I lose track of where the signal that clears the stars goes.
+        text: The arrows cross like spaghetti. I've lost track of where the signal that clears the stars goes.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Shall we keep only the signal line, and hide the function line for a moment?
+        text: They are rather tangled. Shall we keep only the signal line, and hide the function line for a moment?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. But if I hide the line, does the function that lines up the stars stop working, too?
+        text: Yeah. Oh, wait. If I hide the line, does the function that lines up the stars stop working, too?
         waitFor: advance
     - goto: feature
   feature:
@@ -110,19 +110,19 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: '"Show arrows" only changes which lines you see. The blocks work just as before.'
+        text: Please do not worry. "Show arrows" only changes which lines you see. The blocks work just as before.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: example
-        text: Function calls, message sends and receivers, extension block references. You see only the kinds that are checked.
+        text: The kinds are function calls, message sends and receivers, and extension block references. You see only the kinds that are checked.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Do I right-click on a block for that?
+        text: So do I right-click on a block?
         waitFor: advance
     - goto: practice
   practice:
@@ -158,7 +158,7 @@ scenes:
           - pura
         anchor: prepare
         point: code.workspace
-        text: Right-click an empty part of the code in "Layout practice". In "Show arrows", uncheck "Function calls".
+        text: Not on a block. Please right-click an empty part of the code in "Layout practice". In "Show arrows", uncheck "Function calls".
         figure:
           asset: result_chapter_11_6_prepare
           alt: An empty part of the code was right-clicked. In "Show arrows", "Function calls" is checked.
@@ -171,7 +171,7 @@ scenes:
         anchor: entry
         point:
           block: send
-        text: Now you can see that the signal goes to the bottom right. Choose "Function calls" in the same menu once more to bring the line back.
+        text: Now you can see that the signal goes to the bottom right. Please choose "Function calls" in the same menu once more to bring the line back.
         figure:
           asset: result_chapter_11_6_entry
           alt: The line from the sender at the top left to the receiver at the bottom right is still there.
@@ -183,7 +183,7 @@ scenes:
           - moko
         anchor: try
         point: code.workspace
-        text: This time I want to see only where the function goes. I'll uncheck "Message sends and receivers".
+        text: Found it! Now just where the function goes. I'll uncheck "Message sends and receivers".
         figure:
           asset: result_chapter_11_6_try
           alt: Choose "Message sends and receivers" in "Show arrows".
@@ -225,7 +225,7 @@ scenes:
         anchor: check
         point:
           block: call
-        text: You could follow it from the red block to the definition at the top right. Check "Message sends and receivers" again, too.
+        text: You could follow it from the red block to the definition at the top right. Please check "Message sends and receivers" again, too.
         figure:
           asset: result_chapter_11_6_check
           alt: The line from the red call to the definition at the top right is still there.
@@ -238,7 +238,7 @@ scenes:
           - moko
         anchor: review
         point: code.workspace
-        text: Both lines are back! When lines overlap, I show only the kind I want to follow.
+        text: Both lines are back! When they tangle, I show only the kind I want to follow. One noodle at a time.
         figure:
           asset: result_chapter_11_6_review
           alt: From the call to the definition, and from the sender to the receiver. Both lines are visible.

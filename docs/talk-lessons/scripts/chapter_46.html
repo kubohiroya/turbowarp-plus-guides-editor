@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../index.html#chapter_46--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: 保存したのに「コミット」も必要なの？
+<span class="ln" id="L38">38</span>        text: &quot;えー、もう保存したよ？ なのに「コミット」もしなきゃだめなの？&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#chapter_46--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 保存済みの変更を全部記録する？ 今回の目的に合う変更だけ残す？
+<span class="ln" id="L43">43</span>        text: &quot;ひと手間ですが、後で助かりますよ。保存済みの変更を全部記録しますか？ それとも、今回の目的に合う変更だけ残しますか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#chapter_46--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: 星を出すブロックの個数を5から6に変えたから、まずその変更だけ記録したい。
+<span class="ln" id="L48">48</span>        text: &quot;星を出すブロックの個数を5から6に変えたんだ。まずはそれだけ記録したい。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -59,9 +59,9 @@
 <span class="ln" id="L59">59</span>        styles: [pura]
 <span class="ln" id="L60">60</span>        anchor: capability
 <span class="ln" id="L61">61</span>        text:
-<span class="ln" id="L62">62</span>          - &quot;変更内容と作者を確かめて、目的ごとに&quot;
+<span class="ln" id="L62">62</span>          - &quot;よい分け方です。変更内容と作者を確かめて、目的ごとに&quot;
 <span class="ln" id="L63">63</span>          - span: {text: &quot;ローカルのGit履歴&quot;, style: keyword}
-<span class="ln" id="L64">64</span>          - &quot;へ記録できるよ。&quot;
+<span class="ln" id="L64">64</span>          - &quot;へ記録できますよ。&quot;
 <span class="ln" id="L65">65</span>        figure:
 <span class="ln" id="L66">66</span>          asset: figure_chapter_46
 <span class="ln" id="L67">67</span>          alt: &quot;変更を目的ごとにコミットする：作品を保存 → 変更内容を確認 → Gitへコミット&quot;
@@ -71,12 +71,12 @@
 <span class="ln" id="L71">71</span>        styles: [pura]
 <span class="ln" id="L72">72</span>        anchor: example
 <span class="ln" id="L73">73</span>        point: {block: call, input: count}
-<span class="ln" id="L74">74</span>        text: 「Gで出す星の個数を5から6に変更」のように、コードの何を変えたか書こう。実行中に今いくつ見えるかは、別に動かして確かめよう。
+<span class="ln" id="L74">74</span>        text: &quot;「Gで出す星の個数を5から6に変更」のように、コードの何を変えたか書いてください。実行中に今いくつ見えるかは、別に動かして確かめましょう。&quot;
 <span class="ln" id="L75">75</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#chapter_46--how">会話で読む</a><span class="ln" id="L76">76</span>    - Moko.say:
 <span class="ln" id="L77">77</span>        styles: [moko]
 <span class="ln" id="L78">78</span>        anchor: how
-<span class="ln" id="L79">79</span>        text: 二つの修正を別々に記録するには、どう選ぶの？
+<span class="ln" id="L79">79</span>        text: &quot;直したところが二つあるんだよね。別々に記録するには、どうやって選ぶの？&quot;
 <span class="ln" id="L80">80</span>        waitFor: advance
 </div><span class="ln" id="L81">81</span>    - goto: practice
 <span class="ln" id="L82">82</span><span id="scene-practice"></span>  practice:
@@ -89,12 +89,12 @@
 <div class="action" id="prepare"><a class="say" href="../index.html#chapter_46--prepare">会話で読む</a><span class="ln" id="L89">89</span>    - Pura.say:
 <span class="ln" id="L90">90</span>        styles: [pura]
 <span class="ln" id="L91">91</span>        anchor: prepare
-<span class="ln" id="L92">92</span>        text: Git管理された練習用コピーで、保存済みの変更と記録したい変更を確認しよう。
+<span class="ln" id="L92">92</span>        text: &quot;Git管理された練習用コピーで、保存済みの変更と、記録したい変更を確認してください。&quot;
 <span class="ln" id="L93">93</span>        waitFor: advance
 </div><div class="action" id="entry"><a class="say" href="../index.html#chapter_46--entry">会話で読む</a><span class="ln" id="L94">94</span>    - Pura.say:
 <span class="ln" id="L95">95</span>        styles: [pura]
 <span class="ln" id="L96">96</span>        anchor: entry
-<span class="ln" id="L97">97</span>        text: 「ローカル Git」のタブで「コミット」を開くよ。記録する変更にチェックを付けて、「コミットメッセージ」（何を変えたかの説明文）を書いたら「コミットの実行」を押そう。「コミットの作者」を聞かれたら、本名ではない名前を入れてね。
+<span class="ln" id="L97">97</span>        text: &quot;「ローカル Git」のタブで「コミット」を開きます。記録する変更にチェックを付けて、「コミットメッセージ」（何を変えたかの説明文）を書いたら「コミットの実行」を押してください。「コミットの作者」を聞かれたら、本名ではない名前を入れてくださいね。&quot;
 <span class="ln" id="L98">98</span>        figure:
 <span class="ln" id="L99">99</span>          asset: result_chapter_46_entry
 <span class="ln" id="L100">100</span>          alt: &quot;「コード」にチェックが付き、コミットメッセージに「Gで出す星の個数を5から6に変更」と入っている。「コミットの実行」が赤い枠で囲まれている。&quot;
@@ -103,7 +103,7 @@
 </div><div class="action" id="try"><a class="say" href="../index.html#chapter_46--try">会話で読む</a><span class="ln" id="L103">103</span>    - Moko.say:
 <span class="ln" id="L104">104</span>        styles: [moko]
 <span class="ln" id="L105">105</span>        anchor: try
-<span class="ln" id="L106">106</span>        text: 星の数の修正とREADMEの誤字修正があるね。星の変更だけの履歴に含めるのはどっちかな？ついでに説明は『いろいろ直した』で……だめ？
+<span class="ln" id="L106">106</span>        text: &quot;星の数の修正と、READMEの誤字修正があるよ。星の履歴に入れるのはどっち？ 説明は『いろいろ直した』で……だめ？&quot;
 <span class="ln" id="L107">107</span>        waitFor: advance
 </div><span class="ln" id="L108">108</span>    - goto: more
 <span class="ln" id="L109">109</span><span id="scene-more"></span>  more:
@@ -116,13 +116,13 @@
 <div class="action" id="check"><a class="say" href="../index.html#chapter_46--check">会話で読む</a><span class="ln" id="L116">116</span>    - Pura.say:
 <span class="ln" id="L117">117</span>        styles: [pura]
 <span class="ln" id="L118">118</span>        anchor: check
-<span class="ln" id="L119">119</span>        text: 星の変更だけを選んで記録しよう。作者の名前とメールは、選んでいるアカウントかGitの設定から入るよ。プッシュ（push：手元の履歴をGitHubへ送ること）すると、公開されることがあるんだ。メールはGitHubのnoreplyアドレスにすると安心だね。これは本当のメールの代わりにGitHubが用意する、返信を受け付けないアドレスだよ。コミットとプッシュは別の操作なんだ。
+<span class="ln" id="L119">119</span>        text: &quot;星の変更だけを選んで記録しましょう。作者の名前とメールは、選んでいるアカウントかGitの設定から入ります。プッシュ（push：手元の履歴をGitHubへ送ること）すると、公開されることがあります。メールはGitHubのnoreplyアドレスにすると安心です。これは本当のメールの代わりにGitHubが用意する、返信を受け付けないアドレスです。コミットとプッシュは別の操作ですよ。&quot;
 <span class="ln" id="L120">120</span>        waitFor: advance
 </div><span class="ln" id="L121">121</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="review"><a class="say" href="../index.html#chapter_46--review">会話で読む</a><span class="ln" id="L122">122</span>    - Moko.say:
 <span class="ln" id="L123">123</span>        styles: [moko]
 <span class="ln" id="L124">124</span>        anchor: review
-<span class="ln" id="L125">125</span>        text: 一つの目的に関係する変更を選び、内容が伝わるメッセージで記録するんだね。
+<span class="ln" id="L125">125</span>        text: &quot;『いろいろ直した』は、『いろいろ入れた』っていうスープと同じで、中身が分かんないもんね。目的ごとに分けて、何を変えたか書くよ。&quot;
 <span class="ln" id="L126">126</span>        waitFor: advance
 </div><span class="ln" id="L127">127</span>bubbleStyles:
 <span class="ln" id="L128">128</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

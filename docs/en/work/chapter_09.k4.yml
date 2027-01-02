@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I added more extensions, and now the tools I want are buried.
+        text: I added loads of extensions, and now the tools I want are buried. It's like ramen with every topping.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Do you want to remove extensions from the project, or hide the groups you don't use in the palette?
+        text: With that many toppings, you cannot see the noodles. Do you want to remove extensions from the project, or hide the groups you do not use in the palette?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: I want to keep the extensions in the project and only tidy up the groups in the palette.
+        text: I don't want to remove them. Keep the extensions in the project, and just tidy up the groups in the palette.
         waitFor: advance
     - goto: feature
   feature:
@@ -121,13 +121,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: The "Standard" palette has a lock and can't be changed, so you make a new palette. Drag only the groups you use into it, and the palette changes right away.
+        text: The "Standard" palette has a lock and cannot be changed, so you make a new palette. Drag only the groups you use into it, and the palette changes right away.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Where do I choose which groups to show?
+        text: Where's the setting to show and hide groups?
         waitFor: advance
     - goto: practice
   practice:
@@ -163,14 +163,14 @@ scenes:
           - pura
         anchor: prepare
         point: sprite.list
-        text: First, choose "Function practice" and open the block palette.
+        text: First, please choose "Function practice" and open the block palette.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: palette.menu
-        text: Press ▼ at the end of the categories and choose "Edit". The "Edit the block palette" screen opens.
+        text: Please press ▼ at the end of the categories and choose "Edit". The "Edit the block palette" screen opens.
         figure:
           asset: result_chapter_09_entry
           alt: A menu is open under the ▼ at the end of the palette, and "Edit" is outlined in red.
@@ -180,7 +180,7 @@ scenes:
         styles:
           - pura
         anchor: build
-        text: Make a new palette with the "+" to the right of the "Groups to use" tabs. Then drag the groups you use in from "Available groups".
+        text: Please make a new palette with the "+" to the right of the "Groups to use" tabs. Then drag the groups you use in from "Available groups".
         figure:
           asset: result_chapter_09_build
           alt: The "Edit the block palette" screen. "Available groups" is on the left, "Groups to use" in the middle and "Block palette" on the right. The "+" in the middle and the three groups that were added are outlined in red.
@@ -191,7 +191,7 @@ scenes:
           - moko
         anchor: try
         point: palette.categories
-        text: I pressed "Done", and only the groups I added are in the palette!
+        text: I pressed "Done", and now it's only the groups I put in! So tidy!
         figure:
           asset: result_chapter_09_try
           alt: The palette above the code has only Events, Motion and Control.
@@ -231,7 +231,7 @@ scenes:
           - pura
         anchor: check
         point: palette.menu
-        text: To go back to a palette that is provided, choose "Standard" under "Switch the block palette" in the ▼ menu. Hiding a group doesn't remove the blocks in your project or the extensions you added.
+        text: To go back to a palette that is provided, please choose "Standard" under "Switch the block palette" in the ▼ menu. Hiding a group does not remove the blocks in your project or the extensions you added.
         figure:
           asset: result_chapter_09_check
           alt: Next to "Switch the block palette" in the ▼ menu are "Standard" and "Palette 6", and "Standard" is outlined in red.
@@ -242,7 +242,7 @@ scenes:
         styles:
           - moko
         anchor: review
-        text: So hiding a group doesn't delete the blocks I've already placed. I wish I could hide my homework like this.
+        text: It's only hiding, so the blocks I've already placed don't go away. I wish I could hide my homework like this... oh, that wouldn't go away either.
         waitFor: advance
 bubbleStyles:
   pura:

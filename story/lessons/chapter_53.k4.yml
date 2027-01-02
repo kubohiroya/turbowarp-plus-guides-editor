@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: プラとモコが会話の画面の外でしゃべってる！ エディターのどこを操作するか、その場所で教えてもらえるの？
+        text: "わ、プラとぼくが会話の画面の外でしゃべってる！ エディターのどこをさわるか、その場所で教えてもらえるの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: ステージの中の図ではなく、実際の検索欄を案内してほしいのかな？
+        text: "ふふ、あちこちで教えたくて、出てきてしまいました。ステージの中の図ではなく、実際の検索欄を案内してほしいのですね？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: うん。会話を読みながら、その検索欄を自分で操作したい。
+        text: "うん。会話を読みながら、その検索欄を自分でさわりたい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,19 +59,20 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
+          - "お任せください。"
           - span: {text: "案内役のスプライト", style: keyword}
-          - "を実際のエディター上に出して、操作する場所を示せるよ。"
+          - "を実際のエディター上に出して、操作する場所を示せますよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
         point: project.search
-        text: 会話は「前」「次」やセクション見出しで移動できるよ。プラとモコも一緒に移動するんだ。リンクから操作の案内を再生すると、狭い画面では、案内するブロックが見えるように画面も動くことがあるよ。
+        text: "会話は「前」「次」やセクション見出しで移動できます。わたしとモコも一緒に移動します。リンクから操作の案内を再生すると、狭い画面では、案内するブロックが見えるように画面も動くことがありますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 実際のエディター上に案内役を表示するには？
+        text: "ぼくたち、働き者だなあ。実際のエディター上に案内役を出すには、どうするの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -85,19 +86,19 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: editor.fileMenu
-        text: 今の作品を保存して、会話ガイドを開くためのリンクを講座一覧から探そう。
+        text: "今の作品を保存してから、会話ガイドを開くためのリンクを講座一覧で探してください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: tutorial.toggle
-        text: 講座一覧の「今の作品で会話ガイドを開く」から会話画面を開こう。この紙芝居の再生画面とは別に、会話の履歴と「とびだすガイド」のチェックボックスが表示されるよ。
+        text: "講座一覧の「今の作品で会話ガイドを開く」から会話画面を開いてください。この紙芝居の再生画面とは別に、会話の履歴と「とびだすガイド」のチェックボックスが表示されます。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: try
         point: project.search
-        text: 「とびだすガイド」にチェックを入れて、「次」を押してみる。エディター上のプラとモコの位置と、会話の吹き出しを見比べてみるね。
+        text: "「とびだすガイド」にチェックして、「次」をぽちっ。エディターの上のぼくたち、どこにいるかな？ 会話の吹き出しと見比べてみるね。"
         waitFor: advance
     - goto: more
   more:
@@ -111,13 +112,13 @@ scenes:
         styles: [pura]
         anchor: check
         point: tutorial.toggle
-        text: チェックを外すとエディター上の案内が閉じ、会話と練習コードは残るよ。「次」を押しても、実際の操作を完了したことにはならない。操作対象が見つからない場合は、必要なパネルを開いてからチェックを入れ直そう。
+        text: "チェックを外すとエディター上の案内が閉じ、会話と練習コードは残ります。「次」を押しても、実際の操作を完了したことにはなりません。操作対象が見つからない場合は、必要なパネルを開いてから、チェックを入れ直してくださいね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 会話を進めることと、案内された操作を実際に行うことは別なんだね。赤い矢印があるから、もう迷子にならない。……画面の中ではね。
+        text: "「次」をぽちぽちしただけじゃ、やったことにはならないのか。ちゃんと自分でさわるよ。赤い矢印があるから、もう迷子にならない。……画面の中ではね。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

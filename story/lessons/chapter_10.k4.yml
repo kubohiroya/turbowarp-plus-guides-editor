@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 吹き出しのセリフを長く書いたら、ブロックが読みにくいよ。
+        text: "吹き出しのセリフをだらだら書いたら、ブロックがすごく読みにくい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 長いセリフを読みながら直したいのかな。数値の入力も試したいのかな？
+        text: "力作ですね。長いセリフを読みながら直したいのでしょうか。数値の入力も試してみますか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: 両方試したい。まず引数の入力欄と、保存される値を見分けたい。
+        text: "両方やる。でもその前に、引数の入力欄に見えてるのと、ほんとに保存される値って同じなの？ そこが知りたい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -61,17 +61,17 @@ scenes:
         text:
           - "ブロックの"
           - span: {text: "引数", style: keyword}
-          - "に、長い文章や数値を入力できるよ。"
+          - "には、長い文章や数値を入力できます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: ブロックの表示が省略されても、値は残るよ。数値専用の欄に入れた全角数字は、半角に整うんだ。
+        text: "ブロックの表示が省略されても、値は残ります。数値専用の欄に入れた全角数字は、半角に整います。コンピューターには「３」と「3」が別の文字なんです。符号位置が……あ、次へ進みますね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 長い文章を編集する欄と、数値を入れる欄はどう使うの？
+        text: "じゃあ、長い文章を編集する欄と数値を入れる欄、どう使うの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -85,12 +85,12 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: {block: call, input: count}
-        text: 「関数練習」のコードを開こう。文字列（文字を並べたデータ）と数値の入力欄を見つけてね。
+        text: "「関数練習」のコードを開いてください。文字列（文字を並べたデータ）と数値の入力欄を見つけましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
-        text: 長文の引数をクリックすると「テキストを編集」が開くよ。短い文字欄からでも、Shift+Enterで改行して続けられる。
+        text: "長文の引数をクリックすると「テキストを編集」が開きます。短い文字欄からでも、Shift+Enterで改行して続けられますよ。"
         figure:
           asset: result_chapter_10_entry
           alt: "「テキストを編集」の画面の欄に「ぼくの好きな食べもの」と「カレー」が二行で入っている。"
@@ -100,7 +100,7 @@ scenes:
         styles: [moko]
         anchor: try
         point: {block: call, input: count}
-        text: 「〇〇と言う」のブロックを練習用コピーに置いて、長い文章を入力してみるね。「星を並べる」の個数も変えて、入力した値と表示を見比べよう。『ぼくの好きな食べもの一覧』を全部入れたら、日が暮れそう。
+        text: "練習用コピーに「〇〇と言う」のブロックを置いて、長い文章を入れるね。「星を並べる」の個数も変えて、入れた値と表示を見比べる。『ぼくの好きな食べもの一覧』を全部入れたら、日が暮れそう。"
         figure:
           asset: blocks_block_chapter_10_inputs
           alt: "「gキーが押されたとき」の台本。x座標を-160、y座標を0にした後の「星を並べる 5 60」が赤い枠で囲まれています。5が個数、60が間隔の数値欄です。"
@@ -118,13 +118,13 @@ scenes:
         styles: [pura]
         anchor: check
         point: {block: call, input: count}
-        text: 数値の補正は数値欄の機能だよ。練習用ブロックを変更したら、入力した個数がコードに残っているか確認しよう。会話を先へ進める操作は、入力内容の正誤を判定しない。
+        text: "数値の補正は数値欄の機能です。練習用ブロックを変更したら、入力した個数がコードに残っているか確認してください。念のため、会話を先へ進める操作は、入力内容の正誤を判定しません。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 長い文字列は表示が省略されても値が残るし、数値欄では数字を確かめればいいんだね。
+        text: "長い文字は、ブロックで短く見えても中身は全部残ってる。数値欄は、数字が合ってるか見ればいい。食べもの一覧、消えてなくてよかった！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

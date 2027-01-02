@@ -1,37 +1,37 @@
 # 「関数の呼び出し関係を見る」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: 関数の呼び出し関係を見る
-  en: See what calls a function
-- ja: 関数の関係図から、呼び出し元と定義のコードをたどれます。
-  en: From the function graph, find the code of the callers and the definition.
-- ja: 引数のある名前付き関数を作って呼び出す
-  en: Make and call a named function with inputs
-- ja: 関数を変数に入れて渡す
-  en: Put a function in a variable and pass it on
-- ja: 名前のない関数をその場に書く
-  en: Write a function in place, without a name
+  - ja: 関数の呼び出し関係を見る
+    en: See what calls a function
+  - ja: 関数の関係図から、呼び出し元と定義のコードをたどれます。
+    en: From the function graph, find the code of the callers and the definition.
+  - ja: 引数のある名前付き関数を作って呼び出す
+    en: Make and call a named function with inputs
+  - ja: 関数を変数に入れて渡す
+    en: Put a function in a variable and pass it on
+  - ja: 名前のない関数をその場に書く
+    en: Write a function in place, without a name
 lines:
   want:
-    ja: 「星を並べる」を変えたら、どの処理に影響する？
-    en: If I change "line up stars", which code will it affect?
+    ja: 「星を並べる」を変えたら、どこに影響するの？ 直したせいで別のとこが壊れるの、やだなあ。
+    en: If I change "line up stars", what does it affect? I'd hate to fix one thing and break another.
   clarify:
-    ja: 関数を呼ぶ場所を調べて、修正が影響する範囲を知りたいのかな？
-    en: So you want to look up where the function is called, and learn how far your fix reaches?
+    ja: 慎重ですばらしいです。関数を呼ぶ場所を調べて、修正が影響する範囲を知りたいのですね？
+    en: It is wonderful that you are being careful. So you want to look up where the function is called, and learn how far your fix reaches?
   answer:
-    ja: そう。「星を並べる」を呼ぶ処理を、図とコードで確かめたい。
-    en: Yes. I want to check the code that calls "line up stars", both in a picture and in the code.
+    ja: そう。「星を並べる」を呼んでるのは誰か、図でもコードでも見たい。
+    en: Yeah. I want to see who calls "line up stars", both in a picture and in the code.
   capability:
-    ja: 関数の関係図から、呼び出し元と定義のコードをたどれるよ。
+    ja: 関数の関係図から、呼び出し元と定義のコードをたどれます。
     en:
-    - 'From the '
-    - span:
-        text: function graph
-        style: keyword
-    - ', you can get to the code of the '
-    - span:
-        text: callers and the definition
-        style: keyword
-    - .
+      - "From the "
+      - span:
+          text: function graph
+          style: keyword
+      - ", you can get to the code of the "
+      - span:
+          text: callers and the definition
+          style: keyword
+      - .
     figure:
       alt:
         ja: 関数の呼び出し関係を見る：呼び出し元 A → 関数 F → 呼び出し元 B → 関数 F → 関数の定義を開いて確認
@@ -40,14 +40,14 @@ lines:
         ja: 関数の呼び出し関係を見る
         en: See what calls a function
   example:
-    ja: どこから何を呼ぶかが見えるんだ。呼ばれている場所を先に読めば、修正の影響を想像しやすいよ。
-    en: You can see what is called from where. If you read the places that call it first, it's easier to imagine what your fix will do.
+    ja: どこから何を呼ぶかが見えます。呼ばれている場所を先に読めば、修正の影響を想像しやすくなりますよ。
+    en: You can see what is called from where. If you read the places that call it first, it is easier to imagine what your fix will do.
   how:
-    ja: どの処理から関数が呼ばれているか、図で見るには？
-    en: How do I see in a picture which code calls a function?
+    ja: 図なら、読むのもめんどくさくない！ どの処理から関数が呼ばれてるか見るには？
+    en: A picture? That's hardly reading at all! How do I see which code calls a function?
   prepare:
-    ja: 「関数練習」のコードを開こう。「星を並べる」の呼び出しと定義を探してね。
-    en: Open the code of "Function practice". Look for the call and the definition of "line up stars".
+    ja: 「関数練習」のコードを開いてください。「星を並べる」の呼び出しと定義を探しましょう。
+    en: Please open the code of "Function practice". Look for the call and the definition of "line up stars".
     figure:
       alt:
         ja: 上は「gキーが押されたとき」の台本で「星を並べる 5 60」の呼び出しが赤い枠、下は「星を並べる」の定義で定義ブロックが赤い枠です。
@@ -56,8 +56,8 @@ lines:
         ja: 呼び出し（上の赤い枠）と定義（下の赤い枠）
         en: The call (red outline above) and the definition (red outline below)
   entry:
-    ja: 編集パネル左端の「呼び出し関係」で関係図を開こう。呼び出し関係は、関数がどこから呼ばれるかのつながりだよ。図の定義や呼び出し元を選ぶと、そのコードを表示できるよ。
-    en: Open the graph with "Calls" on the left edge of the editor panel. It shows where each function is called from. Choose the definition or a caller in the graph to see its code.
+    ja: 編集パネル左端の「呼び出し関係」で関係図を開いてください。呼び出し関係は、関数がどこから呼ばれるかのつながりです。図の定義や呼び出し元を選ぶと、そのコードを表示できます。
+    en: Please open the graph with "Calls" on the left edge of the editor panel. It shows where each function is called from. Choose the definition or a caller in the graph to see its code.
     figure:
       alt:
         ja: 「gキーが押されたとき」の四角から「星を並べる」の四角へ矢印が伸びている。
@@ -66,8 +66,8 @@ lines:
         ja: 「呼び出し関係」を開いた画面：矢印は、呼び出す側から定義へ向かう
         en: '"Calls" open: the arrow runs from the caller to the definition'
   try:
-    ja: 「gキーが押されたとき」の入口から、「星を並べる」の定義まで矢印をたどってみるね。図で選ぶと、そのコードが開くんだね。
-    en: I'll follow the arrow from "when g key pressed" to the definition of "line up stars". When I choose something in the graph, its code opens.
+    ja: 「gキーが押されたとき」の入口から、「星を並べる」の定義まで矢印をたどるね。おお、図で選ぶと、そのコードが開く！
+    en: I follow the arrow from "when g key pressed" to the definition of "line up stars". Ooh, when I choose something in the graph, its code opens!
     figure:
       alt:
         ja: 上は「gキーが押されたとき」の台本で「星を並べる 5 60」の呼び出しが赤い枠、下は「星を並べる」の定義で定義ブロックが赤い枠です。
@@ -76,8 +76,8 @@ lines:
         ja: 呼び出し（上の赤い枠）と定義（下の赤い枠）
         en: The call (red outline above) and the definition (red outline below)
   check:
-    ja: 関数を使った処理の組み立て方は、プラとモコの専門講座「関数」で詳しく学べるよ。
-    en: You can learn more about building programs with functions in "Functions", another course with Pura and Moko.
+    ja: 関数を使った処理の組み立て方は、プラとモコの専門講座「関数」で詳しく学べます。わたしのお話ししたいことも、たっぷりありますよ。
+    en: You can learn more about building programs with functions in "Functions", another course with Pura and Moko. I have plenty more to tell you there.
   review:
-    ja: 呼び出し元から定義へ移動して、関数が実際に何をするか読めるんだね。うちの家族の呼び出し図も作れそう。
-    en: So I can go from the caller to the definition and read what the function really does. I bet I could make a graph of who calls whom in my family.
+    ja: たっぷりかあ……。とにかく、呼び出し元から定義に飛べば、中で何してるか読めるんだね。うちで誰が誰を呼ぶかの図も作れそう。
+    en: Plenty, huh... Anyway, I can go from the caller to the definition and read what it really does. I bet I could make a graph of who calls whom at home.

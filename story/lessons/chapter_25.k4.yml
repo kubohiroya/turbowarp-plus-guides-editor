@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: セリフの「星」を「宝石」に変えたい。でも変数名までは変えたくない。
+        text: "セリフの「星」を「宝石」に変えたいんだ。でも、変数名まで変わっちゃうのはやだな。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 変更したい「星」は、セリフの文字かな。変数の名前かな？
+        text: "大事な区別ですね。変更したい「星」は、セリフの文字でしょうか。それとも、変数の名前でしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: セリフの「星」だけを「宝石」に変えたい。変数名はそのままにしたい。
+        text: "セリフの「星」だけ「宝石」にする。変数名はそのまま。さわらない。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,21 +59,21 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
-          - "検索結果を確かめて、"
+          - "でしたら、ぴったりの機能があります。検索結果を確かめて、"
           - span: {text: "選んだ1か所", style: keyword}
           - "の文字列を"
           - span: {text: "置換", style: keyword}
-          - "できるよ。"
+          - "できますよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 置換する前に検索結果を読んで、直したい箇所だけを選ぼう。作品全体を一度に置き換える操作はないから、1か所ずつ確かめられるよ。
+        text: "置換する前に検索結果を読んで、直したい箇所だけを選んでください。作品全体を一度に置き換える操作はないので、1か所ずつ確かめられます。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 同じ言葉でも、セリフだけを選んで置換できるの？
+        text: "えー、一気にできないの？ でも、同じ言葉でもセリフだけ選んで置換できるなら、そのほうが助かるかも。できる？"
         waitFor: advance
     - goto: practice
   practice:
@@ -86,13 +86,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: 練習用コピーで「星」を含むセリフや変数名を探してみよう。
+        text: "できますよ。まず練習用コピーで、「星」を含むセリフや変数名を探してみましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: editor.editMenu
-        text: 「編集」→「検索と置換」で「星」を探して、置き換えたい結果を1つ選ぶよ。「置換後の文字列」に「宝石」と入れて、「選択箇所を置換」を押すんだ。
+        text: "「編集」→「検索と置換」で「星」を探し、置き換えたい結果を1つ選びます。「置換後の文字列」に「宝石」と入れて、「選択箇所を置換」を押してください。"
         figure:
           asset: result_chapter_25_entry
           alt: "「置換後の文字列」に「宝石」と入り、下の結果から1つが選ばれ、「選択箇所を置換」が赤い枠で囲まれている。"
@@ -101,7 +101,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 『星』を全部『ほし』にしたら……『星を集めよう』まで変わっちゃう？ 「星を集めよう」というセリフと「星の数」という変数名があるけど、今回選ぶのはどっちかな？
+        text: "『星』を全部『ほし』にしたら……『星を集めよう』まで変わっちゃう？ 「星を集めよう」ってセリフと「星の数」って変数名があるんだけど、今回選ぶのはどっち？"
         waitFor: advance
     - goto: more
   more:
@@ -114,13 +114,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 今回はセリフだよ。検索と置換は対象を確かめてから使って、変数の統合や名前の変更と使い分けよう。
+        text: "今回はセリフのほうです。検索と置換は対象を確かめてから使い、変数の統合や名前の変更とは使い分けてくださいね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 検索結果の種類と変更する箇所を確かめてから置換すればいいんだね。
+        text: "それがセリフなのか変数名なのか、どこを変えるのか、見てから置換だね。よし、宝石になった。飴みたいでおいしそう。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I'd like to use the part that lines up the stars and sends the signal with another key, too.
+        text: I want to use the part that lines up the stars and sends the signal with another key, too. I don't want to build it all again.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Do you also need the block for pressing the key, and the block that sets the position?
+        text: You can copy it instead. Do you also need the block for pressing the key, and the block that sets the position?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: No. Just the last two of the script at the top left.
+        text: Nah. Just the last two of the script at the top left.
         waitFor: advance
     - goto: feature
   feature:
@@ -122,7 +122,7 @@ scenes:
         styles:
           - moko
         anchor: how
-        text: I can copy different amounts from the same block? I want to try!
+        text: I can copy different amounts from the same block? Like slicing bread as thick as I want. Let me try!
         waitFor: advance
     - goto: practice
   practice:
@@ -159,7 +159,7 @@ scenes:
         anchor: prepare
         point:
           block: call
-        text: Look at the top left of "Layout practice". Right-click the red "line up stars" and choose "From Here Down" → "Copy". You don't need to paste.
+        text: Please look at the top left of "Layout practice". Right-click the red "line up stars" and choose "From Here Down" → "Copy". You do not need to paste.
         figure:
           asset: result_chapter_11_7_prepare
           alt: The red call and the yellow broadcast at the top left are boxed. Choose Copy in From Here Down.
@@ -172,7 +172,7 @@ scenes:
         anchor: entry
         point:
           block: call
-        text: You copied two blocks, the red one and the yellow one. From the same red block, now choose "Entire Script" → "Copy".
+        text: You copied two blocks, the red one and the yellow one. From the same red block, now please choose "Entire Script" → "Copy".
         figure:
           asset: result_chapter_11_7_entry
           alt: The same red block was right-clicked. Choose Copy in Entire Script.
@@ -185,7 +185,7 @@ scenes:
         anchor: try
         point:
           block: position
-        text: I got four, starting with the key! If I use "From Here Down" on the blue position block, will it be three?
+        text: I got four, starting with the key! So if I use "From Here Down" on the blue position block, will it be three?
         figure:
           asset: result_chapter_11_7_try
           alt: From the blue position block to the broadcast at the end. Choose Copy in From Here Down.
@@ -227,7 +227,7 @@ scenes:
         anchor: check
         point:
           block: position
-        text: That's right. Blue, red and yellow. From the same blue block, now copy the whole script, key and all.
+        text: That is right. Blue, red and yellow. From the same blue block, now please copy the whole script, including the key.
         figure:
           asset: result_chapter_11_7_check
           alt: The blue block was right-clicked. Choose Copy in Entire Script.
@@ -241,7 +241,7 @@ scenes:
         anchor: review
         point:
           block: key
-        text: Four again, from the top. If I only want the rest, it's "From Here Down". If I also want what starts it, it's "Entire Script"!
+        text: Four again, from the top. Just the rest? "From Here Down". Want what starts it, too? "Entire Script". Easy!
         figure:
           asset: result_chapter_11_7_review
           alt: Four blocks, from "when g key pressed" to the broadcast. The definition at the top right is a separate script.

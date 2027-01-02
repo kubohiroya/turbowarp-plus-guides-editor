@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: SB3の中を、ファイルごとに見られると便利そう。
+        text: "SB3の中って、どうなってるの？ ファイルごとにのぞけたら便利そう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: ブラウザーだけで作業する？ 手元の別のツールも使いたい？
+        text: "中身が気になるとは、うれしいですね。ブラウザーだけで作業しますか？ 手元の別のツールも使いたいですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: 別のツールも使いたい。どの保存先なら一緒に編集できるか確かめたい。
+        text: "別のツールも使いたい。どこに保存したら、両方で編集できるの？"
         waitFor: advance
     - goto: feature
   feature:
@@ -61,9 +61,9 @@ scenes:
         text:
           - "SB3の作品を"
           - span: {text: "フォルダで管理", style: keyword}
-          - "して、ファイルごとに編集したり、"
+          - "すると、ファイルごとに編集したり、"
           - span: {text: "Git", style: keyword}
-          - "を使ったりできるよ。"
+          - "を使ったりできますよ。"
         figure:
           asset: figure_chapter_43
           alt: "作品をプロジェクトフォルダで管理する：作品フォルダのファイル → ファイルごとに編集 → Gitで履歴管理"
@@ -72,12 +72,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: ここからのGit・GitHubの章では、作品フォルダとGitHub接続を使うよ。手元のフォルダを選ぶにはChromeかEdgeが必要なんだ。用意できないときは、手順を読んで流れをつかもうね。
+        text: "ここからのGit・GitHubの章では、作品フォルダとGitHub接続を使います。手元のフォルダを選ぶには、ChromeかEdgeが必要です。用意できないときは、手順を読んで流れをつかみましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 開いているSB3をフォルダ形式で保存するには？
+        text: "今開いてるSB3をフォルダにして保存するには、どうするの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -90,13 +90,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: 練習用のSB3を開いて、ブラウザー内と手元のフォルダのどちらを使うか考えよう。
+        text: "まず練習用のSB3を開いて、ブラウザー内と手元のフォルダのどちらを使うか考えてみてください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: editor.fileMenu
-        text: 新しく作るなら「ファイル」→「新しいプロジェクトを作成…」で、ブラウザー内か手元の作品フォルダを選ぶんだ。開いているSB3なら、左上の「プロジェクトフォルダ」ボタンから「フォルダを選んで保存…」を押そう。
+        text: "新しく作るなら「ファイル」→「新しいプロジェクトを作成…」で、ブラウザー内か手元の作品フォルダを選びます。開いているSB3なら、左上の「プロジェクトフォルダ」ボタンから「フォルダを選んで保存…」を押してください。"
         figure:
           asset: result_chapter_43_entry
           alt: "上は「新しいプロジェクトを作成」の作成先を選ぶ画面、下は左の「プロジェクトフォルダ」の「フォルダを選んで保存…」のボタン。"
@@ -105,7 +105,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: 一人で試す保存先と、別ツールでも編集する保存先を考えてみるね。
+        text: "一人で試すときの保存先と、別のツールでも編集するときの保存先。どっちがどっちか、考えてみるね。"
         waitFor: advance
     - goto: more
   more:
@@ -118,13 +118,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: 同じブラウザー内で試すなら、ブラウザー保存（作品をブラウザーの中にしまう方法）を選ぼう。手元のツールと使うなら、対応するフォルダを選んでね。
+        text: "同じブラウザー内で試すなら、ブラウザー保存（作品をブラウザーの中にしまう方法）を選んでください。手元のツールと使うなら、対応するフォルダを選びましょう。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 別の編集ツールとファイルを共有するなら、使える保存先を選ぶ必要があるんだね。作品の中身がファイルで丸見えなのは、ちょっと恥ずかしいけど。
+        text: "別のツールとファイルを共有するなら、そのツールも使える場所に保存しなきゃだめなんだね。作品の中身が丸見えなのは、ちょっと恥ずかしいけど。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

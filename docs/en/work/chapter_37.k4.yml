@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I want to make big changes for practice. But I want to keep my original Star Collecting.
+        text: I want to make really big changes for practice. But I want to keep my original Star Collecting, too. Am I asking too much?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Do you want to update this project? Or keep it, and save your experiment separately?
+        text: Not at all. That is a sensible wish. Would you like to update this project? Or keep it, and save your experiment separately?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: I want to keep the original Star Collecting, and save my experiment in another file.
+        text: The original Star Collecting stays. My experiment goes in another file. That's what I want!
         waitFor: advance
     - goto: feature
   feature:
@@ -111,7 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "You can choose between "
+          - "Then I will show you how to choose. You can choose between "
           - span:
               text: saving to the current place
               style: keyword
@@ -130,13 +130,13 @@ scenes:
           - pura
         anchor: example
         point: editor.projectTitle
-        text: If you have changes you haven't saved, a "*" appears after the project name in the menu bar and after the tab names. It goes away when you save, so it tells you whether you did. The save shortcut (Ctrl+S, or ⌘S on a Mac) saves either the whole project or just the file in the tab you're on, depending on the panel at the left. Look next to the menu item to see which.
+        text: If you have changes you have not saved, a "*" appears after the project name in the menu bar and after the tab names. It goes away when you save, so it tells you whether you did. The save shortcut (Ctrl+S, or ⌘S on a Mac) saves either the whole project or just the file in the tab you are on, depending on the panel at the left. Please look next to the menu item to see which.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: How do I save a copy for my experiment and keep the original project?
+        text: So a "*" means I haven't saved yet. Then how do I save a copy for my experiment and keep the original?
         waitFor: advance
     - goto: practice
   practice:
@@ -172,14 +172,14 @@ scenes:
           - pura
         anchor: prepare
         point: editor.fileMenu
-        text: Before you open the File menu, check which project you're editing and where it's saved.
+        text: Before you open the File menu, please check which project you are editing and where it is saved.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: editor.fileMenu
-        text: To keep the original version, start with "Save a Copy of the Project…". It doesn't overwrite the original. To work in the copy, choose "Open the saved copy" after you save. If you downloaded an SB3, drag that file into Plus Editor.
+        text: To keep the original version, please start with "Save a Copy of the Project…". It does not overwrite the original. To work in the copy, choose "Open the saved copy" after you save. If you downloaded an SB3, please drag that file into Plus Editor.
         figure:
           asset: result_chapter_37_entry
           alt: At the top, "Save a Copy of the Project…" in the File menu. Below it, the window for the name and the place to save, with the name "Star Collecting experiment".
@@ -189,7 +189,7 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: I'll look for the command that keeps my experiment in another file. When I've seen the menu, I'll close it and come back to the lesson.
+        text: Which command keeps my experiment in another file? I'll go and look. Then I'll close the menu and come back to the lesson.
         waitFor: advance
     - goto: more
   more:
@@ -224,14 +224,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: When you save a copy, check the place and the name so you can tell it from the original. Changing the project title (the name people see) and renaming where it's saved are separate steps. In the browser, you can rename a project folder, but not the folder on your computer that you chose. In Desktop (the editor you install on your computer), save your changes before you rename. On GitHub (a service for keeping and sharing projects online), you rename it yourself on its settings page. See the feature guide on saving for details.
+        text: When you save a copy, please check the place and the name so you can tell it from the original. Changing the project title (the name people see) and renaming where it is saved are separate steps. In the browser, you can rename a project folder, but not the folder on your computer that you chose. In Desktop (the editor you install on your computer), save your changes before you rename. On GitHub (a service for keeping and sharing projects online), you rename it yourself on its settings page. Please see the feature guide on saving for details.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: "\"Keep editing the original\" means I edit the original, and \"Open the saved copy\" means I edit the experiment. If I practice in the copy and mess up, the real one is safe. It's like a stunt double."
+        text: "\"Keep editing the original\" means I'm in the original, and \"Open the saved copy\" means I'm in the experiment. If I mess up in the copy, the real one's safe. It's like a stunt double!"
         waitFor: advance
 bubbleStyles:
   pura:

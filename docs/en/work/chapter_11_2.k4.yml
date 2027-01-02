@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I pulled the middle of a long script, and only the bottom part came off!
+        text: I pulled the middle of a long script, and only the bottom part broke off!
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Do you want to move it together with the script next to it, without going back up to the top block?
+        text: That must have been a surprise. Do you want to move it together with the script next to it, without going back up to the top block?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. And I want to keep the same space between the two.
+        text: Yeah. Going back up to the top is a pain. And I want to keep the same space between the two.
         waitFor: advance
     - goto: feature
   feature:
@@ -135,7 +135,7 @@ scenes:
         styles:
           - moko
         anchor: how
-        text: So I can tell whose hat it is, even when everything is small. Which one shall we move?
+        text: So even when everything's tiny, the hat tells me whose it is. Which one do we move?
         waitFor: advance
     - goto: practice
   practice:
@@ -171,7 +171,7 @@ scenes:
           - pura
         anchor: prepare
         point: code.zoom
-        text: Click the stage to go one line further. Then, in "Layout practice", show the top of the top-left script at full size.
+        text: Please click the stage to go one line further. Then, in "Layout practice", show the top of the top-left script at full size.
         figure:
           asset: result_chapter_11_2_prepare
           alt: Above, the code is small. Below, the pointer is over the blue block. Only the yellow hat is at full size, and the blocks under it stay the same size.
@@ -184,7 +184,7 @@ scenes:
         anchor: entry
         point:
           block: position
-        text: Only the top got bigger. Now select the bottom-left script, grab the blue block at the top left, and move the two together.
+        text: Only the top got bigger. Now please select the bottom-left script, grab the blue block at the top left, and move the two together.
         figure:
           asset: result_chapter_11_2_entry
           alt: The bottom left has a blue outline. Hold Shift and drag from the blue block outlined in red.
@@ -198,7 +198,7 @@ scenes:
         anchor: try
         point:
           block: key
-        text: The top-left one wasn't selected yet, but it moved together with the bottom left. And the block in the middle didn't come off.
+        text: I hadn't selected the top left yet, but it moved together with the bottom left! And nothing broke off in the middle.
         figure:
           asset: result_chapter_11_2_try
           alt: The two on the left moved with the same space between them, and the block in the middle of the top left is still connected.
@@ -238,7 +238,7 @@ scenes:
           - pura
         anchor: check
         point: editor.editMenu
-        text: Put the two back with "Edit" → "Undo". Then select the two at the bottom, and copy them to "Partner" in the list on the left.
+        text: Please put the two back with "Edit" → "Undo". Then select the two at the bottom, and copy them to "Partner" in the list on the left.
         figure:
           asset: result_chapter_11_2_check
           alt: Only the two at the bottom have a blue outline. The place to copy to, in the list on the left, is marked in red.
@@ -255,7 +255,7 @@ scenes:
           - moko
         anchor: review
         point: sprite.list
-        text: '"Partner" has two more scripts! "Layout practice" still has its four. After looking at the copies, I can come back with the "Run view" tab.'
+        text: "\"Partner\" has two more scripts! \"Layout practice\" still has its four. After a look at the copies, I'll come back with the \"Run view\" tab."
         figure:
           asset: result_chapter_11_2_review
           alt: '"when I start as a clone" and "when I receive stars ready" are lined up in the sprite they were copied to.'

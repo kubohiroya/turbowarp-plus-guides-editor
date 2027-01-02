@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: スクリプト（つながったブロックのかたまり）が四つ。左の二つだけ選びたいな。
+        text: "スクリプト（つながったブロックのかたまり）が四つ。左の二つだけ選びたいな。一個ずつは、ちょっとめんどくさい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 一つずつ選ぶのと、四角でまとめて選ぶのを試してみようか？
+        text: "それでは、一つずつ選ぶ方法と、四角でまとめて選ぶ方法の両方を試してみましょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: うん。うっかり選びすぎたときの戻し方も知りたい！
+        text: "うん。ぼく、ぜったい選びすぎるから、戻し方も教えて！"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,10 +59,10 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
-          - {span: {text: "Ctrl＋クリック", style: keyword}}
+          - span: {text: "Ctrl＋クリック", style: keyword}
           - "で一つずつ、"
-          - {span: {text: "Shift＋ドラッグ", style: keyword}}
-          - "でまとめて選べるよ。"
+          - span: {text: "Shift＋ドラッグ", style: keyword}
+          - "でまとめて選べます。"
         figure:
           asset: figure_chapter_11
           alt: "二つを選び、一方だけを範囲で外してから、背景をクリックして青い輪郭をすべて消す。"
@@ -71,12 +71,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: MacではCtrlの代わりに⌘を使おう。選んだものには青い輪郭が付くよ。同じ操作でもう一度クリックすると外れるよ。
+        text: "MacではCtrlの代わりに⌘を使ってください。選んだものには青い輪郭が付きます。同じ操作でもう一度クリックすると外れますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 青い線を消したいときは、消しゴムの出番？
+        text: "青い線を消したいときは、消しゴムの出番？"
         waitFor: advance
     - goto: practice
   practice:
@@ -90,7 +90,7 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: {block: key}
-        text: 消しゴムはいらないよ。「配置練習」を開こう。ステージをクリックして会話を進めてね。「やってみよう」が出たら、まず左上を選んでね。
+        text: "画面が傷むので、消しゴムはしまってくださいね。「配置練習」を開き、ステージをクリックして会話を進めましょう。「やってみよう」が出たら、まず左上を選んでください。"
         figure:
           asset: result_chapter_11_prepare
           alt: "四つとも青い輪郭はない。最初に押す左上の先頭を赤枠で示す。"
@@ -104,7 +104,7 @@ scenes:
         styles: [pura]
         anchor: entry
         point: code.workspace
-        text: 自由配置は、スクリプトを好きな位置に置ける画面だよ。右下だけ外して、もう一度選べたね。次はキーを離して、コードの背景を一度クリックしよう。
+        text: "自由配置は、スクリプトを好きな位置に置ける画面です。右下だけ外して、もう一度選べましたね。次はキーを離して、コードの背景を一度クリックしてください。"
         figure:
           asset: result_chapter_11_entry
           alt: "左上と右下だけが青く縁取られ、間には空白がある。"
@@ -115,7 +115,7 @@ scenes:
         styles: [moko]
         anchor: try
         point: code.workspace
-        text: 今度はShiftを押して、左の二つに四角が重なるように空白からドラッグするよ。
+        text: "今度はShiftを押して、空白からドラッグ。左の二つに四角が重なるように……えいっ。"
         figure:
           asset: result_chapter_11_try
           alt: "青い輪郭が消えた画面。次に囲む左上と左下の先頭を赤枠で示す。"
@@ -134,7 +134,7 @@ scenes:
         styles: [pura]
         anchor: check
         point: {block: cloned}
-        text: 二本のうち左下だけを外そう。次はEscで残りを解除して、右下の一本だけを選んでみよう。
+        text: "お見事です。その二本のうち、左下だけを外してください。次はEscで残りを解除して、右下の一本だけを選んでみましょう。"
         figure:
           asset: result_chapter_11_check
           alt: "左の二本が選ばれ、右の二本は選ばれていない。次は左下だけを外す。"
@@ -148,7 +148,7 @@ scenes:
         styles: [moko]
         anchor: review
         point: {block: receiver}
-        text: 青い輪郭が右下だけに付いたね。一本だけ外すときはもう一度クリック、全部外すときはEscだ！
+        text: "青い輪郭、右下だけになった！ 一本だけ外すならもう一度クリック、全部やめるならEsc。消しゴムいらないじゃん。"
         figure:
           asset: result_chapter_11_review
           alt: "左の二本の輪郭は消え、右下の「星の準備を受け取ったとき」だけが青い。"

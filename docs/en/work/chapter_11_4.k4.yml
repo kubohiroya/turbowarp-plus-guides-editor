@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I want to gather the code that lines up the stars, but which scripts belong together?
+        text: I want to gather the code that lines up the stars, but which scripts belong together? I can't tell by looking.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Let's gather the function that the top left calls and the script that receives its signal.
+        text: Then shall we gather the function that the top left calls and the script that receives its signal?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. And I want to leave the ones that have nothing to do with it.
+        text: Yeah. And leave alone the ones that have nothing to do with it.
         waitFor: advance
     - goto: feature
   feature:
@@ -129,13 +129,13 @@ scenes:
         styles:
           - pura
         anchor: example
-        text: You can only add scripts in the current sprite to the selection. And unlike a jump, selecting doesn't move your view.
+        text: You can only add scripts in the current sprite to the selection. By the way, unlike a jump, selecting does not move your view.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: If I add friends to the group, does the first one stay selected?
+        text: If I add friends, does the first one stay selected?
         waitFor: advance
     - goto: practice
   practice:
@@ -172,7 +172,7 @@ scenes:
         anchor: prepare
         point:
           block: key
-        text: Click the stage to go one line further. Then select only the top-left script in "Layout practice".
+        text: Let us check. Please click the stage to go one line further. Then select only the top-left script in "Layout practice".
         figure:
           asset: result_chapter_11_4_prepare
           alt: The g key script is at the top and the h key script is below. The g key, the first one to select, is marked in red.
@@ -185,7 +185,7 @@ scenes:
         anchor: entry
         point:
           block: call
-        text: Release the key and right-click the top left. From "Function calls", add the definition of "line up stars" to the selection.
+        text: Please release the key and right-click the top left. From "Function calls", add the definition of "line up stars" to the selection.
         figure:
           asset: result_chapter_11_4_entry
           alt: With the g key script selected at the top left, right-clicking shows "line up stars" to the right of "Function calls".
@@ -198,7 +198,7 @@ scenes:
         anchor: try
         point:
           block: send
-        text: I right-click the top left once more. At the end of "Message sends", I add all the scripts that receive the message.
+        text: The first one's still selected! I right-click the top left once more, and at the end of "Message sends" I add all the scripts that receive the message.
         figure:
           asset: result_chapter_11_4_try
           alt: The caller at the top left and the definition at the top right are selected. Next, add the receiver from the sending block at the top left.
@@ -240,7 +240,7 @@ scenes:
         anchor: check
         point:
           block: def
-        text: The g key at the top left and the h key at the bottom left both call the same function and send the same message. See how selecting one by one differs from selecting them all.
+        text: The g key at the top left and the h key at the bottom left both call the same function and send the same message. Please see how selecting one by one differs from selecting them all.
         figure:
           asset: result_chapter_11_4_check
           alt: The two at the top and the receiver on the right have a blue outline. The h key at the bottom left does not.
@@ -261,7 +261,7 @@ scenes:
         anchor: review
         point:
           block: second
-        text: When I pick one, there's one blue outline. When I choose "all", both the g key and the h key get one!
+        text: When I pick one, there's one blue outline. With "all", both the g key and the h key get one! It's like ordering everything on the menu.
         figure:
           asset: result_chapter_11_4_review
           alt: The senders, the g key and the h key, have a blue outline. The receiving script and the definition do not.

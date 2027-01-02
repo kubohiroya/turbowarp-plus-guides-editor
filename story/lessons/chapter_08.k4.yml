@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: よく使うカテゴリが奥にあるし、小窓も狭いよ。
+        text: "よく使うカテゴリほど奥にあるし、小窓も狭い。毎回スクロールするの、めんどくさいよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: ブロック自体を変えたいのかな。それとも道具の並び方を変えたいのかな？
+        text: "毎回だと手間ですよね。変えたいのは、ブロックそのものでしょうか。それとも道具の並び方でしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: よく使うブロックを取り出しやすいように、パレットの並びを変えたい。
+        text: "並び方！ よく使うブロックがすぐ取れるように、パレットを並べ替えたい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -62,17 +62,17 @@ scenes:
           - span: {text: "ブロックパレット", style: keyword}
           - "の大きさと、"
           - span: {text: "カテゴリ", style: keyword}
-          - "の順序を調整できるよ。"
+          - "の順序を調整できます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: example
-        text: 機能拡張（ペンや音楽など、あとから追加できるブロックのまとまり）には、中がさらにグループに分かれているものがあるよ。グループのピンを押すと、その中身をパレットに広げたままにできるんだ。パレットを別ウィンドウに出せる配置もあるよ。
+        text: "機能拡張（ペンや音楽など、あとから追加できるブロックのまとまり）には、中がさらにグループに分かれているものがあります。グループのピンを押すと、その中身をパレットに広げたままにできます。パレットを別ウィンドウに出せる配置もありますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: パレットの幅とカテゴリの順序は、どうやって変えるの？
+        text: "お菓子の棚をいちばん手前にする感じだね。パレットの幅とカテゴリの順序は、どうやって変えるの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -86,18 +86,18 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: palette.categories
-        text: コード画面で、よく使うカテゴリを一つ選んで開こう。
+        text: "まずコード画面で、よく使うカテゴリを一つ選んで開いてください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: palette.categories
-        text: カテゴリを長押しして並べ替えよう。小窓は右下をドラッグすると広がるよ。
+        text: "カテゴリを長押しすると並べ替えられます。小窓は、右下をドラッグすると広がりますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: try
-        text: よく使うカテゴリを1つ開いて、小窓を横に広げてブロックの見え方を比べてみるね。広げすぎて、画面じゅう小窓にならないように気をつけよう。
+        text: "よく使うカテゴリを1つ開いて、小窓を横にびよーん。ブロックの見え方が変わるか比べるね。やりすぎると、画面じゅう小窓になっちゃう。"
         figure:
           asset: result_chapter_08_try
           alt: "「制御」の小窓が横にも縦にも広がり、右下の角が赤い枠で囲まれている。"
@@ -114,13 +114,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: カテゴリの順序は、作品を保存すると作品に残るよ。小窓の大きさはブラウザーに保存される。表示の整理とブロック自体の変更は区別しよう。
+        text: "カテゴリの順序は、作品を保存すると作品に残ります。小窓の大きさはブラウザーに保存されます。表示の整理とブロック自体の変更は別のものなので、区別してくださいね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: カテゴリの順序は作品に、パレットの大きさはブラウザーに記録されるんだね。
+        text: "へえ、残る場所が違うんだ。カテゴリの順序は作品に、パレットの大きさはブラウザーに。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

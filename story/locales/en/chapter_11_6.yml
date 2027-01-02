@@ -1,49 +1,49 @@
 # 「矢印の表示を切り替える」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 strings:
-- ja: 矢印の表示を切り替える
-  en: Choose which arrows to show
-- ja: 関数とメッセージの矢印を別々に隠し、再び表示できます。
-  en: Hide the arrows for functions and for messages separately, and show them again.
-- ja: 矢印の表示を切り替えるの動画
-  en: 'Video: choose which arrows to show'
-- ja: 関数の線を隠す
-  en: Hide the function line
-- ja: 空白を右クリック →「矢印の表示」→「関数の呼び出し」。チェックを外そう。すでに外れていたら付けてから外してね。
-  en: Right-click an empty spot → "Show arrows" → "Function calls", and uncheck it. If it's unchecked already, check it and then uncheck it.
-- ja: 関数の線を戻す
-  en: Show the function line
-- ja: 空白を右クリック →「矢印の表示」→「関数の呼び出し」にチェックを付けよう。
-  en: Right-click an empty spot → "Show arrows" → "Function calls", and check it.
-- ja: 合図の線を隠す
-  en: Hide the signal line
-- ja: 空白を右クリック →「矢印の表示」→「メッセージの送受信」。チェックを外そう。外れていたら付けてから外してね。
-  en: Right-click an empty spot → "Show arrows" → "Message sends and receivers", and uncheck it. If it's unchecked already, check it and then uncheck it.
-- ja: 合図の線を戻す
-  en: Show the signal line
-- ja: 空白を右クリック →「矢印の表示」→「メッセージの送受信」にチェックを付けよう。
-  en: Right-click an empty spot → "Show arrows" → "Message sends and receivers", and check it.
+  - ja: 矢印の表示を切り替える
+    en: Choose which arrows to show
+  - ja: 関数とメッセージの矢印を別々に隠し、再び表示できます。
+    en: Hide the arrows for functions and for messages separately, and show them again.
+  - ja: 矢印の表示を切り替えるの動画
+    en: 'Video: choose which arrows to show'
+  - ja: 関数の線を隠す
+    en: Hide the function line
+  - ja: 空白を右クリック →「矢印の表示」→「関数の呼び出し」。チェックを外そう。すでに外れていたら付けてから外してね。
+    en: Right-click an empty spot → "Show arrows" → "Function calls", and uncheck it. If it's unchecked already, check it and then uncheck it.
+  - ja: 関数の線を戻す
+    en: Show the function line
+  - ja: 空白を右クリック →「矢印の表示」→「関数の呼び出し」にチェックを付けよう。
+    en: Right-click an empty spot → "Show arrows" → "Function calls", and check it.
+  - ja: 合図の線を隠す
+    en: Hide the signal line
+  - ja: 空白を右クリック →「矢印の表示」→「メッセージの送受信」。チェックを外そう。外れていたら付けてから外してね。
+    en: Right-click an empty spot → "Show arrows" → "Message sends and receivers", and uncheck it. If it's unchecked already, check it and then uncheck it.
+  - ja: 合図の線を戻す
+    en: Show the signal line
+  - ja: 空白を右クリック →「矢印の表示」→「メッセージの送受信」にチェックを付けよう。
+    en: Right-click an empty spot → "Show arrows" → "Message sends and receivers", and check it.
 lines:
   want:
-    ja: 矢印が交差して、星を消す合図がどこに届くのか見失っちゃう。
-    en: The arrows cross, and I lose track of where the signal that clears the stars goes.
+    ja: 矢印がスパゲッティみたいに交差してる。星を消す合図、どこに届くのか見失っちゃった。
+    en: The arrows cross like spaghetti. I've lost track of where the signal that clears the stars goes.
   clarify:
-    ja: 合図の線だけ残して、関数の線をちょっと隠してみる？
-    en: Shall we keep only the signal line, and hide the function line for a moment?
+    ja: 確かに絡まっていますね。合図の線だけ残して、関数の線を少し隠してみましょうか？
+    en: They are rather tangled. Shall we keep only the signal line, and hide the function line for a moment?
   answer:
-    ja: うん。でも、線を消したら星を並べる関数も動かなくなるの？
-    en: Yes. But if I hide the line, does the function that lines up the stars stop working, too?
+    ja: うん。あ、でも待って。線を消したら、星を並べる関数も動かなくなるの？
+    en: Yeah. Oh, wait. If I hide the line, does the function that lines up the stars stop working, too?
   capability:
-    ja: 「矢印の表示」で変わるのは線の見え方だけ。ブロックはそのまま動くよ。
-    en: '"Show arrows" only changes which lines you see. The blocks work just as before.'
+    ja: ご心配なく。「矢印の表示」で変わるのは線の見え方だけです。ブロックはそのまま動きます。
+    en: Please do not worry. "Show arrows" only changes which lines you see. The blocks work just as before.
   example:
-    ja: 関数の呼び出し、メッセージの送受信、拡張ブロックの参照。チェックの付いた種類だけが見えるんだ。
-    en: Function calls, message sends and receivers, extension block references. You see only the kinds that are checked.
+    ja: 種類は、関数の呼び出し、メッセージの送受信、拡張ブロックの参照です。チェックの付いた種類だけが見えますよ。
+    en: The kinds are function calls, message sends and receivers, and extension block references. You see only the kinds that are checked.
   how:
-    ja: ブロックの上で右クリックするのかな？
-    en: Do I right-click on a block for that?
+    ja: じゃあ、ブロックの上で右クリックすればいいの？
+    en: So do I right-click on a block?
   prepare:
-    ja: 「配置練習」のコードの空白を右クリックしよう。「矢印の表示」で「関数の呼び出し」のチェックを外してね。
-    en: Right-click an empty part of the code in "Layout practice". In "Show arrows", uncheck "Function calls".
+    ja: ブロックではなく、「配置練習」のコードの空白を右クリックしてください。「矢印の表示」で「関数の呼び出し」のチェックを外しましょう。
+    en: Not on a block. Please right-click an empty part of the code in "Layout practice". In "Show arrows", uncheck "Function calls".
     figure:
       alt:
         ja: コードの空白を右クリック。矢印の表示の中で関数の呼び出しにチェックが付いている。
@@ -52,8 +52,8 @@ lines:
         ja: 表示中の種類を確認
         en: Check which kinds are showing
   entry:
-    ja: 合図の行き先が右下だと分かるね。同じメニューでもう一度「関数の呼び出し」を選んで線を戻そう。
-    en: Now you can see that the signal goes to the bottom right. Choose "Function calls" in the same menu once more to bring the line back.
+    ja: 合図の行き先が右下だと分かりますね。同じメニューでもう一度「関数の呼び出し」を選んで、線を戻してください。
+    en: Now you can see that the signal goes to the bottom right. Please choose "Function calls" in the same menu once more to bring the line back.
     figure:
       alt:
         ja: 左上の送信から右下の受信へ向かう線が残る。
@@ -62,8 +62,8 @@ lines:
         ja: 関数の線を隠した後
         en: After hiding the function line
   try:
-    ja: 今度は関数の行き先だけを見たいな。「メッセージの送受信」のチェックを外すよ。
-    en: This time I want to see only where the function goes. I'll uncheck "Message sends and receivers".
+    ja: 見えた！ じゃあ次は関数の行き先だけ。「メッセージの送受信」のチェックを外すね。
+    en: Found it! Now just where the function goes. I'll uncheck "Message sends and receivers".
     figure:
       alt:
         ja: 矢印の表示でメッセージの送受信を選ぶ。
@@ -72,8 +72,8 @@ lines:
         ja: 関数の線を戻し、次は合図の線へ
         en: With the function line back, on to the signal line
   check:
-    ja: 赤いブロックから右上の定義までたどれたね。「メッセージの送受信」にもチェックを戻そう。
-    en: You could follow it from the red block to the definition at the top right. Check "Message sends and receivers" again, too.
+    ja: 赤いブロックから右上の定義までたどれましたね。「メッセージの送受信」にもチェックを戻しておきましょう。
+    en: You could follow it from the red block to the definition at the top right. Please check "Message sends and receivers" again, too.
     figure:
       alt:
         ja: 赤い呼び出しから右上の定義への線が残る。
@@ -82,8 +82,8 @@ lines:
         ja: 合図の線を隠した後
         en: After hiding the signal line
   review:
-    ja: 両方の線が戻った！　線が重なったら、追いかけたい種類だけに絞ればいいね。
-    en: Both lines are back! When lines overlap, I show only the kind I want to follow.
+    ja: 両方の線が戻った！ 絡まったら、追いかけたい種類だけ残す。スパゲッティは一本ずつだね。
+    en: Both lines are back! When they tangle, I show only the kind I want to follow. One noodle at a time.
     figure:
       alt:
         ja: 呼び出しから定義へ、送信から受信へ。二本とも見える。

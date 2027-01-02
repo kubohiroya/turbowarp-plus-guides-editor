@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: Scratchとは画面の配置が違うね。スプライトや設定はどこにあるの？
+        text: "あれ、Scratchと画面の配置が違う。スプライトとか設定はどこ？ 冷蔵庫の場所が変わった台所みたい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 今探しているのは、作品のコードを変える場所かな。画面の表示設定かな？
+        text: "戸惑いますよね。今お探しなのは、作品のコードを変える場所でしょうか。それとも画面の表示設定でしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: まずコードの場所を知りたい。言語やテーマの入口も区別したいな。
+        text: "まずコードの場所。あと、言語とテーマはどこから変えるのかも知りたいな。"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,14 +59,13 @@ scenes:
         styles: [pura]
         anchor: capability
         text:
-          - "画面のパネルの並べ方（画面配置）には、Plus標準配置と、Scratchに近いScratch配置があるよ。"
-          - "Plus標準配置では、上に"
+          - "画面のパネルの並べ方（画面配置）には、Plus標準配置と、Scratchに近いScratch配置があります。Plus標準配置では、上に"
           - span: {text: "メニューと検索欄", style: keyword}
           - "、左に"
           - span: {text: "スプライト一覧", style: keyword}
           - "（作品のスプライトとステージが並ぶ一覧）、中央に"
           - span: {text: "編集パネル", style: keyword}
-          - "があるよ。画面構成図は機能ガイドでも確認できるよ。"
+          - "があります。画面構成図は機能ガイドでも確認できますよ。"
         figure:
           asset: figure_chapter_03
           alt: "Plus標準配置の画面構成。ロゴ、メニュー、検索欄、スプライト一覧、編集タブ、ブロックパレット、編集パネル、実行画面ボタン。"
@@ -76,12 +75,12 @@ scenes:
         styles: [pura]
         anchor: example
         point: editor.logo
-        text: 左上のロゴから言語・テーマ・動作設定を開けるよ。中央の編集パネルはコードや絵、音を編集する場所。右上の「実行画面を開く」から、作品を動かして表示する実行画面も開けるよ。
+        text: "左上のロゴから言語・テーマ・動作設定を開けます。中央の編集パネルはコードや絵、音を編集する場所です。右上の「実行画面を開く」から、作品を動かして表示する実行画面も開けますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: まずどの場所から確かめればいい？
+        text: "いっぺんに言われると、おなかいっぱい。まずどこから見ればいい？"
         waitFor: advance
     - goto: practice
   practice:
@@ -94,19 +93,19 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
-        text: まずPlus標準配置を見よう。機能ガイドや会話ガイドの画面構成図と、今使っているエディターを見比べてね。
+        text: "まずPlus標準配置を見ましょう。機能ガイドや会話ガイドの画面構成図と、今使っているエディターを見比べてくださいね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: entry
         point: sprite.list
-        text: 上段の「ファイル」「編集」と検索欄を探そう。次に左の一覧から「関数練習」を選び、中央のタブに名前が表示されるか確かめてね。
+        text: "上段の「ファイル」「編集」と検索欄を探してください。次に左の一覧から「関数練習」を選び、中央のタブに名前が表示されるか確かめましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: try
         point: editor.logo
-        text: 左上のロゴから設定を見てみるね。閉じたら「関数練習」を選んで、中央のタブと右上の実行画面ボタンも探してみよう。
+        text: "左上のロゴから設定をのぞいてみるね。閉じたら「関数練習」を選んで、中央のタブと右上の実行画面ボタンも探す。"
         figure:
           asset: result_chapter_03_try
           alt: "左上のロゴから出たメニューで「表示設定」が開き、右に「言語」「ダークモードに切り替える」「ブロックの色」「アクセント」が並ぶ。"
@@ -123,13 +122,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: check
-        text: Plus標準配置とScratch配置では操作の場所が違うよ。この単元ではPlus標準配置を使って説明しているんだ。
+        text: "念のため、Plus標準配置とScratch配置では操作の場所が違います。この単元ではPlus標準配置を使って説明しています。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: review
-        text: 上のメニューは作品や設定の操作、左の一覧は編集するスプライトやステージの選択、中央のタブは選んだ対象の編集に使うんだね。……ぼくの机よりずっと片づいてる。
+        text: "上のメニューは作品とか設定、左の一覧はどのスプライトやステージを触るか選ぶとこ、中央のタブで選んだやつを編集。……ぼくの机よりずっと片づいてる。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

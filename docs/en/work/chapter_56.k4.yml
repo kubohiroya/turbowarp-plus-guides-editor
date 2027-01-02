@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: There must be features I don't know yet. How do I find the ones that suit me?
+        text: I bet there are features I don't know yet. But I don't want to read about all of them. How do I find the ones that suit me?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: What do you want to improve in your next project? How fast you make it? How you check that it works?
+        text: I enjoy every one of them, but... let us narrow it down. What would you like to improve in your next project? How fast you make it? How you check that it works?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: First I want to choose one feature that helps me check things, and try it in my own project.
+        text: Checking that it works! I want to choose just one feature that makes it easier, and try it in my own project.
         waitFor: advance
     - goto: feature
   feature:
@@ -131,7 +131,7 @@ scenes:
         styles:
           - moko
         anchor: how
-        text: How do I find features that help with checking, by name or by what they do?
+        text: So it's like three different dessert shelves. How do I find features that help with checking, by name or by what they do?
         waitFor: advance
     - goto: practice
   practice:
@@ -167,14 +167,14 @@ scenes:
           - pura
         anchor: prepare
         point: tutorial.references
-        text: Think of one thing that gave you trouble and that you want to fix in your next project. Then open the feature directory or the addon settings.
+        text: Please think of one thing that gave you trouble and that you want to fix in your next project. Then open the feature directory or the addon settings.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: editor.logo
-        text: Open the "TurboWarp Plus" menu from the logo at the top left. In "Addons", search by name or by what you want to do, and read the description and the settings.
+        text: Please open the "TurboWarp Plus" menu from the logo at the top left. In "Addons", search by name or by what you want to do, and read the description and the settings.
         figure:
           asset: result_chapter_56_entry
           alt: '"Search" is typed in the search box of the addons screen, and the addons that match are listed.'
@@ -184,7 +184,7 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: From the "Feature directory and availability" page of the feature guide, I'll choose just one feature to try in my next project.
+        text: I'll look at the "Feature directory and availability" page of the feature guide, too. Just one feature to try in my next project. Which one?
         waitFor: advance
     - goto: more
   more:
@@ -219,14 +219,14 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: Take one thing you tried in Star Collecting back to your own project. You can always come back here from the contents.
+        text: Please take one thing you tried in Star Collecting back to your own project, too. You can always come back here from the contents.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: Built-in features, addons and extensions are opened in different places and need different things. I'll choose what suits my purpose. That's all 76 units! I'll probably forget half of it by tomorrow... but there's a directory, so I'm fine.
+        text: Built-in features, addons and extensions are opened in different places and need different things, so I just choose by purpose. That's all 76 units! I'll probably forget half of it by tomorrow... but there's a directory, so I'm fine.
         waitFor: advance
 bubbleStyles:
   pura:

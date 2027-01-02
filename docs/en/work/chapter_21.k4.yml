@@ -69,13 +69,13 @@ scenes:
         styles:
           - pura
         anchor: clarify
-        text: So you want to look separately at the Stage's variables and at the values that clones have (copies of a sprite made while the project runs)?
+        text: You noticed something important. So you want to look separately at the Stage's variables and at the values that clones have (copies of a sprite made while the project runs)?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to be sure who each value belongs to.
+        text: Yeah. I want to be clear about whose value it is. Just like with pudding, that matters.
         waitFor: advance
     - goto: feature
   feature:
@@ -111,7 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "For what you've selected, you can check "
+          - "For what you have selected, you can check "
           - span:
               text: which sprite or the Stage a value belongs to
               style: keyword
@@ -171,14 +171,14 @@ scenes:
           - pura
         anchor: prepare
         point: sprite.list
-        text: Open the sprite list, so that you can choose "Function practice" and the Stage.
+        text: First, please open the sprite list, so that you can choose "Function practice" and the Stage.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: entry
         point: panel.variables
-        text: On a sprite or on the Stage, open "Properties" on the left edge of the editor panel. You can check properties such as position and direction, and the variables and lists that belong there.
+        text: On a sprite or on the Stage, please open "Properties" on the left edge of the editor panel. You can check properties such as position and direction, and the variables and lists that belong there.
         figure:
           asset: result_chapter_21_entry
           alt: Above, "Sprite Variables and Constants" of "Function practice" lists "score" and "time left". Below, "Global Variables and Constants" of the Stage has nothing in it yet.
@@ -188,19 +188,19 @@ scenes:
         styles:
           - moko
         anchor: try
-        text: I'll open the variables of "Function practice" and the global variables of the Stage, and compare who they belong to and their values. When there aren't any, the list is just empty. My score is still 0... oh, I haven't caught a single star yet.
+        text: I open the variables of "Function practice" and the global variables of the Stage, and compare whose they are and their values. When there aren't any, the list is just empty. My score is still 0... oh, I haven't caught a single star yet.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: table-open
-        text: Next, let's edit a list as a table. In "Properties" of "Function practice", press "Add a new sprite variable", choose "List" and name it "shopping". Tick the box to the left of the name, and the list appears in the variable list. On its row, press the table icon (Edit in a tab).
+        text: Next, let us edit a list as a table. In "Properties" of "Function practice", press "Add a new sprite variable", choose "List" and name it "shopping". Tick the box to the left of the name, and the list appears in the variable list. On its row, please press the table icon (Edit in a tab).
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: table-edit
-        text: I press "Add row", click the cell, type "apple" and press Enter. One more row, "milk". Now the list has two items, in order!
+        text: I press "Add row", click the cell, type "apple" and press Enter. One more row, "milk". Two items in the list, in order!
         figure:
           asset: result_chapter_21_table_edit
           alt: In the tab on the right, a table shows the list "shopping" with "apple" first and "milk" second. The "Add row" button is outlined in red.
@@ -239,20 +239,20 @@ scenes:
         styles:
           - pura
         anchor: check
-        text: A sprite variable and a global variable can't have the same name. Don't go by the name alone. Check where the variable belongs, and its value.
+        text: A sprite variable and a global variable cannot have the same name. To be safe, please do not go by the name alone. Check where the variable belongs, and its value.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: table-choice
-        text: If only certain values may go into a list, you can also pick the value of a cell from a menu. See the feature guide in the references for details.
+        text: If only certain values may go into a list, you can also pick the value of a cell from a menu. Please see the feature guide in the references for details.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: review
-        text: So I check not just a variable's name, but also whose it is and its current value.
+        text: I won't look at the name and shout "mine!". I also check whose variable it is and what its value is now. Pudding taught me that.
         waitFor: advance
 bubbleStyles:
   pura:
