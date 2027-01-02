@@ -39,21 +39,25 @@
   },
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "4.0.135",
-    "@kubohiroya/turbowarp-plus-guides-template": "0.15.0",
+    "@kubohiroya/turbowarp-plus-guides-template": "0.16.0",
     "fflate": "0.8.4",
     "yaml": "2.9.1"
   },
   "devDependencies": {
-    "@kubohiroya/turbowarp-plus-editor-auth": "0.5.6",
+    "@kubohiroya/turbowarp-plus-editor-auth": "0.5.8",
     "@kubohiroya/turbowarp-plus-editor-pair-programming": "0.2.2",
-    "@kubohiroya/turbowarp-plus-editor-workbench": "0.106.1",
+    "@kubohiroya/turbowarp-plus-editor-workbench": "0.112.10",
     "omggif": "1.0.10",
     "parse5": "8.1.1",
     "playwright": "1.64.1",
     "react": "18.3.1",
+    "react-dom": "18.3.1",
     "react-test-renderer": "18.3.1"
   },
   "overrides": {
-    "@kubohiroya/turbowarp-plus-editor-auth": "$@kubohiroya/turbowarp-plus-editor-auth"
+    "@kubohiroya/turbowarp-plus-editor-auth": "$@kubohiroya/turbowarp-plus-editor-auth",
+    "@kubohiroya/turbowarp-plus-editor-code-views": {
+      "@kubohiroya/turbowarp-extension-security-dialog": "0.20.0"
+    }
   }
 }
