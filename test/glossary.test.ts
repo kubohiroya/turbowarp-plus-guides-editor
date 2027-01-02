@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {readCourse} from '../scripts/lesson-dsl.ts';
-import {analyse, findTerms, lineAnchor, readGlossary, readGuidePages} from '../scripts/glossary.ts';
+import {analyse, findTerms, lineAnchor, readGlossary, readGuidePages} from '@kubohiroya/turbowarp-plus-guides-template/src/glossary.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
