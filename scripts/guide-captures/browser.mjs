@@ -10,7 +10,9 @@ export const SITE='https://kubohiroya.github.io/turbowarp-plus-editor/';
 /** 出力と控えの置き場所（Git の管理外）。 */
 export const WORK=REPO+'/.tmp/guide-captures';
 export const md5=b=>createHash('md5').update(b).digest('hex');
-export async function launch(){const b=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--enable-experimental-web-platform-features']});return b}
+// Mac では GPU で描く。ソフトウェアで描くより、1コマが10倍ほど速い。
+const GPU=process.platform==='darwin'?['--use-angle=metal','--ignore-gpu-blocklist','--enable-gpu-rasterization']:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'];
+export async function launch(){const b=await chromium.launch({headless:true,args:[...GPU,'--enable-experimental-web-platform-features']});return b}
 export async function context(b,lang,viewport={width:1440,height:1000},deviceScaleFactor=1){
  const c=await b.newContext({viewport,locale:lang==='ja'?'ja-JP':'en-US',timezoneId:'Asia/Tokyo',deviceScaleFactor});c.setDefaultTimeout(15000);await cached(c);return c}
 export async function ready(p){await p.waitForFunction(()=>window.vm?.runtime.targets.length>0&&document.querySelector('.blocklyBlockCanvas'),null,{timeout:60000});await p.waitForTimeout(2500)}

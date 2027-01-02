@@ -11,13 +11,13 @@ export const T={ja:{title:'プロジェクト',cat:'ネコ',ball:'ボール',spe
  en:{title:'Project',cat:'Cat',ball:'Ball',speed:'speed',start:'start',over:'game over',jump:'jump',say:'Go!',pop:'Pop',prep:'prepare scene',costume:'costume1'}};
 let n=0;
 /** stack([x,y], blocks...) — block: [opcode, inputs, fields, extra] */
-function stack(out,x,y,list){let prev=null;list.forEach(([opcode,inputs={},fields={},extra={}],i)=>{const id='b'+(++n);out[id]={opcode,next:null,parent:prev,inputs:{},fields,shadow:false,topLevel:i===0,...(i===0?{x,y}:{}),...extra};
+export function stack(out,x,y,list){let prev=null;list.forEach(([opcode,inputs={},fields={},extra={}],i)=>{const id='b'+(++n);out[id]={opcode,next:null,parent:prev,inputs:{},fields,shadow:false,topLevel:i===0,...(i===0?{x,y}:{}),...extra};
  for(const [k,v] of Object.entries(inputs))out[id].inputs[k]=typeof v==='function'?v(out,id):v;
  if(prev)out[prev].next=id;prev=id})}
-const num=v=>[1,[4,String(v)]],str=v=>[1,[10,v]],variable=(name,id)=>[3,[12,name,id],[4,'10']],msg=(name,id)=>[1,[11,name,id]];
-const define=(name)=>['procedures_definition',{custom_block:(out,parent)=>{const id='p'+(++n);out[id]={opcode:'procedures_prototype',next:null,parent,inputs:{},fields:{},shadow:true,topLevel:false,mutation:{tagName:'mutation',children:[],proccode:name,argumentids:'[]',argumentnames:'[]',argumentdefaults:'[]',warp:'false'}};return [1,id]}}];
-const call=name=>['procedures_call',{},{},{mutation:{tagName:'mutation',children:[],proccode:name,argumentids:'[]',warp:'false'}}];
-const flag=['event_whenflagclicked'];
+export const num=v=>[1,[4,String(v)]],str=v=>[1,[10,v]],variable=(name,id)=>[3,[12,name,id],[4,'10']],msg=(name,id)=>[1,[11,name,id]];
+export const define=(name)=>['procedures_definition',{custom_block:(out,parent)=>{const id='p'+(++n);out[id]={opcode:'procedures_prototype',next:null,parent,inputs:{},fields:{},shadow:true,topLevel:false,mutation:{tagName:'mutation',children:[],proccode:name,argumentids:'[]',argumentnames:'[]',argumentdefaults:'[]',warp:'false'}};return [1,id]}}];
+export const call=name=>['procedures_call',{},{},{mutation:{tagName:'mutation',children:[],proccode:name,argumentids:'[]',warp:'false'}}];
+export const flag=['event_whenflagclicked'];
 const recv=(t,id)=>['event_whenbroadcastreceived',{},{BROADCAST_OPTION:[t,id]}];
 function wav(){const rate=44100,len=Math.round(rate*.3),b=Buffer.alloc(44+len*2);b.write('RIFF',0);b.writeUInt32LE(36+len*2,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(rate,24);b.writeUInt32LE(rate*2,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(len*2,40);for(let i=0;i<len;i++)b.writeInt16LE(Math.round(26000*Math.exp(-i/rate*7)*Math.sin(2*Math.PI*440*i/rate)),44+i*2);return {b,len,rate}}
 export function sample(kind,l){
