@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import YAML from 'yaml';
-import {targetScript, targetStyle} from './glossary.ts';
+import {targetScript, targetStyle} from '@kubohiroya/turbowarp-plus-guides-template/src/glossary.mjs';
 import {current, hasJapanese} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
 
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');

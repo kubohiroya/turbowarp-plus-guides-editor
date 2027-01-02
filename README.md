@@ -163,7 +163,7 @@ npm run check:dsl
 
 ### 用語索引の更新
 
-生成・検査の正本は [Git講座](https://github.com/kubohiroya/turbowarp-plus-guides-git) です。版は `glossary.lock.json` に固定しています。更新時のみ、レビュー済みの版を隣にチェックアウトし、`node scripts/sync-glossary.mjs ../turbowarp-plus-guides-git` で取り込み、再生成・検査します。
+生成・検査の正本は [講座の共通テンプレート](https://github.com/kubohiroya/turbowarp-plus-guides-template) の `src/glossary.mjs` です。版は `package.json` と `package-lock.json` で固定し、更新するときは依存の版を上げて再生成・検査します。
 
 ## 講座テンプレート
 
