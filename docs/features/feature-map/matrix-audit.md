@@ -5,9 +5,9 @@
 - [機械可読の対応表](matrix.json) ・ [固定入力と更新手順](https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/main/docs/guide-audit.md)
 - Plus Editor 固定版 fda0e5b58b60ed527a339f8d07e8bcd328939d83 ・ 公開版 f4b68d3a785114df66beab7f5541a7dbbb9e6dd8
 - 固定 GUI 5b8647810331a80b40e920ac064ba46d23db2cd6 ・ アドオン 81 件 ・ カタログ 57 件（2027-01-01T22:13:43.848Z）
-- 入門 76 単元から 190 節中 168 節に直接参照あり。専門 17 講座 164 単元を収録。
+- 入門 76 単元から 197 節中 168 節に直接参照あり。専門 17 講座 164 単元を収録。
 - 旧ガイド参照 0 単元。章全体へのリンクと旧ガイドへのリンクは個別の節への参照に数えません。
-- 本編の掲載画像 215 件。撮影版と画像ハッシュの一致 20 件、固定版と照合済み 0 件、外部サイトの撮影記録を確認 1 件、別版の例など要確認 194 件、版不明 0 件。[撮影・比較記録](../images/capture.json)
+- 本編の掲載画像 221 件。撮影版と画像ハッシュの一致 20 件、固定版と照合済み 0 件、外部サイトの撮影記録を確認 1 件、別版の例など要確認 200 件、版不明 0 件。[撮影・比較記録](../images/capture.json)
 
 ## 再確認する箇所
 
@@ -23,6 +23,14 @@
 - 実装候補なし screen/#chat-rooms
 - 節への直接参照なし screen/#chat-rooms
 - 実装候補なし screen/#chat-safety
+- 節への直接参照なし screen/#co-creation
+- 実装候補なし screen/#co-creation-start
+- 節への直接参照なし screen/#co-creation-start
+- 節への直接参照なし screen/#co-creation-connect
+- 節への直接参照なし screen/#co-creation-owners
+- 節への直接参照なし screen/#co-creation-more
+- 節への直接参照なし screen/#co-creation-end
+- 節への直接参照なし screen/#co-creation-trouble
 - 実装候補なし sprites/#recursion
 - 節への直接参照なし sprites/#recursion
 - 実装候補なし sprites/#array-functions
@@ -45,7 +53,6 @@
 - 節未対応 turbowarp-http-server
 - 要分類 turbowarp-http-server ./*
 - 節未対応 turbowarp-plus-editor-chat
-- 節未対応 turbowarp-plus-editor-co-creation
 - 固定版と公開版の差分を確認
 
 ## 固定パッケージからの逆引き
@@ -71,7 +78,7 @@
 | [auth 0.5.6](https://github.com/kubohiroya/turbowarp-plus-editor-auth/tree/bdf72d588431e900bce76361878e1241b076dded) | 4 | 0 | 1 | 0 | 0 | 7 |
 | [block-guides 0.2.1](https://github.com/kubohiroya/turbowarp-plus-editor-block-guides/tree/ace6d165347a3c55f4f49b1828ed2a3311363ee1) | 2 | 0 | 1 | 1 | 0 | 2 |
 | [chat 0.2.0](https://github.com/kubohiroya/turbowarp-plus-editor-chat/tree/6ac8a5460a8ded5c54504dfdbc6ec3d55ca965fe) | 0 | 1 | 1 | 0 | 1 | 6 |
-| [co-creation 0.3.1](https://github.com/kubohiroya/turbowarp-plus-editor-co-creation/tree/556dbfe64ba98c4541dfa51f4ba997b8aa4f54ef) | 0 | 1 | 0 | 1 | 1 | 12 |
+| [co-creation 0.3.1](https://github.com/kubohiroya/turbowarp-plus-editor-co-creation/tree/556dbfe64ba98c4541dfa51f4ba997b8aa4f54ef) | 6 | 1 | 0 | 1 | 1 | 12 |
 | [code-views 0.52.4](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/tree/04ccc6c9c54f8084432947f999215c29cdbc0679) | 30 | 25 | 2 | 1 | 13 | 56 |
 | [document-editor 0.4.18](https://github.com/kubohiroya/turbowarp-plus-editor-document-editor/tree/255120f49e459fff3bf42d8cbc7a5ad48da5a7f6) | 3 | 1 | 0 | 2 | 15 | 11 |
 | [fonts 0.1.5](https://github.com/kubohiroya/turbowarp-plus-editor-fonts/tree/09292c4e18201555407617028158b3cb3d28384e) | 1 | 5 | 0 | 1 | 1 | 3 |
@@ -170,6 +177,13 @@ site の直接参照と別パッケージからの参照が見つからなかっ
 | [見てほしい場所を伝える](../screen/#chat-place) ・ [EN](../screen/index.en.html#chat-place) |  | 1 |
 | [部屋を切り替える](../screen/#chat-rooms) ・ [EN](../screen/index.en.html#chat-rooms) |  | 0 |
 | [会話の保存と、安全な使い方](../screen/#chat-safety) ・ [EN](../screen/index.en.html#chat-safety) |  | 1 |
+| [2.15 友だちといっしょに作る](../screen/#co-creation) ・ [EN](../screen/index.en.html#co-creation) | co-creation [home](https://github.com/kubohiroya/turbowarp-plus-editor-co-creation/blob/556dbfe64ba98c4541dfa51f4ba997b8aa4f54ef/test/browser/home.test.ts) | 0 |
+| [始める前に準備する](../screen/#co-creation-start) ・ [EN](../screen/index.en.html#co-creation-start) |  | 0 |
+| [QRコードを見せ合ってつなぐ](../screen/#co-creation-connect) ・ [EN](../screen/index.en.html#co-creation-connect) | co-creation [face](https://github.com/kubohiroya/turbowarp-plus-editor-co-creation/blob/556dbfe64ba98c4541dfa51f4ba997b8aa4f54ef/test/browser/face.test.ts), [rear](https://github.com/kubohiroya/turbowarp-plus-editor-co-creation/blob/556dbfe64ba98c4541dfa51f4ba997b8aa4f54ef/test/browser/rear.test.ts), [join](https://github.com/kubohiroya/turbowarp-plus-editor-co-creation/blob/556dbfe64ba98c4541dfa51f4ba997b8aa4f54ef/test/browser/join.test.ts), [pairing](https://github.com/kubohiroya/turbowarp-plus-editor-co-creation/blob/556dbfe64ba98c4541dfa51f4ba997b8aa4f54ef/test/browser/pairing.test.ts) | 0 |
+| [担当を決めて作る](../screen/#co-creation-owners) ・ [EN](../screen/index.en.html#co-creation-owners) | co-creation [owners](https://github.com/kubohiroya/turbowarp-plus-editor-co-creation/blob/556dbfe64ba98c4541dfa51f4ba997b8aa4f54ef/test/browser/owners.test.ts), [owner-panel](https://github.com/kubohiroya/turbowarp-plus-editor-co-creation/blob/556dbfe64ba98c4541dfa51f4ba997b8aa4f54ef/test/unit/owner-panel.test.ts) | 0 |
+| [3人以上で作る](../screen/#co-creation-more) ・ [EN](../screen/index.en.html#co-creation-more) | co-creation [home](https://github.com/kubohiroya/turbowarp-plus-editor-co-creation/blob/556dbfe64ba98c4541dfa51f4ba997b8aa4f54ef/test/browser/home.test.ts) | 0 |
+| [終える・接続が切れたとき](../screen/#co-creation-end) ・ [EN](../screen/index.en.html#co-creation-end) | co-creation [home](https://github.com/kubohiroya/turbowarp-plus-editor-co-creation/blob/556dbfe64ba98c4541dfa51f4ba997b8aa4f54ef/test/browser/home.test.ts) | 0 |
+| [つながらないとき](../screen/#co-creation-trouble) ・ [EN](../screen/index.en.html#co-creation-trouble) | co-creation [face](https://github.com/kubohiroya/turbowarp-plus-editor-co-creation/blob/556dbfe64ba98c4541dfa51f4ba997b8aa4f54ef/test/browser/face.test.ts), [rear](https://github.com/kubohiroya/turbowarp-plus-editor-co-creation/blob/556dbfe64ba98c4541dfa51f4ba997b8aa4f54ef/test/browser/rear.test.ts), [join](https://github.com/kubohiroya/turbowarp-plus-editor-co-creation/blob/556dbfe64ba98c4541dfa51f4ba997b8aa4f54ef/test/browser/join.test.ts), [pairing](https://github.com/kubohiroya/turbowarp-plus-editor-co-creation/blob/556dbfe64ba98c4541dfa51f4ba997b8aa4f54ef/test/browser/pairing.test.ts) | 0 |
 | [3.1 スプライト一覧で探す・固定する](../sprites/#sprite-drawer) ・ [EN](../sprites/index.en.html#sprite-drawer) | workbench [drawer-views](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/ccad0053ea37980b3b88919dab951ed8d63010b2/test/drawer-views.test.ts), [sprite-tabs](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/ccad0053ea37980b3b88919dab951ed8d63010b2/test/sprite-tabs.test.ts) | 1 |
 | [3.2 スプライトのタブと編集パネルのアイコン](../sprites/#sprite-tabs) ・ [EN](../sprites/index.en.html#sprite-tabs) | workbench [drawer-views](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/ccad0053ea37980b3b88919dab951ed8d63010b2/test/drawer-views.test.ts), [sprite-tabs](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/ccad0053ea37980b3b88919dab951ed8d63010b2/test/sprite-tabs.test.ts) / workbench [gui-containers](https://github.com/kubohiroya/turbowarp-plus-editor-workbench/blob/ccad0053ea37980b3b88919dab951ed8d63010b2/test/gui-containers.test.ts) | 1 |
 | [3.3 ハットと関数を一覧する・呼び出し関係を見る](../sprites/#functions) ・ [EN](../sprites/index.en.html#functions) | sprite-panes [sprite-function-pane](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/f814a40e956f150431fc4af0cc209dde837a0de8/test/sprite-function-pane.browser.ts), [sprite-function-pane](https://github.com/kubohiroya/turbowarp-plus-editor-sprite-panes/blob/f814a40e956f150431fc4af0cc209dde837a0de8/test/sprite-function-pane.test.ts) / named-functions [composition](https://github.com/kubohiroya/turbowarp-named-functions/blob/bf75ad9bc61df84f5a461e7b5766ea8ae1e6f5d0/tests/composition.test.ts) / code-views [procedure-editor](https://github.com/kubohiroya/turbowarp-plus-editor-code-views/blob/04ccc6c9c54f8084432947f999215c29cdbc0679/test/procedure-editor.browser.ts) | 11 |
