@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "id": "chapter_52_2",
+  "sprite": "assets/functions-practice.sprite3",
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Show a block to a friend who is somewhere else",
+  "summary": "Chat with friends you invite, and attach the block you want them to look at to your message.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I want my friend to look at the gap between the stars, but today we are in different houses. \"The block at the lower right\" doesn't tell them which one.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "So you want to make it clear which block you mean, even from far away?",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. I have already given my friend a copy of the project.",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "With \"Chat\", you can talk in text with friends you invite. \"Show them the selected block\" also attaches the place of a block to your message.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "textRuns": [
+            "With ",
+            {
+              "span": {
+                "text": "\"Chat\"",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            ", you can talk in text with friends you invite. ",
+            {
+              "span": {
+                "text": "\"Show them the selected block\"",
+                "style": "keyword"
+              },
+              "style": {
+                "color": "#1d4ed8",
+                "fontWeight": "bold"
+              }
+            },
+            " also attaches the place of a block to your message."
+          ],
+          "figure": {
+            "asset": "figure_chapter_52_2",
+            "alt": "Show a block to a friend who is somewhere else: Make a room and invite a friend → Check who asks, then let them in → Attach a block and talk",
+            "caption": "Show a block to a friend who is somewhere else",
+            "src": "assets/figure_chapter_52_2.svg"
+          }
+        },
+        {
+          "id": "example",
+          "actor": "pura",
+          "text": "When your friend presses the button with 📍, the same block is selected in their project. The project itself is not shared, so each of you changes your own copy.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "How do I invite only my friend, so that no one I don't know comes in?",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Choose \"Panels\" → \"Chat\", then \"Show in the drawer\". In \"Name to show\", enter a nickname, not your real name. Leave the protection set to \"Encrypt\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "entry",
+          "actor": "pura",
+          "text": "Press \"Create a room\", then \"Copy invitation link\", and send the link only to your friend. When someone asks to join, check that you know them and press \"Let in\".",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Create a room and invite people",
+              "url": "../../features/screen/index.en.html#chat-create"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_52_2_entry",
+            "alt": "In the Cat game room, “Sky” asks to join. The \"Let in\" button is outlined in red, next to \"Decline\".",
+            "caption": "A room with a request to join",
+            "src": "assets/result_chapter_52_2_entry.svg"
+          }
+        },
+        {
+          "id": "second",
+          "actor": "moko",
+          "text": "Who is \"Sky\"? ...Oh, that's my friend's nickname! If I don't know the name, I can press \"Decline\".",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoThink"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "try",
+          "actor": "pura",
+          "text": "In \"Function practice\", click \"line up stars\" under the yellow block and press \"Show them the selected block\". Write \"Is this gap between the stars OK?\" and press \"Send\". If you practice alone, this is as far as you need to go.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "point": {
+            "block": "call"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Point to a place in the project",
+              "url": "../../features/screen/index.en.html#chat-place"
+            }
+          ],
+          "figure": {
+            "asset": "result_chapter_52_2_try",
+            "alt": "In the Cat game room, the message \"Is this gap between the stars OK?\" has a button with 📍 for the \"line up stars\" block.",
+            "caption": "A message sent with the place of a block",
+            "src": "assets/result_chapter_52_2_try.svg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "check",
+          "actor": "pura",
+          "text": "When you finish, press \"Leave\". The conversation is erased when everyone leaves, or after 7 days without use. Never post the invitation link where anyone can see it.",
+          "costumes": {
+            "pura": "PuraExplain",
+            "moko": "MokoIdle"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "What is kept, and how to stay safe",
+              "url": "../../features/screen/index.en.html#chat-safety"
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "actor": "moko",
+          "text": "With the place attached, I don't have to say \"at the lower right\". ...But my friend answered, \"I care more about the gap until snack time.\"",
+          "costumes": {
+            "pura": "PuraIdle",
+            "moko": "MokoCelebrate"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Chat with people in other places",
+              "url": "../../features/screen/index.en.html#chat"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "How it works",
+      "title": "Show a block to a friend who is somewhere else",
+      "description": "Chat with friends you invite, and attach the block you want them to look at to your message.",
+      "src": "assets/diagram-chapter_52_2-0.gif",
+      "captions": [
+        "Send the link to your friend",
+        "Check who asks, then let them in",
+        "Attach a block and talk"
+      ]
+    },
+    {
+      "category": "Terms",
+      "title": "Invitation link",
+      "description": "It opens the way into a chat room. Send it only to your partners.",
+      "src": "assets/diagram-chapter_52_2-1.gif",
+      "captions": [
+        "What is an invitation link?",
+        "It opens the way into a chat room",
+        "Send it only to your partners"
+      ]
+    },
+    {
+      "category": "Using Plus Editor",
+      "title": "Show a block to a friend who is somewhere else: what to do",
+      "description": "Open Chat from \"Panels\" → Press \"Create a room\" → Select a block to show them",
+      "src": "assets/diagram-chapter_52_2-2.gif",
+      "captions": [
+        "Open Chat from \"Panels\"",
+        "Press \"Create a room\"",
+        "Select a block to show them"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Is the project sent too?",
+      "description": "Only text and places are sent. Give them the project beforehand.",
+      "src": "assets/diagram-chapter_52_2-3.gif",
+      "captions": [
+        "Is the project sent too?",
+        "Only text and places are sent",
+        "Give them the project beforehand"
+      ]
+    }
+  ]
+}

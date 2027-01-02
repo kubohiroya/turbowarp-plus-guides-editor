@@ -1,0 +1,173 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ステージをクリックして進みます。Space で一時停止・再生します。操作の指示が出たら、その操作を行ってください。
+
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
+variables:
+  title: 離れた仲間にブロックを見てもらう
+  summary: 招待した仲間とチャットで話し、見てほしいブロックをメッセージに付けて送ります。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        anchor: want
+        text: 友だちに星のすき間を見てほしいのに、今日は別々の家なんだ。「右の下のほうのブロック」って言っても、伝わらなくて。
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: clarify
+        text: 離れていても、どのブロックの話かをはっきり伝えたいんだね？
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: answer
+        text: うん。同じ作品は、もう友だちにも渡してあるよ。
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: capability
+        text:
+          - {span: {text: "「チャット」", style: keyword}}
+          - "なら、招待した仲間と文字で話せるよ。"
+          - {span: {text: "「選んだブロックを見てもらう」", style: keyword}}
+          - "で、ブロックの場所もメッセージに付けられる。"
+        figure:
+          asset: figure_chapter_52_2
+          alt: "離れた仲間にブロックを見てもらう：部屋を作って仲間を招待する → 申し込んだ人を確かめて入れる → ブロックの場所を付けて話す"
+          caption: "離れた仲間にブロックを見てもらう"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: example
+        text: 友だちが📍の付いたボタンを押すと、友だちの作品でも同じブロックが選ばれるよ。作品そのものは共有されないから、直すときはそれぞれの作品で直そう。
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: how
+        text: 知らない人が入ってこないように、友だちだけを呼ぶには？
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: prepare
+        text: "「パネル」→「チャット」から「引出しで表示」を選ぼう。「表示する名前」は、本名ではなくニックネームにしてね。会話の守り方は「暗号化する」のままでいいよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: entry
+        text: "「新しい部屋を作る」を押し、「招待リンクをコピー」で友だちだけにリンクを送ろう。参加の申し込みが届いたら、知っている人か確かめて「入れる」を押すよ。"
+        figure:
+          asset: result_chapter_52_2_entry
+          alt: "「ネコのゲーム」の部屋に「「そら」さんが参加を申し込んでいます。」と出ている。「入れる」のボタンが赤い枠で囲まれ、横に「断る」がある。"
+          caption: "参加の申し込みが届いた部屋"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: second
+        text: "「そら」って、だれだっけ……あ、友だちのニックネームだ！　知らない名前だったら、「断る」を押せばいいんだね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        anchor: try
+        point: {block: call}
+        text: "「関数練習」で、黄色いブロックの下の「星を並べる」をクリックして、「選んだブロックを見てもらう」を押そう。「星の間隔、これでいい？」と書いて「送信」。1人で練習するときは、ここまでできれば大丈夫。"
+        figure:
+          asset: result_chapter_52_2_try
+          alt: "「ネコのゲーム」の部屋で、「星の間隔、これでいい？」というメッセージの下に、「星を並べる」のブロックの場所を示す📍のボタンが付いている。"
+          caption: "ブロックの場所を付けて送ったメッセージ"
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        anchor: check
+        text: 終わったら「退出」を押そう。全員が退出するか、7日間使わないと、会話は消えるよ。招待リンクは、だれでも見られる場所に書かないでね。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles: [moko]
+        anchor: review
+        text: 場所を付ければ、「右の下のほう」って言わなくていいんだね。……友だちの返事は「星よりおやつの間隔が気になる」だったけど。
+        waitFor: advance
+bubbleStyles:
+  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+  pura: { fillColor: '#cfe2ff' }
+  moko: { fillColor: '#d3f1c8' }
+textStyles:
+  # 上部の見出し。単元名と場面名は variables から表示します。
+  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+assets:
+  result_chapter_52_2_entry:
+    kind: image
+    file: figures/results/chapter_52_2-entry.svg
+    delivery: embedded
+  result_chapter_52_2_try:
+    kind: image
+    file: figures/results/chapter_52_2-try.svg
+    delivery: embedded
+  figure_chapter_52_2:
+    kind: image
+    file: figures/chapter-52-2.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  board: { kind: backdrop, name: board }
+  Heading: { kind: costume, target: Heading, name: Heading }
+actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+cover: { backdrop: board }
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene
