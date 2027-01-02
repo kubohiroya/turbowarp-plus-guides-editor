@@ -94,7 +94,7 @@ test('each utterance restores the speaking, listening and explicit costume choic
 });
 
 test('all unit conversations are generated from the editable DSL', async () => {
-    assert.equal(lessons.length, course.id === 'intro' ? 75 : 6);
+    assert.equal(lessons.length, course.id === 'intro' ? 76 : 6);
     const page = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
     assert.doesNotMatch(page, /twPlusStandardLayout/);
     assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length * 2);
@@ -447,11 +447,11 @@ test('intro dialogue uses specific questions and takeaways rather than template 
     assert.ok(explanation.links.some(link => link.url === explanation.stamp.src));
 });
 
-test('inline figures and emphasis preserve all 75 lesson sources against the recorded baseline', async () => {
+test('inline figures and emphasis preserve all 76 lesson sources against the recorded baseline', async () => {
     if (course.id !== 'intro') return;
     const baseline = await readJSON('verification/editorial-baseline-glossary.json');
     const {document: combined} = combineCourse(course, lessons);
-    assert.equal(Object.keys(baseline.hashes).length, 75);
+    assert.equal(Object.keys(baseline.hashes).length, 76);
     let figures = 0, spans = 0;
     for (const {entry, document, manifest} of lessons) {
         const plain = structuredClone(document);
@@ -506,8 +506,8 @@ test('inline figures and emphasis preserve all 75 lesson sources against the rec
         }
         assert.equal(sha(JSON.stringify(plain)), baseline.hashes[entry.id], entry.id + ': editorial text or operation changed');
     }
-    assert.equal(figures, 178);
-    assert.equal(spans, 106);
+    assert.equal(figures, 181);
+    assert.equal(spans, 108);
 });
 
 test('block figures show the practice scripts as static SVG beside the lines that read or edit them', async () => {

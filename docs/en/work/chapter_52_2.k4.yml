@@ -1,0 +1,302 @@
+# Show a block to a friend who is somewhere else
+# Generated from the Japanese source story/lessons/chapter_52_2.k4.yml and story/locales/en/chapter_52_2.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Show a block to a friend who is somewhere else
+  summary: Chat with friends you invite, and attach the block you want them to look at to your message.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I want my friend to look at the gap between the stars, but today we are in different houses. "The block at the lower right" doesn't tell them which one.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: So you want to make it clear which block you mean, even from far away?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Yes. I have already given my friend a copy of the project.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "With "
+          - span:
+              text: '"Chat"'
+              style: keyword
+          - ", you can talk in text with friends you invite. "
+          - span:
+              text: '"Show them the selected block"'
+              style: keyword
+          - " also attaches the place of a block to your message."
+        figure:
+          asset: figure_chapter_52_2
+          alt: "Show a block to a friend who is somewhere else: Make a room and invite a friend → Check who asks, then let them in → Attach a block and talk"
+          caption: Show a block to a friend who is somewhere else
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: example
+        text: When your friend presses the button with 📍, the same block is selected in their project. The project itself is not shared, so each of you changes your own copy.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: How do I invite only my friend, so that no one I don't know comes in?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        text: Choose "Panels" → "Chat", then "Show in the drawer". In "Name to show", enter a nickname, not your real name. Leave the protection set to "Encrypt".
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: entry
+        text: Press "Create a room", then "Copy invitation link", and send the link only to your friend. When someone asks to join, check that you know them and press "Let in".
+        figure:
+          asset: result_chapter_52_2_entry
+          alt: In the Cat game room, “Sky” asks to join. The "Let in" button is outlined in red, next to "Decline".
+          caption: A room with a request to join
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: second
+        text: Who is "Sky"? ...Oh, that's my friend's nickname! If I don't know the name, I can press "Decline".
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: try
+        point:
+          block: call
+        text: In "Function practice", click "line up stars" under the yellow block and press "Show them the selected block". Write "Is this gap between the stars OK?" and press "Send". If you practice alone, this is as far as you need to go.
+        figure:
+          asset: result_chapter_52_2_try
+          alt: In the Cat game room, the message "Is this gap between the stars OK?" has a button with 📍 for the "line up stars" block.
+          caption: A message sent with the place of a block
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check
+        text: When you finish, press "Leave". The conversation is erased when everyone leaves, or after 7 days without use. Never post the invitation link where anyone can see it.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review
+        text: With the place attached, I don't have to say "at the lower right". ...But my friend answered, "I care more about the gap until snack time."
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_chapter_52_2_entry:
+    kind: image
+    file: figures/results/chapter_52_2-entry.svg
+    delivery: embedded
+  result_chapter_52_2_try:
+    kind: image
+    file: figures/results/chapter_52_2-try.svg
+    delivery: embedded
+  figure_chapter_52_2:
+    kind: image
+    file: figures/chapter-52-2.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

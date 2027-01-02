@@ -1,0 +1,81 @@
+# 「離れた仲間にブロックを見てもらう」の会話と図の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+- ja: 離れた仲間にブロックを見てもらう
+  en: "Show a block to a friend who is somewhere else"
+- ja: 招待した仲間とチャットで話し、見てほしいブロックをメッセージに付けて送ります。
+  en: "Chat with friends you invite, and attach the block you want them to look at to your message."
+- ja: 部屋を作って招待する
+  en: "Create a room and invite people"
+- ja: 見てほしい場所を伝える
+  en: "Point to a place in the project"
+- ja: 会話の保存と、安全な使い方
+  en: "What is kept, and how to stay safe"
+- ja: 離れた仲間とチャットで話す
+  en: "Chat with people in other places"
+lines:
+  want:
+    ja: '友だちに星のすき間を見てほしいのに、今日は別々の家なんだ。「右の下のほうのブロック」って言っても、伝わらなくて。'
+    en: 'I want my friend to look at the gap between the stars, but today we are in different houses. "The block at the lower right" doesn''t tell them which one.'
+  clarify:
+    ja: '離れていても、どのブロックの話かをはっきり伝えたいんだね？'
+    en: 'So you want to make it clear which block you mean, even from far away?'
+  answer:
+    ja: 'うん。同じ作品は、もう友だちにも渡してあるよ。'
+    en: 'Yes. I have already given my friend a copy of the project.'
+  capability:
+    ja: '「チャット」なら、招待した仲間と文字で話せるよ。「選んだブロックを見てもらう」で、ブロックの場所もメッセージに付けられる。'
+    en:
+    - 'With '
+    - span:
+        text: '"Chat"'
+        style: keyword
+    - ', you can talk in text with friends you invite. '
+    - span:
+        text: '"Show them the selected block"'
+        style: keyword
+    - ' also attaches the place of a block to your message.'
+    figure:
+      alt:
+        ja: '離れた仲間にブロックを見てもらう：部屋を作って仲間を招待する → 申し込んだ人を確かめて入れる → ブロックの場所を付けて話す'
+        en: 'Show a block to a friend who is somewhere else: Make a room and invite a friend → Check who asks, then let them in → Attach a block and talk'
+      caption:
+        ja: '離れた仲間にブロックを見てもらう'
+        en: 'Show a block to a friend who is somewhere else'
+  example:
+    ja: '友だちが📍の付いたボタンを押すと、友だちの作品でも同じブロックが選ばれるよ。作品そのものは共有されないから、直すときはそれぞれの作品で直そう。'
+    en: 'When your friend presses the button with 📍, the same block is selected in their project. The project itself is not shared, so each of you changes your own copy.'
+  how:
+    ja: '知らない人が入ってこないように、友だちだけを呼ぶには？'
+    en: 'How do I invite only my friend, so that no one I don''t know comes in?'
+  prepare:
+    ja: '「パネル」→「チャット」から「引出しで表示」を選ぼう。「表示する名前」は、本名ではなくニックネームにしてね。会話の守り方は「暗号化する」のままでいいよ。'
+    en: 'Choose "Panels" → "Chat", then "Show in the drawer". In "Name to show", enter a nickname, not your real name. Leave the protection set to "Encrypt".'
+  entry:
+    ja: '「新しい部屋を作る」を押し、「招待リンクをコピー」で友だちだけにリンクを送ろう。参加の申し込みが届いたら、知っている人か確かめて「入れる」を押すよ。'
+    en: 'Press "Create a room", then "Copy invitation link", and send the link only to your friend. When someone asks to join, check that you know them and press "Let in".'
+    figure:
+      alt:
+        ja: '「ネコのゲーム」の部屋に「「そら」さんが参加を申し込んでいます。」と出ている。「入れる」のボタンが赤い枠で囲まれ、横に「断る」がある。'
+        en: 'In the Cat game room, “Sky” asks to join. The "Let in" button is outlined in red, next to "Decline".'
+      caption:
+        ja: '参加の申し込みが届いた部屋'
+        en: 'A room with a request to join'
+  second:
+    ja: '「そら」って、だれだっけ……あ、友だちのニックネームだ！　知らない名前だったら、「断る」を押せばいいんだね。'
+    en: 'Who is "Sky"? ...Oh, that''s my friend''s nickname! If I don''t know the name, I can press "Decline".'
+  try:
+    ja: '「関数練習」で、黄色いブロックの下の「星を並べる」をクリックして、「選んだブロックを見てもらう」を押そう。「星の間隔、これでいい？」と書いて「送信」。1人で練習するときは、ここまでできれば大丈夫。'
+    en: 'In "Function practice", click "line up stars" under the yellow block and press "Show them the selected block". Write "Is this gap between the stars OK?" and press "Send". If you practice alone, this is as far as you need to go.'
+    figure:
+      alt:
+        ja: '「ネコのゲーム」の部屋で、「星の間隔、これでいい？」というメッセージの下に、「星を並べる」のブロックの場所を示す📍のボタンが付いている。'
+        en: 'In the Cat game room, the message "Is this gap between the stars OK?" has a button with 📍 for the "line up stars" block.'
+      caption:
+        ja: 'ブロックの場所を付けて送ったメッセージ'
+        en: 'A message sent with the place of a block'
+  check:
+    ja: '終わったら「退出」を押そう。全員が退出するか、7日間使わないと、会話は消えるよ。招待リンクは、だれでも見られる場所に書かないでね。'
+    en: 'When you finish, press "Leave". The conversation is erased when everyone leaves, or after 7 days without use. Never post the invitation link where anyone can see it.'
+  review:
+    ja: '場所を付ければ、「右の下のほう」って言わなくていいんだね。……友だちの返事は「星よりおやつの間隔が気になる」だったけど。'
+    en: 'With the place attached, I don''t have to say "at the lower right". ...But my friend answered, "I care more about the gap until snack time."'
