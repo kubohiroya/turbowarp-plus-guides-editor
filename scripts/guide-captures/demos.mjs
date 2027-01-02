@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
-// パレット・ハット・タブ・呼び出し関係・実行画面の操作動画。プラ、モコ、星の小さなゲームを使う。
-import path from 'node:path';
-import {run,context,open,ready,shown,btn,WORK,zipSync,unzipSync,strToU8,strFromU8} from './browser.mjs';import {film,clockwork} from './film.mjs';import {game,X as GAME} from './variables.mjs';import {stack,num,define,call,flag} from './samples.mjs';
-const X={ja:{prepare:'準備する',place:'位置をそろえる',play:'ゲームを進める',jump:'ジャンプする',cheer:'おうえんする',edit:'編集',calls:'呼び出し関係',layout:'編集パネルのレイアウト',below:'パネルを縦に分割',open:'実行画面の開き方',display:'実行画面の表示',drawer:'引出しで表示',tab:'タブで表示',window:'別ウィンドウで表示'},
-en:{prepare:'get ready',place:'line up',play:'play the game',jump:'jump',cheer:'cheer',edit:'Edit',calls:'Calls',layout:'Editor panel layout',below:'Split below',open:'Run view opening options',display:'Run view display',drawer:'Show in the drawer',tab:'Show in a tab',window:'Show in a separate window'}};
+// パレット・ハット・タブ・呼び出し関係・実行画面・作品フォルダ・講座の操作動画。講座のほかは、プラ、モコ、星の小さなゲームを使う。
+import fs from 'node:fs/promises';import path from 'node:path';
+import {run,context,open,ready,shown,btn,SITE,WORK,zipSync,unzipSync,strToU8,strFromU8} from './browser.mjs';import {film,clockwork} from './film.mjs';import {game,X as GAME} from './variables.mjs';import {stack,num,define,call,flag} from './samples.mjs';import {picker,openFolder} from './folder.mjs';
+const X={ja:{prepare:'準備する',place:'位置をそろえる',play:'ゲームを進める',jump:'ジャンプする',cheer:'おうえんする',edit:'編集',calls:'呼び出し関係',layout:'編集パネルのレイアウト',below:'パネルを縦に分割',open:'実行画面の開き方',display:'実行画面の表示',drawer:'引出しで表示',tab:'タブで表示',window:'別ウィンドウで表示',folder:'プロジェクトフォルダ',title:'星あつめ',outside:'エディターの外：生成AI・スクリプトなど',editing:'project.source.json を編集',saved:'保存しました'},
+en:{prepare:'get ready',place:'line up',play:'play the game',jump:'jump',cheer:'cheer',edit:'Edit',calls:'Calls',layout:'Editor panel layout',below:'Split below',open:'Run view opening options',display:'Run view display',drawer:'Show in the drawer',tab:'Show in a tab',window:'Show in a separate window',folder:'Project folder',title:'Star Catcher',outside:'Outside the editor: AI, scripts and more',editing:'Editing project.source.json',saved:'Saved'}};
 /** C 型のブロックの中身。 */
 const body=(...list)=>(out,parent)=>{const before=new Set(Object.keys(out));stack(out,0,0,list);const first=Object.keys(out).find(k=>!before.has(k)&&out[k].topLevel);Object.assign(out[first],{topLevel:false,parent});return [2,first]};
 const times=(n,...list)=>['control_repeat',{TIMES:[1,[6,String(n)]],SUBSTACK:body(...list)}],wait=n=>['control_wait',{DURATION:[1,[5,String(n)]]}];
@@ -45,5 +45,28 @@ export const capture=(wanted,langs)=>run(wanted,langs,(b,l)=>{const s=X[l],g=GAM
  async 'demo-stage'(){const {c,p}=await start(g.pura,.7,1200,true),f=await film(p,WORK+'/film-stage-'+l),play=async n=>{for(let i=0;i<n;i++)await f.hold(.1)},menu=async(x,t)=>{await f.click(x);await W(p,500);for(let i=0;i<7;i++)await f.hold(.1);await f.click(shown(p,t).last())};await f.hold(.8);
   await menu(btn(p,s.open),s.drawer);await W(p,1800);await f.hold(.6);await f.click(p.locator('[data-gui-stage-header] img:visible,[class*=green-flag]:visible').first());await f.clock({});await play(28);
   await menu(btn(p,s.display),s.tab);await W(p,1500);await play(20);const popup=c.waitForEvent('page',{timeout:90000});popup.catch(()=>{});await menu(await last(p),s.window);const w=await popup;await w.setViewportSize({width:600,height:500});await W(p,2500);await f.clock({over:[w,{x:560,y:150,width:560}]});await play(30);
-  await f.save(out,'demo-stage',.5);await c.close()}}},3);
-export const scenes=['palette','hat','tabs','calls','stage'].map(n=>'demo-'+n);
+  await f.save(out,'demo-stage',.5);await c.close()},
+ // 作品フォルダを開いたまま、外から project.source.json を書き換える。黒い枠は説明用で、書いた値と同じものを見せる。
+ async 'demo-folder'(){const z=unzipSync(await work(l)),dir=path.join(WORK,'fx/demo-folder-'+l,s.title),j=JSON.parse(strFromU8(z['project.json'])),assets=Object.keys(z).filter(n=>n!=='project.json'),put=(n,x)=>fs.writeFile(path.join(dir,n),typeof x==='string'||ArrayBuffer.isView(x)?x:JSON.stringify(x,null,2)+'\n');
+  await fs.rm(dir,{recursive:true,force:true});await fs.mkdir(dir+'/assets',{recursive:true});for(const n of assets)await put('assets/'+n,z[n]);await put('project.source.json',j);await put('embedded-extensions.json',{formatVersion:1,extensions:[]});
+  await put('sb3-source.json',{formatVersion:1,project:'project.source.json',embeddedExtensions:'embedded-extensions.json',assetsDirectory:'assets',archiveEntries:['project.json',...assets]});
+  const c=await context(b,l,{width:1200,height:800},1.5);await picker(c);const p=await openFolder(c,l,dir);await p.setViewportSize({width:1080,height:720});await W(p,6500);await view(p,.7);const f=await film(p,WORK+'/film-folder-'+l,{x:0,y:0,width:1080,height:720});
+  const note=lines=>p.evaluate(({title,lines})=>{document.getElementById('film-note')?.remove();const d=document.createElement('div');d.id='film-note';d.popover='manual';d.style.cssText='position:fixed;inset:auto;left:600px;top:330px;width:450px;height:210px;margin:0;padding:0;border:0;border-radius:10px;overflow:hidden;background:#0f1724;color:#e8ecf4;box-shadow:0 14px 40px #0007;font:17px/1.75 Menlo,monospace';
+   const h=document.createElement('div');h.textContent=title;h.style.cssText='background:#2b3350;padding:8px 16px;font:600 17px/1.5 system-ui';d.append(h);for(const [t,color] of lines){const x=document.createElement('div');x.textContent=t;x.style.cssText='white-space:pre;padding:0 16px;color:'+(color||'inherit');d.append(x)}document.documentElement.append(d);d.showPopover()},{title:s.outside,lines});
+  await f.hold(.8);await f.click(btn(p,s.folder));await W(p,1200);await f.hold(.6);const file=await middle(shown(p,'project.source.json').first());await f.go(file);await W(p,300);await f.hold(1);
+  const ups=Object.values(j.targets[1].blocks).filter(x=>x.opcode==='motion_changeyby'),lines=[[s.editing]],add=async(...x)=>{lines.push(x);await note(lines);await f.hold(.7)};await note(lines);await f.hold(1);
+  const old=ups.map(x=>x.inputs.DY[1][1]);for(const x of ups)x.inputs.DY[1][1]=String(Number(x.inputs.DY[1][1])*4);
+  await add(`-  "DY": ${old.join(' / ')}`,'#ff8f8f');await add(`+  "DY": ${ups.map(x=>x.inputs.DY[1][1]).join(' / ')}`,'#86e29b');await put('project.source.json',j);await add(s.saved,'#9db4ff');
+  await p.waitForFunction(()=>Object.values(vm.editingTarget.blocks._blocks).some(x=>x.opcode==='math_number'&&x.fields.NUM.value==='40'));await W(p,900);await f.hold(2.2);
+  // 書き換わった「y座標を」を指す。
+  const at=await p.evaluate(()=>{const r=(window.Blockly||window.ScratchBlocks).getMainWorkspace().getAllBlocks().find(x=>x.type==='motion_changeyby').svgPath_.getBoundingClientRect();return {x:r.right+14,y:r.y+r.height/2}});await f.go(at);await f.hold(2.5);await f.save(out,'demo-folder',1);await c.close()},
+ // 公開中の第5単元を進め、案内役が出てくるところを写す。続けて、講座の一覧で学ぶ順序を見る。
+ async 'demo-lesson'(){const c=await context(b,l,{width:1200,height:800},1.5),p=await c.newPage(),u=new URL(SITE+'editor.html');for(const [k,v] of Object.entries({lang:l,autoplay:'1',screen:'editor',project_url:`https://kubohiroya.github.io/turbowarp-plus-guides-editor/${l==='en'?'en/':''}work/chapter_05-4.0.sb3`}))u.searchParams.set(k,v);
+  await p.goto(u.href,{waitUntil:'domcontentloaded'});await ready(p);const page=n=>p.waitForFunction(n=>document.body.innerText.includes(`(${n}/11)`),n),g=await p.locator('[data-gui-stage] canvas').first().boundingBox(),next={x:g.x+g.width*.62,y:g.y+g.height-18};await page(1);
+  for(let n=2;n<=4;n++){await p.mouse.click(next.x,next.y);await page(n);await W(p,1500)}
+  const f=await film(p,WORK+'/film-lesson-'+l),live=async n=>{for(let i=0;i<n;i++)await f.hold(.1)};await f.hold(1.2);
+  for(const [n,rest] of [[5,.9],[6,1.2],[7,2],[8,2.4]]){await f.press(next);await page(n);await live(n>6?16:5);await W(p,1200);await f.hold(rest)}
+  await p.goto('https://kubohiroya.github.io/turbowarp-plus-packages/courses.html');const graph=p.locator('svg.course-graph');await graph.waitFor();await W(p,1500);await graph.evaluate(x=>scrollTo(0,x.getBoundingClientRect().y+scrollY-90));await W(p,600);await f.arm();await f.hold(1.8);
+  for(const n of ['/turbowarp-plus-guides-algorithms','/turbowarp-plus-guides-refactoring']){await f.go(await middle(graph.locator(`a[href*="${n}"]`).first()));await W(p,500);await f.hold(2)}
+  await f.save(out,'demo-lesson',16.5);await c.close()}}},3);
+export const scenes=['palette','hat','tabs','calls','stage','folder','lesson'].map(n=>'demo-'+n);
